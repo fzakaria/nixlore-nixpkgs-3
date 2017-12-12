@@ -1,92 +1,131 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/39] amqp: 2.1.4 -> 2.2.2
-Date: Tue, 12 Dec 2017 15:18:15 +0000
-Message-ID: <32602.patch.de05536fb102@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/39] barbicanclient: 3.3.0 -> 4.5.2
+Date: Tue, 12 Dec 2017 15:18:16 +0000
+Message-ID: <32602.patch.ab68fa38fde9@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/de05536fb102def6c1c5a00393dfb2211a3a53be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/ab68fa38fde9ce386835f66c1a6da195427d43ff
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amqp/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +----------
- 2 files changed, 36 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/amqp/default.nix
+ .../python-modules/barbicanclient/default.nix | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-----
+ 2 files changed, 72 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/barbicanclient/default.nix
 
-diff --git a/pkgs/development/python-modules/amqp/default.nix b/pkgs/development/python-modules/amqp/default.nix
+diff --git a/pkgs/development/python-modules/barbicanclient/default.nix b/pkgs/development/python-modules/barbicanclient/default.nix
 new file mode 100644
-index 000000000000..9b16ff6a80d5
+index 000000000000..ef5329e8be68
 --- /dev/null
-+++ b/pkgs/development/python-modules/amqp/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, fetchPypi, buildPythonPackage, pythonOlder
++++ b/pkgs/development/python-modules/barbicanclient/default.nix
+@@ -0,0 +1,71 @@
++{ lib, fetchPypi, buildPythonPackage
 +# buildInputs
-+, vine
++, six
++, requests
++, pbr
++, oslo-utils
++, oslo-serialization
++, oslo-i18n
++, keystoneauth1
++, cliff
 +# checkInputs
-+, pytest
-+, case
++, fixtures
++, requests-mock
++, mock
++, testrepository
++, testtools
++, oslotest
++, nose
++, oslo-config
++, openstackclient
++, sphinx
++, openstackdocstheme
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "amqp";
-+  version = "2.2.2";
-+  disabled = pythonOlder "2.6";
-+
++  pname = "python-barbicanclient";
++  version = "4.5.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "08nsr4mavmkdm6n23013lm1v81hhkhgrkdyqj2qljq7zsklsr8fb";
++    sha256 = "1xpnrlnvgq1b9pvsp7wnyqcs29yw9rb34i42fnaqlrxdh547w05k";
 +  };
 +
 +  propagatedBuildInputs = [
-+    vine
++    six
++    requests
++    pbr
++    oslo-utils
++    oslo-serialization
++    oslo-i18n
++    keystoneauth1
++    cliff
 +  ];
 +
++  # openstackclient has broken dependencies
++  doCheck = false;
 +  checkInputs = [
-+    pytest
-+    case
++    fixtures
++    requests-mock
++    mock
++    testrepository
++    testtools
++    oslotest
++    nose
++    oslo-config
++    openstackclient
++    sphinx
++    openstackdocstheme
 +  ];
++
++  postPatch = ''
++    sed -i /hacking/d test-requirements.txt
++  '';
 +
 +  meta = with lib; {
-+    description = "Low-level AMQP client for Python (fork of amqplib).";
-+    homepage = "http://github.com/celery/py-amqp";
-+    license = licenses.lgpl21;
++    description = "Client Library for OpenStack Barbican Key Management API";
++    homepage = "https://docs.openstack.org/python-barbicanclient/latest/";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [  ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f23c29b6470..60705b2997a5 100644
+index 60705b2997a5..7155e48dbf18 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -493,25 +493,7 @@ in {
-     };
-   };
+@@ -3029,28 +3029,7 @@ in {
  
--  amqp = buildPythonPackage rec {
--    name = "amqp-${version}";
--    version = "2.1.4";
--    disabled = pythonOlder "2.6";
+   oslo-vmware = callPackage ../development/python-modules/oslo-vmware { };
+ 
+-  barbicanclient = buildPythonPackage rec {
+-    name = "barbicanclient-${version}";
+-    version = "3.3.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/amqp/${name}.tar.gz";
--      sha256 = "1ybywzkd840v1qvb1p2bs08js260vq1jscjg8182hv7bmwacqy0k";
+-      url = "mirror://pypi/p/python-barbicanclient/python-barbicanclient-${version}.tar.gz";
+-      sha256 = "1kxnxiijvkkc8ahlfbkslpzxcbah7y5pi86hvkyac62xzda87inm";
 -    };
 -
--    buildInputs = with self; [ pytest case ];
--    propagatedBuildInputs = with self; [ vine ];
+-    propagatedBuildInputs = with self; [
+-      pbr argparse requests six keystoneclient cliff oslo-i18n oslo-serialization
+-      oslo-utils
+-    ];
+-    buildInputs = with self; [
+-      oslosphinx oslotest requests-mock
+-    ];
 -
--    meta = {
--      homepage = https://github.com/celery/py-amqp;
--      description = "Python client for the Advanced Message Queuing Procotol (AMQP). This is a fork of amqplib which is maintained by the Celery project";
--      license = licenses.lgpl21;
--    };
+-    patchPhase = ''
+-      sed -i 's@python@${python.interpreter}@' .testr.conf
+-    '';
 -  };
-+  amqp = callPackage ../development/python-modules/amqp {};
+-
++  barbicanclient = callPackage ../development/python-modules/barbicanclient {};
  
- 
-   amqplib = callPackage ../development/python-modules/amqplib {};
+   ironicclient = buildPythonPackage rec {
+     name = "ironicclient-${version}";
