@@ -1,76 +1,75 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.faraday: init at 0.5.0
-Date: Tue, 12 Dec 2017 06:28:19 +0000
-Message-ID: <32585.patch.3582a974646f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.farfadet: init at 0.2
+Date: Tue, 12 Dec 2017 06:28:20 +0000
+Message-ID: <32585.patch.8a5d33ed527e@nixpkgs.nixlore.dev>
 In-Reply-To: <32585@nixpkgs.nixlore.dev>
 References: <32585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32585/commits/3582a974646f96da553775a5afc9f4796005c577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32585/commits/8a5d33ed527e16d458f323331e935ac74517f361
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Faraday is a library for writing fast and memory-efficient serializers in
-OCaml.
+Farfadet is a printf-like for Faraday library.
 
-Homepage: https://github.com/inhabitedtype/faraday
+Homepage: https://github.com/oklm-wsh/Farfadet
 ---
- .../ocaml-modules/faraday/default.nix         | 34 +++++++++++++++++++
+ .../ocaml-modules/farfadet/default.nix        | 34 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
  2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/faraday/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/farfadet/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/faraday/default.nix b/pkgs/development/ocaml-modules/faraday/default.nix
+diff --git a/pkgs/development/ocaml-modules/farfadet/default.nix b/pkgs/development/ocaml-modules/farfadet/default.nix
 new file mode 100644
-index 000000000000..8f30ec519777
+index 000000000000..080cc74998df
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/faraday/default.nix
++++ b/pkgs/development/ocaml-modules/farfadet/default.nix
 @@ -0,0 +1,34 @@
-+{ stdenv, fetchFromGitHub, ocaml, findlib, jbuilder, alcotest }:
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg
++, faraday
++}:
 +
-+if !stdenv.lib.versionAtLeast ocaml.version "4.02"
-+then throw "faraday is not available for OCaml ${ocaml.version}"
++if !stdenv.lib.versionAtLeast ocaml.version "4.3"
++then throw "farfadet is not available for OCaml ${ocaml.version}"
 +else
 +
 +stdenv.mkDerivation rec {
-+  name = "ocaml${ocaml.version}-faraday-${version}";
-+  version = "0.5.0";
++  name = "ocaml${ocaml.version}-farfadet-${version}";
++  version = "0.2";
 +
-+  src = fetchFromGitHub {
-+    owner = "inhabitedtype";
-+    repo = "faraday";
-+    rev = version;
-+    sha256 = "1kql0il1frsbx6rvwqd7ahi4m14ik6la5an6c2w4x7k00ndm4d7n";
++  src = fetchurl {
++    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${version}/farfadet-${version}.tbz";
++    sha256 = "06wvd57c8khpq0c2hvm15zng269zvabsw1lcaqphqdcckl67nsxr";
 +  };
 +
-+  buildInputs = [ ocaml findlib jbuilder alcotest ];
++  unpackCmd = "tar -xjf $curSrc";
 +
-+  buildPhase = "jbuilder build -p faraday";
++  buildInputs = [ ocaml findlib ocamlbuild topkg ];
 +
-+  doCheck = true;
-+  checkPhase = "jbuilder runtest";
++  propagatedBuildInputs = [ faraday ];
 +
-+  inherit (jbuilder) installPhase;
++  inherit (topkg) buildPhase installPhase;
 +
 +  meta = {
-+    description = "Serialization library built for speed and memory efficiency";
-+    license = stdenv.lib.licenses.bsd3;
++    description = "A printf-like for Faraday library";
++    homepage = "https://github.com/oklm-wsh/Farfadet";
++    license = stdenv.lib.licenses.mit;
 +    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+    inherit (src.meta) homepage;
 +    inherit (ocaml.meta) platforms;
 +  };
 +}
++
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5bc0398e90df..b83e77627efb 100644
+index b83e77627efb..7fd18a664637 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -231,6 +231,8 @@ let
+@@ -233,6 +233,8 @@ let
  
-     faillib = callPackage ../development/ocaml-modules/faillib { };
+     faraday = callPackage ../development/ocaml-modules/faraday { };
  
-+    faraday = callPackage ../development/ocaml-modules/faraday { };
++    farfadet = callPackage ../development/ocaml-modules/farfadet { };
 +
      fieldslib_p4 = callPackage ../development/ocaml-modules/fieldslib { };
  
