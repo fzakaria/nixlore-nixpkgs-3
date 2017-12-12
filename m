@@ -1,82 +1,174 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncplay: init at 1.5.0
-Date: Tue, 12 Dec 2017 13:08:05 +0000
-Message-ID: <32597.patch.a1ab4788dd55@nixpkgs.nixlore.dev>
-In-Reply-To: <32597@nixpkgs.nixlore.dev>
-References: <32597@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_"=D0=BA=D0=BE=D0=BD=D1=81=D1=82=D1=80=D1=83=D0=BA=D1=82?= =?utf-8?q?=D0=BE=D1=80_=D1=82=D0=B0=D0=B1=D0=BB=D0=B8=D1=86"_in_LibreOffi?= =?utf-8?q?ce_Base_table_designer_window_title?=
+Date: Tue, 12 Dec 2017 13:09:29 +0000
+Message-ID: <32596.c351046558@nixpkgs.nixlore.dev>
+In-Reply-To: <32596@nixpkgs.nixlore.dev>
+References: <32596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32597/commits/a1ab4788dd55257487a0b2670dde2b4f4fce895a
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32596#issuecomment-351046558
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                           |  1 +
- .../networking/syncplay/default.nix           | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/networking/syncplay/default.nix
+Complete `/etc/nixos/configuration.nix`:
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 38c653546067..4d04e428d416 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -205,6 +205,7 @@
-   elijahcaine = "Elijah Caine <elijahcainemv@gmail.com>";
-   elitak = "Eric Litak <elitak@gmail.com>";
-   ellis = "Ellis Whitehead <nixos@ellisw.net>";
-+  enzime = "Michael Hoang <enzime@users.noreply.github.com>";
-   eperuffo = "Emanuele Peruffo <info@emanueleperuffo.com>";
-   epitrochoid = "Mabry Cervin <mpcervin@uncg.edu>";
-   eqyiel = "Ruben Maher <r@rkm.id.au>";
-diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
-new file mode 100644
-index 000000000000..80ad1a43332a
---- /dev/null
-+++ b/pkgs/applications/networking/syncplay/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, python2Packages }:
-+
-+python2Packages.buildPythonApplication rec {
-+  name = "syncplay-${version}";
-+  version = "1.5.0";
-+
-+  format = "other";
-+
-+  src = fetchurl {
-+    url = https://github.com/Syncplay/syncplay/archive/v1.5.0.tar.gz;
-+    sha256 = "762e6318588e14aa02b1340baa18510e7de87771c62ca5b44d985b6d1289964d";
-+  };
-+
-+  propagatedBuildInputs = with python2Packages; [ pyside twisted ];
-+
-+  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+
-+  postInstall = ''
-+    mkdir -p $out/lib/python2.7/site-packages
-+    mv $out/lib/syncplay/syncplay $out/lib/python2.7/site-packages/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://syncplay.pl/;
-+    description = "Free software that synchronises media players";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ enzime ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc9343aa0c24..459e073bf1b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16888,6 +16888,8 @@ with pkgs;
- 
-   symlinks = callPackage ../tools/system/symlinks { };
- 
-+  syncplay = callPackage ../applications/networking/syncplay { };
-+
-   syncthing = callPackage ../applications/networking/syncthing { };
- 
-   syncthing012 = callPackage ../applications/networking/syncthing012 { };
+(click to expand)
+```nix
+# Edit this configuration file to define what should be installed on
+# your system.  Help is available in the configuration.nix(5) man page
+# and in the NixOS manual (accessible by running ‘nixos-help’).
+
+{ config, pkgs, ... }:
+
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+      ./localectl-fix.nix
+    ];
+
+  boot.loader.grub.device = "/dev/sda";
+  boot.initrd.luks.devices = [
+    {
+      name = "lvm";
+      device = "/dev/sda2";
+    }
+  ];
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # networking.hostName = "nixos"; # Define your hostname.
+  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+
+  # Select internationalisation properties.
+  i18n = {
+    consoleFont = "Lat2-Terminus16";
+    consoleKeyMap = "de_CH-latin1";
+    defaultLocale = "de_CH.UTF-8";
+  };
+
+  # Set your time zone.
+  time.timeZone = "Europe/Zurich";
+
+  # List packages installed in system profile. To search by name, run:
+  # $ nix-env -qaP | grep wget
+  environment.systemPackages = with pkgs; [
+    git
+    git-cola
+    nix-repl
+    gnupg
+    firefox
+    thunderbird
+    owncloud-client
+    qgis
+    libreoffice
+    tdesktop
+    pgadmin
+    mysql-workbench
+  ];
+
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  # programs.bash.enableCompletion = true;
+  # programs.mtr.enable = true;
+  # programs.gnupg.agent = { enable = true; enableSSHSupport = true; };
+
+  # List services that you want to enable:
+  services.postgresql.enable = true;
+  services.postgresql.package = pkgs.postgresql;
+  services.postgresql.authentication = pkgs.lib.mkForce ''
+    # File generated by Nix config; Do not edit!
+
+    # TYPE	DATABASE	USER    	ADDRESS 	METHOD
+    local	all     	postgres	        	trust
+    local	all     	all     	       		md5
+    host	all     	all     	samehost	md5
+    '';
+  services.mysql.package = pkgs.mariadb;
+  services.mysql.enable = true;
+
+  # Enable the OpenSSH daemon.
+  # services.openssh.enable = true;
+
+  # Open ports in the firewall.
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  # Or disable the firewall altogether.
+  # networking.firewall.enable = false;
+
+  # Enable CUPS to print documents.
+  # services.printing.enable = true;
+
+  # Enable the X11 windowing system.
+  services.xserver.enable = true;
+  services.xserver.layout = "ch,de";
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.desktopManager.gnome3.enable = true;
+  services.xserver.localectlFix.enable = true;
+
+  # Enable touchpad support.
+  # services.xserver.libinput.enable = true;
+
+  # Enable the KDE Desktop Environment.
+  # services.xserver.displayManager.sddm.enable = true;
+  # services.xserver.desktopManager.plasma5.enable = true;
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # users.extraUsers.guest = {
+  #   isNormalUser = true;
+  #   uid = 1000;
+  # };
+  users.extraUsers.das-g = {
+    isNormalUser = true;
+    home = "/home/das-g";
+    description = "Raphael Das Gupta";
+    extraGroups = ["wheel" "networkmanager"];
+  };
+  programs.vim.defaultEditor = true;
+  programs.command-not-found.enable = true;
+
+  # This value determines the NixOS release with which your system is to be
+  # compatible, in order to avoid breaking some software such as database
+  # servers. You should change this only after NixOS release notes say you
+  # should.
+  system.stateVersion = "17.09"; # Did you read the comment?
+
+}
+```
+complete `/etc/nixos/localectl-fix.nix` (see https://github.com/NixOS/nixpkgs/issues/14318#issuecomment-309250231):
+
+(click to expand)
+```nix
+{ config, lib, pkgs, ... }:
+
+with lib;
+let
+  cfg = config.services.xserver;
+  fcfg = cfg.localectlFix;
+in {
+  options.services.xserver.localectlFix = 
+    { enable = mkEnableOption "Enables localectl fix.";
+    };
+
+  config = mkIf fcfg.enable {
+    environment.etc = mkAssert cfg.enable ''
+      X11 must be enabled for the fix to work.
+    '' { "X11/xorg.conf.d/00-keyboard.conf".text = ''
+          Section "InputClass"
+            Identifier "Keyboard catchall"
+            MatchIsKeyboard "on"
+            Option "XkbRules" "base"
+            Option "XkbModel" "${cfg.xkbModel}"
+            Option "XkbLayout" "${cfg.layout}"
+            Option "XkbOptions" "${cfg.xkbOptions}"
+            Option "XkbVariant" "${cfg.xkbVariant}"
+          EndSection
+        '';
+       };
+  };
+}
+```
