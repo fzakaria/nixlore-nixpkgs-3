@@ -1,112 +1,135 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/39] osc-lib: init at 1.7.0
-Date: Tue, 12 Dec 2017 15:18:17 +0000
-Message-ID: <32602.patch.251dc3cba01d@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/39] neutronclient: 3.1.0 -> 6.6.0
+Date: Tue, 12 Dec 2017 15:18:18 +0000
+Message-ID: <32602.patch.d73a9bf26fa4@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/251dc3cba01dd8d50ed44c585a8fd3df3de65770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/d73a9bf26fa427f378c7f6ba1ac475a673ec0f29
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osc-lib/default.nix        | 74 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/osc-lib/default.nix
+ .../python-modules/neutronclient/default.nix  | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +-------
+ 2 files changed, 70 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/neutronclient/default.nix
 
-diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
+diff --git a/pkgs/development/python-modules/neutronclient/default.nix b/pkgs/development/python-modules/neutronclient/default.nix
 new file mode 100644
-index 000000000000..6953485c8eba
+index 000000000000..3c3d3028ccc9
 --- /dev/null
-+++ b/pkgs/development/python-modules/osc-lib/default.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/development/python-modules/neutronclient/default.nix
+@@ -0,0 +1,69 @@
 +{ lib, fetchPypi, buildPythonPackage
 +# buildInputs
-+, stevedore
++, Babel
 +, six
 +, simplejson
-+, pbr
-+, oslo-utils
-+, oslo-i18n
-+, os-client-config
++, requests
++, keystoneclient
 +, keystoneauth1
++, os-client-config
++, oslo-utils
++, oslo-serialization
++, oslo-i18n
++, osc-lib
++, netaddr
++, iso8601
++, debtcollector
 +, cliff
-+, Babel
++, pbr
 +# checkInputs
-+, coverage
-+, fixtures
-+, mock
++, tempest-lib
++, mox3
 +, oslotest
 +, requests-mock
-+, sphinx
-+, os-testr
-+, testrepository
-+, testtools
 +, osprofiler
-+, bandit
-+, openstackdocstheme
-+, reno
 +}:
 +
-+# osc-lib = callPackage ../development/python-modules/osc-lib {};
 +buildPythonPackage rec {
-+  pname = "osc-lib";
-+  version = "1.7.0";
++  pname = "python-neutronclient";
++  version = "6.6.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0y7c26fh48wyrjxhiz3qwkax97mr36h7y9inv39zhy2l7vqp5vkx";
++    sha256 = "02pnd6k847wfm6y6hx6ync46xx6ay5c55775jrjvnfhkbn8yvkam";
 +  };
 +
 +  propagatedBuildInputs = [
-+    stevedore
++    Babel
 +    six
 +    simplejson
-+    pbr
-+    oslo-utils
-+    oslo-i18n
-+    os-client-config
++    requests
++    keystoneclient
 +    keystoneauth1
++    os-client-config
++    oslo-utils
++    oslo-serialization
++    oslo-i18n
++    osc-lib
++    netaddr
++    iso8601
++    debtcollector
 +    cliff
-+    Babel
++    pbr
 +  ];
 +
 +  checkInputs = [
-+    coverage
-+    fixtures
-+    mock
++    tempest-lib
++    mox3
 +    oslotest
 +    requests-mock
-+    sphinx
-+    os-testr
-+    testrepository
-+    testtools
 +    osprofiler
-+    bandit
-+    openstackdocstheme
-+    reno
 +  ];
 +
 +  meta = with lib; {
-+    description = "OpenStackClient Library";
-+    homepage = "http://docs.openstack.org/developer/osc-lib";
++    description = "CLI and Client Library for OpenStack Networking";
++    homepage = "https://docs.openstack.org/python-neutronclient/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [  ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7155e48dbf18..79aab41e7815 100644
+index 79aab41e7815..3cb320f6cde6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12890,6 +12890,7 @@ in {
+@@ -12835,34 +12835,7 @@ in {
      };
    };
  
-+  osc-lib = callPackage ../development/python-modules/osc-lib {};
+-  neutronclient = buildPythonPackage rec {
+-    name = "neutronclient-${version}";
+-    version = "3.1.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/python-neutronclient/python-neutronclient-${version}.tar.gz";
+-      sha256 = "0g96x5b8lz407in70j6v7jbj613y6sd61b21j1y03x06b2rk5i02";
+-    };
+-
+-    propagatedBuildInputs = with self; [
+-      pbr six simplejson keystoneclient requests oslo-utils oslo-serialization
+-      oslo-i18n netaddr iso8601 cliff argparse
+-    ];
+-    buildInputs = with self; [
+-      tempest-lib mox3 oslotest requests-mock
+-    ];
+-
+-    patchPhase = ''
+-      sed -i 's@python@${python.interpreter}@' .testr.conf
+-      # test fails on py3k
+-      ${if isPy3k then "substituteInPlace neutronclient/tests/unit/test_cli20_port.py --replace 'test_list_ports_with_fixed_ips_in_csv' 'noop'" else ""}
+-    '';
+-
+-    meta = with stdenv.lib; {
+-      description = "Python bindings to the Neutron API";
+-      homepage = "http://www.openstack.org/";
+-    };
+-  };
++  neutronclient = callPackage ../development/python-modules/neutronclient {};
  
-   oslo-db = buildPythonPackage rec {
-     name = "oslo.db-${version}";
+   cliff = callPackage ../development/python-modules/cliff {};
+ 
