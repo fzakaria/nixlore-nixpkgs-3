@@ -1,36 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.2.3 -> 3.2.4
-Date: Tue, 12 Dec 2017 13:24:19 +0000
-Message-ID: <32598.patch.ac27bb3b80f8@nixpkgs.nixlore.dev>
-In-Reply-To: <32598@nixpkgs.nixlore.dev>
-References: <32598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libva: 1.7.3 -> 2.0.0
+Date: Tue, 12 Dec 2017 13:34:50 +0000
+Message-ID: <32599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32598/commits/ac27bb3b80f89193def0b4c92b41d77c7f4cee70
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 7b6be5ec39e8..c92507b4167d 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -25,11 +25,11 @@ in stdenv.mkDerivation rec {
- 
-   name = "postfix-${version}";
- 
--  version = "3.2.3";
-+  version = "3.2.4";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
--    sha256 = "1gs025smgynrlsg44cypjam99ds92mc9q46l5085d9sy0xfrf2sv";
-+    sha256 = "1xn782bvzbrdwkz04smkq8ns89wbnqz11vnmz0m7jr545amfnmgc";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+The ```vaapi-intel``` driver is released in accordance with ```libva``` releases, so this PR sets up the dependency.
+
+Additionally, the tools previously part of ```libva``` are now a separate ```libva-utils```.
+
+This triggers a lot of rebuilding so I haven't tried it out here yet.
+
+Cc: @garbas
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32599
+base-commit: 4d71ad1bc2b5c9e5f764aa8ba15e647a398a95d4
