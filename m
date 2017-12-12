@@ -1,42 +1,36 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/39] [WIP] oslo-config: 4.13.2 -> 5.1.0
-Date: Tue, 12 Dec 2017 15:17:41 +0000
-Message-ID: <32602@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/39] reno: 2.3.2 -> 2.6.0
+Date: Tue, 12 Dec 2017 15:17:42 +0000
+Message-ID: <32602.patch.86a08d66a920@nixpkgs.nixlore.dev>
+In-Reply-To: <32602@nixpkgs.nixlore.dev>
+References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/86a08d66a9209548f2908004ed63f1ccb9380e4a
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump oslo-config to 5.1.0 and enable tests 💯 
-
-For enabling tests i had to bump:
-* reno: 2.3.2 -> 2.6.0 
-* bandit: 0.16.0 -> 1.4.0
-* openstackdocstheme: init at 1.17.0
-* pyasn1-modules: 0.1.5 -> 0.2.1 
-* ldappool: 1.0 -> 2.1.0 
-* pythonPackages.ldap: 2.4.45 -> 3.0.0b2
-
-Waiting for @GrahamcOfBorg :3
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [NA] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/reno/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32602
-base-commit: 0be3f2cdd8fdad523e756b6899b0119fa43277af
+diff --git a/pkgs/development/tools/reno/default.nix b/pkgs/development/tools/reno/default.nix
+index 35aab138292d..4a162750e682 100644
+--- a/pkgs/development/tools/reno/default.nix
++++ b/pkgs/development/tools/reno/default.nix
+@@ -2,11 +2,11 @@
+ 
+ with pythonPackages; buildPythonApplication rec {
+   name = "reno-${version}";
+-  version = "2.3.2";
++  version = "2.6.0";
+ 
+   src = fetchurl {
+     url = "mirror://pypi/r/reno/${name}.tar.gz";
+-    sha256 = "018vl9fj706jjf07xdx8q6761s53mrihjn69yjq09gp0vmp1g7i4";
++    sha256 = "0cq6msiqx4g8azlwk8v6n0vvbngbqvjzskrq36dqkvcvaxaqc3py";
+   };
+ 
+   # Don't know how to make tests pass
