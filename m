@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 0.6.8 -> 1.3.0
-Date: Tue, 12 Dec 2017 18:46:23 +0000
-Message-ID: <32442.c351149557@nixpkgs.nixlore.dev>
-In-Reply-To: <32442@nixpkgs.nixlore.dev>
-References: <32442@nixpkgs.nixlore.dev>
+Subject: Re: Bumblebee not working with Steam?
+Date: Tue, 12 Dec 2017 18:46:26 +0000
+Message-ID: <32550.c351149577@nixpkgs.nixlore.dev>
+In-Reply-To: <32550@nixpkgs.nixlore.dev>
+References: <32550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32442#issuecomment-351149557
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32550#issuecomment-351149577
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is ready for merge I think ;)
+Are you launching all of Steam with primusrun/optirun or altering the command on a per-game basis?
