@@ -1,135 +1,136 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/39] neutronclient: 3.1.0 -> 6.6.0
-Date: Tue, 12 Dec 2017 15:18:18 +0000
-Message-ID: <32602.patch.d73a9bf26fa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/39] castellan: 0.2.1 -> 0.16.0
+Date: Tue, 12 Dec 2017 15:18:19 +0000
+Message-ID: <32602.patch.85e0fadec7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/d73a9bf26fa427f378c7f6ba1ac475a673ec0f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/85e0fadec7ceb3e571f4918179ff243d7dc0c4ba
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/neutronclient/default.nix  | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 29 +-------
- 2 files changed, 70 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/neutronclient/default.nix
+ .../python-modules/castellan/default.nix      | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +-------
+ 2 files changed, 72 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/castellan/default.nix
 
-diff --git a/pkgs/development/python-modules/neutronclient/default.nix b/pkgs/development/python-modules/neutronclient/default.nix
+diff --git a/pkgs/development/python-modules/castellan/default.nix b/pkgs/development/python-modules/castellan/default.nix
 new file mode 100644
-index 000000000000..3c3d3028ccc9
+index 000000000000..f4b2d9018506
 --- /dev/null
-+++ b/pkgs/development/python-modules/neutronclient/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/castellan/default.nix
+@@ -0,0 +1,71 @@
 +{ lib, fetchPypi, buildPythonPackage
 +# buildInputs
-+, Babel
-+, six
-+, simplejson
-+, requests
-+, keystoneclient
 +, keystoneauth1
-+, os-client-config
++, stevedore
 +, oslo-utils
-+, oslo-serialization
++, oslo-log
 +, oslo-i18n
-+, osc-lib
-+, netaddr
-+, iso8601
-+, debtcollector
-+, cliff
++, oslo-context
++, oslo-config
++, barbicanclient
++, cryptography
++, Babel
 +, pbr
 +# checkInputs
-+, tempest-lib
-+, mox3
++, coverage
++, subunit
++, sphinx
++, openstackdocstheme
 +, oslotest
-+, requests-mock
-+, osprofiler
++, testrepository
++, testscenarios
++, testtools
++, bandit
++, reno
++# , pifpaf
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-neutronclient";
-+  version = "6.6.0";
++  pname = "castellan";
++  version = "0.16.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "02pnd6k847wfm6y6hx6ync46xx6ay5c55775jrjvnfhkbn8yvkam";
++    sha256 = "08xa2k85jv77pnfgr0islhasd4bscivm8bdxi1gr81qxw35qyqmf";
 +  };
 +
 +  propagatedBuildInputs = [
-+    Babel
-+    six
-+    simplejson
-+    requests
-+    keystoneclient
 +    keystoneauth1
-+    os-client-config
++    stevedore
 +    oslo-utils
-+    oslo-serialization
++    oslo-log
 +    oslo-i18n
-+    osc-lib
-+    netaddr
-+    iso8601
-+    debtcollector
-+    cliff
++    oslo-context
++    oslo-config
++    barbicanclient
++    cryptography
++    Babel
 +    pbr
 +  ];
 +
 +  checkInputs = [
-+    tempest-lib
-+    mox3
++    coverage
++    subunit
++    sphinx
++    openstackdocstheme
 +    oslotest
-+    requests-mock
-+    osprofiler
++    testrepository
++    testscenarios
++    testtools
++    bandit
++    reno
++    # pifpaf
 +  ];
 +
 +  meta = with lib; {
-+    description = "CLI and Client Library for OpenStack Networking";
-+    homepage = "https://docs.openstack.org/python-neutronclient/latest/";
++    description = "Generic Key Manager interface for OpenStack";
++    homepage = "https://docs.openstack.org/castellan/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [  ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79aab41e7815..3cb320f6cde6 100644
+index 3cb320f6cde6..a0438416d6d8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12835,34 +12835,7 @@ in {
-     };
-   };
+@@ -13102,33 +13102,7 @@ in {
+   python-swiftclient = callPackage ../development/python-modules/python-swiftclient { };
  
--  neutronclient = buildPythonPackage rec {
--    name = "neutronclient-${version}";
--    version = "3.1.0";
+ 
+-  castellan = buildPythonPackage rec {
+-    name = "castellan-${version}";
+-    version = "0.2.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-neutronclient/python-neutronclient-${version}.tar.gz";
--      sha256 = "0g96x5b8lz407in70j6v7jbj613y6sd61b21j1y03x06b2rk5i02";
+-      url = "mirror://pypi/c/castellan/${name}.tar.gz";
+-      sha256 = "1im9b4qzq4yhn17jjc8927b3hn06h404vsx8chddw2jfp0v4ryfj";
 -    };
 -
 -    propagatedBuildInputs = with self; [
--      pbr six simplejson keystoneclient requests oslo-utils oslo-serialization
--      oslo-i18n netaddr iso8601 cliff argparse
+-      pbr Babel cryptography oslo-config oslo-context oslo-log oslo-policy
+-      oslo-serialization oslo-utils
 -    ];
 -    buildInputs = with self; [
--      tempest-lib mox3 oslotest requests-mock
+-      subunit barbicanclient oslosphinx oslotest testrepository testtools
+-      testscenarios
 -    ];
 -
--    patchPhase = ''
--      sed -i 's@python@${python.interpreter}@' .testr.conf
--      # test fails on py3k
--      ${if isPy3k then "substituteInPlace neutronclient/tests/unit/test_cli20_port.py --replace 'test_list_ports_with_fixed_ips_in_csv' 'noop'" else ""}
+-    preCheck = ''
+-      # uses /etc/castellan/castellan-functional.conf
+-      rm castellan/tests/functional/key_manager/test_barbican_key_manager.py
 -    '';
 -
 -    meta = with stdenv.lib; {
--      description = "Python bindings to the Neutron API";
--      homepage = "http://www.openstack.org/";
+-      homepage = "https://github.com/yahoo/Zake";
 -    };
 -  };
-+  neutronclient = callPackage ../development/python-modules/neutronclient {};
++  castellan = callPackage ../development/python-modules/castellan {};
  
-   cliff = callPackage ../development/python-modules/cliff {};
- 
+   zake = buildPythonPackage rec {
+     name = "zake-${version}";
