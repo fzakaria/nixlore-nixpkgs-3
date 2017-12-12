@@ -1,17 +1,25 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: enable webrender
-Date: Tue, 12 Dec 2017 10:31:50 +0000
-Message-ID: <32515.c351011187@nixpkgs.nixlore.dev>
-In-Reply-To: <32515@nixpkgs.nixlore.dev>
-References: <32515@nixpkgs.nixlore.dev>
+Subject: Re: Possible to exclude some package from environment.systemPackages?
+Date: Tue, 12 Dec 2017 10:44:21 +0000
+Message-ID: <32405.c351014212@nixpkgs.nixlore.dev>
+In-Reply-To: <32405@nixpkgs.nixlore.dev>
+References: <32405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32515#issuecomment-351011187
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-351014212
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir WebRender works just fine for me.  You need to enable both the `layers.acceleration.force-enabled` and `gfx.webrender.enabled` options though.
+> The problem is here is that there is no way that I know of to self-reference a module option without triggering infinite recursion. If you know, do tell me!
 
-![2017-12-12-112829_2280x1920_scrot](https://user-images.githubusercontent.com/313929/33879851-f4de3c7a-df2f-11e7-9728-79efca3d4e59.png)
+It doesn't seem possible without changing either they way Nix works or the sources in nixpkgs.
+@Infinisil noted that the `apply` argument of `mkOption` can be used to implement this filter but still one need to change the expression in nixpkgs.
+
+> Another use case: services.xserver.desktopManager.xfce is rather bloated
+
+In this case one or more options could be implemented to control the set of packages.
+Actually there are a few already.
+
+I'm afraid there is no other way to go beside tracking where the package came from and disabling it if possible.
