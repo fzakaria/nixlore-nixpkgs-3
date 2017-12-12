@@ -1,39 +1,81 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libva: 1.7.3 -> 2.0.0
-Date: Tue, 12 Dec 2017 13:34:50 +0000
-Message-ID: <32599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libva: 1.7.3 -> 2.0.0
+Date: Tue, 12 Dec 2017 13:34:51 +0000
+Message-ID: <32599.patch.07fc1b9bdc51@nixpkgs.nixlore.dev>
+In-Reply-To: <32599@nixpkgs.nixlore.dev>
+References: <32599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599/commits/07fc1b9bdc51c7bf01639b15db17d4ac0173589e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The ```vaapi-intel``` driver is released in accordance with ```libva``` releases, so this PR sets up the dependency.
-
-Additionally, the tools previously part of ```libva``` are now a separate ```libva-utils```.
-
-This triggers a lot of rebuilding so I haven't tried it out here yet.
-
-Cc: @garbas
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libva/default.nix | 37 ++++++++++++--------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32599
-base-commit: 4d71ad1bc2b5c9e5f764aa8ba15e647a398a95d4
+diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+index 031ac781651c..dca548a6f9d0 100644
+--- a/pkgs/development/libraries/libva/default.nix
++++ b/pkgs/development/libraries/libva/default.nix
+@@ -1,36 +1,43 @@
+-{ stdenv, lib, fetchurl, libX11, pkgconfig, libXext, libdrm, libXfixes, wayland, libffi
++{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig
++, libXext, libdrm, libXfixes, wayland, libffi, libX11
+ , mesa_noglu
+ , minimal ? true, libva
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libva-${version}";
+-  version = "1.7.3";
+-
+-  src = fetchurl {
+-    url = "http://www.freedesktop.org/software/vaapi/releases/libva/${name}.tar.bz2";
+-    sha256 = "1ndrf136rlw03xag7j1xpmf9015d1h0dpnv6v587jnh6k2a17g12";
++  name = "libva-${lib.optionalString (!minimal) "full-"}${version}";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner  = "01org";
++    repo   = "libva";
++    rev    = version;
++    sha256 = "1x8rlmv5wfqjz3j87byrxb4d9vp5b4lrrin2fx254nwl3aqy15hy";
+   };
+ 
+-  outputs = [ "bin" "dev" "out" ];
++  outputs = [ "dev" "out" ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
+   buildInputs = [ libdrm ]
+     ++ lib.optionals (!minimal) [ libva libX11 libXext libXfixes wayland libffi mesa_noglu ];
+   # TODO: share libs between minimal and !minimal - perhaps just symlink them
+ 
+-  configureFlags =
+-    [ "--with-drivers-path=${mesa_noglu.driverLink}/lib/dri" ] ++
+-    lib.optionals (!minimal) [ "--enable-glx" ];
++  enableParallelBuilding = true;
++
++  configureFlags = [
++    "--with-drivers-path=${mesa_noglu.driverLink}/lib/dri"
++  ] ++ lib.optionals (!minimal) [ "--enable-glx" ];
+ 
+-  installFlags = [ "dummy_drv_video_ladir=$(out)/lib/dri" ];
++  installFlags = [
++    "dummy_drv_video_ladir=$(out)/lib/dri"
++  ];
+ 
+   meta = with stdenv.lib; {
++    description = "VAAPI library: Video Acceleration API";
+     homepage = http://www.freedesktop.org/wiki/Software/vaapi;
+     license = licenses.mit;
+-    description = "VAAPI library: Video Acceleration API";
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ garbas ];
++    platforms = platforms.unix;
+   };
+ }
