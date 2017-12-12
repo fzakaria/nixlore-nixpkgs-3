@@ -1,125 +1,100 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/39] futurist: 0.7.0 -> 1.5.0
-Date: Tue, 12 Dec 2017 15:18:13 +0000
-Message-ID: <32602.patch.08537ac16cf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/39] kombu: 4.0.2 -> 4.1.0
+Date: Tue, 12 Dec 2017 15:18:14 +0000
+Message-ID: <32602.patch.eeb465b49ced@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/08537ac16cf3612bbdca97651facdc41edadac9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/eeb465b49ced6fd6fec3eb8e33e641172161910c
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/futurist/default.nix       | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +------
- 2 files changed, 65 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/futurist/default.nix
+ .../python-modules/kombu/default.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +--------------
+ 2 files changed, 36 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/kombu/default.nix
 
-diff --git a/pkgs/development/python-modules/futurist/default.nix b/pkgs/development/python-modules/futurist/default.nix
+diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
 new file mode 100644
-index 000000000000..e9e16f5745c8
+index 000000000000..1bc43065532c
 --- /dev/null
-+++ b/pkgs/development/python-modules/futurist/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/kombu/default.nix
+@@ -0,0 +1,35 @@
 +{ lib, fetchPypi, buildPythonPackage
 +# buildInputs
-+, futures
-+, prettytable
-+, contextlib2
-+, monotonic
-+, six
-+, pbr
++, amqp
 +# checkInputs
-+, eventlet
-+, doc8
-+, coverage
-+, subunit
-+, sphinx
-+, openstackdocstheme
-+, oslotest
-+, testrepository
-+, testscenarios
-+, testtools
-+, reno
++, pytz
++, pytest
++, case
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "futurist";
-+  version = "1.5.0";
++  pname = "kombu";
++  version = "4.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0i2y1acvh2hvwkkqqh9kwhh2z3c2sgxi839jx31y9ipmccm5f0zq";
++    sha256 = "1jvkaaflz174fwnjf5x2s46k3jak0vrdxhnif72cw7xzkpfxjja2";
 +  };
 +
 +  propagatedBuildInputs = [
-+    futures
-+    prettytable
-+    contextlib2
-+    monotonic
-+    six
-+    pbr
++    amqp
 +  ];
 +
-+  # eventlet: socket.getprotobyname('tcp')
-+  doCheck = false;
-+
 +  checkInputs = [
-+    eventlet
-+    doc8
-+    coverage
-+    subunit
-+    sphinx
-+    openstackdocstheme
-+    oslotest
-+    testrepository
-+    testscenarios
-+    testtools
-+    reno
++    pytz
++    pytest
++    case
 +  ];
 +
 +  meta = with lib; {
-+    description = "Useful additions to futures, from the future";
-+    homepage = "https://docs.openstack.org/futurist/latest/";
-+    license = licenses.asl20;
++    description = "Messaging library for Python.";
++    homepage = "https://kombu.readthedocs.io";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [  ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81e7801712e9..4cd446cddc59 100644
+index 4cd446cddc59..8f23c29b6470 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12840,29 +12840,7 @@ in {
-    cachetools_1 = callPackage ../development/python-modules/cachetools/1.nix {};
-    cachetools = callPackage ../development/python-modules/cachetools {};
+@@ -10127,33 +10127,7 @@ in {
+     };
+   };
  
--   futurist = buildPythonPackage rec {
--     name = "futurist-${version}";
--     version = "0.7.0";
+-  kombu = buildPythonPackage rec {
+-    name = "kombu-${version}";
+-    version = "4.0.2";
 -
--     src = pkgs.fetchurl {
--       url = "mirror://pypi/f/futurist/${name}.tar.gz";
--       sha256 = "0wf0k9xf5xzmi79418xq8zxwr7w7a4g4alv3dds9afb2l8bh9crg";
--     };
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/k/kombu/${name}.tar.gz";
+-      sha256 = "18hiricdnbnlz6hx3hbaa4dni6npv8rbid4dhf7k02k16qm6zz6h";
+-    };
 -
--     patchPhase = ''
--       sed -i "s/test_gather_stats/noop/" futurist/tests/test_executors.py
--     '';
+-    # Backport fix for python-3.6 from master (see issue https://github.com/celery/kombu/issues/675)
+-    # TODO remove at next update
+-    patches = [ (pkgs.fetchpatch {
+-      url = "https://github.com/celery/kombu/commit/dc3fceff59d79ceac3f8f11a5d697beabb4b7a7f.patch";
+-      sha256 = "0s6gsihzjvmpffc7xrrcijw00r56yb74jg0sbjgng2v1324z1da9";
+-      name = "don-t-modify-dict-size-while-iterating-over-it";
+-    }) ];
 -
--     propagatedBuildInputs = with self; [
--       contextlib2 pbr six monotonic futures eventlet
--     ];
--     buildInputs = with self; [
--       testtools testscenarios testrepository oslotest subunit
--     ];
+-    buildInputs = with self; [ pytest case pytz ];
 -
--     # breaks in sandboxing
--     doCheck = false;
--   };
-+  futurist = callPackage ../development/python-modules/futurist {};
+-    propagatedBuildInputs = with self; [ amqp ];
+-
+-    meta = {
+-      description = "Messaging library for Python";
+-      homepage    = "http://github.com/celery/kombu";
+-      license     = licenses.bsd3;
+-    };
+-  };
++  kombu = callPackage ../development/python-modules/kombu {};
  
-   oslo-messaging = callPackage ../development/python-modules/oslo-messaging {};
- 
+   konfig = buildPythonPackage rec {
+     name = "konfig-${version}";
