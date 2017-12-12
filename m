@@ -1,100 +1,90 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/39] oslo-reports: 0.6.0 -> 1.25.0
-Date: Tue, 12 Dec 2017 15:17:54 +0000
-Message-ID: <32602.patch.e773d7f3f628@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/39] eventlet: move to development/python-packages
+Date: Tue, 12 Dec 2017 15:17:55 +0000
+Message-ID: <32602.patch.729ff0e1088f@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/e773d7f3f6287eca835e6b6c48f58c7383380bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/729ff0e1088f7adf271d6def96c03e186e8f3c66
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-reports/default.nix   | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +---------
- 2 files changed, 43 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/oslo-reports/default.nix
+ .../python-modules/eventlet/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-------------
+ 2 files changed, 31 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/eventlet/default.nix
 
-diff --git a/pkgs/development/python-modules/oslo-reports/default.nix b/pkgs/development/python-modules/oslo-reports/default.nix
+diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
 new file mode 100644
-index 000000000000..b1e6dec39c0f
+index 000000000000..e85f1f70232d
 --- /dev/null
-+++ b/pkgs/development/python-modules/oslo-reports/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -0,0 +1,30 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, python
-+, pbr, six
-+, oslo-i18n
-+, oslo-utils
-+, oslo-config
-+, oslo-context
-+, stevedore
-+, Babel
++, isPyPy
 +, coverage
-+, testtools
-+, oslosphinx
-+, oslotest
-+, oslo-serialization
-+, psutil, jinja2
-+, greenlet, eventlet
++, greenlet, enum-compat
++, nose, httplib2, pyopenssl, pyzmq
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "oslo.reports";
-+  version = "1.25.0";
++  pname = "eventlet";
++  version = "0.20.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1q7v9r5yz2lvpp18dv3j629bkv7a8fg17arblap1ny62s548j47b";
++    sha256 = "15bq5ybbigxnp5xwkps53zyhlg15lmcnq3ny2dppj0r0bylcs5rf";
 +  };
 +
-+  propagatedBuildInputs = [ oslo-i18n oslo-utils oslo-serialization six psutil Babel jinja2 pbr ];
-+  checkInputs = [ coverage greenlet eventlet oslosphinx oslotest oslo-config ];
++  # Too many transient errors
++  doCheck = false;
++  checkInputs = [ coverage nose httplib2 pyopenssl pyzmq ];
 +
-+  postPatch = ''
-+    sed -i 's@python@${python.interpreter}@' .testr.conf
-+    '';
++  propagatedBuildInputs = [ enum-compat ] ++ lib.optional (!isPyPy) greenlet ;
 +
 +  meta = with lib; {
-+    description = "generate Guru Meditation Reports for debugging the current state of OpenStack processes";
-+    homepage = "http://wiki.openstack.org/wiki/Oslo#oslo.reports";
++    homepage = https://pypi.python.org/pypi/eventlet/;
++    description = "A concurrent networking library for Python";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ makefu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d0dd9d695bd..1749b29cc6be 100644
+index 1749b29cc6be..ec895fd538c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12951,26 +12951,7 @@ in {
-    };
+@@ -8255,28 +8255,7 @@ in {
+     };
    };
  
--  oslo-reports = buildPythonPackage rec {
--    name = "oslo.reports-${version}";
--    version = "0.6.0";
+-  eventlet = buildPythonPackage rec {
+-    pname = "eventlet";
+-    version = "0.20.0";
+-    name = "${pname}-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/o/oslo.reports/${name}.tar.gz";
--      sha256 = "0j27mbsa5y1fn9lxn98xs7p9vipcig47srm5sgbgma0ilv125b65";
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "15bq5ybbigxnp5xwkps53zyhlg15lmcnq3ny2dppj0r0bylcs5rf";
 -    };
 -
--    propagatedBuildInputs = with self; [
--      oslo-i18n oslo-utils oslo-serialization six psutil_1 Babel jinja2 pbr psutil_1
--    ];
--    buildInputs = with self; [
--      coverage greenlet eventlet oslosphinx oslotest
--    ];
+-    buildInputs = with self; [ nose httplib2 pyopenssl  ];
 -
--    patchPhase = ''
--      sed -i 's@python@${python.interpreter}@' .testr.conf
--    '';
+-    doCheck = false;  # too much transient errors to bother
+-
+-    propagatedBuildInputs = optionals (!isPyPy) [ self.greenlet ] ++
+-      (with self; [ enum-compat ]) ;
+-
+-    meta = {
+-      homepage = https://pypi.python.org/pypi/eventlet/;
+-      description = "A concurrent networking library for Python";
+-    };
 -  };
-+  oslo-reports = callPackage ../development/python-modules/oslo-reports { };
++  eventlet = callPackage ../development/python-modules/eventlet { };
  
-   cinderclient = buildPythonPackage rec {
-     name = "cinderclient-${version}";
+   exifread = buildPythonPackage rec {
+     name = "ExifRead-2.1.2";
