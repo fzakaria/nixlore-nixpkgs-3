@@ -1,34 +1,49 @@
-From: "fmthoma" <fmthoma@users.noreply.github.com>
+From: "Franz Thoma" <f.m.thoma@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.at-spi2-core: Set environment variable `NO_AT_BRIDGE=1` if disabled
-Date: Tue, 12 Dec 2017 11:48:12 +0000
-Message-ID: <32592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.at-spi2-core: Set environment variable `NO_AT_BRIDGE=1` if disabled
+Date: Tue, 12 Dec 2017 11:48:13 +0000
+Message-ID: <32592.patch.a42e9c3aa0c3@nixpkgs.nixlore.dev>
+In-Reply-To: <32592@nixpkgs.nixlore.dev>
+References: <32592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32592/commits/a42e9c3aa0c3e1f916816c6a90ff4fb238624180
 X-GitHub-Login: fmthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested by @jtojnar and @abbradar in #16327.
-
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/issues/16327#issuecomment-315729994
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+As suggested in #16327 (https://github.com/NixOS/nixpkgs/issues/16327#issuecomment-315729994).
 ---
+ .../services/desktops/gnome3/at-spi2-core.nix | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32592
-base-commit: de3105883a86f05ed5c3b15b2375f3a11d11dab2
+diff --git a/nixos/modules/services/desktops/gnome3/at-spi2-core.nix b/nixos/modules/services/desktops/gnome3/at-spi2-core.nix
+index 55ed2d9ee21b..9e382241348b 100644
+--- a/nixos/modules/services/desktops/gnome3/at-spi2-core.nix
++++ b/nixos/modules/services/desktops/gnome3/at-spi2-core.nix
+@@ -28,14 +28,15 @@ with lib;
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.gnome3.at-spi2-core.enable {
+-
+-    environment.systemPackages = [ pkgs.at_spi2_core ];
+-
+-    services.dbus.packages = [ pkgs.at_spi2_core ];
+-
+-    systemd.packages = [ pkgs.at_spi2_core ];
+-
+-  };
+-
++  config = mkMerge [
++    (mkIf config.services.gnome3.at-spi2-core.enable {
++      environment.systemPackages = [ pkgs.at_spi2_core ];
++      services.dbus.packages = [ pkgs.at_spi2_core ];
++      systemd.packages = [ pkgs.at_spi2_core ];
++    })
++
++    (mkIf (!config.services.gnome3.at-spi2-core.enable) {
++      environment.variables.NO_AT_BRIDGE = "1";
++    })
++  ];
+ }
