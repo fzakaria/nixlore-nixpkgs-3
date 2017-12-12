@@ -1,28 +1,18 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
-Date: Tue, 12 Dec 2017 09:51:56 +0000
-Message-ID: <32552.c351000666@nixpkgs.nixlore.dev>
-In-Reply-To: <32552@nixpkgs.nixlore.dev>
-References: <32552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: enable webrender
+Date: Tue, 12 Dec 2017 09:57:16 +0000
+Message-ID: <32515.c351002153@nixpkgs.nixlore.dev>
+In-Reply-To: <32515@nixpkgs.nixlore.dev>
+References: <32515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#issuecomment-351000666
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32515#issuecomment-351002153
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. It's just that `set -u` requires updating other generated code too. For example, here is a `help2man` wrapper:
-```
-#! /nix/store/zqai548xp3bvx3xmf5fwzvzwl5hahbpc-bash-4.4-p12/bin/bash -eu
-declare -a extraFlagsArray=()
-export PERL5LIB='/nix/store/m27n9axhax012ibw5xfas6x06j3b4r6w-perl-LocaleGettext-1.05/lib/perl5/site_perl'${PERL5LIB:+':'}$PERL5LIB
-set +u
-exec -a '$0' '/nix/store/nxkjvl83yychchgwkjgkfksgbwai7ynd-help2man-1.47.5/bin/.help2man-wrapped' "${extraFlagsArray[@]}" "$@"
-set -u
-```
-I have pushed the fixes. (But I'm still not sure that `set -u` is a good idea.)
+@gebner Have you had success with using webrender on NixOS? I just discovered https://bugzilla.mozilla.org/show_bug.cgi?id=594876#c103
 
-2. I have noticed that on parse errors the new wrapper enters an infinite loop (because e.g. with `makeWrapper bin wrap --prefix p v`, `shift 4` has no effect when there are 3 arguments remaining). Could you fix this?
-
-3. I remember there was an issue that requested support for makeWrapper not to check if the executable exists, but I can't find it now. It would be good to solve it here too (if it is found).
+This is what `about:support` shows with the newer firefox (and webrender enabled in preferences):
+![2017-12-12-105828_827x512_scrot](https://user-images.githubusercontent.com/638836/33878435-52dd9b52-df23-11e7-9bd0-1147602200ad.png)
