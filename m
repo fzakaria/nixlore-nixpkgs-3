@@ -1,67 +1,45 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS is unable to boot when a disk fails to mount
-Date: Tue, 12 Dec 2017 10:05:57 +0000
-Message-ID: <32588@nixpkgs.nixlore.dev>
+Subject: pythonPackages."check-manifest": How to wrap it properly?
+Date: Tue, 12 Dec 2017 10:28:51 +0000
+Message-ID: <32589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32588
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32589
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+A Python question.
 
-I have a RAID 1 using btrfs over 2 HDDs. It is configured in the `hardware-configuration.nix` that they get mounted at boot. But that fails...
-
+Package ``check-manifest`` relies on making shell call ``python setup.py sdist`` where python is the interpreter used to run check-manifest itself. With the current Nixpkgs Python setup, the dependencies of check-manifest are only set within the main process and do not propagate when it does shell call to Python.
+``` bash
+$ nix-build "<nixpkgs>" -A pythonPackages."check-manifest"
+/nix/store/dqcbigpnxc2arwvqsg0932c4zbmid2bz-python2.7-check-manifest
+$ result/bin/check-manifest
+['/nix/store/779afy6nqwpwav76r92djbk652f0d3g0-python-2.7.14/bin/python2.7', 'setup.py', 'sdist', '-d', '/tmp/check-manifest-UD8HKT-sdist'] failed (status 1):
+Traceback (most recent call last):
+  File "setup.py", line 2, in <module>
+    from setuptools import find_packages
+ImportError: No module named setuptools
 ```
-Dec 12 09:20:20 nas systemd[1]: Reached target Sound Card.
-Dec 12 09:21:48 nas systemd[1]: dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d89c08b5a7327.device: Job dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d8
-Dec 12 09:21:48 nas systemd[1]: Timed out waiting for device dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d89c08b5a7327.device.
-Dec 12 09:21:48 nas systemd[1]: Dependency failed for /data.
-Dec 12 09:21:48 nas systemd[1]: Dependency failed for Local File Systems.
-Dec 12 09:21:48 nas systemd[1]: local-fs.target: Job local-fs.target/start failed with result 'dependency'.
-Dec 12 09:21:48 nas systemd[1]: local-fs.target: Triggering OnFailure= dependencies.
-Dec 12 09:21:48 nas systemd[1]: data.mount: Job data.mount/start failed with result 'dependency'.
-Dec 12 09:21:48 nas systemd[1]: dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d89c08b5a7327.device: Job dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d8
-Dec 12 09:21:48 nas systemd[1]: Reached target Timers.
-Dec 12 09:21:48 nas systemd[1]: Reached target System Time Synchronized.
-Dec 12 09:21:48 nas systemd[1]: Starting Create Volatile Files and Directories...
-Dec 12 09:21:48 nas systemd[1]: Reached target Login Prompts.
-Dec 12 09:21:48 nas systemd[1]: Reached target All Network Interfaces (deprecated).
-Dec 12 09:21:48 nas systemd[1]: Reached target Network.
-Dec 12 09:21:48 nas systemd[1]: Reached target Network is Online.
-Dec 12 09:21:48 nas systemd[1]: Reached target User and Group Name Lookups.
-Dec 12 09:21:48 nas systemd[1]: Reached target Host and Network Name Lookups.
-Dec 12 09:21:48 nas systemd[1]: Reached target Sockets.
-Dec 12 09:21:48 nas systemd[1]: Started Emergency Shell.
+Obviously this does work in nix-shell where PYTHONPATH is patched to include all the dependencies (and it propagates in Python to shell calls by default):
 ```
-Workaround: Remove the mount from configuration and mount manually.
-
+$ nix-shell -p pythonPackages."check-manifest" --run "check-manifest"
+lists of files in version control and sdist match
 ```
-[root@nas:~]# time mount -L data /data
-
-real	0m10.212s
-user	0m0.003s
-sys	0m0.254s
+Is there better way than overriding the package to set PYTHONPATH?
+``` nix
+.overridePythonAttrs(old: {
+  postInstall = ''
+    for prog in $out/bin/*; do
+      wrapProgram $prog \
+        --prefix PYTHONPATH : "$PYTHONPATH" \
+        --prefix PATH : "$out/bin:$PATH"
+    done
+  '';
+});
 ```
-
-It's strange that systemd waits 1m 30s and can't mount ut while manual mounting takes 10 seconds!
-
-I had the same issue with bcachefs over 2 devices.
-
-### Steps to reproduce
-
-
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.66, NixOS, 17.09.2281.b4a0c011e81 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2281.b4a0c011e81"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32588
+GitHub: https://github.com/NixOS/nixpkgs/issues/32589
