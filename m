@@ -1,97 +1,68 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/39] bandit: 0.16.0 -> 1.4.0
-Date: Tue, 12 Dec 2017 15:17:43 +0000
-Message-ID: <32602.patch.75e792ceaf5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/39] openstackdocstheme: init at 1.17.0
+Date: Tue, 12 Dec 2017 15:17:44 +0000
+Message-ID: <32602.patch.d14a3419a5b1@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/75e792ceaf5e0ab5fbfc69b18eb6163dfacc1c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/d14a3419a5b1c47c736cf8f844006f75c7a0fc9c
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bandit/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +--------
- 2 files changed, 42 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/bandit/default.nix
+ .../openstackdocstheme/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstackdocstheme/default.nix
 
-diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
+diff --git a/pkgs/development/python-modules/openstackdocstheme/default.nix b/pkgs/development/python-modules/openstackdocstheme/default.nix
 new file mode 100644
-index 000000000000..d01f192375fd
+index 000000000000..2ea791c31ea3
 --- /dev/null
-+++ b/pkgs/development/python-modules/bandit/default.nix
-@@ -0,0 +1,41 @@
-+{ lib, buildPythonPackage, isPy33, isPyPy, fetchPypi, python
++++ b/pkgs/development/python-modules/openstackdocstheme/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchPypi, python
 +, pbr
-+, six
-+, pyyaml
-+, appdirs
-+, stevedore
-+, beautifulsoup4
-+, oslosphinx
-+, testtools
-+, testscenarios
-+, testrepository
-+, fixtures
-+, mock
-+, GitPython
-+, git
++, dulwich
++, sphinx
 +}:
 +buildPythonPackage rec {
-+  pname = "bandit";
-+  version = "1.4.0";
++  pname = "openstackdocstheme";
++  version = "1.17.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1m5bm42120zyazky4k0lp3d9r0jwhjmp6sb108xfr0vz952p15yb";
++    sha256 = "1jnj8yi1lq4piapy57q6y48qzld1r74lsqrbvn97l13ib43hs93g";
 +  };
 +
++  propagatedBuildInputs = [ pbr dulwich ];
++
++  checkInputs = [ sphinx ];
++
 +  preCheck = ''
-+    export PATH=$PATH:$out/bin
++    sed -i '/hacking/d' test-requirements.txt
 +  '';
 +
-+  propagatedBuildInputs = [ pbr six pyyaml appdirs stevedore GitPython git ];
-+  checkInputs = [ beautifulsoup4 oslosphinx testtools testscenarios
-+                              testrepository fixtures mock ];
-+  postPatch = ''
-+    sed -i 's@python@${python.interpreter}@' .testr.conf
-+  '';
++
 +  meta = with lib;{
-+    homepage = https://github.com/openstack/bandit;
-+    description = "Python AST-based static analyzer from OpenStack Security Group";
++    homepage = https://github.com/openstack/openstackdocstheme;
++    description = "Sphinx theme for RST-sourced documentation published to docs.openstack.org";
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3bacb8c45a41..672651fc0949 100644
+index 672651fc0949..0959ee7a5414 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12811,24 +12811,7 @@ in {
+@@ -13832,6 +13832,8 @@ in {
  
-   os-testr = callPackage ../development/python-modules/os-testr { };
+   oslo-config = callPackage ../development/python-modules/oslo-config { };
  
--  bandit = buildPythonPackage rec {
--    name = "bandit-${version}";
--    version = "0.16.1";
--    disabled = isPy33;
--    doCheck = !isPyPy; # a test fails
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/bandit/${name}.tar.gz";
--      sha256 = "0qd9kxknac5n5xfl5zjnlmk6jr94krkcx29zgyna8p9lyb828hsk";
--    };
--
--    propagatedBuildInputs = with self; [ pbr six pyyaml appdirs stevedore ];
--    buildInputs = with self; [ beautifulsoup4 oslosphinx testtools testscenarios
--                               testrepository fixtures mock ];
--    patchPhase = ''
--      sed -i 's@python@${python.interpreter}@' .testr.conf
--    '';
--  };
-+  bandit = callPackage ../development/python-modules/bandit { };
- 
-   oslo-serialization = buildPythonPackage rec {
-     pname = "oslo.serialization";
++  openstackdocstheme = callPackage ../development/python-modules/openstackdocstheme { };
++
+   oslotest = buildPythonPackage rec {
+     name = "oslotest-${version}";
+     version = "2.18.0";
