@@ -1,15 +1,31 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.2.3 -> 3.2.4
-Date: Tue, 12 Dec 2017 14:58:32 +0000
-Message-ID: <32598.merged.1513090712@nixpkgs.nixlore.dev>
-In-Reply-To: <32598@nixpkgs.nixlore.dev>
-References: <32598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jenkins: 2.93 -> 2.94
+Date: Tue, 12 Dec 2017 15:06:04 +0000
+Message-ID: <32601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32598
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32601
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bac63f216370530585d368f16025aac26fa7292.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32601
+base-commit: 2bac63f216370530585d368f16025aac26fa7292
