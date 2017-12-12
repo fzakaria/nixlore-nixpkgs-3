@@ -1,32 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.dateparser: 0.3.2-pre-2016-01-21 -> 0.6.0
-Date: Tue, 12 Dec 2017 12:36:54 +0000
-Message-ID: <32591.rc156353757@nixpkgs.nixlore.dev>
-In-Reply-To: <32591.patch.ba19c2d18e25@nixpkgs.nixlore.dev>
-References: <32591@nixpkgs.nixlore.dev> <32591.patch.ba19c2d18e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dovecot: 2.2.32 -> 2.2.33.2, dovecot_pigeonhole: 0.4.20 -> 0.4.21
+Date: Tue, 12 Dec 2017 12:51:31 +0000
+Message-ID: <32594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32591#discussion_r156353757
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32594
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, dateutil
-> +, umalqurra
-> +, pytz
-> +, tzlocal
-> +, regex
-> +, ruamel_yaml }:
-> +buildPythonPackage rec {
-> +  name = "dateparser-${version}";
+###### Motivation for this change
+See https://dovecot.org/list/dovecot-news/2017-October/000360.html, https://dovecot.org/list/dovecot-news/2017-October/000361.html and https://dovecot.org/list/dovecot-news/2017-October/000363.html.
 
-Just one more tiny change.
-```
-pname = "dateparser";
-version = "0.6.0";
-```
-and drop `name`.
+Tested on my own [nixos-mailserver](https://github.com/r-raymond/nixos-mailserver).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+ping @TealG @rickynils
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32594
+base-commit: 24b7408881752fc28fc19dd020c4b866ed2529c1
