@@ -1,30 +1,15 @@
-From: "Travis Whitaker" <pi.boy.travis@gmail.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel: bash needs to be in buildInputs
-Date: Tue, 12 Dec 2017 22:20:20 +0000
-Message-ID: <32616.patch.ee39ea4cea4c@nixpkgs.nixlore.dev>
-In-Reply-To: <32616@nixpkgs.nixlore.dev>
-References: <32616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.asar: init at 0.14.0
+Date: Tue, 12 Dec 2017 22:23:42 +0000
+Message-ID: <32615.c351215141@nixpkgs.nixlore.dev>
+In-Reply-To: <32615@nixpkgs.nixlore.dev>
+References: <32615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32616/commits/ee39ea4cea4c7707669fdc9cf8b21d77ad882fd4
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32615#issuecomment-351215141
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bazel/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 41861a6142e5..f3292213f1f4 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [
-+    bash
-     jdk
-   ];
- 
+I think asar might be useful to edit some defaults in electron apps, which I would like to do in the work I'm doing on #32401, to modify a hardcoded directory.
