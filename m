@@ -1,28 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.2.3 -> 3.2.4
-Date: Tue, 12 Dec 2017 13:43:27 +0000
-Message-ID: <32598.r82832732@nixpkgs.nixlore.dev>
-In-Reply-To: <32598@nixpkgs.nixlore.dev>
-References: <32598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 2.0.1 -> 2.1.0
+Date: Tue, 12 Dec 2017 13:47:10 +0000
+Message-ID: <32600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32598#pullrequestreview-82832732
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32600
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-stripping (with flags -S) in /nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/libexec  /nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/bin  /nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/sbin 
-patching script interpreter paths in /nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4
-/nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/libexec/postfix/.postfix-script-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/sxwh6a4v8xdlvg4jf3vl2jh9l5760hsc-bash-4.4-p12/bin/sh"
-/nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/libexec/postfix/postfix-tls-script: interpreter directive changed from "/bin/sh" to "/nix/store/sxwh6a4v8xdlvg4jf3vl2jh9l5760hsc-bash-4.4-p12/bin/sh"
-/nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/libexec/postfix/.post-install-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/sxwh6a4v8xdlvg4jf3vl2jh9l5760hsc-bash-4.4-p12/bin/sh"
-/nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/libexec/postfix/postfix-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/sxwh6a4v8xdlvg4jf3vl2jh9l5760hsc-bash-4.4-p12/bin/sh"
-/nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/libexec/postfix/postmulti-script: interpreter directive changed from " /bin/sh" to "/nix/store/sxwh6a4v8xdlvg4jf3vl2jh9l5760hsc-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-postfix-3.2.4.drv-0 in /nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4...
-moving /nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/sbin/* to /nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4/bin
-/nix/store/7q7c9cpqh2a38xczlzn17j1wkazrcasv-postfix-3.2.4
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32600
+base-commit: 97ab2f0d8bafec0239789f97b1662aa467c4323a
