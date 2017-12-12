@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revive multiple outputs for Haskell packages.
-Date: Tue, 12 Dec 2017 13:31:47 +0000
-Message-ID: <32112.c351051911@nixpkgs.nixlore.dev>
-In-Reply-To: <32112@nixpkgs.nixlore.dev>
-References: <32112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 2.0.1 -> 2.1.0
+Date: Tue, 12 Dec 2017 14:00:08 +0000
+Message-ID: <32346.c351059208@nixpkgs.nixlore.dev>
+In-Reply-To: <32346@nixpkgs.nixlore.dev>
+References: <32346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32112#issuecomment-351051911
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32346#issuecomment-351059208
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed! Only darwin left: https://github.com/NixOS/nixpkgs/issues/32082#issuecomment-350541007
+why were the `r2-docker` and `r2-indent` binaries dropped?
+... ah i see `Only symlink them because require access to the source directory.`
