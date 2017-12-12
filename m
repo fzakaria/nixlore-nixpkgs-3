@@ -1,32 +1,151 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] empathy: re-init
-Date: Tue, 12 Dec 2017 21:00:43 +0000
-Message-ID: <32614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome3.empathy: re-init at 3.12.14
+Date: Tue, 12 Dec 2017 21:00:44 +0000
+Message-ID: <32614.patch.779a0388fc52@nixpkgs.nixlore.dev>
+In-Reply-To: <32614@nixpkgs.nixlore.dev>
+References: <32614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32614/commits/779a0388fc5283332f1a72e93512cff0f06485c5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A release compatible with modern webkitgtk was released a while ago.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../desktops/gnome-3/core/empathy/default.nix | 62 +++++++------------
+ pkgs/desktops/gnome-3/core/empathy/src.nix    | 10 +++
+ pkgs/desktops/gnome-3/default.nix             |  5 +-
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 36 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/desktops/gnome-3/core/empathy/src.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32614
-base-commit: de3105883a86f05ed5c3b15b2375f3a11d11dab2
+diff --git a/pkgs/desktops/gnome-3/core/empathy/default.nix b/pkgs/desktops/gnome-3/core/empathy/default.nix
+index ea257ed69f0f..c6dd9115032a 100644
+--- a/pkgs/desktops/gnome-3/core/empathy/default.nix
++++ b/pkgs/desktops/gnome-3/core/empathy/default.nix
+@@ -4,55 +4,41 @@
+ , clutter_gtk, clutter-gst, gst_all_1, cogl, gnome_online_accounts
+ , gcr, libsecret, folks, libpulseaudio, telepathy_mission_control
+ , telepathy_logger, libnotify, clutter, libsoup, gnutls
+-, evolution_data_server
++, evolution_data_server, yelp_xsl
+ , libcanberra_gtk3, p11_kit, farstream, libtool, shared_mime_info
+-, bash, makeWrapper, itstool, libxml2, libxslt, icu, libgee  }:
++, bash, wrapGAppsHook, itstool, libxml2, libxslt, icu, libgee }:
+ 
+ # TODO: enable more features
+ 
+-let
+-  majorVersion = "3.12";
+-in
+ stdenv.mkDerivation rec {
+-  name = "empathy-${majorVersion}.11";
++  inherit (import ./src.nix fetchurl) name src;
+ 
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/empathy/${majorVersion}/${name}.tar.xz";
+-    sha256 = "11yl8msyf017197fm6h15yw159yjp9i08566l967yashbx7gzr6i";
+-  };
+-
+-  propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard
+-                            gnome_online_accounts shared_mime_info ];
+-  propagatedBuildInputs = [ folks telepathy_logger evolution_data_server
+-                            telepathy_mission_control ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ gtk3 glib webkitgtk intltool itstool
+-                  libxml2 libxslt icu file makeWrapper
+-                  telepathy_glib clutter_gtk clutter-gst cogl
+-                  gst_all_1.gstreamer gst_all_1.gst-plugins-base
+-                  gcr libsecret libpulseaudio gnome3.yelp_xsl gdk_pixbuf
+-                  libnotify clutter libsoup gnutls libgee p11_kit
+-                  libcanberra_gtk3 telepathy_farstream farstream
+-                  gnome3.defaultIconTheme gnome3.gsettings_desktop_schemas
+-                  file libtool librsvg ];
+-
+-  NIX_CFLAGS_COMPILE = [ "-I${dbus_glib.dev}/include/dbus-1.0"
+-                         "-I${dbus_libs.dev}/include/dbus-1.0"
+-                         "-I${dbus_libs.dev}/lib/dbus-1.0/include" ];
+-
+-  preFixup = ''
+-    for f in $out/bin/* $out/libexec/*; do
+-      wrapProgram $f \
+-        --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-        --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gnome3.gnome_themes_standard}/share:$out/share:$GSETTINGS_SCHEMAS_PATH"
+-    done
+-  '';
++  propagatedUserEnvPkgs = [
++    gnome_online_accounts shared_mime_info
++  ];
++  propagatedBuildInputs = [
++    folks telepathy_logger evolution_data_server telepathy_mission_control
++  ];
++  nativeBuildInputs = [
++    pkgconfig libtool intltool itstool file wrapGAppsHook
++    libxml2 libxslt yelp_xsl
++  ];
++  buildInputs = [
++    gtk3 glib webkitgtk icu
++    telepathy_glib clutter_gtk clutter-gst cogl
++    gst_all_1.gstreamer gst_all_1.gst-plugins-base
++    gcr libsecret libpulseaudio gdk_pixbuf
++    libnotify clutter libsoup gnutls libgee p11_kit
++    libcanberra_gtk3 telepathy_farstream farstream
++    gnome3.defaultIconTheme gnome3.gsettings_desktop_schemas
++    librsvg
++  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Apps/Empathy;
+     description = "Messaging program which supports text, voice, video chat, and file transfers over many different protocols";
+     maintainers = gnome3.maintainers;
+-    # TODO: license = [ licenses.gpl2 licenses.lgpl2 ];
++    license = [ licenses.gpl2 ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/desktops/gnome-3/core/empathy/src.nix b/pkgs/desktops/gnome-3/core/empathy/src.nix
+new file mode 100644
+index 000000000000..7e54ed38fd36
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/empathy/src.nix
+@@ -0,0 +1,10 @@
++# Autogenerated by maintainers/scripts/gnome.sh update
++
++fetchurl: {
++  name = "empathy-3.12.14";
++
++  src = fetchurl {
++    url = mirror://gnome/sources/empathy/3.12/empathy-3.12.14.tar.xz;
++    sha256 = "7d86942ce97edd10ade0e6ae6a210d35e4d627fe4d223377d71fd1840bc6e3a3";
++  };
++}
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index e0a4c2ed4e48..d60fddb589bb 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -74,10 +74,7 @@ let
+   dconf = callPackage ./core/dconf { };
+   dconf-editor = callPackage ./core/dconf-editor { };
+ 
+-  # empathy = callPackage ./core/empathy {
+-  #   webkitgtk = webkitgtk24x-gtk3;
+-  #   clutter-gst = pkgs.clutter-gst;
+-  # };
++  empathy = callPackage ./core/empathy { };
+ 
+   epiphany = callPackage ./core/epiphany { };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3badf72f003..904a678d4929 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14605,7 +14605,7 @@ with pkgs;
+   emacs25WithPackages = emacs25PackagesNg.emacsWithPackages;
+   emacsWithPackages = emacsPackagesNg.emacsWithPackages;
+ 
+-  # inherit (gnome3) empathy;
++  inherit (gnome3) empathy;
+ 
+   enhanced-ctorrent = callPackage ../applications/networking/enhanced-ctorrent { };
+ 
