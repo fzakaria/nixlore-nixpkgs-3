@@ -1,112 +1,77 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xen: Added patches for XSA-248, XSA-249, XSA-250, XSA-251
-Date: Tue, 12 Dec 2017 13:01:43 +0000
-Message-ID: <32595.patch.b83c45d8a53e@nixpkgs.nixlore.dev>
-In-Reply-To: <32595@nixpkgs.nixlore.dev>
-References: <32595@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?"=D0=BA=D0=BE=D0=BD=D1=81=D1=82=D1=80=D1=83=D0=BA=D1=82=D0=BE?= =?utf-8?q?=D1=80_=D1=82=D0=B0=D0=B1=D0=BB=D0=B8=D1=86"_in_LibreOffice_Bas?= =?utf-8?q?e_table_designer_window_title?=
+Date: Tue, 12 Dec 2017 13:02:26 +0000
+Message-ID: <32596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32595/commits/b83c45d8a53ecd0dd8fd3c0b50fe0b5d8e7e66e3
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32596
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/xen/4.5.nix  |  4 ++
- pkgs/applications/virtualization/xen/4.8.nix  |  4 ++
- .../virtualization/xen/xsa-patches.nix        | 53 +++++++++++++++++++
- 3 files changed, 61 insertions(+)
+## Issue description
 
-diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
-index baccd48d01c4..6af6283ca330 100644
---- a/pkgs/applications/virtualization/xen/4.5.nix
-+++ b/pkgs/applications/virtualization/xen/4.5.nix
-@@ -231,6 +231,10 @@ callPackage (import ./generic.nix (rec {
-     XSA_245
-     XSA_246_45
-     XSA_247_45
-+    XSA_248_45
-+    XSA_249
-+    XSA_250_45
-+    XSA_251_45
-   ];
- 
-   # Fix build on Glibc 2.24.
-diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
-index 06450c18dcec..6eedca18960b 100644
---- a/pkgs/applications/virtualization/xen/4.8.nix
-+++ b/pkgs/applications/virtualization/xen/4.8.nix
-@@ -160,6 +160,10 @@ callPackage (import ./generic.nix (rec {
-     XSA_245
-     XSA_246
-     XSA_247_48
-+    XSA_248_48
-+    XSA_249
-+    XSA_250
-+    XSA_251_48
-   ];
- 
-   # Fix build on Glibc 2.24.
-diff --git a/pkgs/applications/virtualization/xen/xsa-patches.nix b/pkgs/applications/virtualization/xen/xsa-patches.nix
-index 7c26f97c44f9..8f8cc459a243 100644
---- a/pkgs/applications/virtualization/xen/xsa-patches.nix
-+++ b/pkgs/applications/virtualization/xen/xsa-patches.nix
-@@ -811,4 +811,57 @@ in rec {
-       sha256 = "0vjjybxbcm4xl26wbqvcqfiyvvlayswm4f98i1fr5a9abmljn5sb";
-     })
-   ];
-+
-+	# 4.5
-+  XSA_248_45 = [
-+    (xsaPatch {
-+      name = "248-4.5";
-+      sha256 = "0csxg6h492ddsa210b45av28iqf7cn2dfdqk4zx10zwf1pv2shyn";
-+    })
-+  ];
-+
-+  # 4.8
-+  XSA_248_48 = [
-+    (xsaPatch {
-+      name = "248-4.8";
-+      sha256 = "1ycw29q22ymxg18kxpr5p7vhpmp8klssbp5gq77hspxzz2mb96q1";
-+    })
-+  ];
-+
-+  # 4.5 .. 4.9
-+  XSA_249 = [
-+   (xsaPatch {
-+      name = "249";
-+      sha256 = "0v6ngzqhkz7yv4n83xlpxfbkr2qyg5b1cds7ikkinm86hiqy6agl";
-+    })
-+  ];
-+  # 4.5
-+  XSA_250_45 = [
-+   (xsaPatch {
-+      name = "250-4.5";
-+      sha256 = "0pqldl6qnl834gvfp90z247q9xcjh3835s2iffnajz7jhjb2145d";
-+    })
-+  ];
-+  # 4.8 ...
-+  XSA_250 = [
-+   (xsaPatch {
-+      name = "250";
-+      sha256 = "1wpigg8kmha57sspqqln3ih9nbczsw6rx3v72mc62lh62qvwd7x8";
-+    })
-+  ];
-+  # 4.5
-+  XSA_251_45 = [
-+   (xsaPatch {
-+      name = "251-4.5";
-+      sha256 = "0lc94cx271z09r0mhxaypyd9d4740051p28idf5calx5228dqjgm";
-+    })
-+  ];
-+  # 4.8
-+  XSA_251_48 = [
-+   (xsaPatch {
-+      name = "251-4.8";
-+      sha256 = "079wi0j6iydid2zj7k584w2c393kgh588w7sjz2nn4039qn8k9mq";
-+    })
-+  ];
-+
- }
+The window title of the LibreOffice Base (the database application in that office suite) table designer contains Russian terms, even though neither the database nor my NixOS configuration refer to the Russian language in any way.
+
+### Steps to reproduce
+
+In a NixOS configured for German (Switzerland)
+```nix
+{ config, pkgs, ... }:
+
+{
+  # ...
+  i18n = {
+    consoleFont = "Lat2-Terminus16";
+    consoleKeyMap = "de_CH-latin1";
+    defaultLocale = "de_CH.UTF-8";
+  };
+  # ...
+  services.xserver.layout = "ch,de";
+  # ...
+  services.xserver.localectlFix.enable = true;
+  # ...
+}
+```
+
+1. Launch **LibreOfficeDev Base**
+    (`/run/current-system/sw/bin/sbase` &rarr; `/nix/store/10xqxd0rh3xs3hksy4063a9agk7jgx5k-libreoffice-5.2.6.2/bin/sbase`)
+2. You are greeted with the Database wizard. Click the **Fertigstellen** button. (Probably "Finish" in English.)
+3. You are prompted where to store the database. Choose a location and name, e.g. `/tmp/MyDB.odb`
+4. Now you see the application's main window. It's title reads
+   > MyDB.odb - LibreOfficeDev Base
+
+   ![screenshot-base](https://user-images.githubusercontent.com/97746/33885817-c46e0a10-df44-11e7-8e8b-140a346220a9.png)
+
+   In the **Aufgaben** section, click **Tabelle in der Entwurfsansicht erstellen&hellip;**
+5. This opens a new window, the table designer
+
+#### Expected
+
+The table designer window title is in German (and _maybe_ some English).
+
+#### Observed
+
+The table designer window title reads
+> MyDB.odb : Tabelle1 - LibreOfficeDev Base: конструктор таблиц
+
+![screenshot-base-table-designer](https://user-images.githubusercontent.com/97746/33885864-ec25b5c6-df44-11e7-9603-d1155fba7b00.png)
+
+("Tabelle" is German for "[database / spreadsheet] table", so that part is fine.)
+
+"конструктор таблиц" **seems to be Russian** and to mean "table designer".
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.66, NixOS, 17.09.2281.b4a0c011e81 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2281.b4a0c011e81"`
+ - channels(das-g): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32596
