@@ -1,80 +1,125 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/39] tenacity: init at 4.7.1
-Date: Tue, 12 Dec 2017 15:18:12 +0000
-Message-ID: <32602.patch.211116112cde@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/39] futurist: 0.7.0 -> 1.5.0
+Date: Tue, 12 Dec 2017 15:18:13 +0000
+Message-ID: <32602.patch.08537ac16cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/211116112cdec8f7079d69d9a310e8faffeb7871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/08537ac16cf3612bbdca97651facdc41edadac9c
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tenacity/default.nix       | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/tenacity/default.nix
+ .../python-modules/futurist/default.nix       | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +------
+ 2 files changed, 65 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/futurist/default.nix
 
-diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
+diff --git a/pkgs/development/python-modules/futurist/default.nix b/pkgs/development/python-modules/futurist/default.nix
 new file mode 100644
-index 000000000000..cea5b121550c
+index 000000000000..e9e16f5745c8
 --- /dev/null
-+++ b/pkgs/development/python-modules/tenacity/default.nix
-@@ -0,0 +1,41 @@
-+{ lib, fetchPypi, buildPythonPackage, isPy3k
++++ b/pkgs/development/python-modules/futurist/default.nix
+@@ -0,0 +1,64 @@
++{ lib, fetchPypi, buildPythonPackage
 +# buildInputs
-+, pbr
 +, futures
-+, six
++, prettytable
++, contextlib2
 +, monotonic
++, six
++, pbr
 +# checkInputs
-+, tornado
++, eventlet
++, doc8
++, coverage
++, subunit
++, sphinx
++, openstackdocstheme
++, oslotest
++, testrepository
++, testscenarios
++, testtools
++, reno
 +}:
 +
-+# tenacity = callPackage ../development/python-modules/tenacity {};
 +buildPythonPackage rec {
-+  pname = "tenacity";
-+  version = "4.7.1";
++  pname = "futurist";
++  version = "1.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1nslcna0vy75mk5rc1s9kjzvwys5zk79fq4lmk23vn5g4r7gdqk7";
++    sha256 = "0i2y1acvh2hvwkkqqh9kwhh2z3c2sgxi839jx31y9ipmccm5f0zq";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pbr
 +    futures
-+    six
++    prettytable
++    contextlib2
 +    monotonic
++    six
++    pbr
 +  ];
++
++  # eventlet: socket.getprotobyname('tcp')
++  doCheck = false;
 +
 +  checkInputs = [
-+    tornado
++    eventlet
++    doc8
++    coverage
++    subunit
++    sphinx
++    openstackdocstheme
++    oslotest
++    testrepository
++    testscenarios
++    testtools
++    reno
 +  ];
 +
-+  # async is unsupported by py2
-+  preCheck = lib.optionalString (!isPy3k) "rm  tenacity/tests/test_async.py";
-+
 +  meta = with lib; {
-+    description = "Retry code until it succeeeds";
-+    homepage = "https://github.com/jd/tenacity";
++    description = "Useful additions to futures, from the future";
++    homepage = "https://docs.openstack.org/futurist/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [  ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da0b751a8a20..81e7801712e9 100644
+index 81e7801712e9..4cd446cddc59 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12892,6 +12892,8 @@ in {
-    };
-   };
+@@ -12840,29 +12840,7 @@ in {
+    cachetools_1 = callPackage ../development/python-modules/cachetools/1.nix {};
+    cachetools = callPackage ../development/python-modules/cachetools {};
  
-+  tenacity = callPackage ../development/python-modules/tenacity {};
-+
-   oslo-reports = callPackage ../development/python-modules/oslo-reports { };
+-   futurist = buildPythonPackage rec {
+-     name = "futurist-${version}";
+-     version = "0.7.0";
+-
+-     src = pkgs.fetchurl {
+-       url = "mirror://pypi/f/futurist/${name}.tar.gz";
+-       sha256 = "0wf0k9xf5xzmi79418xq8zxwr7w7a4g4alv3dds9afb2l8bh9crg";
+-     };
+-
+-     patchPhase = ''
+-       sed -i "s/test_gather_stats/noop/" futurist/tests/test_executors.py
+-     '';
+-
+-     propagatedBuildInputs = with self; [
+-       contextlib2 pbr six monotonic futures eventlet
+-     ];
+-     buildInputs = with self; [
+-       testtools testscenarios testrepository oslotest subunit
+-     ];
+-
+-     # breaks in sandboxing
+-     doCheck = false;
+-   };
++  futurist = callPackage ../development/python-modules/futurist {};
  
-   cinderclient = buildPythonPackage rec {
+   oslo-messaging = callPackage ../development/python-modules/oslo-messaging {};
+ 
