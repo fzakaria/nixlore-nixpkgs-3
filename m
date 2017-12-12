@@ -1,76 +1,71 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ocamlPackages.farfadet: init at 0.2
-Date: Tue, 12 Dec 2017 06:28:20 +0000
-Message-ID: <32585.patch.8a5d33ed527e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ocamlPackages.digestif: init at 0.5
+Date: Tue, 12 Dec 2017 06:28:21 +0000
+Message-ID: <32585.patch.d39886db5a26@nixpkgs.nixlore.dev>
 In-Reply-To: <32585@nixpkgs.nixlore.dev>
 References: <32585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32585/commits/8a5d33ed527e16d458f323331e935ac74517f361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32585/commits/d39886db5a26d813aebfecb07f196f1d9bca26da
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Farfadet is a printf-like for Faraday library.
+Digestif provides some hash functions in OCaml.
 
-Homepage: https://github.com/oklm-wsh/Farfadet
+Homepage: https://github.com/mirage/digestif
 ---
- .../ocaml-modules/farfadet/default.nix        | 34 +++++++++++++++++++
+ .../ocaml-modules/digestif/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/farfadet/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/digestif/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/farfadet/default.nix b/pkgs/development/ocaml-modules/farfadet/default.nix
+diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
 new file mode 100644
-index 000000000000..080cc74998df
+index 000000000000..cf8b5335d594
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/farfadet/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg
-+, faraday
-+}:
++++ b/pkgs/development/ocaml-modules/digestif/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg }:
 +
 +if !stdenv.lib.versionAtLeast ocaml.version "4.3"
-+then throw "farfadet is not available for OCaml ${ocaml.version}"
++then throw "digestif is not available for OCaml ${ocaml.version}"
 +else
 +
 +stdenv.mkDerivation rec {
-+  name = "ocaml${ocaml.version}-farfadet-${version}";
-+  version = "0.2";
++  name = "ocaml${ocaml.version}-digestif-${version}";
++  version = "0.5";
 +
 +  src = fetchurl {
-+    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${version}/farfadet-${version}.tbz";
-+    sha256 = "06wvd57c8khpq0c2hvm15zng269zvabsw1lcaqphqdcckl67nsxr";
++    url = "https://github.com/mirage/digestif/releases/download/v${version}/digestif-${version}.tbz";
++    sha256 = "0fsyfi5ps17j3wjav5176gf6z3a5xcw9aqhcr1gml9n9ayfbkhrd";
 +  };
 +
 +  unpackCmd = "tar -xjf $curSrc";
 +
 +  buildInputs = [ ocaml findlib ocamlbuild topkg ];
 +
-+  propagatedBuildInputs = [ faraday ];
-+
 +  inherit (topkg) buildPhase installPhase;
 +
 +  meta = {
-+    description = "A printf-like for Faraday library";
-+    homepage = "https://github.com/oklm-wsh/Farfadet";
++    description = "Simple hash algorithms in OCaml";
++    homepage = "https://github.com/mirage/digestif";
 +    license = stdenv.lib.licenses.mit;
 +    maintainers = [ stdenv.lib.maintainers.vbgl ];
 +    inherit (ocaml.meta) platforms;
 +  };
 +}
-+
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b83e77627efb..7fd18a664637 100644
+index 7fd18a664637..bab1e08ab8eb 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -233,6 +233,8 @@ let
+@@ -200,6 +200,8 @@ let
  
-     faraday = callPackage ../development/ocaml-modules/faraday { };
+     decompress =  callPackage ../development/ocaml-modules/decompress { };
  
-+    farfadet = callPackage ../development/ocaml-modules/farfadet { };
++    digestif =  callPackage ../development/ocaml-modules/digestif { };
 +
-     fieldslib_p4 = callPackage ../development/ocaml-modules/fieldslib { };
+     dolmen =  callPackage ../development/ocaml-modules/dolmen { };
  
-     fileutils = callPackage ../development/ocaml-modules/fileutils { };
+     dolog = callPackage ../development/ocaml-modules/dolog { };
