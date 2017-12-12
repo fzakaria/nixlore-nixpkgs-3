@@ -1,16 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.at-spi2-core: Set environment variable `NO_AT_BRIDGE=1` if disabled
-Date: Tue, 12 Dec 2017 19:36:26 +0000
-Message-ID: <32592.c351169290@nixpkgs.nixlore.dev>
-In-Reply-To: <32592@nixpkgs.nixlore.dev>
-References: <32592@nixpkgs.nixlore.dev>
+Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
+Date: Tue, 12 Dec 2017 19:48:42 +0000
+Message-ID: <32580.c351173119@nixpkgs.nixlore.dev>
+In-Reply-To: <32580@nixpkgs.nixlore.dev>
+References: <32580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32592#issuecomment-351169290
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-351173119
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the evaluation still fails 
-https://gist.github.com/3cb5e6fcc5b61fc40ed9def7e104efb1
+I've made a comment there that showed some examples of pages that are broken, which card I have, which drivers I'm running and so on. So yeah, seems like an upstream issue.
+
+I will dig into this to see if arch has the same issue, I can probably ask some friend on nvidia on arch if they have seen this.
