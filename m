@@ -1,17 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
-Date: Tue, 12 Dec 2017 19:48:42 +0000
-Message-ID: <32580.c351173119@nixpkgs.nixlore.dev>
-In-Reply-To: <32580@nixpkgs.nixlore.dev>
-References: <32580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add syncplay 1.5.0
+Date: Tue, 12 Dec 2017 19:54:12 +0000
+Message-ID: <32597.merged.1513108452@nixpkgs.nixlore.dev>
+In-Reply-To: <32597@nixpkgs.nixlore.dev>
+References: <32597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-351173119
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32597
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a comment there that showed some examples of pages that are broken, which card I have, which drivers I'm running and so on. So yeah, seems like an upstream issue.
-
-I will dig into this to see if arch has the same issue, I can probably ask some friend on nvidia on arch if they have seen this.
+Merged into master as 8f8b9f1a5034b7afd7562abca6bae65b2fabeca1.
