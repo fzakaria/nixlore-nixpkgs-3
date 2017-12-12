@@ -1,50 +1,21 @@
-From: "pierrebeaucamp" <pierrebeaucamp@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't build Go binaries with CGO disabled
-Date: Tue, 12 Dec 2017 22:29:06 +0000
-Message-ID: <32617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-disk-image: Support creating EFI images
+Date: Tue, 12 Dec 2017 22:33:30 +0000
+Message-ID: <32618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32617
-X-GitHub-Login: pierrebeaucamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32618
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm building a fairly large Go project using `buildGoPackage` and generated dependencies using `go2nix`. The projects builds fine. However, in an effort to build static Go binaries instead of dynamically linked ones, I disabled CGO by adding  `CGO_ENABLED=0;` to my nix expression. This breaks the build: It fails with:
-```
-go install net: open /nix/store/g7di6q71fzz48sryfp0y2k7il2lazi2b-go-1.9.2/share/go/pkg/linux_amd64/net.a: permission denied
-```
-### Steps to reproduce
-Build a Go package with the following `default.nix`:
-```
-{ pkgs ? import <nixpkgs> {}}:
+This adds EFI support to make-disk-image. That is, for `imageType == "efi"` the image gets a GPT partition table instead of the usual DOS partition table, and a FAT32 ESP partition is created in addition to the root partition.
 
-pkgs.buildGoPackage rec {
-  name = "myGoPackage-${version}";
-  version = "1.0.0";
-  src = ./.;
+With a bunch of butchering of amazon-image.nix in https://github.com/NixOS/nixpkgs/compare/master...dezgeg:aarch64-makediskimage I end up with a booting AArch64 image (using EFI GRUB) that can boot in QEMU. Still need to clean up & split those into it's own files but these changes should be ready for review now.
 
-  CGO_ENABLED=0;
-
-  goPackagePath = "github.com/pierrebeaucamp/myGoPackage";
-  goDeps = ./deps.nix;
-}
-```
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.66, NixOS, 18.03pre121925.3eccd0b11d1 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre121925.3eccd0b11d1"`
- - channels(pierrebeaucamp): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-```
-This is most likely caused by using `go install` in `buildGoPackage`. `go install` is known to cause problems when used in combination with `CGO_ENABLED=0`, see https://github.com/golang/go/issues/18981
-I don't know why `go install` was chosen over `go build`.
+@copumpkin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32617
+GitHub: https://github.com/NixOS/nixpkgs/pull/32618
+base-commit: 67e8392383d29c8dd4a7392bef33e0c16ac2297f
