@@ -1,73 +1,67 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pioneer: 20160116 -> 20171001
-Date: Tue, 12 Dec 2017 10:03:37 +0000
-Message-ID: <32587.patch.25dbba0bf24a@nixpkgs.nixlore.dev>
-In-Reply-To: <32587@nixpkgs.nixlore.dev>
-References: <32587@nixpkgs.nixlore.dev>
+Subject: NixOS is unable to boot when a disk fails to mount
+Date: Tue, 12 Dec 2017 10:05:57 +0000
+Message-ID: <32588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32587/commits/25dbba0bf24a383c51c2006acbebf6c25c866749
-X-GitHub-Login: tristan0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32588
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/pioneer/default.nix | 27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+## Issue description
 
-diff --git a/pkgs/games/pioneer/default.nix b/pkgs/games/pioneer/default.nix
-index 51f2b6a8c4e4..c0053088db76 100644
---- a/pkgs/games/pioneer/default.nix
-+++ b/pkgs/games/pioneer/default.nix
-@@ -1,38 +1,35 @@
--{ fetchFromGitHub, stdenv, automake, curl, libsigcxx, SDL2
--, SDL2_image, freetype, libvorbis, libpng, assimp, mesa
--, autoconf, pkgconfig }:
--
--let
--  version = "20160116";
--  checksum = "07w5yin2xhb0fdlj1aipi64yx6vnr1siahsy0bxvzi06d73ffj6r";
--in
-+{ fetchFromGitHub, stdenv, autoconf, automake, pkgconfig
-+, curl, libsigcxx, SDL2, SDL2_image, freetype, libvorbis, libpng, assimp, mesa
-+}:
-+
- stdenv.mkDerivation rec {
-   name = "pioneer-${version}";
-+  version = "20171001";
- 
-   src = fetchFromGitHub{
-     owner = "pioneerspacesim";
-     repo = "pioneer";
-     rev = version;
--    sha256 = checksum;
-+    sha256 = "0yxw1zdvidrwc28vxfi3qpx2nq2dix2d6ylwgzq9ph8kgwv9fl5n";
-   };
- 
--  buildInputs = [
--    automake curl libsigcxx SDL2 SDL2_image freetype libvorbis
--    libpng assimp mesa autoconf pkgconfig
--  ];
-+  nativeBuildInputs = [ autoconf automake pkgconfig ];
-+
-+  buildInputs = [ curl libsigcxx SDL2 SDL2_image freetype libvorbis libpng assimp mesa ];
- 
-   NIX_CFLAGS_COMPILE = [
-     "-I${SDL2}/include/SDL2"
-   ];
- 
--
-   preConfigure = ''
-      export PIONEER_DATA_DIR="$out/share/pioneer/data";
-     ./bootstrap
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
--    description = "Pioneer is a space adventure game set in the Milky Way galaxy at the turn of the 31st century";
-+    description = "A space adventure game set in the Milky Way galaxy at the turn of the 31st century";
-     homepage = https://pioneerspacesim.net;
-     license = with licenses; [
-         gpl3 cc-by-sa-30
+I have a RAID 1 using btrfs over 2 HDDs. It is configured in the `hardware-configuration.nix` that they get mounted at boot. But that fails...
+
+```
+Dec 12 09:20:20 nas systemd[1]: Reached target Sound Card.
+Dec 12 09:21:48 nas systemd[1]: dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d89c08b5a7327.device: Job dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d8
+Dec 12 09:21:48 nas systemd[1]: Timed out waiting for device dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d89c08b5a7327.device.
+Dec 12 09:21:48 nas systemd[1]: Dependency failed for /data.
+Dec 12 09:21:48 nas systemd[1]: Dependency failed for Local File Systems.
+Dec 12 09:21:48 nas systemd[1]: local-fs.target: Job local-fs.target/start failed with result 'dependency'.
+Dec 12 09:21:48 nas systemd[1]: local-fs.target: Triggering OnFailure= dependencies.
+Dec 12 09:21:48 nas systemd[1]: data.mount: Job data.mount/start failed with result 'dependency'.
+Dec 12 09:21:48 nas systemd[1]: dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d89c08b5a7327.device: Job dev-disk-by\x2duuid-0cb33817\x2d6ee2\x2d41e4\x2d8531\x2d8
+Dec 12 09:21:48 nas systemd[1]: Reached target Timers.
+Dec 12 09:21:48 nas systemd[1]: Reached target System Time Synchronized.
+Dec 12 09:21:48 nas systemd[1]: Starting Create Volatile Files and Directories...
+Dec 12 09:21:48 nas systemd[1]: Reached target Login Prompts.
+Dec 12 09:21:48 nas systemd[1]: Reached target All Network Interfaces (deprecated).
+Dec 12 09:21:48 nas systemd[1]: Reached target Network.
+Dec 12 09:21:48 nas systemd[1]: Reached target Network is Online.
+Dec 12 09:21:48 nas systemd[1]: Reached target User and Group Name Lookups.
+Dec 12 09:21:48 nas systemd[1]: Reached target Host and Network Name Lookups.
+Dec 12 09:21:48 nas systemd[1]: Reached target Sockets.
+Dec 12 09:21:48 nas systemd[1]: Started Emergency Shell.
+```
+Workaround: Remove the mount from configuration and mount manually.
+
+```
+[root@nas:~]# time mount -L data /data
+
+real	0m10.212s
+user	0m0.003s
+sys	0m0.254s
+```
+
+It's strange that systemd waits 1m 30s and can't mount ut while manual mounting takes 10 seconds!
+
+I had the same issue with bcachefs over 2 devices.
+
+### Steps to reproduce
+
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.66, NixOS, 17.09.2281.b4a0c011e81 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2281.b4a0c011e81"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32588
