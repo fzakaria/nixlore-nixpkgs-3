@@ -1,81 +1,58 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libva: 1.7.3 -> 2.0.0
-Date: Tue, 12 Dec 2017 13:34:51 +0000
-Message-ID: <32599.patch.07fc1b9bdc51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vaapiIntel: 1.8.2 -> 2.0.0
+Date: Tue, 12 Dec 2017 13:34:52 +0000
+Message-ID: <32599.patch.d9f65e19804c@nixpkgs.nixlore.dev>
 In-Reply-To: <32599@nixpkgs.nixlore.dev>
 References: <32599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599/commits/07fc1b9bdc51c7bf01639b15db17d4ac0173589e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599/commits/d9f65e19804cbe07a12e5da5d579a7aeb265eb8c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libva/default.nix | 37 ++++++++++++--------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+ .../libraries/vaapi-intel/default.nix            | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index 031ac781651c..dca548a6f9d0 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -1,36 +1,43 @@
--{ stdenv, lib, fetchurl, libX11, pkgconfig, libXext, libdrm, libXfixes, wayland, libffi
-+{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig
-+, libXext, libdrm, libXfixes, wayland, libffi, libX11
- , mesa_noglu
- , minimal ? true, libva
+diff --git a/pkgs/development/libraries/vaapi-intel/default.nix b/pkgs/development/libraries/vaapi-intel/default.nix
+index 49f638a7bc56..edb2a8214dde 100644
+--- a/pkgs/development/libraries/vaapi-intel/default.nix
++++ b/pkgs/development/libraries/vaapi-intel/default.nix
+@@ -1,14 +1,16 @@
+-{ stdenv, fetchurl, gnum4, pkgconfig, python2
++{ stdenv, fetchFromGitHub, autoreconfHook, gnum4, pkgconfig, python2
+ , intel-gpu-tools, libdrm, libva, libX11, mesa_noglu, wayland, libXext
  }:
  
  stdenv.mkDerivation rec {
--  name = "libva-${version}";
--  version = "1.7.3";
--
+   name = "intel-vaapi-driver-${version}";
+-  version = "1.8.2";
++  inherit (libva) version;
+ 
 -  src = fetchurl {
--    url = "http://www.freedesktop.org/software/vaapi/releases/libva/${name}.tar.bz2";
--    sha256 = "1ndrf136rlw03xag7j1xpmf9015d1h0dpnv6v587jnh6k2a17g12";
-+  name = "libva-${lib.optionalString (!minimal) "full-"}${version}";
-+  version = "2.0.0";
-+
+-    url = "http://www.freedesktop.org/software/vaapi/releases/libva-intel-driver/${name}.tar.bz2";
+-    sha256 = "00mpcvininwr5c4wyhp16s4bddg7vclxxjm2sfq5h7lifjcxyv46";
 +  src = fetchFromGitHub {
 +    owner  = "01org";
-+    repo   = "libva";
++    repo   = "libva-intel-driver";
 +    rev    = version;
-+    sha256 = "1x8rlmv5wfqjz3j87byrxb4d9vp5b4lrrin2fx254nwl3aqy15hy";
++    sha256 = "1832nnva3d33wv52bj59bv62q7a807sdxjqqq0my7l9x7a4qdkzz";
    };
  
--  outputs = [ "bin" "dev" "out" ];
-+  outputs = [ "dev" "out" ];
+   patchPhase = ''
+@@ -25,10 +27,12 @@ stdenv.mkDerivation rec {
+     "--enable-wayland"
+   ];
  
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  nativeBuildInputs = [ gnum4 pkgconfig python2 ];
++  nativeBuildInputs = [ autoreconfHook gnum4 pkgconfig python2 ];
  
-   buildInputs = [ libdrm ]
-     ++ lib.optionals (!minimal) [ libva libX11 libXext libXfixes wayland libffi mesa_noglu ];
-   # TODO: share libs between minimal and !minimal - perhaps just symlink them
+   buildInputs = [ intel-gpu-tools libdrm libva libX11 libXext mesa_noglu wayland ];
  
--  configureFlags =
--    [ "--with-drivers-path=${mesa_noglu.driverLink}/lib/dri" ] ++
--    lib.optionals (!minimal) [ "--enable-glx" ];
 +  enableParallelBuilding = true;
 +
-+  configureFlags = [
-+    "--with-drivers-path=${mesa_noglu.driverLink}/lib/dri"
-+  ] ++ lib.optionals (!minimal) [ "--enable-glx" ];
- 
--  installFlags = [ "dummy_drv_video_ladir=$(out)/lib/dri" ];
-+  installFlags = [
-+    "dummy_drv_video_ladir=$(out)/lib/dri"
-+  ];
- 
    meta = with stdenv.lib; {
-+    description = "VAAPI library: Video Acceleration API";
-     homepage = http://www.freedesktop.org/wiki/Software/vaapi;
+     homepage = http://cgit.freedesktop.org/vaapi/intel-driver/;
      license = licenses.mit;
--    description = "VAAPI library: Video Acceleration API";
--    platforms = platforms.unix;
-     maintainers = with maintainers; [ garbas ];
-+    platforms = platforms.unix;
-   };
- }
