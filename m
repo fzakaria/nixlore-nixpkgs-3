@@ -1,30 +1,30 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/39] oslo-log: 3.35.0 -> 3.31.0
-Date: Tue, 12 Dec 2017 15:17:53 +0000
-Message-ID: <32602.patch.fc690e115b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/39] oslo-reports: 0.6.0 -> 1.25.0
+Date: Tue, 12 Dec 2017 15:17:54 +0000
+Message-ID: <32602.patch.e773d7f3f628@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/fc690e115b0305bb5fe85e5cb3b66720401285e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/e773d7f3f6287eca835e6b6c48f58c7383380bcb
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-log/default.nix       | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------
- 2 files changed, 45 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/oslo-log/default.nix
+ .../python-modules/oslo-reports/default.nix   | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +---------
+ 2 files changed, 43 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/oslo-reports/default.nix
 
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
+diff --git a/pkgs/development/python-modules/oslo-reports/default.nix b/pkgs/development/python-modules/oslo-reports/default.nix
 new file mode 100644
-index 000000000000..13e9af84707b
+index 000000000000..b1e6dec39c0f
 --- /dev/null
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, buildPythonPackage, fetchPypi
++++ b/pkgs/development/python-modules/oslo-reports/default.nix
+@@ -0,0 +1,42 @@
++{ lib, buildPythonPackage, fetchPypi
 +, python
 +, pbr, six
 +, oslo-i18n
@@ -36,66 +36,65 @@ index 000000000000..13e9af84707b
 +, coverage
 +, testtools
 +, oslosphinx
-+, oslotest, iso8601, debtcollector, dateutil
-+, oslo-serialization, pyinotify
++, oslotest
++, oslo-serialization
++, psutil, jinja2
++, greenlet, eventlet
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "oslo.log";
-+  version = "3.35.0";
++  pname = "oslo.reports";
++  version = "1.25.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "16fs9mxwchd15v7gwgz28jifxdzsga8vllgspcrgdvlhxfwbzlxr";
++    sha256 = "1q7v9r5yz2lvpp18dv3j629bkv7a8fg17arblap1ny62s548j47b";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pbr Babel six iso8601 debtcollector dateutil
-+    oslo-utils oslo-i18n oslo-config oslo-serialization oslo-context
-+  ] ++ stdenv.lib.optional stdenv.isLinux pyinotify;
-+
-+  checkInputs = [ coverage oslosphinx oslotest ];
++  propagatedBuildInputs = [ oslo-i18n oslo-utils oslo-serialization six psutil Babel jinja2 pbr ];
++  checkInputs = [ coverage greenlet eventlet oslosphinx oslotest oslo-config ];
 +
 +  postPatch = ''
 +    sed -i 's@python@${python.interpreter}@' .testr.conf
 +    '';
 +
-+  meta = with stdenv.lib; {
-+    description = "a logging configuration library";
-+    homepage = "http://wiki.openstack.org/wiki/Oslo#oslo.log";
++  meta = with lib; {
++    description = "generate Guru Meditation Reports for debugging the current state of OpenStack processes";
++    homepage = "http://wiki.openstack.org/wiki/Oslo#oslo.reports";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ makefu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 554bf7ed3f01..7d0dd9d695bd 100644
+index 7d0dd9d695bd..1749b29cc6be 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13704,25 +13704,7 @@ in {
+@@ -12951,26 +12951,7 @@ in {
+    };
+   };
  
-   olefile = callPackage ../development/python-modules/olefile { };
- 
--  oslo-log = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "oslo.log";
--    version = "3.31.0";
+-  oslo-reports = buildPythonPackage rec {
+-    name = "oslo.reports-${version}";
+-    version = "0.6.0";
 -
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "1w08cl98n8592pvb2gw01mqlwi8nnnpg1zy10mvj6xdpvfk2yqzz";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/o/oslo.reports/${name}.tar.gz";
+-      sha256 = "0j27mbsa5y1fn9lxn98xs7p9vipcig47srm5sgbgma0ilv125b65";
 -    };
 -
 -    propagatedBuildInputs = with self; [
--      pbr Babel six iso8601 debtcollector dateutil
--      oslo-utils oslo-i18n oslo-config oslo-serialization oslo-context
--    ] ++ stdenv.lib.optional stdenv.isLinux pyinotify;
--    buildInputs = with self; [ oslotest oslosphinx ];
+-      oslo-i18n oslo-utils oslo-serialization six psutil_1 Babel jinja2 pbr psutil_1
+-    ];
+-    buildInputs = with self; [
+-      coverage greenlet eventlet oslosphinx oslotest
+-    ];
+-
 -    patchPhase = ''
 -      sed -i 's@python@${python.interpreter}@' .testr.conf
 -    '';
 -  };
-+  oslo-log = callPackage ../development/python-modules/oslo-log { };
++  oslo-reports = callPackage ../development/python-modules/oslo-reports { };
  
-   oslo-context = callPackage ../development/python-modules/oslo-context { };
- 
+   cinderclient = buildPythonPackage rec {
+     name = "cinderclient-${version}";
