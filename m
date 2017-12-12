@@ -1,107 +1,108 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/39] oslo-middleware: 2.9.0 -> 3.33.0
-Date: Tue, 12 Dec 2017 15:17:51 +0000
-Message-ID: <32602.patch.e468f8407b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/39] oslo.vmware: 1.22.0 -> 2.25.0
+Date: Tue, 12 Dec 2017 15:17:52 +0000
+Message-ID: <32602.patch.1ee3c3c182bd@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/e468f8407b7dfa9119d510cb6c58deaf22641fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/1ee3c3c182bd77ebe8d6c3612514440f97cd1a73
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../oslo-middleware/default.nix               | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +-----------
- 2 files changed, 44 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/oslo-middleware/default.nix
+ .../python-modules/oslo-vmware/default.nix    | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +------
+ 2 files changed, 53 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/oslo-vmware/default.nix
 
-diff --git a/pkgs/development/python-modules/oslo-middleware/default.nix b/pkgs/development/python-modules/oslo-middleware/default.nix
+diff --git a/pkgs/development/python-modules/oslo-vmware/default.nix b/pkgs/development/python-modules/oslo-vmware/default.nix
 new file mode 100644
-index 000000000000..1cd39cad319a
+index 000000000000..fce6252f6efb
 --- /dev/null
-+++ b/pkgs/development/python-modules/oslo-middleware/default.nix
-@@ -0,0 +1,43 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, python
++++ b/pkgs/development/python-modules/oslo-vmware/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, python, pkgs
 +, pbr, six
-+, oslo-i18n
-+, oslo-utils
-+, oslo-config
-+, oslo-context
++, iso8601, netaddr
++, oslo-i18n, oslo-utils
 +, stevedore
 +, Babel
 +, coverage
 +, testtools
 +, oslosphinx
-+, oslotest
-+, oslo-serialization
-+, statsd
++, mock
++, iana-etc, libredirect
++, pyyaml, eventlet, requests, urllib3,oslo-concurrency, suds-jurko
++, bandit, testscenarios, testrepository, ddt
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "oslo.middleware";
-+  version = "3.33.0";
++  pname = "oslo.vmware";
++  version = "2.25.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "06313mxzr5r1zn0l408jwgsbvxlhq14xxqrbdxnmbgj5am3ig8qb";
++    sha256 = "01i3nsr722r9yczjjsa2xqqzx42jlpldznk111dkc0lihz269x14";
 +  };
 +
 +  propagatedBuildInputs = [
-+    oslo-i18n six oslo-utils pbr oslo-config Babel oslo-context stevedore statsd
++    pbr stevedore netaddr iso8601 six oslo-i18n oslo-utils Babel pyyaml eventlet
++    requests urllib3 oslo-concurrency suds-jurko
 +  ];
-+  checkInputs = [ coverage testtools oslosphinx oslotest oslo-serialization ];
++
++  checkInputs = [ bandit oslosphinx coverage testtools testscenarios testrepository mock ddt ];
++
++  # 1. ImportError: cannot import name greenthread
++  # 2. socket.getprotobyname('tcp')
++  preCheck = ''
++    rm oslo_vmware/tests/test_image_transfer.py \
++       oslo_vmware/tests/test_api.py
++  '';
 +
 +  postPatch = ''
++
 +    sed -i 's@python@${python.interpreter}@' .testr.conf
 +    '';
 +
-+  meta = with lib; {
-+    description = "Oslo Middleware";
-+    homepage = "http://wiki.openstack.org/wiki/Oslo#oslo.middleware";
++  meta = with stdenv.lib; {
++    description = "provides for a shared location for code common to the VMware drivers in several projects";
++    homepage = "http://wiki.openstack.org/wiki/Oslo#oslo.vwmare";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ makefu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4749ccabb5d7..a3a46b24ff1d 100644
+index a3a46b24ff1d..554bf7ed3f01 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12863,32 +12863,7 @@ in {
+@@ -3045,24 +3045,7 @@ in {
  
-   oslo-utils = callPackage ../development/python-modules/oslo-utils { };
+   curtsies = callPackage ../development/python-modules/curtsies { };
  
--
--  oslo-middleware = buildPythonPackage rec {
--    name = "oslo.middleware-${version}";
--    version = "2.9.0";
+-  oslo-vmware = buildPythonPackage rec {
+-    name = "oslo.vmware-${version}";
+-    version = "1.22.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/o/oslo.middleware/${name}.tar.gz";
--      sha256 = "14acinchdpmc1in39mz9kh1h2rd1ygwg3zdhbwzrlhy8wbzzi4w9";
+-      url = "mirror://pypi/o/oslo.vmware/${name}.tar.gz";
+-      sha256 = "1119q3x2y3hjz3p784byr13aqay75pbj4cb8v43gjq5piqlpp16x";
 -    };
 -
 -    propagatedBuildInputs = with self; [
--      oslo-i18n six oslo-utils pbr oslo-config Babel oslo-context stevedore
--      jinja2 webob debtcollector
+-      pbr stevedore netaddr iso8601 six oslo-i18n oslo-utils Babel pyyaml eventlet
+-      requests urllib3 oslo-concurrency suds-jurko
 -    ];
 -    buildInputs = with self; [
--      coverage testtools oslosphinx oslotest
--    ];
--    patchPhase = ''
--      sed -i 's@python@${python.interpreter}@' .testr.conf
--      sed -i '/ordereddict/d' requirements.txt
--    '';
+-      bandit oslosphinx coverage testtools testscenarios testrepository mock
 -
--    meta = with stdenv.lib; {
--      homepage = "http://wiki.openstack.org/wiki/Oslo#oslo.middleware";
--    };
+-    ];
 -  };
-+  oslo-middleware = callPackage ../development/python-modules/oslo-middleware { };
++  oslo-vmware = callPackage ../development/python-modules/oslo-vmware { };
  
-   oslo-versionedobjects = buildPythonPackage rec {
-      name = "oslo.versionedobjects-${version}";
+   barbicanclient = buildPythonPackage rec {
+     name = "barbicanclient-${version}";
