@@ -1,42 +1,31 @@
-From: "Matthew O'Gorman" <mog@rldn.net>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esniper: 2.33.0 -> 2.33.0.2017-11-06
-Date: Tue, 12 Dec 2017 16:39:55 +0000
-Message-ID: <32603.patch.d7426b378e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <32603@nixpkgs.nixlore.dev>
-References: <32603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] skypeforlinux: 8.11.0.4 -> 8.11.76.8
+Date: Tue, 12 Dec 2017 16:40:36 +0000
+Message-ID: <32604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32603/commits/d7426b378e7cc6edcc26068740ffa5e3554d27cd
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32604
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-esniper from sourceforge is incompatible with latest changes on ebay. This is a fork used by arch that has the problem solved.
----
- pkgs/applications/networking/esniper/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/esniper/default.nix b/pkgs/applications/networking/esniper/default.nix
-index b7bc2c6c67a0..80984208460b 100644
---- a/pkgs/applications/networking/esniper/default.nix
-+++ b/pkgs/applications/networking/esniper/default.nix
-@@ -1,11 +1,13 @@
--{ stdenv, fetchurl, openssl, curl, coreutils, gawk, bash, which }:
-+{ stdenv, fetchFromGitHub, openssl, curl, coreutils, gawk, bash, which }:
- 
- stdenv.mkDerivation rec {
--  name = "esniper-2.33.0";
-+  name = "esniper-2.33.0.2017-11-06";
- 
--  src = fetchurl {
--    url    = "mirror://sourceforge/esniper/${stdenv.lib.replaceStrings ["."] ["-"] name}.tgz";
--    sha256 = "1pck2x7mp7ip0b21v2sjvq86fz12gzw6kig4vvbrghz5xw5b3f69";
-+  src = fetchFromGitHub {
-+    owner = "yhfudev";
-+    repo = "esniper";
-+    rev = "c95140d376db3c991300a7462e6c172b0ccf3eb5";
-+    sha256 = "1dfb5hmcrvm3yg9ask362c6s5ylxs21szw23dm737a94br37j890";
-   };
- 
-   buildInputs = [ openssl curl ];
+Bump Skype to the latest version. This may have to be backported to 17.09 because the 5.5.0.1 version appears to be disabled 🙁
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32604
+base-commit: 26012087e9d10f9d24af983df360d283e92706fd
