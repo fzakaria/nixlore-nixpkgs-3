@@ -1,19 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] [WIP] oslo-config: 4.13.2 -> 5.1.0
-Date: Tue, 12 Dec 2017 18:19:05 +0000
-Message-ID: <32602.c351139718@nixpkgs.nixlore.dev>
-In-Reply-To: <32602@nixpkgs.nixlore.dev>
-References: <32602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 2.18.14 -> 2.18.15
+Date: Tue, 12 Dec 2017 18:25:23 +0000
+Message-ID: <32593.merged.1513103123@nixpkgs.nixlore.dev>
+In-Reply-To: <32593@nixpkgs.nixlore.dev>
+References: <32593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602#issuecomment-351139718
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32593
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for python3Packages.oslo-config i get
-```
-error: invalid command 'bdist_wheel'
-```
-however the package is building for `python2`. @FRidh you had similar issues before? i tried to put wheel in every `*Inputs` list without success.
+Merged into master as 095bcd1f200a833d1d6b949d906bfd9c85f903b8.
