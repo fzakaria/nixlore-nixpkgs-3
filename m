@@ -1,94 +1,87 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/39] ddt: 1.0.0 -> 1.1.1
-Date: Tue, 12 Dec 2017 15:18:03 +0000
-Message-ID: <32602.patch.1c3b39ff1ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/39] stestr: init at 1.1.0
+Date: Tue, 12 Dec 2017 15:18:04 +0000
+Message-ID: <32602.patch.9c93d2797dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/1c3b39ff1ed5d18eaef2869d707a204f06978ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/9c93d2797dbee74db682331c4c4af1a6716ac2c0
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ddt/default.nix            | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +-------
- 2 files changed, 41 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/ddt/default.nix
+ .../python-modules/stestr/default.nix         | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stestr/default.nix
 
-diff --git a/pkgs/development/python-modules/ddt/default.nix b/pkgs/development/python-modules/ddt/default.nix
+diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
 new file mode 100644
-index 000000000000..ecc11ef7d4c6
+index 000000000000..0d49b84a4ac1
 --- /dev/null
-+++ b/pkgs/development/python-modules/ddt/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/stestr/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, codecov
-+, coverage
-+, flake8
-+, nose
-+, six
++, pbr
++, fixtures, testtools
++, subunit
 +, pyyaml
-+, mock
++, six, future, ddt
++, coverage, mock, sphinx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ddt";
-+  version = "1.1.1";
++  pname = "stestr";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1c00ikkxr7lha97c81k938bzhgd4pbwamkjn0h4nkhr3xk00zp6n";
++    sha256 = "1xiz8q4yp164gzsxigb24cz9v6klmg2axm8hphjkh6zhnp7538fs";
 +  };
 +
-+  checkInputs = [
-+    codecov
-+    coverage
-+    flake8
-+    nose
++  propagatedBuildInputs = [
++    pbr
++    subunit
++    fixtures
 +    six
++    testtools
 +    pyyaml
++    future
++  ];
++
++  # subunit2sql is not packaged, hacking is not packaged
++  doCheck = false;
++  checkInputs = [
++    # hacking
++    # subunit2sql
++    sphinx
 +    mock
++    coverage
++    ddt
 +  ];
 +
 +  meta = with lib;{
-+    description = "Data-Driven/Decorated Tests, a library to multiply test cases";
-+
-+    homepage = https://github.com/txels/ddt;
-+
-+    license = licenses.mit;
++    description = "A parallel Python test runner built around subunit";
++    homepage = http://stestr.readthedocs.io/en/latest/;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc6a23bb189b..ce79d2df4a0b 100644
+index ce79d2df4a0b..7d02ff453018 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7557,22 +7557,7 @@ in {
-     };
-   };
+@@ -19174,6 +19174,8 @@ in {
  
--  ddt = buildPythonPackage (rec {
--    name = "ddt-1.0.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/ddt/${name}.tar.gz";
--      sha256 = "e24ecb7e2cf0bf43fa9d4255d3ae2bd0b7ce30b1d1b89ace7aa68aca1152f37a";
--    };
--
--    meta = {
--      description = "Data-Driven/Decorated Tests, a library to multiply test cases";
--
--      homepage = https://github.com/txels/ddt;
--
--      license = licenses.mit;
--    };
--  });
-+  ddt = callPackage ../development/python-modules/ddt { };
+   testtools = callPackage ../development/python-modules/testtools { };
  
-   descartes = callPackage ../development/python-modules/descartes { };
++  stestr = callPackage ../development/python-modules/stestr { };
++
+   traitlets = callPackage ../development/python-modules/traitlets { };
  
+   python_mimeparse = buildPythonPackage rec {
