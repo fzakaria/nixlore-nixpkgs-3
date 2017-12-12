@@ -1,87 +1,84 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/39] stestr: init at 1.1.0
-Date: Tue, 12 Dec 2017 15:18:04 +0000
-Message-ID: <32602.patch.9c93d2797dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/39] keystoneauth1: 3.2.0 -> 3.3.0
+Date: Tue, 12 Dec 2017 15:18:05 +0000
+Message-ID: <32602.patch.a203dcbc9a51@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/9c93d2797dbee74db682331c4c4af1a6716ac2c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/a203dcbc9a51cbde39f419fef2fae8e74ce756b5
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stestr/default.nix         | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/stestr/default.nix
+ .../python-modules/keystoneauth1/default.nix  | 37 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
-new file mode 100644
-index 000000000000..0d49b84a4ac1
---- /dev/null
-+++ b/pkgs/development/python-modules/stestr/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pbr
-+, fixtures, testtools
-+, subunit
-+, pyyaml
-+, six, future, ddt
-+, coverage, mock, sphinx
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "stestr";
-+  version = "1.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1xiz8q4yp164gzsxigb24cz9v6klmg2axm8hphjkh6zhnp7538fs";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pbr
-+    subunit
-+    fixtures
-+    six
-+    testtools
-+    pyyaml
-+    future
-+  ];
-+
-+  # subunit2sql is not packaged, hacking is not packaged
-+  doCheck = false;
+diff --git a/pkgs/development/python-modules/keystoneauth1/default.nix b/pkgs/development/python-modules/keystoneauth1/default.nix
+index 7405f7f74cd5..866056657627 100644
+--- a/pkgs/development/python-modules/keystoneauth1/default.nix
++++ b/pkgs/development/python-modules/keystoneauth1/default.nix
+@@ -1,37 +1,48 @@
+-{ buildPythonPackage, isPyPy, fetchPypi, python
++{ lib, buildPythonPackage, isPyPy, fetchPypi, python, isPy3k
+ , pbr, testtools, testresources, testrepository, mock
+ , pep8, fixtures, mox3, requests-mock
+ , iso8601, requests, six, stevedore, webob, oslo-config
+-, pyyaml, betamax, oauthlib
++, pyyaml, betamax, oauthlib, stestr, sphinx
++, reno, openstackdocstheme, bandit
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "keystoneauth1";
+-  version = "3.2.0";
+-  name = "${pname}-${version}";
++  version = "3.3.0";
+   disabled = isPyPy; # a test fails
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0rg3harfyvai34lrjiqnl1crmvswjvj8nsviasnz4b9pcvp3d03n";
++    sha256 = "1vcx8sp699pr6s0z0sww3c9awbhfxqrq3w8vlpwj7mn0acpjvny8";
+   };
+ 
+-  buildInputs = [ pbr  ];
+-  checkInputs = [ pyyaml betamax oauthlib testtools testresources
+-                  testrepository mock pep8 fixtures mox3 requests-mock ];
++  buildInputs = [ pbr ];
 +  checkInputs = [
-+    # hacking
-+    # subunit2sql
-+    sphinx
-+    mock
-+    coverage
-+    ddt
++    pyyaml betamax oauthlib testtools testresources
++    testrepository mock pep8 fixtures mox3 requests-mock
++    stestr sphinx reno openstackdocstheme bandit
 +  ];
+   propagatedBuildInputs = [ iso8601 requests six stevedore webob ];
+ 
+   doCheck = true;
+   # 1. oslo-config
+   # 2. oslo-utils
+   # 3. requests-kerberos
++  # 4. Nonetype is not callable with py3k
++  # 5. infinite recursion
+   preCheck = ''
+-    rm keystoneauth1/tests/unit/loading/test_{session,conf,adapter}.py
++    rm keystoneauth1/tests/unit/loading/test_{session,conf,adapter,fixtures}.py
+     rm keystoneauth1/tests/unit/access/test_v{2,3}_access.py
+     rm keystoneauth1/tests/unit/extras/kerberos/test_fedkerb_loading.py
++    ${lib.optionalString (isPy3k) "rm keystoneauth1/tests/unit/identity/{test_password,test_token,utils}.py"}
++    sed -i 's/run.py/nix_run_setup.py/' keystoneauth1/tests/unit/test_session.py
++    sed -i -e '/os-testr/d' -e '/oslotest/d' -e '/oslo.utils/d' \
++      -e '/oslo.config/d' -e '/flake8-docstrings/d' -e '/hacking/d' \
++      test-requirements.txt
+   '';
+-  postPatch = ''
+-    sed -i 's@python@${python.interpreter}@' .testr.conf
+-    substituteInPlace requirements.txt --replace "argparse" ""
+-  '';
 +
-+  meta = with lib;{
-+    description = "A parallel Python test runner built around subunit";
-+    homepage = http://stestr.readthedocs.io/en/latest/;
-+    license = licenses.asl20;
++  meta = {
++    homepage = https://github.com/openstack/keystoneauth;
++    description = "OpenStack Identity Authentication Library";
 +  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce79d2df4a0b..7d02ff453018 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19174,6 +19174,8 @@ in {
- 
-   testtools = callPackage ../development/python-modules/testtools { };
- 
-+  stestr = callPackage ../development/python-modules/stestr { };
-+
-   traitlets = callPackage ../development/python-modules/traitlets { };
- 
-   python_mimeparse = buildPythonPackage rec {
+ }
