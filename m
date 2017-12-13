@@ -1,38 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] dfeet: re-add gobject introspection dependency
-Date: Wed, 13 Dec 2017 07:18:16 +0000
-Message-ID: <32626.patch.8bdcf7a726ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] pantheon.pantheon-terminal: add gobject introspection dependency
+Date: Wed, 13 Dec 2017 07:18:17 +0000
+Message-ID: <32626.patch.7f1a92fbcb27@nixpkgs.nixlore.dev>
 In-Reply-To: <32626@nixpkgs.nixlore.dev>
 References: <32626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626/commits/8bdcf7a726ae11f15a09e3974f9966264d08a91d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626/commits/7f1a92fbcb27b935e7525d9a030b4ed86e562e20
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/d-feet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/d-feet/default.nix b/pkgs/development/tools/misc/d-feet/default.nix
-index 6006c83c0cd9..b20f63e26253 100644
---- a/pkgs/development/tools/misc/d-feet/default.nix
-+++ b/pkgs/development/tools/misc/d-feet/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, pkgconfig, fetchurl, itstool, intltool, libxml2, glib, gtk3
--, python3Packages, wrapGAppsHook, gnome3, libwnck3 }:
-+, python3Packages, wrapGAppsHook, gnome3, libwnck3, gobjectIntrospection }:
+diff --git a/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix b/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix
+index b7c27ec3d0a9..13a34f90fcdd 100644
+--- a/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix
++++ b/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, perl, cmake, vala_0_38, pkgconfig, glib, gtk3, granite, gnome3, libnotify, gettext, makeWrapper }:
++{ stdenv, fetchurl, perl, cmake, vala_0_38, pkgconfig, glib, gtk3, granite, gnome3, libnotify, gettext, makeWrapper, gobjectIntrospection }:
  
- let
-   version = "${major}.13";
-@@ -14,7 +14,7 @@ in python3Packages.buildPythonApplication rec {
-   };
+ stdenv.mkDerivation rec {
+   majorVersion = "0.4";
+@@ -20,7 +20,11 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
-   nativeBuildInputs = [ pkgconfig itstool intltool wrapGAppsHook libxml2 ];
--  buildInputs = [ glib gtk3 gnome3.defaultIconTheme libwnck3 ];
-+  buildInputs = [ glib gtk3 gnome3.defaultIconTheme libwnck3 gobjectIntrospection ];
- 
-   propagatedBuildInputs = with python3Packages; [ pygobject3 pep8 ];
- 
+-  nativeBuildInputs = [ perl cmake vala_0_38 pkgconfig makeWrapper ];
++  nativeBuildInputs = [
++    perl cmake vala_0_38 pkgconfig makeWrapper
++    # For setup hook
++    gobjectIntrospection
++  ];
+   buildInputs = with gnome3; [
+     glib gtk3 granite libnotify gettext vte_290 libgee
+     gsettings_desktop_schemas defaultIconTheme
