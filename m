@@ -1,17 +1,36 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skypeforlinux: 8.11.0.4 -> 8.11.76.8
-Date: Tue, 12 Dec 2017 23:48:19 +0000
-Message-ID: <32604.c351233426@nixpkgs.nixlore.dev>
-In-Reply-To: <32604@nixpkgs.nixlore.dev>
-References: <32604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Backporting meta fixes and from master
+Date: Wed, 13 Dec 2017 00:32:42 +0000
+Message-ID: <32620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32604#issuecomment-351233426
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32620
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 8.11.0.4 to 8.11.76.8 bump was mainly because I happened to notice that the new version was available. I don't know if this bump actually adds any major benefit. I did try running the new version, though, and everything seems to work OK.
+###### Motivation for this change
 
-The 5.5.0.1 in stable needs to be bumped to a later version because the Skype people changed the 5.5.0.1 deb archive in-place to a version that just prints something along the lines of "you are running an old version of skype, please upgrade" ☹️
+Includes patches from
+
+ - https://github.com/NixOS/nixpkgs/pull/32365
+ - https://github.com/NixOS/nixpkgs/pull/32342
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32620
+base-commit: 034bf234d69432b03f229c51a2108d065d80b2bf
