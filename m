@@ -1,15 +1,17 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libroxml: init at 2.3.0 and osm2xmap: init at 2.0 c1f7b68
-Date: Sat, 09 Dec 2017 12:38:20 +0000
-Message-ID: <30068.c350459000@nixpkgs.nixlore.dev>
-In-Reply-To: <30068@nixpkgs.nixlore.dev>
-References: <30068@nixpkgs.nixlore.dev>
+Subject: Re: Improve handling of rubbish in ghcWithPackages
+Date: Wed, 13 Dec 2017 10:29:31 +0000
+Message-ID: <30304.c351350016@nixpkgs.nixlore.dev>
+In-Reply-To: <30304@nixpkgs.nixlore.dev>
+References: <30304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30068#issuecomment-350459000
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30304#issuecomment-351350016
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the whitespace lines now.
+Filtering non-Haskell packages is a bit too agressive, one might have developer tools installed around.
+
+I suggest we assert on non-derivations to catch errors like this.
