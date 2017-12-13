@@ -1,30 +1,33 @@
-From: "quxbar" <knupfer@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] type-of-html should build now
-Date: Wed, 13 Dec 2017 08:17:48 +0000
-Message-ID: <32627.patch.b0340b6f482c@nixpkgs.nixlore.dev>
-In-Reply-To: <32627@nixpkgs.nixlore.dev>
-References: <32627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 27.0.0.187 -> 28.0.0.126
+Date: Wed, 13 Dec 2017 08:55:48 +0000
+Message-ID: <32628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32627/commits/b0340b6f482c915f4ddaa24197978a78c006b4b2
-X-GitHub-Login: knupfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32628
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 46a220b1a3cc..b6a992990c37 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8330,7 +8330,6 @@ dont-distribute-packages:
-   type-level-bst:                               [ i686-linux, x86_64-linux, x86_64-darwin ]
-   type-level-natural-number-induction:          [ i686-linux, x86_64-linux, x86_64-darwin ]
-   type-level-natural-number-operations:         [ i686-linux, x86_64-linux, x86_64-darwin ]
--  type-of-html:                                 [ i686-linux, x86_64-linux, x86_64-darwin ]
-   type-ord-spine-cereal:                        [ i686-linux, x86_64-linux, x86_64-darwin ]
-   type-ord:                                     [ i686-linux, x86_64-linux, x86_64-darwin ]
-   type-prelude:                                 [ i686-linux, x86_64-linux, x86_64-darwin ]
+Flashplayer update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32628
+base-commit: 3ec3de2ca4ddba5b1df2b31fb22856a25cc96218
