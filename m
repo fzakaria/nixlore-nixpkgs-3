@@ -1,36 +1,32 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Backporting meta fixes and from master
-Date: Wed, 13 Dec 2017 00:32:42 +0000
-Message-ID: <32620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] stdenv/generic/check-meta: fix error message evaluation
+Date: Wed, 13 Dec 2017 00:32:43 +0000
+Message-ID: <32620.patch.cf76a8039be5@nixpkgs.nixlore.dev>
+In-Reply-To: <32620@nixpkgs.nixlore.dev>
+References: <32620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32620/commits/cf76a8039be5e16e7145360c1e41334333b59c04
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Includes patches from
-
- - https://github.com/NixOS/nixpkgs/pull/32365
- - https://github.com/NixOS/nixpkgs/pull/32342
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8ae51ff9c1309933dec9a391c6fa683f179ce45a)
 ---
+ pkgs/stdenv/generic/check-meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32620
-base-commit: 034bf234d69432b03f229c51a2108d065d80b2bf
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 8544d932f81c..be98b1fce325 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -162,7 +162,7 @@ let
+ 
+   checkMetaAttr = k: v:
+     if metaTypes?${k} then
+-      if metaTypes.${k}.check v then null else "key '${k}' has a value ${v} of an invalid type ${builtins.typeOf v}; expected ${metaTypes.${k}.description}"
++      if metaTypes.${k}.check v then null else "key '${k}' has a value ${toString v} of an invalid type ${builtins.typeOf v}; expected ${metaTypes.${k}.description}"
+     else "key '${k}' is unrecognized; expected one of: \n\t      [${lib.concatMapStringsSep ", " (x: "'${x}'") (lib.attrNames metaTypes)}]";
+   checkMeta = meta: if shouldCheckMeta then lib.remove null (lib.mapAttrsToList checkMetaAttr meta) else [];
+ 
