@@ -1,20 +1,28 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build Go binaries with CGO disabled
-Date: Wed, 13 Dec 2017 11:48:19 +0000
-Message-ID: <32617.c351368755@nixpkgs.nixlore.dev>
-In-Reply-To: <32617@nixpkgs.nixlore.dev>
-References: <32617@nixpkgs.nixlore.dev>
+Subject: Haskell package doesn't install properly if it has internal libraries
+Date: Wed, 13 Dec 2017 12:26:26 +0000
+Message-ID: <32631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32617#issuecomment-351368755
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32631
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Go packaging was made with the expectation that each library is a separate Nix derivation, and has not been updated after only self contained Go packages were left. (`go install` would have prevented recompilation of the source.) AFAIK you can work around that with:
-```
-preBuild = ''
-  buildFlagsArray+=(-pkgdir "$TMPDIR")
-''
-```
+https://github.com/NixOS/nixpkgs/blob/afe9649210cace6d3ee9046684d4ea27dc4fd15d/pkgs/development/haskell-modules/generic-builder.nix#L320
+
+results in:
+
+    /nix/store/j4rqdjgf0im2dv7gycg80hplnjrnawxx-gnused-4.4/bin/sed: read error on /nix/store/wfysws2razwl13n2izzsi28w5qd7n41s-package-with-internal-lib-0.1.0.0/lib/ghc-8.2.1/package.conf.d/package-with-internal-lib-0.1.0.0.conf: Is a directory
+
+Attempting to use the package
+https://github.com/NixOS/nixpkgs/blob/afe9649210cace6d3ee9046684d4ea27dc4fd15d/pkgs/development/haskell-modules/generic-builder.nix#L228
+
+results in:
+
+    cp: missing destination file operand after '/tmp/nix-build-test-user-0.1.0.0.drv-0/package.conf.d/'
+    Try 'cp --help' for more information.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32631
