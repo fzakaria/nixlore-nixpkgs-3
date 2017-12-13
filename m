@@ -1,19 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] atk: clean up
-Date: Wed, 13 Dec 2017 22:45:55 +0000
-Message-ID: <32626.c351549737@nixpkgs.nixlore.dev>
-In-Reply-To: <32626@nixpkgs.nixlore.dev>
-References: <32626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recoverjpeg: init at 2.6.1
+Date: Wed, 13 Dec 2017 22:57:08 +0000
+Message-ID: <32650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626#issuecomment-351549737
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32650
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, totem fails to build on hydra, even though it builds fine on my computer.
+###### Motivation for this change
 
-https://hydra.nixos.org/build/65987618
+###### Things done
 
-Edit: Nevermind, just https://github.com/NixOS/nixpkgs/pull/32271.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32650
+base-commit: e4847b797e8d2a8b8e3d3c53b01767b8b0d41ae1
