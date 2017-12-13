@@ -1,21 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: networking cleanup
-Date: Tue, 05 Dec 2017 14:08:51 +0000
-Message-ID: <11529.c349314433@nixpkgs.nixlore.dev>
-In-Reply-To: <11529@nixpkgs.nixlore.dev>
-References: <11529@nixpkgs.nixlore.dev>
+Subject: Re: We have two maven builders!
+Date: Wed, 13 Dec 2017 21:20:58 +0000
+Message-ID: <11546.c351528598@nixpkgs.nixlore.dev>
+In-Reply-To: <11546@nixpkgs.nixlore.dev>
+References: <11546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11529#issuecomment-349314433
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11546#issuecomment-351528598
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushing the current version maintained by SLNOS since #27688 now wants
-to reimplement exactly the same thing.
+The first (maven-build) seems impure. The second is more like cabal2nix.
 
-The submodule bug still persists in the current nixos (this version has
-an ugly workaround and no longer needs any help which didn't come), some
-of the other changes of this branch were reimplemented in nixos in the
-meantime.
+P. S. Hello from 2017 :)
