@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
-Date: Wed, 13 Dec 2017 15:49:32 +0000
-Message-ID: <32552.c351431838@nixpkgs.nixlore.dev>
-In-Reply-To: <32552@nixpkgs.nixlore.dev>
-References: <32552@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Daedalus wallet
+Date: Wed, 13 Dec 2017 19:45:55 +0000
+Message-ID: <32516.c351501160@nixpkgs.nixlore.dev>
+In-Reply-To: <32516@nixpkgs.nixlore.dev>
+References: <32516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#issuecomment-351431838
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32516#issuecomment-351501160
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Ah ok. Looks like you got all that then? Thanks! I still feel like `set -u` is a generally good idea, but yes it has been more work than I thought.
-
-2. hmm `set N` where `N > $#` should make a failing exit status per `help shift`. How come that doesn't break the loop?
-
-3. I'll check those out.
+Ok, thanks for the info! Would be nice to get them built from source though. But that might be quite a big task..
