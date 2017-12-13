@@ -1,37 +1,31 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minikube: fix wrong path for localkube
-Date: Wed, 13 Dec 2017 07:17:00 +0000
-Message-ID: <32625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minikube: fix wrong path for localkube
+Date: Wed, 13 Dec 2017 07:17:01 +0000
+Message-ID: <32625.patch.718f1480228c@nixpkgs.nixlore.dev>
+In-Reply-To: <32625@nixpkgs.nixlore.dev>
+References: <32625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32625/commits/718f1480228cfb92e9f5f11638bd7ac5cebb0c54
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We currently move the `localkube` binary to `/localkube`.  But minikube expects it to be at `/usr/loca/bin/localkube` in the systemd unit
-
-###### Things done
-
-Change the patch, such that it copies the file to the correct destination
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/minikube/localkube.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Related issue upstream that will be resolved by this: kubernetes/minikube/issues/2307
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32625
-base-commit: fc96261aa921b1cc8e0e653a376ba135237434ef
+diff --git a/pkgs/applications/networking/cluster/minikube/localkube.patch b/pkgs/applications/networking/cluster/minikube/localkube.patch
+index 08ec85813a3e..2d69cded555f 100644
+--- a/pkgs/applications/networking/cluster/minikube/localkube.patch
++++ b/pkgs/applications/networking/cluster/minikube/localkube.patch
+@@ -14,7 +14,7 @@ index 1c4b5000..c9f120d4 100644
+ -	if err != nil {
+ -		return errors.Wrap(err, "Error updating localkube from uri")
+ -	}
+-+	localkubeFile = assets.NewBinDataAsset("out/localkube", "/", "localkube", "0777")
+++	localkubeFile = assets.NewBinDataAsset("out/localkube", "/usr/local/bin/", "localkube", "0777")
+  	copyableFiles = append(copyableFiles, localkubeFile)
+ 
+  	// user added files
