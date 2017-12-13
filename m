@@ -1,35 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] gnome3.eog: add gobject introspection dependency
-Date: Wed, 13 Dec 2017 07:18:05 +0000
-Message-ID: <32626.patch.8a9b352becdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] gnome3.gtksourceview: re-add gobject introspection dependency
+Date: Wed, 13 Dec 2017 07:18:06 +0000
+Message-ID: <32626.patch.ff2bda33cc07@nixpkgs.nixlore.dev>
 In-Reply-To: <32626@nixpkgs.nixlore.dev>
 References: <32626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626/commits/8a9b352becdf39dbadc69d8ba1b29b3306b0bec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626/commits/ff2bda33cc07631d08ada2935021a342518fc3e6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/eog/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gtksourceview/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
-index 49ad25a8c5e7..ae0abfd71502 100644
---- a/pkgs/desktops/gnome-3/core/eog/default.nix
-+++ b/pkgs/desktops/gnome-3/core/eog/default.nix
-@@ -1,10 +1,10 @@
- { fetchurl, stdenv, gettext, pkgconfig, itstool, libxml2, libjpeg, gnome3
--, shared_mime_info, wrapGAppsHook, librsvg, libexif }:
-+, shared_mime_info, wrapGAppsHook, librsvg, libexif, gobjectIntrospection }:
+diff --git a/pkgs/desktops/gnome-3/core/gtksourceview/default.nix b/pkgs/desktops/gnome-3/core/gtksourceview/default.nix
+index 363cf1a0c4ac..ca63cbd6cb89 100644
+--- a/pkgs/desktops/gnome-3/core/gtksourceview/default.nix
++++ b/pkgs/desktops/gnome-3/core/gtksourceview/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, atk, cairo, glib, gtk3, pango
+-, libxml2, perl, intltool, gettext, gnome3, dbus, xvfb_run, shared_mime_info }:
++, libxml2, perl, intltool, gettext, gnome3, gobjectIntrospection, dbus, xvfb_run, shared_mime_info }:
  
  stdenv.mkDerivation rec {
    inherit (import ./src.nix fetchurl) name src;
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ pkgconfig gettext itstool wrapGAppsHook ];
-+  nativeBuildInputs = [ pkgconfig gettext itstool wrapGAppsHook gobjectIntrospection ];
+   outputs = [ "out" "dev" ];
  
-   buildInputs = with gnome3;
-     [ libxml2 libjpeg gtk glib libpeas librsvg
+-  nativeBuildInputs = [ pkgconfig intltool gettext perl ]
++  nativeBuildInputs = [ pkgconfig intltool gettext perl gobjectIntrospection ]
+     ++ stdenv.lib.optionals doCheck checkInputs;
+   buildInputs = [ atk cairo glib pango libxml2 ];
+   checkInputs = [ xvfb_run dbus ];
