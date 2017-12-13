@@ -1,15 +1,15 @@
-From: "zsedem" <zsedem@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to create UEFI-only LiveCD?
-Date: Wed, 13 Dec 2017 19:46:35 +0000
-Message-ID: <32590.c351501344@nixpkgs.nixlore.dev>
-In-Reply-To: <32590@nixpkgs.nixlore.dev>
-References: <32590@nixpkgs.nixlore.dev>
+Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
+Date: Wed, 13 Dec 2017 19:50:21 +0000
+Message-ID: <32580.c351502403@nixpkgs.nixlore.dev>
+In-Reply-To: <32580@nixpkgs.nixlore.dev>
+References: <32580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32590#issuecomment-351501344
-X-GitHub-Login: zsedem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-351502403
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually you should have multiple boot options in BIOS for the Live CD, one UEFI and one legacy. Are you sure you selected an EFI boot ? Your output does not like it.
+Yes, that was either "nvidia" or "noveau", not sure what was at that moment (but certainly not hybrid setup).
