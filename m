@@ -1,31 +1,52 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minikube: generate zsh completion
-Date: Wed, 13 Dec 2017 17:20:46 +0000
-Message-ID: <32635.patch.a108f9d40100@nixpkgs.nixlore.dev>
-In-Reply-To: <32635@nixpkgs.nixlore.dev>
-References: <32635@nixpkgs.nixlore.dev>
+Subject: meson should set install dir flags
+Date: Wed, 13 Dec 2017 17:24:56 +0000
+Message-ID: <32636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32635/commits/a108f9d4010019630d7695102fd876ed0790898c
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32636
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/minikube/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
+To prevent issues like [GNOME/polari!15](https://gitlab.gnome.org/GNOME/polari/merge_requests/15), meson setup hook should define install directories just like stdenv
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index d85be77c212d..f69b0e5eca9b 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -65,6 +65,8 @@ in buildGoPackage rec {
-   postInstall = ''
-     mkdir -p $bin/share/bash-completion/completions/
-     MINIKUBE_WANTUPDATENOTIFICATION=false HOME=$PWD $bin/bin/minikube completion bash > $bin/share/bash-completion/completions/minikube
-+    mkdir -p $bin/share/zsh/site-functions/
-+    MINIKUBE_WANTUPDATENOTIFICATION=false HOME=$PWD $bin/bin/minikube completion zsh > $bin/share/zsh/site-functions/_minikube
-   '';
+https://github.com/NixOS/nixpkgs/blob/fc96261aa921b1cc8e0e653a376ba135237434ef/pkgs/build-support/setup-hooks/multiple-outputs.sh#L69-L76
+
+and cmake do
+
+https://github.com/NixOS/nixpkgs/blob/fc96261aa921b1cc8e0e653a376ba135237434ef/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L46-L48
+
+Unfortunately, simple patch like the following will not work
+
+```diff
+--- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+@@ -8,6 +8,16 @@
+     # Build release by default.
+     mesonFlags="--buildtype=${mesonBuildType:-release} $mesonFlags"
  
-   postFixup = "wrapProgram $bin/bin/${pname} --prefix PATH : ${stdenv.lib.makeBinPath binPath}";
++    mesonFlags="\
++        --libdir=${!outputLib}/lib --libexecdir=${!outputLib}/libexec \
++        --bindir=${!outputBin}/bin --sbindir=${!outputBin}/sbin \
++        --includedir=${!outputInclude}/include \
++        --datadir=${!outputInclude}/share \
++        --mandir=${!outputMan}/share/man --infodir=${!outputInfo}/share/info \
++        --localedir=${!outputLib}/share/locale \
++        $mesonFlags"
++
++
+     echo "meson flags: $mesonFlags ${mesonFlagsArray[@]}"
+```
+
+Meson does not like it very much when the directories are not descendants of prefix
+
+> The value of the 'includedir' option is '/nix/store/qpb77b5wj6dkg9rrc3dj4wnxlz8q971m-json-glib-1.4.2-dev/include' which must be a subdir of the prefix '/nix/store/vcdxyfydagll2p7zwp2s2gwdxd64gd0v-json-glib-1.4.2'.
+
+
+See also https://github.com/mesonbuild/meson/issues/2561
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32636
