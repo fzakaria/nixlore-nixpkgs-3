@@ -1,32 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] atk: clean up
-Date: Wed, 13 Dec 2017 07:18:00 +0000
-Message-ID: <32626@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] atk: do not propagate gi
+Date: Wed, 13 Dec 2017 07:18:01 +0000
+Message-ID: <32626.patch.79dd83d46653@nixpkgs.nixlore.dev>
+In-Reply-To: <32626@nixpkgs.nixlore.dev>
+References: <32626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626/commits/79dd83d4665341c8ef4607e758405479b8cf8d1b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes: #32296
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/atk/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32626
-base-commit: 0e37a2cc989be811b362187b3ec014001e260e97
+diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
+index 61c18837782d..f7d3887cc180 100644
+--- a/pkgs/development/libraries/atk/default.nix
++++ b/pkgs/development/libraries/atk/default.nix
+@@ -18,13 +18,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = libintlOrEmpty;
+ 
+-  nativeBuildInputs = [ pkgconfig perl ];
++  nativeBuildInputs = [ pkgconfig perl gobjectIntrospection ];
+ 
+   propagatedBuildInputs = [
+     # Required by atk.pc
+     glib
+-    # TODO: Why propagate?
+-    gobjectIntrospection
+   ];
+ 
+   doCheck = true;
