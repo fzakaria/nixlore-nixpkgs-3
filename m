@@ -1,63 +1,62 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add SOPINE / PINE A64-LTS bootloader
-Date: Wed, 13 Dec 2017 04:16:44 +0000
-Message-ID: <32553.c351277566@nixpkgs.nixlore.dev>
-In-Reply-To: <32553@nixpkgs.nixlore.dev>
-References: <32553@nixpkgs.nixlore.dev>
+Subject: Re: Bumblebee not working with Steam?
+Date: Wed, 13 Dec 2017 04:22:46 +0000
+Message-ID: <32550.c351278281@nixpkgs.nixlore.dev>
+In-Reply-To: <32550@nixpkgs.nixlore.dev>
+References: <32550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32553#issuecomment-351277566
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32550#issuecomment-351278281
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Just" copying the .dts, and the includes, makes it not build anymore.
+So I took a look at the source and played around a bit, and I can see now that `withPrimus` serves to put `primusrun` into the FHS environment and that's about it. I also see one can pass an `extraPkgs` function to add other packages into the FHS environment as well. 
+
+I've used the following in my `configuration.nix` (I have an overlay, but it's shared between hosts and my multimedia PC runs Steam on NixOS but of course has nothing to do with Optimus):
 
 ```
-Error: arch/arm/dts/sun50i-a64-pine64.dts:75.1-6 Label or path emac not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:94.1-6 Label or path mdio not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:120.1-7 Label or path r_rsb not found
-Error: arch/arm/dts/axp803.dtsi:48.1-8 Label or path axp803 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:133.1-11 Label or path reg_aldo2 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:140.1-11 Label or path reg_aldo3 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:147.1-11 Label or path reg_dc1sw not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:151.1-11 Label or path reg_dcdc1 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:158.1-11 Label or path reg_dcdc2 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:172.1-11 Label or path reg_dcdc5 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:179.1-11 Label or path reg_dcdc6 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:186.1-11 Label or path reg_dldo1 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:192.1-11 Label or path reg_dldo2 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:198.1-11 Label or path reg_dldo4 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:204.1-11 Label or path reg_eldo1 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:210.1-11 Label or path reg_fldo1 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:221.1-11 Label or path reg_fldo2 not found
-Error: arch/arm/dts/sun50i-a64-pine64.dts:228.1-13 Label or path reg_rtc_ldo not found
-FATAL ERROR: Syntax error parsing input tree
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:75.1-6 Label or path emac not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:94.1-6 Label or path mdio not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:120.1-7 Label or path r_rsb not found
-Error: arch/arm/dts/axp803.dtsi:48.1-8 Label or path axp803 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:133.1-11 Label or path reg_aldo2 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:140.1-11 Label or path reg_aldo3 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:147.1-11 Label or path reg_dc1sw not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:151.1-11 Label or path reg_dcdc1 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:158.1-11 Label or path reg_dcdc2 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:172.1-11 Label or path reg_dcdc5 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:179.1-11 Label or path reg_dcdc6 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:186.1-11 Label or path reg_dldo1 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:192.1-11 Label or path reg_dldo2 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:198.1-11 Label or path reg_dldo4 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:204.1-11 Label or path reg_eldo1 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:210.1-11 Label or path reg_fldo1 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:221.1-11 Label or path reg_fldo2 not found
-Error: arch/arm/dts/.sun50i-a64-pine64.dtb.pre.tmp:228.1-13 Label or path reg_rtc_ldo not found
+  nixpkgs.config.packageOverrides = superPkgs: {
+    steam = superPkgs.steam.override {
+      withPrimus = true;
+      extraPkgs = p: with p; [
+        glxinfo        # for diagnostics
+        nettools       # for `hostname`, which some scripts expect
+        bumblebee      # for optirun
+      ];
+    };
+  };
 ```
 
-Not knowing much about device trees, I really don't know what labels or paths not being found means.
+It's now clear that `primusrun` and `optirun` can work perfectly well inside the Steam chroot, provided that they are there. But neither of them wraps the FHSUserEnv properly. I think this would be really good to add to whatever Bumblebee documentation we have.
 
-* * *
+Here are the examples of what I mean in the paragraph above. First, with `optirun`:
 
-I've been familiarizing myself with u-boot this evening, and have found out that [I was indeed correct in assuming](http://git.denx.de/?p=u-boot.git;a=blob;f=include/configs/sunxi-common.h;h=26f889dd3eed2cb800b73d05c4bfda51fdc64743;hb=HEAD#l504) that it loads the file according to what `CONFIG_DEFAULT_DEVICE_TREE` is set to. I've looked briefly at alternatives, but it seems that `fdtfile` is not really overridable at build time because of the way it is handled in `sunxi-common.h`.
+```
+$ optirun steam-run glxinfo |grep vendor
+server glx vendor string: SGI
+client glx vendor string: Mesa Project and SGI
+OpenGL vendor string: Intel Open Source Technology Center
+$ steam-run optirun glxinfo |grep vendor
+server glx vendor string: VirtualGL
+client glx vendor string: VirtualGL
+OpenGL vendor string: NVIDIA Corporation
+```
 
-Unless you know some magic or have other tips related to u-boot, I'll be looking into contributing the minor, but impactful copied file change.
+and for `primusrun`:
+```
+$ primusrun steam-run glxinfo |grep vendor
+server glx vendor string: SGI
+client glx vendor string: Mesa Project and SGI
+OpenGL vendor string: Intel Open Source Technology Center
+$ steam-run primusrun glxinfo |grep vendor
+server glx vendor string: NVIDIA Corporation
+client glx vendor string: primus
+OpenGL vendor string: NVIDIA Corporation
+
+```
+
+I think it would be good to add some documentation on this, either to the Steam section of the Nixpkgs documentation, or maybe some Bumblebee documentation for NixOS.
+
+Thanks for pointing me in the right direction, @srhb!
