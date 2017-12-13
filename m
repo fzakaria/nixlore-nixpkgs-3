@@ -1,31 +1,32 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minikube: fix wrong path for localkube
-Date: Wed, 13 Dec 2017 07:17:01 +0000
-Message-ID: <32625.patch.718f1480228c@nixpkgs.nixlore.dev>
-In-Reply-To: <32625@nixpkgs.nixlore.dev>
-References: <32625@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] atk: clean up
+Date: Wed, 13 Dec 2017 07:18:00 +0000
+Message-ID: <32626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32625/commits/718f1480228cfb92e9f5f11638bd7ac5cebb0c54
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/minikube/localkube.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Closes: #32296
 
-diff --git a/pkgs/applications/networking/cluster/minikube/localkube.patch b/pkgs/applications/networking/cluster/minikube/localkube.patch
-index 08ec85813a3e..2d69cded555f 100644
---- a/pkgs/applications/networking/cluster/minikube/localkube.patch
-+++ b/pkgs/applications/networking/cluster/minikube/localkube.patch
-@@ -14,7 +14,7 @@ index 1c4b5000..c9f120d4 100644
- -	if err != nil {
- -		return errors.Wrap(err, "Error updating localkube from uri")
- -	}
--+	localkubeFile = assets.NewBinDataAsset("out/localkube", "/", "localkube", "0777")
-++	localkubeFile = assets.NewBinDataAsset("out/localkube", "/usr/local/bin/", "localkube", "0777")
-  	copyableFiles = append(copyableFiles, localkubeFile)
- 
-  	// user added files
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32626
+base-commit: 0e37a2cc989be811b362187b3ec014001e260e97
