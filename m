@@ -1,19 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
-Date: Wed, 13 Dec 2017 21:50:32 +0000
-Message-ID: <32580.c351536305@nixpkgs.nixlore.dev>
-In-Reply-To: <32580@nixpkgs.nixlore.dev>
-References: <32580@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_firmware-linux-nonfree:_2017-10-09-iwlwifi-fw-2?= =?utf-8?q?017-11-03_->_2017-12-0=E2=80=A6?=
+Date: Wed, 13 Dec 2017 21:54:59 +0000
+Message-ID: <32645.c351537469@nixpkgs.nixlore.dev>
+In-Reply-To: <32645@nixpkgs.nixlore.dev>
+References: <32645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-351536305
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32645#issuecomment-351537469
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just tried this on my system with nouveau and was unable to reproduce it. I've talked to an ex-college of mine who runs Archlinux with gnome3 on nvidia and it works for him, so I asked him for what versions of webkitgtk and nvidia he's running.
-
-On NixOS we're on 387.22 of Nvidia, Arch is on 387.34. I'm working on testing 387.34 at the moment.
-
-Edit: And it did not resolve this issue :/
+After switching to 4.13/14 I had the problem that I could not enable Bluetooth and WLAN at the same time. If both were enabled at the same time, the Bluetooth connection always got lost.
+The following upstream bug report describes everything: https://bugzilla.kernel.org/show_bug.cgi?id=197147
+The bug was fixed in the upstream Linux firmware repository.
