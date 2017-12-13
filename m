@@ -1,33 +1,37 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashplayer: 27.0.0.187 -> 28.0.0.126
-Date: Wed, 13 Dec 2017 08:55:48 +0000
-Message-ID: <32628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashplayer: 27.0.0.187 -> 28.0.0.126
+Date: Wed, 13 Dec 2017 08:55:49 +0000
+Message-ID: <32628.patch.67527c23aa6b@nixpkgs.nixlore.dev>
+In-Reply-To: <32628@nixpkgs.nixlore.dev>
+References: <32628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32628/commits/67527c23aa6b5717e9b8f2ff129affa683bd20a0
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Flashplayer update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/chromium/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32628
-base-commit: 3ec3de2ca4ddba5b1df2b31fb22856a25cc96218
+diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
+index d9adad1189f8..5b0b32b1d4d9 100644
+--- a/pkgs/applications/networking/browsers/chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
+@@ -94,12 +94,12 @@ let
+ 
+   flash = stdenv.mkDerivation rec {
+     name = "flashplayer-ppapi-${version}";
+-    version = "27.0.0.187";
++    version = "28.0.0.126";
+ 
+     src = fetchzip {
+       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/"
+           + "${version}/flash_player_ppapi_linux.x86_64.tar.gz";
+-      sha256 = "102z9aflm0a29klc26jch3wl4y8hdrxzqdqvf5yj0bnibx3hwpsy";
++      sha256 = "0sidn6fzpwij9hqm13m3pmadpx76688qggcxaly828l2gr2b1s2b";
+       stripRoot = false;
+     };
+ 
