@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Wed, 13 Dec 2017 01:05:29 +0000
-Message-ID: <29396.c351247446@nixpkgs.nixlore.dev>
-In-Reply-To: <29396@nixpkgs.nixlore.dev>
-References: <29396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove openstack
+Date: Wed, 13 Dec 2017 17:27:40 +0000
+Message-ID: <29491.c351462852@nixpkgs.nixlore.dev>
+In-Reply-To: <29491@nixpkgs.nixlore.dev>
+References: <29491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-351247446
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29491#issuecomment-351462852
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej both are now fixed
+and here we are once again, 4 months later :)
+unfortunately the PR now has a lot of conflicts, i will retry what you have done 👍
