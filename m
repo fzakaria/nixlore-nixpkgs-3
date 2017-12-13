@@ -1,40 +1,32 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "antonxy" <antonxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] whitespace
-Date: Wed, 13 Dec 2017 00:32:50 +0000
-Message-ID: <32620.patch.7d16425ad330@nixpkgs.nixlore.dev>
-In-Reply-To: <32620@nixpkgs.nixlore.dev>
-References: <32620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yubico-piv-tool: 1.4.4 -> 1.5.0
+Date: Wed, 13 Dec 2017 00:40:58 +0000
+Message-ID: <32621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32620/commits/7d16425ad3306be9499cf89bfb32792516101959
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32621
+X-GitHub-Login: antonxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I want to use the new util functions in the ykpiv library
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 085e8fd5efb8..179c515e7a32 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -27029,7 +27029,7 @@ EOF
- 
-   preshed = callPackage ../development/python-modules/preshed { };
- 
--  backports_weakref = callPackage ../development/python-modules/backports_weakref { }; 
-+  backports_weakref = callPackage ../development/python-modules/backports_weakref { };
- 
-   thinc = callPackage ../development/python-modules/thinc { };
- 
-@@ -27038,7 +27038,7 @@ EOF
-   behave = callPackage ../development/python-modules/behave { };
- 
-   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
-- 
-+
-   parse = callPackage ../development/python-modules/parse { };
- 
-   parse-type = callPackage ../development/python-modules/parse-type { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (None)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32621
+base-commit: e5629dc51a313c3b99725616718d2deff49cd891
