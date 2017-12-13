@@ -1,17 +1,33 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "pierrebeaucamp" <pierrebeaucamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 27.0.0.187 -> 28.0.0.126
-Date: Wed, 13 Dec 2017 15:12:32 +0000
-Message-ID: <32628.c351419915@nixpkgs.nixlore.dev>
-In-Reply-To: <32628@nixpkgs.nixlore.dev>
-References: <32628@nixpkgs.nixlore.dev>
+Subject: Re: Can't build Go binaries with CGO disabled
+Date: Wed, 13 Dec 2017 15:28:42 +0000
+Message-ID: <32617.c351425155@nixpkgs.nixlore.dev>
+In-Reply-To: <32617@nixpkgs.nixlore.dev>
+References: <32617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32628#issuecomment-351419915
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32617#issuecomment-351425155
+X-GitHub-Login: pierrebeaucamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better to use this as it includes Flash fixes for Firefox as well
+Unfortunately your preBuild hook didn't change anything and the compilation still fails with the same error. However, I was able to make _some_ progress using:
 
-https://github.com/NixOS/nixpkgs/pull/32630
+```
+CGO_ENABLED=0;
+buildFlags = "-pkgdir=$TMPDIR";
+```
+
+This seems to trigger a successful rebuild of the standard library (including `net`), however a lot of our dependencies are now failing. For example:
+
+```
+golang.org/x/text/unicode/norm
+# golang.org/x/text/unicode/norm
+go/src/golang.org/x/text/unicode/norm/normalize.go:15:2: can't find import: "golang.org/x/text/transform"
+```
+```
+golang.org/x/crypto/bcrypt                                                                                         
+# golang.org/x/crypto/bcrypt                                                                                       
+go/src/golang.org/x/crypto/bcrypt/bcrypt.go:15:2: can't find import: "golang.org/x/crypto/blowfish"
+```
