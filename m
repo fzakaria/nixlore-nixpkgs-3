@@ -1,51 +1,31 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] elmPackages: properly override the whole dep tree
-Date: Wed, 13 Dec 2017 10:19:52 +0000
-Message-ID: <32629.patch.35c51fdba38f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] haskell generic builder: remove references only for .conf in libdir
+Date: Wed, 13 Dec 2017 10:19:53 +0000
+Message-ID: <32629.patch.49af79629d4c@nixpkgs.nixlore.dev>
 In-Reply-To: <32629@nixpkgs.nixlore.dev>
 References: <32629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32629/commits/35c51fdba38f55abf35a89387763ed8347d400a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32629/commits/49af79629d4c974bffc101155df55577def7537f
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/elm/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index 450768c099ff..86357d57d1a5 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -45,7 +45,7 @@ let
-       let hlib = haskell.lib;
-           elmRelease = import ./packages/release.nix { inherit (self) callPackage; };
-           elmPkgs' = elmRelease.packages;
--          elmPkgs = lib.mapAttrs (name: value: hlib.disableSharedExecutables value) (elmPkgs' // {
-+          elmPkgs = elmPkgs' // {
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 568068004bd0..86b9aa66a320 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -484,7 +484,7 @@ stdenv.mkDerivation ({
+     # *.conf, we have to also remove the data directory so that it
+     # doesn't appear under data-dir field creating a cycle.
+     find ${libDir}/ -type f -exec echo Removing ${dataDir} refs from "{}" \;
+-    find ${libDir}/ -type f -exec \
++    find ${libDir}/ -type f -name '*.conf -exec \
+       remove-references-to -t ${dataDir} "{}" \;
+     ''}
  
-             elm-reactor = hlib.overrideCabal elmPkgs'.elm-reactor (drv: {
-               buildTools = drv.buildTools or [] ++ [ self.elm-make ];
-@@ -85,7 +85,7 @@ let
-                 ];
-               });
-             };
--          });
-+          };
-       in elmPkgs // {
-         inherit elmPkgs;
-         elmVersion = elmRelease.version;
-@@ -97,6 +97,10 @@ let
-           sha256 = "16lz21bp9j14xilnq8yym22p3saxvc9fsgfcf5awn2a6i6n527xn";
-           libraryHaskellDepends = drv.libraryHaskellDepends ++ [super.concatenative];
-         });
-+        mkDerivation = args: super.mkDerivation (args // {
-+          # reduce closure size for bin outputs
-+          enableSharedExecutables = false;
-+        });
-       };
-   };
- in hsPkgs.elmPkgs // {
