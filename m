@@ -1,17 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "knupfer" <knupfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
-Date: Wed, 13 Dec 2017 07:53:58 +0000
-Message-ID: <32580.c351311518@nixpkgs.nixlore.dev>
-In-Reply-To: <32580@nixpkgs.nixlore.dev>
-References: <32580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] type-of-html should build now
+Date: Wed, 13 Dec 2017 08:17:47 +0000
+Message-ID: <32627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-351311518
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32627
+X-GitHub-Login: knupfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Hey, you mentioned this issue here https://github.com/NixOS/nixpkgs/pull/31407#issuecomment-343548520, do you happen to have a setup with NVIDIA on your system?
+- [x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
 
-Maybe you as well can leave a comment on the webkit tracker if you have any more information.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32627
+base-commit: 3ec3de2ca4ddba5b1df2b31fb22856a25cc96218
