@@ -1,42 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] simple-scan: add gobject introspection dependency
-Date: Wed, 13 Dec 2017 07:18:07 +0000
-Message-ID: <32626.patch.2f14c9da6823@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] gtk2: add gobject introspection dependency
+Date: Wed, 13 Dec 2017 07:18:08 +0000
+Message-ID: <32626.patch.987d4595babf@nixpkgs.nixlore.dev>
 In-Reply-To: <32626@nixpkgs.nixlore.dev>
 References: <32626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626/commits/2f14c9da68231821778da560469c2ef41f64f69c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32626/commits/987d4595babf64016131ab9cdb5cd9f56b10e4b3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/simple-scan/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gtk+/2.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/simple-scan/default.nix b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-index 27a1e4b0be5b..a30467c1862d 100644
---- a/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-+++ b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-@@ -1,13 +1,17 @@
- { stdenv, fetchurl, meson, ninja, pkgconfig, gettext, itstool, wrapGAppsHook
- , cairo, gdk_pixbuf, colord, glib, gtk, gusb, packagekit, libwebp
--, libxml2, sane-backends, vala, gnome3 }:
-+, libxml2, sane-backends, vala, gnome3, gobjectIntrospection }:
+diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
+index 45222b7d7fcc..169fd119d51f 100644
+--- a/pkgs/development/libraries/gtk+/2.x.nix
++++ b/pkgs/development/libraries/gtk+/2.x.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, gettext, glib, atk, pango, cairo, perl, xorg
+-, gdk_pixbuf, libintlOrEmpty, xlibsWrapper
++, gdk_pixbuf, libintlOrEmpty, xlibsWrapper, gobjectIntrospection
+ , xineramaSupport ? stdenv.isLinux
+ , cupsSupport ? true, cups ? null
+ , gdktarget ? "x11"
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
+   setupHook = ./setup-hook.sh;
  
-   buildInputs = [ cairo gdk_pixbuf colord glib gnome3.defaultIconTheme gusb
-                 gtk libwebp packagekit sane-backends vala ];
--  nativeBuildInputs = [ meson ninja gettext itstool pkgconfig wrapGAppsHook libxml2 ];
-+  nativeBuildInputs = [
-+    meson ninja gettext itstool pkgconfig wrapGAppsHook libxml2
-+    # For setup hook
-+    gobjectIntrospection
-+  ];
+-  nativeBuildInputs = [ setupHook perl pkgconfig gettext ];
++  nativeBuildInputs = [ setupHook perl pkgconfig gettext gobjectIntrospection ];
  
-   postPatch = ''
-     patchShebangs data/meson_compile_gschema.py
+   patches = [ ./2.0-immodules.cache.patch ./gtk2-theme-paths.patch ];
+ 
