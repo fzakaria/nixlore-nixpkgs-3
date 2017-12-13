@@ -1,38 +1,34 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zfs/spl bump to 0.7.4 to fix incompatibility with 4.14
-Date: Wed, 13 Dec 2017 13:00:56 +0000
-Message-ID: <32634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs: 0.7.3 -> 0.7.4
+Date: Wed, 13 Dec 2017 13:00:57 +0000
+Message-ID: <32634.patch.79939b29eab9@nixpkgs.nixlore.dev>
+In-Reply-To: <32634@nixpkgs.nixlore.dev>
+References: <32634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32634/commits/79939b29eab9a1f63db4119066d037330681f998
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/31640
-
-###### Things done
-On this:
-* Ran nix-build nixos/tests/installer.nix -A zfsroot
-
-On a private cherry-pick against release-17.09:
-* Booted my machine set to 4.14.3
-* Ran nix-build nixos/tests/installer.nix -A zfsroot (which isn't really exciting as the default kernel on release-17.09 is 4.9)
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32634
-base-commit: afe9649210cace6d3ee9046684d4ea27dc4fd15d
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 8d6aa033d898..5ede0a91b291 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -140,9 +140,9 @@ in {
+     incompatibleKernelVersion = null;
+ 
+     # this package should point to the latest release.
+-    version = "0.7.3";
++    version = "0.7.4";
+ 
+-    sha256 = "1bbajrwfilnmfhn1n69gvsaznyc4q29wi7nkwc0p9r4dli37w28b";
++    sha256 = "1djm97nlipn0fch1vcvpw94bnfvg9ylv9i2hp46dzaxhdh7bm265";
+ 
+     extraPatches = [
+       (fetchpatch {
