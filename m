@@ -1,15 +1,17 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PulseAudio: Disable flat volume?
-Date: Thu, 14 Dec 2017 16:55:07 +0000
-Message-ID: <5632.c351770361@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2017 16:58:53 +0000
+Message-ID: <5632.c351772023@nixpkgs.nixlore.dev>
 In-Reply-To: <5632@nixpkgs.nixlore.dev>
 References: <5632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632#issuecomment-351770361
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632#issuecomment-351772023
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`zoom-us` on nixos definitely sets system volume to 100% and blows out my eardrums with flat volumes.  Skype used to do it too, but I haven't used it in a long time.  I think anything making ALSA assumptions behaves poorly.
+@mikefaille Your issue does not fit the description of what "flat volume" feature does. You can test if disabling it helps by doing https://github.com/NixOS/nixpkgs/issues/5632#issuecomment-233253203
+
+@bdimcheff Thank you, I'll check it.
