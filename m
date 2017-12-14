@@ -1,17 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutemaze: init at 1.2.1
-Date: Thu, 14 Dec 2017 12:08:52 +0000
-Message-ID: <32646.r83482457@nixpkgs.nixlore.dev>
-In-Reply-To: <32646@nixpkgs.nixlore.dev>
-References: <32646@nixpkgs.nixlore.dev>
+Subject: error: TeX Live package xdvi-22.87.03 is missing hash!
+Date: Thu, 14 Dec 2017 12:16:11 +0000
+Message-ID: <32661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32646#pullrequestreview-83482457
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32661
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nixpkgs at 8cdd9d56de158550ed6cc307c85df4d2462b5e01 cannot evaluate:
 
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+    texlive.combine {
+      inherit (self.texlive) scheme-medium xdvi 
+    };
+
+Cc: @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32661
