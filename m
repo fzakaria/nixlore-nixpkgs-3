@@ -1,31 +1,37 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblscp: 0.5.8 -> 0.6.0
-Date: Thu, 14 Dec 2017 13:41:06 +0000
-Message-ID: <32664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblscp: 0.5.8 -> 0.6.0
+Date: Thu, 14 Dec 2017 13:41:07 +0000
+Message-ID: <32664.patch.04e837e1fad9@nixpkgs.nixlore.dev>
+In-Reply-To: <32664@nixpkgs.nixlore.dev>
+References: <32664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32664/commits/04e837e1fad9f4995ea371983dada41dcffde1a9
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/liblscp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32664
-base-commit: 3f3e548312fe8153a1aa96c2d77075083b5c5afe
+diff --git a/pkgs/development/libraries/liblscp/default.nix b/pkgs/development/libraries/liblscp/default.nix
+index 36f1b7bd532b..1a5a4baf8086 100644
+--- a/pkgs/development/libraries/liblscp/default.nix
++++ b/pkgs/development/libraries/liblscp/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "liblscp-${version}";
+-  version = "0.5.8";
++  version = "0.6.0";
+ 
+   src = fetchurl {
+-    url = "http://download.linuxsampler.org/packages/${name}.tar.gz";
+-    sha256 = "00cfafkw1n80sdjwm9zdsg5vx287wqpgpbajd3zmiz415wzr84dn";
++    url = "https://download.linuxsampler.org/packages/${name}.tar.gz";
++    sha256 = "1rl7ssdzj0z3658yvdijmb27n2lcwmplx4qxg5mwrm07pvs7i75k";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
