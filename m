@@ -1,32 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_meson:_0.43.0_=E2=86=92_0.44.0?=
-Date: Thu, 14 Dec 2017 10:02:52 +0000
-Message-ID: <32660@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_meson:_0.43.0_=E2=86=92_0.44.0?=
+Date: Thu, 14 Dec 2017 10:02:53 +0000
+Message-ID: <32660.patch.1e60ccdf475c@nixpkgs.nixlore.dev>
+In-Reply-To: <32660@nixpkgs.nixlore.dev>
+References: <32660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32660/commits/1e60ccdf475c64d8766f3eeab3e47be1e1f576c9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-http://mesonbuild.com/Release-notes-for-0-44-0.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32660
-base-commit: fe61c3b84e8e81a8ec2bf6b3ed2a0e8652cea190
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 8092e9b16f1a..5db0bce21f79 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -1,12 +1,12 @@
+ { lib, python3Packages }:
+ python3Packages.buildPythonApplication rec {
+-  version = "0.43.0";
++  version = "0.44.0";
+   pname = "meson";
+   name = "${pname}-${version}";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0qn5hyzvam3rimn7g3671s1igj7fbkwdnf5nc8jr4d5swy25mq61";
++    sha256 = "1rpqp9iwbvr4xvfdh3iyfh1ha274hbb66jbgw3pa5a73x4d4ilqn";
+   };
+ 
+   postFixup = ''
