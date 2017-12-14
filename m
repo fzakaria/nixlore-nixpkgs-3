@@ -1,26 +1,33 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nuke openstack (again)
-Date: Thu, 14 Dec 2017 15:38:02 +0000
-Message-ID: <32637.rc156977103@nixpkgs.nixlore.dev>
-In-Reply-To: <32637.rc156941003@nixpkgs.nixlore.dev>
-References: <32637@nixpkgs.nixlore.dev> <32637.rc156941003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coursier: fix shebang
+Date: Thu, 14 Dec 2017 15:42:09 +0000
+Message-ID: <32669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32637#discussion_r156977103
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32669
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12747,840 +12600,162 @@ in {
->      };
->    };
->  
-> -  oslosphinx = buildPythonPackage rec {
-> -    name = "oslosphinx-3.3.1";
-> +  rfc3986 = callPackage ../development/python-modules/rfc3986 { };
-> +
-> +   cachetools_1 = callPackage ../development/python-modules/cachetools/1.nix {};
+###### Motivation for this change
 
-Yes, i saw weird indentation in the `python-packages.nix` but i haven't touched it to keep the PR clean.
+Do not override phases for the fixupPhase to patch the script interpreter of .coursier-wrapped.
+
+Fixes the sandboxed build of scalafmt: https://github.com/NixOS/nixpkgs/pull/32442#issuecomment-351742204
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32669
+base-commit: 9759b658465f9d85e9ac78cf5f2fe665ea52aca9
