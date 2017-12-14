@@ -1,15 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skypeforlinux: 8.11.0.4 -> 8.11.76.8
-Date: Thu, 14 Dec 2017 21:58:39 +0000
-Message-ID: <32604.c351848675@nixpkgs.nixlore.dev>
-In-Reply-To: <32604@nixpkgs.nixlore.dev>
-References: <32604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awsebcli: 3.12.0 -> 3.12.1
+Date: Thu, 14 Dec 2017 22:16:26 +0000
+Message-ID: <32685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32604#issuecomment-351848675
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32685
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we should not merge this one then.
+###### Motivation for this change
+
+Bump to latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32685
+base-commit: a3b84e03a0a1edc9810d54dc816eb34f3e78a43f
