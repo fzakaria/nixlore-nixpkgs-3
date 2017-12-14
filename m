@@ -1,21 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fails compiling clang/llvm
-Date: Thu, 14 Dec 2017 14:38:41 +0000
-Message-ID: <32656.c351728681@nixpkgs.nixlore.dev>
-In-Reply-To: <32656@nixpkgs.nixlore.dev>
-References: <32656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kicad: init unstable at version 2017-12-11
+Date: Thu, 14 Dec 2017 14:39:05 +0000
+Message-ID: <32648.rc156960194@nixpkgs.nixlore.dev>
+In-Reply-To: <32648.rc156940129@nixpkgs.nixlore.dev>
+References: <32648@nixpkgs.nixlore.dev> <32648.rc156940129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32656#issuecomment-351728681
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32648#discussion_r156960194
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Err, if you're building in the sandbox ... why does your locale matter?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19017,6 +19017,12 @@ with pkgs;
+>      boost = boost160;
+>    };
+>  
+> +  kicad-unstable = callPackage ../applications/science/electronics/kicad/unstable.nix {
 
-There have been some fixes re:python3 upstream but since we build with python2 I'm not sure they'd help.  But maybe :).
-
-Also 5.0.1 should be released soon, might want to try that (think -rc3 is latest).
-
-If you have ideas how I might reproduce it, would be interested in sorting this out :).
+Then I 'll use `pythonPackages.callPackage`for uniformity. Unless you object.
+If you object, I propose to also change the others in a separate PR.
