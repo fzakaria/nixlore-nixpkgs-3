@@ -1,16 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: TeX Live package xdvi-22.87.03 is missing hash!
-Date: Thu, 14 Dec 2017 18:31:40 +0000
-Message-ID: <32661.c351796918@nixpkgs.nixlore.dev>
-In-Reply-To: <32661@nixpkgs.nixlore.dev>
-References: <32661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coursier: fix shebang
+Date: Thu, 14 Dec 2017 18:35:57 +0000
+Message-ID: <32669.merged.1513276557@nixpkgs.nixlore.dev>
+In-Reply-To: <32669@nixpkgs.nixlore.dev>
+References: <32669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32661#issuecomment-351796918
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32669
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, here is a relevant snapshot of pkgs.nix with the original hashes:
-https://gist.github.com/veprbl/3dc563802c97a95bcdc4eac6650ede7d
+Merged into master as 165dbace8451839fd9bbb9528e6fa4a325ff9805.
