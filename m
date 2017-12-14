@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skypeforlinux: 8.11.0.4 -> 8.11.76.8
-Date: Thu, 14 Dec 2017 21:27:47 +0000
-Message-ID: <32604.c351840948@nixpkgs.nixlore.dev>
-In-Reply-To: <32604@nixpkgs.nixlore.dev>
-References: <32604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.2 -> 0.0.3
+Date: Thu, 14 Dec 2017 21:29:08 +0000
+Message-ID: <32607.c351841334@nixpkgs.nixlore.dev>
+In-Reply-To: <32607@nixpkgs.nixlore.dev>
+References: <32607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32604#issuecomment-351840948
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32607#issuecomment-351841334
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `x.y.0.z` versions proved to be much more stable than `x.y.76.z` (even counting the recent rebuild, fixed in #32667), so ~the reasoning from https://github.com/NixOS/nixpkgs/pull/31129#discussion_r148616508 still stands and~ Skype should not be updated to 8.11.76.8.
+cherry picked here ff49c5f5a11b27126e300497ee142ca79551eba4
