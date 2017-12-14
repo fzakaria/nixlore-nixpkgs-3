@@ -1,15 +1,31 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: -builder.sh: line 15: lib: unbound variable
-Date: Thu, 14 Dec 2017 13:33:16 +0000
-Message-ID: <32663.c351711707@nixpkgs.nixlore.dev>
-In-Reply-To: <32663@nixpkgs.nixlore.dev>
-References: <32663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liblscp: 0.5.8 -> 0.6.0
+Date: Thu, 14 Dec 2017 13:41:06 +0000
+Message-ID: <32664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32663#issuecomment-351711707
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32664
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the builder.sh https://paste.simplylinux.ch/view/ac2536a9
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32664
+base-commit: 3f3e548312fe8153a1aa96c2d77075083b5c5afe
