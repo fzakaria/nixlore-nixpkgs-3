@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: 2016 -> 2017
-Date: Wed, 13 Dec 2017 13:51:19 +0000
-Message-ID: <30332.merged.1513173079@nixpkgs.nixlore.dev>
-In-Reply-To: <30332@nixpkgs.nixlore.dev>
-References: <30332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/luksroot.nix: fallback to interactive password entry when no keyfile found
+Date: Thu, 14 Dec 2017 12:44:51 +0000
+Message-ID: <30416.c351701020@nixpkgs.nixlore.dev>
+In-Reply-To: <30416@nixpkgs.nixlore.dev>
+References: <30416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416#issuecomment-351701020
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8df38f6ddaa45fe81200ba1330f8c223f515d92a.
+Sorry for the delay.
+I finally went for `fallbackToPassword`.
+If nobody objects, I think this is ready to merge.
