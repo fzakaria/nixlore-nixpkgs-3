@@ -1,27 +1,33 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitless: init at 0.8.5
-Date: Thu, 14 Dec 2017 01:47:33 +0000
-Message-ID: <32611.rc156835331@nixpkgs.nixlore.dev>
-In-Reply-To: <32611.rc156826313@nixpkgs.nixlore.dev>
-References: <32611@nixpkgs.nixlore.dev> <32611.rc156826313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: set default version to 0.11
+Date: Thu, 14 Dec 2017 02:15:44 +0000
+Message-ID: <32652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32611#discussion_r156835331
-X-GitHub-Login: cransom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32652
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    sha256 = "1v22i5lardswpqb6vxjgwra3ac8652qyajbijfj18vlkhajz78hq";
-> +  };
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/gl --prefix PATH : ${git}/bin
-> +  '';
-> +
-> +  propagatedBuildInputs = (with pythonPackages; [ sh pygit2 clint ]) ++ [ git ];
+###### Motivation for this change
 
-Updated. I thought I needed it previously as it was failing during testing. It turns out it's due to gitless not knowing how to deal with headless repos.
+The latest minor release should be safe enough for master?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32652
+base-commit: ea15e43693908291b48f3852c32721a085aa8f84
