@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 0.6.8 -> 1.3.0
-Date: Thu, 14 Dec 2017 15:30:11 +0000
-Message-ID: <32442.c351744005@nixpkgs.nixlore.dev>
-In-Reply-To: <32442@nixpkgs.nixlore.dev>
-References: <32442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pythonPackages.quandl: 3.0.0 -> 3.2.1
+Date: Thu, 14 Dec 2017 16:49:20 +0000
+Message-ID: <32202.merged.1513270160@nixpkgs.nixlore.dev>
+In-Reply-To: <32202@nixpkgs.nixlore.dev>
+References: <32202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32442#issuecomment-351744005
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32202
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll fix it.
+Merged into master as fbc452c836d1cd8f923621086eead2abfd2b1698.
