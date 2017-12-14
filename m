@@ -1,33 +1,31 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: set default version to 0.11
-Date: Thu, 14 Dec 2017 02:15:44 +0000
-Message-ID: <32652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: set default version to 0.11
+Date: Thu, 14 Dec 2017 02:15:45 +0000
+Message-ID: <32652.patch.071fe757fcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <32652@nixpkgs.nixlore.dev>
+References: <32652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32652/commits/071fe757fcf131681127719c9be1c29aad18d35f
 X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The latest minor release should be safe enough for master?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32652
-base-commit: ea15e43693908291b48f3852c32721a085aa8f84
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f549e571abe5..716194197f9e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19685,7 +19685,7 @@ with pkgs;
+   # convenience if someone doesn't want to have to think about which plugins to use.
+   terraform_0_10-full = terraform_0_10.withPlugins lib.attrValues;
+ 
+-  terraform = terraform_0_9;
++  terraform = terraform_0_11;
+ 
+   terraform-inventory = callPackage ../applications/networking/cluster/terraform-inventory {};
+ 
