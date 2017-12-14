@@ -1,19 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.setuptools: 36.7.1 -> 38.2.3
-Date: Thu, 14 Dec 2017 19:16:10 +0000
-Message-ID: <32244.c351808363@nixpkgs.nixlore.dev>
-In-Reply-To: <32244@nixpkgs.nixlore.dev>
-References: <32244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC/RDY] neomutt: 2017-12-08 -> 2017-12-15
+Date: Thu, 14 Dec 2017 19:37:46 +0000
+Message-ID: <32546.c351813993@nixpkgs.nixlore.dev>
+In-Reply-To: <32546@nixpkgs.nixlore.dev>
+References: <32546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32244#issuecomment-351808363
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32546#issuecomment-351813993
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the reference, here is what had been broken when this change has reached master:
-https://hydra.nixos.org/eval/1417673?filter=.x86_64-linux&compare=1417366
-and here is a recent status:
-https://hydra.nixos.org/eval/1418287?filter=.x86_64-linux&compare=1417366
-(Of course not all breakage is due to the update.)
+I have added now nullmailer as optional dependency and tested it. autosetup finds the sendmail binary, when i set  `withSentmail` to true by default. That means, `"ac_cv_path_SENDMAIL=sendmail"` (from https://github.com/NixOS/nixpkgs/commit/8d46191ddc99981f311cbcafbdda0ea047fb021b) is not necessary anymore.
+
+Additionally, i have now added lua as an optional dependency and tested if it occurs in `neomutt -v`
+
+I think this PR can be merged now.
