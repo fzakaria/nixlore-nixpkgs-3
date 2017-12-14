@@ -1,84 +1,34 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thefuck: 3.18 -> 3.25
-Date: Thu, 14 Dec 2017 17:36:52 +0000
-Message-ID: <32672.patch.9f5b8aaec4a6@nixpkgs.nixlore.dev>
-In-Reply-To: <32672@nixpkgs.nixlore.dev>
-References: <32672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.2 -> 0.0.3
+Date: Thu, 14 Dec 2017 17:37:12 +0000
+Message-ID: <32673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32672/commits/9f5b8aaec4a62e7866276c4754321c6627c06434
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32673
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #32670
----
- pkgs/tools/misc/thefuck/default.nix | 38 ++++++++++++++++++-----------
- pkgs/top-level/all-packages.nix     |  2 +-
- 2 files changed, 25 insertions(+), 15 deletions(-)
+###### Motivation for this change
+Discord tend to break their client whenever they do a release. When 0.0.2 was released, 0.0.1 stopped working entirely. Now 0.0.3 is out, so 0.0.2 is dead as well.
 
-diff --git a/pkgs/tools/misc/thefuck/default.nix b/pkgs/tools/misc/thefuck/default.nix
-index b399077bc5b4..788529125da5 100644
---- a/pkgs/tools/misc/thefuck/default.nix
-+++ b/pkgs/tools/misc/thefuck/default.nix
-@@ -1,22 +1,32 @@
--{ fetchurl, stdenv, pkgs, ... }:
-+{ stdenv, fetchFromGitHub, buildPythonApplication
-+, colorama, decorator, psutil, pyte, six
-+, pytest, pytest-mock
-+}:
- 
--pkgs.pythonPackages.buildPythonPackage rec {
--  name = "${pname}-${version}";
-+buildPythonApplication rec {
-   pname = "thefuck";
--  version = "3.18";
-+  version = "3.25";
- 
--  src = fetchurl {
--    url = "https://github.com/nvbn/${pname}/archive/${version}.tar.gz";
--    sha256 = "1xsvkqh89rgxq5w03mnlcfkn9y39nfwhb2pjabjspcc2mi2mq5y6";
-+  src = fetchFromGitHub {
-+    owner = "nvbn";
-+    repo = "${pname}";
-+    rev = version;
-+    sha256 = "090mg809aac932lgqmjxm4za53lg3bjprj562sp189k47xs4wijv";
-   };
- 
--  propagatedBuildInputs = with pkgs.pythonPackages; [
--    psutil
--    colorama
--    six
--    decorator
--    pathlib2
--  ];
-+  propagatedBuildInputs = [ colorama decorator psutil pyte six ];
-+
-+  checkInputs = [ pytest pytest-mock ];
-+
-+  checkPhase = ''
-+    export HOME=$TMPDIR
-+    export LANG=en_US.UTF-8
-+    export XDG_CACHE_HOME=$TMPDIR/cache
-+    export XDG_CONFIG_HOME=$TMPDIR/config
-+    py.test
-+  '';
-+
-+  doCheck = false; # The above is only enough for tests to pass outside the sandbox.
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/nvbn/thefuck;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da625136fcbf..15db26e0e4d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4716,7 +4716,7 @@ with pkgs;
- 
-   thc-hydra = callPackage ../tools/security/thc-hydra { };
- 
--  thefuck = callPackage ../tools/misc/thefuck { };
-+  thefuck = python3Packages.callPackage ../tools/misc/thefuck { };
- 
-   thin-provisioning-tools = callPackage ../tools/misc/thin-provisioning-tools {  };
- 
+17.09 has discord-0.0.2 and 17.03 has discord-0.0.1. Both are broken. I guess 17.03 isn't updated but I think 17.09 should be? I don't know how that's handled.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32673
+base-commit: 8a11e0d13376de31aa631be28f69771adf6e8e67
