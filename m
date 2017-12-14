@@ -1,15 +1,28 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: fixing sha256
-Date: Thu, 14 Dec 2017 15:01:24 +0000
-Message-ID: <32667.c351735400@nixpkgs.nixlore.dev>
-In-Reply-To: <32667@nixpkgs.nixlore.dev>
-References: <32667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nuke openstack (again)
+Date: Thu, 14 Dec 2017 15:03:54 +0000
+Message-ID: <32637.rc156967047@nixpkgs.nixlore.dev>
+In-Reply-To: <32637.rc156941003@nixpkgs.nixlore.dev>
+References: <32637@nixpkgs.nixlore.dev> <32637.rc156941003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32667#issuecomment-351735400
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32637#discussion_r156967047
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have confirmed that the package data did not change. If this happens again we could store and hash the unpacked deb.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12747,840 +12600,162 @@ in {
+>      };
+>    };
+>  
+> -  oslosphinx = buildPythonPackage rec {
+> -    name = "oslosphinx-3.3.1";
+> +  rfc3986 = callPackage ../development/python-modules/rfc3986 { };
+> +
+> +   cachetools_1 = callPackage ../development/python-modules/cachetools/1.nix {};
+
+weird, i fix this commit.
+
+EDIT: i think the github preview fucked this part up. Diff looks ok in `git` cli
