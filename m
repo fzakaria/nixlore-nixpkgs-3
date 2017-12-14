@@ -1,15 +1,28 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ardour won't build on the latest unstable.
-Date: Thu, 14 Dec 2017 20:17:00 +0000
-Message-ID: <32676.c351824015@nixpkgs.nixlore.dev>
-In-Reply-To: <32676@nixpkgs.nixlore.dev>
-References: <32676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recoverjpeg: init at 2.6.1
+Date: Thu, 14 Dec 2017 20:17:15 +0000
+Message-ID: <32650.r83632145@nixpkgs.nixlore.dev>
+In-Reply-To: <32650@nixpkgs.nixlore.dev>
+References: <32650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32676#issuecomment-351824015
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32650#pullrequestreview-83632145
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Thanks a lot!
+Failure for system: x86_64-darwin
+
+```
+error: Package ‘recoverjpeg-2.6.1’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/misc/recoverjpeg/default.nix:23 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
