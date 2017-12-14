@@ -1,42 +1,32 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs: 9.2.0 -> 9.3.0, libuv: 1.16.1 -> 1.18.0
-Date: Thu, 14 Dec 2017 22:41:26 +0000
-Message-ID: <32686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs: 9.2.0 -> 9.3.0
+Date: Thu, 14 Dec 2017 22:41:27 +0000
+Message-ID: <32686.patch.fa3d6c322e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <32686@nixpkgs.nixlore.dev>
+References: <32686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32686/commits/fa3d6c322e3d26c2b7b0c7df09a48a426d9629ad
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Making `nodejs_9_x` up-to-date.
-
-###### Things done
-
-nodejs 9.3.0 didn't compile using libuv 1.16.1, so I've also upgraded libuv. libuv has a lot of dependencies, which I haven't all build yet. A previous PR for nodejs 9 and libuv seemed to be building fine.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (tried using `nix-shell -p nox --run "nox-review wip --against upstream/master"`, but fails due to using Nix 1.12pre4911_b30d1e7). Manually tested the following:
-  - [x] neovim
-  - [x] nodejs_9_x
-  - [ ] pixie
-  - [ ] neovim
-  - [ ] libwebsockets
-  - [ ] cmake
-  - [ ] ... others
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/v9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32686
-base-commit: 0f2a1e9ef9ac15fc025c5e7b1c46ea8c8815dd39
+diff --git a/pkgs/development/web/nodejs/v9.nix b/pkgs/development/web/nodejs/v9.nix
+index 8a1cd2d148d1..1a2184d4cb9a 100644
+--- a/pkgs/development/web/nodejs/v9.nix
++++ b/pkgs/development/web/nodejs/v9.nix
+@@ -5,7 +5,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "9.2.0";
+-    sha256 = "1hmvwfbavk2axqz9kin8b5zsld25gznhvlz55h3yl6nwx9iz5jk4";
++    version = "9.3.0";
++    sha256 = "1kap1hi4am5advfp6yb3bd5nhd2wx2j72cjq8qqg7yh95xg0g25j";
+     patches = lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
+   }
