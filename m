@@ -1,46 +1,28 @@
-From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update haskell.md
-Date: Thu, 14 Dec 2017 03:19:03 +0000
-Message-ID: <32653.patch.4bbb9fca5101@nixpkgs.nixlore.dev>
-In-Reply-To: <32653@nixpkgs.nixlore.dev>
-References: <32653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recoverjpeg: init at 2.6.1
+Date: Thu, 14 Dec 2017 03:31:15 +0000
+Message-ID: <32650.r83389520@nixpkgs.nixlore.dev>
+In-Reply-To: <32650@nixpkgs.nixlore.dev>
+References: <32650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32653/commits/4bbb9fca5101b89550f07788151474cb31b77d3f
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32650#pullrequestreview-83389520
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unindent prose that was incorrectly being displayed as code.
----
- doc/languages-frameworks/haskell.md | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Success for system: aarch64-linux
 
-diff --git a/doc/languages-frameworks/haskell.md b/doc/languages-frameworks/haskell.md
-index afcba13488be..bf8bcd7e704a 100644
---- a/doc/languages-frameworks/haskell.md
-+++ b/doc/languages-frameworks/haskell.md
-@@ -777,14 +777,14 @@ to find out the store path of the system's zlib library. Now, you can
-     stack --extra-lib-dirs=/nix/store/alsvwzkiw4b7ip38l4nlfjijdvg3fvzn-zlib-1.2.8/lib build
-     ```
- 
--    Typically, you'll need `--extra-include-dirs` as well. It's possible
--    to add those flag to the project's `stack.yaml` or your user's
--    global `~/.stack/global/stack.yaml` file so that you don't have to
--    specify them manually every time. But again, you're likely better off
--    using Stack's Nix support instead.
--
--    The same thing applies to `cabal configure`, of course, if you're
--    building with `cabal-install` instead of Stack.
-+Typically, you'll need `--extra-include-dirs` as well. It's possible
-+to add those flag to the project's `stack.yaml` or your user's
-+global `~/.stack/global/stack.yaml` file so that you don't have to
-+specify them manually every time. But again, you're likely better off
-+using Stack's Nix support instead.
-+
-+The same thing applies to `cabal configure`, of course, if you're
-+building with `cabal-install` instead of Stack.
- 
- ### Creating statically linked binaries
- 
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1
+shrinking /nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1/bin/recovermov
+shrinking /nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1/bin/recoverjpeg
+gzipping man pages under /nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1/share/man/
+stripping (with flags -S) in /nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1/bin
+patching script interpreter paths in /nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1
+/nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1/bin/remove-duplicates: interpreter directive changed from " /usr/bin/python" to "/nix/store/v9xgfkq6xjqvvx7w5ffsvhg250g2i2nk-python-2.7.14/bin/python"
+/nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1/bin/sort-pictures: interpreter directive changed from " /bin/sh" to "/nix/store/1zs9yh57pzsbrf2g51q1qzaxkrmnm7vk-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1...
+/nix/store/gd4n7m3mpss6rwvpl7sv3vw03nwmy2bl-recoverjpeg-2.6.1
+```
