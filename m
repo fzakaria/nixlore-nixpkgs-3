@@ -1,15 +1,23 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pqiv: 2.10.1 -> 2.10.2
-Date: Thu, 14 Dec 2017 18:52:38 +0000
-Message-ID: <32632.c351802259@nixpkgs.nixlore.dev>
-In-Reply-To: <32632@nixpkgs.nixlore.dev>
-References: <32632@nixpkgs.nixlore.dev>
+Subject: Re: error: TeX Live package xdvi-22.87.03 is missing hash!
+Date: Thu, 14 Dec 2017 19:01:09 +0000
+Message-ID: <32661.c351804524@nixpkgs.nixlore.dev>
+In-Reply-To: <32661@nixpkgs.nixlore.dev>
+References: <32661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32632#issuecomment-351802259
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32661#issuecomment-351804524
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej thank you!
+I estimated some closure sizes of the ```scheme-basic``` (using ```du -sch $(nix-store -qR $(nix-build '<nixpkgs>' -A texlive.combined.scheme-basic))```).
+
+With luatex, metafont and xdvi: 275M
+With metafont and xdvi, but without luatex: 263M
+Without luatex, metafont and xdvi: 187M
+
+I guess luatex was moved not because of its size, but for some other reason (maybe it is not useful without the rest of ```collection-luatex```)
+```scheme-small``` without luatex, metafont and xdvi: 379M
+```scheme-medium``` without luatex, metafont and xdvi: 1.5G
