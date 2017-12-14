@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nuke openstack (again)
-Date: Thu, 14 Dec 2017 15:14:45 +0000
-Message-ID: <32637.rc156970047@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2017 15:38:02 +0000
+Message-ID: <32637.rc156977103@nixpkgs.nixlore.dev>
 In-Reply-To: <32637.rc156941003@nixpkgs.nixlore.dev>
 References: <32637@nixpkgs.nixlore.dev> <32637.rc156941003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32637#discussion_r156970047
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32637#discussion_r156977103
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +   cachetools_1 = callPackage ../development/python-modules/cachetools/1.nix {};
 
-Actually, I think at some point the indentation is also incorrect in `python-packages.nix` already before these changes.
+Yes, i saw weird indentation in the `python-packages.nix` but i haven't touched it to keep the PR clean.
