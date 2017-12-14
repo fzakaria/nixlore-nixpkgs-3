@@ -1,100 +1,57 @@
-From: "Thane Gill" <me@thanegill.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.gssapi from 1.1.4 -> 1.2.0 Fix for darwin move to separate module
-Date: Thu, 14 Dec 2017 21:14:16 +0000
-Message-ID: <32681.patch.c69531be7f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <32681@nixpkgs.nixlore.dev>
-References: <32681@nixpkgs.nixlore.dev>
+Subject: Python scripts can't access global site package dir
+Date: Thu, 14 Dec 2017 21:18:48 +0000
+Message-ID: <32682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32681/commits/c69531be7f5c02dfecef6f20efde105e6b64a53d
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32682
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gssapi/default.nix         | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 ++-----------------
- 2 files changed, 30 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/gssapi/default.nix
+## Issue description
 
-diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
-new file mode 100644
-index 000000000000..7b90f10338cb
---- /dev/null
-+++ b/pkgs/development/python-modules/gssapi/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, pkgs, lib, buildPythonPackage, fetchPypi, six, enum34, decorator,
-+nose, shouldbe, gss, krb5Full, which, darwin }:
-+
-+buildPythonPackage rec {
-+  pname = "gssapi";
-+  version = "1.2.0";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1q6ccpz6anl9vggwxdq32wp6xjh2lyfbf7av6jqnmvmyqdfwh3b9";
-+  };
-+
-+  LD_LIBRARY_PATH="${pkgs.krb5Full}/lib";
-+
-+  buildInputs = [ krb5Full which nose shouldbe ]
-+  ++ ( if stdenv.isDarwin then [ darwin.apple_sdk.frameworks.GSS ] else [ gss ] );
-+
-+  propagatedBuildInputs =  [ decorator enum34 six ];
-+
-+  doCheck = false; # No such file or directory: '/usr/sbin/kadmin.local'
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://pypi.python.org/pypi/gssapi;
-+    description = "Python GSSAPI Wrapper";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 015edb4ef701..715e1ccd8fec 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -220,6 +220,8 @@ in {
- 
-   diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
- 
-+  gssapi = callPackage ../development/python-modules/gssapi { };
-+
-   h5py = callPackage ../development/python-modules/h5py {
-     hdf5 = pkgs.hdf5;
-   };
-@@ -9288,32 +9290,6 @@ in {
-     };
-   };
- 
--  gssapi = buildPythonPackage rec {
--    version = "1.1.4";
--    name = "gssapi-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/gssapi/${name}.tar.gz";
--      sha256 = "0mdl7m6h57n0zkfmm6fqz0hldfxrb2d7d48k2lhc8hqbr3962c7x";
--    };
--
--    GSSAPI_SUPPORT_DETECT = "false";
--    LD_LIBRARY_PATH="${pkgs.krb5Full}/lib";
--
--    buildInputs = [ pkgs.gss pkgs.krb5Full pkgs.which
--                    self.nose self.shouldbe ];
--
--    propagatedBuildInputs = with self; [ decorator enum34 six ];
--
--    doCheck = false; # No such file or directory: '/usr/sbin/kadmin.local'
--
--    meta = {
--      homepage = https://pypi.python.org/pypi/gssapi;
--      description = "Python GSSAPI Wrapper";
--      license = licenses.mit;
--    };
--  };
--
-   gyp = buildPythonPackage rec {
-     name = "gyp-${version}";
-     version = "2015-06-11";
+I recognize that this is by design, however I have to install a python script from inside a regular build, and I can't seem to manage to install it.
+
+Exact error:
+
+```bash
+installing lammps.py in Python site-packages dir
+running install
+running build
+running build_py
+creating build
+creating build/lib
+copying lammps.py -> build/lib
+running install_lib
+copying build/lib/lammps.py -> /nix/store/pjxvh01jhjm9m62lwm5vbnn0ml5xd35s-python-2.7.14/lib/python2.7/site-packages
+Installation into global site-packages dir failed.
+Trying user site dir /homeless-shelter/.local/lib/python2.7/site-packages now.
+running install
+Installation into user site package dir failed.
+Go to ../python and install manually.
+'lmp_mpi' -> '/nix/store/gz9shiwih1jzm0fbp10isn7m885rd4n7-lammps-2017-10-23/bin/lammps'
+'liblammps.so' -> '/nix/store/gz9shiwih1jzm0fbp10isn7m885rd4n7-lammps-2017-10-23/lib/liblammps.so'
+'liblammps_mpi.so' -> '/nix/store/gz9shiwih1jzm0fbp10isn7m885rd4n7-lammps-2017-10-23/lib/liblammps_mpi.so'
+```
+
+### Steps to reproduce
+
+Try using the attached lammps build script.
+[default.txt](https://github.com/NixOS/nixpkgs/files/1560751/default.txt)
+
+## Technical details
+
+```bash
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.3-1-zen, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(haozeke): `"nixpkgs-18.03pre122585.b212125b541"`
+ - nixpkgs: `/home/haozeke/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32682
