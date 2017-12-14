@@ -1,18 +1,20 @@
-From: "jaens" <jaens@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-unstable channel not updating
-Date: Thu, 14 Dec 2017 04:00:58 +0000
-Message-ID: <32654@nixpkgs.nixlore.dev>
+Subject: firefox out of date on release-17.09; needs newer rust version
+Date: Thu, 14 Dec 2017 05:58:52 +0000
+Message-ID: <32655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32654
-X-GitHub-Login: jaens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32655
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last update was on Dec 4th:
+## Issue description
 
-nixos-unstable               3eccd0b11d1 premake5: 5.0.0pre.alpha.11 -> 5.0.0-alpha12
+The latest version of Firefox depends on a newer version of rust, so it is not as easy as usual to bump it on the `release-17.09` channel. See #31706.
+
+Firefox is [currently at version 56.0.2](https://github.com/NixOS/nixpkgs/blob/release-17.09/pkgs/applications/networking/browsers/firefox/packages.nix#L9) in `release-17.09`; lots of security vulnerabilities have been patched in newer versions of firefox.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32654
+GitHub: https://github.com/NixOS/nixpkgs/issues/32655
