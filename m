@@ -1,15 +1,28 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-cash: 2.9.4 -> 3.0
-Date: Thu, 14 Dec 2017 22:17:05 +0000
-Message-ID: <32642.c351853075@nixpkgs.nixlore.dev>
-In-Reply-To: <32642@nixpkgs.nixlore.dev>
-References: <32642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pqiv: add dependencies needed to enable all backends
+Date: Thu, 14 Dec 2017 22:19:28 +0000
+Message-ID: <32678.rc157077919@nixpkgs.nixlore.dev>
+In-Reply-To: <32678.patch.e11be36eaffd@nixpkgs.nixlore.dev>
+References: <32678@nixpkgs.nixlore.dev> <32678.patch.e11be36eaffd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32642#issuecomment-351853075
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32678#discussion_r157077919
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm, then I'll leave the original electrum as it is, though it is kind of poor ux to crash out-of-the-box if running directly from nixpkgs. Then again, it's simple enough to fix if you know how to ... @ttuegel I'm still a little unclear why it is that there were no problems of this kind with qt4? Simply a change in architecture between qt4 and 5?
+> diff --git a/pkgs/applications/graphics/pqiv/default.nix b/pkgs/applications/graphics/pqiv/default.nix
+> @@ -12,7 +33,13 @@ stdenv.mkDerivation (rec {
+> [...]
+> -  buildInputs = [ getopt which gtk3 ];
+> +  buildInputs = [ getopt which gtk ]
+> +    ++ stdenv.lib.optional supportArchives libarchive
+> +    ++ stdenv.lib.optional supportMisc imagemagick
+> +    ++ stdenv.lib.optional supportPDF poppler
+> +    ++ stdenv.lib.optional supportPS libspectre
+> +    ++ stdenv.lib.optional supportVideo ffmpeg
+> +    ++ stdenv.lib.optional supportWebP libwebp;
+
+Do we really need options for all dependencies? 
+People can do `pqiv.override { libarchive = null; }` to disable dependencies.
