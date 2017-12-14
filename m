@@ -1,15 +1,15 @@
-From: "evhan" <evhan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: 4.11.0 -> 4.13.0
-Date: Thu, 14 Dec 2017 23:30:57 +0000
-Message-ID: <32679.c351868035@nixpkgs.nixlore.dev>
-In-Reply-To: <32679@nixpkgs.nixlore.dev>
-References: <32679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmicfg: 1.27.0 -> 1.27.1
+Date: Thu, 14 Dec 2017 23:34:13 +0000
+Message-ID: <32638.merged.1513294453@nixpkgs.nixlore.dev>
+In-Reply-To: <32638@nixpkgs.nixlore.dev>
+References: <32638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32679#issuecomment-351868035
-X-GitHub-Login: evhan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32638
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, cheers.
+Merged into master as 1a98fc40e9bbfe6bdf17930b5fa926b3f50e5d27.
