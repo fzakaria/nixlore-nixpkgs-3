@@ -1,25 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nuke openstack (again)
-Date: Thu, 14 Dec 2017 23:21:21 +0000
-Message-ID: <32637.rc157088994@nixpkgs.nixlore.dev>
-In-Reply-To: <32637.patch.71767ee3c757@nixpkgs.nixlore.dev>
-References: <32637@nixpkgs.nixlore.dev> <32637.patch.71767ee3c757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pqiv: add dependencies needed to enable all backends
+Date: Thu, 14 Dec 2017 23:30:15 +0000
+Message-ID: <32678.c351867913@nixpkgs.nixlore.dev>
+In-Reply-To: <32678@nixpkgs.nixlore.dev>
+References: <32678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32637#discussion_r157088994
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32678#issuecomment-351867913
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -281,8 +281,8 @@
->        stanchion = 262;
->        riak-cs = 263;
->        infinoted = 264;
-> -      keystone = 265;
-> -      glance = 266;
-> +      # keystone = 265; # unused
-> +      # glance = 266; #unused
+@orivej okay, sounds good to me! Certainly makes things quite a bit simpler :).
 
-We usually use `unused` when only either group id or user id is unused.
+I wanted gtk2 for my own purposes -- but if that's the only "option" left... I don't think it's worth bothering with in nixpkgs proper.
+
+I'll update the PR shortly :).
