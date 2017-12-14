@@ -1,45 +1,33 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.topkg: add some comments
-Date: Thu, 14 Dec 2017 20:57:40 +0000
-Message-ID: <32680.patch.6328c97a7b80@nixpkgs.nixlore.dev>
-In-Reply-To: <32680@nixpkgs.nixlore.dev>
-References: <32680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.gssapi from 1.1.4 -> 1.2.0
+Date: Thu, 14 Dec 2017 21:14:15 +0000
+Message-ID: <32681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32680/commits/6328c97a7b800e55fd332f0c196c42ecdd2ecd44
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32681
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/topkg/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Fix for darwin. Move to separate module
 
-diff --git a/pkgs/development/ocaml-modules/topkg/default.nix b/pkgs/development/ocaml-modules/topkg/default.nix
-index 7bcd0cdd115c..9a655e055131 100644
---- a/pkgs/development/ocaml-modules/topkg/default.nix
-+++ b/pkgs/development/ocaml-modules/topkg/default.nix
-@@ -1,3 +1,10 @@
-+/* Topkg is a packager for distributing OCaml software. This derivation
-+provides facilities to describe derivations for OCaml libraries
-+using topkg.
-+The `buildPhase` and `installPhase` attributes can be reused directly
-+in many cases. When more fine-grained control on how to run the “topkg”
-+build system is required, the attribute `run` can be used.
-+*/
- { stdenv, fetchurl, ocaml, findlib, ocamlbuild, result, opam }:
- 
- if !stdenv.lib.versionAtLeast ocaml.version "4.01"
-@@ -5,6 +12,11 @@ then throw "topkg is not available for OCaml ${ocaml.version}"
- else
- 
- let
-+/* This command allows to run the “topkg” build system.
-+ * It is usually called with `build` or `test` as argument.
-+ * Packages that use `topkg` may call this command as part of
-+ *  their `buildPhase` or `checkPhase`.
-+*/
-   run = "ocaml -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib/ pkg/pkg.ml";
- in
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32681
+base-commit: 26012087e9d10f9d24af983df360d283e92706fd
