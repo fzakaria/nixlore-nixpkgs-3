@@ -1,34 +1,37 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: 0.0.2 -> 0.0.3
-Date: Thu, 14 Dec 2017 17:37:12 +0000
-Message-ID: <32673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: 0.0.2 -> 0.0.3
+Date: Thu, 14 Dec 2017 17:37:13 +0000
+Message-ID: <32673.patch.ed854631c0e5@nixpkgs.nixlore.dev>
+In-Reply-To: <32673@nixpkgs.nixlore.dev>
+References: <32673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32673/commits/ed854631c0e56fd3cfc26b7890f7bef08d60d236
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Discord tend to break their client whenever they do a release. When 0.0.2 was released, 0.0.1 stopped working entirely. Now 0.0.3 is out, so 0.0.2 is dead as well.
-
-17.09 has discord-0.0.2 and 17.03 has discord-0.0.1. Both are broken. I guess 17.03 isn't updated but I think 17.09 should be? I don't know how that's handled.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32673
-base-commit: 8a11e0d13376de31aa631be28f69771adf6e8e67
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 853a6c96a7a4..0fb05eda4a8e 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -7,12 +7,12 @@
+ stdenv.mkDerivation rec {
+ 
+     pname = "discord";
+-    version = "0.0.2";
++    version = "0.0.3";
+     name = "${pname}-${version}";
+ 
+     src = fetchurl {
+         url = "https://cdn.discordapp.com/apps/linux/${version}/${pname}-${version}.tar.gz";
+-        sha256 = "0sb7l0rrpqxzn4fndjr50r5xfiid1f81p22gda4mz943yv37mhfz";
++        sha256 = "1yxxy9q75zlgk1b4winw4zy9yxk5pn8x4camh52n6v3mw6gq0bfh";
+     };
+ 
+     nativeBuildInputs = [ makeWrapper ];
