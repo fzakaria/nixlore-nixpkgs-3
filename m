@@ -1,15 +1,15 @@
-From: "avodonosov" <avodonosov@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install Firefox 57 on i686-linux
-Date: Thu, 14 Dec 2017 10:25:30 +0000
-Message-ID: <32074.c351670391@nixpkgs.nixlore.dev>
-In-Reply-To: <32074@nixpkgs.nixlore.dev>
-References: <32074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Sync all-cabal-hashes with a38a3e2
+Date: Thu, 14 Dec 2017 10:35:51 +0000
+Message-ID: <32096.closed.1513247751@nixpkgs.nixlore.dev>
+In-Reply-To: <32096@nixpkgs.nixlore.dev>
+References: <32096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32074#issuecomment-351670391
-X-GitHub-Login: avodonosov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
+Closed without merging.
