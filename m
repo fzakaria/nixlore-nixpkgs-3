@@ -1,57 +1,55 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python scripts can't access global site package dir
-Date: Thu, 14 Dec 2017 21:18:48 +0000
-Message-ID: <32682@nixpkgs.nixlore.dev>
+Subject: buildEnv reports collisions for files not in pathsToLink
+Date: Thu, 14 Dec 2017 21:22:10 +0000
+Message-ID: <32683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32682
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32683
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I recognize that this is by design, however I have to install a python script from inside a regular build, and I can't seem to manage to install it.
+If there are two derivations in buildEnv.paths that have a common path between them, buildEnv will report a collision regardless of if that path is part of pathsToLink.
 
-Exact error:
-
-```bash
-installing lammps.py in Python site-packages dir
-running install
-running build
-running build_py
-creating build
-creating build/lib
-copying lammps.py -> build/lib
-running install_lib
-copying build/lib/lammps.py -> /nix/store/pjxvh01jhjm9m62lwm5vbnn0ml5xd35s-python-2.7.14/lib/python2.7/site-packages
-Installation into global site-packages dir failed.
-Trying user site dir /homeless-shelter/.local/lib/python2.7/site-packages now.
-running install
-Installation into user site package dir failed.
-Go to ../python and install manually.
-'lmp_mpi' -> '/nix/store/gz9shiwih1jzm0fbp10isn7m885rd4n7-lammps-2017-10-23/bin/lammps'
-'liblammps.so' -> '/nix/store/gz9shiwih1jzm0fbp10isn7m885rd4n7-lammps-2017-10-23/lib/liblammps.so'
-'liblammps_mpi.so' -> '/nix/store/gz9shiwih1jzm0fbp10isn7m885rd4n7-lammps-2017-10-23/lib/liblammps_mpi.so'
-```
+I think the cause of this is that buildenv/builder.pl only calls isInPathsToLink *after* it calls checkCollision.
 
 ### Steps to reproduce
 
-Try using the attached lammps build script.
-[default.txt](https://github.com/NixOS/nixpkgs/files/1560751/default.txt)
+For example, if two derivations foo and bar have common files in /src, and you invoke buildEnv like so:
+<pre>
+buildEnv
+  { name = "environment";
+    paths = [foo bar];
+    pathsToLink =
+      [ "/bin"
+        "/include"
+        "/lib"
+        "/lib64"
+        "/share"
+      ];
+  }
+</pre>
+
+It will fail with a collision error.
+
+### Workarounds
+
+Set `ignoreCollisions = true;`
 
 ## Technical details
 
-```bash
+<pre>
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.3-1-zen, Arch Linux, noversion`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(haozeke): `"nixpkgs-18.03pre122585.b212125b541"`
- - nixpkgs: `/home/haozeke/.nix-defexpr/channels/nixpkgs`
-```
+ - host os: `Linux 4.9.61, NixOS, 17.09.git.15b79d9 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"unstable-18.03pre121925.3eccd0b11d1, nixos-17.09.2281.b4a0c011e81"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32682
+GitHub: https://github.com/NixOS/nixpkgs/issues/32683
