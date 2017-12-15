@@ -1,27 +1,24 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qemu cannot build on macOS due to case insensitive filenames
-Date: Fri, 15 Dec 2017 06:33:28 +0000
-Message-ID: <32701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.topkg: refactoring
+Date: Fri, 15 Dec 2017 06:42:46 +0000
+Message-ID: <32680.rc157132692@nixpkgs.nixlore.dev>
+In-Reply-To: <32680.rc157093005@nixpkgs.nixlore.dev>
+References: <32680@nixpkgs.nixlore.dev> <32680.rc157093005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32701
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32680#discussion_r157132692
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symptom:
-```
-$ nix-build '<nixpkgs-next>' -A qemu
-these derivations will be built:
-  /nix/store/15nva20ix2444sxpd868hf07waz7mz34-qemu-2.10.1.drv
-building path(s) ‘/nix/store/6hl1k17kzzb2x85bzwmz7a5jqh79hbyd-qemu-2.10.1’
-unpacking sources
-unpacking source archive /nix/store/1q6b9pz9g0qb5lp5jakxd3q3yi3agm7a-qemu-2.10.1.tar.bz2
-tar: qemu-2.10.1/roms/u-boot/scripts/Kconfig: Cannot open: File exists
-tar: Exiting with failure status due to previous errors
-```
-This started happening a few months ago because there is a directory named `kconfig` under scripts as well.
+> diff --git a/pkgs/development/ocaml-modules/topkg/default.nix b/pkgs/development/ocaml-modules/topkg/default.nix
+> @@ -13,14 +17,15 @@ stdenv.mkDerivation rec {
+>      sha256 = "1slrzbmyp81xhgsfwwqs2d6gxzvqx0gcp34rq00h5iblhcq7myx6";
+>    };
+>  
+> -  nativeBuildInputs = [ opam ];
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32701
+I’m not sure to understand your comment. I removed this line because no `opam` stuff from the environment (`$PATH`) is used during the build. Instead, the absolute path to `opam-installer` is resolved by `nix` when evaluating the `installPhase` attribute.
+
+I’ve no clue how cross-compilation works with `nixpkgs` but I guess it’s not just a matter of having `opam` for the build architecture: how to get an OCaml cross-compiler? how to run it alongside `ocaml` for the build architecture (to run the build system, itself written in OCaml)?
