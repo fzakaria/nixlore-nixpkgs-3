@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] texlive: 2016 -> 2017
-Date: Thu, 14 Dec 2017 18:04:46 +0000
-Message-ID: <30332.c351790082@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2017 15:34:15 +0000
+Message-ID: <30332.c352035042@nixpkgs.nixlore.dev>
 In-Reply-To: <30332@nixpkgs.nixlore.dev>
 References: <30332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332#issuecomment-351790082
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332#issuecomment-352035042
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(those following this PR, please take a look at my comment on the issue @vcunat linked above: https://github.com/NixOS/nixpkgs/issues/32661#issuecomment-351789892 )
+Does someone have all the tarballs?  I tried to add the IPFS pin and pre-fill with the _current_ versions served upstream, but IPFS seems stuck, so it's likely that some of the texlive packages are currently not downloadable (via nixpkgs).  If you have it in IPFS, it should be enough to start the daemon and mine should automatically re-mirror it AFAIK.
