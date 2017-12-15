@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libva: 1.7.3 -> 2.0.0
-Date: Fri, 15 Dec 2017 20:48:00 +0000
-Message-ID: <32599.c352108125@nixpkgs.nixlore.dev>
-In-Reply-To: <32599@nixpkgs.nixlore.dev>
-References: <32599@nixpkgs.nixlore.dev>
+Subject: Re: steam fails to start (on 17.09)
+Date: Fri, 15 Dec 2017 20:51:40 +0000
+Message-ID: <32687.c352108849@nixpkgs.nixlore.dev>
+In-Reply-To: <32687@nixpkgs.nixlore.dev>
+References: <32687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599#issuecomment-352108125
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32687#issuecomment-352108849
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
+Fix is backported, this now can be closed.
