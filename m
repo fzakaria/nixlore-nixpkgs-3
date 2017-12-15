@@ -1,25 +1,35 @@
-From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
-Date: Fri, 15 Dec 2017 23:07:13 +0000
-Message-ID: <32651.c352134059@nixpkgs.nixlore.dev>
-In-Reply-To: <32651@nixpkgs.nixlore.dev>
-References: <32651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fribidi: update source
+Date: Fri, 15 Dec 2017 23:07:54 +0000
+Message-ID: <32725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352134059
-X-GitHub-Login: nickbeljaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32725
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume that with sha256 don't run fetchSubmodules, becouse cmake error watch this:
+###### Motivation for this change
 
+Fixes #32709.
 
--- Using in-tree libdxfrw
-CMake Error at CMakeLists.txt:99 (add_subdirectory):
-The source directory
-/tmp/nix-build-solvespace-2.x.drv-0/solvespace-b1d87bf/extlib/libdxfrw
-does not contain a CMakeLists.txt file.
+/cc @Fuuzetsu
 
+###### Things done
 
-Without sha256 build sucess. Anybody understand why? If this sha256 wrong error must be early.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32725
+base-commit: fc5756ea5e4a73624e0cfbb0e3eef247fc312547
