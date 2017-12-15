@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "yellowgh0st" <yellowgh0st@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Background command gets appended to custom Xsession with no option to disable it
-Date: Fri, 15 Dec 2017 09:44:34 +0000
-Message-ID: <32548.c351960882@nixpkgs.nixlore.dev>
-In-Reply-To: <32548@nixpkgs.nixlore.dev>
-References: <32548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xfce.xfdesktop: appending bug fix
+Date: Fri, 15 Dec 2017 18:41:40 +0000
+Message-ID: <32204.c352080768@nixpkgs.nixlore.dev>
+In-Reply-To: <32204@nixpkgs.nixlore.dev>
+References: <32204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32548#issuecomment-351960882
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32204#issuecomment-352080768
+X-GitHub-Login: yellowgh0st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you are supposed to set `xserver.displayManager.sessionCommands` instead. At least that's what I'm currently doing to set a background.
-Anyway we should add an option to change `.background-image` to something else.
+@joachifm Thanks. Done.
