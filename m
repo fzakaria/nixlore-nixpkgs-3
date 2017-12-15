@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python scripts can't access global site package dir
-Date: Fri, 15 Dec 2017 16:19:46 +0000
-Message-ID: <32682.closed.1513354786@nixpkgs.nixlore.dev>
-In-Reply-To: <32682@nixpkgs.nixlore.dev>
-References: <32682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pqiv: add dependencies needed to enable all backends
+Date: Fri, 15 Dec 2017 16:29:12 +0000
+Message-ID: <32678.c352049351@nixpkgs.nixlore.dev>
+In-Reply-To: <32678@nixpkgs.nixlore.dev>
+References: <32678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32682
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32678#issuecomment-352049351
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No, it's just because my research project doesn't fully support gtk3 yet O:).  If anyone comes around asking for it later we can add it at that point.  Thanks though!
