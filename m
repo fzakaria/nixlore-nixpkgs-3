@@ -1,15 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra: 3.0.9 -> 3.11.1
-Date: Fri, 15 Dec 2017 08:48:15 +0000
-Message-ID: <32702.c351948106@nixpkgs.nixlore.dev>
-In-Reply-To: <32702@nixpkgs.nixlore.dev>
-References: <32702@nixpkgs.nixlore.dev>
+Subject: nixpkgs unstable breaks stackage 7.XX
+Date: Fri, 15 Dec 2017 09:00:56 +0000
+Message-ID: <32704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32702#issuecomment-351948106
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32704
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cassandra 3.0 continues to be supported until after the next major version (which is not planned), so I suggest we keep supporting it too. People often like a very stable database and the 3.0 series seems to be precisely that. I suggest keeping it and pointing the cassandra attribute at 3.15.
+```
+$ stack build --nix
+...
+error: attribute ‘ghc801’ missing, at (string):1:70
+```
+
+GHC801 was removed in 398b36431d6f08b4b9902a8e2d2d4eb0bd34e435
+
+The easiest fix would be to alias `ghc801` to `ghc802`, but going forward we should discuss what is our advertised API for downstream package managers.
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32704
