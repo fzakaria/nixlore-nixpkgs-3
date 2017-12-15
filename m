@@ -1,35 +1,87 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Backport Steam fix to 17.09
-Date: Fri, 15 Dec 2017 20:04:59 +0000
-Message-ID: <32721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: add /steamrt/run.sh
+Date: Fri, 15 Dec 2017 20:05:00 +0000
+Message-ID: <32721.patch.1b0dd7240041@nixpkgs.nixlore.dev>
+In-Reply-To: <32721@nixpkgs.nixlore.dev>
+References: <32721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32721/commits/1b0dd72400412e9cf93a4d2aeb55e4f455f6e0a3
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This is needed for Steam which expects run.sh to print runtime library paths.
 
-Fixes #32687. Original commit: https://github.com/NixOS/nixpkgs/commit/459e4b78db754872dfbd741e9f136d8998ffcaff
+Fixes #32687.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from 459e4b78db754872dfbd741e9f136d8998ffcaff)
 ---
+ pkgs/games/steam/chrootenv.nix | 40 ++++++++++++++++++++++------------
+ 1 file changed, 26 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32721
-base-commit: 711379f7a85b6f6f697c4a32bd9594ebe0bf2ddb
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index 0c59821bdd26..d0377f8bf8a5 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -36,6 +36,20 @@ let
+       ++ lib.optional withPrimus primus
+       ++ extraPkgs pkgs;
+ 
++  ldPath = map (x: "/steamrt/${steam-runtime-wrapped.arch}/" + x) steam-runtime-wrapped.libs
++           ++ lib.optionals (steam-runtime-wrapped-i686 != null) (map (x: "/steamrt/${steam-runtime-wrapped-i686.arch}/" + x) steam-runtime-wrapped-i686.libs);
++
++  runSh = writeScript "run.sh" ''
++    #!${stdenv.shell}
++    runtime_paths="${lib.concatStringsSep ":" ldPath}"
++    if [ "$1" == "--print-steam-runtime-library-paths" ]; then
++      echo "$runtime_paths"
++      exit 0
++    fi
++    export LD_LIBRARY_PATH="$runtime_paths:$LD_LIBRARY_PATH"
++    exec "$@"
++  '';
++
+ in buildFHSUserEnv rec {
+   name = "steam";
+ 
+@@ -73,6 +87,7 @@ in buildFHSUserEnv rec {
+     ${lib.optionalString (steam-runtime-i686 != null) ''
+       ln -s ../lib32/steam-runtime steamrt/${steam-runtime-i686.arch}
+     ''}
++    ln -s ${runSh} steamrt/run.sh
+   '';
+ 
+   extraInstallCommands = ''
+@@ -95,19 +110,16 @@ in buildFHSUserEnv rec {
+     targetPkgs = commonTargetPkgs;
+     inherit multiPkgs extraBuildCommands;
+ 
+-    runScript =
+-      let ldPath = map (x: "/steamrt/${steam-runtime.arch}/" + x) steam-runtime.libs
+-                 ++ lib.optionals (steam-runtime-i686 != null) (map (x: "/steamrt/${steam-runtime-i686.arch}/" + x) steam-runtime-i686.libs);
+-      in writeScript "steam-run" ''
+-        #!${stdenv.shell}
+-        run="$1"
+-        if [ "$run" = "" ]; then
+-          echo "Usage: steam-run command-to-run args..." >&2
+-          exit 1
+-        fi
+-        shift
+-        export LD_LIBRARY_PATH=${lib.concatStringsSep ":" ldPath}:$LD_LIBRARY_PATH
+-        exec "$run" "$@"
+-      '';
++    runScript = writeScript "steam-run" ''
++      #!${stdenv.shell}
++      run="$1"
++      if [ "$run" = "" ]; then
++        echo "Usage: steam-run command-to-run args..." >&2
++        exit 1
++      fi
++      shift
++      export LD_LIBRARY_PATH=${lib.concatStringsSep ":" ldPath}:$LD_LIBRARY_PATH
++      exec "$run" "$@"
++    '';
+   };
+ }
