@@ -1,25 +1,16 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nuke openstack (again)
-Date: Fri, 15 Dec 2017 15:09:04 +0000
-Message-ID: <32637.rc157222139@nixpkgs.nixlore.dev>
-In-Reply-To: <32637.rc157088994@nixpkgs.nixlore.dev>
-References: <32637@nixpkgs.nixlore.dev> <32637.rc157088994@nixpkgs.nixlore.dev>
+Subject: Packaging request: Google's Xi-editor
+Date: Fri, 15 Dec 2017 15:38:08 +0000
+Message-ID: <32713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32637#discussion_r157222139
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32713
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -281,8 +281,8 @@
->        stanchion = 262;
->        riak-cs = 263;
->        infinoted = 264;
-> -      keystone = 265;
-> -      glance = 266;
-> +      # keystone = 265; # unused
-> +      # glance = 266; #unused
+Repository: https://github.com/google/xi-editor
 
-okay done
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32713
