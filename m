@@ -1,19 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: caution against updates to unstable versions
-Date: Fri, 15 Dec 2017 14:08:36 +0000
-Message-ID: <32684.c352014253@nixpkgs.nixlore.dev>
-In-Reply-To: <32684@nixpkgs.nixlore.dev>
-References: <32684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig: 2.1.3 -> 2.2.2
+Date: Fri, 15 Dec 2017 14:10:52 +0000
+Message-ID: <32698.r83817943@nixpkgs.nixlore.dev>
+In-Reply-To: <32698@nixpkgs.nixlore.dev>
+References: <32698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32684#issuecomment-352014253
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32698#pullrequestreview-83817943
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Failure for system: x86_64-darwin
 
-> Rebased to master in 9045920
-
-Why could not you merge the PR?
+```
+error: attribute 'bitwig' in selection path 'bitwig' not found
+```
