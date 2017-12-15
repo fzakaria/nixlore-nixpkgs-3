@@ -1,28 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
-Date: Fri, 15 Dec 2017 17:40:56 +0000
-Message-ID: <32651.r83877005@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2017 17:41:02 +0000
+Message-ID: <32651.r83877036@nixpkgs.nixlore.dev>
 In-Reply-To: <32651@nixpkgs.nixlore.dev>
 References: <32651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#pullrequestreview-83877005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#pullrequestreview-83877036
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Failure for system: x86_64-linux
 
 ```
-error: Package ‘solvespace-2.x’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/graphics/solvespace/2.x.nix:44 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+builder for ‘/nix/store/8wz4nydrrg3cdfvwv5x2lagmh0gvlg5g-solvespace-b1d87bf.drv’ failed with exit code 1
+fetching path ‘/nix/store/0mqn6p12ak8la9d9xdzklvfkn3fm9ald-hook’...
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+*** Downloading ‘https://nix-cache.s3.amazonaws.com/nar/04kgww42xz4djgn4ffpf7yh2fsdxx2ssy06hp9wx9fmca0q2f6az.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/0mqn6p12ak8la9d9xdzklvfkn3fm9ald-hook’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  1048  100  1048    0     0   1048      0  0:00:01 --:--:--  0:00:01 14356
 
+cannot build derivation ‘/nix/store/7nvvzqmkg78kbml0gfmqdc1qigldwh0z-solvespace-2.x.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/7nvvzqmkg78kbml0gfmqdc1qigldwh0z-solvespace-2.x.drv’ failed
 ```
