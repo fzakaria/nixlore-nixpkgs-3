@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libva: 1.7.3 -> 2.0.0
-Date: Fri, 15 Dec 2017 20:46:20 +0000
-Message-ID: <32599.c352107778@nixpkgs.nixlore.dev>
-In-Reply-To: <32599@nixpkgs.nixlore.dev>
-References: <32599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport Steam fix to 17.09
+Date: Fri, 15 Dec 2017 20:47:54 +0000
+Message-ID: <32721.c352108108@nixpkgs.nixlore.dev>
+In-Reply-To: <32721@nixpkgs.nixlore.dev>
+References: <32721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599#issuecomment-352107778
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32721#issuecomment-352108108
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat oh shit! i must be more careful, i'll revert and push to staging. would that be ok?
+Note that there is no `steam-runtime-wrapped(-i686)` (only `steam-runtime(-i686)`) in scope so as is this seems to trigger an eval error..
