@@ -1,17 +1,32 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam fails to start (on 17.09)
-Date: Fri, 15 Dec 2017 13:45:48 +0000
-Message-ID: <32687.c352009291@nixpkgs.nixlore.dev>
-In-Reply-To: <32687@nixpkgs.nixlore.dev>
-References: <32687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 4.6.2 -> 4.6.3
+Date: Fri, 15 Dec 2017 13:58:48 +0000
+Message-ID: <32711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32687#issuecomment-352009291
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32711
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone with commit access backport #31512? Normally @abbradar would do that for Steam, but he's in hospital (get well!).
+###### Motivation for this change
+[bugfixes](https://github.com/grafana/grafana/releases/v4.6.3)
 
-/cc @Mic92 @grahamc @orivej
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32711
+base-commit: 13d80cbab4f256fdb64c93703485d8394c12c033
