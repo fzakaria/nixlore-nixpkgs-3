@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Biber 2.5 is incompatible with Texlive 2017
-Date: Fri, 15 Dec 2017 18:05:08 +0000
-Message-ID: <32715.closed.1513361108@nixpkgs.nixlore.dev>
-In-Reply-To: <32715@nixpkgs.nixlore.dev>
-References: <32715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nuke openstack (again)
+Date: Fri, 15 Dec 2017 18:06:24 +0000
+Message-ID: <32637.merged.1513361184@nixpkgs.nixlore.dev>
+In-Reply-To: <32637@nixpkgs.nixlore.dev>
+References: <32637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32715
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32637
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5687f61b1984edc13e9a6427d9185747e7a540d4.
