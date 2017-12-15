@@ -1,18 +1,37 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camlistore: 0.9 -> perkeep 20170505
-Date: Fri, 15 Dec 2017 14:55:04 +0000
-Message-ID: <32697.c352025357@nixpkgs.nixlore.dev>
-In-Reply-To: <32697@nixpkgs.nixlore.dev>
-References: <32697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] notary: init at 0.5.1
+Date: Fri, 15 Dec 2017 14:56:28 +0000
+Message-ID: <32712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32697#issuecomment-352025357
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32712
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bummer that Go is broken on aarch64...
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-@grahamc It is not always broken: https://hydra.nixos.org/job/nixpkgs/trunk/go_1_8.aarch64-linux/all
-I think the failures are mostly caused by haskell packages and may be mitigated by reducing jobs count (not build cores count) to 10 or fewer: https://github.com/NixOS/nixpkgs/pull/32271#issuecomment-351571748
+###### Motivation for this change
+
+ Notary is a project that allows anyone to have trust over arbitrary collections of data. It is used for docker content trust but definitely can be used on its own.
+
+https://github.com/theupdateframework/notary
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32712
+base-commit: d982c61f1afcac2f7f99fc9740c031c1bc02e456
