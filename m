@@ -1,15 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport Steam fix to 17.09
-Date: Fri, 15 Dec 2017 20:27:15 +0000
-Message-ID: <32721.c352103747@nixpkgs.nixlore.dev>
-In-Reply-To: <32721@nixpkgs.nixlore.dev>
-References: <32721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang: 20.1.7 -> 20.2.2
+Date: Fri, 15 Dec 2017 20:35:01 +0000
+Message-ID: <32722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32721#issuecomment-352103747
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32722
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please include the reference to the original commit in the commit message: https://nixos.org/nixpkgs/manual/#idm140737317027664
+###### Motivation for this change
+
+Update ErlangR20
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32722
+base-commit: acc9a2d071a454746e9782aa0eb598d575bba972
