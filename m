@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Thu, 14 Dec 2017 04:03:15 +0000
-Message-ID: <31094.c351602620@nixpkgs.nixlore.dev>
-In-Reply-To: <31094@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev>
+Subject: Re: opensubdiv doesn't compile
+Date: Fri, 15 Dec 2017 10:12:23 +0000
+Message-ID: <31426.c351967184@nixpkgs.nixlore.dev>
+In-Reply-To: <31426@nixpkgs.nixlore.dev>
+References: <31426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#issuecomment-351602620
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31426#issuecomment-351967184
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now with zero `dev` paths, thanks to @FRidh and #30606.
+I can reproduce this error when cuda is enabled.
