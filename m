@@ -1,21 +1,32 @@
-From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
-Date: Fri, 15 Dec 2017 22:33:04 +0000
-Message-ID: <32651.c352128649@nixpkgs.nixlore.dev>
-In-Reply-To: <32651@nixpkgs.nixlore.dev>
-References: <32651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] edk2: 2014-12-10 -> 2017-12-05
+Date: Fri, 15 Dec 2017 22:35:07 +0000
+Message-ID: <32724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352128649
-X-GitHub-Login: nickbeljaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32724
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build results solvespace2x x86_64-linux (without sha256 hash in nix script!)
+UDK name was incorrect. Took the opportunity to update to latest version of UDK2017-stable tree.
 
-Version screenshot
-![selection_001](https://user-images.githubusercontent.com/32425481/34062916-1361ab8c-e200-11e7-87d1-10d24c6fc293.png)
+nox-review completed successfully on this PR
 
-ldd out
-[ldd_solvespace2x.txt](https://github.com/NixOS/nixpkgs/files/1564181/ldd_solvespace2x.txt)
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32724
+base-commit: 15d3d68a5ea819dd82784a9a44cfe26ed5eb74cd
