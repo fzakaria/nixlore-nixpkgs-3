@@ -1,31 +1,30 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] airtame: init at 3.0.1
-Date: Fri, 15 Dec 2017 01:30:36 +0000
-Message-ID: <32690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add Thane Gill to maintainers
+Date: Fri, 15 Dec 2017 01:30:37 +0000
+Message-ID: <32690.patch.ede2a5768f5c@nixpkgs.nixlore.dev>
+In-Reply-To: <32690@nixpkgs.nixlore.dev>
+References: <32690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32690/commits/ede2a5768f5c0288a9e32c3c4f6a28945692a97b
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32690
-base-commit: d8f668c7b396b03e04f488a7cf84ab3d45e86dfb
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a50dabf99410..eac6a7059ad8 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -649,6 +649,7 @@
+   tex = "Milan Svoboda <milan.svoboda@centrum.cz>";
+   thall = "Niclas Thall <niclas.thall@gmail.com>";
+   thammers = "Tobias Hammerschmidt <jawr@gmx.de>";
++  thanegill = "Thane Gill <me@thanegill.com>";
+   the-kenny = "Moritz Ulrich <moritz@tarn-vedra.de>";
+   theuni = "Christian Theune <ct@flyingcircus.io>";
+   ThomasMader = "Thomas Mader <thomas.mader@gmail.com>";
