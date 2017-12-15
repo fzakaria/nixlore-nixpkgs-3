@@ -1,62 +1,27 @@
-From: "Ales Huzik" <me@aguzik.net>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.8.0 -> 1.9.0.273
-Date: Fri, 15 Dec 2017 06:27:47 +0000
-Message-ID: <32700.patch.81f4aa72b5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <32700@nixpkgs.nixlore.dev>
-References: <32700@nixpkgs.nixlore.dev>
+Subject: Qemu cannot build on macOS due to case insensitive filenames
+Date: Fri, 15 Dec 2017 06:33:28 +0000
+Message-ID: <32701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32700/commits/81f4aa72b5cd82aadde96777eceab19a10385a86
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32701
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clojure 1.9 adds native cli tools, which are now used instead of
-creating a java wrapper with a clojure.jar arguments. See
-https://clojure.org/guides/deps_and_cli for more details on
-clojure native cli tools.
----
- .../interpreters/clojure/default.nix          | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+The symptom:
+```
+$ nix-build '<nixpkgs-next>' -A qemu
+these derivations will be built:
+  /nix/store/15nva20ix2444sxpd868hf07waz7mz34-qemu-2.10.1.drv
+building path(s) ‘/nix/store/6hl1k17kzzb2x85bzwmz7a5jqh79hbyd-qemu-2.10.1’
+unpacking sources
+unpacking source archive /nix/store/1q6b9pz9g0qb5lp5jakxd3q3yi3agm7a-qemu-2.10.1.tar.bz2
+tar: qemu-2.10.1/roms/u-boot/scripts/Kconfig: Cannot open: File exists
+tar: Exiting with failure status due to previous errors
+```
+This started happening a few months ago because there is a directory named `kconfig` under scripts as well.
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index ed2c4db20f7c..5aaa18e5ac68 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -1,23 +1,25 @@
--{ stdenv, fetchurl, unzip, ant, jdk, makeWrapper }:
-+{ stdenv, fetchurl, jdk, makeWrapper }:
- 
--let version = "1.8.0"; in
-+let version = "1.9.0.273"; in
- 
- stdenv.mkDerivation {
-   name = "clojure-${version}";
- 
-   src = fetchurl {
--    url = "http://repo1.maven.org/maven2/org/clojure/clojure/${version}/clojure-${version}.zip";
--    sha256 = "1nip095fz5c492sw15skril60i1vd21ibg6szin4jcvyy3xr6cym";
-+    url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
-+    sha256 = "0xmrq3xvr002jgq8m1j0y5ld0rcr49608g3gqxgyxzjqswacglb4";
-   };
- 
--  buildInputs = [ unzip ant jdk makeWrapper ];
--
--  buildPhase = "ant jar";
-+  buildInputs = [ jdk makeWrapper ];
- 
-   installPhase = ''
--    mkdir -p $out/share/java $out/bin
--    install -t $out/share/java clojure.jar
--    makeWrapper ${jdk.jre}/bin/java $out/bin/clojure --add-flags "-cp $out/share/java/clojure.jar clojure.main"
-+    pwd
-+    ls -la
-+    mkdir -p $out/libexec $out/bin
-+    cp -f deps.edn example-deps.edn $out
-+    cp -f clojure-tools-${version}.jar $out/libexec
-+    sed -i -e "s@PREFIX@$out@g" clojure
-+    cp -f clj clojure $out/bin
-   '';
- 
-   meta = with stdenv.lib; {
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32701
