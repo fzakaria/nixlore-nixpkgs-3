@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport Steam fix to 17.09
-Date: Fri, 15 Dec 2017 20:46:13 +0000
-Message-ID: <32721.c352107757@nixpkgs.nixlore.dev>
-In-Reply-To: <32721@nixpkgs.nixlore.dev>
-References: <32721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libva: 1.7.3 -> 2.0.0
+Date: Fri, 15 Dec 2017 20:46:20 +0000
+Message-ID: <32599.c352107778@nixpkgs.nixlore.dev>
+In-Reply-To: <32599@nixpkgs.nixlore.dev>
+References: <32599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32721#issuecomment-352107757
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599#issuecomment-352107778
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! And sorry for pinging you back earlier asking to backport this: didn't think through that I can open the PR with backport myself :-)
+@vcunat oh shit! i must be more careful, i'll revert and push to staging. would that be ok?
