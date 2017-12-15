@@ -1,143 +1,29 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] airtime: move files to opt/airtime, add needed libraries
-Date: Fri, 15 Dec 2017 01:30:39 +0000
-Message-ID: <32690.patch.9f22f0b90241@nixpkgs.nixlore.dev>
-In-Reply-To: <32690@nixpkgs.nixlore.dev>
-References: <32690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qrencode: 3.4.4 -> 4.0.0
+Date: Fri, 15 Dec 2017 01:56:24 +0000
+Message-ID: <32691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32690/commits/9f22f0b90241451b699d20f2887c7634dcc4b3ed
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32691
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/airtame/default.nix | 101 +++++++++++----------
- 1 file changed, 54 insertions(+), 47 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/misc/airtame/default.nix b/pkgs/applications/misc/airtame/default.nix
-index 90a752a02601..56fc11a20e12 100644
---- a/pkgs/applications/misc/airtame/default.nix
-+++ b/pkgs/applications/misc/airtame/default.nix
-@@ -1,9 +1,48 @@
--{ stdenv, lib, makeDesktopItem, makeWrapper
--, alsaLib, atk, cairo, cups, dbus, expat, fetchurl, fontconfig, freetype
--, gdk_pixbuf, glib, gnome2, libXScrnSaver, nspr, nss, udev, xlibs
-+{ stdenv, lib, fetchurl, makeDesktopItem, makeWrapper
-+, alsaLib, atk, cairo, cups, curl, dbus, expat, ffmpeg, fontconfig, freetype
-+, gdk_pixbuf, glib, glibc, gnome2, gtk2, libX11, libXScrnSaver, libXcomposite
-+, libXcursor, libXdamage, libXext, libXfixes, libXi, libXrandr, libXrender
-+, libXtst, libopus, libpulseaudio, libxcb, nspr, nss, pango, udev, x264
- }:
- 
--stdenv.mkDerivation rec {
-+let libPath = lib.makeLibraryPath [
-+  alsaLib
-+  atk
-+  cairo
-+  cups
-+  curl
-+  dbus
-+  expat
-+  ffmpeg
-+  fontconfig
-+  freetype
-+  gdk_pixbuf
-+  glib
-+  glibc
-+  gnome2.GConf
-+  gtk2
-+  libopus
-+  nspr
-+  nss
-+  pango
-+  stdenv.cc.cc
-+  udev
-+  x264
-+  libX11
-+  libXScrnSaver
-+  libXcomposite
-+  libXcursor
-+  libXdamage
-+  libXext
-+  libXfixes
-+  libXi
-+  libXrandr
-+  libXrender
-+  libXtst
-+  libpulseaudio
-+  libxcb
-+];
-+in stdenv.mkDerivation rec {
-   pname = "airtame";
-   version = "3.0.1";
-   name = "${pname}-${version}";
-@@ -32,56 +71,24 @@ stdenv.mkDerivation rec {
-     cp -R . "$opt"
-     mkdir -p "$out/bin"
-     ln -s "$opt/${longName}" "$out/bin/"
--    ln -s "${udev.lib}/lib/libudev.so.1" "$opt/libudev.so.1"
-     mkdir -p "$out/share"
-     cp -r "${desktopItem}/share/applications" "$out/share/"
-     mkdir -p "$out/share/icons"
-     ln -s "$opt/icon.png" "$out/share/icons/airtame.png"
--  '';
- 
--  preFixup = let
--    libPath = lib.makeLibraryPath [
--      alsaLib
--      atk
--      cairo
--      cups
--      dbus.lib
--      expat
--      fontconfig
--      freetype
--      gdk_pixbuf
--      glib
--      gnome2.GConf
--      gnome2.gtk
--      gnome2.pango
--      nspr
--      nss
--      udev.lib
--      stdenv.cc.cc.lib
--      xlibs.libX11
--      xlibs.libXScrnSaver
--      xlibs.libXcomposite
--      xlibs.libXcursor
--      xlibs.libXdamage
--      xlibs.libXext
--      xlibs.libXfixes
--      xlibs.libXi
--      xlibs.libXrandr
--      xlibs.libXrender
--      xlibs.libXtst
--      xlibs.libxcb
--    ];
--  in ''
--    patchelf $opt/${longName} \
--      --set-interpreter "$(< $NIX_CC/nix-support/dynamic-linker)" \
--      --set-rpath "$opt:${libPath}"
-+    # Flags and rpath are copied from launch-airtame.sh.
-+    interp="$(< $NIX_CC/nix-support/dynamic-linker)"
-+    vendorlib="$opt/resources/app.asar.unpacked/streamer/vendor/airtame-core/lib"
-+    rpath="${libPath}:$opt:$vendorlib:$opt/resources/app.asar.unpacked/encryption/out/lib"
-+    rm $vendorlib/libcurl.so*
-+    find "$opt" \( -type f -executable -o -name "*.so" -o -name "*.so.*" \) \
-+      -exec patchelf --set-rpath "$rpath" {} \;
-+    # The main binary also needs libudev which was removed by --shrink-rpath.
-+    patchelf --set-interpreter "$interp" $opt/${longName}
-+    wrapProgram $opt/${longName} --add-flags "--disable-gpu --enable-transparent-visuals"
-   '';
- 
--  postFixup = ''
--    wrapProgram $opt/${longName} \
--      --set LD_LIBRARY_PATH "$opt/resources/app.asar.unpacked/streamer/vendor/airtame-core/lib:$opt/resources/app.asar.unpacked/encryption/out/lib" \
--      --add-flags "--disable-gpu --enable-transparent-visuals"
--  '';
-+  dontPatchELF = true;
- 
-   meta = with stdenv.lib; {
-     homepage = https://airtame.com/download;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32691
+base-commit: 7c19c219bd080627ffb7f91c2e5246bebe779295
