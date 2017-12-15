@@ -1,33 +1,36 @@
-From: "thpham" <thpham@users.noreply.github.com>
+From: "Thomas Pham" <thomas.pham@ithings.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: coreos/terraform-provider-ct: init at 0.2.0
-Date: Fri, 15 Dec 2017 10:51:35 +0000
-Message-ID: <32707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: coreos/terraform-provider-ct: init at 0.2.0
+Date: Fri, 15 Dec 2017 10:51:36 +0000
+Message-ID: <32707.patch.7db69ba635c8@nixpkgs.nixlore.dev>
+In-Reply-To: <32707@nixpkgs.nixlore.dev>
+References: <32707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32707/commits/7db69ba635c8222cedc43ee6791563553b01e90b
 X-GitHub-Login: thpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Terraform Provider for Container Linux Configs. This is a required plugin for use with [Typhoon - k8s](https://typhoon.psdn.io)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/terraform/providers/data.nix        | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32707
-base-commit: 2e93f93b2af540c419b2a0c00c7bd783bbdfe6ee
+diff --git a/pkgs/applications/networking/cluster/terraform/providers/data.nix b/pkgs/applications/networking/cluster/terraform/providers/data.nix
+index 675e3f768ebf..2dcb2ad84fa8 100644
+--- a/pkgs/applications/networking/cluster/terraform/providers/data.nix
++++ b/pkgs/applications/networking/cluster/terraform/providers/data.nix
+@@ -112,6 +112,13 @@
+       version = "1.0.0";
+       sha256  = "1008lrvdqn3kk8gwvq094nwknh00b429jmwi0hq4brick7vyvbvz";
+     };
++  ct =
++    {
++      owner   = "coreos";
++      repo    = "terraform-provider-ct";
++      version = "0.2.0";
++      sha256  = "147vp5vvp7g0h6z34j7xmj3dvi59ksxhknggab89cf6p1rza4ywq";
++    };
+   datadog =
+     {
+       owner   = "terraform-providers";
