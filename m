@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Intel Parallel Studio stdenv
-Date: Fri, 15 Dec 2017 19:36:31 +0000
-Message-ID: <32434.c352093103@nixpkgs.nixlore.dev>
-In-Reply-To: <32434@nixpkgs.nixlore.dev>
-References: <32434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 0.6.8 -> 1.3.0
+Date: Fri, 15 Dec 2017 19:38:50 +0000
+Message-ID: <32442.c352093597@nixpkgs.nixlore.dev>
+In-Reply-To: <32442@nixpkgs.nixlore.dev>
+References: <32442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-352093103
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32442#issuecomment-352093597
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ledettwy Mostly unrelated, might you be interested in packaging [https://software.intel.com/en-us/articles/intel-software-development-emulator](https://software.intel.com/en-us/articles/intel-software-development-emulator) ? It's just a tar archive but I didn't get the binaries working with a simple patchelf.
+I have pushed 0ea7ad1547e75c4af6300a2279b34ef25469b665 to make Hydra try to rebuild scalafmt deps.
