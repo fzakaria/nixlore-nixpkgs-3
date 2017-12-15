@@ -1,17 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure: 1.8.0 -> 1.9.0.273, new tools!
-Date: Fri, 15 Dec 2017 19:18:27 +0000
-Message-ID: <32695.c352089114@nixpkgs.nixlore.dev>
-In-Reply-To: <32695@nixpkgs.nixlore.dev>
-References: <32695@nixpkgs.nixlore.dev>
+Subject: How to use buildRustCrate?
+Date: Fri, 15 Dec 2017 19:29:02 +0000
+Message-ID: <32720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32695#issuecomment-352089114
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32720
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's dismaying, I'll see if I can fix it.
+## Issue description
 
-`clj` does not work when `rlwrap` is not available in PATH and #32527 has fixed that, but I don't mind if we don't because the error message is clear (“Please install rlwrap for command editing or use "clojure" instead.”), the dependency is optional and it introduces dependencies absent from the `clojure` closure (readline and ncurses).
+From [this post](https://pijul.org/2017/12/12/buildrustcrate/) I read that there is a thing called `buildRustCrate` in nixpkgs now. The post links [this file](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/build-rust-crate.nix) as a resource. But I am not much more knowledgeable after reading it.
+
+**How to use buildRustCrate**? There's documentation missing (at least I did not find any on nixos.org).
+
+And, to include this somewhere: Is this build on `carnix`? Because I just used carnix to create a `build.nix` file for my rust project and it errors with `"Nix daemon out of memory"` after several seconds evaluating (on a 16GB RAM machine).
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.2, NixOS, 18.03pre122666.afe9649210c (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre122666.afe9649210c"`
+ - channels(m): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32720
