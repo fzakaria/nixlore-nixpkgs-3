@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwig: 2.1.3 -> 2.2.2
-Date: Fri, 15 Dec 2017 12:27:13 +0000
-Message-ID: <32698.c351993934@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2017 12:27:26 +0000
+Message-ID: <32698.r83794861@nixpkgs.nixlore.dev>
 In-Reply-To: <32698@nixpkgs.nixlore.dev>
 References: <32698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32698#issuecomment-351993934
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32698#pullrequestreview-83794861
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bitwig-studio
+Failure for system: x86_64-linux
+
+```
+error: attribute ‘bitwig’ in selection path ‘bitwig’ not found
+```
