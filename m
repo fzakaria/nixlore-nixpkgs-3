@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport "steam: add /steamrt/run.sh" to 17.09 (second attempt)
-Date: Fri, 15 Dec 2017 22:50:49 +0000
-Message-ID: <32723.merged.1513378249@nixpkgs.nixlore.dev>
-In-Reply-To: <32723@nixpkgs.nixlore.dev>
-References: <32723@nixpkgs.nixlore.dev>
+Subject: Re: steam fails to start (on 17.09)
+Date: Fri, 15 Dec 2017 22:55:50 +0000
+Message-ID: <32687.c352132364@nixpkgs.nixlore.dev>
+In-Reply-To: <32687@nixpkgs.nixlore.dev>
+References: <32687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32723
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32687#issuecomment-352132364
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as e16de913b3c27ebbd1c79e944b8f9fdd9a062074.
+@pbogdan I've made another attempt, now in `release-17.09` branch. Please try it out.
