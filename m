@@ -1,98 +1,42 @@
 From: "Judson" <nyarly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Updates JDBC for real
-Date: Fri, 15 Dec 2017 01:14:19 +0000
-Message-ID: <32688.patch.495516f107e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Manually tested PostgreSQL JDBC
+Date: Fri, 15 Dec 2017 01:14:20 +0000
+Message-ID: <32688.patch.960a1adca20f@nixpkgs.nixlore.dev>
 In-Reply-To: <32688@nixpkgs.nixlore.dev>
 References: <32688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32688/commits/495516f107e69a6f5eebb5427d9af17745219341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32688/commits/960a1adca20fb63ae02af8a01871e0718ae01157
 X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/database/liquibase/default.nix      |  8 ++---
- pkgs/servers/sql/postgresql/jdbc/default.nix  | 34 ++++---------------
- pkgs/top-level/all-packages.nix               |  4 ++-
- 3 files changed, 13 insertions(+), 33 deletions(-)
+ pkgs/development/tools/database/liquibase/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
-index 09f1442b3180..3514729ce46e 100644
+index 3514729ce46e..cd0cf6798329 100644
 --- a/pkgs/development/tools/database/liquibase/default.nix
 +++ b/pkgs/development/tools/database/liquibase/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchurl, writeText, jre, makeWrapper, fetchMavenArtifact
-+{ stdenv, fetchurl, jre, makeWrapper
- , mysqlSupport ? true, mysql_jdbc ? null
--, postgresSupport ? true, postgresql_jdbc ? null }:
-+, postgresqlSupport ? true, postgresql_jdbc ? null }:
- 
- assert mysqlSupport -> mysql_jdbc != null;
--assert postgresSupport -> postgresql_jdbc != null;
-+assert postgresqlSupport -> postgresql_jdbc != null;
+@@ -7,8 +7,8 @@ assert postgresqlSupport -> postgresql_jdbc != null;
  
  with stdenv.lib;
  let
-   extraJars = optional mysqlSupport mysql_jdbc ++
--    optional postgresSupport postgresql_jdbc;
-+    optional postgresqlSupport postgresql_jdbc;
+-  extraJars = optional mysqlSupport mysql_jdbc ++
+-    optional postgresqlSupport postgresql_jdbc;
++  extraJars = optional mysqlSupport (mysql_jdbc + "/share/java") ++
++    optional postgresqlSupport (postgresql_jdbc + "/m2/org/postgresql/postgresql/*");
  in
  
  stdenv.mkDerivation rec {
-diff --git a/pkgs/servers/sql/postgresql/jdbc/default.nix b/pkgs/servers/sql/postgresql/jdbc/default.nix
-index 39b574ae96d1..7c1872b02abe 100644
---- a/pkgs/servers/sql/postgresql/jdbc/default.nix
-+++ b/pkgs/servers/sql/postgresql/jdbc/default.nix
-@@ -1,29 +1,7 @@
--{ stdenv, fetchurl, ant, jdk }:
--
--let version = "9.3-1100"; in
--
--stdenv.mkDerivation rec {
--  name = "postgresql-jdbc-${version}";
--
--  src = fetchurl {
--    url = "http://jdbc.postgresql.org/download/postgresql-jdbc-${version}.src.tar.gz";
--    sha256 = "0mbdzhzg4ws0i7ps98rg0q5n68lsrdm2klj7y7skaix0rpa57gp6";
--  };
--
--  buildInputs = [ ant jdk ];
--
--  buildPhase = "ant";
--
--  installPhase =
--    ''
--      mkdir -p $out/share/java
--      cp jars/*.jar $out/share/java
--    '';
--
--  meta = with stdenv.lib; {
--    homepage = https://jdbc.postgresql.org/;
--    description = "JDBC driver for PostgreSQL allowing Java programs to connect to a PostgreSQL database";
--    license = licenses.bsd3;
--    platforms = platforms.unix;
--  };
-+{ fetchMaven }:
-+fetchMaven {
-+  version = "42.1.4";
-+  artifactId= "postgresql";
-+  groupId= "org.postgresql";
-+  sha512 = "0kr43jxaf9sslsdzgmy1g50js2jqrz9sg7wfr6d4q2dh94817bvmj1l4lnvp81r4caazpsx9v4wbcxv0ppzw231c8fzycd346jfw59c";
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e7a56bd75da..6b0a528169dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11974,7 +11974,9 @@ with pkgs;
-     postgresql96
-     postgresql100;
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+       # taken from the executable script in the source
+       CP="$out/liquibase.jar"
+       ${addJars "$out/lib"}
+-      ${concatStringsSep "\n" (map (p: addJars "${p}/share/java") extraJars)}
++      ${concatStringsSep "\n" (map (p: addJars "${p}") extraJars)}
  
--  postgresql_jdbc = callPackage ../servers/sql/postgresql/jdbc { };
-+    postgresql_jdbc = callPackage ../servers/sql/postgresql/jdbc {
-+      fetchMaven = callPackage ../development/java-modules/m2install.nix { };
-+    };
- 
-   prom2json = callPackage ../servers/monitoring/prometheus/prom2json.nix { };
-   prometheus = callPackage ../servers/monitoring/prometheus { };
+       ${getBin jre}/bin/java -cp "\$CP" \$JAVA_OPTS \
+         liquibase.integration.commandline.Main \''${1+"\$@"}
