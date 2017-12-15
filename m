@@ -1,19 +1,18 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fribidi download source is gone
-Date: Fri, 15 Dec 2017 14:52:47 +0000
-Message-ID: <32709.c352024755@nixpkgs.nixlore.dev>
-In-Reply-To: <32709@nixpkgs.nixlore.dev>
-References: <32709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camlistore: 0.9 -> perkeep 20170505
+Date: Fri, 15 Dec 2017 14:55:04 +0000
+Message-ID: <32697.c352025357@nixpkgs.nixlore.dev>
+In-Reply-To: <32697@nixpkgs.nixlore.dev>
+References: <32697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32709#issuecomment-352024755
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32697#issuecomment-352025357
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `autoreconfHook` to nativeBuildInputs?
+> Bummer that Go is broken on aarch64...
 
-As mentioned on the graphviz issue, git exports often lack generated files like `configure`.
-
-If this works, please submit it as a PR!
+@grahamc It is not always broken: https://hydra.nixos.org/job/nixpkgs/trunk/go_1_8.aarch64-linux/all
+I think the failures are mostly caused by haskell packages and may be mitigated by reducing jobs count (not build cores count) to 10 or fewer: https://github.com/NixOS/nixpkgs/pull/32271#issuecomment-351571748
