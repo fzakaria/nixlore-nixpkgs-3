@@ -1,15 +1,27 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liquibase-3.5.3 (update) adding PostgreSQL support
-Date: Fri, 15 Dec 2017 17:28:56 +0000
-Message-ID: <32688.c352064107@nixpkgs.nixlore.dev>
-In-Reply-To: <32688@nixpkgs.nixlore.dev>
-References: <32688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notary: init at 0.5.1
+Date: Fri, 15 Dec 2017 17:31:50 +0000
+Message-ID: <32712.rc157256907@nixpkgs.nixlore.dev>
+In-Reply-To: <32712.rc157255679@nixpkgs.nixlore.dev>
+References: <32712@nixpkgs.nixlore.dev> <32712.rc157255679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32688#issuecomment-352064107
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32712#discussion_r157256907
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch Do you have a liquibase changelog to work from? I've been trying to get this working for my own purposes (and if I can, I'll report it as manually tested), but as a result I don't have anything I can actually test *with*.
+> diff --git a/pkgs/tools/security/notary/default.nix b/pkgs/tools/security/notary/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    shortname = "notary";
+> +    name = "${shortname}-${version}";
+> +    version = "0.4.3";
+> +
+> +    src = fetchurl {
+> +        url = "https://github.com/theupdateframework/notary/releases/download/v${version}/${shortname}-${metadata.arch}";
+> +        sha256 = metadata.sha256;
+> +    };
+
+That was to go as quick as I needed.. I can take a look at compiling for source :wink:
