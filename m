@@ -1,25 +1,28 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Haskell multiple outputs: bin etc lib (take three)
-Date: Fri, 15 Dec 2017 12:31:18 +0000
-Message-ID: <32629.rc157190410@nixpkgs.nixlore.dev>
-In-Reply-To: <32629.rc156920917@nixpkgs.nixlore.dev>
-References: <32629@nixpkgs.nixlore.dev> <32629.rc156920917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig: 2.1.3 -> 2.2.2
+Date: Fri, 15 Dec 2017 12:34:58 +0000
+Message-ID: <32698.r83796306@nixpkgs.nixlore.dev>
+In-Reply-To: <32698@nixpkgs.nixlore.dev>
+References: <32698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32629#discussion_r157190410
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32698#pullrequestreview-83796306
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/halvm/2.4.0.nix b/pkgs/development/compilers/halvm/2.4.0.nix
-> @@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
->      sed -ie 's|ld |${targetPackages.stdenv.cc.bintools}/bin/ld |g' src/scripts/ldkernel.in
->    '';
->    configureFlags = stdenv.lib.optional (!enableIntegerSimple) [ "--enable-gmp" ];
-> -  propagatedNativeBuildInputs = [ alex happy ];
-> +  propagatedNativeBuildInputs = [ (stdenv.lib.getBin alex) (stdenv.lib.getBin happy) ];
+Failure for system: x86_64-linux
 
-`bin` is the first one, this code is just trying to be explicit.
+```
+error: Package ‘bitwig-studio-2.2.2’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/audio/bitwig-studio/default.nix:89 has an unfree license (‘unfree’), refusing to evaluate.
 
-See https://github.com/NixOS/nixpkgs/blob/haskell-outputs-bin-etc-lib/pkgs/development/haskell-modules/generic-builder.nix#L204-L212
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
