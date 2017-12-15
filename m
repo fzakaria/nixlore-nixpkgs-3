@@ -1,15 +1,15 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Daedalus wallet
-Date: Fri, 15 Dec 2017 19:56:28 +0000
-Message-ID: <32516.c352097393@nixpkgs.nixlore.dev>
-In-Reply-To: <32516@nixpkgs.nixlore.dev>
-References: <32516@nixpkgs.nixlore.dev>
+Subject: Re: Add Intel Parallel Studio stdenv
+Date: Fri, 15 Dec 2017 20:02:00 +0000
+Message-ID: <32434.c352098614@nixpkgs.nixlore.dev>
+In-Reply-To: <32434@nixpkgs.nixlore.dev>
+References: <32434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32516#issuecomment-352097393
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-352098614
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine oh, yeah, I don't use `node2nix` for packaging npm projects anymore because its generated Nix code can't be overridden (unlike that from `nixfromnpm`) and there are a few other nodejs isolation issues I ran into (that I cannot remember). Also the version of node `node2nix` is selecting for you there is old, I don't think Daedalus will build with Node 4.x.
+@22459 maybe, depending on how successful I am at packaging parallel studio ^^ I'm mostly interested in packaging parallel studio since I need it for my own work, which keeps me very busy.  Since you've already taken a first attempt, why don't you file an issue and tag me in it?
