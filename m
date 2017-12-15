@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.rtmp: v1.1.11 -> v1.2.0 & add support for gcc-7
-Date: Thu, 14 Dec 2017 17:13:18 +0000
-Message-ID: <32038.merged.1513271598@nixpkgs.nixlore.dev>
-In-Reply-To: <32038@nixpkgs.nixlore.dev>
-References: <32038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: clarify package and module option naming
+Date: Fri, 15 Dec 2017 14:00:44 +0000
+Message-ID: <31668.c352012554@nixpkgs.nixlore.dev>
+In-Reply-To: <31668@nixpkgs.nixlore.dev>
+References: <31668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32038
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31668#issuecomment-352012554
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a11e0d13376de31aa631be28f69771adf6e8e67.
+> I'm not sure why the attribute name is nixUnstable and not nix-unstable.
+
+Because `Unstable` is not part of the package name, but our suffix. Versions of the same package typically have a suffix in camel case, e.g. `chromiumDev`, `wineStaging`, `patchelfUnstable`.
+
+There are a few such suffixes separated by a dash or underscore, but camel case is most common.
