@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.topkg: refactoring
-Date: Fri, 15 Dec 2017 17:35:36 +0000
-Message-ID: <32680.merged.1513359336@nixpkgs.nixlore.dev>
-In-Reply-To: <32680@nixpkgs.nixlore.dev>
-References: <32680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsebcli: 3.12.0 -> 3.12.1
+Date: Fri, 15 Dec 2017 17:37:43 +0000
+Message-ID: <32685.merged.1513359463@nixpkgs.nixlore.dev>
+In-Reply-To: <32685@nixpkgs.nixlore.dev>
+References: <32685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32680
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32685
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7d4784a6ed0590a1f1970e2e89bce48d8f00a13.
+Merged into master as 769f99d2066e2e54c08886929af2b553adaede18.
