@@ -1,17 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: allow user to disable tooltips
-Date: Sat, 16 Dec 2017 21:00:56 +0000
-Message-ID: <32741.c352211522@nixpkgs.nixlore.dev>
-In-Reply-To: <32741@nixpkgs.nixlore.dev>
-References: <32741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.2.3 -> 1.3.2
+Date: Sat, 16 Dec 2017 21:04:41 +0000
+Message-ID: <32742.rc157351115@nixpkgs.nixlore.dev>
+In-Reply-To: <32742.patch.98e3a4c87937@nixpkgs.nixlore.dev>
+References: <32742@nixpkgs.nixlore.dev> <32742.patch.98e3a4c87937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32741#issuecomment-352211522
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32742#discussion_r157351115
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromium.googlesource.com/chromium/src.git/+/62.0.3178.1/base/allocator/partition_allocator/partition_alloc.cc#934
+> diff --git a/pkgs/applications/version-management/gitea/static-root-path.patch b/pkgs/applications/version-management/gitea/static-root-path.patch
+> @@ -2,12 +2,12 @@ diff --git i/modules/setting/setting.go w/modules/setting/setting.go
+> [...]
+>   	LocalURL = sec.Key("LOCAL_ROOT_URL").MustString(defaultLocalURL)
+>   	OfflineMode = sec.Key("OFFLINE_MODE").MustBool()
+>   	DisableRouterLog = sec.Key("DISABLE_ROUTER_LOG").MustBool()
+> --	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString(workDir)
+> +-	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString(AppWorkPath)
+>  +	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString("@data@")
+> - 	AppDataPath = sec.Key("APP_DATA_PATH").MustString("data")
+> +	AppDataPath = sec.Key("APP_DATA_PATH").MustString(path.Join(AppWorkPath, "data"))
 
-Electron was recently updated (https://github.com/NixOS/nixpkgs/commit/680f3ad4652e9d49944bcd8f70c21e2beca38f70), that's probably what's causing the issue.
+Should not this instance of `AppWorkPath` be replaced by `@data@` too?
