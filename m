@@ -1,16 +1,18 @@
-From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
-Date: Sat, 16 Dec 2017 16:08:12 +0000
-Message-ID: <32651.c352192612@nixpkgs.nixlore.dev>
-In-Reply-To: <32651@nixpkgs.nixlore.dev>
-References: <32651@nixpkgs.nixlore.dev>
+Subject: Re: hide boot messages when plymouth is enabled
+Date: Sat, 16 Dec 2017 16:09:18 +0000
+Message-ID: <32556.c352192677@nixpkgs.nixlore.dev>
+In-Reply-To: <32556@nixpkgs.nixlore.dev>
+References: <32556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352192612
-X-GitHub-Login: nickbeljaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32556#issuecomment-352192677
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg 
-Can I see more details from test grahamcofborg-eval?
+And to fix
+> tty login prompt for a moment -> display manager
+
+We need to provide systemd units for each display manager. See https://wiki.archlinux.org/index.php/plymouth#Smooth_transition
