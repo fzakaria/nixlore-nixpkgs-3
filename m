@@ -1,54 +1,58 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl for private resources
-Date: Sat, 16 Dec 2017 23:20:48 +0000
-Message-ID: <32732.c352218783@nixpkgs.nixlore.dev>
-In-Reply-To: <32732@nixpkgs.nixlore.dev>
-References: <32732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
+Date: Sat, 16 Dec 2017 23:22:36 +0000
+Message-ID: <32651.c352218885@nixpkgs.nixlore.dev>
+In-Reply-To: <32651@nixpkgs.nixlore.dev>
+References: <32651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32732#issuecomment-352218783
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352218885
+X-GitHub-Login: nickbeljaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, yes I noticed it not working (worked before due to cache I'm guessing).
+@orivej 
+[nick@astra16:~]$ nix-env -iA nixos.solvespace
+replacing old ‘solvespace-2.x’
+installing ‘solvespace-2.3-20170808’
 
-The code I came up with:
-```
-    fetchurl_private = opts: pkgs.fetchurl (opts // {
-      netrcPhase = ''
-        if [ -z "''$NIX_JFROG_USERNAME" -o -z "''$NIX_JFROG_PASSWORD" ]; then
-          echo "Error: NIX_JFROG_USERNAME and NIX_JFROG_PASSWORD environment variables not set" >&2
-          exit 1
-        fi
-        cat > netrc <<EOF
-        machine ***
-                login ''$NIX_JFROG_USERNAME
-                password ''$NIX_JFROG_PASSWORD
-        EOF
-      '';
-      netrcImpureEnvVars = [ "NIX_JFROG_USERNAME" "NIX_JFROG_PASSWORD" ];
-    });
-```
-Using it in buldMaven:
-```
-    pkgs = import <nixpkgs> {
-      config.packageOverrides = pkgs: {
-        buildMaven = pkgs.buildMaven.override {
-          fetchurl = fetchurl_private;
-        };
-      };
-    };
-```
-Then stopping nix-daemon. I'm under OSX, so:
-```
-sudo launchctl stop org.nixos.nix-daemon
-```
-And starting the daemon manually:
-```
-sudo NIX_JFROG_USERNAME=*** NIX_JFROG_PASSWORD=*** /nix/store/4j9jacx8mjd4jlj53wvymyhxq7dqyj5d-nix-1.11.14/bin/nix-daemon
-```
-This seems to be working. It is quite a chore though. Instructing others to do the same would be less than ideal.
+[nick@astra16:~]$ solvespace
 
-Is it viable to have a global netrc file, configured in nix.conf, that nix-daemon picks up and passes to every fetchurl call (maybe have the contents of the netrc file be encoded as env variables, so that it can be passed to sandboxes more easily)? If so, I could look into working on such a feature.
+** (solvespace:14120): WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+SolveSpace!
+
+
+(solvespace:14120): Gtk-WARNING **: Could not find the icon 'pan-end-symbolic'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+        http://icon-theme.freedesktop.org/releases
+
+(solvespace:14120): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
+Trace/breakpoint trap
+
+------------my comment----------------------
+""Fatal error when touch menu open or save, probably gtk3 widgets cause.""
+
+[nick@astra16:~]$ cd pr/nix/nixpkgs
+
+[nick@astra16:~/pr/nix/nixpkgs]$ nix-build -A solvespace
+/nix/store/cb7zw35mcsm6pb5sn49kax4nylx1lsjb-solvespace-2.3-20170808
+
+[nick@astra16:~/pr/nix/nixpkgs]$ nix-env -f . -iA solvespace
+replacing old ‘solvespace-2.3-20170808’
+installing ‘solvespace-2.3-20170808’
+
+[nick@astra16:~/pr/nix/nixpkgs]$ solvespace
+Illegal instruction
+
+@orivej 
+If You have some time, pls tray this variant in your VM
+[solvespace_openbox.nix.txt](https://github.com/NixOS/nixpkgs/files/1565271/solvespace_openbox.nix.txt)
+
+PS When I dug up this problem see threds approwed that solvespace on gtk3 is crude today and
+branch solvespace/2.x on gtk2 was maked for practical used this program, which I needed.
+
+https://github.com/solvespace/solvespace/tree/2.x
+last string in Linux build section:
+"A fully functional port to GTK3 is available, but not recommended for use due to bugs in this toolkit."
