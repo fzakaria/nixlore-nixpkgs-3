@@ -1,21 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl for private resources
-Date: Sat, 16 Dec 2017 03:00:10 +0000
-Message-ID: <32732.c352156103@nixpkgs.nixlore.dev>
-In-Reply-To: <32732@nixpkgs.nixlore.dev>
-References: <32732@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_pinentry:_1.0.0_=E2=86=92_1.1.0?=
+Date: Sat, 16 Dec 2017 03:02:07 +0000
+Message-ID: <32733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32732#issuecomment-352156103
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32733
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a continuous integration system that knows how to download sources from private webservers? How does it do so?
+###### Motivation for this change
+https://github.com/gpg/pinentry/blob/pinentry-1.1.0/NEWS#L1-L19
 
-Adding a username and password to each url does not cause rebuilds as long as the output name is the same, which can be set in the `name` attribute of `fetchurl` and other fetchers.
+###### Things done
 
-If you can not store credentials in the nix store but also want sandboxed builds, the only option I know is `impureEnvVars` (see Nix manual and examples in Nixpkgs).
+I ran pinentry binary from each of the package end tested `GETPIN` command.
 
-You may also set up a proxy that will add authentication to the unauthenticated requests and enable it with `http_proxy` env var.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32733
+base-commit: 15d3d68a5ea819dd82784a9a44cfe26ed5eb74cd
