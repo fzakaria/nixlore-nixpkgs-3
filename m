@@ -1,19 +1,23 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] edk2: 2014-12-10 -> 2017-12-05
-Date: Sat, 16 Dec 2017 03:09:07 +0000
-Message-ID: <32724.r83964704@nixpkgs.nixlore.dev>
-In-Reply-To: <32724@nixpkgs.nixlore.dev>
-References: <32724@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_pinentry:_1.0.0_=E2=86=92_1.1.0?=
+Date: Sat, 16 Dec 2017 03:13:24 +0000
+Message-ID: <32733.rc157332702@nixpkgs.nixlore.dev>
+In-Reply-To: <32733.patch.bd0d52177492@nixpkgs.nixlore.dev>
+References: <32733@nixpkgs.nixlore.dev> <32733.patch.bd0d52177492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32724#pullrequestreview-83964704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32733#discussion_r157332702
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+> @@ -35,7 +35,7 @@ with lib;
+>        networkmanager_pptp = pkgs.networkmanager_pptp.override { withGnome = false; };
+>        networkmanager_vpnc = pkgs.networkmanager_vpnc.override { withGnome = false; };
+>        networkmanager_iodine = pkgs.networkmanager_iodine.override { withGnome = false; };
+> -      pinentry = pkgs.pinentry.override { gtk2 = null; qt4 = null; };
+> +      pinentry = pkgs.pinentry.override { gtk2 = null; };
 
-/cc @lheckemann
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+Just set `pinentry = pkgs.pinentry_ncurses`.
