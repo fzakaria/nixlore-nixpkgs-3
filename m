@@ -1,10 +1,12 @@
-From: "themoritz" <themoritz@users.noreply.github.com>
+From: "Moritz Drexl" <Moritz.Drexl@target.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs.emacs25: backport patch to fix vfork issue
-Date: Sat, 16 Dec 2017 11:30:58 +0000
-Message-ID: <32736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: enable vfork on darwin
+Date: Sat, 16 Dec 2017 11:30:59 +0000
+Message-ID: <32736.patch.3d52d43dd983@nixpkgs.nixlore.dev>
+In-Reply-To: <32736@nixpkgs.nixlore.dev>
+References: <32736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32736/commits/3d52d43dd983a2e0d966cb55b84d6dd66a16bf12
 X-GitHub-Login: themoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,21 +22,34 @@ The .patch file is taken from the reference there.
 
 The fix is in Emacs master, so this patch should be removed when switching to
 Emacs 26.1.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32736
-base-commit: b33af2f7bb26abdbea7b6d48aebcb89d1bce754e
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index af3298a5883e..f87cc72f2f2b 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -36,9 +36,19 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  patches =
+-    [ ./clean-env.patch ]
+-    ++ lib.optional stdenv.isDarwin ./at-fdcwd.patch;
++  patches = [
++    ./clean-env.patch
++  ] ++ lib.optionals stdenv.isDarwin [
++    ./at-fdcwd.patch
++
++    # Backport of the fix to
++    # https://lists.gnu.org/archive/html/bug-gnu-emacs/2017-04/msg00201.html
++    # Should be removed when switching to Emacs 26.1
++    (fetchurl {
++      url = "https://gist.githubusercontent.com/aaronjensen/f45894ddf431ecbff78b1bcf533d3e6b/raw/6a5cd7f57341aba673234348d8b0d2e776f86719/Emacs-25-OS-X-use-vfork.patch";
++      sha256 = "1nlsxiaynswqhy99jf4mw9x0sndhwcrwy8713kq1l3xqv9dbrzgj";
++    })
++  ];
+ 
+   nativeBuildInputs = [ pkgconfig ]
+     ++ lib.optionals srcRepo [ autoconf automake texinfo ]
