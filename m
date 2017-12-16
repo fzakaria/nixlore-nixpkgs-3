@@ -1,19 +1,27 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: 0.13.1 -> 0.13.3
-Date: Sat, 16 Dec 2017 04:27:37 +0000
-Message-ID: <32727.r83966033@nixpkgs.nixlore.dev>
-In-Reply-To: <32727@nixpkgs.nixlore.dev>
-References: <32727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fribidi: update source
+Date: Sat, 16 Dec 2017 04:32:11 +0000
+Message-ID: <32725.rc157333928@nixpkgs.nixlore.dev>
+In-Reply-To: <32725.patch.951c5d3b7d2b@nixpkgs.nixlore.dev>
+References: <32725@nixpkgs.nixlore.dev> <32725.patch.951c5d3b7d2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32727#pullrequestreview-83966033
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32725#discussion_r157333928
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
+> @@ -1,22 +1,26 @@
+> [...]
+> +
+> +  # Configure script checks for glib, but it is only used for tests.
+>  
+>    outputs = [ "out" "devdoc" ];
+>  
+>    meta = with stdenv.lib; {
+> -    homepage = http://fribidi.org/;
+> +    homepage = https://github.com/fribidi/fribidi/;
 
-Tested ACK bfa16504a8c51daf3cbe9c04950d73ee6202b61b
-
-Reviewed-by: jb55 <jb55@users.noreply.github.com>
+We could probably do without the trailing slash.
