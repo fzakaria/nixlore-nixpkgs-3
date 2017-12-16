@@ -1,24 +1,15 @@
-From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
-Date: Sat, 16 Dec 2017 01:02:38 +0000
-Message-ID: <32651.c352147965@nixpkgs.nixlore.dev>
-In-Reply-To: <32651@nixpkgs.nixlore.dev>
-References: <32651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure: 1.8.0 -> 1.9.0.273, new tools!
+Date: Sat, 16 Dec 2017 01:35:25 +0000
+Message-ID: <32695.c352150739@nixpkgs.nixlore.dev>
+In-Reply-To: <32695@nixpkgs.nixlore.dev>
+References: <32695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352147965
-X-GitHub-Login: nickbeljaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32695#issuecomment-352150739
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade to 17.09
-1. nix-env -iA nixos.solvespace -> fatal bugs in solvespace runtime, program not usable
-2. nix-build -A solvespace2x (with sha256) -> cmake error - empty intree lib dir
-3. nix-build -A solvespace2x (without sha256) -> usable prog ver2.3
-4. nix-build -A solvespace -> Illegal instruction in runtime start
-
-We can discard version about wrong sha256, because error cmake must be later hash check?
-
-May be problem in wrong Nix tree? I'm pull NixOS/nixpgs, and use as src in 17.03 .. 17.09 system?
-No, this discarded - build from tree nixpkgs-channels/nixos-17.09 eq build from master tree.
+I also ended up concluding that the existing maven support in nix wasn't quite ready for primetime, and that `mvn dependency:go-offline` was incomplete.  So I took a similar approach of first running the build outside of nix and then capturing the state of the local repo.  However in my approach that bootstrapping build is done once outside of the nix expression and produces a declarative description of what's needed.  See https://github.com/NixOS/nixpkgs/issues/19741#issuecomment-346225816 and following for details.
