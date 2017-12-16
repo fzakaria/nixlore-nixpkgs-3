@@ -1,23 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-music 3.20 fails to load plugins
-Date: Fri, 24 Nov 2017 01:51:26 +0000
-Message-ID: <16729.c346721740@nixpkgs.nixlore.dev>
-In-Reply-To: <16729@nixpkgs.nixlore.dev>
-References: <16729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transgui: init at 5.0.1-svn-r986
+Date: Sat, 16 Dec 2017 21:55:45 +0000
+Message-ID: <16638.rc157352084@nixpkgs.nixlore.dev>
+In-Reply-To: <16638.patch.0253f7eafbec@nixpkgs.nixlore.dev>
+References: <16638@nixpkgs.nixlore.dev> <16638.patch.0253f7eafbec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16729#issuecomment-346721740
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16638#discussion_r157352084
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can no longer reproduce this. Instead I get the following error when I try to play a song:
-```
-Info <GstPbutils.DiscovererInfo object at 0x7f6f3402b900 (GstDiscovererInfo at 0x21a7550)>: error: gst-core-error-quark: Your GStreamer installation is missing a plug-in. (12)
-02:46:38 WARNING	URI: file:///home/jtojnar/Music/Give%20My%20Love%20To%20London/01-give_my_love_to_london.mp3
-02:46:38 WARNING	Error from element mpegaudioparse3: Internal data stream error.
-02:46:38 WARNING	Debugging info:
-     gstbaseparse.c(3597): gst_base_parse_loop (): /GstPlayBin:player/GstURIDecodeBin:uridecodebin0/GstDecodeBin:decodebin13/GstMpegAudioParse:mpegaudioparse3:
-     streaming stopped, reason not-linked (-1)
-```
+> diff --git a/pkgs/applications/networking/p2p/transgui/default.nix b/pkgs/applications/networking/p2p/transgui/default.nix
+> @@ -0,0 +1,70 @@
+> +{ stdenv, fetchsvn, pkgconfig, makeDesktopItem, unzip, fpc, lazarus,
+> +libX11, glib, gtk, gdk_pixbuf, pango, atk, cairo, openssl }:
+> +
+> +stdenv.mkDerivation rec {
+
+@RamKromberg Looks like version 5.12.0 has been released on GitHub, see [here](https://github.com/transmission-remote-gui/transgui/releases). I'm unfamiliar with fpc and lazarus. I therefore don't feel confident in updating this, so I was wondering if you could if you have the time and inclination. I use transgui on a regular basis, so I thought it'd be nice if we could ship the latest version. In any case, thank you! :)
