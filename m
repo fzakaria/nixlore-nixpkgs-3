@@ -1,25 +1,21 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchurl for private resources
-Date: Sat, 16 Dec 2017 02:40:22 +0000
-Message-ID: <32732@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl for private resources
+Date: Sat, 16 Dec 2017 03:00:10 +0000
+Message-ID: <32732.c352156103@nixpkgs.nixlore.dev>
+In-Reply-To: <32732@nixpkgs.nixlore.dev>
+References: <32732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32732
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32732#issuecomment-352156103
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Do you have a continuous integration system that knows how to download sources from private webservers? How does it do so?
 
-When using Nix in a company, some resources are needed to be retrieved from private webservers. These require (for instance) an Authentication header. Currently I don't see a trivial way to make such build processes seamless:
+Adding a username and password to each url does not cause rebuilds as long as the output name is the same, which can be set in the `name` attribute of `fetchurl` and other fetchers.
 
-* There is fetchurl, but adding a username and password to each url altering the build process.
-* There is requireFile, which does not actually download files at all. This makes the process very cumbersome as each new version of each application needs to be re-prefetched manually.
+If you can not store credentials in the nix store but also want sandboxed builds, the only option I know is `impureEnvVars` (see Nix manual and examples in Nixpkgs).
 
-For Git, there is `fetchgitPrivate`, but it seems that the general consensus is that it is hard to setup.
-
-What options are available (or what options need to be created) for retrieving files from private resources?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32732
+You may also set up a proxy that will add authentication to the unauthenticated requests and enable it with `http_proxy` env var.
