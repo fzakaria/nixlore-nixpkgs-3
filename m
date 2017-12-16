@@ -1,27 +1,19 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: allow user to disable tooltips
-Date: Sat, 16 Dec 2017 18:57:14 +0000
-Message-ID: <32741.c352203523@nixpkgs.nixlore.dev>
-In-Reply-To: <32741@nixpkgs.nixlore.dev>
-References: <32741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Haskell multiple outputs: bin etc lib (take three)
+Date: Sat, 16 Dec 2017 19:26:39 +0000
+Message-ID: <32629.c352205549@nixpkgs.nixlore.dev>
+In-Reply-To: <32629@nixpkgs.nixlore.dev>
+References: <32629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32741#issuecomment-352203523
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32629#issuecomment-352205549
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems unfair to deny the developer the chance to display their popup at least once to the new users, especially the donation popup.
+According to https://hydra.nixos.org/eval/1418670?compare=trunk#tabs-new there are following outstanding darwin failures:
 
-I agree.
-
->  In general I have nothing against apps that display one popup on each startup (which was typical of shareware apps), and I would not want to disable this popup by default even if upstream admitted that they want to display it to every user on every startup. 
-
-The problem here is that there is a way to disable popups in a shareware program: pay for it. In this case even users who have paid still get that popup on each launch. I don't think that's fair, because the expectation is that it will go away.
-
-Also, using a service to show tooltips is inherently problematic: it means it can be remotely controlled at any time, and it might show information that we don't necessarily want to show to our users, like new version notifications.
-
-Developer has already closed the issue with this request (saenzramiro/rambox#414), saying he'd look for an alternative. I agree that it might be morally questionable to disable tooltip.io, and I agree with @gnidorah that it would be easier to just leave it as it is by default.
-
-Also, I don't use Rambox, I've only helped to package it, so I'm not affected either way :-)
+- [ ] https://nix-cache.s3.amazonaws.com/log/4qv3l3nzp9zhrqxzymxrn3ia97gnddyw-cabal-helper-0.7.3.0.drv
+- [x] https://nix-cache.s3.amazonaws.com/log/xj3gw998scbjhnpla6wh0g9w95idkw7j-taffybar-with-packages.drv
+- [x] https://nix-cache.s3.amazonaws.com/log/7vlcbyfhf4hbhqkgjcydxy2mym74mrnx-xmonad-with-packages.drv
