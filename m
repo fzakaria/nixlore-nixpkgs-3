@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 17.02.6 -> 17.02.9 for CVE-2017-15566
-Date: Sat, 16 Dec 2017 21:42:15 +0000
-Message-ID: <32740.c352213801@nixpkgs.nixlore.dev>
-In-Reply-To: <32740@nixpkgs.nixlore.dev>
-References: <32740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: increase maximum snapshot length for dbus
+Date: Sat, 16 Dec 2017 21:42:37 +0000
+Message-ID: <32739.merged.1513460557@nixpkgs.nixlore.dev>
+In-Reply-To: <32739@nixpkgs.nixlore.dev>
+References: <32739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32740#issuecomment-352213801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32739
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Also pushed to stable in bd9512f2171a5e370e67f3ade0c695fa481d4eec.
+Merged into master as ee03ae2c414eb60e221491f133fc135a1245bd30.
