@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_pinentry:_1.0.0_=E2=86=92_1.1.0?=
-Date: Sat, 16 Dec 2017 03:54:50 +0000
-Message-ID: <32733.merged.1513396490@nixpkgs.nixlore.dev>
-In-Reply-To: <32733@nixpkgs.nixlore.dev>
-References: <32733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-web: 0.13.1 -> 0.13.3
+Date: Sat, 16 Dec 2017 04:27:37 +0000
+Message-ID: <32727.r83966033@nixpkgs.nixlore.dev>
+In-Reply-To: <32727@nixpkgs.nixlore.dev>
+References: <32727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32733
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32727#pullrequestreview-83966033
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc89304d4d519cb6a2df84b981ee04ebf0c4c231.
+Approved.
+
+Tested ACK bfa16504a8c51daf3cbe9c04950d73ee6202b61b
+
+Reviewed-by: jb55 <jb55@users.noreply.github.com>
