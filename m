@@ -1,27 +1,36 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt: 1.9.1 -> 1.9.2
-Date: Sat, 16 Dec 2017 09:26:49 +0000
-Message-ID: <32734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt: 1.9.1 -> 1.9.2
+Date: Sat, 16 Dec 2017 09:26:50 +0000
+Message-ID: <32734.patch.243f371f9c43@nixpkgs.nixlore.dev>
+In-Reply-To: <32734@nixpkgs.nixlore.dev>
+References: <32734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32734/commits/243f371f9c439945f178c80358e464aa1b574450
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32734
-base-commit: 0c5f5ba61d15fe4e6c56a62e6c991e99f33df871
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index 5d0ab27840bb..d28bfb647e5b 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -27,11 +27,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "mutt-${version}";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${name}.tar.gz";
+-    sha256 = "1c8vv4anl555a03pbnwf8wnf0d8pcnd4p35y3q8f5ikkcflq76vl";
++    sha256 = "15kqxpx8bykqbyw4q33hkz0j2f65v6cl21sl5li2vw5vaaim5qd2";
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
