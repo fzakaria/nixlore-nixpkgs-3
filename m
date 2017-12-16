@@ -1,15 +1,23 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP! dropbox: fix IOError
-Date: Sat, 16 Dec 2017 23:11:03 +0000
-Message-ID: <32726.c352218298@nixpkgs.nixlore.dev>
-In-Reply-To: <32726@nixpkgs.nixlore.dev>
-References: <32726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blsd: init at unstable-2017-07-27
+Date: Sat, 16 Dec 2017 23:13:38 +0000
+Message-ID: <32569.rc157353740@nixpkgs.nixlore.dev>
+In-Reply-To: <32569.patch.72c5514202d1@nixpkgs.nixlore.dev>
+References: <32569@nixpkgs.nixlore.dev> <32569.patch.72c5514202d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32726#issuecomment-352218298
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32569#discussion_r157353740
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I see right now, I can't reproduce the error, therefore I can't test if my fix would actually work. I'm sorry, I try to figure out how to consistently reproduce the error
+> diff --git a/pkgs/tools/misc/blsd/default.nix b/pkgs/tools/misc/blsd/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub, pkgconfig, libgit2 }:
+> +
+> +buildGoPackage rec {
+> +  name = "blsd-${version}";
+> +  version = "unstable-2017-07-27";
+
+The version begins with a digit, so unstable is not part of the version, but the suffix of the name. (And for packages which are unlikely to ever have a version number it is fine to drop it.)
