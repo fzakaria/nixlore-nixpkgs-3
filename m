@@ -1,28 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 20.1.7 -> 20.2.2
-Date: Sat, 16 Dec 2017 20:53:37 +0000
-Message-ID: <32722.r83983906@nixpkgs.nixlore.dev>
-In-Reply-To: <32722@nixpkgs.nixlore.dev>
-References: <32722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
+Date: Sat, 16 Dec 2017 20:56:20 +0000
+Message-ID: <32651.c352211267@nixpkgs.nixlore.dev>
+In-Reply-To: <32651@nixpkgs.nixlore.dev>
+References: <32651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32722#pullrequestreview-83983906
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352211267
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+@pbogdan Thank you, I have built a NixOS 17.09 VM with [this](https://gist.github.com/a8331d4028255f4d806101d0ff496ce8) config and confirmed that Solvespace works on NixOS 17.09.
 
-```
-clang-4.0: error: linker command failed with exit code 1 (use -v to see invocation)
-make[3]: *** [Makefile:169: ../priv/x86_64-apple-darwin16.3.0/wxe_driver.so] Error 1
-make[3]: Leaving directory '/private/tmp/nix-build-erlang-20.2.1.drv-0/source/lib/wx/c_src'
-make[2]: *** [/private/tmp/nix-build-erlang-20.2.1.drv-0/source/make/otp_subdir.mk:29: opt] Error 2
-make[2]: Leaving directory '/private/tmp/nix-build-erlang-20.2.1.drv-0/source/lib/wx'
-make[1]: *** [/private/tmp/nix-build-erlang-20.2.1.drv-0/source/make/otp_subdir.mk:29: opt] Error 2
-make[1]: Leaving directory '/private/tmp/nix-build-erlang-20.2.1.drv-0/source/lib'
-make: *** [Makefile:464: libs] Error 2
-builder for '/nix/store/63miqv9f6jxmb2h0yag56ilywv5nyd9m-erlang-20.2.1.drv' failed with exit code 2
-error: build of '/nix/store/63miqv9f6jxmb2h0yag56ilywv5nyd9m-erlang-20.2.1.drv' failed
-```
+@nickbeljaev `solvespace2x` builds and runs now. However, `solvespace` package runs just as well.
+
+> nix-env -iA nixos.solvespace -> fatal bugs in solvespace runtime, program not usable
+
+Could you describe how to reproduce this?
+
+> nix-build -A solvespace -> Illegal instruction in runtime start
+
+Could you post the console output if is written to the console, or a screenshot if it happens in the GUI?
