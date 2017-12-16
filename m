@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
-Date: Sat, 16 Dec 2017 12:05:08 +0000
-Message-ID: <32651.c352179354@nixpkgs.nixlore.dev>
-In-Reply-To: <32651@nixpkgs.nixlore.dev>
-References: <32651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] edk2: 2014-12-10 -> 2017-12-05
+Date: Sat, 16 Dec 2017 12:11:18 +0000
+Message-ID: <32724.merged.1513426278@nixpkgs.nixlore.dev>
+In-Reply-To: <32724@nixpkgs.nixlore.dev>
+References: <32724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352179354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32724
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny The premise of this PR as I understand it is that the current `solvespace` does not even start, but it does run on `master` and it should run on `release-17.09`. (I'd like to find or reinvent how to build qemu VM with GUI with a custom configuration without touching my `configuration.nix` in order to test.)
+Merged into master as 3501d81585f44ceb5f542cb692872596dcef016e.
