@@ -1,10 +1,12 @@
-From: "LambdaP" <LambdaP@users.noreply.github.com>
+From: "Patrick Lambein" <patrick@lambein.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: add viAlias argument
-Date: Sat, 16 Dec 2017 14:46:11 +0000
-Message-ID: <32738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: add viAlias argument
+Date: Sat, 16 Dec 2017 14:46:12 +0000
+Message-ID: <32738.patch.15c4b78c3659@nixpkgs.nixlore.dev>
+In-Reply-To: <32738@nixpkgs.nixlore.dev>
+References: <32738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32738/commits/15c4b78c3659aa66060dd42370c3db2be87d97b2
 X-GitHub-Login: LambdaP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 The argument viAlias mimicks the behavior of vimAlias: when set to true, it
 creates a symbolic link from $out/bin/vi to $out/bin/nvim.
-
-###### Motivation for this change
-
-It is likely that the user that sets vimAlias to true does not have vim installed. In this case, using viAlias allows them to get a "vi" back.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32738
-base-commit: 0e37c90d88afe8ef1b4b3e12a180318d0a997d90
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index ba3abe6a221f..238109ae9cb4 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -9,6 +9,7 @@
+ 
+ , withPyGUI ? false
+ , vimAlias ? false
++, viAlias ? false
+ , configure ? null
+ }:
+ 
+@@ -174,7 +175,9 @@ let
+     };
+   };
+ 
+-in if (vimAlias == false && configure == null) then neovim else stdenv.mkDerivation {
++in if (vimAlias == false && viAlias == false && configure == null)
++      then neovim
++      else stdenv.mkDerivation {
+   name = "neovim-${neovim.version}-configured";
+   inherit (neovim) version meta;
+ 
+@@ -187,6 +190,8 @@ in if (vimAlias == false && configure == null) then neovim else stdenv.mkDerivat
+     done
+   '' + optionalString vimAlias ''
+     ln -s $out/bin/nvim $out/bin/vim
++  '' + optionalString viAlias ''
++    ln -s $out/bin/nvim $out/bin/vi
+   '' + optionalString (configure != null) ''
+     wrapProgram $out/bin/nvim --add-flags "-u ${vimUtils.vimrcFile configure}"
+   '';
