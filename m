@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.emacs25: backport patch to fix vfork issue
-Date: Sat, 16 Dec 2017 22:34:46 +0000
-Message-ID: <32736.merged.1513463686@nixpkgs.nixlore.dev>
-In-Reply-To: <32736@nixpkgs.nixlore.dev>
-References: <32736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-web: 0.13.1 -> 0.13.3
+Date: Sat, 16 Dec 2017 22:35:26 +0000
+Message-ID: <32727.merged.1513463726@nixpkgs.nixlore.dev>
+In-Reply-To: <32727@nixpkgs.nixlore.dev>
+References: <32727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32727
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f38dad3581a435c14f0158aa79da1e105685a470.
+Merged into master as 5b99d2b3740763c41fe53fd4bd5cb9f7a8cfc926.
