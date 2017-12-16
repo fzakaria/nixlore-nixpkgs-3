@@ -1,28 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 20.1.7 -> 20.2.2
-Date: Sat, 16 Dec 2017 15:48:29 +0000
-Message-ID: <32722.r83977421@nixpkgs.nixlore.dev>
-In-Reply-To: <32722@nixpkgs.nixlore.dev>
-References: <32722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure: 1.8.0 -> 1.9.0.273, new tools!
+Date: Sat, 16 Dec 2017 15:50:32 +0000
+Message-ID: <32695.c352191581@nixpkgs.nixlore.dev>
+In-Reply-To: <32695@nixpkgs.nixlore.dev>
+References: <32695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32722#pullrequestreview-83977421
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32695#issuecomment-352191581
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+> I'm not sure it's any more burdensome. In both cases, if any dependency changes, you have to re-run the build outside of nix [...]
 
-```
-make[6]: Leaving directory '/build/source/lib/runtime_tools/c_src'
-make[5]: Leaving directory '/build/source/lib/runtime_tools/c_src'
-make[4]: Leaving directory '/build/source/lib/runtime_tools/c_src'
-make[4]: Entering directory '/build/source/lib/runtime_tools/doc/src'
-make -w RELEASE_PATH="/nix/store/pz5lkgnh027p169jlfc98avpqbfd92vr-erlang-20.2.1/lib/erlang"   release_docs_spec
-make[5]: Entering directory '/build/source/lib/runtime_tools/doc/src'
-/build/source/make/emd2exml /build/source/HOWTO/DTRACE.md DTRACE.xml
-/build/source/make/emd2exml /build/source/HOWTO/SYSTEMTAP.md SYSTEMTAP.xml
-building of '/nix/store/qys4yrmfnsxz4d5bryy7v3f4xqlaankj-erlang-20.2.1.drv' timed out after 3600 seconds
-error: build of '/nix/store/qys4yrmfnsxz4d5bryy7v3f4xqlaankj-erlang-20.2.1.drv' failed
-```
+One can just invalidate `fetchMaven` `sha256`, and run `nix-build`. It will try to fetch (and currently, build), then it will show the new checksum. No need to do anything outside of Nix.
+
+> If you have a bunch of maven builds, though, my approach lets you share all their shared dependencies in the nix store.
+
+Most dependencies end up in uberjars. Also, Nix can dedupe these jars via `nix-store --optimize` if necessary, but yes, it will re-fetch same jars for every package.
+
+Reimplementing native Maven fetcher is a bad idea: your fetcher won't handle classifiers, Maven repositories other than Central, exclusions, custom `destFileName` or `outputDirectory`, `stripVersion` flag, and probably a whole bunch of other corner cases I couldn't come up with right away: https://maven.apache.org/plugins/maven-dependency-plugin/usage.html
