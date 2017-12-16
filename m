@@ -1,15 +1,15 @@
 From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 1.9.1 -> 1.9.2
-Date: Sat, 16 Dec 2017 10:23:03 +0000
-Message-ID: <32734.c352174533@nixpkgs.nixlore.dev>
-In-Reply-To: <32734@nixpkgs.nixlore.dev>
-References: <32734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] solvespace2x: init at 2.x
+Date: Sat, 16 Dec 2017 10:28:15 +0000
+Message-ID: <32651.c352174791@nixpkgs.nixlore.dev>
+In-Reply-To: <32651@nixpkgs.nixlore.dev>
+References: <32651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32734#issuecomment-352174533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352174791
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! 🎉
+We can't accept this package without a sha256. This would make the build non-reproducible and would break the package on any system with sandboxed builds. Instead of adding another package with a specific revision, I would rather try to fix the underlying issue of `pkgs.solvespace`.
