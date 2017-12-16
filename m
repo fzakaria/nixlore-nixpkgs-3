@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cantata crashes with incompatible Qt version error
-Date: Sat, 16 Dec 2017 13:02:41 +0000
-Message-ID: <32735.c352182228@nixpkgs.nixlore.dev>
-In-Reply-To: <32735@nixpkgs.nixlore.dev>
-References: <32735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camlistore: 0.9 -> perkeep 20170505
+Date: Sat, 16 Dec 2017 13:03:14 +0000
+Message-ID: <32697.c352182259@nixpkgs.nixlore.dev>
+In-Reply-To: <32697@nixpkgs.nixlore.dev>
+References: <32697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32735#issuecomment-352182228
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32697#issuecomment-352182259
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's surprising that you have Qt 5.9.2 given that Nixpkgs provided 5.9.1 before the upgrade to 5.9.3, but this should be #30551.
+You bet: https://clbin.com/9wfzg
