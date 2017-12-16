@@ -1,64 +1,37 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networkmanagerapplet doesn't find icons as user package
-Date: Sat, 16 Dec 2017 00:24:11 +0000
-Message-ID: <32730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphviz: cleanup, use autoreconfHook, source from GitLab
+Date: Sat, 16 Dec 2017 00:36:44 +0000
+Message-ID: <32731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32730
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32731
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I have installed `networkmanagerapplet` as user package, but I get errors like these and an red error icon in my tray bar:
-```
-(nm-applet:1517): Gtk-WARNING **: Could not find the icon 'nm-signal-75'. The 'hicolor' theme
-was not found either, perhaps you need to install it.
-You can get a copy from:
-	http://icon-theme.freedesktop.org/releases
+Fixes #32708.
 
-(nm-applet:1517): nm-applet-WARNING **: failed to load icon "nm-signal-75": Icon 'nm-signal-75' not present in theme Adwaita
+v2.32 doesn't have a proper tag (they only recently moved to Git), so instead sha1 is used as a `rev`, see: https://gitlab.com/graphviz/graphviz/commit/10c3c34c5198beacfba950764f34960c6884a34f
 
-(nm-applet:1517): nm-applet-WARNING **: failed to load icon "nm-signal-50": Icon 'nm-signal-50' not present in theme Adwaita
+/cc @Fuuzetsu
 
-(nm-applet:1517): nm-applet-WARNING **: failed to load icon "nm-secure-lock": Icon 'nm-secure-lock' not present in theme Adwaita
+###### Things done
 
-(nm-applet:1517): nm-applet-WARNING **: failed to load icon "nm-signal-25": Icon 'nm-signal-25' not present in theme Adwaita
-```
-
-When installed globally via `environment.systemPackages` everything is fine.
-
-The difference doesn't make sense to me, because all icons are linked, e.g.:
-```
-$> ll /etc/per-user-pkgs/tobias/share/icons/hicolor/22x22/apps/nm-signal-*
-lrwxrwxrwx 1 root root 120 Jan  1  1970 /etc/per-user-pkgs/tobias/share/icons/hicolor/22x22/apps/nm-signal-00.png -> /nix/store/2mbyli3izyrk55c0nc0phssk0gg4qd6s-network-manager-applet-1.4.6/share/icons/hicolor/22x22/apps/nm-signal-00.png
-lrwxrwxrwx 1 root root 120 Jan  1  1970 /etc/per-user-pkgs/tobias/share/icons/hicolor/22x22/apps/nm-signal-25.png -> /nix/store/2mbyli3izyrk55c0nc0phssk0gg4qd6s-network-manager-applet-1.4.6/share/icons/hicolor/22x22/apps/nm-signal-25.png
-lrwxrwxrwx 1 root root 120 Jan  1  1970 /etc/per-user-pkgs/tobias/share/icons/hicolor/22x22/apps/nm-signal-50.png -> /nix/store/2mbyli3izyrk55c0nc0phssk0gg4qd6s-network-manager-applet-1.4.6/share/icons/hicolor/22x22/apps/nm-signal-50.png
-lrwxrwxrwx 1 root root 120 Jan  1  1970 /etc/per-user-pkgs/tobias/share/icons/hicolor/22x22/apps/nm-signal-75.png -> /nix/store/2mbyli3izyrk55c0nc0phssk0gg4qd6s-network-manager-applet-1.4.6/share/icons/hicolor/22x22/apps/nm-signal-75.png
-lrwxrwxrwx 1 root root 121 Jan  1  1970 /etc/per-user-pkgs/tobias/share/icons/hicolor/22x22/apps/nm-signal-100.png -> /nix/store/2mbyli3izyrk55c0nc0phssk0gg4qd6s-network-manager-applet-1.4.6/share/icons/hicolor/22x22/apps/nm-signal-100.png
-```
-
-
-### Steps to reproduce
-
-```nix
-{ pkgs, ...}:
-{
-  users.users.tobias.packages = with pkgs; [ networkmanagerapplet ];
-}
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.68, NixOS, 17.09.2378.af7e47921c4 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2378.af7e47921c4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32730
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32731
+base-commit: 0e37c90d88afe8ef1b4b3e12a180318d0a997d90
