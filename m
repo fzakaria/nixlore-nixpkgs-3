@@ -1,15 +1,28 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl generic builder: recognize #!/usr/bin/env perl
-Date: Sat, 16 Dec 2017 13:08:06 +0000
-Message-ID: <32717.merged.1513429686@nixpkgs.nixlore.dev>
-In-Reply-To: <32717@nixpkgs.nixlore.dev>
-References: <32717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_pinentry:_1.0.0_=E2=86=92_1.1.0?=
+Date: Sat, 16 Dec 2017 13:10:00 +0000
+Message-ID: <32733.r83974416@nixpkgs.nixlore.dev>
+In-Reply-To: <32733@nixpkgs.nixlore.dev>
+References: <32733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32717
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32733#pullrequestreview-83974416
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 700e7898b76cb9f1affe0e9faa5df0f88e6c1a84.
+Failure for system: x86_64-darwin
+
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use '--show-trace' to show detailed location information)
+```
