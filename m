@@ -1,23 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] RFC: Separate profiles
-Date: Sun, 17 Dec 2017 22:09:56 +0000
-Message-ID: <32776.r84012820@nixpkgs.nixlore.dev>
-In-Reply-To: <32776@nixpkgs.nixlore.dev>
-References: <32776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: init at 2017-11-28
+Date: Sun, 17 Dec 2017 22:43:46 +0000
+Message-ID: <32745.c352291952@nixpkgs.nixlore.dev>
+In-Reply-To: <32745@nixpkgs.nixlore.dev>
+References: <32745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776#pullrequestreview-84012820
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32745#issuecomment-352291952
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@yellowgh0st it works that way.
 
-Note: This pr is ***very*** easy to review if you go commit by commit, way to go @zimbatm!
+I also made it a little more robust with the version numbers.
 
-This looks amazing, and I completely agree with why you've made the change. I'm slightly concerned about the symlinks, see my comment as to why. However -- the alternative is a bit 😬 .
+```
+  environment.variables = {
+     GDK_PIXBUF_MODULE_FILE = "$(ls ${pkgs.librsvg.out}/lib/gdk-pixbuf-*/*/loaders.cache)";
+  };
+```
 
-**Updated** one _good_ thing about using stub files in place of the symlinks is we have an opportunity to emit a trace saying it has been moved to XYZNEWPATH, meaning we don't have to maintain those stubs / symlinks forever.
-
-Reviewed-by: grahamc <grahamc@users.noreply.github.com>
+![screenshot_2017-12-17_23-39-03](https://user-images.githubusercontent.com/91113/34084598-b7f996b2-e383-11e7-9a04-f57e36a5bf9d.png)
