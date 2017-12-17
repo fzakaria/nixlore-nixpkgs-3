@@ -1,17 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: init at 2017-11-28
-Date: Sun, 17 Dec 2017 05:27:13 +0000
-Message-ID: <32745.c352233424@nixpkgs.nixlore.dev>
-In-Reply-To: <32745@nixpkgs.nixlore.dev>
-References: <32745@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] GNOME updates
+Date: Sun, 17 Dec 2017 05:35:20 +0000
+Message-ID: <32750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32745#issuecomment-352233424
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32750
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebuilt the whole system what took 8 hours. Now some icons are visible, but still the error with missing icon cache.
+###### Motivation for this change
+Regular updates
 
-![screenshot_2017-12-17_06-24-19](https://user-images.githubusercontent.com/91113/34076882-fa1d2572-e2f2-11e7-8419-3d85f62b70d2.png)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32750
+base-commit: cfa5bb8d1e809d0ea71e9c55b554d09f3177381d
