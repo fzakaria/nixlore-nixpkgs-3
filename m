@@ -1,35 +1,36 @@
-From: "Florent Becker" <florent.becker@ens-lyon.org>
+From: "bflyblue" <bflyblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocsigen-i18n: use dontStrip rather than compiling natively
-Date: Sun, 17 Dec 2017 14:09:19 +0000
-Message-ID: <32758.patch.48a3849e783f@nixpkgs.nixlore.dev>
-In-Reply-To: <32758@nixpkgs.nixlore.dev>
-References: <32758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 0.15.37 -> 0.15.40
+Date: Sun, 17 Dec 2017 14:12:25 +0000
+Message-ID: <32759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32758/commits/48a3849e783fadffc5671b96145649bb4c0237b0
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32759
+X-GitHub-Login: bflyblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream releases a makefile which compiles to bytecode, so we should honor that.
----
- pkgs/development/tools/ocaml/ocsigen-i18n/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+stable is now 0.15.40
+demo: 0.15.33 -> 0.15.36
 
-diff --git a/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix b/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix
-index 2620267fb6b2..37807b245ff2 100644
---- a/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix
-+++ b/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix
-@@ -7,9 +7,8 @@ stdenv.mkDerivation rec
- 
-   buildInputs = with ocamlPackages; [ ocaml findlib ];
- 
--  preBuild = ''
--   substituteInPlace Makefile --replace "OCAMLC=ocamlfind ocamlc" "OCAMLC=ocamlfind ocamlopt"
--  '';
-+
-+  dontStrip = true;
- 
-   installPhase = ''
-     mkdir -p $out/bin
+###### Motivation for this change
+
+New stable versions of factorio
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32759
+base-commit: 32a00e92906cc59372d06d50e2f04eae74661995
