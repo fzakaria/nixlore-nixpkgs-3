@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.5.0 -> 1.6.0
-Date: Sun, 17 Dec 2017 18:00:29 +0000
-Message-ID: <32762.r84006859@nixpkgs.nixlore.dev>
-In-Reply-To: <32762@nixpkgs.nixlore.dev>
-References: <32762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron: 1.8.1 -> 1.7.9
+Date: Sun, 17 Dec 2017 18:09:36 +0000
+Message-ID: <32768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32762#pullrequestreview-84006859
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32768
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
+Downgrade Electron to latest stable version. See #32398, #32741, #32765.
 
-Total Test time (real) =  23.91 sec
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/id3js01xmaqgxnsd6j6r9d8dynpkkj7j-ldcUnittests-1.6.0
-patching script interpreter paths in /nix/store/id3js01xmaqgxnsd6j6r9d8dynpkkj7j-ldcUnittests-1.6.0
-checking for references to /tmp/nix-build-ldcUnittests-1.6.0.drv-0 in /nix/store/id3js01xmaqgxnsd6j6r9d8dynpkkj7j-ldcUnittests-1.6.0...
-building path(s) ‘/nix/store/v2javainjnahfxa0rcd4jih3ywm04wz8-ldc-1.6.0’
-installing
-/nix/store/v2javainjnahfxa0rcd4jih3ywm04wz8-ldc-1.6.0
-```
+I can't reproduce that bug in Rambox with Electron 1.7.9. /cc @gnidorah
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32768
+base-commit: 64cc62162d6266d70c4c6b57f7e7095925a8ef71
