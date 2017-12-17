@@ -1,41 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sway unset LD_LIBRARY_PATH if this var is not exposed at build-time
-Date: Sun, 17 Dec 2017 12:40:59 +0000
-Message-ID: <32755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iwd-unstable: 2017-09-22 -> 2017-12-14
+Date: Sun, 17 Dec 2017 12:44:50 +0000
+Message-ID: <32756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32755
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32756
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-https://github.com/swaywm/sway/blob/master/CMakeLists.txt#L58:L60
-https://github.com/swaywm/sway/blob/master/sway/main.c#L328:L332
+- Update to the latest commit
+- Package distributed tools and docs
+- Add license
 
-Because of this i.e. `alacritty` does not work under `sway`.
+###### Things done
 
-### Steps to reproduce
-```sh
-~ printenv LD_LIBRARY_PATH # before sway
-/run/opengl-driver/lib
-~ sway
-~ if [ -z ${LD_LIBRARY_PATH} ]; then echo "var is unset"; fi # under sway
-var is unset
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.11.0, NixOS, 18.03pre122666.afe9649210c (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre122666.afe9649210c"`
- - channels(ne-sted): `"nixos-18.03pre122691.ea15e436939"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32755
+GitHub: https://github.com/NixOS/nixpkgs/pull/32756
+base-commit: 4844fbc2677344477c30f0c5fb8bbe4769a20006
