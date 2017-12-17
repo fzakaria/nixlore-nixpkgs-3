@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.0-2017-11-17 -> 3.0.0 Stable
-Date: Sun, 17 Dec 2017 17:56:04 +0000
-Message-ID: <32752.r84006761@nixpkgs.nixlore.dev>
-In-Reply-To: <32752@nixpkgs.nixlore.dev>
-References: <32752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.2.3 -> 1.3.2
+Date: Sun, 17 Dec 2017 17:57:28 +0000
+Message-ID: <32742.rc157375172@nixpkgs.nixlore.dev>
+In-Reply-To: <32742.rc157351115@nixpkgs.nixlore.dev>
+References: <32742@nixpkgs.nixlore.dev> <32742.rc157351115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32752#pullrequestreview-84006761
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32742#discussion_r157375172
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+> diff --git a/pkgs/applications/version-management/gitea/static-root-path.patch b/pkgs/applications/version-management/gitea/static-root-path.patch
+> @@ -2,12 +2,12 @@ diff --git i/modules/setting/setting.go w/modules/setting/setting.go
+> [...]
+>   	LocalURL = sec.Key("LOCAL_ROOT_URL").MustString(defaultLocalURL)
+>   	OfflineMode = sec.Key("OFFLINE_MODE").MustBool()
+>   	DisableRouterLog = sec.Key("DISABLE_ROUTER_LOG").MustBool()
+> --	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString(workDir)
+> +-	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString(AppWorkPath)
+>  +	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString("@data@")
+> - 	AppDataPath = sec.Key("APP_DATA_PATH").MustString("data")
+> +	AppDataPath = sec.Key("APP_DATA_PATH").MustString(path.Join(AppWorkPath, "data"))
 
-```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0
-shrinking /nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0/bin/modsec-rules-check
-shrinking /nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0/lib/libmodsecurity.so.3.0.0
-stripping (with flags -S) in /nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0/lib  /nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0/bin
-patching script interpreter paths in /nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0
-checking for references to /build in /nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0...
-/nix/store/r32g7shglwxl7skza2nc7dvyjsf2hc07-libmodsecurity-3.0.0
-```
+sorry @orivej I didn't see your comment. I'll submit a PR to adjust that as well.
