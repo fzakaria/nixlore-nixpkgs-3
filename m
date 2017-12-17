@@ -1,86 +1,143 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.20.0 -> 0.21.0
-Date: Sun, 17 Dec 2017 20:54:42 +0000
-Message-ID: <32775.patch.860ce9e386ba@nixpkgs.nixlore.dev>
-In-Reply-To: <32775@nixpkgs.nixlore.dev>
-References: <32775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] RFC: Separate profiles
+Date: Sun, 17 Dec 2017 21:13:19 +0000
+Message-ID: <32776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32775/commits/860ce9e386ba7b95de004dcf6b185f07869d0fde
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ponylang/ponyc/issues/2379
----
- pkgs/development/compilers/ponyc/default.nix  |  4 +--
- .../compilers/ponyc/disable-tests.patch       | 36 +++++++++++--------
- 2 files changed, 24 insertions(+), 16 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 8c744e7038e8..af9057e2cf39 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation ( rec {
-   name = "ponyc-${version}";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = "ponyc";
-     rev = version;
--    sha256 = "0shln9v0bp0q9qfipm3834vl284q5vwz9333yzgx46d0l2ivggyi";
-+    sha256 = "0kpnmgxhha22nhl2bmch47cpr0d9h5718h3w9h7qqwd994xcfk9z";
-   };
- 
-   buildInputs = [ llvm makeWrapper which ];
-diff --git a/pkgs/development/compilers/ponyc/disable-tests.patch b/pkgs/development/compilers/ponyc/disable-tests.patch
-index 38740cf963eb..d15561721e22 100644
---- a/pkgs/development/compilers/ponyc/disable-tests.patch
-+++ b/pkgs/development/compilers/ponyc/disable-tests.patch
-@@ -1,19 +1,27 @@
--diff -Naur a/packages/net/_test.pony b/packages/net/_test.pony
----- a/packages/net/_test.pony	1970-01-01 01:00:01.000000000 +0100
--+++ b/packages/net/_test.pony	2016-12-01 22:25:59.102433053 +0100
--@@ -5,14 +5,7 @@
-+diff --git a/packages/net/_test.pony b/packages/net/_test.pony
-+index baf29e7..b63f368 100644
-+--- a/packages/net/_test.pony
-++++ b/packages/net/_test.pony
-+@@ -5,9 +5,6 @@ actor Main is TestList
-    new make() => None
-  
-    fun tag tests(test: PonyTest) =>
---    test(_TestBroadcast)
---    test(_TestTCPWritev)
---    test(_TestTCPExpect)
---    test(_TestTCPMute)
---    test(_TestTCPUnmute)
---    ifdef not windows then
---      test(_TestTCPThrottle)
-+-    ifdef not osx then
-+-      test(_TestBroadcast)
- -    end
--+    None
-+     test(_TestTCPWritev)
-+     test(_TestTCPExpect)
-+     test(_TestTCPMute)
-+diff --git a/packages/net/http/_test.pony b/packages/net/http/_test.pony
-+index e55d5a7..40a4cb6 100644
-+--- a/packages/net/http/_test.pony
-++++ b/packages/net/http/_test.pony
-+@@ -29,8 +29,6 @@ actor Main is TestList
-+     test(_Valid)
-+     test(_ToStringFun)
-+ 
-+-    test(_HTTPConnTest)
-+-
-+ class iso _Encode is UnitTest
-+   fun name(): String => "net/http/URLEncode.encode"
-  
-- class _TestPing is UDPNotify
--   let _h: TestHelper
+In the `nixos/modules` folder, it's not always clear what file is meant to be used in an module imports. I call those modules "profiles". Those mutate the system config without a mkEnableOption or similar and generally need to be scrutinized as they may clash with other profiles.
+
+To make that separation cleaner, I propose to move them to a new `nixos/profiles` folder. It will make it more evident that they can be imported, and will also expose how many of those exists by not being hidden between the other nixos module files.
+
+This is just a start, there are actually more files that are not in the nixos/modules/modules-list:
+```
+modules/testing/minimal-kernel.nix
+modules/testing/test-instrumentation.nix
+modules/tasks/filesystems/glusterfs.nix
+modules/programs/nylas-mail.nix
+modules/programs/virtualbox.nix
+modules/services/networking/aria2.nix
+modules/services/networking/keepalived/virtual-ip-options.nix
+modules/services/networking/keepalived/vrrp-options.nix
+modules/services/networking/nghttpx/frontend-params-submodule.nix
+modules/services/networking/nghttpx/backend-submodule.nix
+modules/services/networking/nghttpx/server-options.nix
+modules/services/networking/nghttpx/nghttpx-options.nix
+modules/services/networking/nghttpx/frontend-submodule.nix
+modules/services/networking/nghttpx/tls-submodule.nix
+modules/services/networking/nghttpx/backend-params-submodule.nix
+modules/services/x11/window-managers/pekwm.nix
+modules/services/x11/window-managers/openbox.nix
+modules/services/x11/window-managers/windowmaker.nix
+modules/services/x11/window-managers/i3.nix
+modules/services/x11/window-managers/2bwm.nix
+modules/services/x11/window-managers/exwm.nix
+modules/services/x11/window-managers/clfswm.nix
+modules/services/x11/window-managers/mwm.nix
+modules/services/x11/window-managers/spectrwm.nix
+modules/services/x11/window-managers/dwm.nix
+modules/services/x11/window-managers/jwm.nix
+modules/services/x11/window-managers/ratpoison.nix
+modules/services/x11/window-managers/stumpwm.nix
+modules/services/x11/window-managers/qtile.nix
+modules/services/x11/window-managers/sawfish.nix
+modules/services/x11/window-managers/fvwm.nix
+modules/services/x11/window-managers/afterstep.nix
+modules/services/x11/window-managers/oroborus.nix
+modules/services/x11/window-managers/notion.nix
+modules/services/x11/window-managers/evilwm.nix
+modules/services/x11/window-managers/herbstluftwm.nix
+modules/services/x11/desktop-managers/maxx.nix
+modules/services/x11/desktop-managers/xterm.nix
+modules/services/x11/desktop-managers/gnome3.nix
+modules/services/x11/desktop-managers/mate.nix
+modules/services/x11/desktop-managers/plasma5.nix
+modules/services/x11/desktop-managers/lumina.nix
+modules/services/x11/desktop-managers/enlightenment.nix
+modules/services/x11/desktop-managers/kodi.nix
+modules/services/x11/desktop-managers/xfce.nix
+modules/services/x11/desktop-managers/lxqt.nix
+modules/services/x11/desktop-managers/none.nix
+modules/services/x11/terminal-server.nix
+modules/services/x11/display-managers/lightdm-greeters/gtk.nix
+modules/services/databases/cassandra.nix
+modules/services/databases/rethinkdb.nix
+modules/services/web-servers/nginx/vhost-options.nix
+modules/services/web-servers/nginx/location-options.nix
+modules/services/web-servers/phpfpm/pool-options.nix
+modules/services/web-servers/apache-httpd/tomcat-connector.nix
+modules/services/web-servers/apache-httpd/phabricator.nix
+modules/services/web-servers/apache-httpd/wordpress.nix
+modules/services/web-servers/apache-httpd/owncloud.nix
+modules/services/web-servers/apache-httpd/mercurial.nix
+modules/services/web-servers/apache-httpd/foswiki.nix
+modules/services/web-servers/apache-httpd/mediawiki.nix
+modules/services/web-servers/apache-httpd/limesurvey.nix
+modules/services/web-servers/apache-httpd/per-server-options.nix
+modules/services/web-servers/apache-httpd/zabbix.nix
+modules/services/web-servers/apache-httpd/trac.nix
+modules/services/misc/gitit.nix
+modules/services/misc/taskserver/default.nix
+modules/services/hardware/sane_extra_backends/brscan4.nix
+modules/services/hardware/sane_extra_backends/brscan4_etc_files.nix
+modules/services/monitoring/dd-agent/dd-agent-defaults.nix
+modules/system/boot/systemd-unit-options.nix
+modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
+modules/system/boot/loader/generic-extlinux-compatible/default.nix
+modules/system/boot/systemd-lib.nix
+modules/system/activation/no-clone.nix
+modules/hardware/video/radeon.nix
+modules/hardware/network/smc-2632w/default.nix
+modules/hardware/network/zydas-zd1211.nix
+modules/hardware/network/intel-2200bg.nix
+modules/hardware/network/broadcom-43xx.nix
+modules/virtualisation/nova-config.nix
+modules/virtualisation/azure-bootstrap-blobs.nix
+modules/virtualisation/brightbox-config.nix
+modules/virtualisation/brightbox-image.nix
+modules/virtualisation/azure-image.nix
+modules/virtualisation/openstack/common.nix
+modules/virtualisation/ec2-data.nix
+modules/virtualisation/xen-domU.nix
+modules/virtualisation/azure-config.nix
+modules/virtualisation/google-compute-config.nix
+modules/virtualisation/virtualbox-image.nix
+modules/virtualisation/amazon-init.nix
+modules/virtualisation/qemu-vm.nix
+modules/virtualisation/google-compute-image.nix
+modules/virtualisation/docker-image.nix
+modules/virtualisation/azure-config-user.nix
+modules/virtualisation/amazon-image.nix
+modules/virtualisation/gce-images.nix
+modules/virtualisation/ec2-amis.nix
+modules/virtualisation/azure-common.nix
+modules/virtualisation/grow-partition.nix
+modules/virtualisation/azure-images.nix
+modules/virtualisation/lxc-container.nix
+modules/virtualisation/azure-agent.nix
+modules/virtualisation/nova.nix
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32776
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
