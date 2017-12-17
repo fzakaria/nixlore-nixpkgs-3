@@ -1,239 +1,237 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos: move base tools out of the installer
-Date: Sun, 17 Dec 2017 21:13:21 +0000
-Message-ID: <32776.patch.849cd0a3b4df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos: move system.autoUpgrade
+Date: Sun, 17 Dec 2017 21:13:22 +0000
+Message-ID: <32776.patch.a459d0d0c78d@nixpkgs.nixlore.dev>
 In-Reply-To: <32776@nixpkgs.nixlore.dev>
 References: <32776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776/commits/849cd0a3b4df3c819c0a214402f55e83dd3cdb04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776/commits/a459d0d0c78d248aca961230c636b1ac77719528
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This are installed on *all* the systems
+This is not installer-specific
 ---
- nixos/modules/installer/tools/tools.nix | 94 -------------------------
- nixos/modules/module-list.nix           |  2 +-
- nixos/modules/system/base/tools.nix     | 92 ++++++++++++++++++++++++
- 3 files changed, 93 insertions(+), 95 deletions(-)
- delete mode 100644 nixos/modules/installer/tools/tools.nix
- create mode 100644 nixos/modules/system/base/tools.nix
+ .../modules/installer/tools/auto-upgrade.nix  | 92 -------------------
+ nixos/modules/module-list.nix                 |  2 +-
+ nixos/modules/system/base/auto-upgrade.nix    | 92 +++++++++++++++++++
+ 3 files changed, 93 insertions(+), 93 deletions(-)
+ delete mode 100644 nixos/modules/installer/tools/auto-upgrade.nix
+ create mode 100644 nixos/modules/system/base/auto-upgrade.nix
 
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+diff --git a/nixos/modules/installer/tools/auto-upgrade.nix b/nixos/modules/installer/tools/auto-upgrade.nix
 deleted file mode 100644
-index a3bae78c0ffc..000000000000
---- a/nixos/modules/installer/tools/tools.nix
+index 7b756b70e2fc..000000000000
+--- a/nixos/modules/installer/tools/auto-upgrade.nix
 +++ /dev/null
-@@ -1,94 +0,0 @@
--# This module generates nixos-install, nixos-rebuild,
--# nixos-generate-config, etc.
+@@ -1,92 +0,0 @@
+-{ config, lib, pkgs, ... }:
 -
--{ config, pkgs, modulesPath, ... }:
+-with lib;
 -
--let
--  cfg = config.installer;
--
--  makeProg = args: pkgs.substituteAll (args // {
--    dir = "bin";
--    isExecutable = true;
--  });
--
--  nixos-build-vms = makeProg {
--    name = "nixos-build-vms";
--    src = ./nixos-build-vms/nixos-build-vms.sh;
--  };
--
--  nixos-prepare-root = makeProg {
--    name = "nixos-prepare-root";
--    src = ./nixos-prepare-root.sh;
--
--    nix = pkgs.nixUnstable;
--    inherit (pkgs) perl pathsFromGraph rsync utillinux coreutils;
--  };
--
--  nixos-install = makeProg {
--    name = "nixos-install";
--    src = ./nixos-install.sh;
--
--    inherit (pkgs) perl pathsFromGraph rsync;
--    nix = config.nix.package.out;
--    cacert = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
--    root_uid = config.ids.uids.root;
--    nixbld_gid = config.ids.gids.nixbld;
--    prepare_root = nixos-prepare-root;
--
--    nixClosure = pkgs.runCommand "closure"
--      { exportReferencesGraph = ["refs" config.nix.package.out]; }
--      "cp refs $out";
--  };
--
--  nixos-rebuild =
--    let fallback = import ./nix-fallback-paths.nix; in
--    makeProg {
--      name = "nixos-rebuild";
--      src = ./nixos-rebuild.sh;
--      nix = config.nix.package.out;
--      nix_x86_64_linux = fallback.x86_64-linux;
--      nix_i686_linux = fallback.i686-linux;
--    };
--
--  nixos-generate-config = makeProg {
--    name = "nixos-generate-config";
--    src = ./nixos-generate-config.pl;
--    path = [ pkgs.btrfs-progs ];
--    perl = "${pkgs.perl}/bin/perl -I${pkgs.perlPackages.FileSlurp}/lib/perl5/site_perl";
--    inherit (config.system) nixosRelease;
--  };
--
--  nixos-option = makeProg {
--    name = "nixos-option";
--    src = ./nixos-option.sh;
--  };
--
--  nixos-version = makeProg {
--    name = "nixos-version";
--    src = ./nixos-version.sh;
--    inherit (config.system) nixosVersion nixosCodeName nixosRevision;
--  };
--
--in
+-let cfg = config.system.autoUpgrade; in
 -
 -{
 -
+-  options = {
+-
+-    system.autoUpgrade = {
+-
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to periodically upgrade NixOS to the latest
+-          version. If enabled, a systemd timer will run
+-          <literal>nixos-rebuild switch --upgrade</literal> once a
+-          day.
+-        '';
+-      };
+-
+-      channel = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = https://nixos.org/channels/nixos-14.12-small;
+-        description = ''
+-          The URI of the NixOS channel to use for automatic
+-          upgrades. By default, this is the channel set using
+-          <command>nix-channel</command> (run <literal>nix-channel
+-          --list</literal> to see the current value).
+-        '';
+-      };
+-
+-      flags = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        example = [ "-I" "stuff=/home/alice/nixos-stuff" "--option" "extra-binary-caches" "http://my-cache.example.org/" ];
+-        description = ''
+-          Any additional flags passed to <command>nixos-rebuild</command>.
+-        '';
+-      };
+-
+-      dates = mkOption {
+-        default = "04:40";
+-        type = types.str;
+-        description = ''
+-          Specification (in the format described by
+-          <citerefentry><refentrytitle>systemd.time</refentrytitle>
+-          <manvolnum>7</manvolnum></citerefentry>) of the time at
+-          which the update will occur.
+-        '';
+-      };
+-
+-    };
+-
+-  };
+-
 -  config = {
 -
--    environment.systemPackages =
--      [ nixos-build-vms
--        nixos-prepare-root
--        nixos-install
--        nixos-rebuild
--        nixos-generate-config
--        nixos-option
--        nixos-version
--      ];
+-    system.autoUpgrade.flags =
+-      [ "--no-build-output" ]
+-      ++ (if cfg.channel == null
+-          then [ "--upgrade" ]
+-          else [ "-I" "nixpkgs=${cfg.channel}/nixexprs.tar.xz" ]);
 -
--    system.build = {
--      inherit nixos-install nixos-prepare-root nixos-generate-config nixos-option nixos-rebuild;
+-    systemd.services.nixos-upgrade = {
+-      description = "NixOS Upgrade";
+-
+-      restartIfChanged = false;
+-      unitConfig.X-StopOnRemoval = false;
+-
+-      serviceConfig.Type = "oneshot";
+-
+-      environment = config.nix.envVars //
+-        { inherit (config.environment.sessionVariables) NIX_PATH;
+-          HOME = "/root";
+-        } // config.networking.proxy.envVars;
+-
+-      path = [ pkgs.gnutar pkgs.xz.bin config.nix.package.out ];
+-
+-      script = ''
+-        ${config.system.build.nixos-rebuild}/bin/nixos-rebuild switch ${toString cfg.flags}
+-      '';
+-
+-      startAt = optional cfg.enable cfg.dates;
 -    };
 -
 -  };
 -
 -}
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index fc376806e68c..a9a9e95a0c8b 100644
+index a9a9e95a0c8b..1c042f0198f3 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -54,7 +54,6 @@
+@@ -53,7 +53,6 @@
+   ./i18n/input-method/ibus.nix
    ./i18n/input-method/nabi.nix
    ./i18n/input-method/uim.nix
-   ./installer/tools/auto-upgrade.nix
--  ./installer/tools/tools.nix
+-  ./installer/tools/auto-upgrade.nix
    ./misc/assertions.nix
    ./misc/crashdump.nix
    ./misc/extra-arguments.nix
-@@ -677,6 +676,7 @@
+@@ -676,6 +675,7 @@
    ./services/x11/xserver.nix
    ./system/activation/activation-script.nix
    ./system/activation/top-level.nix
-+  ./system/base/tools.nix
++  ./system/base/auto-upgrade.nix
+   ./system/base/tools.nix
    ./system/boot/coredump.nix
    ./system/boot/emergency-mode.nix
-   ./system/boot/grow-partition.nix
-diff --git a/nixos/modules/system/base/tools.nix b/nixos/modules/system/base/tools.nix
+diff --git a/nixos/modules/system/base/auto-upgrade.nix b/nixos/modules/system/base/auto-upgrade.nix
 new file mode 100644
-index 000000000000..36eb9cde82c3
+index 000000000000..7b756b70e2fc
 --- /dev/null
-+++ b/nixos/modules/system/base/tools.nix
++++ b/nixos/modules/system/base/auto-upgrade.nix
 @@ -0,0 +1,92 @@
-+# This module generates nixos-install, nixos-rebuild,
-+# nixos-generate-config, etc.
++{ config, lib, pkgs, ... }:
 +
-+{ config, pkgs, modulesPath, ... }:
++with lib;
 +
-+let
-+  makeProg = args: pkgs.substituteAll (args // {
-+    dir = "bin";
-+    isExecutable = true;
-+  });
-+
-+  nixos-build-vms = makeProg {
-+    name = "nixos-build-vms";
-+    src = ./nixos-build-vms/nixos-build-vms.sh;
-+  };
-+
-+  nixos-prepare-root = makeProg {
-+    name = "nixos-prepare-root";
-+    src = ./nixos-prepare-root.sh;
-+
-+    nix = pkgs.nixUnstable;
-+    inherit (pkgs) perl pathsFromGraph rsync utillinux coreutils;
-+  };
-+
-+  nixos-install = makeProg {
-+    name = "nixos-install";
-+    src = ./nixos-install.sh;
-+
-+    inherit (pkgs) perl pathsFromGraph rsync;
-+    nix = config.nix.package.out;
-+    cacert = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-+    root_uid = config.ids.uids.root;
-+    nixbld_gid = config.ids.gids.nixbld;
-+    prepare_root = nixos-prepare-root;
-+
-+    nixClosure = pkgs.runCommand "closure"
-+      { exportReferencesGraph = ["refs" config.nix.package.out]; }
-+      "cp refs $out";
-+  };
-+
-+  nixos-rebuild =
-+    let fallback = import ./nix-fallback-paths.nix; in
-+    makeProg {
-+      name = "nixos-rebuild";
-+      src = ./nixos-rebuild.sh;
-+      nix = config.nix.package.out;
-+      nix_x86_64_linux = fallback.x86_64-linux;
-+      nix_i686_linux = fallback.i686-linux;
-+    };
-+
-+  nixos-generate-config = makeProg {
-+    name = "nixos-generate-config";
-+    src = ./nixos-generate-config.pl;
-+    path = [ pkgs.btrfs-progs ];
-+    perl = "${pkgs.perl}/bin/perl -I${pkgs.perlPackages.FileSlurp}/lib/perl5/site_perl";
-+    inherit (config.system) nixosRelease;
-+  };
-+
-+  nixos-option = makeProg {
-+    name = "nixos-option";
-+    src = ./nixos-option.sh;
-+  };
-+
-+  nixos-version = makeProg {
-+    name = "nixos-version";
-+    src = ./nixos-version.sh;
-+    inherit (config.system) nixosVersion nixosCodeName nixosRevision;
-+  };
-+
-+in
++let cfg = config.system.autoUpgrade; in
 +
 +{
 +
++  options = {
++
++    system.autoUpgrade = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to periodically upgrade NixOS to the latest
++          version. If enabled, a systemd timer will run
++          <literal>nixos-rebuild switch --upgrade</literal> once a
++          day.
++        '';
++      };
++
++      channel = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = https://nixos.org/channels/nixos-14.12-small;
++        description = ''
++          The URI of the NixOS channel to use for automatic
++          upgrades. By default, this is the channel set using
++          <command>nix-channel</command> (run <literal>nix-channel
++          --list</literal> to see the current value).
++        '';
++      };
++
++      flags = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "-I" "stuff=/home/alice/nixos-stuff" "--option" "extra-binary-caches" "http://my-cache.example.org/" ];
++        description = ''
++          Any additional flags passed to <command>nixos-rebuild</command>.
++        '';
++      };
++
++      dates = mkOption {
++        default = "04:40";
++        type = types.str;
++        description = ''
++          Specification (in the format described by
++          <citerefentry><refentrytitle>systemd.time</refentrytitle>
++          <manvolnum>7</manvolnum></citerefentry>) of the time at
++          which the update will occur.
++        '';
++      };
++
++    };
++
++  };
++
 +  config = {
 +
-+    environment.systemPackages =
-+      [ nixos-build-vms
-+        nixos-prepare-root
-+        nixos-install
-+        nixos-rebuild
-+        nixos-generate-config
-+        nixos-option
-+        nixos-version
-+      ];
++    system.autoUpgrade.flags =
++      [ "--no-build-output" ]
++      ++ (if cfg.channel == null
++          then [ "--upgrade" ]
++          else [ "-I" "nixpkgs=${cfg.channel}/nixexprs.tar.xz" ]);
 +
-+    system.build = {
-+      inherit nixos-install nixos-prepare-root nixos-generate-config nixos-option nixos-rebuild;
++    systemd.services.nixos-upgrade = {
++      description = "NixOS Upgrade";
++
++      restartIfChanged = false;
++      unitConfig.X-StopOnRemoval = false;
++
++      serviceConfig.Type = "oneshot";
++
++      environment = config.nix.envVars //
++        { inherit (config.environment.sessionVariables) NIX_PATH;
++          HOME = "/root";
++        } // config.networking.proxy.envVars;
++
++      path = [ pkgs.gnutar pkgs.xz.bin config.nix.package.out ];
++
++      script = ''
++        ${config.system.build.nixos-rebuild}/bin/nixos-rebuild switch ${toString cfg.flags}
++      '';
++
++      startAt = optional cfg.enable cfg.dates;
 +    };
 +
 +  };
