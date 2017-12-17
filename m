@@ -1,59 +1,58 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] fixup! pythonPackages.pyparser: init at 1.0
-Date: Sun, 17 Dec 2017 14:34:54 +0000
-Message-ID: <32760.patch.60974cbf96a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] fixup! [WIP] papis: init at 0.5.0
+Date: Sun, 17 Dec 2017 14:34:55 +0000
+Message-ID: <32760.patch.1192fd7c776a@nixpkgs.nixlore.dev>
 In-Reply-To: <32760@nixpkgs.nixlore.dev>
 References: <32760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760/commits/60974cbf96a8cec010fce5619337a32cee0e9ab4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760/commits/1192fd7c776a40fe93fd9e747b0925d6288eaa65
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyparser/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/applications/office/papis/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 2 ++
+ pkgs/top-level/python-packages.nix         | 2 --
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyparser/default.nix b/pkgs/development/python-modules/pyparser/default.nix
-index 5d5f7ca595c2..a6c9ec8d7b22 100644
---- a/pkgs/development/python-modules/pyparser/default.nix
-+++ b/pkgs/development/python-modules/pyparser/default.nix
-@@ -1,11 +1,10 @@
--{ buildPythonPackage, fetchPypi, fetchpatch, python, stdenv, python3Packages }:
-+{ buildPythonPackage, fetchPypi, fetchpatch, python, stdenv, pythonPackages }:
+diff --git a/pkgs/applications/office/papis/default.nix b/pkgs/applications/office/papis/default.nix
+index fb9de30719e7..bdb1e1884060 100644
+--- a/pkgs/applications/office/papis/default.nix
++++ b/pkgs/applications/office/papis/default.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub, python3Packages }:
  
- let
-   # pyparser only builds with parse == 1.6.5
-   parse = buildPythonPackage rec {
-     pname = "parse";
-     version = "1.6.5";
--    name = "${pname}-${version}";
+-python3Packages.buildPythonPackage rec {
++python3Packages.buildPythonApplication rec {
+   name = "papis-${version}";
+   version = "v0.5.0";
  
-     src = fetchPypi {
-       inherit pname version;
-@@ -35,14 +34,13 @@ in
- buildPythonPackage rec {
-   pname = "pyparser";
-   version = "1.0";
--  name = "${pname}-${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d818bc71d88a..a5c8b29df47b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3913,6 +3913,8 @@ with pkgs;
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "1x8jp48kzxav3l1il5xz61hyxbs4q6f24ifmvz554afxmcnnxdyi";
-   };
+   papertrail = callPackage ../tools/text/papertrail { };
  
--  buildInputs = with python3Packages; [
-+  buildInputs = with pythonPackages; [
-     parse
-   ];
++  papis = callPackage ../applications/office/papis { };
++
+   par2cmdline = callPackage ../tools/networking/par2cmdline { };
  
-@@ -53,7 +51,6 @@ buildPythonPackage rec {
-     description = "A collection of classes to make it easier to parse text data in a pythonic way";
-     license     = stdenv.lib.licenses.mit;
-     maintainers = with stdenv.lib.maintainers; [ matthiasbeyer ];
--    platforms   = stdenv.lib.platforms.unix;
-   };
- }
+   parallel = callPackage ../tools/misc/parallel { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fd9ac9c6381b..0b7bbb7ed0e8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6056,8 +6056,6 @@ in {
  
+   paperwork-backend = callPackage ../applications/office/paperwork/backend.nix { };
+ 
+-  papis = callPackage ../applications/office/papis { };
+-
+   papis-python-rofi = callPackage ../development/python-modules/papis-python-rofi { };
+ 
+   pathspec = callPackage ../development/python-modules/pathspec { };
