@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 2.6.1 -> 2.7.2
-Date: Sun, 17 Dec 2017 07:27:31 +0000
-Message-ID: <32388.merged.1513495651@nixpkgs.nixlore.dev>
-In-Reply-To: <32388@nixpkgs.nixlore.dev>
-References: <32388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mention GNOME-related stuff in changelog
+Date: Sun, 17 Dec 2017 09:05:50 +0000
+Message-ID: <32200.c352241555@nixpkgs.nixlore.dev>
+In-Reply-To: <32200@nixpkgs.nixlore.dev>
+References: <32200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32388
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32200#issuecomment-352241555
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70fd5c4fc760008d09672505467aaaf6641fbeb5.
+I’ve got a feeling I wanted to mention one more thing but I cannot recall what it was.
