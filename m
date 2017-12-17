@@ -1,33 +1,33 @@
-From: "FeepingCreature" <FeepingCreature@users.noreply.github.com>
+From: "FeepingCreature" <default_357-line@yahoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldc: 1.5.0 -> 1.6.0
-Date: Sun, 17 Dec 2017 15:08:21 +0000
-Message-ID: <32762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldc: 1.5.0 -> 1.6.0
+Date: Sun, 17 Dec 2017 15:08:22 +0000
+Message-ID: <32762.patch.5cfca1504e90@nixpkgs.nixlore.dev>
+In-Reply-To: <32762@nixpkgs.nixlore.dev>
+References: <32762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32762/commits/5cfca1504e9068d8d1bc64920aa5fa6feccb423a
 X-GitHub-Login: FeepingCreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted a new version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ldc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32762
-base-commit: 8bcd948072f7cb07d14516813e74a5256e4b9408
+diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
+index 73d798bb66fd..c55f10e93230 100644
+--- a/pkgs/development/compilers/ldc/default.nix
++++ b/pkgs/development/compilers/ldc/default.nix
+@@ -2,8 +2,8 @@
+ , python, libconfig, lit, gdb, unzip, darwin, bash
+ , callPackage
+ , bootstrapVersion ? false
+-, version ? "1.5.0"
+-, ldcSha256 ? "1150sgns03vplni2wd4afk3rgw3rap8rsiipspw0rzxgki5rlr83"
++, version ? "1.6.0"
++, ldcSha256 ? "bec1821b170e4b3f0b071f3fea357172ad90c7a45d64f7542f7843ac4de6a763"
+ }:
+ 
+ let
