@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.2.3 -> 1.3.2
-Date: Sun, 17 Dec 2017 04:32:09 +0000
-Message-ID: <32742.r83989702@nixpkgs.nixlore.dev>
-In-Reply-To: <32742@nixpkgs.nixlore.dev>
-References: <32742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Minor GNOME cleanups
+Date: Sun, 17 Dec 2017 04:32:50 +0000
+Message-ID: <32749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32742#pullrequestreview-83989702
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32749
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+###### Motivation for this change
+- Created libcanberra without GTK since libraries usually do not need the GTK modules.
+- Dropped some unnecessary dependencies.
+- More clean-ups.
+- Try to drop some gtk2 dependencies #18559
 
-```
-can't load package: package code.gitea.io/gitea/scripts: build constraints exclude all Go files in /private/tmp/nix-build-gitea-1.3.2.drv-0/go/src/code.gitea.io/gitea/scripts
-installing
-/private/tmp/nix-build-gitea-1.3.2.drv-0/go /private/tmp/nix-build-gitea-1.3.2.drv-0
-/private/tmp/nix-build-gitea-1.3.2.drv-0
-post-installation fixup
-stripping (with flags -S) in /nix/store/0z0fic8lwxz8bx4pxymbc9h81x9jvgg0-gitea-1.3.2-bin/bin
-patching script interpreter paths in /nix/store/0z0fic8lwxz8bx4pxymbc9h81x9jvgg0-gitea-1.3.2-bin
-patching script interpreter paths in /nix/store/kfi0py592yhqhpjiq0mp6m689sfjag6p-gitea-1.3.2
-patching script interpreter paths in /nix/store/2c0mawq9r6q6iffln3jgdzyb261jqn99-gitea-1.3.2-data
-/nix/store/0z0fic8lwxz8bx4pxymbc9h81x9jvgg0-gitea-1.3.2-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32749
+base-commit: 4844fbc2677344477c30f0c5fb8bbe4769a20006
