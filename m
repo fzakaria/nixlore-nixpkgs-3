@@ -1,31 +1,38 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] Add papis: 0.5.0
-Date: Sun, 17 Dec 2017 14:34:42 +0000
-Message-ID: <32760@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] pythonPackages.vobject: 0.9.3 -> 0.9.5
+Date: Sun, 17 Dec 2017 14:34:43 +0000
+Message-ID: <32760.patch.2d7891baff28@nixpkgs.nixlore.dev>
+In-Reply-To: <32760@nixpkgs.nixlore.dev>
+References: <32760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760/commits/2d7891baff2890024d6aea655e6accda9dc187fb
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Need help here. It does not find `configparser` though the dependency is clearly in scope.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32760
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 47563ac163b3..a55de9262858 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13506,13 +13506,13 @@ in {
+ 
+ 
+   vobject = buildPythonPackage rec {
+-    version = "0.9.3";
++    version = "0.9.5";
+     name = "vobject-${version}";
+ 
+     src = pkgs.fetchFromGitHub {
+       owner = "eventable";
+       repo = "vobject";
+-      sha256 = "00vbii5awwqwfh5hfklj1q79w7d85gjigvf2imgyb71g03sb8cjv";
++      sha256 = "1f5lw9kpssr66bdirkjba3izbnm68p8pd47546m5yl4c7x76s1ld";
+       rev = version;
+     };
+ 
