@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.0-2017-11-17 -> 3.0.0 Stable
-Date: Sun, 17 Dec 2017 17:26:01 +0000
-Message-ID: <32752.r84006214@nixpkgs.nixlore.dev>
-In-Reply-To: <32752@nixpkgs.nixlore.dev>
-References: <32752@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/12]_fwupd:_1.0.1_=E2=86=92_1.0.4?=
+Date: Sun, 17 Dec 2017 17:26:20 +0000
+Message-ID: <32751.r84006222@nixpkgs.nixlore.dev>
+In-Reply-To: <32751@nixpkgs.nixlore.dev>
+References: <32751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32752#pullrequestreview-84006214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751#pullrequestreview-84006222
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Failure for system: x86_64-darwin
 
 ```
-make[1]: Entering directory '/private/tmp/nix-build-libmodsecurity-3.0.0.drv-0/source'
-make[2]: Entering directory '/private/tmp/nix-build-libmodsecurity-3.0.0.drv-0/source'
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-libmodsecurity-3.0.0.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-libmodsecurity-3.0.0.drv-0/source'
-post-installation fixup
-stripping (with flags -S) in /nix/store/jqar5bwlrw5k0jn5lzgqpmm3x3hzyfl8-libmodsecurity-3.0.0/lib  /nix/store/jqar5bwlrw5k0jn5lzgqpmm3x3hzyfl8-libmodsecurity-3.0.0/bin
-patching script interpreter paths in /nix/store/jqar5bwlrw5k0jn5lzgqpmm3x3hzyfl8-libmodsecurity-3.0.0
-/nix/store/jqar5bwlrw5k0jn5lzgqpmm3x3hzyfl8-libmodsecurity-3.0.0
+error: Package ‘fwupd-1.0.2’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/firmware/fwupd/default.nix:10 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
