@@ -1,15 +1,15 @@
 From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.0-2017-11-17 -> 3.0.0 Stable
-Date: Sun, 17 Dec 2017 18:28:20 +0000
-Message-ID: <32752.c352275262@nixpkgs.nixlore.dev>
-In-Reply-To: <32752@nixpkgs.nixlore.dev>
-References: <32752@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/12]_fwupd:_1.0.1_=E2=86=92_1.0.4?=
+Date: Sun, 17 Dec 2017 18:29:49 +0000
+Message-ID: <32751.c352275346@nixpkgs.nixlore.dev>
+In-Reply-To: <32751@nixpkgs.nixlore.dev>
+References: <32751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32752#issuecomment-352275262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751#issuecomment-352275346
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good, merging!
+looks good! I don't see any problems with merging with the patch, but if you want to wait, that's fine too.
