@@ -1,30 +1,32 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] fixup! pythonPackages.pylibgen: init at 1.3.0
-Date: Sun, 17 Dec 2017 14:34:59 +0000
-Message-ID: <32760.patch.05ff56167f36@nixpkgs.nixlore.dev>
-In-Reply-To: <32760@nixpkgs.nixlore.dev>
-References: <32760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crashplan-small-business: init at 6.6.0
+Date: Sun, 17 Dec 2017 14:56:19 +0000
+Message-ID: <32761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760/commits/05ff56167f366eafa57baa0ec1c5e2f5df1c167a
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32761
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylibgen/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
+To solve #32401
 
-diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
-index b6e905618024..e65c59a60d1d 100644
---- a/pkgs/development/python-modules/pylibgen/default.nix
-+++ b/pkgs/development/python-modules/pylibgen/default.nix
-@@ -3,7 +3,6 @@
- buildPythonPackage rec {
-   pname = "pylibgen";
-   version = "1.3.0";
--  name = "${pname}-${version}";
- 
-   src = fetchPypi {
-     inherit pname version;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32761
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
