@@ -1,40 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] fixup! pythonPackages.pylibgen: init at 1.3.0
-Date: Sun, 17 Dec 2017 14:34:57 +0000
-Message-ID: <32760.patch.5a1c2d7b9685@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] fixup! pythonPackages.pyparser: init at 1.0
+Date: Sun, 17 Dec 2017 14:34:58 +0000
+Message-ID: <32760.patch.79c358b1bd10@nixpkgs.nixlore.dev>
 In-Reply-To: <32760@nixpkgs.nixlore.dev>
 References: <32760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760/commits/5a1c2d7b968503287fa8bf3fbacfa432fc0f56bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760/commits/79c358b1bd10649e36da3e0a9f3b11e47191b0fc
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylibgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyparser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
-index 252258b6c979..b6e905618024 100644
---- a/pkgs/development/python-modules/pylibgen/default.nix
-+++ b/pkgs/development/python-modules/pylibgen/default.nix
-@@ -1,6 +1,6 @@
--{ pythonPackages, fetchPypi , python , stdenv }:
-+{ buildPythonPackage, fetchPypi , python , stdenv, requests }:
+diff --git a/pkgs/development/python-modules/pyparser/default.nix b/pkgs/development/python-modules/pyparser/default.nix
+index a6c9ec8d7b22..38d86aeaa1a8 100644
+--- a/pkgs/development/python-modules/pyparser/default.nix
++++ b/pkgs/development/python-modules/pyparser/default.nix
+@@ -1,4 +1,4 @@
+-{ buildPythonPackage, fetchPypi, fetchpatch, python, stdenv, pythonPackages }:
++{ buildPythonPackage, fetchPypi, fetchpatch, python, stdenv, parse }:
  
--pythonPackages.buildPythonPackage rec {
-+buildPythonPackage rec {
-   pname = "pylibgen";
-   version = "1.3.0";
-   name = "${pname}-${version}";
-@@ -10,7 +10,7 @@ pythonPackages.buildPythonPackage rec {
-     sha256 = "16hj4x1j490w0wnrqv1la0jlbywiv3fx7ps62i008djbampc9li9";
+ let
+   # pyparser only builds with parse == 1.6.5
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+     sha256 = "1x8jp48kzxav3l1il5xz61hyxbs4q6f24ifmvz554afxmcnnxdyi";
    };
  
--  propagatedBuildInputs = with pythonPackages; [
-+  propagatedBuildInputs = [
-     requests
+-  buildInputs = with pythonPackages; [
++  buildInputs = [
+     parse
    ];
  
