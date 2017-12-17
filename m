@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.2.3 -> 1.3.2
-Date: Sun, 17 Dec 2017 17:53:33 +0000
-Message-ID: <32742.c352273091@nixpkgs.nixlore.dev>
-In-Reply-To: <32742@nixpkgs.nixlore.dev>
-References: <32742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-rhubarb: init at 2017-06-28
+Date: Sun, 17 Dec 2017 17:53:38 +0000
+Message-ID: <32764.merged.1513533218@nixpkgs.nixlore.dev>
+In-Reply-To: <32764@nixpkgs.nixlore.dev>
+References: <32764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32742#issuecomment-352273091
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32764
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds fine, tested and nixos service runs. Didn't extensively test UI, but a curl of port 3000 gives login page. merging! Thanks for the contribution!
+Merged into master as 4ad4890d3e338f5fa1dbd47b1a6cc076ef0f12a1.
