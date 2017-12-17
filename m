@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 1.12pre5732_fd10f6f2 -> 1.12pre5779_cd74a55a
-Date: Sun, 17 Dec 2017 04:37:37 +0000
-Message-ID: <32282.closed.1513485457@nixpkgs.nixlore.dev>
-In-Reply-To: <32282@nixpkgs.nixlore.dev>
-References: <32282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.ModSecurity-beta: 2017-06-17 -> 2017-08-23
+Date: Sun, 17 Dec 2017 07:21:12 +0000
+Message-ID: <32449.merged.1513495272@nixpkgs.nixlore.dev>
+In-Reply-To: <32449@nixpkgs.nixlore.dev>
+References: <32449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32282
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32449
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bc97af0b3121b494f4829471c079b494f862e31b.
