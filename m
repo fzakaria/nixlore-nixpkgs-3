@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] assimp: 3.3.1 -> 4.1.0
-Date: Sun, 17 Dec 2017 13:40:40 +0000
-Message-ID: <32587.merged.1513518040@nixpkgs.nixlore.dev>
-In-Reply-To: <32587@nixpkgs.nixlore.dev>
-References: <32587@nixpkgs.nixlore.dev>
+Subject: Re: How to use buildRustCrate?
+Date: Sun, 17 Dec 2017 13:41:33 +0000
+Message-ID: <32720.c352256538@nixpkgs.nixlore.dev>
+In-Reply-To: <32720@nixpkgs.nixlore.dev>
+References: <32720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32587
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32720#issuecomment-352256538
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fdb4473f6bb26b9019146c191814f8b488217ee.
+@ne-sted yeah... now try to `nix-build <your file> -A imag_0_5_0` and wait for the out-of-memory error I posted above.
