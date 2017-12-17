@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-13: init
-Date: Sun, 17 Dec 2017 20:06:45 +0000
-Message-ID: <32763.c352281548@nixpkgs.nixlore.dev>
-In-Reply-To: <32763@nixpkgs.nixlore.dev>
-References: <32763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: 1.8.1 -> 1.7.9
+Date: Sun, 17 Dec 2017 20:12:50 +0000
+Message-ID: <32768.c352281926@nixpkgs.nixlore.dev>
+In-Reply-To: <32768@nixpkgs.nixlore.dev>
+References: <32768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#issuecomment-352281548
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32768#issuecomment-352281926
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nitpick: when Xfce makes a (stable) release, they will surely call it 4.14, so we might as well start calling it that way.  (In most packages they use the even-odd scheme, e.g. like gnome.)  BTW, I see no indication that the release will come soon, but I don't think that matters at all &ndash; people can test now already &ndash; perhaps some will finally manage to get rid of gtk2.
+`electron` is currently used only in 2 derivations (`rambox`, `nix-tour`). Maintaining one Electron branch is troublesome enough, given it's a binary derivation with 4-5 target platforms. And their beta branch apparently can contain critical bugs.
+
+Those facts combined make me think that it's more trouble than it's worth.
