@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.42.2 -> 1.0.61.1
-Date: Sun, 17 Dec 2017 01:00:58 +0000
-Message-ID: <32640.merged.1513472458@nixpkgs.nixlore.dev>
-In-Reply-To: <32640@nixpkgs.nixlore.dev>
-References: <32640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: bash needs to be in buildInputs
+Date: Sun, 17 Dec 2017 01:37:49 +0000
+Message-ID: <32616.c352225013@nixpkgs.nixlore.dev>
+In-Reply-To: <32616@nixpkgs.nixlore.dev>
+References: <32616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32640
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32616#issuecomment-352225013
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b3f8370025e57325e83460735abac634bb80f2d.
+Ah, it turns out c69d90b88867b0d8ebcf526ce02f9b33763 actually fixes the issue I was having, and I must've stomped on that change when merging into my fork somehow. Sorry for the mistake.
+
+And I misspoke before, it's not that `${bash}/bin/bash` won't be present, but without c69d90b88867b0d8ebcf526ce02f9b33763, `${customBash}` is missing from the output's runtime closure.
