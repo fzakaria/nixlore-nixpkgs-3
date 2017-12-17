@@ -1,22 +1,24 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: disable tests
-Date: Sun, 17 Dec 2017 19:03:56 +0000
-Message-ID: <32770.rc157376756@nixpkgs.nixlore.dev>
-In-Reply-To: <32770.rc157376660@nixpkgs.nixlore.dev>
-References: <32770@nixpkgs.nixlore.dev> <32770.rc157376660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Add papis: 0.5.0
+Date: Sun, 17 Dec 2017 19:03:58 +0000
+Message-ID: <32760.rc157376758@nixpkgs.nixlore.dev>
+In-Reply-To: <32760.patch.4286adb4c87c@nixpkgs.nixlore.dev>
+References: <32760@nixpkgs.nixlore.dev> <32760.patch.4286adb4c87c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32770#discussion_r157376756
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760#discussion_r157376758
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-> @@ -17,6 +17,7 @@ buildPythonPackage rec {
->    propagatedBuildInputs = [ Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pypandoc pyserial dateutil requests tox pandoc unicorn intervaltree ];
->  
->    disabled = isPy3k;
-> +  doCheck = false;
+> diff --git a/pkgs/development/python-modules/papis-python-rofi/default.nix b/pkgs/development/python-modules/papis-python-rofi/default.nix
+> @@ -0,0 +1,21 @@
+> +{ buildPythonPackage , fetchPypi , python , stdenv }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "papis-python-rofi";
+> +  version = "1.0.1";
+> +  name = "${pname}-${version}";
 
-Done.
+Same here
