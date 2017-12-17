@@ -1,72 +1,19 @@
-From: "William Casarin" <jb55@jb55.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trezor-agent: system service for trezor-gpg-agent
-Date: Sun, 17 Dec 2017 20:23:57 +0000
-Message-ID: <32773.patch.e04ddd31888b@nixpkgs.nixlore.dev>
-In-Reply-To: <32773@nixpkgs.nixlore.dev>
-References: <32773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-13: init
+Date: Sun, 17 Dec 2017 20:28:39 +0000
+Message-ID: <32763.c352282927@nixpkgs.nixlore.dev>
+In-Reply-To: <32763@nixpkgs.nixlore.dev>
+References: <32763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32773/commits/e04ddd31888b0921f57d142e90dd74e767798f45
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#issuecomment-352282927
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows you to use your Trezor as a GnuPG agent
----
- nixos/modules/programs/gnupg.nix | 36 +++++++++++++++++++++++++++++++-
- 1 file changed, 35 insertions(+), 1 deletion(-)
+Makes sense!
 
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index addc9dcca87e..413721bfa8ba 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -52,6 +52,27 @@ in
-         Enables GnuPG network certificate management daemon with socket-activation for every user session.
-       '';
-     };
-+
-+    trezor-agent.enable = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Enable the Trezor GnuPG agent service, which allows you to use your
-+        Trezor as a GnuPG agent for signing and decrypting.
-+      '';
-+    };
-+
-+    trezor-agent.configPath = mkOption {
-+      type = types.string;
-+      default = "/var/empty";
-+      example = "/home/alice/.gnupg/trezor";
-+      description = ''
-+        The GNUPGHOME path for your Trezor GnuPG config. See
-+        https://github.com/romanz/trezor-agent/blob/master/README-GPG.md on how
-+        to set this up.
-+      '';
-+    };
-+
-   };
- 
-   config = mkIf cfg.agent.enable {
-@@ -96,6 +117,19 @@ in
-         message = "You can't use ssh-agent and GnuPG agent with SSH support enabled at the same time!";
-       }
-     ];
--  };
-+  } // (mkIf cfg.trezor-agent.enable  {
-+    systemd.user.services.trezor-agent = {
-+      description = "Trezor GnuPG Agent";
-+
-+      wantedBy = [ "multi-user.target" ];
-+      path = [ pkgs.gnupg ];
-+
-+      environment = {
-+        GNUPGHOME=cfg.trezor-agent.configPath;
-+      };
-+
-+      serviceConfig.ExecStart = "${pkgs.python27Packages.trezor_agent}/bin/trezor-gpg-agent";
-+    };
-+  });
- 
- }
+In master, they have ported all of Xfce core and all default apps to GTK+ 3 except `xfwm4`. That makes me think it will be released soon, but of course they don't have any public deadline or roadmap. Probably not in the next several months, but given their release cycle even half a year from now is soon.
+
+I agree. I'm not yet sure whether I should extend the current NixOS module with swappable implementation (e.g. by adding `services.xserver.desktopManager.xfce.attrset` option where a top-level Xfce attrset is passed as a value), or if I should just make a new one.
