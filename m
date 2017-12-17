@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use buildRustCrate?
-Date: Sun, 17 Dec 2017 13:41:33 +0000
-Message-ID: <32720.c352256538@nixpkgs.nixlore.dev>
-In-Reply-To: <32720@nixpkgs.nixlore.dev>
-References: <32720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directvnc: 0.7.5-test-051207 -> 0.7.7.2015-04-16
+Date: Sun, 17 Dec 2017 13:58:27 +0000
+Message-ID: <32576.merged.1513519107@nixpkgs.nixlore.dev>
+In-Reply-To: <32576@nixpkgs.nixlore.dev>
+References: <32576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32720#issuecomment-352256538
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32576
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ne-sted yeah... now try to `nix-build <your file> -A imag_0_5_0` and wait for the out-of-memory error I posted above.
+Merged into master as 66d7547ed3964c176c450458e9c756afa3792f84.
