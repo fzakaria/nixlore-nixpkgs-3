@@ -1,52 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] gcab: 0.7 -> 1.1
-Date: Sun, 17 Dec 2017 08:17:54 +0000
-Message-ID: <32751.patch.88e977df81e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] fwupd: shared_mime_info is needed!
+Date: Sun, 17 Dec 2017 08:17:55 +0000
+Message-ID: <32751.patch.8340cc5c6a37@nixpkgs.nixlore.dev>
 In-Reply-To: <32751@nixpkgs.nixlore.dev>
 References: <32751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751/commits/88e977df81e0424ee8f64bd80267e7985c20120c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751/commits/8340cc5c6a3727fc5bbcaab9b9a2d1995a59a8e0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gcab/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/firmware/fwupd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/gcab/default.nix b/pkgs/development/libraries/gcab/default.nix
-index 38a36fc4e546..0758d1252274 100644
---- a/pkgs/development/libraries/gcab/default.nix
-+++ b/pkgs/development/libraries/gcab/default.nix
-@@ -1,16 +1,24 @@
--{ stdenv, fetchurl, intltool, gobjectIntrospection, pkgconfig }:
-+{ stdenv, fetchurl, gettext, gobjectIntrospection, pkgconfig, meson, ninja, glibcLocales, git, vala, glib, zlib }:
+diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+index a67a052e5fee..308260f7932d 100644
+--- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+@@ -3,6 +3,7 @@
+ , libsoup, docbook2x, gpgme, libxslt, libelf, libsmbios, efivar, glibcLocales
+ , fwupdate, libyaml, valgrind, meson, libuuid, pygobject3, colord
+ , pillow, ninja, gcab, gnutls, python3Packages, wrapGAppsHook, json_glib
++, shared_mime_info
+ }:
+ let
+   version = "1.0.4";
+@@ -31,6 +32,10 @@ in stdenv.mkDerivation {
+     patchShebangs .
+   '';
  
- stdenv.mkDerivation rec {
-   name = "gcab-${version}";
--  version = "0.7";
-+  version = "1.1";
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared_mime_info}/share")
++  '';
 +
-+  LC_ALL = "en_US.UTF-8";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gcab/${version}/${name}.tar.xz";
--    sha256 = "1vxdsiky3492zlyrym02sdwf09y19rl2z5h5iin7qm0wizw5wvm1";
-+    sha256 = "0l19sr6pg0cfcddmi5n79d08mjjbhn427ip5jlsy9zddq9r24aqr";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ intltool gobjectIntrospection ];
-+  nativeBuildInputs = [ meson ninja glibcLocales git pkgconfig vala gettext gobjectIntrospection ];
-+
-+  buildInputs = [ glib zlib ];
-+
-+  mesonFlags = [
-+    "-Ddocs=false"
-+    "-Dtests=false"
-+  ];
- 
-   meta = with stdenv.lib; {
-     platforms = platforms.linux;
+   mesonFlags = [
+     "-Dman=false"
+     "-Dtests=false"
