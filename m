@@ -1,17 +1,15 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnutls-3.6.1 checks fail on CentOS 7
-Date: Sun, 17 Dec 2017 19:59:36 +0000
-Message-ID: <32767.c352281114@nixpkgs.nixlore.dev>
-In-Reply-To: <32767@nixpkgs.nixlore.dev>
-References: <32767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extract files one at a time from all-cabal-hashes
+Date: Sun, 17 Dec 2017 20:04:56 +0000
+Message-ID: <32772.c352281448@nixpkgs.nixlore.dev>
+In-Reply-To: <32772@nixpkgs.nixlore.dev>
+References: <32772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32767#issuecomment-352281114
-X-GitHub-Login: dylex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32772#issuecomment-352281448
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, yeah, I'm **not** using sandboxing. I'm not sure why nix-info thinks I am.
-
-Look like it might be because it doesn't understand my `$NIX_STORE_DIR` and `$NIX_STATE_DIR` (`/mnt/home/sw/nix/{store,state}`) settings.
+Hmmm a PR to release-17.03? 17.03 hasn't been supported for 4 months now.
