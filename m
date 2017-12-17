@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libva: 1.7.3 -> 2.0.0
-Date: Sun, 17 Dec 2017 22:00:58 +0000
-Message-ID: <32599.c352289142@nixpkgs.nixlore.dev>
-In-Reply-To: <32599@nixpkgs.nixlore.dev>
-References: <32599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] RFC: Separate profiles
+Date: Sun, 17 Dec 2017 22:02:42 +0000
+Message-ID: <32776.rc157381411@nixpkgs.nixlore.dev>
+In-Reply-To: <32776.r84012820@nixpkgs.nixlore.dev>
+References: <32776@nixpkgs.nixlore.dev> <32776.r84012820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599#issuecomment-352289142
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776#discussion_r157381411
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the `mpv` build got broken; hopefully upstream already released an update fixing that...  /cc maintainers: @AndersonTorres, @Fuuzetsu, @fpletz.
+> diff --git a/nixos/modules/virtualisation/grow-partition.nix b/nixos/modules/virtualisation/grow-partition.nix
+> @@ -1,6 +1,4 @@
+> -# This module automatically grows the root partition on virtual machines.
+> -# This allows an instance to be created with a bigger root filesystem
+> -# than provided by the machine image.
+> +# This profile is deprecated, use boot.growPartition directly.
+
+Perhaps replace this file with an entry in nixos/modules/rename.nix
