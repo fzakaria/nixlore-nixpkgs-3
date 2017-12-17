@@ -1,33 +1,33 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl for private resources
-Date: Sun, 17 Dec 2017 18:13:02 +0000
-Message-ID: <32732.c352274384@nixpkgs.nixlore.dev>
-In-Reply-To: <32732@nixpkgs.nixlore.dev>
-References: <32732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages: init camxes at 0.2
+Date: Sun, 17 Dec 2017 18:15:20 +0000
+Message-ID: <32769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32732#issuecomment-352274384
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32769
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! That is working mighty well! :D Thanks for the suggestion.
+###### Motivation for this change
 
-I have overridden fetchurl with the fetchurl that uses netrc like this:
+I want a working Lojban parser.
 
-```
-     packageOverrides = pkgs: rec {
-        fetchurlPrivate = opts: pkgs.fetchurl (opts // {
-          curlOpts = "${pkgs.lib.optionalString (opts ? curlOpts) "${opts.curlOpts}"} --netrc-file /etc/nix/netrc";
-        });
-        fetchurl = fetchurlPrivate;
-      };
-```
-And have the following in `nix.conf`:
-```
-build-sandbox-paths = /etc/nix/netrc
-netrc-file = /etc/nix/netrc
-```
+###### Things done
 
-I feel like something like this should be documented on the wiki. A new wiki-page with in-company usage information might be in order. Agreed?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32769
+base-commit: cfa5bb8d1e809d0ea71e9c55b554d09f3177381d
