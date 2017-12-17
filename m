@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_fwupd:_1.0.1_=E2=86=92_1.0.4?=
-Date: Sun, 17 Dec 2017 17:26:20 +0000
-Message-ID: <32751.r84006222@nixpkgs.nixlore.dev>
-In-Reply-To: <32751@nixpkgs.nixlore.dev>
-References: <32751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 0.15.37 -> 0.15.40
+Date: Sun, 17 Dec 2017 17:33:05 +0000
+Message-ID: <32759.c352271769@nixpkgs.nixlore.dev>
+In-Reply-To: <32759@nixpkgs.nixlore.dev>
+References: <32759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751#pullrequestreview-84006222
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32759#issuecomment-352271769
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
-
-```
-error: Package ‘fwupd-1.0.2’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/firmware/fwupd/default.nix:10 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+I tried building this locally since it's nonfree but it wants a username and password. Can you confirm this builds fine on your system and check the box tested execution of all binaries and I'll merge?
