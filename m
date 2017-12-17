@@ -1,31 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rambox: lock electron to 1.7.5
-Date: Sun, 17 Dec 2017 16:53:31 +0000
-Message-ID: <32765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox: lock electron to 1.7.5
+Date: Sun, 17 Dec 2017 16:53:32 +0000
+Message-ID: <32765.patch.2a58b1ec908a@nixpkgs.nixlore.dev>
+In-Reply-To: <32765@nixpkgs.nixlore.dev>
+References: <32765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32765/commits/2a58b1ec908a3cc463de9cee44a3a81e2dbb88d3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/rambox/default.nix         | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32765
-base-commit: 4fb4d2f407878b0e49161df001e022ea52307ab3
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index a601db8c8da5..036349e2140b 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, newScope, makeWrapper, electron, xdg_utils, makeDesktopItem
++{ stdenv, newScope, makeWrapper, electron, xdg_utils, fetchurl, makeDesktopItem
+ , auth0ClientID ? "0spuNKfIGeLAQ_Iki9t3fGxbfJl3k8SU"
+ , auth0Domain ? "nixpkgs.auth0.com"
+ , disableTooltips ? false }:
+@@ -12,6 +12,17 @@ let
+     };
+     sencha = callPackage ./sencha {};
+   };
++  # https://github.com/NixOS/nixpkgs/pull/32741#issuecomment-352203170
++  electron_1_7 = electron.overrideAttrs (oldAttrs: rec {
++    version = "1.7.5";
++    name = "electron-${version}";
++    src = fetchurl {
++      url = "https://github.com/electron/electron/releases/download/v${version}/electron-v${version}-linux-x64.zip";
++      sha256 = "1z1dzk6d2mfyms8lj8g6jn76m52izbd1d7c05k8h88m1syfsgav5";
++      name = "${name}.zip";
++    };
++    meta.platforms = [ "x86_64-linux" ];
++  });
+   desktopItem = makeDesktopItem rec {
+     name = "Rambox";
+     exec = "rambox";
+@@ -32,7 +43,7 @@ stdenv.mkDerivation {
+   unpackPhase = ":";
+ 
+   installPhase = ''
+-    makeWrapper ${electron}/bin/electron $out/bin/rambox \
++    makeWrapper ${electron_1_7}/bin/electron $out/bin/rambox \
+       --add-flags "${rambox-bare} --without-update" \
+       --prefix PATH : ${xdg_utils}/bin
+     mkdir -p $out/share/applications
