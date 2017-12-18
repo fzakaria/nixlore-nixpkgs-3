@@ -1,37 +1,37 @@
-From: "Francesco Gazzetta" <francygazz@gmail.com>
+From: "lierdakil" <lierdakil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warzone2100: 3.2.2 -> 3.2.3
-Date: Mon, 18 Dec 2017 14:40:14 +0000
-Message-ID: <32809.patch.e7d49d6dba5b@nixpkgs.nixlore.dev>
-In-Reply-To: <32809@nixpkgs.nixlore.dev>
-References: <32809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom-beta: 1.23.0-beta0->1.24.0-beta1
+Date: Mon, 18 Dec 2017 14:40:45 +0000
+Message-ID: <32810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32809/commits/e7d49d6dba5bfdef7adbe4a6fad530cede88f52a
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32810
+X-GitHub-Login: lierdakil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/warzone2100/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-index dd21d13a0273..6ed276c0695b 100644
---- a/pkgs/games/warzone2100/default.nix
-+++ b/pkgs/games/warzone2100/default.nix
-@@ -12,12 +12,12 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  version = "3.2.2";
-+  version = "3.2.3";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/releases/${version}/${name}.tar.xz";
--    sha256 = "064xfxwkqpvqyy7kz46cwi71mxmimxi4wgjly9g51wwxkvz8snmg";
-+    sha256 = "10kmpr4cby95zwqsl1zwx95d9achli6khq7flv6xmrq30a39xazw";
-   };
- 
-   buildInputs = [ qtbase qtscript SDL2 libtheora openal glew physfs fribidi ];
+A simple version bump; main was updated to 1.23 in 0be3f2cdd8fdad523e756b6899b0119fa43277af, it doesn't make sense to keep 1.23.0-beta0 around, does it?
+
+/cc @NeQuissimus
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Note: I have no idea what I'm doing. Seriously. I was just mimicking 0be3f2cdd8fdad523e756b6899b0119fa43277af. I think hash at least is correct (computed via `nix-hash --base32 --type sha256 --flat`). I hope I'm not just needlessly wasting anyone's time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32810
+base-commit: 89df287f7919f8a99dd24ea68e4857d0da71ed8d
