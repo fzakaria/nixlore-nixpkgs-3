@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Move extensions to separate output
-Date: Mon, 18 Dec 2017 17:21:13 +0000
-Message-ID: <32817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mousepad: backport fix of issue 12134, resolves #14862
+Date: Mon, 18 Dec 2017 17:23:31 +0000
+Message-ID: <32818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32817
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32818
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages build other plug-ins, modules or extensions for external software like Nautilus, GNOME Shell or even GTK (https://github.com/NixOS/nixpkgs/issues/18559#issuecomment-352232675). These plug-ins make sense only for a subset of users, for example, Dejà Dup plug-in for Nautilus is probably not needed in XFCE (they use Thunar instead of Nautilus).
+###### Motivation for this change
 
-The following new outputs could be introduced to derivations:
+Resolves #14862. This should also be ported to stable.
 
-* `nautilusExtension`: `lib/nautilus/extensions-3.0` (e.g. `deja-dup`)
-* `gnomeShellExtension`: `share/gnome-shell/extensions` (e.g. `gnome.pomodoro`, `gnome.gpaste`)
-* `mozillaPlugin`: `lib/mozilla/plugins` (e.g. `gnome.evince`)
-* `gtk3Module`: `lib/gtk-3.0/modules` (e.g. `gnome.caribou`)
-* `thumbnailer`: `share/thumbnailers` + typically a program in `bin` (e.g. `libheif`)
-* `gtk3ImModule`: `lib/gtk-3.0/immodules` (e.g. `ibus`)
+https://bugzilla.xfce.org/show_bug.cgi?id=12134
 
-There are also some paths like `share/applications/gnome-control-center/keybindings` or `share/gnome-shell/search-providers` but those only contain simple XML files so moving them out it probably more trouble than it’s worth.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32817
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32818
+base-commit: c9c1ccda4f381c7982671e60135175cc66619dbe
