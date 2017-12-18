@@ -1,17 +1,26 @@
-From: "auntieNeo" <auntieNeo@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Gradle-based applications
-Date: Wed, 06 Dec 2017 13:30:05 +0000
-Message-ID: <17342.c349639986@nixpkgs.nixlore.dev>
-In-Reply-To: <17342@nixpkgs.nixlore.dev>
-References: <17342@nixpkgs.nixlore.dev>
+Subject: Re: Xfce: dragging .desktop entries from applications menu to desktop results in "Untrusted application launcher" error
+Date: Mon, 18 Dec 2017 12:27:14 +0000
+Message-ID: <17399.c352412091@nixpkgs.nixlore.dev>
+In-Reply-To: <17399@nixpkgs.nixlore.dev>
+References: <17399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17342#issuecomment-349639986
-X-GitHub-Login: auntieNeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17399#issuecomment-352412091
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am especially interested in building Android apps with Gradle. Recent apps created with Android studio no longer work with ant.
+I can't reproduce this issue:
 
-I wonder if androidenv can be extended to work with the Gradle wrapper. Or maybe that's not a viable approach.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.5, NixOS, 18.03.git.ab1d2a5 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"overlay, nixos-18.03pre122666.afe9649210c"`
+ - channels(chronos): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+I've tried drag and dropping Mousepad to desktop and then running it, and it works. This issue has been opened a while ago, is this still a problem in 17.09 or unstable?
