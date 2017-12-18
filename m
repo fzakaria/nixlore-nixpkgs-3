@@ -1,27 +1,21 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elementary-gtk-theme: init at 5.1.1
-Date: Mon, 18 Dec 2017 00:34:52 +0000
-Message-ID: <32785.rc157385745@nixpkgs.nixlore.dev>
-In-Reply-To: <32785.patch.bf75e9b57a53@nixpkgs.nixlore.dev>
-References: <32785@nixpkgs.nixlore.dev> <32785.patch.bf75e9b57a53@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2017 00:39:06 +0000
+Message-ID: <32785.r84017355@nixpkgs.nixlore.dev>
+In-Reply-To: <32785@nixpkgs.nixlore.dev>
+References: <32785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32785#discussion_r157385745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32785#pullrequestreview-84017355
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/elementary/default.nix b/pkgs/misc/themes/elementary/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  name = "elementary-gtk-theme-${version}";
-> +  version = "5.1.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "elementary";
-> +    repo = "stylesheet";
-> +    rev = "${version}";
+Approved.
 
-Nitpick: could also be just `rev = version;`
+![screenshot_2017-12-18_00-37-38](https://user-images.githubusercontent.com/1643293/34085662-d697e954-e38b-11e7-9e81-0104e592eeea.png)
+
+![screenshot_2017-12-18_00-39-46](https://user-images.githubusercontent.com/1643293/34085676-f8919df2-e38b-11e7-9f55-7eeead5f0afb.png)
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
