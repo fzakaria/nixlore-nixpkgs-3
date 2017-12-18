@@ -1,36 +1,15 @@
-From: "Fahad Sadah" <92872+fahadsadah@users.noreply.github.com>
+From: "fahadsadah" <fahadsadah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove antiquated hack
-Date: Mon, 18 Dec 2017 15:49:44 +0000
-Message-ID: <32813.patch.e7017450d725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove antiquated hack
+Date: Mon, 18 Dec 2017 15:50:20 +0000
+Message-ID: <32813.closed.1513612220@nixpkgs.nixlore.dev>
 In-Reply-To: <32813@nixpkgs.nixlore.dev>
 References: <32813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32813/commits/e7017450d725156d46ac976dd1871e78b450704c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32813
 X-GitHub-Login: fahadsadah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rendered unnecessary by af9db522cf7053797f5d0729698cfafe47aac9be
----
- pkgs/build-support/fetchsvn/builder.sh | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/pkgs/build-support/fetchsvn/builder.sh b/pkgs/build-support/fetchsvn/builder.sh
-index 8ed30b37fc7f..c386a3f3489f 100644
---- a/pkgs/build-support/fetchsvn/builder.sh
-+++ b/pkgs/build-support/fetchsvn/builder.sh
-@@ -22,11 +22,7 @@ if test -z "$LC_ALL"; then
-     export LC_ALL="en_US.UTF-8"
- fi;
- 
--# Pipe the "p" character into Subversion to force it to accept the
--# server's certificate.  This is perfectly safe: we don't care
--# whether the server is being spoofed --- only the cryptographic
--# hash of the output matters. Pass in extra p's to handle redirects.
--printf 'p\np\np\n' | svn export --trust-server-cert --non-interactive \
-+svn export --trust-server-cert --non-interactive \
-     ${ignoreExternals:+--ignore-externals} ${ignoreKeywords:+--ignore-keywords} \
-     -r "$rev" "$url" "$out"
- 
+Closed without merging.
