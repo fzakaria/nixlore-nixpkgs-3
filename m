@@ -1,16 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package flatpak
-Date: Mon, 18 Dec 2017 13:08:58 +0000
-Message-ID: <32807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: patch releases for 0.23, 0.28, 0.34, 0.36 and 0.38
+Date: Mon, 18 Dec 2017 13:17:27 +0000
+Message-ID: <32795.c352422711@nixpkgs.nixlore.dev>
+In-Reply-To: <32795@nixpkgs.nixlore.dev>
+References: <32795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32807
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32795#issuecomment-352422711
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for some basic portals used by GNOME. Initial work [done](https://github.com/jtojnar/nixpkgs/tree/flatpak), a way to test it needs to be actually figured out.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32807
+Yes, I would only add `0.36.8` as necessary.
