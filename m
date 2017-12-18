@@ -1,32 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] More GNOME clean-ups
-Date: Mon, 18 Dec 2017 23:13:47 +0000
-Message-ID: <32826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gnome3.gnome_control_center: clean up
+Date: Mon, 18 Dec 2017 23:13:48 +0000
+Message-ID: <32826.patch.a0a692b3a302@nixpkgs.nixlore.dev>
+In-Reply-To: <32826@nixpkgs.nixlore.dev>
+References: <32826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32826/commits/a0a692b3a30285b9615eb1da9745ca5119924044
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Convert the remaining packages using Python 2. gnome-keyring still requires it for tests, though.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32826
-base-commit: c47ac0d8bf43543d8dcef4895167dd1f7af9d968
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+index 19141c40e710..9d20eb750ab9 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+@@ -2,7 +2,7 @@
+ , libcanberra_gtk3, accountsservice, libpwquality, libpulseaudio
+ , gdk_pixbuf, librsvg, libnotify, libgudev
+ , libxml2, polkit, libxslt, libgtop, libsoup, colord, colord-gtk
+-, cracklib, python, libkrb5, networkmanagerapplet, networkmanager
++, cracklib, libkrb5, networkmanagerapplet, networkmanager
+ , libwacom, samba, shared_mime_info, tzdata, libtool
+ , docbook_xsl, docbook_xsl_ns, modemmanager, clutter, clutter_gtk
+ , fontconfig, sound-theme-freedesktop, grilo }:
