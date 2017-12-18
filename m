@@ -1,23 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Mon, 18 Dec 2017 01:42:13 +0000
-Message-ID: <31094.rc157388755@nixpkgs.nixlore.dev>
-In-Reply-To: <31094@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2017 01:43:13 +0000
+Message-ID: <31094.rc157388815@nixpkgs.nixlore.dev>
+In-Reply-To: <31094.patch.61bb8115c5b3@nixpkgs.nixlore.dev>
+References: <31094@nixpkgs.nixlore.dev> <31094.patch.61bb8115c5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#discussion_r157388755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#discussion_r157388815
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-> @@ -35,6 +35,10 @@ wrapGAppsHook() {
->      gappsWrapperArgs+=(--prefix $v : "$dummy")
->    done
->  
-> +  if [ -d "$prefix/lib/girepository-1.0" ]; then
-> +    gappsWrapperArgs+=(--prefix GI_TYPELIB_PATH : "$prefix/lib/girepository-1.0")
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+> @@ -1,129 +1,141 @@
+> [...]
+> -  postPatch = ''
+> -    # These paths will be set in the wrapper.
+> -    sed -e "/export IBUS_DATAROOTDIR/ s/^.*$//" \
+> -        -e "/export IBUS_LIBEXECDIR/ s/^.*$//" \
+> -        -e "/export IBUS_LOCALEDIR/ s/^.*$//" \
+> -        -e "/export IBUS_PREFIX/ s/^.*$//" \
+> -        -i "setup/ibus-setup.in"
+> +  patchPhase = ''
 
-This is supposed to be populated via `gobjectIntrospection` setup hook and added in the loop above.
+This should probably still be `postPatch` in case we want to add `patches`.
