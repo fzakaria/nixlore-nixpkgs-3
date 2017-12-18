@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Mon, 18 Dec 2017 01:43:13 +0000
-Message-ID: <31094.rc157388815@nixpkgs.nixlore.dev>
-In-Reply-To: <31094.patch.61bb8115c5b3@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev> <31094.patch.61bb8115c5b3@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2017 01:44:35 +0000
+Message-ID: <31094.rc157388880@nixpkgs.nixlore.dev>
+In-Reply-To: <31094.rc157388815@nixpkgs.nixlore.dev>
+References: <31094@nixpkgs.nixlore.dev> <31094.rc157388815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#discussion_r157388815
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#discussion_r157388880
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        -i "setup/ibus-setup.in"
 > +  patchPhase = ''
 
-This should probably still be `postPatch` in case we want to add `patches`.
+True, thanks.
