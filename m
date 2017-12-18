@@ -1,76 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gnome3.gnome_keyring: clarify Python version & enable tests
-Date: Mon, 18 Dec 2017 23:13:49 +0000
-Message-ID: <32826.patch.e6936dd556f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gnome3.gnome_desktop: clean up
+Date: Mon, 18 Dec 2017 23:13:50 +0000
+Message-ID: <32826.patch.c6e9acc3eb5b@nixpkgs.nixlore.dev>
 In-Reply-To: <32826@nixpkgs.nixlore.dev>
 References: <32826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32826/commits/e6936dd556f2df2162b51dea30fc99532ce6f37f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32826/commits/c6e9acc3eb5b3db7c8169ac2c127e6769e6ceac1
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/gnome-keyring/default.nix    | 30 +++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ .../desktops/gnome-3/core/gnome-desktop/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-index 4baafecadd0a..6a6722c3b60f 100644
---- a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, pkgconfig, dbus, libgcrypt, libtasn1, pam, python, glib, libxslt
-+{ stdenv, fetchurl, pkgconfig, dbus, libgcrypt, libtasn1, pam, python2, glib, libxslt
- , intltool, pango, gcr, gdk_pixbuf, atk, p11_kit, wrapGAppsHook
--, docbook_xsl_ns, docbook_xsl, gnome3 }:
-+, docbook_xsl, docbook_xml_dtd_42, gnome3 }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+index 68ec28e93b6e..99ff1b6f3a16 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchurl, pkgconfig, python, libxml2Python, libxslt, which, libX11, gnome3, gtk3, glib
+-, intltool, gnome_doc_utils, libxkbfile, xkeyboard_config, isocodes, itstool, wayland
++{ stdenv, fetchurl, pkgconfig, libxslt, which, libX11, gnome3, gtk3, glib
++, intltool, gnome_doc_utils, xkeyboard_config, isocodes, itstool, wayland
+ , libseccomp, bubblewrap, gobjectIntrospection }:
  
  stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
-@@ -8,21 +8,41 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
- 
-   buildInputs = with gnome3; [
--    dbus libgcrypt pam python gtk3 gconf libgnome_keyring
-+    dbus libgcrypt pam gtk3 gconf libgnome_keyring
-     pango gcr gdk_pixbuf atk p11_kit
+@@ -13,9 +13,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkgconfig which itstool intltool libxslt gnome_doc_utils gobjectIntrospection
    ];
+-  buildInputs = [ python libxml2Python libX11 bubblewrap
+-                  xkeyboard_config isocodes wayland
+-                  gtk3 glib libxkbfile libseccomp ];
++  buildInputs = [
++    libX11 bubblewrap xkeyboard_config isocodes wayland
++    gtk3 glib libseccomp
++  ];
  
-+  # In 3.20.1, tests do not support Python 3
-+  checkInputs = [ dbus python2 ];
-+
-   propagatedBuildInputs = [ glib libtasn1 libxslt ];
+   propagatedBuildInputs = [ gnome3.gsettings_desktop_schemas ];
  
--  nativeBuildInputs = [ pkgconfig intltool docbook_xsl_ns docbook_xsl wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    pkgconfig intltool docbook_xsl docbook_xml_dtd_42 wrapGAppsHook
-+  ] ++ stdenv.lib.optionals doCheck checkInputs;
+@@ -29,6 +30,8 @@ stdenv.mkDerivation rec {
+   '';
  
-   configureFlags = [
-     "--with-pkcs11-config=$$out/etc/pkcs11/" # installation directories
-     "--with-pkcs11-modules=$$out/lib/pkcs11/"
-   ];
- 
-+  postPatch = ''
-+    patchShebangs build
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    export HOME=$(mktemp -d)
-+    dbus-run-session \
-+      --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-+      make check
-+  '';
-+
    meta = with stdenv.lib; {
--    platforms = platforms.linux;
-+    description = "Collection of components in GNOME that store secrets, passwords, keys, certificates and make them available to applications";
-+    homepage = https://wiki.gnome.org/Projects/GnomeKeyring;
-+    license = licenses.gpl2;
++    description = "Library with common API for various GNOME modules";
++    license = with licenses; [ gpl2 lgpl2 ];
+     platforms = platforms.linux;
      maintainers = gnome3.maintainers;
-+    platforms = platforms.linux;
    };
- }
