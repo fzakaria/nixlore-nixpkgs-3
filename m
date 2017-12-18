@@ -1,15 +1,37 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce: SVG icon support in xfce4-panel, fixes #18536
-Date: Mon, 18 Dec 2017 06:39:44 +0000
-Message-ID: <32787.c352338732@nixpkgs.nixlore.dev>
-In-Reply-To: <32787@nixpkgs.nixlore.dev>
-References: <32787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vala: patch releases for 0.23, 0.28, 0.34, 0.36 and 0.38
+Date: Mon, 18 Dec 2017 07:46:22 +0000
+Message-ID: <32795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32787#issuecomment-352338732
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32795
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko yes, works fine. thank you!
+###### Motivation for this change
+
+A bunch of patch releases have been made as updates to the various versions we package.
+
+It causes a non-insignificant amount of rebuilding...
+
+They build here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32795
+base-commit: 98ef3b8a93e1f7405a4113b1eb16e86d4739c1e9
