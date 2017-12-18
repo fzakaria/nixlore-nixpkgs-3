@@ -1,53 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] gnome3.gnome_desktop: clean up
-Date: Mon, 18 Dec 2017 23:13:50 +0000
-Message-ID: <32826.patch.c6e9acc3eb5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gnome3.glade: enable libgladepython
+Date: Mon, 18 Dec 2017 23:13:51 +0000
+Message-ID: <32826.patch.f5d7b05f1e56@nixpkgs.nixlore.dev>
 In-Reply-To: <32826@nixpkgs.nixlore.dev>
 References: <32826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32826/commits/c6e9acc3eb5b3db7c8169ac2c127e6769e6ceac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32826/commits/f5d7b05f1e5657addc526886dc6fa3a6918326be
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/gnome-3/core/gnome-desktop/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome-3/apps/glade/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-index 68ec28e93b6e..99ff1b6f3a16 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, pkgconfig, python, libxml2Python, libxslt, which, libX11, gnome3, gtk3, glib
--, intltool, gnome_doc_utils, libxkbfile, xkeyboard_config, isocodes, itstool, wayland
-+{ stdenv, fetchurl, pkgconfig, libxslt, which, libX11, gnome3, gtk3, glib
-+, intltool, gnome_doc_utils, xkeyboard_config, isocodes, itstool, wayland
- , libseccomp, bubblewrap, gobjectIntrospection }:
- 
- stdenv.mkDerivation rec {
-@@ -13,9 +13,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/gnome-3/apps/glade/default.nix b/pkgs/desktops/gnome-3/apps/glade/default.nix
+index accd66933aad..8b198b9c8797 100644
+--- a/pkgs/desktops/gnome-3/apps/glade/default.nix
++++ b/pkgs/desktops/gnome-3/apps/glade/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, intltool, fetchurl, python
++{ stdenv, intltool, fetchurl, python3
+ , pkgconfig, gtk3, glib, gobjectIntrospection
+ , wrapGAppsHook, itstool, libxml2, docbook_xsl
+ , gnome3, gdk_pixbuf, libxslt }:
+@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [
-     pkgconfig which itstool intltool libxslt gnome_doc_utils gobjectIntrospection
+     pkgconfig intltool itstool wrapGAppsHook docbook_xsl libxslt gobjectIntrospection
    ];
--  buildInputs = [ python libxml2Python libX11 bubblewrap
--                  xkeyboard_config isocodes wayland
--                  gtk3 glib libxkbfile libseccomp ];
+-  buildInputs = [ gtk3 glib libxml2 python
+-                  gnome3.gsettings_desktop_schemas
+-                  gdk_pixbuf gnome3.defaultIconTheme ];
 +  buildInputs = [
-+    libX11 bubblewrap xkeyboard_config isocodes wayland
-+    gtk3 glib libseccomp
++    gtk3 glib libxml2 python3 python3.pkgs.pygobject3
++    gnome3.gsettings_desktop_schemas
++    gdk_pixbuf gnome3.defaultIconTheme
 +  ];
  
-   propagatedBuildInputs = [ gnome3.gsettings_desktop_schemas ];
+   enableParallelBuilding = true;
  
-@@ -29,6 +30,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
-+    description = "Library with common API for various GNOME modules";
-+    license = with licenses; [ gpl2 lgpl2 ];
-     platforms = platforms.linux;
-     maintainers = gnome3.maintainers;
-   };
