@@ -1,37 +1,83 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutar: 1.29 -> 1.30
-Date: Mon, 18 Dec 2017 16:52:38 +0000
-Message-ID: <32816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutar: 1.29 -> 1.30
+Date: Mon, 18 Dec 2017 16:52:39 +0000
+Message-ID: <32816.patch.bba5d625fbd0@nixpkgs.nixlore.dev>
+In-Reply-To: <32816@nixpkgs.nixlore.dev>
+References: <32816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32816/commits/bba5d625fbd08a8016a648c66655e3b2ef4dfee4
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unclear when to merge this to staging, because @orivej wants to make sure something else happens first.
-
-Also, I personally would love to get this into 17.09 (https://github.com/NixOS/nixpkgs/pull/32824) but if others think it's not worthwhile, I'll live. @fpletz @globin 
-
-###### Motivation for this change
-
-Gnutar just got a new release that includes a CVE patch that we were applying manually before, and also it fixes the `--numeric-owner` flag to get us deterministic cross-platform behavior.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../archivers/gnutar/CVE-2016-6321.patch      | 35 -------------------
+ pkgs/tools/archivers/gnutar/default.nix       |  6 ++--
+ 2 files changed, 2 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/tools/archivers/gnutar/CVE-2016-6321.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32816
-base-commit: 745be0cb61447c182bd6d1ee53faf159996d7075
+diff --git a/pkgs/tools/archivers/gnutar/CVE-2016-6321.patch b/pkgs/tools/archivers/gnutar/CVE-2016-6321.patch
+deleted file mode 100644
+index c53d92891fc4..000000000000
+--- a/pkgs/tools/archivers/gnutar/CVE-2016-6321.patch
++++ /dev/null
+@@ -1,35 +0,0 @@
+-commit 7340f67b9860ea0531c1450e5aa261c50f67165d
+-Author: Paul Eggert <eggert@Penguin.CS.UCLA.EDU>
+-Date:   Sat Oct 29 21:04:40 2016 -0700
+-
+-    When extracting, skip ".." members
+-    
+-    * NEWS: Document this.
+-    * src/extract.c (extract_archive): Skip members whose names
+-    contain "..".
+-
+-diff --git a/src/extract.c b/src/extract.c
+-index f982433..7904148 100644
+---- a/src/extract.c
+-+++ b/src/extract.c
+-@@ -1629,12 +1629,20 @@ extract_archive (void)
+- {
+-   char typeflag;
+-   tar_extractor_t fun;
+-+  bool skip_dotdot_name;
+- 
+-   fatal_exit_hook = extract_finish;
+- 
+-   set_next_block_after (current_header);
+- 
+-+  skip_dotdot_name = (!absolute_names_option
+-+		      && contains_dot_dot (current_stat_info.orig_file_name));
+-+  if (skip_dotdot_name)
+-+    ERROR ((0, 0, _("%s: Member name contains '..'"),
+-+	    quotearg_colon (current_stat_info.orig_file_name)));
+-+
+-   if (!current_stat_info.file_name[0]
+-+      || skip_dotdot_name
+-       || (interactive_option
+- 	  && !confirm ("extract", current_stat_info.file_name)))
+-     {
+diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
+index 447ef1f623fc..4677ee45afb2 100644
+--- a/pkgs/tools/archivers/gnutar/default.nix
++++ b/pkgs/tools/archivers/gnutar/default.nix
+@@ -2,15 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gnutar-${version}";
+-  version = "1.29";
++  version = "1.30";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/tar/tar-${version}.tar.xz";
+-    sha256 = "097hx7sbzp8qirl4m930lw84kn0wmxhmq7v1qpra3mrg0b8cyba0";
++    sha256 = "1lyjyk8z8hdddsxw0ikchrsfg3i0x3fsh7l63a8jgaz1n7dr5gzi";
+   };
+ 
+-  patches = [ ./CVE-2016-6321.patch ];
+-
+   # avoid retaining reference to CF during stdenv bootstrap
+   configureFlags = stdenv.lib.optionals stdenv.isDarwin [
+     "gt_cv_func_CFPreferencesCopyAppValue=no"
