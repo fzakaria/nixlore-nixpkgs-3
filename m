@@ -1,32 +1,47 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Telepathy updates
-Date: Mon, 18 Dec 2017 04:24:23 +0000
-Message-ID: <32793@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_telepathy=5Fgabble:_0.18.2_=E2=86=92_0.18.3?=
+Date: Mon, 18 Dec 2017 04:24:24 +0000
+Message-ID: <32793.patch.3253b1f50a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <32793@nixpkgs.nixlore.dev>
+References: <32793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32793/commits/3253b1f50a4a3fc8e12b50bb92615d50bf484a2d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/telepathy/gabble/default.nix        | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32793
-base-commit: 3366ce99df61132b82e385617c1744dc352a83c2
+diff --git a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+index 32266d7b42d5..77645371359b 100644
+--- a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+@@ -2,11 +2,11 @@
+ , sqlite, libsoup, libnice, gnutls}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "telepathy-gabble-0.18.2";
++  name = "telepathy-gabble-0.18.3";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/releases/telepathy-gabble/${name}.tar.gz";
+-    sha256 = "00ag32ccbj0hmy41rb0fg9gp40m7zbq45r4yijnyslk2mpkvg7c9";
++    sha256 = "1hl9k6jwn2afwwv7br16wfw5szdhwxqziba47xd8vjwvgrh19iwf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig libxslt ];
+@@ -19,8 +19,9 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   meta = with stdenv.lib; {
+-    homepage = http://telepathy.freedesktop.org;
++    homepage = https://telepathy.freedesktop.org/components/telepathy-gabble/;
+     description = "Jabber/XMPP connection manager for the Telepathy framework";
++    license = licenses.lgpl21Plus;
+     platforms = stdenv.lib.platforms.gnu;
+   };
+ }
