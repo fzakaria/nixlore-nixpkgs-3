@@ -1,36 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: set buildInputs in nix-shell env
-Date: Mon, 18 Dec 2017 19:55:05 +0000
-Message-ID: <32821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: set buildInputs in nix-shell env
+Date: Mon, 18 Dec 2017 19:55:06 +0000
+Message-ID: <32821.patch.86311030cfe6@nixpkgs.nixlore.dev>
+In-Reply-To: <32821@nixpkgs.nixlore.dev>
+References: <32821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32821/commits/86311030cfe6618df8f33a9c4d92a8126de65e35
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
-`nix-shell` for Haskell projects with foreign library dependencies is broken because GCC cannot find headers or libraries.
-
 systemBuildInputs goes in buildInputs (instead of nativeBuildInputs) so that
 NIX_CFLAGS_* is set correctly and gcc works.
-
-### Testing
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [ ] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Because Haskell packages use a separate shell environment not derived from the build environment, this should not affect the build of anything in Nixpkgs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32821
-base-commit: 67f9fd9e9f1b8e6e97e5f495ebf5e58f79c5c318
+ pkgs/development/haskell-modules/generic-builder.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 3e82003be43c..3182b4846c0f 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -362,7 +362,8 @@ stdenv.mkDerivation ({
+ 
+     env = stdenv.mkDerivation {
+       name = "interactive-${pname}-${version}-environment";
+-      nativeBuildInputs = [ ghcEnv systemBuildInputs ];
++      buildInputs = systemBuildInputs;
++      nativeBuildInputs = [ ghcEnv ];
+       LANG = "en_US.UTF-8";
+       LOCALE_ARCHIVE = optionalString stdenv.isLinux "${glibcLocales}/lib/locale/locale-archive";
+       shellHook = ''
