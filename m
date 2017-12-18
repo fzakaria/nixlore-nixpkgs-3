@@ -1,15 +1,27 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos manual: Adds some examples of how to use fdisk.
-Date: Sun, 17 Dec 2017 19:24:32 +0000
-Message-ID: <31068.merged.1513538672@nixpkgs.nixlore.dev>
-In-Reply-To: <31068@nixpkgs.nixlore.dev>
-References: <31068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
+Date: Mon, 18 Dec 2017 01:33:07 +0000
+Message-ID: <31094.rc157388283@nixpkgs.nixlore.dev>
+In-Reply-To: <31094.rc150377596@nixpkgs.nixlore.dev>
+References: <31094@nixpkgs.nixlore.dev> <31094.rc150377596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31068
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#discussion_r157388283
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7becd38cdf41d9d609a5089c7441a4cc99a26511.
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+> @@ -1,129 +1,142 @@
+> [...]
+> +    gdk_pixbuf
+> +    gobjectIntrospection
+> +    gtk2
+> +    gtk3
+> +    isocodes
+> +    json_glib
+> +    libnotify
+> +    python3Runtime
+
+Dropped `python3Runtime` from the list to avoid confusion.
