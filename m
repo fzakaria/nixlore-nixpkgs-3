@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fribidi: update source
-Date: Mon, 18 Dec 2017 13:25:30 +0000
-Message-ID: <32725.merged.1513603530@nixpkgs.nixlore.dev>
-In-Reply-To: <32725@nixpkgs.nixlore.dev>
-References: <32725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: patch releases for 0.23, 0.28, 0.34, 0.36 and 0.38
+Date: Mon, 18 Dec 2017 13:39:04 +0000
+Message-ID: <32795.c352427742@nixpkgs.nixlore.dev>
+In-Reply-To: <32795@nixpkgs.nixlore.dev>
+References: <32795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32725
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32795#issuecomment-352427742
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c4b71137bfe30e2f8f454e8c28c09df492bf65e3.
+@peterhoeg Can you retarget the pull request to the `staging` branch? I don't expect many breakages with minor upgrades and that way we can avoid large rebuilds blocking the unstable channel.
