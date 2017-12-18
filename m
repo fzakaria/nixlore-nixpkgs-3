@@ -1,27 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmst: 2017.03.18 -> 2017.09.19
-Date: Mon, 18 Dec 2017 09:48:30 +0000
-Message-ID: <32789.rc157438180@nixpkgs.nixlore.dev>
-In-Reply-To: <32789.rc157393540@nixpkgs.nixlore.dev>
-References: <32789@nixpkgs.nixlore.dev> <32789.rc157393540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Tidy up the Coq package sets
+Date: Mon, 18 Dec 2017 10:03:48 +0000
+Message-ID: <32737.rc157441848@nixpkgs.nixlore.dev>
+In-Reply-To: <32737.patch.5642f4ac6fad@nixpkgs.nixlore.dev>
+References: <32737@nixpkgs.nixlore.dev> <32737.patch.5642f4ac6fad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32789#discussion_r157438180
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32737#discussion_r157441848
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/cmst/default.nix b/pkgs/tools/networking/cmst/default.nix
-> @@ -1,41 +1,33 @@
+> diff --git a/doc/languages-frameworks/coq.xml b/doc/languages-frameworks/coq.xml
+> @@ -11,31 +11,53 @@
 > [...]
-> -      --replace "/usr/share" "$out/share"
-> -  '';
-> -
-> -  postInstall = ''
-> -    wrapProgram $out/bin/cmst \
-> -      --prefix "QTCOMPOSE" ":" "${libX11}/share/X11/locale"
-> +  postPatch = ''
-> +    for f in cmst.pri \
+>    </para>
+>    <para>
+>      Here is a simple package example. It is a pure Coq library, thus it
+> -    only depends on Coq. Its <literal>makefile</literal> has been
+> -    generated using <literal>coq_makefile</literal> so we only have to
+> +    depends on Coq. It builds on the Mathematical Components library, thus it
+> +    also takes <literal>mathcomp</literal> as <literal>buildInputs</literal>.
+> +    Its <literal>makefile</literal> has been generated using
 
-Done.
+Use a capital M here, especially since it is a literal.
