@@ -1,32 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqldeveloper: 17.3.0.271.2323 -> 17.3.1.279.0537
-Date: Tue, 19 Dec 2017 10:01:06 +0000
-Message-ID: <32838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqldeveloper: fix trailing whitespace
+Date: Tue, 19 Dec 2017 10:01:07 +0000
+Message-ID: <32838.patch.db1e1dcf341a@nixpkgs.nixlore.dev>
+In-Reply-To: <32838@nixpkgs.nixlore.dev>
+References: <32838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32838/commits/db1e1dcf341a0fe9d6d3b38a121c0c01da41209c
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This bumps sqldeveloper to the current version available on the website.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/database/sqldeveloper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32838
-base-commit: 4a2340ff6bd0474d9a3e933f28b8568c59019b82
+diff --git a/pkgs/development/tools/database/sqldeveloper/default.nix b/pkgs/development/tools/database/sqldeveloper/default.nix
+index d5acd487e6b3..67fbc84cfa13 100644
+--- a/pkgs/development/tools/database/sqldeveloper/default.nix
++++ b/pkgs/development/tools/database/sqldeveloper/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+       obtain it you need to
+ 
+       - navigate to ${url}
+-      - make sure that it says "Version ${version}" above the list of downloads 
++      - make sure that it says "Version ${version}" above the list of downloads
+         - if it does not, click on the "Previous Version" link below the downloads
+           and repeat until the version is correct. This is necessarry because as the
+           time of this writing there exists no permanent link for the current version
