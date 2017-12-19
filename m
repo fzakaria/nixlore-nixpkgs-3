@@ -1,15 +1,20 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.5.2 -> 1.5.3
-Date: Tue, 19 Dec 2017 18:06:28 +0000
-Message-ID: <32855.c352839455@nixpkgs.nixlore.dev>
-In-Reply-To: <32855@nixpkgs.nixlore.dev>
-References: <32855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] http-prompt: disable tests
+Date: Tue, 19 Dec 2017 18:10:46 +0000
+Message-ID: <32856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32855#issuecomment-352839455
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32856
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build elixir_1_5
+The http-prompt tests do something with files, which leads to
+permission errors during test execution.
+
+For now replace the check with a executable sanity check.  I don't think that the tests ever ran though, so no idea why now
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32856
+base-commit: 65fb15aaf8b4de22b846bb6de5c5d34c110ece84
