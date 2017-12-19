@@ -1,17 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libva, libva-utils and vaapiIntel: split into v1 and v2
-Date: Tue, 19 Dec 2017 03:52:09 +0000
-Message-ID: <32796.c352632438@nixpkgs.nixlore.dev>
-In-Reply-To: <32796@nixpkgs.nixlore.dev>
-References: <32796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-File-Slurper: 0.010 -> 0.011
+Date: Tue, 19 Dec 2017 05:32:59 +0000
+Message-ID: <32831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32796#issuecomment-352632438
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32831
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat and @Ericson2314 - thanks for your feedback. This is indeed not necessary given that everything else now works with libva 2.
+Fixes Leont/file-slurp-sane#5.
 
-I wasn't aware of ```callPackages``` so 👍
+This is a troublesome bug that can cause hard-to-reproduce errors.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32831
+base-commit: 489d3e7d062800ed3fb6c32b292dc443926f9ed8
