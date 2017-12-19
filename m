@@ -1,37 +1,79 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] vanubi: use more recent vala
-Date: Tue, 19 Dec 2017 07:16:51 +0000
-Message-ID: <32833.patch.c2f3510eaf19@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_14/23]_synapse:_0.2.99.1_=E2=86=92_0.2.99.2?=
+Date: Tue, 19 Dec 2017 07:16:52 +0000
+Message-ID: <32833.patch.dc8f184e9db4@nixpkgs.nixlore.dev>
 In-Reply-To: <32833@nixpkgs.nixlore.dev>
 References: <32833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833/commits/c2f3510eaf197a066304fffda0d2bef0aa6b6d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833/commits/dc8f184e9db48de5083aab0d9d23254df66b1d8e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vanubi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/synapse/default.nix | 44 +++++++++++-----------
+ 1 file changed, 21 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/applications/editors/vanubi/default.nix b/pkgs/applications/editors/vanubi/default.nix
-index 273ef33250fc..98f45f6be02d 100644
---- a/pkgs/applications/editors/vanubi/default.nix
-+++ b/pkgs/applications/editors/vanubi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, vala_0_26, which, autoconf, automake
-+{ stdenv, fetchurl, pkgconfig, vala_0_28, which, autoconf, automake
- , libtool, glib, gtk3, gnome3, libwnck3, asciidoc, python3Packages }:
+diff --git a/pkgs/applications/misc/synapse/default.nix b/pkgs/applications/misc/synapse/default.nix
+index 2533014c5607..04f38968142a 100644
+--- a/pkgs/applications/misc/synapse/default.nix
++++ b/pkgs/applications/misc/synapse/default.nix
+@@ -1,35 +1,33 @@
+ { stdenv, fetchurl, intltool, pkgconfig, glib, libnotify, gtk3, libgee
+-, keybinder3, json_glib, zeitgeist, vala_0_23, hicolor_icon_theme
++, keybinder3, json_glib, zeitgeist, vala_0_34, hicolor_icon_theme
+ }:
  
- stdenv.mkDerivation rec {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+-with stdenv.lib;
+-
+-stdenv.mkDerivation rec {
+-  name = "synapse-0.2.99.1";
++let
++  version = "0.2.99.2";
++in stdenv.mkDerivation rec {
++  name = "synapse-${version}";
+ 
+   src = fetchurl {
+-    url = "https://launchpad.net/synapse-project/0.3/0.2.99.1/+download/${name}.tar.xz";
+-    sha256 = "846d8a5130580bb47c754bb7f20dc76311e589c00a18b02370a5d78b52409220";
++    url = "https://launchpad.net/synapse-project/0.3/${version}/+download/${name}.tar.xz";
++    sha256 = "04cnsmwf9xa52dh7rpb4ia715c0ls8jg1p7llc9yf3lbg1m0bvzv";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ vala_0_26 which autoconf automake
-+  buildInputs = [ vala_0_28 which autoconf automake
-                   libtool glib gtk3 libwnck3 asciidoc
-                   gnome3.gtksourceview gnome3.vte_290 python3Packages.pygments ];
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig intltool vala_0_34 ];
+   buildInputs = [
+-    intltool glib libnotify gtk3 libgee keybinder3 json_glib zeitgeist 
+-    vala_0_23 hicolor_icon_theme
++    glib libnotify gtk3 libgee keybinder3 json_glib zeitgeist
++    hicolor_icon_theme
+   ];
  
+-  meta = { 
+-      longDescription = ''
+-        Semantic launcher written in Vala that you can use to start applications 
+-        as well as find and access relevant documents and files by making use of 
+-        the Zeitgeist engine
+-      '';
+-      description = ''
+-        Semantic launcher to start applications and find relevant files
+-      '';
+-      homepage = https://launchpad.net/synapse-project;
+-      license = stdenv.lib.licenses.gpl3;
+-      maintainers = with stdenv.lib.maintainers; [ mahe ];
+-      platforms = with stdenv.lib.platforms; all;
++  meta = with stdenv.lib; {
++    longDescription = ''
++      Semantic launcher written in Vala that you can use to start applications
++      as well as find and access relevant documents and files by making use of
++      the Zeitgeist engine
++    '';
++    description = "Semantic launcher to start applications and find relevant files";
++    homepage = https://launchpad.net/synapse-project;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ mahe ];
++    platforms = with platforms; all;
+   };
+ }
