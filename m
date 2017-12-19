@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use GTK3 by default where applicable
-Date: Sun, 17 Dec 2017 08:38:13 +0000
-Message-ID: <18559.c352240399@nixpkgs.nixlore.dev>
-In-Reply-To: <18559@nixpkgs.nixlore.dev>
-References: <18559@nixpkgs.nixlore.dev>
+Subject: Re: Documentation on XFCE panel plugins
+Date: Tue, 19 Dec 2017 22:12:59 +0000
+Message-ID: <18724.c352902402@nixpkgs.nixlore.dev>
+In-Reply-To: <18724@nixpkgs.nixlore.dev>
+References: <18724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18559#issuecomment-352240399
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18724#issuecomment-352902402
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS can do per-name output white-listing already, so that could be re-used easily: `environment.extraOutputsToInstall` (affecting additions via `systemPackages`).
+I'm not sure what has to be documented. You just install plugins and that's it.
