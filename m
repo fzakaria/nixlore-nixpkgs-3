@@ -1,27 +1,22 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Vala cleanup
-Date: Tue, 19 Dec 2017 07:35:45 +0000
-Message-ID: <32833.rc157680638@nixpkgs.nixlore.dev>
-In-Reply-To: <32833.rc157680030@nixpkgs.nixlore.dev>
-References: <32833@nixpkgs.nixlore.dev> <32833.rc157680030@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2017 07:38:21 +0000
+Message-ID: <32833.rc157681016@nixpkgs.nixlore.dev>
+In-Reply-To: <32833.rc157680202@nixpkgs.nixlore.dev>
+References: <32833@nixpkgs.nixlore.dev> <32833.rc157680202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833#discussion_r157680638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833#discussion_r157681016
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libskk/default.nix b/pkgs/development/libraries/libskk/default.nix
-> @@ -1,22 +1,22 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "092bjir866f350s4prq9q0yg34s91vmr8wbgf2vh3kcax1yj1axm";
+> diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+> @@ -59,6 +53,12 @@ in rec {
+>      sha256  = "16cjybjw100qps6jg0jdyjh8hndz8a876zmxpybnf30a8vygrk7m";
 >    };
 >  
->    buildInputs = [ skk-dicts ];
-> -  nativeBuildInputs = [ vala gnome_common gobjectIntrospection libtool intltool pkgconfig ];
-> -  propagatedBuildInputs = [ libgee_0_8 json_glib ];
-> +  nativeBuildInputs = [ vala gnome_common gobjectIntrospection libtool gettext pkgconfig ];
+> +  vala_0_36 = generic {
 
-`intltool` is basically abandoned now and `gettext` should be able to do all the things you needed `intltool` for. Though the helper commands are different so you can only drop intltools when a package does so (reading changelogs is useful). See also https://wiki.gnome.org/Initiatives/GnomeGoals/GettextMigration
+Hmm, you are right, I must have confused it with 0.26.
