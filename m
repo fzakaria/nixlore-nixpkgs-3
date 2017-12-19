@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Vala cleanup
-Date: Tue, 19 Dec 2017 08:34:29 +0000
-Message-ID: <32833.c352674654@nixpkgs.nixlore.dev>
-In-Reply-To: <32833@nixpkgs.nixlore.dev>
-References: <32833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blsd: init at unstable-2017-07-27
+Date: Tue, 19 Dec 2017 08:42:11 +0000
+Message-ID: <32569.c352676290@nixpkgs.nixlore.dev>
+In-Reply-To: <32569@nixpkgs.nixlore.dev>
+References: <32569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833#issuecomment-352674654
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32569#issuecomment-352676290
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me for the moment. The evaluation error should be fixed though.
+@orivej 
+Yeah, it's for fzf. I fixed your concerns.
+If it really turns out a pain to maintain, I might drop it in the future, so if that's a reason not to merge, I understand.
