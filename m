@@ -1,15 +1,27 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blsd: init at unstable-2017-07-27
-Date: Tue, 19 Dec 2017 15:41:39 +0000
-Message-ID: <32569.c352796116@nixpkgs.nixlore.dev>
-In-Reply-To: <32569@nixpkgs.nixlore.dev>
-References: <32569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Vala cleanup
+Date: Tue, 19 Dec 2017 15:51:58 +0000
+Message-ID: <32833.rc157793157@nixpkgs.nixlore.dev>
+In-Reply-To: <32833.patch.120f46889c75@nixpkgs.nixlore.dev>
+References: <32833@nixpkgs.nixlore.dev> <32833.patch.120f46889c75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32569#issuecomment-352796116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833#discussion_r157793157
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/development/web/valum/default.nix b/pkgs/development/web/valum/default.nix
+> @@ -1,29 +1,24 @@
+> [...]
+> -  installPhase = ''python waf install'';
+> +  nativeBuildInputs = [ meson ninja pkgconfig ];
+> +  buildInputs = [ glib vala ctpl libgee libsoup fcgi ];
+>  
+>    meta = with stdenv.lib; {
+>      homepage = https://github.com/valum-framework/valum;
+>      description = "Web micro-framework written in Vala";
+> +    license = licenses.lgpl;
+
+There is no such attribute.
