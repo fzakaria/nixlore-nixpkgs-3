@@ -1,33 +1,53 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pup: rename attr, go-pup -> pup, clean up, 20160425-e76307d -> 0.4.0, add meta
-Date: Tue, 19 Dec 2017 23:52:07 +0000
-Message-ID: <32872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pup: rename attr, go-pup -> pup
+Date: Tue, 19 Dec 2017 23:52:08 +0000
+Message-ID: <32872.patch.ec10cd528e46@nixpkgs.nixlore.dev>
+In-Reply-To: <32872@nixpkgs.nixlore.dev>
+References: <32872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32872/commits/ec10cd528e4699394e0d6a55de89e8431399373c
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pup is a very popular tool ([4084 stars on GitHub](https://github.com/ericchiang/pup)) and in my opinion deserves a three-letter attrname and an update to a stable version :-)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32872
-base-commit: c7c79eb19cb977e51caeeae4092d43c5dee630fc
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5dcdbc12f6a1..ba22d0ff42e6 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -60,6 +60,7 @@ mapAliases (rec {
+   gettextWithExpat = gettext; # 2016-02-19
+   gdb-multitarget = gdb; # added 2017-11-13
+   git-hub = gitAndTools.git-hub; # added 2016-04-29
++  go-pup = pup; # added 2017-12-19
+   googleAuthenticator = google-authenticator; # added 2016-10-16
+   grantlee5 = libsForQt5.grantlee;  # added 2015-12-19
+   gst_ffmpeg = gst-ffmpeg;  # added 2017-02
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cea7a7478add..3c4f3d875253 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2392,8 +2392,6 @@ with pkgs;
+ 
+   go-mtpfs = callPackage ../tools/filesystems/go-mtpfs { };
+ 
+-  go-pup = callPackage ../development/tools/pup { };
+-
+   go-sct = callPackage ../tools/X11/go-sct { };
+ 
+   # rename to upower-notify?
+@@ -7652,6 +7650,8 @@ with pkgs;
+ 
+   procodile = callPackage ../tools/system/procodile { };
+ 
++  pup = callPackage ../development/tools/pup { };
++
+   qtcreator = libsForQt5.callPackage ../development/qtcreator { };
+ 
+   r10k = callPackage ../tools/system/r10k { };
