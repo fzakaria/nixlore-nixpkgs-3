@@ -1,15 +1,17 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-info: apply SC1117 suggested fix
-Date: Tue, 19 Dec 2017 23:58:02 +0000
-Message-ID: <32857.c352923132@nixpkgs.nixlore.dev>
-In-Reply-To: <32857@nixpkgs.nixlore.dev>
-References: <32857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: Add me, @Ericson2314, to a few things please
+Date: Tue, 19 Dec 2017 23:59:46 +0000
+Message-ID: <32827.r84629382@nixpkgs.nixlore.dev>
+In-Reply-To: <32827@nixpkgs.nixlore.dev>
+References: <32827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32857#issuecomment-352923132
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32827#pullrequestreview-84629382
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or we could disable this check. I’m just trying to unblock the unstable [channels](https://hydra.nixos.org/job/nixpkgs/trunk/unstable#tabs-constituents).
+Approved.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
