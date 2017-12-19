@@ -1,28 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gparted: 0.29.0 -> 0.30.0
-Date: Tue, 19 Dec 2017 13:12:06 +0000
-Message-ID: <32841.r84442494@nixpkgs.nixlore.dev>
-In-Reply-To: <32841@nixpkgs.nixlore.dev>
-References: <32841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_compose: 1.15.0 -> 1.18.0
+Date: Tue, 19 Dec 2017 13:18:03 +0000
+Message-ID: <32843.rc157750814@nixpkgs.nixlore.dev>
+In-Reply-To: <32843.patch.b34c6356dad9@nixpkgs.nixlore.dev>
+References: <32843@nixpkgs.nixlore.dev> <32843.patch.b34c6356dad9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32841#pullrequestreview-84442494
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32843#discussion_r157750814
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -18377,11 +18377,11 @@ in {
+>    };
+>  
+>    texttable = self.buildPythonPackage rec {
 
-```
-trying http://kent.dl.sourceforge.net/sourceforge/gparted/gparted-0.30.0.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0   308    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (56) Recv failure: Connection reset by peer
-error: cannot download gparted-0.30.0.tar.gz from any mirror
-builder for '/nix/store/clg33yn6qr90dhczlrqvglh5l1wp6wv2-gparted-0.30.0.tar.gz.drv' failed with exit code 1
-cannot build derivation '/nix/store/4y3c71nqk43fsb83gmr24f7xb5wfv1r3-gparted-0.30.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/4y3c71nqk43fsb83gmr24f7xb5wfv1r3-gparted-0.30.0.drv' failed
-```
+We are moving Python expressions out of `pkgs/top-level/python-packages.nix` into `pkgs/development/python-modules/<module>/default.nix`.
+
+Please move the expression there, and call it from `pkgs/top-level/python-packages.nix` using `callPackage ../development/python-modules/<package> { };`.
