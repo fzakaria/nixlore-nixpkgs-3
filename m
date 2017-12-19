@@ -1,30 +1,29 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/38] haskell-genvalidity-property: jailbreak to fix build with recent versions of doctest
-Date: Tue, 19 Dec 2017 16:29:42 +0000
-Message-ID: <32854.patch.a33d746223d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/38] haskell-path: disable test suite to fix build with recent versions of doctest
+Date: Tue, 19 Dec 2017 16:29:43 +0000
+Message-ID: <32854.patch.69228083724c@nixpkgs.nixlore.dev>
 In-Reply-To: <32854@nixpkgs.nixlore.dev>
 References: <32854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32854/commits/a33d746223d678a6b4c6a06df4586d348fe130ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32854/commits/69228083724cb851c3ff54333ad46de156f642c9
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f473c51c5537..3ef274c5cc51 100644
+index 3ef274c5cc51..dc14b2157c44 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -994,4 +994,7 @@ self: super: {
-   # https://github.com/aisamanra/config-ini/issues/12
-   config-ini = dontCheck super.config-ini;
+@@ -996,5 +996,6 @@ self: super: {
  
-+  # doctest >=0.9 && <0.12
-+  genvalidity-property = doJailbreak super.genvalidity-property;
-+
+   # doctest >=0.9 && <0.12
+   genvalidity-property = doJailbreak super.genvalidity-property;
++  path = dontCheck super.path;
+ 
  }
