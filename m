@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix build of 3 perl packages with ld-is-cc-hook
-Date: Tue, 19 Dec 2017 09:07:24 +0000
-Message-ID: <32830.c352682176@nixpkgs.nixlore.dev>
-In-Reply-To: <32830@nixpkgs.nixlore.dev>
-References: <32830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Tidy up the Coq package sets
+Date: Tue, 19 Dec 2017 09:15:32 +0000
+Message-ID: <32737.merged.1513674932@nixpkgs.nixlore.dev>
+In-Reply-To: <32737@nixpkgs.nixlore.dev>
+References: <32737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32830#issuecomment-352682176
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32737
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just wonder if there are (many) cases where `LD=$CC` could be harmful and if it might be a good default.
+Merged into master as b4551924b183f0f0a34868f76f52ae0bff5d041c.
