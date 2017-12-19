@@ -1,40 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termite: v12 -> v13
-Date: Tue, 19 Dec 2017 20:20:25 +0000
-Message-ID: <32860.patch.8ad5fc46949a@nixpkgs.nixlore.dev>
-In-Reply-To: <32860@nixpkgs.nixlore.dev>
-References: <32860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibm-plex: init at 0.5.3
+Date: Tue, 19 Dec 2017 20:23:32 +0000
+Message-ID: <32861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32860/commits/8ad5fc46949a080c3032e75bde4b0419adbf8c5c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32861
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thestinger/termite/releases/tag/v13
----
- pkgs/applications/misc/termite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/termite/default.nix b/pkgs/applications/misc/termite/default.nix
-index cf99304473c1..474177d2ea4a 100644
---- a/pkgs/applications/misc/termite/default.nix
-+++ b/pkgs/applications/misc/termite/default.nix
-@@ -3,14 +3,14 @@
- }:
- 
- let
--  version = "12";
-+  version = "13";
-   termite = stdenv.mkDerivation {
-     name = "termite-${version}";
- 
-     src = fetchgit {
-       url = "https://github.com/thestinger/termite";
-       rev = "refs/tags/v${version}";
--      sha256 = "0s6dyg3vcqk5qcx90bs24wdnd3p56rdjdcanx4pcxvp6ksjl61jz";
-+      sha256 = "02cn70ygl93ghhkhs3xdxn5b1yadc255v3yp8cmhhyzsv5027hvj";
-     };
- 
-     postPatch = "sed '1i#include <math.h>' -i termite.cc";
+Add [IBM Plex](https://ibm.github.io/type/), IBM’s new corporate type family. IBM Plex is open source.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32861
+base-commit: 62a974bbbf4da9d9d6dd1838b80a2be78c45d5ed
