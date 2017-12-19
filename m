@@ -1,37 +1,19 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boot.initrd.luks: add input_leds module
-Date: Tue, 19 Dec 2017 00:08:19 +0000
-Message-ID: <32829.patch.f2a9f9aeab50@nixpkgs.nixlore.dev>
-In-Reply-To: <32829@nixpkgs.nixlore.dev>
-References: <32829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libva: 1.7.3 -> 2.0.0
+Date: Tue, 19 Dec 2017 00:12:32 +0000
+Message-ID: <32599.c352598712@nixpkgs.nixlore.dev>
+In-Reply-To: <32599@nixpkgs.nixlore.dev>
+References: <32599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32829/commits/f2a9f9aeab5016d28ab4bcf6da81924ceecdd676
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32599#issuecomment-352598712
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To get working caps lock lights already at stage 1, the input_leds
-module needs to be loaded.
+I don't know why v1 would be needed.
 
-Closes #12456.
----
- nixos/modules/system/boot/luksroot.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> Upstream is recommending carrying both the old and new version - I'll update this to allow for both.
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 06f004fb06ec..1db5f75361cb 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -434,7 +434,9 @@ in
-       ["firewire_ohci" "firewire_core" "firewire_sbp2"];
- 
-     # Some modules that may be needed for mounting anything ciphered
--    boot.initrd.availableKernelModules = [ "dm_mod" "dm_crypt" "cryptd" ] ++ luks.cryptoModules;
-+    # Also load input_leds to get caps lock light working (#12456)
-+    boot.initrd.availableKernelModules = [ "dm_mod" "dm_crypt" "cryptd" "input_leds" ]
-+      ++ luks.cryptoModules;
- 
-     # copy the cryptsetup binary and it's dependencies
-     boot.initrd.extraUtilsCommands = ''
+@peterhoeg Could you post a link?
