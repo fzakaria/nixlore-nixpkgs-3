@@ -1,12 +1,12 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmidinet: 0.4.3 -> 0.5.0
-Date: Tue, 19 Dec 2017 17:11:49 +0000
-Message-ID: <32835.r84522925@nixpkgs.nixlore.dev>
-In-Reply-To: <32835@nixpkgs.nixlore.dev>
-References: <32835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqldeveloper: 17.3.0.271.2323 -> 17.3.1.279.0537
+Date: Tue, 19 Dec 2017 17:12:00 +0000
+Message-ID: <32838.r84522994@nixpkgs.nixlore.dev>
+In-Reply-To: <32838@nixpkgs.nixlore.dev>
+References: <32838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32835#pullrequestreview-84522925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32838#pullrequestreview-84522994
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 Failure for system: aarch64-linux
 
 ```
-building '/nix/store/qhyjxhr6x73lbqj5cyl50lr5zpqb8d4s-qmidinet-0.5.0.tar.gz.drv'...
+error: Package ‘sqldeveloper-17.3.1.279.0537’ in /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/development/tools/database/sqldeveloper/default.nix:57 has an unfree license (‘unfree’), refusing to evaluate.
 
-trying http://downloads.sourceforge.net/qmidinet/qmidinet-0.5.0.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0   384    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0   367    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100  101k  100  101k    0     0   101k      0  0:00:01  0:00:01 --:--:--  178k
-cannot build derivation '/nix/store/1lq4rnp3c305a9hbjrjdf5l1qxwiaxr8-qmidinet-0.5.0.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/1lq4rnp3c305a9hbjrjdf5l1qxwiaxr8-qmidinet-0.5.0.drv' failed
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
