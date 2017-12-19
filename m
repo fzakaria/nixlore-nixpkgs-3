@@ -1,27 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Add me, @Ericson2314, to a few things please
-Date: Tue, 19 Dec 2017 00:04:57 +0000
-Message-ID: <32827.rc157634412@nixpkgs.nixlore.dev>
-In-Reply-To: <32827.patch.cada00bc4982@nixpkgs.nixlore.dev>
-References: <32827@nixpkgs.nixlore.dev> <32827.patch.cada00bc4982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.Nikola: 7.8.9 -> 7.8.10 [backport]
+Date: Tue, 19 Dec 2017 00:06:12 +0000
+Message-ID: <32828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32827#discussion_r157634412
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32828
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -10,18 +10,19 @@
-> [...]
-> -/pkgs/top-level/stage.nix   @nbp
-> +/default.nix                          @nbp
-> +/pkgs/top-level/default.nix           @nbp @Ericson2314
-> +/pkgs/top-level/impure.nix            @nbp @Ericson2314
-> +/pkgs/top-level/stage.nix             @nbp @Ericson2314
-> +/pkgs/stdenv                          @edolstra
-> +/pkgs/build-support/cc-wrapper        @edolstra @Ericson2314
-> +/pkgs/build-support/bintools-wrapper  @edolstra @Ericson2314
+###### Motivation for this change
+Backport requested in #32797.
 
-The PR of mine making this was just merged, and `binutils-wrapper` just as important as `cc-wrapper` (from which it was factored out of) and so everyone owning `cc-wrapper` should own it too.
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32828
+base-commit: 010887e1bbe2651f77f244567d40d601a2709c13
