@@ -1,48 +1,28 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen: 0.31.1 -> 0.32.1
-Date: Tue, 19 Dec 2017 20:07:58 +0000
-Message-ID: <32859.patch.0d85bddd06f5@nixpkgs.nixlore.dev>
-In-Reply-To: <32859@nixpkgs.nixlore.dev>
-References: <32859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 2.2.1 -> 2.2.3
+Date: Tue, 19 Dec 2017 20:08:08 +0000
+Message-ID: <32801.r84575370@nixpkgs.nixlore.dev>
+In-Reply-To: <32801@nixpkgs.nixlore.dev>
+References: <32801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32859/commits/0d85bddd06f5921ccdf9684623bf71a5b501ee89
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32801#pullrequestreview-84575370
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/bindgen/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Failure for system: x86_64-linux
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index d304560515c4..73e64c83696d 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -4,13 +4,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "rust-bindgen-${version}";
--  version = "0.31.1";
-+  version = "0.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang-nursery";
-     repo = "rust-bindgen";
--    rev = "v${version}";
--    sha256 = "0b0nr42vvxzrykzn11mwk1h9cqn87fh8423wwrs3h8vpk5jqg55i";
-+    rev = version;
-+    sha256 = "15m1y468c7ixzxwx29wazag0i19a3bmzjp53np6b62sf9wfzbsfa";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
-     wrapProgram $out/bin/bindgen --set LIBCLANG_PATH "${llvmPackages.clang-unwrapped}/lib"
-   '';
- 
--  cargoSha256 = "1pjyancb5w9rrxirwx8ghhjbnfcc2r0ha5bfnmlfamj8aaaqdc5w";
-+  cargoSha256 = "01h0y5phdv3ab8mk2yxw8lgg9783pjjnjl4087iddqhqanlv600d";
- 
-   doCheck = false; # A test fails because it can't find standard headers in NixOS
- 
+```
+checking for references to /tmp/nix-build-libvdpau-1.1.1.drv-0 in /nix/store/nbznv2wgpb3cww4bfn9r71414s5j4wn6-libvdpau-1.1.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/0nzgrdkfmvlq7pl5bjzr2qhyl8lm4y83-libvdpau-1.1.1-dev
+stripping (with flags -S) in /nix/store/0nzgrdkfmvlq7pl5bjzr2qhyl8lm4y83-libvdpau-1.1.1-dev/lib 
+patching script interpreter paths in /nix/store/0nzgrdkfmvlq7pl5bjzr2qhyl8lm4y83-libvdpau-1.1.1-dev
+checking for references to /tmp/nix-build-libvdpau-1.1.1.drv-0 in /nix/store/0nzgrdkfmvlq7pl5bjzr2qhyl8lm4y83-libvdpau-1.1.1-dev...
+cannot build derivation ‘/nix/store/kf14qdwjykzlpzh177j4jfxgkak2l0iy-mesa-noglu-17.2.7.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/yv3ffhwcskgjpfnlqbw1aravd6c889q1-cairo-1.14.10.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/swkx3gkysf1x9cl4yph8mm2iwl85gni5-poppler-glib-0.56.0.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/skyjsw8ax4fc1kgx04qss9rgyrikwi95-gdal-2.2.3.drv’: 2 dependencies couldn't be built
+error: build of ‘/nix/store/skyjsw8ax4fc1kgx04qss9rgyrikwi95-gdal-2.2.3.drv’ failed
+```
