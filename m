@@ -1,39 +1,67 @@
-From: "berce" <berce@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Orca: init 3.26.0
-Date: Tue, 19 Dec 2017 21:44:53 +0000
-Message-ID: <32866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] brltty: build python bindings
+Date: Tue, 19 Dec 2017 21:44:54 +0000
+Message-ID: <32866.patch.f8a500f722ba@nixpkgs.nixlore.dev>
+In-Reply-To: <32866@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866/commits/f8a500f722baf0fe9ef66f0b2f3d796cbbf5d51e
 X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Also visually impaired people should be able to enjoy the magic of nix.
-Orca is part of Gnome.
-
-It builds, some parts run.
-~~The main issue is with `gst-python` now. I 'd like some help to fix this.~~
-
-Braille won't be supported until `brlapi` ~~and `liblouis`~~ becomes available.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/brltty/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32866
-base-commit: 73050d3b207a697b30c0c2d38fb0a0ae1b54b28e
+diff --git a/pkgs/tools/misc/brltty/default.nix b/pkgs/tools/misc/brltty/default.nix
+index ea1ac6d116b1..8dbcd08fba6e 100644
+--- a/pkgs/tools/misc/brltty/default.nix
++++ b/pkgs/tools/misc/brltty/default.nix
+@@ -1,35 +1,37 @@
+-{ stdenv, fetchurl, pkgconfig, alsaSupport, alsaLib ? null, bluez, systemdSupport, systemd ? null }:
++{ stdenv, fetchurl, pkgconfig, python3, alsaSupport, alsaLib ? null, bluez, systemdSupport, systemd ? null }:
+ 
+ assert alsaSupport -> alsaLib != null;
+ assert systemdSupport -> systemd != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "brltty-5.5";
+-  
++
+   src = fetchurl {
+     url = "http://brltty.com/archive/${name}.tar.gz";
+     sha256 = "0slrqanwj9cm7ql0rpb296xq676zrc1sjyr13lh5lygp4b8qfpci";
+   };
+-  
+-  nativeBuildInputs = [ pkgconfig ];
++
++  nativeBuildInputs = [ pkgconfig python3.pkgs.cython ];
+   buildInputs = [ bluez ]
+     ++ stdenv.lib.optional alsaSupport alsaLib
+     ++ stdenv.lib.optional systemdSupport systemd;
+-  
++
+   meta = {
+     description = "Access software for a blind person using a braille display";
+     longDescription = ''
+       BRLTTY is a background process (daemon) which provides access to the Linux/Unix
+       console (when in text mode) for a blind person using a refreshable braille display.
+       It drives the braille display, and provides complete screen review functionality.
+-      Some speech capability has also been incorporated. 
++      Some speech capability has also been incorporated.
+     '';
+     homepage = http://www.brltty.com/;
+     license = stdenv.lib.licenses.gpl2;
+     maintainers = [ stdenv.lib.maintainers.bramd ];
+     platforms = stdenv.lib.platforms.all;
+   };
+-  
++
++  makeFlags = [ "PYTHON_PREFIX=$(out)" ];
++
+   preConfigurePhases = [ "preConfigure" ];
+ 
+   preConfigure = ''
