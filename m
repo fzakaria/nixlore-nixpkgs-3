@@ -1,43 +1,52 @@
-From: "Tristan Carel" <tristan.carel@epfl.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] boost: `enableNumpy` argument can be overriden in 1.65 and 1.66 recipes
-Date: Tue, 19 Dec 2017 07:03:15 +0000
-Message-ID: <32832.patch.501350e03c93@nixpkgs.nixlore.dev>
-In-Reply-To: <32832@nixpkgs.nixlore.dev>
-References: <32832@nixpkgs.nixlore.dev>
+Subject: Re: Migrate away from outdated vala versions
+Date: Tue, 19 Dec 2017 07:15:02 +0000
+Message-ID: <32800.c352659428@nixpkgs.nixlore.dev>
+In-Reply-To: <32800@nixpkgs.nixlore.dev>
+References: <32800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32832/commits/501350e03c93fe0ce892ad61d6330851682a491b
-X-GitHub-Login: tristan0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32800#issuecomment-352659428
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/boost/1.65.nix | 2 +-
- pkgs/development/libraries/boost/1.66.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+I have opened a [pull request](https://github.com/NixOS/nixpkgs/pull/32833) fixing this.
 
-diff --git a/pkgs/development/libraries/boost/1.65.nix b/pkgs/development/libraries/boost/1.65.nix
-index 56b136cd99b4..427ef072ffea 100644
---- a/pkgs/development/libraries/boost/1.65.nix
-+++ b/pkgs/development/libraries/boost/1.65.nix
-@@ -9,6 +9,6 @@ callPackage ./generic.nix (args // rec {
-     sha256 = "9807a5d16566c57fd74fb522764e0b134a8bbe6b6e8967b83afefd30dcd3be81";
-   };
- 
--  enableNumpy = true;
-+  enableNumpy = args.enableNumpy or true;
- 
- })
-diff --git a/pkgs/development/libraries/boost/1.66.nix b/pkgs/development/libraries/boost/1.66.nix
-index 5a4dbbe00524..a89ae84db38b 100644
---- a/pkgs/development/libraries/boost/1.66.nix
-+++ b/pkgs/development/libraries/boost/1.66.nix
-@@ -9,6 +9,6 @@ callPackage ./generic.nix (args // rec {
-     sha256 = "5721818253e6a0989583192f96782c4a98eb6204965316df9f5ad75819225ca9";
-   };
- 
--  enableNumpy = true;
-+  enableNumpy = args.enableNumpy or true;
- 
- })
+- `vala_0_23`:
+    - [x] `ccnet`
+    - [ ] `finalterm` also builds with 0.26, unmaintained there is also a fork but it does not [build](https://github.com/jtojnar/nixpkgs/tree/finalterm)
+    - [x] `giv`
+    - [x] `gmpc`
+    - [x] `libappindicator`
+    - [x] `libindicate`
+    - [x] `libosinfo`
+    - [ ] `libunity` also builds with 0.26, hideously outdated
+    - [ ] `midori` also builds with 0.34
+    - [x] `seafile-shared`
+    - [ ] `synapse` also builds with 0.34
+- `vala_0_26`:
+    - [ ] `vanubi` also builds with 0.28
+- `vala_0_28`:
+    - [x] `shotwell`
+    - [x] `valum`
+- `vala_0_34`:
+    - [x] `deepin-terminal`
+    - [x] `gencfsm`
+    - [x] `libskk`
+
+So now we have
+
+* `vala_0_26`:
+    * `finalterm`
+    * `libunity`
+* `vala_0_28`:
+    * `vanubi`
+* `vala_0_34`:
+    * `midori`
+    * `synapse`
+
+allowing us to drop `vala_0_23`.
+
+If we want to get rid of more, we can move all of them to `vala_0_26`.
