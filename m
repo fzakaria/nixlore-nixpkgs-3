@@ -1,31 +1,30 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/38] pandoc: fix build of statically-linked top-level variant
-Date: Tue, 19 Dec 2017 16:29:39 +0000
-Message-ID: <32854.patch.6f4c7aad380c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/38] haskell-nix-derivation: jailbreak to fix build with QuickCheck 2.10+
+Date: Tue, 19 Dec 2017 16:29:40 +0000
+Message-ID: <32854.patch.04bd949738f0@nixpkgs.nixlore.dev>
 In-Reply-To: <32854@nixpkgs.nixlore.dev>
 References: <32854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32854/commits/6f4c7aad380c5440b3d471015de712b79c4bcc2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32854/commits/04bd949738f013c80b59ed3a76864135d762dd18
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7d62951bf68..fd892285bb54 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3870,7 +3870,7 @@ with pkgs;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c459c0d9484a..904cf3abaa4f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -983,6 +983,7 @@ self: super: {
+   blaze-html = doJailbreak super.blaze-html;
+   attoparsec = dontCheck super.attoparsec;      # 1 out of 67 tests fails
+   int-cast = doJailbreak super.int-cast;
++  nix-derivation = doJailbreak super.nix-derivation;
  
-   pandoc = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskellPackages.pandoc) (drv: {
-     configureFlags = drv.configureFlags or [] ++ ["-fembed_data_files"];
--    buildTools = drv.buildTools or [] ++ [haskellPackages.hsb2hs];
-+    buildTools = drv.buildTools or [] ++ [haskellPackages.file-embed];
-   });
- 
-   pamtester = callPackage ../tools/security/pamtester { };
+   # Needs tasty-quickcheck ==0.8.*, which we don't have.
+   cryptohash-sha256 = doJailbreak super.cryptohash-sha256;
