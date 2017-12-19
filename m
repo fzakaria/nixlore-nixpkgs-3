@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Sat, 16 Dec 2017 09:14:29 +0000
-Message-ID: <22014.c352171514@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pam: Support Google Authenticator for OTPs
+Date: Tue, 19 Dec 2017 03:01:54 +0000
+Message-ID: <21930.c352625897@nixpkgs.nixlore.dev>
+In-Reply-To: <21930@nixpkgs.nixlore.dev>
+References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-352171514
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930#issuecomment-352625897
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have had no luck with audio as well.
-
-The main problem I am having is hard crashing on u-boot initializing the OS. I have had this with multiple re-images of a few revisions of dezgeg's aarch64 image, I am not sure how to troubleshoot this really.
-
-Seems like a memory issue possibly & occasionally the tty seems to crash to the U-boot init text, but the Alt-Fn shortcuts allow switching back to a functioning tty.
+@Baughn thanks for updating this PR! FYI, I do intend to review this but probably won't have a chance until after the holidays (so sometime in January).
