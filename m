@@ -1,17 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dolphinEmuMaster: Enable Darwin building
-Date: Mon, 18 Dec 2017 23:45:22 +0000
-Message-ID: <31546.c352593950@nixpkgs.nixlore.dev>
-In-Reply-To: <31546@nixpkgs.nixlore.dev>
-References: <31546@nixpkgs.nixlore.dev>
+Subject: Re: singularity: update to 2.4
+Date: Tue, 19 Dec 2017 18:37:25 +0000
+Message-ID: <31343.c352847771@nixpkgs.nixlore.dev>
+In-Reply-To: <31343@nixpkgs.nixlore.dev>
+References: <31343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31546#issuecomment-352593950
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31343#issuecomment-352847771
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Rebased onto master
-- Bumped to 2017-12-18
-- use overrideAttrs instead of overrideDerivation, moving wxGTK31 out of all-packages
+Any progress on this?
