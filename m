@@ -1,31 +1,64 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibm-plex: init at 0.5.3
-Date: Tue, 19 Dec 2017 20:23:32 +0000
-Message-ID: <32861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibm-plex: init at 0.5.3
+Date: Tue, 19 Dec 2017 20:23:33 +0000
+Message-ID: <32861.patch.af1327a88136@nixpkgs.nixlore.dev>
+In-Reply-To: <32861@nixpkgs.nixlore.dev>
+References: <32861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32861/commits/af1327a8813669e0dee9889a2748c2dcfbb0ae52
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [IBM Plex](https://ibm.github.io/type/), IBM’s new corporate type family. IBM Plex is open source.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32861
-base-commit: 62a974bbbf4da9d9d6dd1838b80a2be78c45d5ed
+ pkgs/data/fonts/ibm-plex/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/data/fonts/ibm-plex/default.nix
+
+diff --git a/pkgs/data/fonts/ibm-plex/default.nix b/pkgs/data/fonts/ibm-plex/default.nix
+new file mode 100644
+index 000000000000..573cb432085e
+--- /dev/null
++++ b/pkgs/data/fonts/ibm-plex/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitHub }:
++
++let version = "0.5.3";
++in fetchFromGitHub rec {
++  name = "ibm-plex-${version}";
++
++  owner = "IBM";
++  repo = "type";
++  rev = "v${version}";
++  sha256 = "1im7sid3qsk4wnm0yhq9h7i50bz46jksqxv60svdfnsrwq0krd1h";
++
++  postFetch = ''
++    tar --strip-components=1 -xzvf $downloadedFile
++    mkdir -p $out/share/fonts/opentype
++    cp fonts/*/desktop/mac/*.otf $out/share/fonts/opentype/
++  '';
++
++  meta = with lib; {
++    description = "IBM Plex Typeface";
++    homepage = https://ibm.github.io/type/;
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cea7a7478add..6aadcc70673f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13558,6 +13558,8 @@ with pkgs;
+ 
+   hanazono = callPackage ../data/fonts/hanazono { };
+ 
++  ibm-plex = callPackage ../data/fonts/ibm-plex { };
++
+   inconsolata = callPackage ../data/fonts/inconsolata {};
+   inconsolata-lgc = callPackage ../data/fonts/inconsolata/lgc.nix {};
+ 
