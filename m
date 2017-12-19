@@ -1,23 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_compose: 1.15.0 -> 1.18.0
-Date: Tue, 19 Dec 2017 13:18:03 +0000
-Message-ID: <32843.rc157750814@nixpkgs.nixlore.dev>
-In-Reply-To: <32843.patch.b34c6356dad9@nixpkgs.nixlore.dev>
-References: <32843@nixpkgs.nixlore.dev> <32843.patch.b34c6356dad9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutar: 1.29 -> 1.30
+Date: Tue, 19 Dec 2017 13:20:39 +0000
+Message-ID: <32824.c352746626@nixpkgs.nixlore.dev>
+In-Reply-To: <32824@nixpkgs.nixlore.dev>
+References: <32824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32843#discussion_r157750814
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32824#issuecomment-352746626
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -18377,11 +18377,11 @@ in {
->    };
->  
->    texttable = self.buildPythonPackage rec {
-
-We are moving Python expressions out of `pkgs/top-level/python-packages.nix` into `pkgs/development/python-modules/<module>/default.nix`.
-
-Please move the expression there, and call it from `pkgs/top-level/python-packages.nix` using `callPackage ../development/python-modules/<package> { };`.
+@edolstra understandable. My sense is that it's mostly bugfix, with the only new feature being a `--warnings` command-line option. My motivation for putting it here is that if we're going to put out a Nix 1.12 pointing at a 17.09 stable on Darwin, I'd like it to include a gnutar that can produce cross-platform deterministic tarballs, and this is the first version to include that fix. It also natively includes a CVE patch that we were applying manually and a couple of other fixes, but indeed it does seem to have one new feature. If you still think it's a bad idea, I won't put up a fight.
