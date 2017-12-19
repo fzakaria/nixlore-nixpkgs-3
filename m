@@ -1,19 +1,26 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Notifications not shown by default when using XFCE4
-Date: Tue, 19 Dec 2017 12:08:21 +0000
-Message-ID: <21266.c352731301@nixpkgs.nixlore.dev>
-In-Reply-To: <21266@nixpkgs.nixlore.dev>
-References: <21266@nixpkgs.nixlore.dev>
+Subject: Re: No cursor themes in Xfce
+Date: Tue, 19 Dec 2017 12:15:40 +0000
+Message-ID: <21442.c352732784@nixpkgs.nixlore.dev>
+In-Reply-To: <21442@nixpkgs.nixlore.dev>
+References: <21442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21266#issuecomment-352731301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21442#issuecomment-352732784
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have been fixed:
+This has been fixed in 8a039ff219a9d7630679803c1cbf82c82741b801.
 
-```
-nix-shell -p libnotify --run 'notify-send It works!'
-```
+I can't reproduce the issue (tried `nix-env -iA nixos.vanilla-dmz`):
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.5, NixOS, 18.03.git.ab1d2a5 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"overlay, nixos-18.03pre122666.afe9649210c"`
+ - channels(chronos): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
