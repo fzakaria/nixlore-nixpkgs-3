@@ -1,66 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] libunity: remove
-Date: Tue, 19 Dec 2017 07:17:00 +0000
-Message-ID: <32833.patch.c52e085d40f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] finalterm: use more recent vala
+Date: Tue, 19 Dec 2017 07:17:01 +0000
+Message-ID: <32833.patch.438d4255a834@nixpkgs.nixlore.dev>
 In-Reply-To: <32833@nixpkgs.nixlore.dev>
 References: <32833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833/commits/c52e085d40f30655fbf780aebc120b483d50e1be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32833/commits/438d4255a834cba347cf68f69a0a575c2e4c25f8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libunity/default.nix            | 27 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/development/libraries/libunity/default.nix
+ pkgs/applications/misc/finalterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libunity/default.nix b/pkgs/development/libraries/libunity/default.nix
-deleted file mode 100644
-index 17c5eb7823a6..000000000000
---- a/pkgs/development/libraries/libunity/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ stdenv, fetchurl, vala_0_26, python, intltool, pkgconfig
--, glib, libgee_0_6, gtk3, dee, libdbusmenu-glib
--}:
--
--stdenv.mkDerivation rec {
--  name = "libunity-${version}";
--  version = "6.12.0";
--
--  src = fetchurl {
--    url = "https://launchpad.net/libunity/6.0/${version}/+download/${name}.tar.gz";
--    sha256 = "1nadapl3390x98q1wv2yarh60hzi7ck0d1s8zz9xsiq3zz6msbjd";
--  };
--
--  buildInputs = [ glib libgee_0_6 gtk3 ];
--  propagatedBuildInputs = [ dee libdbusmenu-glib ];
--  nativeBuildInputs = [ vala_0_26 python intltool pkgconfig ];
--
--  enableParallelBuilding = true;
--
--  meta = with stdenv.lib; {
--    description = "A library for instrumenting- and integrating with all aspects of the Unity shell";
--    homepage = https://launchpad.net/libunity;
--    license = licenses.lgpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ abbradar ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e62951223b09..20e7927299b7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9793,8 +9793,6 @@ with pkgs;
+diff --git a/pkgs/applications/misc/finalterm/default.nix b/pkgs/applications/misc/finalterm/default.nix
+index add46f8871d5..ee16ba24ed46 100644
+--- a/pkgs/applications/misc/finalterm/default.nix
++++ b/pkgs/applications/misc/finalterm/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, makeWrapper
+-, pkgconfig, cmake, libxml2, vala_0_23, intltool, libmx, gnome3, gtk3, gtk_doc
++, pkgconfig, cmake, libxml2, vala_0_26, intltool, libmx, gnome3, gtk3, gtk_doc
+ , keybinder3, clutter_gtk, libnotify
+ , libxkbcommon, xorg, udev
+ , bashInteractive
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
  
-   libui = callPackage ../development/libraries/libui { };
- 
--  libunity = callPackage ../development/libraries/libunity { };
--
-   libunistring = callPackage ../development/libraries/libunistring { };
- 
-   libupnp = callPackage ../development/libraries/pupnp { };
+   nativeBuildInputs = [ pkgconfig cmake intltool makeWrapper ];
+   buildInputs = [
+-    vala_0_23 gtk3 gnome3.gnome_common gnome3.libgee
++    vala_0_26 gtk3 gnome3.gnome_common gnome3.libgee
+     gtk_doc clutter_gtk libmx keybinder3 libxml2 libnotify
+     xorg.libpthreadstubs xorg.libXdmcp xorg.libxshmfence
+     libxkbcommon
