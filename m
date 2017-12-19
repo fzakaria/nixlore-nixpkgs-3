@@ -1,37 +1,18 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: locale support in nix-shell --pure
-Date: Tue, 19 Dec 2017 15:05:26 +0000
-Message-ID: <32848@nixpkgs.nixlore.dev>
+Subject: Re: solvespace release-17.09
+Date: Tue, 19 Dec 2017 15:32:07 +0000
+Message-ID: <32819.c352793275@nixpkgs.nixlore.dev>
+In-Reply-To: <32819@nixpkgs.nixlore.dev>
+References: <32819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32848
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32819#issuecomment-352793275
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-In nix-shell --pure using:
+Works fine for me both on 0bb77b83e66b852c699db2522e6116c03450552d (nixos-17.09-small) and nixos-17.09 (af7e47921c4), both on Openbox and IceWM, using the config you [provided](https://github.com/NixOS/nixpkgs/pull/32651#issuecomment-352218885).
 
-`LC_NUMERIC=en_US printf "%s %'.f\n" "10" "20"` gives a warning 
-` warning: setlocale: LC_NUMERIC: cannot change locale (en_US): No such file or directory`
-
-Is there any mechanism to use locales on NixOS, other systems with Nix installed (Macs/Debian/Ubuntu/Windows?) in nix-shell?
-
-locale is part of `glibc`. Is glibc working on a modern Mac?
-
-If `locale-gen` is present, then it should be possible to properly configure the locales from within the nix-shell environment.
-
-Related issue: https://github.com/NixOS/nixpkgs/issues/21820
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32848
+![screenshot from 2017-12-19 16-19-12](https://user-images.githubusercontent.com/705123/34163929-6a12f7b2-e4d8-11e7-9561-322611b97def.png)
+![screenshot from 2017-12-19 16-24-33](https://user-images.githubusercontent.com/705123/34164242-514662ea-e4d9-11e7-900f-4b252982d011.png)
