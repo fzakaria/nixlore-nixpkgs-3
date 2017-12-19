@@ -1,41 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] qsynth: 0.4.4 -> 0.5.0
-Date: Tue, 19 Dec 2017 08:33:41 +0000
-Message-ID: <32836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qsynth: 0.4.4 -> 0.5.0
+Date: Tue, 19 Dec 2017 08:33:42 +0000
+Message-ID: <32836.patch.33f27cdd7aa7@nixpkgs.nixlore.dev>
+In-Reply-To: <32836@nixpkgs.nixlore.dev>
+References: <32836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32836/commits/33f27cdd7aa781c4c2c13689d2eaff9534e1ac73
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When I do ``nix-env -f $NIXPKGS -iA qsynth`` I get:
-``CMake Error: File /tmp/nix-build-qsynth-0.5.0.drv-0/qsynth-0.5.0/src/qsynth.desktop.in does not exist.``.
-
-When I run:
-```nix-shell $NIXPKGS -A qsynth
-unpackPhase
-cd $dir
-configurePhase
-```
-it runs OK
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/qsynth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32836
-base-commit: 982cd565cca6b31915442396505d6208ebe9ff81
+diff --git a/pkgs/applications/audio/qsynth/default.nix b/pkgs/applications/audio/qsynth/default.nix
+index 3435e3ed1630..902ab337ac84 100644
+--- a/pkgs/applications/audio/qsynth/default.nix
++++ b/pkgs/applications/audio/qsynth/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation  rec {
+   name = "qsynth-${version}";
+-  version = "0.4.4";
++  version = "0.5.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qsynth/${name}.tar.gz";
+-    sha256 = "0qhfnikx3xcllkvs60kj6vcf2rwwzh31y41qkk6kwfhzgd219y8f";
++    sha256 = "1sr6vrz8z9r99j9xcix86lgcqldragb2ajmq1bnhr58d99sda584";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
