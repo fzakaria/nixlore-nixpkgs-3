@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gparted: 0.29.0 -> 0.30.0
-Date: Tue, 19 Dec 2017 12:27:09 +0000
-Message-ID: <32841.r84431200@nixpkgs.nixlore.dev>
-In-Reply-To: <32841@nixpkgs.nixlore.dev>
-References: <32841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker_compose: add darwin to platforms
+Date: Tue, 19 Dec 2017 12:40:29 +0000
+Message-ID: <32842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32841#pullrequestreview-84431200
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32842
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+###### Motivation for this change
+docker_compose should be available on darwin
 
-```
-trying http://kent.dl.sourceforge.net/sourceforge/gparted/gparted-0.30.0.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
+###### Things done
 
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0   308    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (56) Recv failure: Connection reset by peer
-error: cannot download gparted-0.30.0.tar.gz from any mirror
-builder for ‘/nix/store/53wfsak292flaggsz8mnarbdp5fbx5cz-gparted-0.30.0.tar.gz.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/xv6x609bsbdzg2f46lzpf5cpvciv6g4s-gparted-0.30.0.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/xv6x609bsbdzg2f46lzpf5cpvciv6g4s-gparted-0.30.0.drv’ failed
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32842
+base-commit: 62a974bbbf4da9d9d6dd1838b80a2be78c45d5ed
