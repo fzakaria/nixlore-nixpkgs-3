@@ -1,51 +1,32 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell: Different versions of text from transitive package from Turtle vs direct use
-Date: Tue, 19 Dec 2017 09:52:52 +0000
-Message-ID: <32837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sqldeveloper: 17.3.0.271.2323 -> 17.3.1.279.0537
+Date: Tue, 19 Dec 2017 10:01:06 +0000
+Message-ID: <32838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32837
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32838
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+This bumps sqldeveloper to the current version available on the website.
 
-When using the `turtle` library together with `text`, it seems like there is a problem.  It seems like both are version 1.2.2.2 but they have different hashes.
+###### Things done
 
-This is the error message from `ghci`:
-```
-<interactive>:1:20: error:                                                                                                                                                                                         
-    • Couldn't match expected type ‘Data.Text.Internal.Text’                                                                                                                                                       
-                  with actual type ‘Turtle.Format.Format                                                                                                                                                           
-                                      text-1.2.2.2@text-1.2.2.2-1cn50juu89QSL9QkUVcRY:Data.Text.Internal.Text                                                                                                      
-                                      r0                                                                                                                                                                           
-                                    -> r0’                                                                                                                                                                         
-    • Probable cause: ‘Turtle.Format.format’ is applied to too few arguments                                                                                                                                       
-      In the second argument of ‘($)’, namely ‘Turtle.Format.format’                                                                                                                                               
-      In the expression:                                                                                                                                                                                           
-        text-1.2.2.2@text-1.2.2.2-KC7dWoG09dA1F6jKj5GSqh:Data.Text.Show.unpack                                                                                                                                     
-        $ Turtle.Format.format                                                                                                                                                                                     
-      In an equation for ‘it’:                                                                                                                                                                                     
-          it                                                                                                                                                                                                       
-            = text-1.2.2.2@text-1.2.2.2-KC7dWoG09dA1F6jKj5GSqh:Data.Text.Show.unpack                                                                                                                               
-              $ Turtle.Format.format
-```
-### Steps to reproduce
-```
-echo "Data.Text.unpack $ Turtle.format \"foo\"" | nix-shell --pure -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz -p 'ghc.withPackages (p: with p; [ text turtle ])' --command "ghci -XOverloadedStrings"
-```
-## Technical details
-```
- - system: `"x86_64-linux"`                                                                                                                                                                                        
- - host os: `Linux 4.9.66, NixOS, 18.03pre122666.afe9649210c (Impala)`                                                                                                                                             
- - multi-user?: `yes`                                                                                                                                                                                              
- - sandbox: `no`                                                                                                                                                                                                   
- - version: `nix-env (Nix) 1.11.16`                                                                                                                                                                                
- - channels(root): `"nixos-18.03pre122666.afe9649210c"`                                                                                                                                                            
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32837
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32838
+base-commit: 4a2340ff6bd0474d9a3e933f28b8568c59019b82
