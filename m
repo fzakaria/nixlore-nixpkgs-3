@@ -1,18 +1,32 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ariutta" <ariutta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chrootenv: replace environment variable whitelist with a blacklist
-Date: Wed, 20 Dec 2017 01:42:12 +0000
-Message-ID: <32878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add macOS support for KeePassXC package
+Date: Wed, 20 Dec 2017 01:47:52 +0000
+Message-ID: <32879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32878
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32879
+X-GitHub-Login: ariutta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/31182#issuecomment-341882191
+###### Motivation for this change
+Make the KeePassXC package work on macOS in addition to Linux
 
-What's left to figure out is which environment variables should be blacklisted.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32878
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32879
+base-commit: ca88a5ff9ce51a39c086532c763d8c6438296dfa
