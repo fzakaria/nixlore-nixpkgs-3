@@ -1,37 +1,27 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snpeff: 4.3p -> 4.3t
-Date: Wed, 20 Dec 2017 23:40:46 +0000
-Message-ID: <32913.patch.a49c91f6552c@nixpkgs.nixlore.dev>
-In-Reply-To: <32913@nixpkgs.nixlore.dev>
-References: <32913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
+Date: Wed, 20 Dec 2017 23:41:57 +0000
+Message-ID: <32899.rc158164846@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158152357@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158152357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32913/commits/a49c91f6552cea19d16505e0a591742540c193b2
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158164846
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/snpeff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -20,56 +21,112 @@
+> [...]
+> +  char **filtered_envp = malloc(sizeof(*envp));
+> +  size_t n = 0;
+> +
+> +  while (*envp != NULL) {
+> +    bool blacklisted = false;
+> +
+> +    for (size_t i = 0; i < LEN(env_blacklist); i++) {
+> +      if (!strncmp(*envp, env_blacklist[i], strlen(env_blacklist[i]))) {
 
-diff --git a/pkgs/applications/science/biology/snpeff/default.nix b/pkgs/applications/science/biology/snpeff/default.nix
-index 844374fceb95..e1add2e14837 100644
---- a/pkgs/applications/science/biology/snpeff/default.nix
-+++ b/pkgs/applications/science/biology/snpeff/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "snpeff-${version}";
--  version = "4.3p";
-+  version = "4.3t";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/snpeff/snpEff_v4_3p_core.zip";
--    sha256 = "1xb3k0yxd634znw2q083ligm2ww4p6v64041r9sdy3930lhjvxb1";
-+    url = "mirror://sourceforge/project/snpeff/snpEff_v4_3t_core.zip";
-+    sha256 = "0i12mv93bfv8xjwc3rs2x73d6hkvi7kgbbbx3ry984l3ly4p6nnm";
-   };
- 
-   buildInputs = [ unzip jre makeWrapper ];
+Sorry, that comment was a brain fart. But consider the case where `env_blacklist` contains `FOO` and `*envp` is `FOOBAR`.
