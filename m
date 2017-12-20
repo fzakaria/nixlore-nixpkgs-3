@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termite: v12 -> v13
-Date: Wed, 20 Dec 2017 01:58:02 +0000
-Message-ID: <32860.r84645691@nixpkgs.nixlore.dev>
-In-Reply-To: <32860@nixpkgs.nixlore.dev>
-References: <32860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Wed, 20 Dec 2017 02:08:20 +0000
+Message-ID: <32866.c352943953@nixpkgs.nixlore.dev>
+In-Reply-To: <32866@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32860#pullrequestreview-84645691
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-352943953
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> Remark: I reverted from the last unstable release to the last stable release. The sha256 for fetchFromGithub did not need to change. Is that expected?
 
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/mywyzgcqzcy1w5k3fkhlgqbvyf998566-termite-13
-shrinking /nix/store/mywyzgcqzcy1w5k3fkhlgqbvyf998566-termite-13/bin/.termite-wrapped
-gzipping man pages under /nix/store/mywyzgcqzcy1w5k3fkhlgqbvyf998566-termite-13/share/man/
-stripping (with flags -S) in /nix/store/mywyzgcqzcy1w5k3fkhlgqbvyf998566-termite-13/bin 
-patching script interpreter paths in /nix/store/mywyzgcqzcy1w5k3fkhlgqbvyf998566-termite-13
-checking for references to /tmp/nix-build-termite-13.drv-0 in /nix/store/mywyzgcqzcy1w5k3fkhlgqbvyf998566-termite-13...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xp54vgasv7c8qz252bh6p1shh1xxzvm7-termite-13-terminfo
-patching script interpreter paths in /nix/store/xp54vgasv7c8qz252bh6p1shh1xxzvm7-termite-13-terminfo
-checking for references to /tmp/nix-build-termite-13.drv-0 in /nix/store/xp54vgasv7c8qz252bh6p1shh1xxzvm7-termite-13-terminfo...
-/nix/store/mywyzgcqzcy1w5k3fkhlgqbvyf998566-termite-13
-```
+If you already have something with a certain hash in your nix store, the URL will not get downloaded. You can try using `update-source-version orca 3.26.0` or just change a single letter in the hash and try to rebuild.
