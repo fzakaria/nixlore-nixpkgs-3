@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tristan0x" <tristan0x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnftnl: 1.0.7 -> 1.0.8
-Date: Wed, 20 Dec 2017 11:50:02 +0000
-Message-ID: <32884.r84739135@nixpkgs.nixlore.dev>
-In-Reply-To: <32884@nixpkgs.nixlore.dev>
-References: <32884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost166: init at 1.66.0
+Date: Wed, 20 Dec 2017 12:17:46 +0000
+Message-ID: <32832.c353048522@nixpkgs.nixlore.dev>
+In-Reply-To: <32832@nixpkgs.nixlore.dev>
+References: <32832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32884#pullrequestreview-84739135
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32832#issuecomment-353048522
+X-GitHub-Login: tristan0x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
-
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7
-shrinking /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7/sbin/nft
-gzipping man pages under /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7/share/man/
-stripping (with flags -S) in /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7/sbin
-patching script interpreter paths in /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7
-checking for references to /build in /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7...
-moving /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7/sbin/* to /nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7/bin
-/nix/store/bn2283r7vz29wwnfc80yxbzlf9k14cvi-libnftnl-1.0.8
-/nix/store/2r031fdivwhl0d8pvcli7n52wh7ngi8i-nftables-0.7
-```
+@globin I have changed the base branch and rebased as you requested.
