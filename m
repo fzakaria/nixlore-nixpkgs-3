@@ -1,33 +1,32 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tarsnap service: correct doc for printStats
-Date: Wed, 20 Dec 2017 00:36:36 +0000
-Message-ID: <32873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tarsnap: update doc for printStats
+Date: Wed, 20 Dec 2017 00:36:37 +0000
+Message-ID: <32873.patch.26a59f70a27d@nixpkgs.nixlore.dev>
+In-Reply-To: <32873@nixpkgs.nixlore.dev>
+References: <32873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32873/commits/26a59f70a27dc77ddba9fe4d4119e6fc3fd4c69a
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Was unable to use the documentation to achieve the declared result
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+after the change made in 15567e6d8e338f339e4fafada1362bdaa9612cb3
 ---
+ nixos/modules/services/backup/tarsnap.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32873
-base-commit: 6e2df0aed83f79ff600f39060a32df6e2069837c
+diff --git a/nixos/modules/services/backup/tarsnap.nix b/nixos/modules/services/backup/tarsnap.nix
+index 7c9dedb67ad2..59e9d122fb50 100644
+--- a/nixos/modules/services/backup/tarsnap.nix
++++ b/nixos/modules/services/backup/tarsnap.nix
+@@ -115,7 +115,7 @@ in
+                 description = ''
+                   Print global archive statistics upon completion.
+                   The output is available via
+-                  <command>systemctl status tarsnap@archive-name</command>.
++                  <command>systemctl status tarsnap-archive-name</command>.
+                 '';
+               };
+ 
