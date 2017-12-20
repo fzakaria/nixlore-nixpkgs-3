@@ -1,15 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-info: apply SC1117 suggested fix
-Date: Wed, 20 Dec 2017 00:17:55 +0000
-Message-ID: <32857.merged.1513729075@nixpkgs.nixlore.dev>
-In-Reply-To: <32857@nixpkgs.nixlore.dev>
-References: <32857@nixpkgs.nixlore.dev>
+Subject: Re: Haskell: Different versions of text from transitive package from Turtle vs direct use
+Date: Wed, 20 Dec 2017 00:19:32 +0000
+Message-ID: <32837.c352926853@nixpkgs.nixlore.dev>
+In-Reply-To: <32837@nixpkgs.nixlore.dev>
+References: <32837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32857
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32837#issuecomment-352926853
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7c79eb19cb977e51caeeae4092d43c5dee630fc.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.5, NixOS, 18.03.git.27be981 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre122666.afe9649210c"`
+ - channels(jtojnar): `""`
+ - nixpkgs: `/home/jtojnar/Projects/nixpkgs`
