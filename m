@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Switch Haskell package set to LTS-10.x / GHC 8.2.2
-Date: Wed, 20 Dec 2017 08:24:54 +0000
-Message-ID: <32854.merged.1513758294@nixpkgs.nixlore.dev>
-In-Reply-To: <32854@nixpkgs.nixlore.dev>
-References: <32854@nixpkgs.nixlore.dev>
+Subject: Re: Channels for versions below 15.09 are broken
+Date: Wed, 20 Dec 2017 08:38:45 +0000
+Message-ID: <32784.c352999627@nixpkgs.nixlore.dev>
+In-Reply-To: <32784@nixpkgs.nixlore.dev>
+References: <32784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32854
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32784#issuecomment-352999627
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41f7655fb63470ea9a6c6e8d6dbf682745e2a05.
+To be clear, one needs really good reasons to use that much old channels.  For now you can use branches from https://github.com/nixos/nixpkgs-channels &ndash; binaries themselves should be still obtainable from the cache automatically.
