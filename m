@@ -1,71 +1,45 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] libbitcoin-explorer: 2.2.0 -> 3.4.0
-Date: Wed, 20 Dec 2017 16:47:33 +0000
-Message-ID: <32904.patch.abc3e4558ddf@nixpkgs.nixlore.dev>
-In-Reply-To: <32904@nixpkgs.nixlore.dev>
-References: <32904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] elasticsearch-curator: init at 5.4.1
+Date: Wed, 20 Dec 2017 16:55:18 +0000
+Message-ID: <32905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904/commits/abc3e4558ddfa64cafbf97f8dc3d48d62447f7b1
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32905
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/libbitcoin/libbitcoin-explorer.nix   | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix
-index 7b6da9bdd3ed..e9f4c977779f 100644
---- a/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix
-+++ b/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix
-@@ -1,24 +1,27 @@
--{ stdenv, lib, fetchurl, pkgconfig, autoreconfHook
--, boost, libbitcoin-client }:
-+{ stdenv, lib, fetchFromGitHub, pkgconfig, autoreconfHook
-+, boost, libbitcoin-client, libbitcoin-network }:
- 
- let
-   pname = "libbitcoin-explorer";
--  version = "2.2.0";
-+  version = "3.4.0";
- 
- in stdenv.mkDerivation {
-   name = "${pname}-${version}";
- 
--  src = fetchurl {
--    url = "https://github.com/libbitcoin/libbitcoin-explorer/archive/v${version}.tar.gz";
--    sha256 = "00123vw7rxk0ypdfzk0xwk8q55ll31000mkjqdzl915krsbkbfvp";
-+  src = fetchFromGitHub {
-+    owner = "libbitcoin";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0rxiimklzqyp9vswznz9aia71dn6jxm2pxx5ljlhzs5rs583cj00";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ ];
-+  buildInputs = [ libbitcoin-client libbitcoin-network ];
- 
--  propagatedBuildInputs = [ libbitcoin-client ];
-+  enableParallelBuilding = true;
- 
-   configureFlags = [
-+    "--with-tests=no"
-     "--with-boost=${boost.dev}"
-     "--with-boost-libdir=${boost.out}/lib"
-     "--with-bash-completiondir=$out/share/bash-completion/completions"
-@@ -28,10 +31,9 @@ in stdenv.mkDerivation {
-     description = "Bitcoin command line tool";
-     homepage = https://github.com/libbitcoin/libbitcoin-explorer;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ chris-martin ];
-+    maintainers = with maintainers; [ chris-martin asymmetric ];
- 
--    # https://wiki.unsystem.net/en/index.php/Libbitcoin/License
--    # AGPL with an additional clause
-+    # AGPL with a lesser clause
-     license = licenses.agpl3;
-   };
- }
+This is a handy tool for tending your Elasticsearch indices.
+
+See: https://github.com/elastic/curator
+
+###### Things done
+
+For meeting dependencies I added the `voluptuous` Python library and upgraded the `elasticsearch` Python library from 1.9.0 to 6.0.0.
+
+I tested this by running:
+
+`curator_cli --host my-elasticsearch-host show_indices`
+
+and observing the expected list of indici.
+
+Note that this is both a Python library as well as a Python CLI script.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32905
+base-commit: fc99ee5cebec0305d6f2407dc61a090eef60967a
