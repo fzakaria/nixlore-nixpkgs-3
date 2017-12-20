@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "uwap" <uwap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Wed, 20 Dec 2017 03:30:49 +0000
-Message-ID: <32866.r84647858@nixpkgs.nixlore.dev>
-In-Reply-To: <32866@nixpkgs.nixlore.dev>
-References: <32866@nixpkgs.nixlore.dev>
+Subject: steam / steam-run: make it possible / document how to override steamrt dependencies
+Date: Wed, 20 Dec 2017 03:33:49 +0000
+Message-ID: <32881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#pullrequestreview-84647858
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881
+X-GitHub-Login: uwap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Issue description
+Many games on steam come with certain dependencies and I think it is not always the right choice to "force" a depdency onto all steam users under nixos. Is there a way to override the FHS used in steam-run and steam to add new dependencies?
+
+If so: There is no documentatin about it.
+If not: There should be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32881
