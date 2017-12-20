@@ -1,31 +1,37 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nftables: 0.7 -> 0.8
-Date: Wed, 20 Dec 2017 06:50:21 +0000
-Message-ID: <32885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nftables: 0.7 -> 0.8
+Date: Wed, 20 Dec 2017 06:50:22 +0000
+Message-ID: <32885.patch.131b42d6517d@nixpkgs.nixlore.dev>
+In-Reply-To: <32885@nixpkgs.nixlore.dev>
+References: <32885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32885/commits/131b42d6517d2ec3ec2fcd49c6043197c281cb2b
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nftables/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32885
-base-commit: 990ff97c6d82eb27486ec8dc3e9dbc453da88aa8
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index c06de7ea6f2c..3d380d982122 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -2,11 +2,12 @@
+ , flex, bison, libmnl, libnftnl, gmp, readline }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "nftables-0.7";
++  version = "0.8";
++  name = "nftables-${version}";
+ 
+   src = fetchurl {
+     url = "http://netfilter.org/projects/nftables/files/${name}.tar.bz2";
+-    sha256 = "0hzdqigdx4i6jbpxbdyq4zy4p4waqn8l6vvz7685ikh1v0wr4qzy";
++    sha256 = "16iq9x0qxikdhp1nan500rk33ycqddl1k57876m4dfv3n7kqhnrz";
+   };
+ 
+   configureFlags = [
