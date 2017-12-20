@@ -1,70 +1,62 @@
 From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] google_auth: init at 1.2.1
-Date: Wed, 20 Dec 2017 12:25:57 +0000
-Message-ID: <32890.patch.388c119d0bd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] grpcio: init at 1.7.3
+Date: Wed, 20 Dec 2017 12:25:58 +0000
+Message-ID: <32890.patch.df69f446a853@nixpkgs.nixlore.dev>
 In-Reply-To: <32890@nixpkgs.nixlore.dev>
 References: <32890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32890/commits/388c119d0bd212766ee80a9d2e6722806f4bc761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32890/commits/df69f446a853cbb2441f71d3552cb7f3245df18c
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_auth/default.nix    | 31 +++++++++++++++++++
+ .../python-modules/grpcio/default.nix         | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/google_auth/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/grpcio/default.nix
 
-diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
 new file mode 100644
-index 000000000000..04dfd26a0e8c
+index 000000000000..c17e1bf7bf05
 --- /dev/null
-+++ b/pkgs/development/python-modules/google_auth/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, pytest, mock, oauth2client, flask, requests, urllib3, pytest-localserver, six, pyasn1-modules, cachetools, rsa }:
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, lib
++, six, protobuf, enum34, futures, isPy26, isPy27, isPy34 }:
 +
 +buildPythonPackage rec {
-+  pname = "google-auth";
-+  version = "1.2.1";
++  pname = "grpcio";
++  version = "1.7.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "041qpwlvpawggasvbfpkx39mkg4dgvivj831x7kinidayrf46w3i";
++    sha256 = "1wkrxj1jmf2dyx207fc9ysyns9h27gls3drgg05mzdckjqr5lnl6";
 +  };
 +
-+  checkInputs = [ pytest mock oauth2client flask requests urllib3 pytest-localserver ];
-+  propagatedBuildInputs = [ six pyasn1-modules cachetools rsa ];
-+
-+  # The removed test tests the working together of google_auth and google's https://pypi.python.org/pypi/oauth2client
-+  # but the latter is deprecated. Since it is not currently part of the nixpkgs collection and deprecated it will
-+  # probably never be. We just remove the test to make the tests work again.
-+  postPatch = ''rm tests/test__oauth2client.py'';
-+
-+  checkPhase = ''
-+    py.test
-+  '';
++  propagatedBuildInputs = [ six protobuf ]
++                        ++ lib.optionals (isPy26 || isPy27 || isPy34) [ enum34 ]
++                        ++ lib.optionals (isPy26 || isPy27) [ futures ];
 +
 +  meta = with stdenv.lib; {
-+    description = "This library simplifies using Google’s various server-to-server authentication mechanisms to access Google APIs.";
-+    homepage = "https://google-auth.readthedocs.io/en/latest/";
-+    license = licenses.asl20;
++    description = "HTTP/2-based RPC framework";
++    license = lib.licenses.bsd3;
++    homepage = "https://grpc.io/grpc/python/";
 +    maintainers = with maintainers; [ vanschelven ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7db812ea3d9..712ded83a862 100644
+index 712ded83a862..eaef62411366 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9095,6 +9095,8 @@ in {
-     };
-   };
+@@ -9130,6 +9130,8 @@ in {
+       pythonPackages = self;
+     }));
  
-+  google_auth = callPackage ../development/python-modules/google_auth { };
++  grpcio = callPackage ../development/python-modules/grpcio { };
 +
-   grammalecte = callPackage ../development/python-modules/grammalecte { };
- 
-   greenlet = buildPythonPackage rec {
+   gspread = buildPythonPackage rec {
+     version = "0.2.3";
+     name = "gspread-${version}";
