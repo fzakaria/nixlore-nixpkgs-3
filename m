@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte-ng: don't run configure as part of autogen, since it runs w/o args
-Date: Wed, 20 Dec 2017 20:41:34 +0000
-Message-ID: <32910.c353176834@nixpkgs.nixlore.dev>
-In-Reply-To: <32910@nixpkgs.nixlore.dev>
-References: <32910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: Add me, @Ericson2314, to a few things please
+Date: Wed, 20 Dec 2017 21:01:50 +0000
+Message-ID: <32827.c353181414@nixpkgs.nixlore.dev>
+In-Reply-To: <32827@nixpkgs.nixlore.dev>
+References: <32827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32910#issuecomment-353176834
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32827#issuecomment-353181414
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's weird. Where `gtk-doc.make` does come from when not using `autoreconfHook`?
+Thanks!
