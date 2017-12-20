@@ -1,48 +1,104 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python.pkgs.elasticsearch: 1.9.0 -> 6.0.0
-Date: Wed, 20 Dec 2017 16:55:21 +0000
-Message-ID: <32905.patch.d513afcfc785@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python.pkgs.elasticsearch-curator: init at 5.4.1
+Date: Wed, 20 Dec 2017 16:55:22 +0000
+Message-ID: <32905.patch.85ee9df0e169@nixpkgs.nixlore.dev>
 In-Reply-To: <32905@nixpkgs.nixlore.dev>
 References: <32905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32905/commits/d513afcfc7850d0b3555eaad18f86c33f0865921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32905/commits/85ee9df0e16935b742dfc6361f2461a31bc05ec7
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../elasticsearch-curator/default.nix         | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/elasticsearch-curator/default.nix
 
+diff --git a/pkgs/development/python-modules/elasticsearch-curator/default.nix b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+new file mode 100644
+index 000000000000..bbd2904fd9ee
+--- /dev/null
++++ b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+@@ -0,0 +1,65 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, click
++, certifi
++, voluptuous
++, pyyaml
++, elasticsearch
++, nosexcover
++, coverage
++, nose
++, mock
++, funcsigs
++} :
++
++buildPythonPackage rec {
++  pname   = "elasticsearch-curator";
++  version = "5.4.1";
++  name    = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1bhiqa61h6bbrfp0aygwwchr785x281hnwk8qgnjhb8g4r8ppr3s";
++  };
++
++  # The integration tests require a running elasticsearch cluster.
++  postUnpackPhase = ''
++    rm -r test/integration
++  '';
++
++  propagatedBuildInputs = [
++    click
++    certifi
++    voluptuous
++    pyyaml
++    elasticsearch
++  ];
++
++  checkInputs = [
++    nosexcover
++    coverage
++    nose
++    mock
++    funcsigs
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/elastic/curator;
++    description = "Curate, or manage, your Elasticsearch indices and snapshots";
++    license = licenses.asl20;
++    longDescription = ''
++      Elasticsearch Curator helps you curate, or manage, your Elasticsearch
++      indices and snapshots by:
++
++      * Obtaining the full list of indices (or snapshots) from the cluster, as the
++        actionable list
++
++      * Iterate through a list of user-defined filters to progressively remove
++        indices (or snapshots) from this actionable list as needed.
++
++      * Perform various actions on the items which remain in the actionable list.
++    '';
++    maintainers = with maintainers; [ basvandijk ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a13e291c6514..8bb43b011d32 100644
+index 8bb43b011d32..2970edf52293 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4598,11 +4598,13 @@ in {
-   edward = callPackage ../development/python-modules/edward { };
- 
-   elasticsearch = buildPythonPackage (rec {
--    name = "elasticsearch-1.9.0";
-+    pname = "elasticsearch";
-+    version = "6.0.0";
-+    name = "${pname}-${version}";
- 
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/e/elasticsearch/${name}.tar.gz";
--      sha256 = "091s60ziwhyl9kjfm833i86rcpjx46v9h16jkgjgkk5441dln3gb";
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "029q603g95fzkh87xkbxxmjfq5s9xkr9y27nfik6d4prsl0zxmlz";
-     };
- 
-     # Check is disabled because running them destroy the content of the local cluster!
-@@ -4619,7 +4621,6 @@ in {
+@@ -4643,6 +4643,8 @@ in {
      };
    });
  
--
-   elasticsearchdsl = buildPythonPackage (rec {
-     name = "elasticsearch-dsl-0.0.9";
++  elasticsearch-curator = callPackage ../development/python-modules/elasticsearch-curator { };
++
+   entrypoints = callPackage ../development/python-modules/entrypoints { };
  
+   enzyme = callPackage ../development/python-modules/enzyme {};
