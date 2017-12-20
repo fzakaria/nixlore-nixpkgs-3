@@ -1,15 +1,32 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract files one at a time from all-cabal-hashes
-Date: Wed, 20 Dec 2017 23:03:09 +0000
-Message-ID: <32772.c353208447@nixpkgs.nixlore.dev>
-In-Reply-To: <32772@nixpkgs.nixlore.dev>
-References: <32772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
+Date: Wed, 20 Dec 2017 23:03:11 +0000
+Message-ID: <32899.rc158159009@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.patch.08156be32705@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.patch.08156be32705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32772#issuecomment-353208447
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158159009
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this be merged?
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -20,56 +21,112 @@
+> [...]
+> +}
+> +
+> +void bind(char *from, char *to) {
+> +  if (mkdir(to, 0755) < 0)
+> +    errorf(EX_IOERR, "mkdir");
+> +
+> +  if (mount(from, to, "bind", MS_BIND | MS_REC, NULL) < 0)
+> +    errorf(EX_OSERR, "mount");
+
+same here:
+
+```diff
++    errorf(EX_OSERR, "mount"); 
+-    errorf(EX_OSERR, "failed to mount '%s' to '%s'", from, to); 
+```
