@@ -1,17 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Wed, 20 Dec 2017 02:08:20 +0000
-Message-ID: <32866.c352943953@nixpkgs.nixlore.dev>
-In-Reply-To: <32866@nixpkgs.nixlore.dev>
-References: <32866@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2017 02:16:22 +0000
+Message-ID: <32866.rc157923991@nixpkgs.nixlore.dev>
+In-Reply-To: <32866.patch.866c511a0afb@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev> <32866.patch.866c511a0afb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-352943953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r157923991
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Remark: I reverted from the last unstable release to the last stable release. The sha256 for fetchFromGithub did not need to change. Is that expected?
+> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +
+> +with lib;
+> +#pkgs.python3Packages.buildPythonPackage rec {
+> +stdenv.mkDerivation rec {
+> +  name = "orca-${version}";
+> +  version = "3.26.0";
+> +  # Tags in git are in the form of "ORCA_3_27_3"
+> +  gittag = concatStrings [ "ORCA_" (stringAsChars (x: if x == "." then "_" else x) version) ];
 
-If you already have something with a certain hash in your nix store, the URL will not get downloaded. You can try using `update-source-version orca 3.26.0` or just change a single letter in the hash and try to rebuild.
+You could use `"ORCA_${builtins.replaceStrings [ "." ] [ "_" ] version}"`
