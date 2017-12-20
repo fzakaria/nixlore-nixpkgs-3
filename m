@@ -1,31 +1,27 @@
-From: "Pierre Radermecker" <pierrer@pi3r.be>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Haskell-language-puppet: don't build haddock
-Date: Wed, 20 Dec 2017 14:41:44 +0000
-Message-ID: <32896.patch.3e22c56161c7@nixpkgs.nixlore.dev>
-In-Reply-To: <32896@nixpkgs.nixlore.dev>
-References: <32896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: set buildInputs in nix-shell env
+Date: Wed, 20 Dec 2017 14:43:00 +0000
+Message-ID: <32821.c353080819@nixpkgs.nixlore.dev>
+In-Reply-To: <32821@nixpkgs.nixlore.dev>
+References: <32821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32896/commits/3e22c56161c7830850bb5194a2dc90f154448014
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32821#issuecomment-353080819
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> Didn’t know about that, sounds like a horrible solution. Suddenly every build tool knows about every other build tool 😟.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4253283d3c86..b2d0f6636992 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -996,4 +996,8 @@ self: super: {
-   # Duplicate instance with smallcheck.
-   store = dontCheck super.store;
- 
-+  # With ghc-8.2.x haddock would time out for unknown reason
-+  # See https://github.com/haskell/haddock/issues/679
-+  language-puppet = dontHaddock super.language-puppet;
-+
- }
+I think we've been back and forth about this before. I see what you're saying, but let me counter: Nix is set up like a build server; cabal is just using it like one!
+
+It's better than this situation:
+
+> the necessary search paths to be configured with Cabal so that these paths are recorded in the generated package config files
+
+This only works because of a bug in cabal that the package config cache is not invalidated when the environment changes. And when the cache is finally invalidated, it breaks the cache regeneration. Finally, when cabal projects are enabled by default, it probably won't work at all because the cache invalidation bug will be fixed.
+
+> Since there’s now multiple people who independently requested picking up the shell environment, maybe it’s time to find a compromise that works for both use cases?
+
+Overlays?
