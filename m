@@ -1,51 +1,48 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python.pkgs.pyelasticsearch: delete
-Date: Wed, 20 Dec 2017 16:55:20 +0000
-Message-ID: <32905.patch.f0c4bea507f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python.pkgs.elasticsearch: 1.9.0 -> 6.0.0
+Date: Wed, 20 Dec 2017 16:55:21 +0000
+Message-ID: <32905.patch.d513afcfc785@nixpkgs.nixlore.dev>
 In-Reply-To: <32905@nixpkgs.nixlore.dev>
 References: <32905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32905/commits/f0c4bea507f5bd96e447d121b4eda1c7cfd26139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32905/commits/d513afcfc7850d0b3555eaad18f86c33f0865921
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because it requires python.pkgs.elasticsearch 1.x.y, which is compatible only
-with the ancient Elasticsearch 1.
 ---
- pkgs/top-level/python-packages.nix | 20 --------------------
- 1 file changed, 20 deletions(-)
+ pkgs/top-level/python-packages.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2929145cf268..a13e291c6514 100644
+index a13e291c6514..8bb43b011d32 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14328,26 +14328,6 @@ in {
-     };
-   };
+@@ -4598,11 +4598,13 @@ in {
+   edward = callPackage ../development/python-modules/edward { };
  
--  pyelasticsearch = buildPythonPackage (rec {
--    name = "pyelasticsearch-1.4";
--
+   elasticsearch = buildPythonPackage (rec {
+-    name = "elasticsearch-1.9.0";
++    pname = "elasticsearch";
++    version = "6.0.0";
++    name = "${pname}-${version}";
+ 
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyelasticsearch/${name}.tar.gz";
--      sha256 = "18wp6llfjv6hvyhr3f6i8dm9wc5rf46wiqsfxwpvnf6mdrvk6xr7";
--    };
+-      url = "mirror://pypi/e/elasticsearch/${name}.tar.gz";
+-      sha256 = "091s60ziwhyl9kjfm833i86rcpjx46v9h16jkgjgkk5441dln3gb";
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "029q603g95fzkh87xkbxxmjfq5s9xkr9y27nfik6d4prsl0zxmlz";
+     };
+ 
+     # Check is disabled because running them destroy the content of the local cluster!
+@@ -4619,7 +4621,6 @@ in {
+     };
+   });
+ 
 -
--    # Tests require a local instance of elasticsearch
--    doCheck = false;
--    propagatedBuildInputs = with self; [ elasticsearch six simplejson certifi ];
--    buildInputs = with self; [ nose mock ];
--
--    meta = {
--      description = "A clean, future-proof, high-scale API to elasticsearch";
--      homepage = https://pyelasticsearch.readthedocs.org;
--      license = licenses.bsd3;
--    };
--  });
--
-   pyelftools = buildPythonPackage rec {
-     pname = "pyelftools";
-     version = "0.24";
+   elasticsearchdsl = buildPythonPackage (rec {
+     name = "elasticsearch-dsl-0.0.9";
+ 
