@@ -1,17 +1,15 @@
-From: "uwap" <uwap@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
-Date: Wed, 20 Dec 2017 04:04:50 +0000
-Message-ID: <32881.c352959221@nixpkgs.nixlore.dev>
-In-Reply-To: <32881@nixpkgs.nixlore.dev>
-References: <32881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] themes: propagate gtk-murrine-engine, resolves #16268
+Date: Wed, 20 Dec 2017 04:16:53 +0000
+Message-ID: <32867.merged.1513743413@nixpkgs.nixlore.dev>
+In-Reply-To: <32867@nixpkgs.nixlore.dev>
+References: <32867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881#issuecomment-352959221
-X-GitHub-Login: uwap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32867
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't seem to run even with libgtk3. Still debugging.
-
-Edit: It also requires zlib version 1.2.9
+Merged into master as c47ac0d8bf43543d8dcef4895167dd1f7af9d968.
