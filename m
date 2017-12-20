@@ -1,15 +1,22 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: Different versions of text from transitive package from Turtle vs direct use
-Date: Wed, 20 Dec 2017 06:40:19 +0000
-Message-ID: <32837.closed.1513752019@nixpkgs.nixlore.dev>
-In-Reply-To: <32837@nixpkgs.nixlore.dev>
-References: <32837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-directory-studio: init at 2.0.0.v20170904-M13
+Date: Wed, 20 Dec 2017 06:41:58 +0000
+Message-ID: <32849.rc157947018@nixpkgs.nixlore.dev>
+In-Reply-To: <32849.rc157921492@nixpkgs.nixlore.dev>
+References: <32849@nixpkgs.nixlore.dev> <32849.rc157921492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32837
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32849#discussion_r157947018
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13965,6 +13965,8 @@ with pkgs;
+>  
+>    ao = callPackage ../applications/graphics/ao {};
+>  
+> +  apache-directory-studio = callPackage ../applications/misc/apache-directory-studio {};
+
+Fixed.
