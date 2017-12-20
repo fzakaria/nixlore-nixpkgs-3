@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libbitcoin: 2.11.0 -> 3.4.0
-Date: Wed, 20 Dec 2017 23:22:52 +0000
-Message-ID: <32904.c353212014@nixpkgs.nixlore.dev>
-In-Reply-To: <32904@nixpkgs.nixlore.dev>
-References: <32904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
+Date: Wed, 20 Dec 2017 23:24:12 +0000
+Message-ID: <32899.rc158162164@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.patch.08156be32705@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.patch.08156be32705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904#issuecomment-353212014
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158162164
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This depends on the reviewer; I'd prefer if you included both of those here.
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -20,56 +21,112 @@
+> [...]
+> +char **env_filter(char *envp[]) {
+> +  char **filtered_envp = malloc(sizeof(*envp));
+> +  size_t n = 0;
+> +
+> +  while (*envp != NULL) {
+> +    bool blacklisted = false;
+> +
+> +    for (size_t i = 0; i < LEN(env_blacklist); i++) {
+
+~~`LEN()` returns something completely wrong here~~ Ok it's correct after all.
