@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx service: Make http2 an option.
-Date: Wed, 20 Dec 2017 11:18:33 +0000
-Message-ID: <32858.merged.1513768713@nixpkgs.nixlore.dev>
-In-Reply-To: <32858@nixpkgs.nixlore.dev>
-References: <32858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Wed, 20 Dec 2017 11:25:24 +0000
+Message-ID: <32866.rc157998713@nixpkgs.nixlore.dev>
+In-Reply-To: <32866.rc157927275@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev> <32866.rc157927275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32858
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r157998713
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf12bc44b64f22a82a2c30d2730b2cbc387e8397.
+> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +#pkgs.python3Packages.buildPythonPackage rec {
+> +stdenv.mkDerivation rec {
+> +  name = "orca-${version}";
+> +  version = "3.26.0";
+> +  # Tags in git are in the form of "ORCA_3_27_3"
+> +  gittag = concatStrings [ "ORCA_" (stringAsChars (x: if x == "." then "_" else x) version) ];
+> +
+> +  src = fetchFromGitHub {
+
+Done, builds, runs.
