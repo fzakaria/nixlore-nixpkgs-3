@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nftables: 0.7 -> 0.8
-Date: Wed, 20 Dec 2017 06:51:03 +0000
-Message-ID: <32885.c352980352@nixpkgs.nixlore.dev>
-In-Reply-To: <32885@nixpkgs.nixlore.dev>
-References: <32885@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of poppler_qt4
+Date: Wed, 20 Dec 2017 07:28:22 +0000
+Message-ID: <32883.c352986468@nixpkgs.nixlore.dev>
+In-Reply-To: <32883@nixpkgs.nixlore.dev>
+References: <32883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32885#issuecomment-352980352
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32883#issuecomment-352986468
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need this PR - https://github.com/NixOS/nixpkgs/pull/32884
+~It's used just in two packages, apparently (`frescobaldi` and `open-pdf-presenter`).~  Hopefully those can be soon migrated to Qt5.  Otherwise we can keep old version for `poppler_qt4` only and keep updating the rest...
