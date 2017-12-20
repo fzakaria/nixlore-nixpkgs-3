@@ -1,13 +1,13 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Wed, 20 Dec 2017 23:27:34 +0000
-Message-ID: <32899.rc158162710@nixpkgs.nixlore.dev>
-In-Reply-To: <32899.rc158152357@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev> <32899.rc158152357@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2017 23:29:08 +0000
+Message-ID: <32899.rc158162942@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158158976@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158158976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158162710
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158162942
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
 > @@ -20,56 +21,112 @@
 > [...]
-> +  char **filtered_envp = malloc(sizeof(*envp));
-> +  size_t n = 0;
-> +
-> +  while (*envp != NULL) {
-> +    bool blacklisted = false;
-> +
-> +    for (size_t i = 0; i < LEN(env_blacklist); i++) {
 > +      if (!strncmp(*envp, env_blacklist[i], strlen(env_blacklist[i]))) {
+> +        blacklisted = true;
+> +        break;
+> +      }
+> +    }
+> +
+> +    if (!blacklisted) {
+> +      filtered_envp = realloc(filtered_envp, (n + 2) * sizeof(*envp));
 
-The second parameter should be the index of the first '=' in the string indeed.
+I'm not sure I understand. Below, `filtered_envp == NULL` handles the error case.
