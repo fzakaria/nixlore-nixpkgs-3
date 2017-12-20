@@ -1,24 +1,39 @@
-From: "berce" <berce@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Wed, 20 Dec 2017 11:31:34 +0000
-Message-ID: <32866.rc157999868@nixpkgs.nixlore.dev>
-In-Reply-To: <32866.rc157924734@nixpkgs.nixlore.dev>
-References: <32866@nixpkgs.nixlore.dev> <32866.rc157924734@nixpkgs.nixlore.dev>
+Subject: Horizontal lines displayed in Konsole
+Date: Wed, 20 Dec 2017 11:32:23 +0000
+Message-ID: <32889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r157999868
-X-GitHub-Login: berce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32889
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16247,6 +16247,10 @@ with pkgs;
->  
->    opera = callPackage ../applications/networking/browsers/opera {};
->  
-> +  orca = python3Packages.callPackage ../applications/misc/orca {
-> +    yelp-tools = gnome3.yelp_tools;
+## Issue description
+When I press "arrow-down" in vim to go to the next line in rapid succession, I see horizontal lines as in the screenshot.
 
-If you really want.
-My objection: Changing to `yelp_tools` (and back later) would need edits in several places (3 lines in 2 files). Keeping it as it is, would make the change a oneliner in `all-packages.nix`, so no need for anyone else to touch `orca/default.nix`.
+Emacs also has redraw issues where pressing "arrow down" in that it switches the buffer displayed.
+
+### Steps to reproduce
+Start konsole
+`vim ./nixos/modules/services/editors/emacs.nix`
+Press and hold <arrow down> .
+
+## Workaround
+Use gnome-terminal
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+![rendering_problem](https://user-images.githubusercontent.com/34454443/34205155-a2aac3da-e581-11e7-8e85-0d299253ab55.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32889
