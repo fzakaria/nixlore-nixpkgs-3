@@ -1,37 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "sopvop" <sopvop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xfce: "Don't show this message again" not working
-Date: Wed, 20 Dec 2017 14:18:34 +0000
-Message-ID: <32894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs/manual: fix build with new pandoc
+Date: Wed, 20 Dec 2017 14:31:58 +0000
+Message-ID: <32895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32894
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32895
+X-GitHub-Login: sopvop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Building manual fails with and error because pandoc now handles `--smart` option differently.
+Also it seems pandoc now inserts `<xmlns:...>` stuff by itself is some cases, which breaks xmllint.
 
-![screenshot_2017-12-20_15-14-02](https://user-images.githubusercontent.com/91113/34211223-be259e70-e598-11e7-9a50-100bad0825f5.png)
+###### Things done
 
+Updated flags for new pandoc.
+Don't insert xmlns attributes where it is not needed.
 
-### Steps to reproduce
-
-1. click button
-2. reboot
-3. message appears again
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.70, NixOS, 17.09.2430.ed3b1bc8448 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2430.ed3b1bc8448"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-Same in 18.03pre.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32894
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32895
+base-commit: 61da89bc8a5490c06642f6ff4b9a6ea61e5dc13b
