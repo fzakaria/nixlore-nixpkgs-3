@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of poppler_qt4
-Date: Wed, 20 Dec 2017 06:09:58 +0000
-Message-ID: <32883.c352974188@nixpkgs.nixlore.dev>
-In-Reply-To: <32883@nixpkgs.nixlore.dev>
-References: <32883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add macOS support for KeePassXC package
+Date: Wed, 20 Dec 2017 06:36:57 +0000
+Message-ID: <32879.c352978106@nixpkgs.nixlore.dev>
+In-Reply-To: <32879@nixpkgs.nixlore.dev>
+References: <32879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32883#issuecomment-352974188
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32879#issuecomment-352978106
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is still used so it should remain at an older version.
+Please prefix commit messages with "keepassxc: ...".
