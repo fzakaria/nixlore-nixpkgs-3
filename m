@@ -1,32 +1,15 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tarsnap: update doc for printStats
-Date: Wed, 20 Dec 2017 00:36:37 +0000
-Message-ID: <32873.patch.26a59f70a27d@nixpkgs.nixlore.dev>
-In-Reply-To: <32873@nixpkgs.nixlore.dev>
-References: <32873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-info: apply SC1117 suggested fix
+Date: Wed, 20 Dec 2017 00:37:08 +0000
+Message-ID: <32857.c352929715@nixpkgs.nixlore.dev>
+In-Reply-To: <32857@nixpkgs.nixlore.dev>
+References: <32857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32873/commits/26a59f70a27dc77ddba9fe4d4119e6fc3fd4c69a
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32857#issuecomment-352929715
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after the change made in 15567e6d8e338f339e4fafada1362bdaa9612cb3
----
- nixos/modules/services/backup/tarsnap.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/backup/tarsnap.nix b/nixos/modules/services/backup/tarsnap.nix
-index 7c9dedb67ad2..59e9d122fb50 100644
---- a/nixos/modules/services/backup/tarsnap.nix
-+++ b/nixos/modules/services/backup/tarsnap.nix
-@@ -115,7 +115,7 @@ in
-                 description = ''
-                   Print global archive statistics upon completion.
-                   The output is available via
--                  <command>systemctl status tarsnap@archive-name</command>.
-+                  <command>systemctl status tarsnap-archive-name</command>.
-                 '';
-               };
- 
+It is an option to be overridden :) https://github.com/NixOS/nixpkgs/blob/c7c79eb19cb977e51caeeae4092d43c5dee630fc/pkgs/top-level/all-packages.nix#L19522
