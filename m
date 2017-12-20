@@ -1,26 +1,24 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libbitcoin: 2.11.0 -> 3.4.0
-Date: Wed, 20 Dec 2017 23:06:44 +0000
-Message-ID: <32904.rc158159563@nixpkgs.nixlore.dev>
-In-Reply-To: <32904.rc158107676@nixpkgs.nixlore.dev>
-References: <32904@nixpkgs.nixlore.dev> <32904.rc158107676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
+Date: Wed, 20 Dec 2017 23:15:00 +0000
+Message-ID: <32899.rc158160870@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.patch.08156be32705@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.patch.08156be32705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904#discussion_r158159563
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158160870
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin.nix b/pkgs/tools/misc/libbitcoin/libbitcoin.nix
-> @@ -34,8 +34,6 @@ in stdenv.mkDerivation {
->      platforms = platforms.linux ++ platforms.darwin;
->      maintainers = with maintainers; [ chris-martin ];
->  
-> -    # https://wiki.unsystem.net/en/index.php/Libbitcoin/License
-> -    # AGPL with an additional clause
->      license = licenses.agpl3;
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -170,7 +239,8 @@ int main(int argc, char *argv[]) {
+>    if (waitpid(cpid, &status, 0) < 0)
+>      errorf(EX_OSERR, "waitpid");
+> 
+> -  if (nftw(root, nftw_rm, getdtablesize(), FTW_DEPTH | FTW_MOUNT | FTW_PHYS) < 0)
+> +  if (nftw(root, nftw_rm, getdtablesize(), FTW_DEPTH | FTW_MOUNT | FTW_PHYS) <
+> +      0)
 
-Meaning, you can link it dynamically without disclosing your source code or licensing under the same license, but if you link it in statically, you should use the same license (AGPL with lesser clause).
-
-If it were licensed under GPL you could make private changes and as long as you don't distribute them in any form (source or binary) you could just not give them back. AGPL makes network use equivalent to redistribution, i.e. any software under this license should be licensed under the same license to all users that interface with this library on any network.
+Write return code to a local variable instead of line wrapping here for readability.
