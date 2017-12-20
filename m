@@ -1,27 +1,28 @@
-From: "berce" <berce@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Wed, 20 Dec 2017 11:45:09 +0000
-Message-ID: <32866.rc158002223@nixpkgs.nixlore.dev>
-In-Reply-To: <32866.rc157928207@nixpkgs.nixlore.dev>
-References: <32866@nixpkgs.nixlore.dev> <32866.rc157928207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmensamenu: 1.1.0 -> 1.1.1
+Date: Wed, 20 Dec 2017 11:45:35 +0000
+Message-ID: <32888.r84738169@nixpkgs.nixlore.dev>
+In-Reply-To: <32888@nixpkgs.nixlore.dev>
+References: <32888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r158002223
-X-GitHub-Login: berce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32888#pullrequestreview-84738169
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  };
-> +
-> +  # doCheck = true;
-> +
-> +  nativeBuildInputs = [ autoreconfHook wrapGAppsHook pkgconfig libxmlxx3
-> +    intltool yelp-tools itstool ];
-> +
-> +  buildInputs = [ python pygobject3 gtk3 pyatspi dbus-python xkbcomp
+Success for system: aarch64-linux
 
-As it builds and runs fine, do you still want me to use the `propagetedBuldInputs`?
+```
+package init file 'dmensamenu/__init__.py' not found (or not a regular file)
+reading manifest file 'dmensamenu.egg-info/SOURCES.txt'
+writing manifest file 'dmensamenu.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/1rz35fr83b3sbbvyxgxaascvyyjmn6lr-dmensamenu-1.1.1
+```
