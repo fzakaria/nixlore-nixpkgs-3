@@ -1,38 +1,43 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libbitcoin: 2.11.0 -> 3.4.0
-Date: Wed, 20 Dec 2017 23:35:01 +0000
-Message-ID: <32904.rc158163846@nixpkgs.nixlore.dev>
-In-Reply-To: <32904.rc158162363@nixpkgs.nixlore.dev>
-References: <32904@nixpkgs.nixlore.dev> <32904.rc158162363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
+Date: Wed, 20 Dec 2017 23:35:47 +0000
+Message-ID: <32899.rc158163954@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158162164@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158162164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904#discussion_r158163846
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158163954
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -20,56 +21,112 @@
 > [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1wrlzani3wdjkmxqwjh30i8lg3clrzwcx2di7c9sdpnsbda985gb";
-> +  };
+> +char **env_filter(char *envp[]) {
+> +  char **filtered_envp = malloc(sizeof(*envp));
+> +  size_t n = 0;
 > +
-> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-> +  buildInputs = [ libbitcoin secp256k1 ];
-> +  propagatedBuildInputs = [ zeromq ];
+> +  while (*envp != NULL) {
+> +    bool blacklisted = false;
+> +
+> +    for (size_t i = 0; i < LEN(env_blacklist); i++) {
 
-Because otherwise when compiling `libbitcoin-client` I get:
-
+I don't think so:
 ```
-checking for libbitcoin-protocol >= 3.4.0... no
-configure: error: Package requirements (libbitcoin-protocol >= 3.4.0) were not met:
-Package 'libzmq', required by 'libbitcoin-protocol', not found
-Consider adjusting the PKG_CONFIG_PATH environment variable if you
-installed software in a non-standard prefix.
-Alternatively, you may set the environment variables bitcoin_protocol_CFLAGS
-and bitcoin_protocol_LIBS to avoid the need to call pkg-config.
-See the pkg-config man page for more details.
+$ cat example.c
+#include <stdio.h>
+
+#define LEN(x) sizeof(x) / sizeof(*x)
+
+char *zzz[] = {"a", "b", "c"};
+
+int main() {
+  printf("%lu\n", LEN(zzz));
+  return 0;
+}
+$ nix-shell -p gcc gnumake --run 'make example'
+$ ./example
+3
 ```
