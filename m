@@ -1,13 +1,13 @@
-From: "berce" <berce@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Wed, 20 Dec 2017 13:31:51 +0000
-Message-ID: <32866.rc158023275@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2017 13:34:38 +0000
+Message-ID: <32866.rc158023873@nixpkgs.nixlore.dev>
 In-Reply-To: <32866.rc158020069@nixpkgs.nixlore.dev>
 References: <32866@nixpkgs.nixlore.dev> <32866.rc158020069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r158023275
-X-GitHub-Login: berce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r158023873
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, at_spi2_atk, at_spi2_core, pyatspi, dbus, dbus-python, pyxdg
 > +, louis ? null
 
-louis or liblouis is a requirement to support braille, but it doesn't exist yet in nixpkgs (or I couldn't find it). One of the reasons it's WIP.
+A TODO comment next to `buildInputs` is probably a better place to mention it. Arguments for non-existing variables are quite confusing.
