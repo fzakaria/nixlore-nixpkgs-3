@@ -1,19 +1,36 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma: libQt5Qml segfault at startup
-Date: Wed, 20 Dec 2017 14:48:41 +0000
-Message-ID: <32577.c353082340@nixpkgs.nixlore.dev>
-In-Reply-To: <32577@nixpkgs.nixlore.dev>
-References: <32577@nixpkgs.nixlore.dev>
+Subject: openshot-qt: Title generator don't work
+Date: Wed, 20 Dec 2017 15:05:29 +0000
+Message-ID: <32898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32577#issuecomment-353082340
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32898
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After a reboot it crashes, even if I had run rm -fr $HOME/.cache/*/qmlcache before running systemctl restart display-manager.
+## Issue description
 
-Just making sure I understand correctly: if you remove the cache and run `nixos-rebuild switch`, then it works, but if you reboot, it crashes even if you remove the cache? That's *weird*.
+When you start the Title generator, lot's of dialogs appear like "Bar_1.svg is not a valid image file.", then an empty window appear.
 
-Are you still using `NixOS 18.03.git.8bc0bf6`? Since you reported this issue, there has been an unstable channel update that carries Qt 5.9.3 which doesn't have the cache bug at all. I'm not sure that would help you, though, because it seems like something is happening on top of the cache bug.
+![screenshot_2017-12-20_15-47-53](https://user-images.githubusercontent.com/91113/34213395-67c8820c-e59f-11e7-9551-51f5785bd98d.png)
+
+### Steps to reproduce
+
+1. open OpenShot
+2. click on Title -> Title
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.70, NixOS, 17.09.2430.ed3b1bc8448 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.2430.ed3b1bc8448"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+ - Openshot: 2.3.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32898
