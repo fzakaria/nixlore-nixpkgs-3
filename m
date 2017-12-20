@@ -1,15 +1,17 @@
-From: "uwap" <uwap@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
-Date: Wed, 20 Dec 2017 03:35:22 +0000
-Message-ID: <32881.c352955741@nixpkgs.nixlore.dev>
-In-Reply-To: <32881@nixpkgs.nixlore.dev>
-References: <32881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Wed, 20 Dec 2017 03:38:31 +0000
+Message-ID: <32866.c352956140@nixpkgs.nixlore.dev>
+In-Reply-To: <32866@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881#issuecomment-352955741
-X-GitHub-Login: uwap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-352956140
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @abbradar
+> TypeError: Argument 1 does not allow None as a value
+
+Reading [this](https://discourse.mopidy.com/t/scanner-fails-on-debian/1954/13), I somehow managed to guess we are missing `gst_all_1.gst-plugins-good`.
