@@ -1,45 +1,59 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] elasticsearch-curator: init at 5.4.1
-Date: Wed, 20 Dec 2017 16:55:18 +0000
-Message-ID: <32905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python.pkgs.voluptuous: init at 0.10.5
+Date: Wed, 20 Dec 2017 16:55:19 +0000
+Message-ID: <32905.patch.b513fc742038@nixpkgs.nixlore.dev>
+In-Reply-To: <32905@nixpkgs.nixlore.dev>
+References: <32905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32905/commits/b513fc742038b50f348f30d6f833011630d20c04
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a handy tool for tending your Elasticsearch indices.
-
-See: https://github.com/elastic/curator
-
-###### Things done
-
-For meeting dependencies I added the `voluptuous` Python library and upgraded the `elasticsearch` Python library from 1.9.0 to 6.0.0.
-
-I tested this by running:
-
-`curator_cli --host my-elasticsearch-host show_indices`
-
-and observing the expected list of indici.
-
-Note that this is both a Python library as well as a Python CLI script.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Needed by elasticsearch-curator.
 ---
+ .../python-modules/voluptuous/default.nix     | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/voluptuous/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32905
-base-commit: fc99ee5cebec0305d6f2407dc61a090eef60967a
+diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
+new file mode 100644
+index 000000000000..250a0951d96c
+--- /dev/null
++++ b/pkgs/development/python-modules/voluptuous/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi, nose }:
++
++buildPythonPackage rec {
++  pname = "voluptuous";
++  version = "0.10.5";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "15i3gaap8ilhpbah1ffc6q415wkvliqxilc6s69a4rinvkw6cx3s";
++  };
++
++  checkInputs = [ nose ];
++
++  meta = with stdenv.lib; {
++    description = "Voluptuous is a Python data validation library";
++    homepage = http://alecthomas.github.io/voluptuous/;
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 91943c87fe69..2929145cf268 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23290,6 +23290,7 @@ EOF
+ 
+   ephem = callPackage ../development/python-modules/ephem { };
+ 
++  voluptuous = callPackage ../development/python-modules/voluptuous { };
+ });
+ 
+ in fix' (extends overrides packages)
