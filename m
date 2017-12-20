@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.93 -> 2.94
-Date: Wed, 20 Dec 2017 19:07:59 +0000
-Message-ID: <32601.c353154381@nixpkgs.nixlore.dev>
-In-Reply-To: <32601@nixpkgs.nixlore.dev>
-References: <32601@nixpkgs.nixlore.dev>
+Subject: Re: Xfce: "Don't show this message again" not working
+Date: Wed, 20 Dec 2017 19:13:58 +0000
+Message-ID: <32894.c353156013@nixpkgs.nixlore.dev>
+In-Reply-To: <32894@nixpkgs.nixlore.dev>
+References: <32894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32601#issuecomment-353154381
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32894#issuecomment-353156013
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, LTS is supposed to get security fixes.
-
-I get the feeling that the weekly updates also introduce bugs and security issues. (Just skimming through the changelogs.)
+I'll check if it's specific to this applet or not. Probably not.
