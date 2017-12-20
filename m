@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbitcoin-protocol: init at 3.4.0
-Date: Wed, 20 Dec 2017 18:09:48 +0000
-Message-ID: <32906.r84850034@nixpkgs.nixlore.dev>
-In-Reply-To: <32906@nixpkgs.nixlore.dev>
-References: <32906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Wed, 20 Dec 2017 18:12:23 +0000
+Message-ID: <32866.c353140648@nixpkgs.nixlore.dev>
+In-Reply-To: <32866@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32906#pullrequestreview-84850034
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-353140648
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-It is generally better to add libraries together with the programs that use them (in the same PR in different commits) because the build of the programs confirms that the libraries are packaged as needed.
+`meta` attributes are not used during build and since Nix is lazy, they are not checked. Orivej [recommends](https://github.com/NixOS/nixpkgs/commit/a9d212fea4d6631052d143d7151cacad909beabe#commitcomment-26368327) `nix-env -f . -qa --meta --xml --drv-path >/dev/null` for checking the metadata but I find `nix-build nixos/release.nix` slightly easier to remember.
