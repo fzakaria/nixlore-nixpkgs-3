@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of poppler_qt4
-Date: Wed, 20 Dec 2017 07:28:22 +0000
-Message-ID: <32883.c352986468@nixpkgs.nixlore.dev>
-In-Reply-To: <32883@nixpkgs.nixlore.dev>
-References: <32883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Wed, 20 Dec 2017 07:46:33 +0000
+Message-ID: <32866.rc157954978@nixpkgs.nixlore.dev>
+In-Reply-To: <32866.rc157928207@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev> <32866.rc157928207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32883#issuecomment-352986468
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r157954978
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~It's used just in two packages, apparently (`frescobaldi` and `open-pdf-presenter`).~  Hopefully those can be soon migrated to Qt5.  Otherwise we can keep old version for `poppler_qt4` only and keep updating the rest...
+> diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  };
+> +
+> +  # doCheck = true;
+> +
+> +  nativeBuildInputs = [ autoreconfHook wrapGAppsHook pkgconfig libxmlxx3
+> +    intltool yelp-tools itstool ];
+> +
+> +  buildInputs = [ python pygobject3 gtk3 pyatspi dbus-python xkbcomp
+
+I suspect the manual is wrong there. I added this to issue  #13686.
