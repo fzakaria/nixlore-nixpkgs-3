@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwm: 1651 -> 1653
-Date: Wed, 20 Dec 2017 19:43:04 +0000
-Message-ID: <32863.merged.1513798984@nixpkgs.nixlore.dev>
-In-Reply-To: <32863@nixpkgs.nixlore.dev>
-References: <32863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell-language-puppet: don't build haddock
+Date: Wed, 20 Dec 2017 19:49:12 +0000
+Message-ID: <32896.merged.1513799352@nixpkgs.nixlore.dev>
+In-Reply-To: <32896@nixpkgs.nixlore.dev>
+References: <32896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32863
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32896
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58e6897a56a884000a7e577e0b001d9a1fadd550.
+Merged into master as cb0b1423ad273943363bfbbea018d1507b144fc0.
