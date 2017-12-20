@@ -1,12 +1,12 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Wed, 20 Dec 2017 23:21:50 +0000
-Message-ID: <32899.rc158161846@nixpkgs.nixlore.dev>
-In-Reply-To: <32899.rc158159051@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev> <32899.rc158159051@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2017 23:22:20 +0000
+Message-ID: <32899.rc158161914@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158153390@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158153390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158161846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158161914
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -20,56 +21,112 @@
 > [...]
 > +
-> +  if (path == NULL)
-> +    errorf(EX_OSERR, "malloc");
+> +char *env_blacklist[] = {};
 > +
-> +  if (strcpy(path, dir) < 0)
-> +    errorf(EX_IOERR, "strcpy");
+> +char **env_filter(char *envp[]) {
+> +  char **filtered_envp = malloc(sizeof(*envp));
+> +  size_t n = 0;
 > +
-> +  if (strcat(path, name) < 0)
+> +  while (*envp != NULL) {
 
-See above.
+Agreed!
