@@ -1,27 +1,33 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Wed, 20 Dec 2017 23:38:24 +0000
-Message-ID: <32899.rc158164376@nixpkgs.nixlore.dev>
-In-Reply-To: <32899.rc158164224@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev> <32899.rc158164224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snpeff: 4.3p -> 4.3t
+Date: Wed, 20 Dec 2017 23:40:45 +0000
+Message-ID: <32913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158164376
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32913
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -20,56 +21,112 @@
-> [...]
-> -
-> -  for (size_t i = 0; i < len; i++) {
-> -    if ((env = getenv(names[i]))) {
-> -      if (asprintf(ptr++, "%s=%s", names[i], env) < 0)
-> -        errorf(EX_OSERR, "asprintf");
-> +#define LEN(x) sizeof(x) / sizeof(*x)
-> +
-> +char *env_blacklist[] = {};
+###### Motivation for this change
 
-Ah it's supposed to be a constant... `const char * const` then.
+Update snpEff to latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32913
+base-commit: b6790790457c8a4fb246bcc904b68de6b62a7bb0
