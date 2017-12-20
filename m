@@ -1,15 +1,25 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus-update-activation-environment is broken
-Date: Wed, 20 Dec 2017 12:48:53 +0000
-Message-ID: <17943.c353054569@nixpkgs.nixlore.dev>
-In-Reply-To: <17943@nixpkgs.nixlore.dev>
-References: <17943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchurl: add user agent
+Date: Wed, 20 Dec 2017 13:51:25 +0000
+Message-ID: <17757.c353068214@nixpkgs.nixlore.dev>
+In-Reply-To: <17757@nixpkgs.nixlore.dev>
+References: <17757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17943#issuecomment-353054569
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17757#issuecomment-353068214
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, looking at the `gnome-terminal-server` module it seems to do everything necessary, including `services.dbus.packages = [ pkgs.gnome3.gnome_terminal ];` so you shouldn't need that setting.
+@aneeshusa This is for stats, not for sniffing/guessing. Currently used User-Agent leaks the fact that you use curl and which particular version you have installed.
+
+---
+
+Since including Nixpkgs version will cause a lot of I/O, I think that having some custom User-Agent is more beneficial even if it is omitted. I propose the following User-Agent:
+
+```
+User-Agent: curl/7.57.0 Nix/1.11.16
+```
+
+It is compatible with one that is currently used, it states curl version (which is the actual fetcher), and it additionally states Nix version.
