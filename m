@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] matrix-synapse: create and connect to local postgresql db
-Date: Wed, 20 Dec 2017 13:28:22 +0000
-Message-ID: <31223.c353062943@nixpkgs.nixlore.dev>
-In-Reply-To: <31223@nixpkgs.nixlore.dev>
-References: <31223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] users-groups module: use `buildEnv` in per-user profiles
+Date: Wed, 20 Dec 2017 16:00:13 +0000
+Message-ID: <31283.c353103349@nixpkgs.nixlore.dev>
+In-Reply-To: <31283@nixpkgs.nixlore.dev>
+References: <31283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31223#issuecomment-353062943
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31283#issuecomment-353103349
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz You merged the last matrix-synapse change, so would you mind taking a look?  Thanks
+It would be wonderful. ♥
