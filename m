@@ -1,71 +1,150 @@
 From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] chrootenv: print sysctl command for Debian users, fixes #32876
-Date: Wed, 20 Dec 2017 15:39:15 +0000
-Message-ID: <32899.patch.b3c8c6bfc968@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] chrootenv: bind-mount all dirs in /, symlink files, closes #32877
+Date: Wed, 20 Dec 2017 15:39:16 +0000
+Message-ID: <32899.patch.2bc1b5051033@nixpkgs.nixlore.dev>
 In-Reply-To: <32899@nixpkgs.nixlore.dev>
 References: <32899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899/commits/b3c8c6bfc96884f0a139c11a5d9f02dea9ebbb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899/commits/2bc1b5051033ebf3684b50ed74ef12b6c82693b7
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-fhs-userenv/chrootenv.c              | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../build-fhs-userenv/chrootenv.c             | 93 ++++++++++++++-----
+ 1 file changed, 69 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-index 8d6c98959cc9..97e69b7d0b22 100644
+index 97e69b7d0b22..3567a8d1048d 100644
 --- a/pkgs/build-support/build-fhs-userenv/chrootenv.c
 +++ b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-@@ -98,10 +98,12 @@ int nftw_rm(const char *path, const struct stat *sb, int type,
+@@ -10,6 +10,7 @@
+ #include <ftw.h>
+ #include <sched.h>
+ #include <stdarg.h>
++#include <stdbool.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -43,33 +44,80 @@ char **env_build(char *names[], size_t len) {
+   return ret;
+ }
  
- #define LEN(x) sizeof(x) / sizeof(*x)
+-struct bind {
+-  char *from;
+-  char *to;
+-};
++void bind(char *from, char *to) {
++  if (mkdir(to, 0755) < 0)
++    errorf(EX_IOERR, "mkdir");
  
-+#define REQUIREMENTS "Linux version >= 3.19 built with CONFIG_USER_NS option"
+-struct bind binds[] = {{"/", "host"},   {"/proc", "proc"}, {"/sys", "sys"},
+-                       {"/nix", "nix"}, {"/tmp", "tmp"},   {"/var", "var"},
+-                       {"/run", "run"}, {"/dev", "dev"},   {"/home", "home"}};
++  if (mount(from, to, "bind", MS_BIND | MS_REC, NULL) < 0)
++    errorf(EX_OSERR, "mount");
++}
 +
- int main(int argc, char *argv[]) {
-   if (argc < 2) {
-     fprintf(stderr, "Usage: %s command [arguments...]\n"
--                    "Requires Linux kernel >= 3.19 with CONFIG_USER_NS.\n",
-+                    "Requires " REQUIREMENTS ".\n",
-             argv[0]);
-     exit(EX_USAGE);
++char *strjoin(char *dir, char *name) {
++  char *path = malloc(strlen(dir) + strlen(name) + 1);
++
++  if (path == NULL)
++    errorf(EX_OSERR, "malloc");
++
++  if (strcpy(path, dir) < 0)
++    errorf(EX_IOERR, "strcpy");
++
++  if (strcat(path, name) < 0)
++    errorf(EX_IOERR, "strcat");
++
++  return path;
++}
++
++#define LEN(x) sizeof(x) / sizeof(*x)
++
++char *bind_blacklist[] = {".", "..", "bin", "etc", "host", "usr"};
++
++bool bind_blacklisted(char *name) {
++  for (size_t i = 0; i < LEN(bind_blacklist); i++) {
++    if (!strcmp(bind_blacklist[i], name))
++      return true;
++  }
++
++  return false;
++}
++
++bool isdir(char *path) {
++  struct stat buf;
++  stat(path, &buf);
++  return S_ISDIR(buf.st_mode);
++}
++
++void bind_to_cwd(char *prefix) {
++  DIR *prefix_dir = opendir(prefix);
+ 
+-void bind(struct bind *bind) {
+-  DIR *src = opendir(bind->from);
++  if (prefix_dir == NULL)
++    errorf(EX_OSERR, "opendir");
+ 
+-  if (src) {
+-    if (closedir(src) < 0)
+-      errorf(EX_IOERR, "closedir");
++  struct dirent *prefix_dirent;
+ 
+-    if (mkdir(bind->to, 0755) < 0)
+-      errorf(EX_IOERR, "mkdir");
++  while (prefix_dirent = readdir(prefix_dir)) {
++    if (bind_blacklisted(prefix_dirent->d_name))
++      continue;
++
++    char *prefix_dirent_path = strjoin(prefix, prefix_dirent->d_name);
++
++    if (isdir(prefix_dirent_path)) {
++      bind(prefix_dirent_path, prefix_dirent->d_name);
++    } else {
++      char *host_target = strjoin("host/", prefix_dirent->d_name);
+ 
+-    if (mount(bind->from, bind->to, "bind", MS_BIND | MS_REC, NULL) < 0)
+-      errorf(EX_OSERR, "mount");
++      if (symlink(host_target, prefix_dirent->d_name) < 0)
++        errorf(EX_IOERR, "symlink");
+ 
+-  } else {
+-    // https://github.com/NixOS/nixpkgs/issues/31104
+-    if (errno != ENOENT)
+-      errorf(EX_OSERR, "opendir");
++      free(host_target);
++    }
++
++    free(prefix_dirent_path);
    }
-@@ -128,7 +130,7 @@ int main(int argc, char *argv[]) {
-     // If we are root, no need to create new user namespace.
-     if (uid == 0) {
-       if (unshare(CLONE_NEWNS) < 0)
--        errorf(EX_OSERR, "unshare() failed: You may have an old kernel or have CLONE_NEWUSER disabled by your distribution security settings.");
-+        errorf(EX_OSERR, "unshare: requires " REQUIREMENTS);
-       // Mark all mounted filesystems as slave so changes
-       // don't propagate to the parent mount namespace.
-       if (mount(NULL, "/", NULL, MS_REC | MS_SLAVE, NULL) < 0)
-@@ -136,8 +138,13 @@ int main(int argc, char *argv[]) {
-     } else {
-       // Create new mount and user namespaces. CLONE_NEWUSER
-       // requires a program to be non-threaded.
--      if (unshare(CLONE_NEWNS | CLONE_NEWUSER) < 0)
--        errorf(EX_OSERR, "unshare");
-+      if (unshare(CLONE_NEWNS | CLONE_NEWUSER) < 0) {
-+        if (access("/tmp/proc/sys/kernel/unprivileged_userns_clone", F_OK) < 0)
-+          errorf(EX_OSERR, "unshare: requires " REQUIREMENTS);
-+        else
-+          errorf(EX_OSERR, "unshare: run `sudo sysctl -w "
-+                           "kernel.unprivileged_userns_clone=1`");
-+      }
++
++  bind(prefix, "host");
++
++  if (closedir(prefix_dir) < 0)
++    errorf(EX_IOERR, "closedir");
+ }
  
-       // Map users and groups to the parent namespace.
-       // setgroups is only available since Linux 3.19:
-@@ -170,7 +177,8 @@ int main(int argc, char *argv[]) {
-   if (waitpid(cpid, &status, 0) < 0)
-     errorf(EX_OSERR, "waitpid");
+ void spitf(char *path, char *fmt, ...) {
+@@ -96,8 +144,6 @@ int nftw_rm(const char *path, const struct stat *sb, int type,
+   return 0;
+ }
  
--  if (nftw(root, nftw_rm, getdtablesize(), FTW_DEPTH | FTW_MOUNT | FTW_PHYS) < 0)
-+  if (nftw(root, nftw_rm, getdtablesize(), FTW_DEPTH | FTW_MOUNT | FTW_PHYS) <
-+      0)
-     errorf(EX_IOERR, "nftw");
+-#define LEN(x) sizeof(x) / sizeof(*x)
+-
+ #define REQUIREMENTS "Linux version >= 3.19 built with CONFIG_USER_NS option"
  
-   if (WIFEXITED(status))
+ int main(int argc, char *argv[]) {
+@@ -157,8 +203,7 @@ int main(int argc, char *argv[]) {
+     if (chdir(root) < 0)
+       errorf(EX_IOERR, "chdir");
+ 
+-    for (size_t i = 0; i < LEN(binds); i++)
+-      bind(&binds[i]);
++    bind_to_cwd("/");
+ 
+     if (chroot(root) < 0)
+       errorf(EX_OSERR, "chroot");
