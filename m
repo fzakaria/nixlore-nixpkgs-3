@@ -1,37 +1,23 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stop cursor blinking in gnome-terminal
-Date: Wed, 20 Dec 2017 13:17:22 +0000
-Message-ID: <32892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Wed, 20 Dec 2017 13:21:04 +0000
+Message-ID: <32866.rc158020906@nixpkgs.nixlore.dev>
+In-Reply-To: <32866.rc157924734@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev> <32866.rc157924734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32892
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#discussion_r158020906
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I wanted to stop cursor blinking in gnome-terminal, so I ended up learning about gsettings via https://wiki.gnome.org/Apps/Terminal/FAQ.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16247,6 +16247,10 @@ with pkgs;
+>  
+>    opera = callPackage ../applications/networking/browsers/opera {};
+>  
+> +  orca = python3Packages.callPackage ../applications/misc/orca {
+> +    yelp-tools = gnome3.yelp_tools;
 
-In order to configure gnome programs, gsettings is required. 
-
-The module specifying services.gnome3.gnome-terminal-server.enable should automatically install the package providing gsettings, if there is one.
-
-### Steps to reproduce
-
-```
-command-not-found gsettings 
-`gsettings: command not found`
-```
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32892
+Done
