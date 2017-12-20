@@ -1,15 +1,16 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-info: apply SC1117 suggested fix
-Date: Wed, 20 Dec 2017 00:37:08 +0000
-Message-ID: <32857.c352929715@nixpkgs.nixlore.dev>
-In-Reply-To: <32857@nixpkgs.nixlore.dev>
-References: <32857@nixpkgs.nixlore.dev>
+Subject: Re: solvespace release-17.09
+Date: Wed, 20 Dec 2017 00:37:33 +0000
+Message-ID: <32819.c352929780@nixpkgs.nixlore.dev>
+In-Reply-To: <32819@nixpkgs.nixlore.dev>
+References: <32819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32857#issuecomment-352929715
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32819#issuecomment-352929780
+X-GitHub-Login: nickbeljaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is an option to be overridden :) https://github.com/NixOS/nixpkgs/blob/c7c79eb19cb977e51caeeae4092d43c5dee630fc/pkgs/top-level/all-packages.nix#L19522
+@jtojnar I mean installed with eq procedure "nix-env -iA nixos.solvespace". My `English` supported with google and may be trrible. :) I weel read Your link tomorrow. Much needs to be understood.
+PS We can close issuse how procedure?
