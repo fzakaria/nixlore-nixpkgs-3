@@ -1,21 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
-Date: Wed, 20 Dec 2017 00:43:26 +0000
-Message-ID: <30881.c352930730@nixpkgs.nixlore.dev>
-In-Reply-To: <30881@nixpkgs.nixlore.dev>
-References: <30881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchwork: init at 3.8.0 (WIP)
+Date: Wed, 20 Dec 2017 09:30:27 +0000
+Message-ID: <31052.c353011544@nixpkgs.nixlore.dev>
+In-Reply-To: <31052@nixpkgs.nixlore.dev>
+References: <31052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881#issuecomment-352930730
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31052#issuecomment-353011544
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased this to latest nixpkgs-unstable.
-
-The gitlab service module still seems to be broken on current nixpkgs-unstable - at least the corresponding VM test fails, and I'm unable to get a new gitlab set up via the nixos module either.
-
-So I don't really see how merging this breaks gitlab more than it currently already is.
-
-@globin, @fpletz: Could you please elaborate?
+@yegortimoshenko I was told (on irc) that you have experience with electron? Care to help?
