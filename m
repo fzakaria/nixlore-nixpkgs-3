@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Private Channels?
-Date: Sat, 18 Nov 2017 21:17:59 +0000
-Message-ID: <13517.closed.1511039879@nixpkgs.nixlore.dev>
-In-Reply-To: <13517@nixpkgs.nixlore.dev>
-References: <13517@nixpkgs.nixlore.dev>
+Subject: Re: GTK themes and icons can be selected, but not loading.
+Date: Wed, 20 Dec 2017 04:25:37 +0000
+Message-ID: <13537.c352961544@nixpkgs.nixlore.dev>
+In-Reply-To: <13537@nixpkgs.nixlore.dev>
+References: <13537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13517
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13537#issuecomment-352961544
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should be largely solved by now except for icon theme cache: to fix the missing cache, there should be a an additional step to generate it during the build.
