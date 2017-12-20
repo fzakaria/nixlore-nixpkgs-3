@@ -1,23 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Wed, 20 Dec 2017 23:38:17 +0000
-Message-ID: <32899.rc158164355@nixpkgs.nixlore.dev>
-In-Reply-To: <32899.rc158163167@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev> <32899.rc158163167@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2017 23:38:24 +0000
+Message-ID: <32899.rc158164376@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158164224@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158164224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158164355
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158164376
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -161,7 +230,7 @@ int main(int argc, char *argv[]) {
-> 
->      argv++;
-> 
-> -    if (execvpe(*argv, argv, env_build(env_whitelist, LEN(env_whitelist))) < 0)
-> +    if (execvpe(*argv, argv, env_filter(environ)) < 0)
+> @@ -20,56 +21,112 @@
+> [...]
+> -
+> -  for (size_t i = 0; i < len; i++) {
+> -    if ((env = getenv(names[i]))) {
+> -      if (asprintf(ptr++, "%s=%s", names[i], env) < 0)
+> -        errorf(EX_OSERR, "asprintf");
+> +#define LEN(x) sizeof(x) / sizeof(*x)
+> +
+> +char *env_blacklist[] = {};
 
-I agree, I'm going to do that. Thanks!
+Ah it's supposed to be a constant... `const char * const` then.
