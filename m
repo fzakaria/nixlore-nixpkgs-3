@@ -1,27 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libbitcoin: 2.11.0 -> 3.4.0
-Date: Wed, 20 Dec 2017 23:25:26 +0000
-Message-ID: <32904.rc158162363@nixpkgs.nixlore.dev>
-In-Reply-To: <32904.patch.4fea55ef330b@nixpkgs.nixlore.dev>
-References: <32904@nixpkgs.nixlore.dev> <32904.patch.4fea55ef330b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
+Date: Wed, 20 Dec 2017 23:27:34 +0000
+Message-ID: <32899.rc158162710@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158152357@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158152357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904#discussion_r158162363
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158162710
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -20,56 +21,112 @@
 > [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1wrlzani3wdjkmxqwjh30i8lg3clrzwcx2di7c9sdpnsbda985gb";
-> +  };
+> +  char **filtered_envp = malloc(sizeof(*envp));
+> +  size_t n = 0;
 > +
-> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-> +  buildInputs = [ libbitcoin secp256k1 ];
-> +  propagatedBuildInputs = [ zeromq ];
+> +  while (*envp != NULL) {
+> +    bool blacklisted = false;
+> +
+> +    for (size_t i = 0; i < LEN(env_blacklist); i++) {
+> +      if (!strncmp(*envp, env_blacklist[i], strlen(env_blacklist[i]))) {
 
-Why is `zeromq` propagated?
+The second parameter should be the index of the first '=' in the string indeed.
