@@ -1,27 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Wed, 20 Dec 2017 23:36:05 +0000
-Message-ID: <32899.rc158163999@nixpkgs.nixlore.dev>
-In-Reply-To: <32899.rc158151294@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev> <32899.rc158151294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libbitcoin: 2.11.0 -> 3.4.0
+Date: Wed, 20 Dec 2017 23:36:09 +0000
+Message-ID: <32904.rc158164015@nixpkgs.nixlore.dev>
+In-Reply-To: <32904.rc158162363@nixpkgs.nixlore.dev>
+References: <32904@nixpkgs.nixlore.dev> <32904.rc158162363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158163999
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904#discussion_r158164015
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -20,56 +21,112 @@
+> diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> -      if (asprintf(ptr++, "%s=%s", names[i], env) < 0)
-> -        errorf(EX_OSERR, "asprintf");
-> +#define LEN(x) sizeof(x) / sizeof(*x)
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1wrlzani3wdjkmxqwjh30i8lg3clrzwcx2di7c9sdpnsbda985gb";
+> +  };
 > +
-> +char *env_blacklist[] = {};
-> +
-> +char **env_filter(char *envp[]) {
-> +  char **filtered_envp = malloc(sizeof(*envp));
+> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+> +  buildInputs = [ libbitcoin secp256k1 ];
+> +  propagatedBuildInputs = [ zeromq ];
 
-Thanks!
+I could add a `zeromq` parameter at the beginning of the `libbitcoin-client` definition, but it seems like `zeromq` is a direct dependency of `libbitcoin-protocol` instead, so I thought this makes more sense.
