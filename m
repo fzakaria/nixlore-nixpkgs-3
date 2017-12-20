@@ -1,17 +1,18 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Add me, @Ericson2314, to a few things please
-Date: Tue, 19 Dec 2017 23:59:46 +0000
-Message-ID: <32827.r84629382@nixpkgs.nixlore.dev>
-In-Reply-To: <32827@nixpkgs.nixlore.dev>
-References: <32827@nixpkgs.nixlore.dev>
+Subject: Re: solvespace release-17.09
+Date: Wed, 20 Dec 2017 00:02:56 +0000
+Message-ID: <32819.c352924028@nixpkgs.nixlore.dev>
+In-Reply-To: <32819@nixpkgs.nixlore.dev>
+References: <32819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32827#pullrequestreview-84629382
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32819#issuecomment-352924028
+X-GitHub-Login: nickbeljaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jtojnar Jan, please, do one more test - click open in Your solvespace. I got a clean 17.09 and it has a  solvespace 3.0 workload with a visible menu and white fields of sizes, but it suffers from an old error - it crashes on the clik File -> Open, check it out please.
 
-Reviewed-by: nbp <nbp@users.noreply.github.com>
+PS Do You have an explanation why the prog installed in the clean 17.09 differs from the program installed exactly in 17.09 in which it was previously build from a local tree?
+I come up with one explanation - some libraries are not reinstalled at the same time.
