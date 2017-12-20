@@ -1,19 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termite: add patch to fix handling nix urls
-Date: Wed, 20 Dec 2017 19:56:30 +0000
-Message-ID: <32862.c353166549@nixpkgs.nixlore.dev>
-In-Reply-To: <32862@nixpkgs.nixlore.dev>
-References: <32862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: set buildInputs in nix-shell env
+Date: Wed, 20 Dec 2017 19:58:12 +0000
+Message-ID: <32821.c353166981@nixpkgs.nixlore.dev>
+In-Reply-To: <32821@nixpkgs.nixlore.dev>
+References: <32821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32862#issuecomment-353166549
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32821#issuecomment-353166981
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that v13 also adds support for fancy hyperlinks, see: https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda
+> In any case, `systemBuildInputs` should not be in `nativeBuildInputs` because these inputs are for the host machine, not the build machine. So if you don't want `systemBuildInputs` to go into `buildInputs`, then they should be removed entirely.
 
-@jtojnar check your config, maybe? I thought the default was `clickable_url = true` but might be worth setting explicitly to see if that helps.
-
-Mouse-over should underline and then be clickable (using `browser` config, probably falls back to $BROWSER or somethiing?)
+You are right, that is a good point. Let's fix that issue now and worry about whether to remove them entirely or not in a separate PR.
