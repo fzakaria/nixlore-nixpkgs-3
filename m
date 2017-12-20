@@ -1,32 +1,25 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dejavu-fonts outputHash fails with non-standard NIX_STORE_DIR
-Date: Wed, 20 Dec 2017 19:49:41 +0000
-Message-ID: <32909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Drop outdated Haskell package sets
+Date: Wed, 20 Dec 2017 19:54:16 +0000
+Message-ID: <32891.c353166015@nixpkgs.nixlore.dev>
+In-Reply-To: <32891@nixpkgs.nixlore.dev>
+References: <32891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32909
-X-GitHub-Login: dylex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32891#issuecomment-353166015
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> In what sense were these package sets broken?
 
-Because dejavu-fonts includes an absolute symlink into dejavu-fonts-minmal, its outputHash depends on NIX_STORE_DIR. If this is set to something other than `/nix/store`, the check fails:
+Well, any attempt to compile a non-trivial package in one of those package sets is going to fail. The old compilers cannot deal with the versions from LTS-10.x -- on which is main package set is based --, and the amount of effort it takes to configure manual overrides to fix all those issues is just  too big (i.e. I don't observe anyone doing it and I, personally, don't want to do it either). Hence, these package sets are very much unsupported and have been for years.
 
-```
-building path(s) '/mnt/home/sw/nix/store/5cc7abs1dxcfmqwrizixvwywyibs1c9s-dejavu-fonts-2.37'
-output path '/mnt/home/sw/nix/store/5cc7abs1dxcfmqwrizixvwywyibs1c9s-dejavu-fonts-2.37' has r:sha256 hash '13nayl6lmgg0nhmmanbh6aq76w0cb0i342k3nkcls3yyhzb4rhmd' when '1nf0h15p8yvjx36syq1034i3hix99lm8p54iyjw8dpa19i9jfkmd' was expected
-```
+> It seems to me that they are still convenient to have around if you want to test a feature on an old compiler.
 
-Perhaps this should be a relative symlink, though I'm not entirely sure why it needs to be a symlink at all rather than a copy.
+You can test builds with old compilers much more reliably by running
 
-## Technical details
+    nix-shell -p haskell.compiler.ghc784 --run "cabal new-build" 
 
- - system: `"x86_64-linux"`
- - host os: `Linux 3.10.0-693.5.2.el7.x86_64, CentOS Linux, 7 (Core)`
- - multi-user?: `no`
- - version: `nix-env (Nix) 1.11.15`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32909
+or something similar to it. That command has a MUCH higher chance of actually succeeding than trying to install a non-trivial working environment for GHC 7.8.4 with Nix.
