@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract files one at a time from all-cabal-hashes
-Date: Wed, 20 Dec 2017 23:19:47 +0000
-Message-ID: <32772.c353211482@nixpkgs.nixlore.dev>
-In-Reply-To: <32772@nixpkgs.nixlore.dev>
-References: <32772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
+Date: Wed, 20 Dec 2017 23:21:36 +0000
+Message-ID: <32899.rc158161818@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158159024@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158159024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32772#issuecomment-353211482
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158161818
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mightybyte Do you need this? Could you share a bit on why you'd rather not switch to 17.09?
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -20,56 +21,112 @@
+> [...]
+> +
+> +char *strjoin(char *dir, char *name) {
+> +  char *path = malloc(strlen(dir) + strlen(name) + 1);
+> +
+> +  if (path == NULL)
+> +    errorf(EX_OSERR, "malloc");
+> +
+> +  if (strcpy(path, dir) < 0)
+
+It should not be freed, the point is to allocate enough memory to hold combined string to reduce boilerplate. `free()` happens at other places.
