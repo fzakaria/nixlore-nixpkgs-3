@@ -1,21 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Switch install ISOs & netboot to overlayfs from unionfs-fuse
-Date: Wed, 20 Dec 2017 14:44:37 +0000
-Message-ID: <32897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Drop outdated Haskell package sets
+Date: Wed, 20 Dec 2017 14:47:00 +0000
+Message-ID: <32891.c353081865@nixpkgs.nixlore.dev>
+In-Reply-To: <32891@nixpkgs.nixlore.dev>
+References: <32891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32897
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32891#issuecomment-353081865
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc got it working with this for the AArch64 community box:
+In what sense were these package sets broken? It seems to me that they are still convenient to have around if you want to test a feature on an old compiler but I admit that most people will never use them. 
 
-https://github.com/nix-community/aarch64-build-box/blob/7516c1b84fe861d0b01200ecf1f762051be08475/modules/netboot.nix#L33-L59
-
-Presumably the hackiness could be lowered by doing a thing like we already do for unionfs-fuse:
-https://github.com/NixOS/nixpkgs/blob/61da89bc8a5490c06642f6ff4b9a6ea61e5dc13b/nixos/modules/system/boot/stage-1-init.sh#L313
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32897
+EDIT: For the reasons see - #29791 #32704
