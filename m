@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xfce: "Don't show this message again" not working
-Date: Wed, 20 Dec 2017 19:13:58 +0000
-Message-ID: <32894.c353156013@nixpkgs.nixlore.dev>
-In-Reply-To: <32894@nixpkgs.nixlore.dev>
-References: <32894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termite: add patch to fix handling nix urls
+Date: Wed, 20 Dec 2017 19:15:58 +0000
+Message-ID: <32862.c353156546@nixpkgs.nixlore.dev>
+In-Reply-To: <32862@nixpkgs.nixlore.dev>
+References: <32862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32894#issuecomment-353156013
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32862#issuecomment-353156546
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll check if it's specific to this applet or not. Probably not.
+Good catch, added mention of the PR in the nix expression and patch file.
