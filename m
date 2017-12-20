@@ -1,17 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-info: apply SC1117 suggested fix
-Date: Wed, 20 Dec 2017 00:33:13 +0000
-Message-ID: <32857.c352929079@nixpkgs.nixlore.dev>
-In-Reply-To: <32857@nixpkgs.nixlore.dev>
-References: <32857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tarsnap service: correct doc for printStats
+Date: Wed, 20 Dec 2017 00:36:36 +0000
+Message-ID: <32873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32857#issuecomment-352929079
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32873
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then this has not affected the channel, see: https://github.com/nixos/nixpkgs/blob/2e001620d52ddbaa41fcd5ab8dfb5e36d204ea1c/pkgs/tools/nix/info/default.nix#L2
+###### Motivation for this change
 
-I didn't think that `nix-info` derivation used shellcheck, so I was wrong in my first comment anyway.
+Was unable to use the documentation to achieve the declared result
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32873
+base-commit: 6e2df0aed83f79ff600f39060a32df6e2069837c
