@@ -1,45 +1,33 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakatime: Explicit `checkPhase`
-Date: Thu, 21 Dec 2017 11:18:38 +0000
-Message-ID: <32935.patch.4be731124287@nixpkgs.nixlore.dev>
-In-Reply-To: <32935@nixpkgs.nixlore.dev>
-References: <32935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: init at 1.6.6
+Date: Thu, 21 Dec 2017 11:21:04 +0000
+Message-ID: <32936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32935/commits/4be731124287df330f187bae090e3d164c92d00b
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32936
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The actual tests write to the filesystem and lead to errors
+###### Motivation for this change
 
-Related #32244
+Adding gopass.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/wakatime/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/wakatime/default.nix b/pkgs/tools/misc/wakatime/default.nix
-index c1091d47c5a8..db69d934ad05 100644
---- a/pkgs/tools/misc/wakatime/default.nix
-+++ b/pkgs/tools/misc/wakatime/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, buildPythonApplication, fetchFromGitHub }:
- 
- buildPythonApplication rec {
--  name = "wakatime-${version}";
-+  pname = "wakatime";
-   version = "10.0.1";
- 
-   src = fetchFromGitHub {
-@@ -11,6 +11,10 @@ buildPythonApplication rec {
-     sha256 = "1bg8fzd3rdc6na0a7z1d55m2gbnfq6d72mf2jlyzc817r6dr4bfx";
-   };
- 
-+  checkPhase = ''
-+    $out/bin/wakatime --version 2>&1 | grep -q "${version}"
-+  '';
-+
-   meta = with stdenv.lib; {
-     inherit (src.meta) homepage;
-     description = "WakaTime command line interface";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32936
+base-commit: f1da7924254c545d0b29189d0ae6398302d6c553
