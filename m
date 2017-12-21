@@ -1,19 +1,22 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-bitcoinlib: init at 0.9.0
-Date: Thu, 21 Dec 2017 20:11:51 +0000
-Message-ID: <32948.c353446663@nixpkgs.nixlore.dev>
-In-Reply-To: <32948@nixpkgs.nixlore.dev>
-References: <32948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
+Date: Thu, 21 Dec 2017 20:13:59 +0000
+Message-ID: <32947.rc158368523@nixpkgs.nixlore.dev>
+In-Reply-To: <32947.rc158367012@nixpkgs.nixlore.dev>
+References: <32947@nixpkgs.nixlore.dev> <32947.rc158367012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32948#issuecomment-353446663
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#discussion_r158368523
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: 
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
+> @@ -71,4 +71,12 @@ self: super: {
+>    # https://github.com/aristidb/aws/issues/238
+>    aws = doJailbreak super.aws;
+>  
+> +  # There's no 8.2 testsuite
 
-```
-nix-shell --pure -p python3Packages.bitcoinlib --run 'python3 -c "import bitcoin.rpc"'
-```
+👍
