@@ -1,15 +1,35 @@
 From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libbitcoin: 2.11.0 -> 3.4.0
-Date: Thu, 21 Dec 2017 02:08:22 +0000
-Message-ID: <32904.c353237886@nixpkgs.nixlore.dev>
-In-Reply-To: <32904@nixpkgs.nixlore.dev>
-References: <32904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secp256k1: 2016-11-27 -> 2017-12-18
+Date: Thu, 21 Dec 2017 02:17:59 +0000
+Message-ID: <32919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904#issuecomment-353237886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32919
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Not sure if we should run tests though. The ones for the `libbitcoin` package are very time consuming.
+###### Motivation for this change
+
+Update to latest. Also, disable benchmarks and tests, since we don't run them. Or should we actually run them?
+
+**NOTE**: I have no idea about cryptography.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32919
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
