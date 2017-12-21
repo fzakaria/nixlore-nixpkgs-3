@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] http-prompt: disable tests
-Date: Thu, 21 Dec 2017 01:35:28 +0000
-Message-ID: <32856.merged.1513820128@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2017 01:36:14 +0000
+Message-ID: <32856.c353232945@nixpkgs.nixlore.dev>
 In-Reply-To: <32856@nixpkgs.nixlore.dev>
 References: <32856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32856#issuecomment-353232945
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b58cda709de04fd1eeeee056192ce108c4b3240a.
+Activation of the tests is the result of #32244.
