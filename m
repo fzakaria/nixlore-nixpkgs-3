@@ -1,33 +1,38 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Roger Qiu" <roger.qiu@polyhack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.dat: init at 13.9.2
-Date: Thu, 21 Dec 2017 12:42:29 +0000
-Message-ID: <32939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.dat: init at 13.9.2
+Date: Thu, 21 Dec 2017 12:42:30 +0000
+Message-ID: <32939.patch.c4bb4252cb35@nixpkgs.nixlore.dev>
+In-Reply-To: <32939@nixpkgs.nixlore.dev>
+References: <32939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32939/commits/c4bb4252cb351dae91797bf32186697a836ebadb
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added dat with node2nix 1.5.0. Dat requires `node-gyp-build`, which I added as well. Dat and node-gyp-build is both added to v6 and v8. v8 was missing node-gyp and node-pre-gyp.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This adds dat to both nodePackages_6_x and nodePackages_8_x.
+This package requires node-gyp-build which is also added to both package sets.
+Finally nodePackages_8_x was missing node-gyp and node-pre-gyp.
 ---
+ pkgs/development/node-packages/default-v6.nix |    6 +-
+ pkgs/development/node-packages/default-v8.nix |    6 +-
+ .../node-packages/node-packages-v4.nix        |   74 +-
+ .../node-packages/node-packages-v6.json       |    2 +
+ .../node-packages/node-packages-v6.nix        | 3733 ++++++++++----
+ .../node-packages/node-packages-v8.json       |    4 +
+ .../node-packages/node-packages-v8.nix        | 4321 ++++++++++++++++-
+ 7 files changed, 6854 insertions(+), 1292 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32939
-base-commit: f1da7924254c545d0b29189d0ae6398302d6c553
+[nixlore: this patch is 322754 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/default-v6.nix b/pkgs/development/node-packages/default-v6.nix
+diff --git a/pkgs/development/node-packages/default-v8.nix b/pkgs/development/node-packages/default-v8.nix
+diff --git a/pkgs/development/node-packages/node-packages-v4.nix b/pkgs/development/node-packages/node-packages-v4.nix
+diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
+diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
+diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c4bb4252cb351dae91797bf32186697a836ebadb.patch
