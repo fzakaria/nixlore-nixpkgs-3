@@ -1,29 +1,32 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Thu, 21 Dec 2017 03:50:46 +0000
-Message-ID: <32899.c353251477@nixpkgs.nixlore.dev>
-In-Reply-To: <32899@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsoundio: Fix build on darwin
+Date: Thu, 21 Dec 2017 05:23:15 +0000
+Message-ID: <32922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#issuecomment-353251477
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32922
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, @dezgeg: again, thanks for the review. I've fixed most of the problems that you told me about in https://github.com/NixOS/nixpkgs/pull/32899/commits/08156be327054bf17bd746b26d56f08f926d1413 (see commit log) except where I explicitly disagree:
+###### Motivation for this change
+I've fixed the libsoundio build on darwin
 
-* I agree that it's preferable to free memory after it has been used but I don't think that memory (or any other resource) should be explicitly handled before exit. Kernel mostly does that for us.
-* I disagree with @Mic92 in https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158158993: I believe that function name is more informative and better for error reports. However, I've implemented argument logging. Also, now user-targeted messages are printed via `fputs` and not `errorf`, i.e. without source filename, line and `strerror`, and on a separate line. Before:
-  ```
-  $ ./chrootenv ls
-  chrootenv.c:100: unshare: run `sudo sysctl -w kernel.unprivileged_userns_clone=1`: operation not permitted
-  ```
-  After:
-  ```
-  $ ./chrootenv ls
-  Run: sudo sysctl -w kernel.unprivileged_userns_clone=1
-  chrootenv.c:100: unshare: operation not permitted
-  ```
-* `clang-format` might have its quirks, but it's a standard way to indent C code. It might handle one line out of 250 rather badly, but on average, it indents code way better than most people do / have time for.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32922
+base-commit: 127d3ef16d347da40970fde7cc0580f768c79f48
