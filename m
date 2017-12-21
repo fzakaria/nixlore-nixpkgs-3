@@ -1,33 +1,43 @@
-From: "lebel" <lebel@users.noreply.github.com>
+From: "David Lebel" <lebel@lebel.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makemkv: 1.10.7 -> 1.10.8
-Date: Thu, 21 Dec 2017 18:02:53 +0000
-Message-ID: <32945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makemkv: 1.10.7 -> 1.10.8
+Date: Thu, 21 Dec 2017 18:02:54 +0000
+Message-ID: <32945.patch.7f0e2dde8775@nixpkgs.nixlore.dev>
+In-Reply-To: <32945@nixpkgs.nixlore.dev>
+References: <32945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32945/commits/7f0e2dde87751b4523914be5dbd3fbeaca373586
 X-GitHub-Login: lebel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/makemkv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32945
-base-commit: 005628a94b314e72100f0400fb7d6bb4a17c8b2b
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+index ae7625d1972a..1e890c24db1a 100644
+--- a/pkgs/applications/video/makemkv/default.nix
++++ b/pkgs/applications/video/makemkv/default.nix
+@@ -4,17 +4,17 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "makemkv-${ver}";
+-  ver = "1.10.7";
++  ver = "1.10.8";
+   builder = ./builder.sh;
+ 
+   src_bin = fetchurl {
+     url = "http://www.makemkv.com/download/makemkv-bin-${ver}.tar.gz";
+-    sha256 = "2b9a9e6fb779bc876371b2f88b23fddad3e92d6449fe5d1541dcd9ad04e01eac";
++    sha256 = "b7861aa7b03203f50d2ce3130f805c4b0406d13aec597648050349fa8b084b29";
+   };
+ 
+   src_oss = fetchurl {
+     url = "http://www.makemkv.com/download/makemkv-oss-${ver}.tar.gz";
+-    sha256 = "be61fcee31dc52944ec7ef440ff8fffbc140d24877e6afb19149c541564eb654";
++    sha256 = "d17cfd916a9bdda35b1065bce86a48a987caf9ffb4d6861609458f9f312603c7";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
