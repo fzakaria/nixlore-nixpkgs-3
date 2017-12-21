@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
-Date: Thu, 21 Dec 2017 22:22:16 +0000
-Message-ID: <32954.c353472682@nixpkgs.nixlore.dev>
-In-Reply-To: <32954@nixpkgs.nixlore.dev>
-References: <32954@nixpkgs.nixlore.dev>
+Subject: Re: bootstrap-tools needs to be updated
+Date: Thu, 21 Dec 2017 22:47:46 +0000
+Message-ID: <32782.c353477105@nixpkgs.nixlore.dev>
+In-Reply-To: <32782@nixpkgs.nixlore.dev>
+References: <32782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353472682
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32782#issuecomment-353477105
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran `git diff` :-)  Shall we report it upstream?  (just kidding)
+It'd be great if a bootstrap-tools refresh included https://github.com/NixOS/nixpkgs/pull/32954 for compat reasons.
