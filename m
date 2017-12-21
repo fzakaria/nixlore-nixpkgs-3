@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Thu, 21 Dec 2017 00:32:00 +0000
-Message-ID: <32899.rc158171312@nixpkgs.nixlore.dev>
-In-Reply-To: <32899.patch.08156be32705@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev> <32899.patch.08156be32705@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2017 00:40:50 +0000
+Message-ID: <32899.rc158172347@nixpkgs.nixlore.dev>
+In-Reply-To: <32899.rc158158993@nixpkgs.nixlore.dev>
+References: <32899@nixpkgs.nixlore.dev> <32899.rc158158993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158171312
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158172347
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -96,16 +153,24 @@ int nftw_rm(const char *path, const struct stat *sb, int type,
+> @@ -20,56 +21,112 @@
 > [...]
-> +  if (getenv("NIX_CHROOTENV") != NULL)
-> +    errorf(EX_USAGE, "can't create chrootenv inside chrootenv");
 > +
-> +  if (setenv("NIX_CHROOTENV", "1", false) < 0)
-> +    errorf(EX_IOERR, "setenv");
+> +  filtered_envp[n] = NULL;
+> +  return filtered_envp;
+> +}
 > +
->    char tmpl[] = "/tmp/chrootenvXXXXXX";
->    char *root = mkdtemp(tmpl);
+> +void bind(char *from, char *to) {
+> +  if (mkdir(to, 0755) < 0)
+> +    errorf(EX_IOERR, "mkdir");
 
-`root` is not removed in the error case.
+While technically `mkdir` is a low-level syscall, everyone knows what `mkdir` does, or they would not be able to install NixOS in the first place :-)
+
+Also, I don't think you'd be able to come up with a more helpful message for `unshare` than what we currently have. What about `asprintf`, `getenv`, `nftw`? In fact, if I were to remove `unshare` from error messages that currently have it, it would make debugging harder for me.
+
+Also, using function name makes error much more googleable, which helps if it's user-recoverable.
+
+`strerror` is supposed to generate user-friendly messages, and I think it's doing a pretty good job. `mkdir(/foo/bar): no such file or directory` is a user-friendly error message.
