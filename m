@@ -1,15 +1,33 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ELK: 5.6.1 -> 5.6.5 & add ELK 6.1.0
-Date: Thu, 21 Dec 2017 19:57:49 +0000
-Message-ID: <32822.c353443831@nixpkgs.nixlore.dev>
-In-Reply-To: <32822@nixpkgs.nixlore.dev>
-References: <32822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] megaglest: 3.9.2 -> 3.13.0
+Date: Thu, 21 Dec 2017 19:59:26 +0000
+Message-ID: <32949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32822#issuecomment-353443831
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32949
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something funny is going on with using `"5"` and `"6"` as the names in the attribute set your're mapping over. `"elk5"` and `elk6` works.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @matejc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32949
+base-commit: 423dd6cc29b5ada2c927590ed73855b042f4cda2
