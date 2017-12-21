@@ -1,15 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [WIP/RFC] update firefox on 17.09
-Date: Thu, 21 Dec 2017 23:43:06 +0000
-Message-ID: <32956.c353485644@nixpkgs.nixlore.dev>
-In-Reply-To: <32956@nixpkgs.nixlore.dev>
-References: <32956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnuplot_full: init with support for lua/tikz/tex
+Date: Thu, 21 Dec 2017 23:45:34 +0000
+Message-ID: <32957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956#issuecomment-353485644
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32957
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW Some form of this patch must be applied to 17.09, thank you so so much for taking the initiative. I know this is a big job. 17.09 must be updated to FF57+.
+###### Motivation for this change
+
+#32941
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Test included that both demonstrates how to use gnuplot_full with tikz terminal, as well as verifying it continues to work moving forward.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32957
+base-commit: fc99ee5cebec0305d6f2407dc61a090eef60967a
