@@ -1,38 +1,54 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] nss: 3.32.1 -> 3.33
-Date: Thu, 21 Dec 2017 21:53:57 +0000
-Message-ID: <32956.patch.dbc5c71f8401@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] firefox: 56.0.2 -> 57.0
+Date: Thu, 21 Dec 2017 21:53:58 +0000
+Message-ID: <32956.patch.7d87e6de59c7@nixpkgs.nixlore.dev>
 In-Reply-To: <32956@nixpkgs.nixlore.dev>
 References: <32956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956/commits/dbc5c71f840140834e4d2ae681a53f06698a4510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956/commits/7d87e6de59c7148dd68e2b38012bbc185aaa0e1d
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5f2a090deddfbbf14c62bfe5998a0e03e485cb9)
+(cherry picked from commit 559433d0db3979f77befe73ad5c65b8500277629)
 ---
- pkgs/development/libraries/nss/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix   | 4 +---
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 5f0918d6451e..3e8ed856bfa8 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -9,11 +9,11 @@ let
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index d55334faa39b..c035a17d03c3 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -28,11 +28,9 @@
+ # Set to `privacySupport` or `false`.
  
- in stdenv.mkDerivation rec {
-   name = "nss-${version}";
--  version = "3.32.1";
-+  version = "3.33";
+ , webrtcSupport ? !privacySupport
+-, geolocationSupport ? !privacySupport
+-, googleAPISupport ? geolocationSupport
++, googleAPISupport ? !privacySupport
+ , crashreporterSupport ? false
  
-   src = fetchurl {
--    url = "mirror://mozilla/security/nss/releases/NSS_3_32_1_RTM/src/${name}.tar.gz";
--    sha256 = "0lj6c94102aa81bnjisnix09zfjly9aa1d6vrzxmcjmzynkrrrad";
-+    url = "mirror://mozilla/security/nss/releases/NSS_3_33_RTM/src/${name}.tar.gz";
-+    sha256 = "1r44qa4j7sri50mxxbnrpm6fxprwrhv76whi7bfq73j06syxmw4q";
-   };
+-, safeBrowsingSupport ? false
+ , drmSupport ? false
  
-   buildInputs = [ perl zlib sqlite ];
+ ## other
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 44586c1d2a19..1a4bd0309ce8 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -6,10 +6,10 @@ rec {
+ 
+   firefox = common rec {
+     pname = "firefox";
+-    version = "56.0.2";
++    version = "57.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "35f81e8163a254b7e134fc073acbcff63aa1025b9c6392377650a8f2d0a5f0c77211adb0ae3d8ac85f036bb387246934b8847f14a03fceb7fcbc5b3cf94c9392";
++      sha512 = "bd99ff97a2a6f824e6fbd36fd00193903159e309506b1e6945dcbc43a17a95aaa54a05f32131c56872e8860878ba6063008667955550f03aa8c7084f834d14fc";
+     };
+ 
+     patches =
