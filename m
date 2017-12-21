@@ -1,27 +1,21 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notary: init at 0.5.1
-Date: Thu, 21 Dec 2017 16:30:20 +0000
-Message-ID: <32712.rc158320999@nixpkgs.nixlore.dev>
-In-Reply-To: <32712.rc157308305@nixpkgs.nixlore.dev>
-References: <32712@nixpkgs.nixlore.dev> <32712.rc157308305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nrsc5: init at 20171129
+Date: Thu, 21 Dec 2017 16:44:07 +0000
+Message-ID: <32926.rc158324381@nixpkgs.nixlore.dev>
+In-Reply-To: <32926.rc158232253@nixpkgs.nixlore.dev>
+References: <32926@nixpkgs.nixlore.dev> <32926.rc158232253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32712#discussion_r158320999
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32926#discussion_r158324381
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/notary/default.nix b/pkgs/tools/security/notary/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +          Notary aims to make the internet more secure by making it easy for people to publish and verify content. We often rely on TLS to secure our communications with a web server which is inherently flawed, as any compromise of the server enables malicious content to be substituted for the legitimate content.
-> +
-> +          With Notary, publishers can sign their content offline using keys kept highly secure. Once the publisher is ready to make the content available, they can push their signed trusted collection to a Notary Server.
-> +
-> +          Consumers, having acquired the publisher's public key through a secure channel, can then communicate with any notary server or (insecure) mirror, relying only on the publisher's key to determine the validity and integrity of the received content.
-> +        '';
-> +        license = licenses.apache2;
+> diff --git a/pkgs/development/libraries/faad2/faad2-hdc-support.patch b/pkgs/development/libraries/faad2/faad2-hdc-support.patch
+> @@ -0,0 +1,644 @@
+> +From 176e496b2a5461af122e20054079887b0b3d46a8 Mon Sep 17 00:00:00 2001
 
-oups 😅
+The patch is from the nrsc5 package itself, which pulls from https://github.com/dsvensson/faad2
+during the build process and applies the patch. An alternative solution would be
+to add a separate package faad2-hdc, which is build from dsvensson faad2 branch.
