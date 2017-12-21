@@ -1,15 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Thu, 21 Dec 2017 05:24:33 +0000
-Message-ID: <32866.c353261220@nixpkgs.nixlore.dev>
-In-Reply-To: <32866@nixpkgs.nixlore.dev>
-References: <32866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.60.1 -> 0.61.0
+Date: Thu, 21 Dec 2017 07:10:13 +0000
+Message-ID: <32923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-353261220
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32923
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, you need to change the speech synthesiser. `generic` (default?) and `cicero` do not work, `dummy` is pretty useless. Pico is the only one that should work, since `env $(nix-build -A speechd)/bin/spd-say "Hello word!" -o pico` does speak, but Orca does not seem to like this one either. If you build `speechd` with `espeak` or `flite`, that finally works.
+###### Motivation for this change
+Upstream release
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32923
+base-commit: c98523d336f4249a0d2660e947270e8991005b5b
