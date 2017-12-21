@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocsigen-i18n: do not strip
-Date: Thu, 21 Dec 2017 17:25:02 +0000
-Message-ID: <32758.c353408580@nixpkgs.nixlore.dev>
-In-Reply-To: <32758@nixpkgs.nixlore.dev>
-References: <32758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnupg: 2.2.3 -> 2.2.4
+Date: Thu, 21 Dec 2017 17:46:45 +0000
+Message-ID: <32930.merged.1513878405@nixpkgs.nixlore.dev>
+In-Reply-To: <32930@nixpkgs.nixlore.dev>
+References: <32930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32758#issuecomment-353408580
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32930
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. It would be nice if the stripping phase were cautious with OCaml bytecode programs.
+Merged into staging as ab1362b7a55c49b24365b0aa1b6f0b45cfd02c63.
