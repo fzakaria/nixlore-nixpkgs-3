@@ -1,35 +1,39 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "pe@pijul.org" <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fixing tests for Google Compute Engine
-Date: Thu, 21 Dec 2017 17:59:05 +0000
-Message-ID: <32944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fixing tests for Google Compute Engine
+Date: Thu, 21 Dec 2017 17:59:06 +0000
+Message-ID: <32944.patch.85c70266ea7c@nixpkgs.nixlore.dev>
+In-Reply-To: <32944@nixpkgs.nixlore.dev>
+References: <32944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32944/commits/85c70266ea7c869dc5e2f70a608739ee5a952553
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new version of the `GoogleCloudPlatform` repository on GitHub broke the `google-compute-engine` derivation (the tests were failing because of a missing package).
-
-This PR fixes it by just adding python package `mock` to the relevant `buildInputs`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/virtualization/google-compute-engine/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32944
-base-commit: 005628a94b314e72100f0400fb7d6bb4a17c8b2b
+diff --git a/pkgs/tools/virtualization/google-compute-engine/default.nix b/pkgs/tools/virtualization/google-compute-engine/default.nix
+index bd766d7c5a9f..4621fe8f1567 100644
+--- a/pkgs/tools/virtualization/google-compute-engine/default.nix
++++ b/pkgs/tools/virtualization/google-compute-engine/default.nix
+@@ -7,6 +7,7 @@
+ , utillinux
+ , boto
+ , setuptools
++, mock
+ }:
+ 
+ buildPythonApplication rec {
+@@ -21,6 +22,8 @@ buildPythonApplication rec {
+     sha256 = "0hlzcrf6yhzan25f4wzy1vbncak9whhqzrzza026ly3sq0smmjpg";
+   };
+ 
++  buildInputs = [ mock ];
++
+   postPatch = ''
+     for file in $(find google_compute_engine -type f); do
+       substituteInPlace "$file" \
