@@ -1,57 +1,83 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [WIP/RFC] update firefox on 17.09
-Date: Thu, 21 Dec 2017 21:53:54 +0000
-Message-ID: <32956@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] rust: add 1.19 binary distribution
+Date: Thu, 21 Dec 2017 21:53:55 +0000
+Message-ID: <32956.patch.ad1872d0eb07@nixpkgs.nixlore.dev>
+In-Reply-To: <32956@nixpkgs.nixlore.dev>
+References: <32956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956/commits/ad1872d0eb0789fc0ad403802da6654b04d81f90
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Update firefox to the most recent stable release, fixes https://github.com/NixOS/nixpkgs/issues/32655.
-
-https://www.mozilla.org/en-US/firefox/57.0/releasenotes/
-https://www.mozilla.org/en-US/firefox/57.0.1/releasenotes/
-https://www.mozilla.org/en-US/firefox/57.0.2/releasenotes/
-
-Notably:
-
-> Firefox now exclusively supports extensions built using the WebExtension API, and unsupported legacy extensions will no longer work. Learn more about our efforts to improve the performance and security of extensions
-
-has potential to break many commonly used extensions. OTOH the latest release incorporates a number of security fixes that may be difficult to backport individually on top of current firefox included in 17.09.
-
-Note this uses a binary distribution of rust / cargo as I can't figure out how to bootstrap a recent enough version of cargo without either:
-
-- breaking backward compatibility of `buildRustPackage`
-- breaking something else in the process
-- breaking i686-linux support
-
-(or a combination of any of the above). My rust packing knowledge is severely lacking though.
-
-This uses rust 1.19.0 but we could perhaps jump straight to 1.22.1 (latest upstream stable release) which should cover minimum required rust version for firefox build for the whole of 17.09 supported lifetime - https://wiki.mozilla.org/Rust_Update_Policy_for_Firefox#Schedule.
-
-I'm also unsure if it makes sense to expose the new rust version attribute as top-level as it's only meant to be consumed by firefox.
-
-I have not yet tested build of all dependent packages as the nss / nspr update required by firefox triggers quite a rebuild and I wanted to check first the overall direction of this PR was acceptable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/compilers/rust/1.19.0-bin.nix | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 +++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/compilers/rust/1.19.0-bin.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32956
-base-commit: d85d144fd719e58cc344237bc1058284cf915904
+diff --git a/pkgs/development/compilers/rust/1.19.0-bin.nix b/pkgs/development/compilers/rust/1.19.0-bin.nix
+new file mode 100644
+index 000000000000..4876cc026ef6
+--- /dev/null
++++ b/pkgs/development/compilers/rust/1.19.0-bin.nix
+@@ -0,0 +1,40 @@
++{ stdenv, fetchurl, makeWrapper, buildRustPackage, cacert, zlib, curl }:
++
++let
++  platform =
++    if stdenv.system == "i686-linux"
++    then "i686-unknown-linux-gnu"
++    else if stdenv.system == "x86_64-linux"
++    then "x86_64-unknown-linux-gnu"
++    else if stdenv.system == "i686-darwin"
++    then "i686-apple-darwin"
++    else if stdenv.system == "x86_64-darwin"
++    then "x86_64-apple-darwin"
++    else throw "missing bootstrap url for platform ${stdenv.system}";
++
++  # fetch hashes by patching print-hashes.sh to not use the "$DATE" variable
++  # then running `print-hashes.sh 1.16.0`
++  bootstrapHash =
++    if stdenv.system == "i686-linux"
++    then "657b78f3c1a1b4412e12f7278e20cc318022fa276a58f0d38a0d15b515e39713"
++    else if stdenv.system == "x86_64-linux"
++    then "30ff67884464d32f6bbbde4387e7557db98868e87fb2afbb77c9b7716e3bff09"
++    else if stdenv.system == "i686-darwin"
++    then "bdfd2189245dc5764c9f26bdba1429c2bf9d57477d8e6e3f0ba42ea0dc63edeb"
++    else if stdenv.system == "x86_64-darwin"
++    then "5c668fb60a3ba3e97dc2cb8967fc4bb9422b629155284dcb89f94d116bb17820"
++    else throw "missing bootstrap hash for platform ${stdenv.system}";
++
++  src = fetchurl {
++     url = "https://static.rust-lang.org/dist/rust-${version}-${platform}.tar.gz";
++     sha256 = bootstrapHash;
++  };
++
++  # Note: the version  MUST be one version prior to the version we're
++  # building
++  version = "1.19.0";
++in import ./binaryBuild.nix
++  { inherit stdenv fetchurl makeWrapper cacert zlib buildRustPackage curl;
++    inherit version src platform;
++    versionType = "binary";
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19348a379801..940e989d200f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6129,6 +6129,12 @@ with pkgs;
+   rustStable = callPackage ../development/compilers/rust {
+     inherit (llvmPackages_4) llvm;
+   };
++
++  rust119bin = lowPrio (callPackage ../development/compilers/rust/1.19.0-bin.nix {
++     buildRustPackage = callPackage ../build-support/rust {
++       rust = rust119bin;
++     };
++  });
+   rustBeta = lowPrio (recurseIntoAttrs (callPackage ../development/compilers/rust/beta.nix {}));
+ 
+   rustNightly = rustBeta;
