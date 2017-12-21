@@ -1,27 +1,37 @@
-From: "berce" <berce@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
-Date: Thu, 21 Dec 2017 08:47:29 +0000
-Message-ID: <32924.rc158222598@nixpkgs.nixlore.dev>
-In-Reply-To: <32924.rc158216284@nixpkgs.nixlore.dev>
-References: <32924@nixpkgs.nixlore.dev> <32924.rc158216284@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] kde-applications: 17.08.3 -> 17.12.0
+Date: Thu, 21 Dec 2017 08:55:59 +0000
+Message-ID: <32927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#discussion_r158222598
-X-GitHub-Login: berce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
-> @@ -1,38 +1,59 @@
-> [...]
-> -  hardeningDisable = [ "format" ];
-> -
-> -  pythonPath = with python3Packages; [ pyxdg ];
-> +  nativeBuildInputs = [ pkgconfig autoreconfHook intltool itstool texinfo ];
-> +
-> +  propagatedBuildInputs = [ pyxdg ];
-> +
-> +  buildInputs = [ libtool glib dotconf libsndfile libao libpulseaudio alsaLib ]
+###### Motivation for this change
 
-Done
+Currently building here so will use it as daily driver it for a day or two and if all ok, merge to master.
+
+Follow-up to #31448.
+
+Cc: @adisbladis @bkchr @ttuegel
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32927
+base-commit: 3168fcd07b79977f9c864d1fca36a241ea860f11
