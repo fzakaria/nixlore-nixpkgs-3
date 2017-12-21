@@ -1,35 +1,33 @@
-From: "Francesco Gazzetta" <francygazz@gmail.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] megaglest: build the map and model editors too
-Date: Thu, 21 Dec 2017 19:59:30 +0000
-Message-ID: <32949.patch.5c8ca3de03f9@nixpkgs.nixlore.dev>
-In-Reply-To: <32949@nixpkgs.nixlore.dev>
-References: <32949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 12.0.3 -> 12.0.4
+Date: Thu, 21 Dec 2017 20:01:32 +0000
+Message-ID: <32950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32949/commits/5c8ca3de03f955ac8756caf34d40e0868b636ff1
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32950
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/megaglest/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest nextcloud version.
+It seems to resolve the icons not displaying in the interface.
 
-diff --git a/pkgs/games/megaglest/default.nix b/pkgs/games/megaglest/default.nix
-index 52506275eb0d..d43904bca6ca 100644
---- a/pkgs/games/megaglest/default.nix
-+++ b/pkgs/games/megaglest/default.nix
-@@ -32,7 +32,11 @@ stdenv.mkDerivation {
-     glib cppunit fontconfig freetype ftgl glew libogg libvorbis makeWrapper mesa_glu ];
- 
-   configurePhase = ''
--    cmake -DCMAKE_INSTALL_PREFIX=$out
-+    cmake -DCMAKE_INSTALL_PREFIX=$out \
-+          -DBUILD_MEGAGLEST=On \
-+          -DBUILD_MEGAGLEST_MAP_EDITOR=On \
-+          -DBUILD_MEGAGLEST_MODEL_IMPORT_EXPORT_TOOLS=On \
-+          -DBUILD_MEGAGLEST_MODEL_VIEWER=On
-   '';
- 
-   postInstall =  ''
+###### Things done
+
+- [x] Tested using my server https://github.com/acelpb/acelpb/commit/6e01302877ef013fa9ae7485dd21dc61247fb33d
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32950
+base-commit: fc99ee5cebec0305d6f2407dc61a090eef60967a
