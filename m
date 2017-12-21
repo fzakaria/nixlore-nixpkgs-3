@@ -1,126 +1,90 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] kget: 20170903 -> 17.12.0
-Date: Thu, 21 Dec 2017 08:56:01 +0000
-Message-ID: <32927.patch.8a1525833a39@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] amarok-kde4: drop
+Date: Thu, 21 Dec 2017 08:56:02 +0000
+Message-ID: <32927.patch.6c317b62a3b8@nixpkgs.nixlore.dev>
 In-Reply-To: <32927@nixpkgs.nixlore.dev>
 References: <32927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/8a1525833a39e70d27f48a3edd0a969a1c8bfca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/6c317b62a3b8eb5007b7655640309441b449dd7b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix             |  1 +
- pkgs/applications/kde/kget.nix                | 22 +++++++++++++
- pkgs/applications/networking/kget/default.nix | 33 -------------------
- pkgs/top-level/all-packages.nix               |  6 +---
- 4 files changed, 24 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/applications/kde/kget.nix
- delete mode 100644 pkgs/applications/networking/kget/default.nix
+ pkgs/applications/audio/amarok/default.nix | 48 ----------------------
+ pkgs/top-level/all-packages.nix            |  5 ---
+ 2 files changed, 53 deletions(-)
+ delete mode 100644 pkgs/applications/audio/amarok/default.nix
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 378fcde41e10..a138a51824d7 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -102,6 +102,7 @@ let
-       kdepim-apps-libs = callPackage ./kdepim-apps-libs {};
-       kdf = callPackage ./kdf.nix {};
-       keditbookmarks = callPackage ./keditbookmarks.nix {};
-+      kget = callPackage ./kget.nix {};
-       kgpg = callPackage ./kgpg.nix {};
-       khelpcenter = callPackage ./khelpcenter.nix {};
-       kholidays = callPackage ./kholidays.nix {};
-diff --git a/pkgs/applications/kde/kget.nix b/pkgs/applications/kde/kget.nix
-new file mode 100644
-index 000000000000..6a50f1d08d1c
---- /dev/null
-+++ b/pkgs/applications/kde/kget.nix
-@@ -0,0 +1,22 @@
-+{
-+  mkDerivation, lib,
-+  extra-cmake-modules, kdoctools,
-+  kdelibs4support, libgcrypt, libktorrent, qca-qt5, qgpgme,
-+  kcmutils, kcompletion, kcoreaddons, knotifyconfig, kparts, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui
-+}:
-+
-+mkDerivation {
-+  name = "kget";
-+
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+
-+  buildInputs = [
-+    kdelibs4support libgcrypt libktorrent qca-qt5 qgpgme
-+    kcmutils kcompletion kcoreaddons knotifyconfig kparts kwallet kwidgetsaddons kwindowsystem kxmlgui
-+  ];
-+
-+  meta = with lib; {
-+    license = with licenses; [ gpl2 ];
-+    maintainers = with maintainers; [ peterhoeg ];
-+  };
-+}
-diff --git a/pkgs/applications/networking/kget/default.nix b/pkgs/applications/networking/kget/default.nix
+diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
 deleted file mode 100644
-index 0dc37d10d1ae..000000000000
---- a/pkgs/applications/networking/kget/default.nix
+index 022e33991f98..000000000000
+--- a/pkgs/applications/audio/amarok/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  mkDerivation, lib, fetchFromGitHub,
--  extra-cmake-modules, kdoctools, makeWrapper,
--  kdelibs4support, libgcrypt, libktorrent, qca-qt5, qgpgme,
--  kcmutils, kcompletion, kcoreaddons, knotifyconfig, kparts, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui
+@@ -1,48 +0,0 @@
+-{ stdenv, fetchurl, lib, automoc4, cmake, perl, pkgconfig
+-, qtscriptgenerator, gettext, curl , libxml2, mysql, taglib
+-, taglib_extras, loudmouth , kdelibs4, qca2, libmtp, liblastfm, libgpod
+-, phonon , strigi, soprano, qjson, ffmpeg, libofa, nepomuk_core ? null
+-, lz4, lzo, snappy, libaio, pcre
 -}:
 -
--let
--  pname = "kget";
--  version = "20170903";
--
--in mkDerivation {
+-stdenv.mkDerivation rec {
 -  name = "${pname}-${version}";
--  src = fetchFromGitHub {
--    owner  = "KDE";
--    repo   = pname;
--    rev    = "739c0b399faf5a393c7436c0771662596b840fdc";
--    sha256 = "0rn6a4xd9zmf9sdjd5b4rh8yky6qm6ffjgjpn4snkdjsn6vm6y43";
+-
+-  pname = "amarok";
+-  version = "2.8.0";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.bz2";
+-    sha256 = "1ilf9wdp3wna5pmvxill8x08rb9gw86qkc2zwm3xk9hpy8l9pf7l";
 -  };
--  nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
+-
+-  QT_PLUGIN_PATH="${qtscriptgenerator}/lib/qt4/plugins";
+-
+-  nativeBuildInputs = [ automoc4 cmake perl pkgconfig ];
 -
 -  buildInputs = [
--    kdelibs4support libgcrypt libktorrent qca-qt5 qgpgme
--    kcmutils kcompletion kcoreaddons knotifyconfig kparts kwallet kwidgetsaddons kwindowsystem kxmlgui
+-    qtscriptgenerator stdenv.cc.libc gettext curl libxml2 mysql.server/*libmysqld*/
+-    taglib taglib_extras loudmouth kdelibs4 phonon strigi soprano qca2
+-    libmtp liblastfm libgpod qjson ffmpeg libofa nepomuk_core
+-    lz4 lzo snappy libaio pcre
 -  ];
+-
+-  # This is already fixed upstream, will be release in 2.9
+-  preConfigure = ''
+-    sed -i -e 's/STRLESS/VERSION_LESS/g' cmake/modules/FindTaglib.cmake
+-  '';
+-
+-  cmakeFlags = "-DKDE4_BUILD_TESTS=OFF";
 -
 -  enableParallelBuilding = true;
 -
--  meta = with lib; {
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ peterhoeg ];
+-  propagatedUserEnvPkgs = [ qtscriptgenerator ];
+-
+-  meta = {
+-    repositories.git = git://anongit.kde.org/amarok.git;
+-    description = "Popular music player for KDE";
+-    license = "GPL";
+-    homepage = https://amarok.kde.org;
+-    inherit (kdelibs4.meta) platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cea7a7478add..61587314a90a 100644
+index 61587314a90a..aaec9fdc2b44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2953,10 +2953,6 @@ with pkgs;
+@@ -13936,11 +13936,6 @@ with pkgs;
  
-   kpcli = callPackage ../tools/security/kpcli { };
+   msgviewer = callPackage ../applications/networking/mailreaders/msgviewer { };
  
--  # kget is part of kde-applications but the released version is still for KDE 4
--  # This needs to move to the proper place when the "frameworks" branch is released
--  kget = libsForQt5.callPackage ../applications/networking/kget { };
+-  amarok = kde4.callPackage ../applications/audio/amarok {
+-    ffmpeg = ffmpeg_2;
+-    stdenv = overrideCC stdenv gcc5;
+-  };
 -
-   krename = libsForQt5.callPackage ../applications/misc/krename { };
+   amarok-kf5 = libsForQt5.callPackage ../applications/audio/amarok/kf5.nix { };
  
-   kronometer = libsForQt5.callPackage ../tools/misc/kronometer { };
-@@ -15555,7 +15551,7 @@ with pkgs;
-   inherit (kdeApplications)
-     akonadi akregator ark dolphin ffmpegthumbs filelight gwenview k3b
-     kaddressbook kate kcachegrind kcalc kcolorchooser kcontacts kdenlive kdf keditbookmarks
--    kgpg khelpcenter kig kleopatra kmail kmix kolourpaint kompare konsole
-+    kget kgpg khelpcenter kig kleopatra kmail kmix kolourpaint kompare konsole
-     kontact korganizer krdc krfb kwalletmanager marble minuet okteta okular spectacle;
- 
-   kdeconnect = libsForQt5.callPackage ../applications/misc/kdeconnect { };
+   AMB-plugins = callPackage ../applications/audio/AMB-plugins { };
