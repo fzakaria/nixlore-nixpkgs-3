@@ -1,17 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-directory-studio: init at 2.0.0.v20170904-M13
-Date: Thu, 21 Dec 2017 01:41:35 +0000
-Message-ID: <32849.r84948124@nixpkgs.nixlore.dev>
-In-Reply-To: <32849@nixpkgs.nixlore.dev>
-References: <32849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pell: 0.0.2 -> 0.0.3
+Date: Thu, 21 Dec 2017 01:43:34 +0000
+Message-ID: <32918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32849#pullrequestreview-84948124
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32918
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+New features
 
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32918
+base-commit: c8a4e906de69862277e85f0ef05aca53f5fd3f7b
