@@ -1,19 +1,18 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
-Date: Thu, 21 Dec 2017 20:17:23 +0000
-Message-ID: <32947.rc158369154@nixpkgs.nixlore.dev>
-In-Reply-To: <32947.rc158367913@nixpkgs.nixlore.dev>
-References: <32947@nixpkgs.nixlore.dev> <32947.rc158367913@nixpkgs.nixlore.dev>
+Subject: Re: Stop cursor blinking in gnome-terminal
+Date: Thu, 21 Dec 2017 20:20:02 +0000
+Message-ID: <32892.c353448357@nixpkgs.nixlore.dev>
+In-Reply-To: <32892@nixpkgs.nixlore.dev>
+References: <32892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#discussion_r158369154
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32892#issuecomment-353448357
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/patches/hie-testsuite.patch b/pkgs/development/haskell-modules/patches/hie-testsuite.patch
-> @@ -0,0 +1,40 @@
-> +diff --git a/test/HaRePluginSpec.hs b/test/HaRePluginSpec.hs
+How do I configure command-not-found gsettings to return glib.dev? 
 
-This is a workaround, not a real fix, and doesn't exist anywhere yet.
+man command-not-found returns there is no manpage. 
+command-not-found --help says it's an invalid option.
