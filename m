@@ -1,17 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
-Date: Thu, 21 Dec 2017 08:08:46 +0000
-Message-ID: <32924.c353285331@nixpkgs.nixlore.dev>
-In-Reply-To: <32924@nixpkgs.nixlore.dev>
-References: <32924@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2017 08:19:31 +0000
+Message-ID: <32924.rc158217886@nixpkgs.nixlore.dev>
+In-Reply-To: <32924.rc158214568@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev> <32924.rc158214568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#issuecomment-353285331
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#discussion_r158217886
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, that was fast. While at it, you can also update espeak https://github.com/NixOS/nixpkgs/compare/master...jtojnar:speechd
+> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+> @@ -1,38 +1,59 @@
+> [...]
+> +, withEspeak-ng ? true, espeak-ng, sonic, pcaudiolib
+>  , withPico ? true, svox
+> +, withIvona ? false, # TODO: , libdumbtts
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +with lib;
+> +buildPythonApplication rec {
 
-I also suspect that the reason default speech synthesizer did not work is `DefaultModule espeak` in `config/speechd.conf`. We will probably want to patch it.
+But it worked so well :-(.
+
+spd-conf is a python application, and doesn't work after the requested change.
+spd-say and speech-dispatcher work with both approaches.
