@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoundio: Fix build on darwin
-Date: Thu, 21 Dec 2017 13:44:29 +0000
-Message-ID: <32922.c353354038@nixpkgs.nixlore.dev>
-In-Reply-To: <32922@nixpkgs.nixlore.dev>
-References: <32922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
+Date: Thu, 21 Dec 2017 13:52:59 +0000
+Message-ID: <32924.c353355906@nixpkgs.nixlore.dev>
+In-Reply-To: <32924@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32922#issuecomment-353354038
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#issuecomment-353355906
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This fixes the default module: https://github.com/NixOS/nixpkgs/commit/dbbefeaa7091aee9d9532926ee6f68e0ad503f21
