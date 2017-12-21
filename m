@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python-bitcoinlib: init at 0.9.0
-Date: Thu, 21 Dec 2017 19:46:05 +0000
-Message-ID: <32948.rc158363001@nixpkgs.nixlore.dev>
-In-Reply-To: <32948.patch.fd45c14b3802@nixpkgs.nixlore.dev>
-References: <32948@nixpkgs.nixlore.dev> <32948.patch.fd45c14b3802@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2017 19:48:55 +0000
+Message-ID: <32948.rc158363531@nixpkgs.nixlore.dev>
+In-Reply-To: <32948.rc158363001@nixpkgs.nixlore.dev>
+References: <32948@nixpkgs.nixlore.dev> <32948.rc158363001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32948#discussion_r158363001
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32948#discussion_r158363531
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ openssl ];
 
-Why is this propagated?
+I get this error if I don't do this: `OSError: libeay32: cannot open shared object file: No such file or directory` ¯\_(ツ)_/¯
