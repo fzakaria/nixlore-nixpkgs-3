@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] Update to Mariadb 10.2
-Date: Thu, 21 Dec 2017 12:34:49 +0000
-Message-ID: <30546.c353340088@nixpkgs.nixlore.dev>
-In-Reply-To: <30546@nixpkgs.nixlore.dev>
-References: <30546@nixpkgs.nixlore.dev>
+Subject: Re: Overriding ghcWithPackages doesn't seem to work anymore
+Date: Thu, 21 Dec 2017 19:01:31 +0000
+Message-ID: <30360.c353430582@nixpkgs.nixlore.dev>
+In-Reply-To: <30360@nixpkgs.nixlore.dev>
+References: <30360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546#issuecomment-353340088
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30360#issuecomment-353430582
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc https://github.com/NixOS/nixpkgs/pull/32928
+Please let me know if this problem still exists.
