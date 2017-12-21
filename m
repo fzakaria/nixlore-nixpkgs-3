@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Merge branch 'mariadb-10.2' into mariadb-10.2
-Date: Thu, 21 Dec 2017 09:46:40 +0000
-Message-ID: <32928.patch.89c2ac9db2e2@nixpkgs.nixlore.dev>
-In-Reply-To: <32928@nixpkgs.nixlore.dev>
-References: <32928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
+Date: Thu, 21 Dec 2017 09:50:22 +0000
+Message-ID: <32924.rc158234760@nixpkgs.nixlore.dev>
+In-Reply-To: <32924.rc158214568@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev> <32924.rc158214568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32928/commits/89c2ac9db2e2cdab7b7e80d8e54a425f36f350c6
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#discussion_r158234760
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 89c2ac9db2e2cdab7b7e80d8e54a425f36f350c6 is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+> @@ -1,38 +1,59 @@
+> [...]
+> +, withEspeak-ng ? true, espeak-ng, sonic, pcaudiolib
+>  , withPico ? true, svox
+> +, withIvona ? false, # TODO: , libdumbtts
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +with lib;
+> +buildPythonApplication rec {
+
+Right, you would also need to revert the previous python wrapping.
