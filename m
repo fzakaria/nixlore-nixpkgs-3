@@ -1,27 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
-Date: Thu, 21 Dec 2017 09:52:35 +0000
-Message-ID: <32924.rc158235242@nixpkgs.nixlore.dev>
-In-Reply-To: <32924.rc158215098@nixpkgs.nixlore.dev>
-References: <32924@nixpkgs.nixlore.dev> <32924.rc158215098@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2017 10:21:51 +0000
+Message-ID: <32924.c353314568@nixpkgs.nixlore.dev>
+In-Reply-To: <32924@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#discussion_r158235242
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#issuecomment-353314568
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
-> @@ -1,38 +1,59 @@
-> [...]
-> +  ;
-> +
-> +  configureFlags = [
-> +    "--with-pulse"
-> +    "--with-alsa"
-> +    "--with-libao"
-> +    "--with-oss"
-> +    "--with-default-audio-method=\"pulse,alsa,libao,oss\""
-
-Neat.
+`espeak-ng` (many languages) and `flite` (en only) work fine.
+`pico` is available, but has no sound output.
