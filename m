@@ -1,15 +1,15 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fixing tests for Google Compute Engine
-Date: Thu, 21 Dec 2017 18:29:44 +0000
-Message-ID: <32944.c353423230@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2017 18:29:54 +0000
+Message-ID: <32944.merged.1513880994@nixpkgs.nixlore.dev>
 In-Reply-To: <32944@nixpkgs.nixlore.dev>
 References: <32944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32944#issuecomment-353423230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32944
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, and it fixed my nixops gce deployments. :)
+Merged into master as 694afb39eb29e46e809bf3612c0b0f25c49e9ba4.
