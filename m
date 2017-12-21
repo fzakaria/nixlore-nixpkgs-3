@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-quickcheck: 0.8.2 -> 0.8.3
-Date: Thu, 21 Dec 2017 01:20:27 +0000
-Message-ID: <32902.c353230428@nixpkgs.nixlore.dev>
-In-Reply-To: <32902@nixpkgs.nixlore.dev>
-References: <32902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libbitcoin: 2.11.0 -> 3.4.0
+Date: Thu, 21 Dec 2017 01:26:10 +0000
+Message-ID: <32904.c353231393@nixpkgs.nixlore.dev>
+In-Reply-To: <32904@nixpkgs.nixlore.dev>
+References: <32904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32902#issuecomment-353230428
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32904#issuecomment-353231393
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released in d85d144fd719e58cc344237bc1058284cf915904.
+Still working on it.
