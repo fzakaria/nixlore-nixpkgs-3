@@ -1,44 +1,51 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] Revert "firefox: fix on i686"
-Date: Thu, 21 Dec 2017 21:54:03 +0000
-Message-ID: <32956.patch.72dba1409fe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] Revert a part of "firefox: 56.0.2 -> 57.0"
+Date: Thu, 21 Dec 2017 21:54:04 +0000
+Message-ID: <32956.patch.3100d6d73432@nixpkgs.nixlore.dev>
 In-Reply-To: <32956@nixpkgs.nixlore.dev>
 References: <32956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956/commits/72dba1409fe914edc1ef3fee0809db866a4c08ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956/commits/3100d6d734323e9c3a733b332b90c3af78ffe7d4
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch is now included upstream.
+This reverts a part of commit 559433d0db3979f77befe73ad5c65b8500277629.
 
-This reverts commit 0611be740ecf223bab89390ad8052881234ad79e.
+The problem with removing those options completely is that without them
+tor-browser's config differs from the official config (which may or may
+not be a problem for fingerprinting).
 ---
- .../applications/networking/browsers/firefox/packages.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 03aac35caea7..f8e6d7f762ac 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -1,4 +1,4 @@
--{ lib, callPackage, stdenv, overrideCC, gcc5, fetchurl, fetchFromGitHub, fetchpatch }:
-+{ lib, callPackage, stdenv, overrideCC, gcc5, fetchurl, fetchFromGitHub }:
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 919db1507887..7c13a2d82f52 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -28,9 +28,11 @@
+ # Set to `privacySupport` or `false`.
  
- let common = opts: callPackage (import ./common.nix opts); in
+ , webrtcSupport ? !privacySupport
+-, googleAPISupport ? !privacySupport
++, geolocationSupport ? !privacySupport
++, googleAPISupport ? geolocationSupport
+ , crashreporterSupport ? false
  
-@@ -13,11 +13,7 @@ rec {
-     };
++, safeBrowsingSupport ? false
+ , drmSupport ? false
  
-     patches =
--      [ ./no-buildconfig.patch ]
--      ++ lib.optional stdenv.isi686 (fetchpatch {
--        url = "https://hg.mozilla.org/mozilla-central/raw-rev/15517c5a5d37";
--        sha256 = "1ba487p3hk4w2w7qqfxgv1y57vp86b8g3xhav2j20qd3j3phbbn7";
--      });
-+      [ ./no-buildconfig.patch ];
+ ## other
+@@ -157,8 +159,10 @@ stdenv.mkDerivation (rec {
+   ++ flag ffmpegSupport "ffmpeg"
+   ++ lib.optional (!ffmpegSupport) "--disable-gstreamer"
+   ++ flag webrtcSupport "webrtc"
++  ++ flag geolocationSupport "mozril-geoloc"
+   ++ lib.optional googleAPISupport "--with-google-api-keyfile=ga"
+   ++ flag crashreporterSupport "crashreporter"
++  ++ flag safeBrowsingSupport "safe-browsing"
+   ++ lib.optional drmSupport "--enable-eme=widevine"
  
-     meta = {
-       description = "A web browser built from Firefox source tree";
+   ++ (if debugBuild then [ "--enable-debug" "--enable-profiling" ]
