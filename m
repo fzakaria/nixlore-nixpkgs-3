@@ -1,59 +1,46 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/24] zanshin: fix build
-Date: Thu, 21 Dec 2017 08:56:19 +0000
-Message-ID: <32927.patch.a54a5d4bb03f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/24] calligra: fix build
+Date: Thu, 21 Dec 2017 08:56:20 +0000
+Message-ID: <32927.patch.dce66a7268df@nixpkgs.nixlore.dev>
 In-Reply-To: <32927@nixpkgs.nixlore.dev>
 References: <32927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/a54a5d4bb03f386ff80e6569128e0f412482daf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/dce66a7268dfdf0377a2d060da4c48cf7351559c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/zanshin/default.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ pkgs/applications/office/calligra/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
-index 2130e64a2a3a..f8785616c5e6 100644
---- a/pkgs/applications/office/zanshin/default.nix
-+++ b/pkgs/applications/office/zanshin/default.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
+index bec19d675cb0..1537dd9b03ff 100644
+--- a/pkgs/applications/office/calligra/default.nix
++++ b/pkgs/applications/office/calligra/default.nix
+@@ -1,5 +1,5 @@
  {
-   mkDerivation, lib,
--  fetchurl, fetchpatch,
-+  fetchFromGitHub,
-   extra-cmake-modules,
-   qtbase, boost,
-   akonadi-calendar, akonadi-notes, akonadi-search, kidentitymanagement, kontactinterface, kldap,
-@@ -9,22 +9,16 @@
- 
- mkDerivation rec {
-   pname = "zanshin";
--  version = "0.4.1";
-+  version = "2017-11-25";
-   name = "${pname}-${version}";
- 
--  src = fetchurl {
--    url = "https://files.kde.org/${pname}/${name}.tar.bz2";
--    sha256 = "1llqm4w4mhmdirgrmbgwrpqyn47phwggjdghf164k3qw0bi806as";
-+  src = fetchFromGitHub {
-+    owner = "KDE";
-+    repo = "zanshin";
-+    rev = "3df91dd81682d2ccfe542c4582dc1d5f98537c89";
-+    sha256 = "18wx7bdqzp81xmwi266gphh2lfbcp5s0fzyp654gki40yhkqph6m";
+-  mkDerivation, lib, fetchurl, extra-cmake-modules, kdoctools, makeWrapper,
++  mkDerivation, lib, fetchurl, fetchpatch, extra-cmake-modules, kdoctools, makeWrapper,
+   boost, qtwebkit, qtx11extras, shared_mime_info,
+   breeze-icons, kactivities, karchive, kcodecs, kcompletion, kconfig, kconfigwidgets,
+   kcoreaddons, kdbusaddons, kdiagram, kguiaddons, khtml, ki18n,
+@@ -23,6 +23,16 @@ mkDerivation rec {
+     sha256 = "1cjdd7sx1zhas6lhw0dzhrnki790jkf93f88wn6z9yrww32dsas5";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "zanshin-fix-qt59-build.patch";
--      url = "https://phabricator.kde.org/R4:77ad64872f69ad9f7abe3aa8e103a12b95e100a4?diff=1";
--      sha256 = "0p497gqd3jmhbmqzh46zp6zwf6j1q77a9jp0in49xhgc2kj5ar7x";
--    })
--  ];
--
-   nativeBuildInputs = [
-     extra-cmake-modules
-   ];
++  enableParallelBuilding = true;
++
++  patches = [
++    (fetchpatch {
++      name = "calligra-build-with-newer-kcalcore.patch";
++      url = "https://github.com/KDE/calligra/commit/9a02a545e8606aa91aff2038da137226a9432e1a.diff";
++      sha256 = "08xays41v6rfnc31vixf4vbz8zmi2x5lfnk7f82bm4sgmpgfxwa0";
++    })
++  ];
++
+   nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
+ 
+   buildInputs = [
