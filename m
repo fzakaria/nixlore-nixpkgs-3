@@ -1,90 +1,97 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] amarok-kde4: drop
-Date: Thu, 21 Dec 2017 08:56:02 +0000
-Message-ID: <32927.patch.6c317b62a3b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/24] calligra-kde4: drop
+Date: Thu, 21 Dec 2017 08:56:03 +0000
+Message-ID: <32927.patch.a4c0c4a9b03e@nixpkgs.nixlore.dev>
 In-Reply-To: <32927@nixpkgs.nixlore.dev>
 References: <32927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/6c317b62a3b8eb5007b7655640309441b449dd7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/a4c0c4a9b03e16c4f0b973f1bba5c2b61f23db46
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/amarok/default.nix | 48 ----------------------
- pkgs/top-level/all-packages.nix            |  5 ---
- 2 files changed, 53 deletions(-)
- delete mode 100644 pkgs/applications/audio/amarok/default.nix
+ pkgs/applications/office/calligra/2.nix | 56 -------------------------
+ pkgs/top-level/all-packages.nix         |  4 --
+ 2 files changed, 60 deletions(-)
+ delete mode 100644 pkgs/applications/office/calligra/2.nix
 
-diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
+diff --git a/pkgs/applications/office/calligra/2.nix b/pkgs/applications/office/calligra/2.nix
 deleted file mode 100644
-index 022e33991f98..000000000000
---- a/pkgs/applications/audio/amarok/default.nix
+index 959a44a35c10..000000000000
+--- a/pkgs/applications/office/calligra/2.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
--{ stdenv, fetchurl, lib, automoc4, cmake, perl, pkgconfig
--, qtscriptgenerator, gettext, curl , libxml2, mysql, taglib
--, taglib_extras, loudmouth , kdelibs4, qca2, libmtp, liblastfm, libgpod
--, phonon , strigi, soprano, qjson, ffmpeg, libofa, nepomuk_core ? null
--, lz4, lzo, snappy, libaio, pcre
+@@ -1,56 +0,0 @@
+-{ stdenv, fetchurl, automoc4, cmake, perl, pkgconfig, kdelibs4, lcms2, libpng, eigen
+-, exiv2, boost, sqlite, icu, vc, shared_mime_info, librevenge, libodfgen, libwpg
+-, libwpd, poppler_qt4, ilmbase, gsl, qca2, marble, libvisio, libmysql, postgresql
+-, freetds, fftw, glew, libkdcraw, pstoedit, opencolorio, kdepimlibs
+-, kactivities, okular, git, oxygen-icons5, makeWrapper
+-# TODO: not found
+-#, xbase, openjpeg
+-# TODO: package libWPS, Spnav, m2mml, LibEtonyek
 -}:
 -
 -stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
--
--  pname = "amarok";
--  version = "2.8.0";
+-  name = "calligra-2.9.11";
 -
 -  src = fetchurl {
--    url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.bz2";
--    sha256 = "1ilf9wdp3wna5pmvxill8x08rb9gw86qkc2zwm3xk9hpy8l9pf7l";
+-    url = "mirror://kde/stable/${name}/${name}.tar.xz";
+-    sha256 = "02gaahp7a7m53n0hvrp3868s8w37b457isxir0z7b4mwhw7jv3di";
 -  };
 -
--  QT_PLUGIN_PATH="${qtscriptgenerator}/lib/qt4/plugins";
--
--  nativeBuildInputs = [ automoc4 cmake perl pkgconfig ];
+-  nativeBuildInputs = [ automoc4 cmake perl pkgconfig makeWrapper ];
 -
 -  buildInputs = [
--    qtscriptgenerator stdenv.cc.libc gettext curl libxml2 mysql.server/*libmysqld*/
--    taglib taglib_extras loudmouth kdelibs4 phonon strigi soprano qca2
--    libmtp liblastfm libgpod qjson ffmpeg libofa nepomuk_core
--    lz4 lzo snappy libaio pcre
+-    kdelibs4 lcms2 libpng eigen
+-    exiv2 boost sqlite icu vc shared_mime_info librevenge libodfgen libwpg
+-    libwpd poppler_qt4 ilmbase gsl qca2 marble libvisio libmysql postgresql
+-    freetds fftw glew libkdcraw opencolorio kdepimlibs
+-    kactivities okular git
 -  ];
--
--  # This is already fixed upstream, will be release in 2.9
--  preConfigure = ''
--    sed -i -e 's/STRLESS/VERSION_LESS/g' cmake/modules/FindTaglib.cmake
--  '';
--
--  cmakeFlags = "-DKDE4_BUILD_TESTS=OFF";
 -
 -  enableParallelBuilding = true;
 -
--  propagatedUserEnvPkgs = [ qtscriptgenerator ];
+-  postInstall = ''
+-    for i in $out/bin/*; do
+-      wrapProgram $i \
+-        --prefix PATH ':' "${pstoedit.out}/bin" \
+-        --prefix XDG_DATA_DIRS ':' "${oxygen-icons5}/share"
+-    done
+-  '';
 -
--  meta = {
--    repositories.git = git://anongit.kde.org/amarok.git;
--    description = "Popular music player for KDE";
--    license = "GPL";
--    homepage = https://amarok.kde.org;
+-  meta = with stdenv.lib; {
+-    description = "A suite of productivity applications";
+-    longDescription = ''
+-      Calligra Suite is a set of applications written to help
+-      you to accomplish your work. Calligra includes efficient
+-      and capable office components: Words for text processing,
+-      Sheets for computations, Stage for presentations, Plan for
+-      planning, Flow for flowcharts, Kexi for database creation,
+-      Krita for painting and raster drawing, and Karbon for
+-      vector graphics.
+-    '';
+-    homepage = http://calligra.org;
+-    maintainers = with maintainers; [ phreedom ebzzry ];
 -    inherit (kdelibs4.meta) platforms;
+-    license = licenses.gpl2;
+-    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61587314a90a..aaec9fdc2b44 100644
+index aaec9fdc2b44..3f98c6a79ac8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13936,11 +13936,6 @@ with pkgs;
+@@ -14169,10 +14169,6 @@ with pkgs;
  
-   msgviewer = callPackage ../applications/networking/mailreaders/msgviewer { };
+   calibre = libsForQt5.callPackage ../applications/misc/calibre { };
  
--  amarok = kde4.callPackage ../applications/audio/amarok {
--    ffmpeg = ffmpeg_2;
--    stdenv = overrideCC stdenv gcc5;
+-  calligra2 = kde4.callPackage ../applications/office/calligra/2.nix {
+-    vc = vc_0_7;
 -  };
 -
-   amarok-kf5 = libsForQt5.callPackage ../applications/audio/amarok/kf5.nix { };
- 
-   AMB-plugins = callPackage ../applications/audio/AMB-plugins { };
+   calligra = libsForQt5.callPackage ../applications/office/calligra {
+     inherit (kdeApplications) akonadi-calendar akonadi-contacts;
+     openjpeg = openjpeg_1;
