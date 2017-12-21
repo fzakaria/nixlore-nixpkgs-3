@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: document the firewall port ranges options
-Date: Wed, 20 Dec 2017 23:51:15 +0000
-Message-ID: <32540.c353216540@nixpkgs.nixlore.dev>
-In-Reply-To: <32540@nixpkgs.nixlore.dev>
-References: <32540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pd plugins
+Date: Thu, 21 Dec 2017 08:56:53 +0000
+Message-ID: <32465.c353294972@nixpkgs.nixlore.dev>
+In-Reply-To: <32465@nixpkgs.nixlore.dev>
+References: <32465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32540#issuecomment-353216540
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32465#issuecomment-353294972
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+@orivej afaik I fixed all your issues.  What do you think?
