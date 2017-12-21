@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-13: init
-Date: Thu, 21 Dec 2017 14:50:34 +0000
-Message-ID: <32763.c353369584@nixpkgs.nixlore.dev>
-In-Reply-To: <32763@nixpkgs.nixlore.dev>
-References: <32763@nixpkgs.nixlore.dev>
+Subject: Re: Plasma: libQt5Qml segfault at startup
+Date: Thu, 21 Dec 2017 15:00:56 +0000
+Message-ID: <32577.c353372224@nixpkgs.nixlore.dev>
+In-Reply-To: <32577@nixpkgs.nixlore.dev>
+References: <32577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#issuecomment-353369584
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32577#issuecomment-353372224
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xfceUnstable.xfce4-panel xfceUnstable.xfdesktop
+> When I use version 3168fcd I am able to see a black screen with a visible mouse pointer after a reboot, but that's it (even after waiting minutes).
+
+So you don't even get a login prompt?
