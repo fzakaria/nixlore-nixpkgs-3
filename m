@@ -1,33 +1,40 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsnow: fix url
-Date: Thu, 21 Dec 2017 10:36:16 +0000
-Message-ID: <32929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsnow: fix url
+Date: Thu, 21 Dec 2017 10:36:17 +0000
+Message-ID: <32929.patch.43b1e3114a44@nixpkgs.nixlore.dev>
+In-Reply-To: <32929@nixpkgs.nixlore.dev>
+References: <32929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32929/commits/43b1e3114a44562e86095996feed7619caf6d4e9
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The src url was no longer accessible. I picked the updated url from AUR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/xsnow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32929
-base-commit: e222d21eed9ea6b83b08162ec49f7850aa64a299
+diff --git a/pkgs/games/xsnow/default.nix b/pkgs/games/xsnow/default.nix
+index 503deb695f7f..2f898a5aed39 100644
+--- a/pkgs/games/xsnow/default.nix
++++ b/pkgs/games/xsnow/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+   name = "xsnow-${version}";
+ 
+   src = fetchurl {
+-    url = "http://dropmix.xs4all.nl/rick/Xsnow/${name}.tar.gz";
++    url = "http://janswaal.home.xs4all.nl/Xsnow/${name}.tar.gz";
+     sha256 = "06jnbp88wc9i9dbmy7kggplw4hzlx2bhghxijmlhkjlizgqwimyh";
+   };
+ 
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "An X-windows application that will let it snow on the root, in between and on windows";
+-    homepage = http://dropmix.xs4all.nl/rick/Xsnow/;
++    homepage = http://janswaal.home.xs4all.nl/Xsnow/;
+     license = stdenv.lib.licenses.unfree;
+     maintainers = [ stdenv.lib.maintainers.robberer ];
+   }; 
