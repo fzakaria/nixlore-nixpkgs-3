@@ -1,32 +1,38 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modsecurity-nginx: 2017-08-23 -> 1.0.0 Stable
-Date: Thu, 21 Dec 2017 20:43:15 +0000
-Message-ID: <32952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modsecurity-nginx: 2017-08-23 -> 1.0.0 Stable
+Date: Thu, 21 Dec 2017 20:43:16 +0000
+Message-ID: <32952.patch.37d66db7f942@nixpkgs.nixlore.dev>
+In-Reply-To: <32952@nixpkgs.nixlore.dev>
+References: <32952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32952/commits/37d66db7f9426f835a8ad063f41aabb36097e942
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Release stable version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/modules.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32952
-base-commit: fc99ee5cebec0305d6f2407dc61a090eef60967a
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 454818675d22..a6fe4942d53d 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -47,12 +47,12 @@
+     '';
+   };
+ 
+-  modsecurity-beta = {
++  modsecurity-nginx = {
+     src = fetchFromGitHub {
+       owner = "SpiderLabs";
+       repo = "ModSecurity-nginx";
+-      rev = "a2a5858d249222938c2f5e48087a922c63d7f9d8";
+-      sha256 = "1zj0fq35hddzf7b3x40xlbss866lg7w2vd1bbm8g1hcq1ny2s84n";
++      rev = "v1.0.0";
++      sha256 = "0zzpdqhbdqqy8kjkszv0mrq6136ah9v3zwr1jbh312j8izmzdyi7";
+     };
+     inputs = [ pkgs.curl pkgs.geoip pkgs.libmodsecurity pkgs.libxml2 pkgs.lmdb pkgs.yajl ];
+   };
