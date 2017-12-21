@@ -1,17 +1,16 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using python.withPackages with nixpkgs-overlays does not work
-Date: Tue, 28 Nov 2017 18:12:27 +0000
-Message-ID: <26487.c347613325@nixpkgs.nixlore.dev>
-In-Reply-To: <26487@nixpkgs.nixlore.dev>
-References: <26487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conda: init at miniconda 4.3.11
+Date: Thu, 21 Dec 2017 20:10:27 +0000
+Message-ID: <26443.c353446394@nixpkgs.nixlore.dev>
+In-Reply-To: <26443@nixpkgs.nixlore.dev>
+References: <26443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26487#issuecomment-347613325
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26443#issuecomment-353446394
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: After using this for a while, I'm finally convinced that this is somehow not picked up by all tools.
-Using `nix-env -qaP` or `nix search`, none of the python Packages show up. However all other derivations show up in the search just fine.
-Would you know how this can be fixed?
+Hello, 
+Is there anything happening here?
