@@ -1,15 +1,15 @@
 From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.dat: init at 13.9.2
-Date: Thu, 21 Dec 2017 13:32:52 +0000
-Message-ID: <32939.merged.1513863172@nixpkgs.nixlore.dev>
-In-Reply-To: <32939@nixpkgs.nixlore.dev>
-References: <32939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: Added instructions to README about packages with binary addons
+Date: Thu, 21 Dec 2017 13:33:45 +0000
+Message-ID: <32940.merged.1513863225@nixpkgs.nixlore.dev>
+In-Reply-To: <32940@nixpkgs.nixlore.dev>
+References: <32940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32940
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0a8daeae214551c5eaf97c06d897dfc1a703fce.
+Merged into master as 8135068dfedcb5aefc8f211325b47a9071633748.
