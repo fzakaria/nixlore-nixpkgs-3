@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snap support
-Date: Wed, 20 Dec 2017 21:48:29 +0000
-Message-ID: <30336.c353192068@nixpkgs.nixlore.dev>
-In-Reply-To: <30336@nixpkgs.nixlore.dev>
-References: <30336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] Update to Mariadb 10.2
+Date: Thu, 21 Dec 2017 12:34:49 +0000
+Message-ID: <30546.c353340088@nixpkgs.nixlore.dev>
+In-Reply-To: <30546@nixpkgs.nixlore.dev>
+References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-353192068
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546#issuecomment-353340088
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Progress on flatpak is now tracked in https://github.com/NixOS/nixpkgs/issues/32807.
+/cc https://github.com/NixOS/nixpkgs/pull/32928
