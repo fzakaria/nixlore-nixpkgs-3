@@ -1,33 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chrootenv: resolve #32802, #32876, #32877, #32878
-Date: Thu, 21 Dec 2017 00:40:50 +0000
-Message-ID: <32899.rc158172347@nixpkgs.nixlore.dev>
-In-Reply-To: <32899.rc158158993@nixpkgs.nixlore.dev>
-References: <32899@nixpkgs.nixlore.dev> <32899.rc158158993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exim: 4.89.1 -> 4.90
+Date: Thu, 21 Dec 2017 00:48:50 +0000
+Message-ID: <32917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32899#discussion_r158172347
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32917
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -20,56 +21,112 @@
-> [...]
-> +
-> +  filtered_envp[n] = NULL;
-> +  return filtered_envp;
-> +}
-> +
-> +void bind(char *from, char *to) {
-> +  if (mkdir(to, 0755) < 0)
-> +    errorf(EX_IOERR, "mkdir");
+###### Motivation for this change
 
-While technically `mkdir` is a low-level syscall, everyone knows what `mkdir` does, or they would not be able to install NixOS in the first place :-)
+###### Things done
 
-Also, I don't think you'd be able to come up with a more helpful message for `unshare` than what we currently have. What about `asprintf`, `getenv`, `nftw`? In fact, if I were to remove `unshare` from error messages that currently have it, it would make debugging harder for me.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Also, using function name makes error much more googleable, which helps if it's user-recoverable.
+---
 
-`strerror` is supposed to generate user-friendly messages, and I think it's doing a pretty good job. `mkdir(/foo/bar): no such file or directory` is a user-friendly error message.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32917
+base-commit: 662bfa145a8bd8c9178327ea5382d3c303bb2713
