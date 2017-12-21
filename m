@@ -1,83 +1,111 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] kdeApplications.akonadi-notes: fix build
-Date: Thu, 21 Dec 2017 08:56:14 +0000
-Message-ID: <32927.patch.a8ba8405d8ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] kdeApplications.kmailtransport: fix build
+Date: Thu, 21 Dec 2017 08:56:15 +0000
+Message-ID: <32927.patch.7dc2db982cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <32927@nixpkgs.nixlore.dev>
 References: <32927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/a8ba8405d8ac5807d81551c3d515fd9acd854442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927/commits/7dc2db982cb0acef616a7777faeb40be439586cc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...adi-installation-properly-relocatabl.patch | 49 +++++++++++++++++++
- pkgs/applications/kde/akonadi/series          |  1 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch
+ pkgs/applications/kde/default.nix             |  1 +
+ pkgs/applications/kde/kmailtransport.nix      |  4 +--
+ ...TARGETS_DEFAULT_ARGS-when-installing.patch | 25 +++++++++++++++++++
+ pkgs/applications/kde/ksmtp/default.nix       | 17 +++++++++++++
+ 4 files changed, 45 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/kde/ksmtp/0001-Use-KDE_INSTALL_TARGETS_DEFAULT_ARGS-when-installing.patch
+ create mode 100644 pkgs/applications/kde/ksmtp/default.nix
 
-diff --git a/pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch b/pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 42a25554ad1a..ee62a9e84e01 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -124,6 +124,7 @@ let
+       kontactinterface = callPackage ./kontactinterface.nix {};
+       korganizer = callPackage ./korganizer.nix {};
+       kpimtextedit = callPackage ./kpimtextedit.nix {};
++      ksmtp = callPackage ./ksmtp {};
+       kqtquickcharts = callPackage ./kqtquickcharts.nix {};
+       krdc = callPackage ./krdc.nix {};
+       krfb = callPackage ./krfb.nix {};
+diff --git a/pkgs/applications/kde/kmailtransport.nix b/pkgs/applications/kde/kmailtransport.nix
+index 19ce2ba94f30..c4b7c0ab4327 100644
+--- a/pkgs/applications/kde/kmailtransport.nix
++++ b/pkgs/applications/kde/kmailtransport.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib, kdepimTeam,
+   extra-cmake-modules, kdoctools,
+-  akonadi, akonadi-mime, cyrus_sasl, kcmutils, ki18n, kio, kmime, kwallet,
++  akonadi, akonadi-mime, cyrus_sasl, kcmutils, ki18n, kio, kmime, kwallet, ksmtp
+ }:
+ 
+ mkDerivation {
+@@ -11,7 +11,7 @@ mkDerivation {
+     maintainers = kdepimTeam;
+   };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+-  buildInputs = [ akonadi kcmutils ki18n kio ];
++  buildInputs = [ akonadi kcmutils ki18n kio ksmtp ];
+   propagatedBuildInputs = [ akonadi-mime cyrus_sasl kmime kwallet ];
+   outputs = [ "out" "dev" ];
+ }
+diff --git a/pkgs/applications/kde/ksmtp/0001-Use-KDE_INSTALL_TARGETS_DEFAULT_ARGS-when-installing.patch b/pkgs/applications/kde/ksmtp/0001-Use-KDE_INSTALL_TARGETS_DEFAULT_ARGS-when-installing.patch
 new file mode 100644
-index 000000000000..1b5e12c7ec32
+index 000000000000..74e83761eb7d
 --- /dev/null
-+++ b/pkgs/applications/kde/akonadi/0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch
-@@ -0,0 +1,49 @@
-+From bc018b4bc816a3b51deb9739bedbf8a2268d0684 Mon Sep 17 00:00:00 2001
++++ b/pkgs/applications/kde/ksmtp/0001-Use-KDE_INSTALL_TARGETS_DEFAULT_ARGS-when-installing.patch
+@@ -0,0 +1,25 @@
++From 749769232e7387ec8c8f2d3da845d8a6ae7d5977 Mon Sep 17 00:00:00 2001
 +From: gnidorah <gnidorah@users.noreply.github.com>
-+Date: Fri, 22 Dec 2017 17:36:03 +0300
-+Subject: [PATCH] Revert "Make Akonadi installation properly relocatable"
++Date: Fri, 22 Dec 2017 19:32:47 +0300
++Subject: [PATCH] Use KDE_INSTALL_TARGETS_DEFAULT_ARGS when installing targets
 +
-+This reverts commit b2bb55f13f2ac783f89cc414de8c39f62fa2096a.
 +---
-+ CMakeLists.txt            | 3 ---
-+ KF5AkonadiConfig.cmake.in | 6 +++---
-+ 2 files changed, 3 insertions(+), 6 deletions(-)
++ src/CMakeLists.txt | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 9788bea94..15bad00fd 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -285,9 +285,6 @@ configure_package_config_file(
-+     "${CMAKE_CURRENT_SOURCE_DIR}/KF5AkonadiConfig.cmake.in"
-+     "${CMAKE_CURRENT_BINARY_DIR}/KF5AkonadiConfig.cmake"
-+     INSTALL_DESTINATION ${CMAKECONFIG_INSTALL_DIR}
-+-    PATH_VARS AKONADI_DBUS_INTERFACES_INSTALL_DIR
-+-              AKONADI_INCLUDE_DIR
-+-              KF5Akonadi_DATA_DIR
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index 83c2bcb..5f6d47c 100644
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -51,7 +51,7 @@ ecm_generate_headers(KSMTP_CamelCase_HEADERS
++     REQUIRED_HEADERS KSMTP_HEADERS
 + )
 + 
++-install(TARGETS KPimSMTP EXPORT KPimSMTPTargets ${KF5_INSTALL_TARGETS_DEFAULT_ARGS})
+++install(TARGETS KPimSMTP EXPORT KPimSMTPTargets ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
++ 
 + install(FILES
-+diff --git a/KF5AkonadiConfig.cmake.in b/KF5AkonadiConfig.cmake.in
-+index 75abede50..10f039376 100644
-+--- a/KF5AkonadiConfig.cmake.in
-++++ b/KF5AkonadiConfig.cmake.in
-+@@ -13,8 +13,8 @@ find_dependency(KF5ConfigWidgets "@KF5_VERSION@")
-+ find_dependency(Qt5DBus "@QT_REQUIRED_VERSION@")
-+ find_dependency(Qt5Network "@QT_REQUIRED_VERSION@")
-+ 
-+-set_and_check(AKONADI_DBUS_INTERFACES_DIR  "@PACKAGE_AKONADI_DBUS_INTERFACES_INSTALL_DIR@")
-+-set_and_check(AKONADI_INCLUDE_DIR          "@PACKAGE_AKONADI_INCLUDE_DIR@")
-++set_and_check(AKONADI_DBUS_INTERFACES_DIR  "@AKONADI_DBUS_INTERFACES_INSTALL_DIR@")
-++set_and_check(AKONADI_INCLUDE_DIR          "@AKONADI_INCLUDE_DIR@")
-+ 
-+ find_dependency(Boost "@Boost_MINIMUM_VERSION@")
-+ 
-+@@ -22,4 +22,4 @@ include(${CMAKE_CURRENT_LIST_DIR}/KF5AkonadiTargets.cmake)
-+ include(${CMAKE_CURRENT_LIST_DIR}/KF5AkonadiMacros.cmake)
-+ 
-+ # The directory where akonadi-xml.xsd and kcfg2dbus.xsl are installed
-+-set(KF5Akonadi_DATA_DIR "@PACKAGE_KF5Akonadi_DATA_DIR@")
-++set(KF5Akonadi_DATA_DIR "@KF5Akonadi_DATA_DIR@")
++     ${CMAKE_CURRENT_BINARY_DIR}/ksmtp_export.h
 +-- 
 +2.15.1
 +
-diff --git a/pkgs/applications/kde/akonadi/series b/pkgs/applications/kde/akonadi/series
-index 9e067f0a0008..f828d503cc77 100644
---- a/pkgs/applications/kde/akonadi/series
-+++ b/pkgs/applications/kde/akonadi/series
-@@ -1,2 +1,3 @@
- akonadi-paths.patch
- akonadi-timestamps.patch
-+0001-Revert-Make-Akonadi-installation-properly-relocatabl.patch
+diff --git a/pkgs/applications/kde/ksmtp/default.nix b/pkgs/applications/kde/ksmtp/default.nix
+new file mode 100644
+index 000000000000..6a5f51a17bfe
+--- /dev/null
++++ b/pkgs/applications/kde/ksmtp/default.nix
+@@ -0,0 +1,17 @@
++{
++  mkDerivation, lib, kdepimTeam,
++  extra-cmake-modules, kdoctools,
++  kcoreaddons, kio, kmime, cyrus_sasl
++}:
++
++mkDerivation {
++  name = "ksmtp";
++  meta = {
++    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
++    maintainers = kdepimTeam;
++  };
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [ kcoreaddons kio kmime ];
++  propagatedBuildInputs = [ cyrus_sasl ];
++  patches = [ ./0001-Use-KDE_INSTALL_TARGETS_DEFAULT_ARGS-when-installing.patch ];
++}
