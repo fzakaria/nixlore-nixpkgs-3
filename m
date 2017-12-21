@@ -1,19 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nrsc5: init at 20171129
-Date: Thu, 21 Dec 2017 09:40:37 +0000
-Message-ID: <32926.rc158232616@nixpkgs.nixlore.dev>
-In-Reply-To: <32926.rc158232253@nixpkgs.nixlore.dev>
-References: <32926@nixpkgs.nixlore.dev> <32926.rc158232253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] mariadb: 10.2.9 -> 10.2.11
+Date: Thu, 21 Dec 2017 09:46:34 +0000
+Message-ID: <32928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32926#discussion_r158232616
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32928
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/faad2/faad2-hdc-support.patch b/pkgs/development/libraries/faad2/faad2-hdc-support.patch
-> @@ -0,0 +1,644 @@
-> +From 176e496b2a5461af122e20054079887b0b3d46a8 Mon Sep 17 00:00:00 2001
+###### Motivation for this change
+Update version. Fix cicle error.
 
-Ah, so this feature is basically derived from this fork? https://github.com/dsvensson/faad2
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32928
+base-commit: 0de00eb7e20224e6cc85e22c1413dd80d47c01f2
