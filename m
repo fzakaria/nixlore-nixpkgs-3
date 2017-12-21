@@ -1,35 +1,36 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnupg: 2.2.3 -> 2.2.4
-Date: Thu, 21 Dec 2017 11:00:55 +0000
-Message-ID: <32930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libassuan: 2.4.3 -> 2.5.1
+Date: Thu, 21 Dec 2017 11:00:56 +0000
+Message-ID: <32930.patch.e09a0faacd7e@nixpkgs.nixlore.dev>
+In-Reply-To: <32930@nixpkgs.nixlore.dev>
+References: <32930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32930/commits/e09a0faacd7eae6a2b9461d44519e46fe8e6707d
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release of gnupg. I update the dependencies (libassuan update is mendatory).
-
-This PR is against `staging` since it causes mass rebuild.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libassuan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32930
-base-commit: c303047032c44927402cb85a4f2a8094230594ed
+diff --git a/pkgs/development/libraries/libassuan/default.nix b/pkgs/development/libraries/libassuan/default.nix
+index bad2a060cdca..94369449ff3d 100644
+--- a/pkgs/development/libraries/libassuan/default.nix
++++ b/pkgs/development/libraries/libassuan/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, pth, libgpgerror }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libassuan-2.4.3";
++  name = "libassuan-2.5.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libassuan/${name}.tar.bz2";
+-    sha256 = "0w9bmasln4z8mn16s1is55a06w3nv8jbyal496z5jvr5vcxkm112";
++    sha256 = "0jb4nb4nrjr949gd3lw8lh4v5d6qigxaq6xwy24w5apjnhvnrya7";
+   };
+ 
+   outputs = [ "out" "dev" "info" ];
