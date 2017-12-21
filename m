@@ -1,30 +1,34 @@
-From: "berce" <berce@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
-Date: Thu, 21 Dec 2017 08:19:31 +0000
-Message-ID: <32924.rc158217886@nixpkgs.nixlore.dev>
-In-Reply-To: <32924.rc158214568@nixpkgs.nixlore.dev>
-References: <32924@nixpkgs.nixlore.dev> <32924.rc158214568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nrsc5: init at 20171129
+Date: Thu, 21 Dec 2017 08:25:04 +0000
+Message-ID: <32926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#discussion_r158217886
-X-GitHub-Login: berce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32926
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
-> @@ -1,38 +1,59 @@
-> [...]
-> +, withEspeak-ng ? true, espeak-ng, sonic, pcaudiolib
->  , withPico ? true, svox
-> +, withIvona ? false, # TODO: , libdumbtts
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +with lib;
-> +buildPythonApplication rec {
+###### Motivation for this change
+NRSC5 is a comand line tool to receive HD-Radio (digital radio in North America) with
+a RTL-SDR radio device.
 
-But it worked so well :-(.
+###### Things done
+Tested with a RTL-SDR USB stick.
 
-spd-conf is a python application, and doesn't work after the requested change.
-spd-say and speech-dispatcher work with both approaches.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32926
+base-commit: 3168fcd07b79977f9c864d1fca36a241ea860f11
