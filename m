@@ -1,25 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Automatically include all nixpkgs.tests in release jobsets?
-Date: Thu, 21 Dec 2017 23:53:49 +0000
-Message-ID: <32958@nixpkgs.nixlore.dev>
+Subject: Re: Haskell "stack" package doesn't update to 1.6.1
+Date: Thu, 21 Dec 2017 23:56:11 +0000
+Message-ID: <32955.c353487476@nixpkgs.nixlore.dev>
+In-Reply-To: <32955@nixpkgs.nixlore.dev>
+References: <32955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32958
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32955#issuecomment-353487476
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Various functionality and integration tests have started to be added under the top-level attribute "tests",
-and a selection of these have been included in the appropriate release jobset to ensure they pass before updating a channel.
-
-Would it make sense to instead have all tests run for non-small jobsets (stable, unstable, etc.)?
-
-Manually specifying them is unfortunate-- and even low-priority tests (like the one added in #32957) should be executed *somewhere* or their value is significantly diminished... arguably to the point where they might as well not exist at all :).
-
-It'd be nice if more of these tests were included, but in order for that to happen we need a good place for them and an idea of what runs them when.
-
-Related question (maybe inviting a bit of bike-shedding): should tests always live in /pkgs/tests, or only those that can't be put alongside one particular package?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32958
+You need dba09a202b69540be3c1780a9fde04ff84551aa2 (after 9f30660e02102af6ca2976048d2ecea3a3e35639) and nixpkgs-unstable channel is not there yet: https://howoldis.herokuapp.com/
+You can override the channel for one operation with `nix-env -f https://github.com/NixOS/nixpkgs/archive/master.tar.gz -iA stack`.
