@@ -1,15 +1,17 @@
-From: "samvher" <samvher@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idris-modules: clarify usage of with-packages
-Date: Thu, 21 Dec 2017 18:11:57 +0000
-Message-ID: <32925.c353419253@nixpkgs.nixlore.dev>
-In-Reply-To: <32925@nixpkgs.nixlore.dev>
-References: <32925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Haskell multiple outputs: bin etc lib (take three)
+Date: Thu, 21 Dec 2017 18:24:44 +0000
+Message-ID: <32629.c353422093@nixpkgs.nixlore.dev>
+In-Reply-To: <32629@nixpkgs.nixlore.dev>
+References: <32629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32925#issuecomment-353419253
-X-GitHub-Login: samvher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32629#issuecomment-353422093
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed the text to not use "you".
+@Ericson2314 @shlevy @zimbatm @jb55 @ttuegel @basvandijk @nh2 @nc6 @boothead @bennofs @Gabriel439 @taktoa @Profpatsch @dezgeg @ryantrinkle @abbradar @rickynils   
+
+Could I ask you to test this PR with your projects to catch any possible regressions?
