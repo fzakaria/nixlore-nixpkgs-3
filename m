@@ -1,19 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] kde-applications: 17.08.3 -> 17.12.0
-Date: Thu, 21 Dec 2017 09:12:22 +0000
-Message-ID: <32927.c353298442@nixpkgs.nixlore.dev>
-In-Reply-To: <32927@nixpkgs.nixlore.dev>
-References: <32927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
+Date: Thu, 21 Dec 2017 09:26:13 +0000
+Message-ID: <32924.c353301593@nixpkgs.nixlore.dev>
+In-Reply-To: <32924@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927#issuecomment-353298442
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#issuecomment-353301593
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Kdelibs are no more. So when doing `nix-shell -p nox --run "nox-review wip"` there is now an error:
-```
-error: attribute ‘kdelibs’ missing, at /home/gnidorah/tmp/nixpkgs/pkgs/applications/kde/default.nix:41:16
-```
-Perhaps you should remove all traces of kdelibs and fix packages using it (whatever is appropriate: build without kdelibs, mark as broken or even drop)
+You also had done quite some part of the work already.
+I think it's ready for squash and merge. Do you agree? Or can you convince me to not use buildPythonApplication?
