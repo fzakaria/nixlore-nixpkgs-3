@@ -1,31 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcmidi: 2017.12.10 -> 2017.12.20
-Date: Fri, 22 Dec 2017 07:56:37 +0000
-Message-ID: <32966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcmidi: 2017.12.10 -> 2017.12.20
+Date: Fri, 22 Dec 2017 07:56:38 +0000
+Message-ID: <32966.patch.8b6979123094@nixpkgs.nixlore.dev>
+In-Reply-To: <32966@nixpkgs.nixlore.dev>
+References: <32966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32966/commits/8b69791230943da18c7d00a10117a0f39da29ca0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/abcmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32966
-base-commit: ab623d8467c9f82666e8a6f7ee48eae9199acb5e
+diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
+index 49647aafc11b..8113b67db88b 100644
+--- a/pkgs/tools/audio/abcmidi/default.nix
++++ b/pkgs/tools/audio/abcmidi/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abcMIDI-${version}";
+-  version = "2017.12.10";
++  version = "2017.12.20";
+ 
+   # You can find new releases on http://ifdo.ca/~seymour/runabc/top.html
+   src = fetchzip {
+     url = "http://ifdo.ca/~seymour/runabc/${name}.zip";
+-    sha256 = "0m6mv6hlpzg14y5vsjicvi6lpmymsi1q4wz8sfliric3n1zb7ygz";
++    sha256 = "0lkbwrh701djbyqmybvx860p8csy25i6p3p7hr0cpndpa496nm07";
+   };
+ 
+   # There is also a file called "makefile" which seems to be preferred by the standard build phase
