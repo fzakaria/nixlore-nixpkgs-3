@@ -1,15 +1,17 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: booting from luks drive fails with latest kernel
-Date: Fri, 22 Dec 2017 05:52:18 +0000
-Message-ID: <30940.closed.1513921938@nixpkgs.nixlore.dev>
-In-Reply-To: <30940@nixpkgs.nixlore.dev>
-References: <30940@nixpkgs.nixlore.dev>
+Subject: Re: Explain how to fix problems in hackage-packages.nix
+Date: Fri, 22 Dec 2017 08:39:19 +0000
+Message-ID: <31014.c353550186@nixpkgs.nixlore.dev>
+In-Reply-To: <31014@nixpkgs.nixlore.dev>
+References: <31014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30940
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31014#issuecomment-353550186
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For those who came here looking for how `hackage-pacakges.nix` was generated (like me), go [there](https://github.com/NixOS/cabal2nix/blob/master/hackage2nix/README.md)
+
+Correct me if I am wrong.
