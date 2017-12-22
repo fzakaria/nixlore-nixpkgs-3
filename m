@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mariadb: 10.2.9 -> 10.2.11
-Date: Fri, 22 Dec 2017 17:16:34 +0000
-Message-ID: <32928.r85359074@nixpkgs.nixlore.dev>
-In-Reply-To: <32928@nixpkgs.nixlore.dev>
-References: <32928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
+Date: Fri, 22 Dec 2017 17:19:27 +0000
+Message-ID: <32924.r85356652@nixpkgs.nixlore.dev>
+In-Reply-To: <32924@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32928#pullrequestreview-85359074
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#pullrequestreview-85356652
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-postfix: build error with mysql.connector-c
+Changes requested.
