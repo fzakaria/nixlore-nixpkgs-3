@@ -1,27 +1,47 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
-Date: Fri, 22 Dec 2017 13:12:12 +0000
-Message-ID: <32954.rc158489480@nixpkgs.nixlore.dev>
-In-Reply-To: <32954.rc158484843@nixpkgs.nixlore.dev>
-References: <32954@nixpkgs.nixlore.dev> <32954.rc158484843@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2017 13:49:32 +0000
+Message-ID: <32954.c353601822@nixpkgs.nixlore.dev>
+In-Reply-To: <32954@nixpkgs.nixlore.dev>
+References: <32954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#discussion_r158489480
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353601822
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -64,6 +65,25 @@ stdenv.mkDerivation ({
-> [...]
->           patch extends the search path by "/run/current-system/sw/bin". */
->        ./fix_path_attribute_in_getconf.patch
-> +
-> +      /* Allow running with RHEL 6 -like kernels.  The patch adds an exception
-> +        for glibc to accept 2.6.32 and to tag the ELFs as 2.6.32-compatible
-> +        (otherwise the loader would refuse libc).
-> +        Note that glibc will fully work only on their heavily patched kernels
-> +        and we lose early mismatch detection on 2.6.32.
+@vcunat: could you perhaps use this script?
+```
+#!/usr/bin/env nix-shell
+#! nix-shell -i sh -p git
 
-I didn't want to make the in-source comment too long, but perhaps I've cut it down too much.
+version=2.26
+
+cd $(mktemp -d)
+
+echo "{ fetchpatch }: ["
+
+git clone git://sourceware.org/git/glibc.git .
+git fetch origin release/$version/master
+git checkout release/$version/master
+
+for commit in $(git log glibc-$version..release/$version/master | grep ^commit | cut -d' ' -f 2); do
+    name="$commit.patch"
+    url="https://sourceware.org/git/?p=glibc.git;a=patch;h=$commit"
+    sha256=$(nix-prefetch-url --name "$name" "$url")
+    cat <<EOF
+(fetchpatch {
+  url = "$url";
+  sha256 = "$sha256";
+  name = "$name";
+})
+EOF
+done
+
+echo "]"
+```
+It generates list of patches, fetched via `fetchpatch`, given glibc version. If `fetchpatch` is not available during bootstrap, it could use `fetchurl` instead.
+
+You can also set glibc patch prefix just by counting these patches.
