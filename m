@@ -1,33 +1,33 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Prosody 0.10.0
-Date: Fri, 22 Dec 2017 02:28:35 +0000
-Message-ID: <32960.rc158419418@nixpkgs.nixlore.dev>
-In-Reply-To: <32960.rc158411350@nixpkgs.nixlore.dev>
-References: <32960@nixpkgs.nixlore.dev> <32960.rc158411350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pell: 0.0.3 -> 0.0.4
+Date: Fri, 22 Dec 2017 02:56:57 +0000
+Message-ID: <32961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32960#discussion_r158419418
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32961
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -91,36 +118,112 @@ let
-> [...]
->      };
->  
-> -    console = mkOption {
-> +    register = mkOption {
-> +      type = types.bool;
-> +      default = true;
-> +      description = "Allow users to register on this server using a client and change passwords";
-> +    };
+###### Motivation for this change
+- New features
+- New options
 
-Ah, actually, this has not much to do with the 0.10 update in itself, I just stumbled over it during cleaning and creating the new module section. 😅
+###### Things done
 
-Previously, enabling this module was not exposed, but tied to the state of `services.prosody.allowRegistration`. The author probably thought that the module has no benefit when registration is disabled (it has, users can change their passwords themselves) or that enabling it would allow users to register even if `services.prosody.allowRegistration = false;` (it doesn't, this module is actually what gets configured through `services.prosody.allowRegistration`).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`services.prosody.allowRegistration = false;` and `services.prosody.modules.register = true;` is also upstream's default.
+---
 
-For server admins upgrading, the only effect should be that users can change their passwords via their XMPP clients now, even when public registration via XMPP is disabled, i.e. users are managed manually with the `prosodyctl` command line tool.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32961
+base-commit: fa2f609c7e73df13239af8cf2b1acb0b6646b660
