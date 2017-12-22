@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: 52.5.0 -> 52.5.2 [Security fix]
-Date: Fri, 22 Dec 2017 15:37:03 +0000
-Message-ID: <32974.merged.1513957023@nixpkgs.nixlore.dev>
-In-Reply-To: <32974@nixpkgs.nixlore.dev>
-References: <32974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
+Date: Fri, 22 Dec 2017 15:42:17 +0000
+Message-ID: <32954.c353622052@nixpkgs.nixlore.dev>
+In-Reply-To: <32954@nixpkgs.nixlore.dev>
+References: <32954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32974
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353622052
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62c5b716bccd701c75b52a43112c25c4ae8df4ed.
+BTW, glibc derivation can only fetch using built-in Nix `fetchurl` that doesn't handle `postFetch`, and I don't think `fetchzip` is available during bootstrap, so it should probably just fetch tarball from https://gitlab.com/vcunat/glibc/repository/5da0de4de5e8b9576475432b94fa0a486fd9389f/archive.tar.gz via `fetchurl`. It's not really deterministic, though, I'm not sure how to fix that.
+
+Great that GitLab supports auto-updating mirrors!
+
+(`fetchpatch` scripts, for reference: [patch-glibc.tar.gz](https://github.com/NixOS/nixpkgs/files/1583836/patch-glibc.tar.gz))
