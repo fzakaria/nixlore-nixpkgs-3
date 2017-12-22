@@ -1,36 +1,17 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/virtualbox: remove mknod /dev/vda1 call
-Date: Fri, 22 Dec 2017 16:48:09 +0000
-Message-ID: <32983.patch.0543dc77b17e@nixpkgs.nixlore.dev>
-In-Reply-To: <32983@nixpkgs.nixlore.dev>
-References: <32983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added a gstreamer in dependencies
+Date: Fri, 22 Dec 2017 16:49:39 +0000
+Message-ID: <32975.r85354210@nixpkgs.nixlore.dev>
+In-Reply-To: <32975@nixpkgs.nixlore.dev>
+References: <32975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32983/commits/0543dc77b17ea26318e96f19bfb642856b52aa65
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32975#pullrequestreview-85354210
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With devtmpfs introduced in 0d27df280f7ed502bba65e2ea13469069f9b275a it is
-created automatically.
+Changes requested.
 
-See https://github.com/NixOS/nixpkgs/pull/32983#issuecomment-353703083
----
- nixos/tests/virtualbox.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index c519d7dae8be..5574293ba377 100644
---- a/nixos/tests/virtualbox.nix
-+++ b/nixos/tests/virtualbox.nix
-@@ -109,9 +109,6 @@ let
-   } ''
-     ${pkgs.parted}/sbin/parted --script /dev/vda mklabel msdos
-     ${pkgs.parted}/sbin/parted --script /dev/vda -- mkpart primary ext2 1M -1s
--    . /sys/class/block/vda1/uevent
--    mknod /dev/vda1 b $MAJOR $MINOR
--
-     ${pkgs.e2fsprogs}/sbin/mkfs.ext4 /dev/vda1
-     ${pkgs.e2fsprogs}/sbin/tune2fs -c 0 -i 0 /dev/vda1
-     mkdir /mnt
+Adding an argument to derivation function is not enough to register a dependency, you also need to add it to `buildInputs` or such. Morever, `gstreamer` attribute contains the legacy version of GStreamer, the one Rhytmbox needs is in `gst_all_1.gstreamer` which is already there: https://github.com/NixOS/nixpkgs/blob/73a0d95b96d9aecc9c0ed6fa4407e1537170db53/pkgs/applications/audio/rhythmbox/default.nix#L46
