@@ -1,16 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nrsc5: init at 20171129
-Date: Fri, 22 Dec 2017 07:41:13 +0000
-Message-ID: <32926.c353541243@nixpkgs.nixlore.dev>
-In-Reply-To: <32926@nixpkgs.nixlore.dev>
-References: <32926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcmidi: 2017.12.10 -> 2017.12.20
+Date: Fri, 22 Dec 2017 07:56:37 +0000
+Message-ID: <32966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32926#issuecomment-353541243
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32966
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your feedback. I rewrote the expression. The new solution is now self contained,
-less invasive, and does not create an unnecessary cross dependence to the faad2 package.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32966
+base-commit: ab623d8467c9f82666e8a6f7ee48eae9199acb5e
