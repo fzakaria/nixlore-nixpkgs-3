@@ -1,100 +1,129 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/prosody: add a basic test
-Date: Fri, 22 Dec 2017 00:50:43 +0000
-Message-ID: <32960.patch.88f06c5ce980@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] prosody: improve module handling
+Date: Fri, 22 Dec 2017 00:50:44 +0000
+Message-ID: <32960.patch.0a80f2c0f428@nixpkgs.nixlore.dev>
 In-Reply-To: <32960@nixpkgs.nixlore.dev>
 References: <32960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32960/commits/88f06c5ce9800d661fa85c019838fe67635aa64f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32960/commits/0a80f2c0f4284428235b0f54e228f6e76f1673a7
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/prosody.nix | 75 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 nixos/tests/prosody.nix
+ nixos/doc/manual/release-notes/rl-1803.xml    |  5 +++++
+ nixos/modules/services/networking/prosody.nix | 14 +++++++++++---
+ pkgs/servers/xmpp/prosody/default.nix         | 10 +++++++---
+ 3 files changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/prosody.nix b/nixos/tests/prosody.nix
-new file mode 100644
-index 000000000000..fcebfaf74e12
---- /dev/null
-+++ b/nixos/tests/prosody.nix
-@@ -0,0 +1,75 @@
-+import ./make-test.nix {
-+  name = "prosody";
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index 20f23261b608..e67f14484660 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -347,6 +347,11 @@ following incompatible changes:</para>
+     <para>
+       The better-performing <literal>libevent</literal> backend is now enabled by default.
+     </para>
 +
-+  machine = { config, pkgs, ... }: {
-+    services.prosody = {
-+      enable = true;
-+      # TODO: use a self-signed certificate
-+      c2sRequireEncryption = false;
-+    };
-+    environment.systemPackages = let
-+      sendMessage = pkgs.writeScriptBin "send-message" ''
-+        #!/usr/bin/env python3
-+        # Based on the sleekxmpp send_client example, look there for more details:
-+        # https://github.com/fritzy/SleekXMPP/blob/develop/examples/send_client.py
-+        import sleekxmpp
++    <para>
++      <literal>withCommunityModules</literal> now passes through the modules to <option>services.prosody.extraModules</option>.
++      Use <literal>withOnlyInstalledCommunityModules</literal> for modules that should not be enabled directly, e.g <literal>lib_ldap</literal>.
++    </para>
+   </listitem>
+ 
+ </itemizedlist>
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index a7b43fb78a95..d57ebb61f636 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -362,6 +362,12 @@ in
+         description = "Enable custom modules";
+       };
+ 
++      extraPluginPaths = mkOption {
++        type = types.listOf types.path;
++        default = [];
++        description = "Addtional path in which to look find plugins/modules";
++      };
 +
-+        class SendMsgBot(sleekxmpp.ClientXMPP):
-+            """
-+            A basic SleekXMPP bot that will log in, send a message,
-+            and then log out.
-+            """
-+            def __init__(self, jid, password, recipient, message):
-+                sleekxmpp.ClientXMPP.__init__(self, jid, password)
+       virtualHosts = mkOption {
+ 
+         description = "Define the virtual hosts";
+@@ -411,16 +417,18 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    environment.systemPackages = [ pkgs.prosody ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     environment.etc."prosody/prosody.cfg.lua".text = ''
+ 
+       pidfile = "/var/lib/prosody/prosody.pid"
+ 
+-
+       log = "*syslog"
+ 
+       data_path = "/var/lib/prosody"
++      plugin_paths = {
++        ${lib.concatStringsSep ", " (map (n: "\"${n}\"") cfg.extraPluginPaths) }
++      }
+ 
+       ${ optionalString  (cfg.ssl != null) (createSSLOptsStr cfg.ssl) }
+ 
+@@ -434,7 +442,7 @@ in
+         ${ lib.concatStringsSep "\n\ \ " (lib.mapAttrsToList
+           (name: val: optionalString val "${toLua name};")
+         cfg.modules) }
+-
++        ${ lib.concatStringsSep "\n" (map (x: "${toLua x};") cfg.package.communityModules)}
+         ${ lib.concatStringsSep "\n" (map (x: "${toLua x};") cfg.extraModules)}
+       };
+ 
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+index 1567a4a6b30b..2d0e1a529dac 100644
+--- a/pkgs/servers/xmpp/prosody/default.nix
++++ b/pkgs/servers/xmpp/prosody/default.nix
+@@ -4,6 +4,7 @@
+ , withDBI ? true, luadbi ? null
+ # use withExtraLibs to add additional dependencies of community modules
+ , withExtraLibs ? [ ]
++, withOnlyInstalledCommunityModules ? [ ]
+ , withCommunityModules ? [ ] }:
+ 
+ assert withLibevent -> luaevent != null;
+@@ -38,7 +39,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0nfx3lngcy88nd81gb7v4kh3nz1bzsm67bxgpd2lprk54diqcrz1";
+   };
+ 
+-  buildInputs = [ lua5 makeWrapper libidn openssl ];
++  buildInputs = [ lua5 makeWrapper libidn openssl ]
++    ++ optional withDBI luadbi;
+ 
+   configureFlags = [
+     "--ostype=linux"
+@@ -49,7 +51,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+       ${concatMapStringsSep "\n" (module: ''
+         cp -r $communityModules/mod_${module} $out/lib/prosody/modules/
+-      '') withCommunityModules}
++      '') (withCommunityModules ++ withOnlyInstalledCommunityModules)}
+       wrapProgram $out/bin/prosody \
+         --set LUA_PATH '${luaPath};' \
+         --set LUA_CPATH '${luaCPath};'
+@@ -59,11 +61,13 @@ stdenv.mkDerivation rec {
+         --set LUA_CPATH '${luaCPath};'
+     '';
+ 
++  passthru.communityModules = withCommunityModules;
 +
-+                self.recipient = recipient
-+                self.msg = message
-+
-+                self.add_event_handler("session_start", self.start, threaded=True)
-+
-+            def start(self, event):
-+                self.send_presence()
-+                self.get_roster()
-+
-+                self.send_message(mto=self.recipient,
-+                                  mbody=self.msg,
-+                                  mtype='chat')
-+
-+                self.disconnect(wait=True)
-+
-+
-+        if __name__ == '__main__':
-+            xmpp = SendMsgBot("test1@localhost", "test1", "test2@localhost", "Hello World!")
-+            xmpp.register_plugin('xep_0030') # Service Discovery
-+            xmpp.register_plugin('xep_0199') # XMPP Ping
-+
-+            # TODO: verify certificate
-+            # If you want to verify the SSL certificates offered by a server:
-+            # xmpp.ca_certs = "path/to/ca/cert"
-+
-+            if xmpp.connect(('localhost', 5222)):
-+                xmpp.process(block=True)
-+            else:
-+                print("Unable to connect.")
-+                sys.exit(1)
-+      '';
-+    in [ (pkgs.python3.withPackages (ps: [ ps.sleekxmpp ])) sendMessage ];
-+  };
-+
-+  testScript = ''
-+    $machine->waitForUnit('prosody.service');
-+    $machine->succeed('prosodyctl status') =~ /Prosody is running/;
-+
-+    # set password to 'test' (it's asked twice)
-+    $machine->succeed('yes test1 | prosodyctl adduser test1@localhost');
-+    # set password to 'y'
-+    $machine->succeed('yes | prosodyctl adduser test2@localhost');
-+    # correct password to 'test2'
-+    $machine->succeed('yes test2 | prosodyctl passwd test2@localhost');
-+
-+    $machine->succeed("send-message");
-+
-+    $machine->succeed('prosodyctl deluser test1@localhost');
-+    $machine->succeed('prosodyctl deluser test2@localhost');
-+  '';
-+}
+   meta = {
+     description = "Open-source XMPP application server written in Lua";
+     license = licenses.mit;
+     homepage = https://prosody.im;
+     platforms = platforms.linux;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ fpletz globin ];
+   };
+ }
