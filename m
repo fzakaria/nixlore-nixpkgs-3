@@ -1,30 +1,19 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell MacOSX git checkout
-Date: Fri, 22 Dec 2017 15:21:43 +0000
-Message-ID: <32981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird: 52.5.0 -> 52.5.2 [Security fix]
+Date: Fri, 22 Dec 2017 15:35:10 +0000
+Message-ID: <32974.r85339135@nixpkgs.nixlore.dev>
+In-Reply-To: <32974@nixpkgs.nixlore.dev>
+References: <32974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32981
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32974#pullrequestreview-85339135
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-How can I do a git checkout using nixpkgs (17.09 version) git on MacOSX? 
+Approved.
 
-```
-#! /usr/bin/env nix-shell
-#! nix-shell -I nixpkgs=./nixpkgs --pure -i sh -p cacert git
-SSL_CERT_FILE=????? git clone https://github.com/NixOS/nixpkgs.git 
-```
-Solve for ?????
+Seems to run OK.
 
-returns something like 
-
-```
-fatal: unable to access 'https://github.com/NixOS/nixpkgs.git': error setting certificate verify locations:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32981
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
