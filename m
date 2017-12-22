@@ -1,17 +1,44 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [WIP/RFC] update firefox on 17.09
-Date: Fri, 22 Dec 2017 19:27:56 +0000
-Message-ID: <32956.c353661118@nixpkgs.nixlore.dev>
-In-Reply-To: <32956@nixpkgs.nixlore.dev>
-References: <32956@nixpkgs.nixlore.dev>
+Subject: Target suffix added to source file names when cross-compiling breaks unzip setupHook
+Date: Fri, 22 Dec 2017 19:28:47 +0000
+Message-ID: <32986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32956#issuecomment-353661118
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32986
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have seemingly managed to build rust 1.20.0 and cargo 0.22.0 from source (bootstrapping from 1.19.0 binary dist as is done for other rust versions) in a way that doesn't impact the current versions and keeps `buildRustPackage` unchanged in terms of `depsSha256` (for cases where the hash isn't broken already..). 
+## Issue description
 
-Before I try to test it further - would this be strongly preferred over just using binary distribution for firefox builds as it's currently done in this PR? (I'm yet to push the "build rust from source" changes).
+I'm currently working on bringing up my cross-compilation environment. The latest issue is that `setuptools` fails to build when cross-compiling with:
+
+```
+$ nix-build  .  -A pythonPackages.setuptools --show-trace
+these derivations will be built:
+  /nix/store/90kp48c5jha0mjj3cw30m3cwmkv261kw-python2.7-setuptools-36.7.1-armv7l-unknown-linux-gnueabihf.drv
+building '/nix/store/90kp48c5jha0mjj3cw30m3cwmkv261kw-python2.7-setuptools-36.7.1-armv7l-unknown-linux-gnueabihf.drv'...
+unpacking sources
+unpacking source archive /nix/store/vrna2vhjpn42j9pk0ibcj01hz0nx6h1v-setuptools-36.7.1.zip-armv7l-unknown-linux-gnueabihf
+zip: /nix/store/vrna2vhjpn42j9pk0ibcj01hz0nx6h1v-setuptools-36.7.1.zip-armv7l-unknown-linux-gnueabihf
+do not know how to unpack source archive /nix/store/vrna2vhjpn42j9pk0ibcj01hz0nx6h1v-setuptools-36.7.1.zip-armv7l-unknown-linux-gnueabihf
+builder for '/nix/store/90kp48c5jha0mjj3cw30m3cwmkv261kw-python2.7-setuptools-36.7.1-armv7l-unknown-linux-gnueabihf.drv' failed with exit code 1
+error: build of '/nix/store/90kp48c5jha0mjj3cw30m3cwmkv261kw-python2.7-setuptools-36.7.1-armv7l-unknown-linux-gnueabihf.drv' failed
+```
+Note the name of the source archive: `vrna2vhjpn42j9pk0ibcj01hz0nx6h1v-setuptools-36.7.1.zip-armv7l-unknown-linux-gnueabihf`. The target suffix means that `unzip`'s setup hooks fails to fire:
+```bash
+_tryUnzip() {                                                      
+    if ! [[ "$curSrc" =~ \.zip$ ]]; then return 1; fi              
+    unzip -qq "$curSrc"                                            
+}                                                                  
+```
+
+It's not obvious to me how best to solve this. There are several options:
+1. somehow generalize the `unzip` setup hook (and others) to catch names with such suffixes
+2. attach the original filename to files fetch with `fetch*` and teach the unpacker hooks to use this instead of the derivation name
+2. somehow teach the splicer not to add a suffix to source archives
+3. something else
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32986
