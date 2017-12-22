@@ -1,39 +1,51 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages.contribs: recurse into the nested set
-Date: Fri, 22 Dec 2017 17:25:42 +0000
-Message-ID: <32985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.contribs: recurse into the nested set
+Date: Fri, 22 Dec 2017 17:25:43 +0000
+Message-ID: <32985.patch.25576df64c30@nixpkgs.nixlore.dev>
+In-Reply-To: <32985@nixpkgs.nixlore.dev>
+References: <32985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32985/commits/25576df64c30480df91844af019d626e0385c106
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The attribute `compatibleCoqVersions` is set but not used, unless a recursive filtering is used.
-
-Therefore, there are currently a lot of broken packages (e.g., `coqPackages.contribs.continuations`).
-
-The revision for `containers` is also fixed: released version, that builds with 8.6.
-
-@jwiegley Thanks for contributing the whole set of contribs to nixpkgs. Going through a pull-request could have helped finding and fixing this issue before merging a lot of broken stuff to master.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/coq-packages.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32985
-base-commit: 6e3351d9cc4118d75f7ddeadce4f6141daf69a00
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index fd960e03db61..fd6fc21c6804 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -1,4 +1,4 @@
+-{ lib, callPackage, newScope
++{ lib, callPackage, newScope, recurseIntoAttrs
+ , gnumake3
+ , ocamlPackages_3_12_1
+ , ocamlPackages_4_02
+@@ -10,6 +10,9 @@ let
+       inherit callPackage coq;
+       coqPackages = self;
+ 
++      contribs = recurseIntoAttrs
++        (callPackage ../development/coq-modules/contribs {});
++
+       autosubst = callPackage ../development/coq-modules/autosubst {};
+       bignums = if lib.versionAtLeast coq.coq-version "8.6"
+         then callPackage ../development/coq-modules/bignums {}
+@@ -33,11 +36,10 @@ let
+       paco = callPackage ../development/coq-modules/paco {};
+       QuickChick = callPackage ../development/coq-modules/QuickChick {};
+       ssreflect = callPackage ../development/coq-modules/ssreflect { };
+-      contribs = callPackage ../development/coq-modules/contribs { };
+     };
+ 
+   filterCoqPackages = coq:
+-    lib.filterAttrs
++    lib.filterAttrsRecursive
+     (_: p:
+       let pred = p.compatibleCoqVersions or (_: true);
+       in pred coq.coq-version
