@@ -1,28 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-13: init
-Date: Fri, 22 Dec 2017 18:37:44 +0000
-Message-ID: <32763.r85374138@nixpkgs.nixlore.dev>
-In-Reply-To: <32763@nixpkgs.nixlore.dev>
-References: <32763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
+Date: Fri, 22 Dec 2017 18:48:17 +0000
+Message-ID: <32924.rc158541421@nixpkgs.nixlore.dev>
+In-Reply-To: <32924.rc158525683@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev> <32924.rc158525683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#pullrequestreview-85374138
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#discussion_r158541421
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+> @@ -1,38 +1,88 @@
+> [...]
+> +, glib, dotconf, libsndfile
+> +, pyxdg
+> +, withLibao ? true, libao
+> +, withPulse ? false, libpulseaudio
+> +, withAlsa ? false, alsaLib
+> +, withOss ? false
+> +, withFlite ? true, flite
+> +, withFestival ? false # TODO: , festival-freebsoft-utils
 
-```
-Package ‘xfce4-panel-4.13.2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/attrsets.nix:334 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Idem for Ivona.
+Then also in the configureFlags the optional arguments.
+Done.
