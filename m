@@ -1,31 +1,48 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adapta-backgrounds: 0.5.1.1 -> 0.5.2.3
-Date: Fri, 22 Dec 2017 20:08:57 +0000
-Message-ID: <32987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adapta-backgrounds: 0.5.1.1 -> 0.5.2.3
+Date: Fri, 22 Dec 2017 20:08:58 +0000
+Message-ID: <32987.patch.bcf7218fde01@nixpkgs.nixlore.dev>
+In-Reply-To: <32987@nixpkgs.nixlore.dev>
+References: <32987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32987/commits/bcf7218fde0125a3922964969fcc239837b7cc2f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.5.2.3](https://github.com/adapta-project/adapta-backgrounds/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32987
-base-commit: 7dcc3072416be103aca28dfa8d7e07d51744400f
+ pkgs/data/misc/adapta-backgrounds/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/misc/adapta-backgrounds/default.nix b/pkgs/data/misc/adapta-backgrounds/default.nix
+index 35655cf851b3..41f704e750c5 100644
+--- a/pkgs/data/misc/adapta-backgrounds/default.nix
++++ b/pkgs/data/misc/adapta-backgrounds/default.nix
+@@ -2,21 +2,21 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adapta-backgrounds-${version}";
+-  version = "0.5.1.1";
++  version = "0.5.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "adapta-project";
+     repo = "adapta-backgrounds";
+     rev = version;
+-    sha256 = "00gwiraq6c9jh1xl5mmmi5fdj9l3r75ii5wk8jnw856qvrajhxyq";
++    sha256 = "0n0ggcxinja81lasmpviqq3l4jiwb05bs8r5aah1im2zvls1g007";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook  ];
+ 
+   meta = with stdenv.lib; {
+-    description = "A wallpaper collection for adapta-project";
++    description = "Wallpaper collection for adapta-project";
+     homepage = https://github.com/adapta-project/adapta-backgrounds;
+-    license = with licenses; [ gpl2 cc-by-sa-30 ];
++    license = with licenses; [ gpl2 cc-by-sa-40 ];
+     platforms = platforms.all;
+     maintainers = [ maintainers.romildo ];
+   };
