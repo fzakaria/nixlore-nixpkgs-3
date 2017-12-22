@@ -1,15 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-bitcoinlib: init at 0.9.0
-Date: Fri, 22 Dec 2017 18:18:53 +0000
-Message-ID: <32948.r85371177@nixpkgs.nixlore.dev>
-In-Reply-To: <32948@nixpkgs.nixlore.dev>
-References: <32948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-13: init
+Date: Fri, 22 Dec 2017 18:37:44 +0000
+Message-ID: <32763.r85374138@nixpkgs.nixlore.dev>
+In-Reply-To: <32763@nixpkgs.nixlore.dev>
+References: <32763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32948#pullrequestreview-85371177
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#pullrequestreview-85374138
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
+Failure for system: x86_64-darwin
+
+```
+Package ‘xfce4-panel-4.13.2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/attrsets.nix:334 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
