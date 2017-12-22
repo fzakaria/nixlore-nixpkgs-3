@@ -1,82 +1,112 @@
 From: "Bert Moens" <bert.moens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] rhvoice: use proper patch
-Date: Fri, 22 Dec 2017 14:45:13 +0000
-Message-ID: <32979.patch.9b0d45ad89ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] speechd: add rhvoice support
+Date: Fri, 22 Dec 2017 14:45:14 +0000
+Message-ID: <32979.patch.6709b92531df@nixpkgs.nixlore.dev>
 In-Reply-To: <32979@nixpkgs.nixlore.dev>
 References: <32979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32979/commits/9b0d45ad89ab1951d10d7ba44e59374b2a621aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32979/commits/6709b92531df42d1b8a673d5aeb486ca342e88bf
 X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/rhvoice/default.nix   | 30 ++++++++-----------
- .../audio/rhvoice/honor_nix_environment.patch | 14 +++++++++
- 2 files changed, 26 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/applications/audio/rhvoice/honor_nix_environment.patch
+ .../libraries/speechd/add_rhvoice_module.patch | 12 ++++++++++++
+ pkgs/development/libraries/speechd/default.nix | 14 ++++++++++++--
+ .../speechd/set_nix_defaultModule.patch        | 18 ++++++++++++++++++
+ 3 files changed, 42 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/speechd/add_rhvoice_module.patch
+ create mode 100644 pkgs/development/libraries/speechd/set_nix_defaultModule.patch
 
-diff --git a/pkgs/applications/audio/rhvoice/default.nix b/pkgs/applications/audio/rhvoice/default.nix
-index 1de144f104a4..bf10c1a451a9 100644
---- a/pkgs/applications/audio/rhvoice/default.nix
-+++ b/pkgs/applications/audio/rhvoice/default.nix
-@@ -20,25 +20,19 @@ stdenv.mkDerivation rec {
-     python glibmm libao
-   ];
+diff --git a/pkgs/development/libraries/speechd/add_rhvoice_module.patch b/pkgs/development/libraries/speechd/add_rhvoice_module.patch
+new file mode 100644
+index 000000000000..54f86c4939e4
+--- /dev/null
++++ b/pkgs/development/libraries/speechd/add_rhvoice_module.patch
+@@ -0,0 +1,12 @@
++diff --git a/config/speechd.conf b/config/speechd.conf
++index 140de3a..5fdfc32 100644
++--- a/config/speechd.conf
+++++ b/config/speechd.conf
++@@ -212,6 +212,7 @@ DefaultVolume 100
++ 
++ #AddModule "espeak"       "sd_espeak"   "espeak.conf"
++ #AddModule "espeak-ng"    "sd_espeak-ng" "espeak-ng.conf"
+++AddModule "rhvoice"      "sd_rhvoice"   "RHVoice.conf"
++ #AddModule "festival"     "sd_festival"  "festival.conf"
++ #AddModule "flite"        "sd_flite"     "flite.conf"
++ #AddModule "ivona"	 "sd_ivona"    "ivona.conf"
+diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+index b27fd0843bc0..b86ac7bfecd3 100644
+--- a/pkgs/development/libraries/speechd/default.nix
++++ b/pkgs/development/libraries/speechd/default.nix
+@@ -9,7 +9,8 @@
+ # , withFestival ? false, festival-freebsoft-utils
+ , withEspeak ? true, espeak, sonic, pcaudiolib
+ , withPico ? true, svox
+-# , withIvona ? false, libdumbtts
++#, withIvona ? false # TODO: , libdumbtts
++, withRhvoice ? true, rhvoice
+ }:
  
--  # SConstruct patches
--  # 1. Scons creates an independent environment that assumes standard POSIX paths.
--  #    The patch is needed to push the nix environment.
--  #    - PATH
--  #    - PKG_CONFIG_PATH, to find available (sound) libraries
--  #    - RPATH, to link to the newly built libraries
--  # 2. Some data is being zipped. Zip can't handle files from 1970.
--  #
-+  # SConstruct patch
-+  #     Scons creates an independent environment that assumes standard POSIX paths.
-+  #     The patch is needed to push the nix environment.
-+  #     - PATH
-+  #     - PKG_CONFIG_PATH, to find available (sound) libraries
-+  #     - RPATH, to link to the newly built libraries
-+
-+  patches = [ ./honor_nix_environment.patch ];
-+
-+  # Zip friendly timestamps
-+  #     Some data is being zipped. Zip can't handle files from 1970.
+ let
+@@ -24,6 +25,8 @@ let
+       "pico"
+     else if withFlite then
+       "flite"
++    else if withRhvoice then
++      "rhvoice"
+     else
+       throw "You need to enable at least one output module.";
+ in stdenv.mkDerivation rec {
+@@ -41,6 +44,7 @@ in stdenv.mkDerivation rec {
+     ++ optionals withEspeak [ espeak sonic pcaudiolib ]
+     ++ optional withFlite flite
+     ++ optional withPico svox
++    ++ optional withRhvoice rhvoice
+     # TODO: add flint/festival support with festival-freebsoft-utils package
+     # ++ optional withFestival festival-freebsoft-utils
+     # TODO: add Ivona support with libdumbtts package
+@@ -62,9 +66,15 @@ in stdenv.mkDerivation rec {
+     # ++ optional withIvona "--with-ivona"
+   ;
+ 
++  patches = [ ./add_rhvoice_module.patch ./set_nix_defaultModule.patch ];
 +
    postPatch = ''
--    substituteInPlace SConstruct --replace 'env=Environment(**env_args)' 'env=Environment(**env_args)
--        env.PrependENVPath("PATH", os.environ["PATH"])
--        env["ENV"]["PKG_CONFIG_PATH"]=os.environ["PKG_CONFIG_PATH"]
--            '
--    substituteInPlace SConstruct --replace 'else:
--            env["BUILDDIR"]=BUILDDIR
--    ' 'else:
--            env["BUILDDIR"]=BUILDDIR
--            env["RPATH"]="'$out'/lib"
--    '
-     find "./" '!' -newermt '1980-01-01' -exec touch -d '1980-01-02' '{}' '+'
+-    substituteInPlace config/speechd.conf --replace "DefaultModule espeak" "DefaultModule ${selectedDefaultModule}"
++    substituteInPlace config/speechd.conf --replace "nixDefault" "${selectedDefaultModule}"
++    substituteInPlace config/speechd.conf --replace "sd_rhvoice" "${rhvoice}/bin/sd_rhvoice"
++    substituteInPlace config/speechd.conf --replace "RHVoice.conf" "${rhvoice}/etc/RHVoice/RHVoice.conf"
++    ${stdenv.lib.optionalString withPico ''
+     substituteInPlace src/modules/pico.c --replace "/usr/share/pico/lang" "${svox}/share/pico/lang"
++    ''}
    '';
  
-diff --git a/pkgs/applications/audio/rhvoice/honor_nix_environment.patch b/pkgs/applications/audio/rhvoice/honor_nix_environment.patch
+   postInstall = ''
+diff --git a/pkgs/development/libraries/speechd/set_nix_defaultModule.patch b/pkgs/development/libraries/speechd/set_nix_defaultModule.patch
 new file mode 100644
-index 000000000000..ed180c92debc
+index 000000000000..361d7fff4908
 --- /dev/null
-+++ b/pkgs/applications/audio/rhvoice/honor_nix_environment.patch
-@@ -0,0 +1,14 @@
-+diff --git a/SConstruct b/SConstruct
-+index 2421399..ba39254 100644
-+--- a/SConstruct
-++++ b/SConstruct
-+@@ -147,6 +147,9 @@ def create_base_env(vars):
-+     env_args["package_name"]="RHVoice"
-+     env_args["CPPDEFINES"]=[("RHVOICE","1")]
-+     env=Environment(**env_args)
-++    env.PrependENVPath("PATH", os.environ["PATH"])
-++    env["ENV"]["PKG_CONFIG_PATH"]=os.environ["PKG_CONFIG_PATH"]
-++    env["RPATH"]=env["libdir"]
-+     env["package_version"]=get_version(env["release"])
-+     env.Append(CPPDEFINES=("PACKAGE",env.subst(r'\"$package_name\"')))
-+     env.Append(CPPDEFINES=("VERSION",env.subst(r'\"$package_version\"')))
++++ b/pkgs/development/libraries/speechd/set_nix_defaultModule.patch
+@@ -0,0 +1,18 @@
++diff --git a/config/speechd.conf b/config/speechd.conf
++index 140de3a..5fdfc32 100644
++--- a/config/speechd.conf
+++++ b/config/speechd.conf
++@@ -240,12 +241,12 @@ DefaultVolume 100
++ # The DefaultModule selects which output module is the default.  You
++ # must use one of the names of the modules loaded with AddModule.
++ 
++-DefaultModule espeak
+++DefaultModule nixDefault
++ 
++ # The LanguageDefaultModule selects which output modules are prefered
++ # for specified languages.
++ 
++-#LanguageDefaultModule "en"  "espeak"
+++#LanguageDefaultModule "en"  "nixDefault"
++ #LanguageDefaultModule "cs"  "festival"
++ #LanguageDefaultModule "es"  "festival"
