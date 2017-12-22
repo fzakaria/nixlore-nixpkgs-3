@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
-Date: Fri, 22 Dec 2017 14:04:28 +0000
-Message-ID: <32954.c353604205@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2017 14:08:24 +0000
+Message-ID: <32954.c353604889@nixpkgs.nixlore.dev>
 In-Reply-To: <32954@nixpkgs.nixlore.dev>
 References: <32954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353604205
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353604889
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I suppose that should cover almost all the changes cheaply.  I've seen also the `@@` parts changing on git version changes, but that seems unlikely to happen often.
+I think so, perhaps then we'll have proper `fetchpatch` during boostrap. Can I work on this and then push it to your branch?
