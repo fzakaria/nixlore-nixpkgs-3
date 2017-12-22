@@ -1,17 +1,17 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
-Date: Fri, 22 Dec 2017 19:59:57 +0000
-Message-ID: <32954.c353665855@nixpkgs.nixlore.dev>
-In-Reply-To: <32954@nixpkgs.nixlore.dev>
-References: <32954@nixpkgs.nixlore.dev>
+Subject: Re: gnuplot: mistting lua/tikz terminal
+Date: Fri, 22 Dec 2017 20:01:48 +0000
+Message-ID: <32941.c353666139@nixpkgs.nixlore.dev>
+In-Reply-To: <32941@nixpkgs.nixlore.dev>
+References: <32941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353665855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32941#issuecomment-353666139
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had great success with this so far (using 87acb2b9fdb990ccb9f94a061b9bc21e4d31e0e1) on my RHEL6-esque machine, thank you!
+@rqcy -- if you have a moment, would you try the fix in #32957 or otherwise comment on whether this works for your workflow/use case?
 
-I know there are some details to be sorted but thought I'd let you know it's working great so far functionality-wise :+1:
+I've never used gnuplot's tikz terminal before so made a few guesses as to how one generally does things O:).
