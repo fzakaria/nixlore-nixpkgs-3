@@ -1,15 +1,30 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
-Date: Fri, 22 Dec 2017 12:37:49 +0000
-Message-ID: <32954.c353590415@nixpkgs.nixlore.dev>
-In-Reply-To: <32954@nixpkgs.nixlore.dev>
-References: <32954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added a gstreamer in dependencies
+Date: Fri, 22 Dec 2017 12:54:12 +0000
+Message-ID: <32975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353590415
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32975
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding gzipped patch files to the Nixpkgs tree doesn't seem very nice. Can't that patch be fetched from somewhere else?
+Added gstreamer in dependencies. Gstreamer used in Rhytmbox to play music from URL's.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox)) on NixOS
+- Built on platform(s)
+   - [x] NixOS
+
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32975
+base-commit: b269f682c9f7e98a2aee3df69ed1274bdfcde225
