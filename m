@@ -1,15 +1,15 @@
-From: "eschnett" <eschnett@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell "stack" package doesn't update to 1.6.1
-Date: Fri, 22 Dec 2017 17:06:14 +0000
-Message-ID: <32955.closed.1513962374@nixpkgs.nixlore.dev>
-In-Reply-To: <32955@nixpkgs.nixlore.dev>
-References: <32955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-bitcoinlib: init at 0.9.0
+Date: Fri, 22 Dec 2017 17:07:55 +0000
+Message-ID: <32948.c353638697@nixpkgs.nixlore.dev>
+In-Reply-To: <32948@nixpkgs.nixlore.dev>
+References: <32948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32955
-X-GitHub-Login: eschnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32948#issuecomment-353638697
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@FRidh thanks for your help! What do you think about 37bf17a1d3188008dbc943ac450b9b01b8c8b15e ?
