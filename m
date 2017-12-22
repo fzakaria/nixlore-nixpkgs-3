@@ -1,24 +1,31 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime: Explicit `checkPhase`
-Date: Fri, 22 Dec 2017 09:08:10 +0000
-Message-ID: <32935.rc158452788@nixpkgs.nixlore.dev>
-In-Reply-To: <32935.rc158338726@nixpkgs.nixlore.dev>
-References: <32935@nixpkgs.nixlore.dev> <32935.rc158338726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vicious: 2.3.0 -> 2.3.1
+Date: Fri, 22 Dec 2017 09:08:30 +0000
+Message-ID: <32970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32935#discussion_r158452788
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32970
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wakatime/default.nix b/pkgs/tools/misc/wakatime/default.nix
-> @@ -1,7 +1,8 @@
->  { stdenv, buildPythonApplication, fetchFromGitHub }:
->  
->  buildPythonApplication rec {
-> -  name = "wakatime-${version}";
-> +  baseName = "wakatime";
-> +  name = "${baseName}-${version}";
+###### Motivation for this change
 
-Does it default to `${pname}-${version}`?
+Update to version [2.3.1](https://github.com/Mic92/vicious/blob/master/Changes.md)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32970
+base-commit: 16467a0ff77421866e46570ebdf35b6c9d372be1
