@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mariadb: 10.2.9 -> 10.2.11
-Date: Fri, 22 Dec 2017 16:34:55 +0000
-Message-ID: <32928.r85351430@nixpkgs.nixlore.dev>
-In-Reply-To: <32928@nixpkgs.nixlore.dev>
-References: <32928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] kde-applications: 17.08.3 -> 17.12.0
+Date: Fri, 22 Dec 2017 16:43:30 +0000
+Message-ID: <32927.c353634161@nixpkgs.nixlore.dev>
+In-Reply-To: <32927@nixpkgs.nixlore.dev>
+References: <32927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32928#pullrequestreview-85351430
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927#issuecomment-353634161
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dspam: not build with mariadb
+@peterhoeg Sure. Check https://github.com/peterhoeg/nixpkgs/pull/1 for progress.
