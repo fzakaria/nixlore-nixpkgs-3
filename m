@@ -1,15 +1,15 @@
-From: "DiThi" <DiThi@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: bluetooth support is missing
-Date: Thu, 16 Nov 2017 20:06:50 +0000
-Message-ID: <6414.c345047020@nixpkgs.nixlore.dev>
-In-Reply-To: <6414@nixpkgs.nixlore.dev>
-References: <6414@nixpkgs.nixlore.dev>
+Subject: Re: Okular's PDF rendering is awful
+Date: Fri, 22 Dec 2017 03:25:47 +0000
+Message-ID: <6366.c353513603@nixpkgs.nixlore.dev>
+In-Reply-To: <6366@nixpkgs.nixlore.dev>
+References: <6366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6414#issuecomment-345047020
-X-GitHub-Login: DiThi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6366#issuecomment-353513603
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this? ds4drv has this exact problem once it has established connection with the gamepad.
+@postadelmaga, I was experiencing the same issue moments ago and it does seem to be caused by the KDE display scaling feature. It is an upstream issue with a recent fix which has not made it to a release yet: https://bugs.kde.org/show_bug.cgi?id=362856
