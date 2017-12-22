@@ -1,16 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell "stack" package doesn't update to 1.6.1
-Date: Thu, 21 Dec 2017 23:56:11 +0000
-Message-ID: <32955.c353487476@nixpkgs.nixlore.dev>
-In-Reply-To: <32955@nixpkgs.nixlore.dev>
-References: <32955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove network-uri-json from dont-distribute-packages
+Date: Fri, 22 Dec 2017 00:08:47 +0000
+Message-ID: <32959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32955#issuecomment-353487476
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32959
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need dba09a202b69540be3c1780a9fde04ff84551aa2 (after 9f30660e02102af6ca2976048d2ecea3a3e35639) and nixpkgs-unstable channel is not there yet: https://howoldis.herokuapp.com/
-You can override the channel for one operation with `nix-env -f https://github.com/NixOS/nixpkgs/archive/master.tar.gz -iA stack`.
+###### Motivation for this change
+
+I've fixed the build issues with network-uri-json and uploaded the new
+package to hackage.  This should be successful going forward.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32959
+base-commit: fa2f609c7e73df13239af8cf2b1acb0b6646b660
