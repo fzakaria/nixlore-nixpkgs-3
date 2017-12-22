@@ -1,34 +1,32 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "Alex Brandt" <alunduil@alunduil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remove siren-json from dont-distribute-packages
-Date: Fri, 22 Dec 2017 05:03:45 +0000
-Message-ID: <32964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remove siren-json from dont-distribute-packages
+Date: Fri, 22 Dec 2017 05:03:46 +0000
+Message-ID: <32964.patch.b57fc1f1832e@nixpkgs.nixlore.dev>
+In-Reply-To: <32964@nixpkgs.nixlore.dev>
+References: <32964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32964/commits/b57fc1f1832e908e2f05f09f8d207b7069f9e677
 X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I've fixed the build issues with siren-json and uploaded the new package
 to hackage.  This should be successful going forward.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32964
-base-commit: 1efed45ebe3f4636425259613b1fa982c92fa1cb
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 83deaec8d513..b3b6a5a2adee 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8047,7 +8047,6 @@ dont-distribute-packages:
+   singnal:                                      [ i686-linux, x86_64-linux, x86_64-darwin ]
+   sink:                                         [ i686-linux, x86_64-linux, x86_64-darwin ]
+   siphon:                                       [ i686-linux, x86_64-linux, x86_64-darwin ]
+-  siren-json:                                   [ i686-linux, x86_64-linux, x86_64-darwin ]
+   sirkel:                                       [ i686-linux, x86_64-linux, x86_64-darwin ]
+   sitepipe:                                     [ i686-linux, x86_64-linux, x86_64-darwin ]
+   sixfiguregroup:                               [ i686-linux, x86_64-linux, x86_64-darwin ]
