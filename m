@@ -1,31 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tint2: 15.3 -> 16.0
-Date: Fri, 22 Dec 2017 08:53:05 +0000
-Message-ID: <32968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tint2: 15.3 -> 16.0
+Date: Fri, 22 Dec 2017 08:53:06 +0000
+Message-ID: <32968.patch.dc29a9041508@nixpkgs.nixlore.dev>
+In-Reply-To: <32968@nixpkgs.nixlore.dev>
+References: <32968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32968/commits/dc29a90415088943dcc48657687d96fd1b94469f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [16.0](https://gitlab.com/o9000/tint2/blob/16.0/ChangeLog)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32968
-base-commit: 16467a0ff77421866e46570ebdf35b6c9d372be1
+ pkgs/applications/misc/tint2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
+index 2c23ab9261f6..2bd8b07e4995 100644
+--- a/pkgs/applications/misc/tint2/default.nix
++++ b/pkgs/applications/misc/tint2/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tint2-${version}";
+-  version = "15.3";
++  version = "16.0";
+ 
+   src = fetchFromGitLab {
+     owner = "o9000";
+     repo = "tint2";
+     rev = version;
+-    sha256 = "1d83ppwckc2yix1grw8w31rlkyz6naa40pd3dg7n6nidx00zwn91";
++    sha256 = "04h32f9yybxb2v6bwmlyjzr8gg8jv4iidhpwaq3zhg44iz2b75j0";
+   };
+ 
+   enableParallelBuilding = true;
