@@ -1,41 +1,20 @@
-From: "r-raymond" <r-raymond@users.noreply.github.com>
+From: "ppg" <ppg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xmonad is broken
-Date: Mon, 11 Dec 2017 08:14:30 +0000
-Message-ID: <25730.c350651240@nixpkgs.nixlore.dev>
-In-Reply-To: <25730@nixpkgs.nixlore.dev>
-References: <25730@nixpkgs.nixlore.dev>
+Subject: Re: docker-compose suddenly needs sudo
+Date: Fri, 22 Dec 2017 18:54:25 +0000
+Message-ID: <26023.c353656084@nixpkgs.nixlore.dev>
+In-Reply-To: <26023@nixpkgs.nixlore.dev>
+References: <26023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25730#issuecomment-350651240
-X-GitHub-Login: r-raymond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26023#issuecomment-353656084
+X-GitHub-Login: ppg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. My config is
-
-configuration.nix
+If it helps anyone, I was having this issue and it was caused by having files owned by root in my folder, most likely because I was mapping some folders as volumes, but I'm not 100% sure about that. I essentially ran this and things started being happy again:
 ```
-  services.xserver = {
-    enable = true;
-    layout = "us";
-    xkbOptions = "eurosign:e";
-    #videoDrivers = [ "ati_unfree" ];  
-
-    displayManager.sddm.enable = true;
-
-    desktopManager = {
-      #kde4.enable = true;
-      #gnome3.enable = true;
-      xterm.enable = false; 
-      xfce.enable = true;
-    };
-    windowManager.xmonad = {
-      enable = true;
-      enableContribAndExtras = true;
-    };
-    windowManager.default = "xmonad";
-  };
+sudo chown -R $USER:$USER .
 ```
 
-It did work before - in fact I'm using xmonad right now. I just can't recompile it anymore. Let's hope I figure this out before my binary breaks ^^
+Is there a way `docker-compose` can give a better error message here? I essentially binary searched my compose file paring it down until i had the most basic thing that worked which was very tedious.
