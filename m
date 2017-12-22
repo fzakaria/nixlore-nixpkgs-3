@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rhvoice: init at 0.5
-Date: Fri, 22 Dec 2017 21:56:03 +0000
-Message-ID: <32979.rc158562655@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2017 21:56:26 +0000
+Message-ID: <32979.rc158562681@nixpkgs.nixlore.dev>
 In-Reply-To: <32979.patch.9b0d45ad89ab@nixpkgs.nixlore.dev>
 References: <32979@nixpkgs.nixlore.dev> <32979.patch.9b0d45ad89ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32979#discussion_r158562655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32979#discussion_r158562681
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +with lib;
 > +stdenv.mkDerivation rec {
 > +  name = "rhvoice";
-> +  #version = "2017-09-24";
 
-This is not needed.
+Derivation name should contain the version.
