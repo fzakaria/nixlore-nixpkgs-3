@@ -1,27 +1,35 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
-Date: Fri, 22 Dec 2017 12:36:58 +0000
-Message-ID: <32954.rc158484843@nixpkgs.nixlore.dev>
-In-Reply-To: <32954.patch.87acb2b9fdb9@nixpkgs.nixlore.dev>
-References: <32954@nixpkgs.nixlore.dev> <32954.patch.87acb2b9fdb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird: 52.5.0 -> 52.5.2 [Security fix]
+Date: Fri, 22 Dec 2017 12:37:35 +0000
+Message-ID: <32974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#discussion_r158484843
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32974
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -64,6 +65,25 @@ stdenv.mkDerivation ({
-> [...]
->           patch extends the search path by "/run/current-system/sw/bin". */
->        ./fix_path_attribute_in_getconf.patch
-> +
-> +      /* Allow running with RHEL 6 -like kernels.  The patch adds an exception
-> +        for glibc to accept 2.6.32 and to tag the ELFs as 2.6.32-compatible
-> +        (otherwise the loader would refuse libc).
-> +        Note that glibc will fully work only on their heavily patched kernels
-> +        and we lose early mismatch detection on 2.6.32.
+###### Motivation for this change
 
-What does it mean to "lose early mismtach detection"?
+- Security fix
+
+https://www.mozilla.org/en-US/thunderbird/52.5.2/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32974
+base-commit: b269f682c9f7e98a2aee3df69ed1274bdfcde225
