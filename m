@@ -1,80 +1,39 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lightdm: Shutdown and restart buttons no longer available in GTK greeter
-Date: Fri, 22 Dec 2017 17:23:37 +0000
-Message-ID: <32984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coqPackages.contribs: recurse into the nested set
+Date: Fri, 22 Dec 2017 17:25:42 +0000
+Message-ID: <32985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32984
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32985
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-As of Nixpkgs 32a00e92906cc59372d06d50e2f04eae74661995 the ability to shutdown and restart NixOS from the lightdm GTK greeter is unavailable.
+The attribute `compatibleCoqVersions` is set but not used, unless a recursive filtering is used.
 
-Here's what the greeter looked like before:
-![nixos-good-afe9649210c](https://user-images.githubusercontent.com/13485450/34306132-90edd0d0-e70f-11e7-93db-03b9825db7fa.png)
+Therefore, there are currently a lot of broken packages (e.g., `coqPackages.contribs.continuations`).
 
-And here's what it looks like after:
-![nixos-bad-1bc288591ea](https://user-images.githubusercontent.com/13485450/34306149-a90f9108-e70f-11e7-9dfb-3fc14c9acbe3.png)
+The revision for `containers` is also fixed: released version, that builds with 8.6.
 
-### Steps to reproduce
+@jwiegley Thanks for contributing the whole set of contribs to nixpkgs. Going through a pull-request could have helped finding and fixing this issue before merging a lot of broken stuff to master.
 
-1. `git clone https://github.com/NixOS/nixpkgs`
-2. `cd nixpkgs`
-3. `git checkout 32a00e92906cc59372d06d50e2f04eae74661995`
-4. `cp /etc/nixos/configuration.nix ~./`
-5. Edit copy of `configuration.nix` so that `lightdm` is enabled. Here's an example:
+###### Things done
 
-```
-{ config, lib, pkgs, ... }:
-
-{
-  networking.networkmanager.enable = true;
-  boot.loader.systemd-boot.enable = true;
-  networking.hostName = "lightdm-test";
-
-   i18n = {
-     consoleFont = "Lat2-Terminus16";
-     consoleKeyMap = "us";
-     defaultLocale = "en_US.UTF-8";
-   };
-
-  time.timeZone = "US/Eastern";
-   environment.systemPackages = with pkgs; [
-   ];
-
-  services.xserver = {
-  	enable = true;
-  	layout = "us";
-	windowManager.i3.enable = true;
-	displayManager.lightdm.enable = true;
-  };
-
-  users.users.emmanuel = {
-    isNormalUser = true;
-  };
-
-  system.stateVersion = "18.03";
-}
-```
-6. `export NIXPATH=nixpkgs=$PWD:nixos-config=$PWD/configuration.nix:/nix/var/nix/profiles/per-user/root/channels`
-7. `nixos-rebuild build-vm`
-8. `./result/bin/run-lightdm-test-vm`
-
-NOTE: I identified the commit using `git bisect` and `nixos-rebuild build-vm`.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.70, NixOS, 18.03pre123130.1bc288591ea (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre123130.1bc288591ea"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32984
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32985
+base-commit: 6e3351d9cc4118d75f7ddeadce4f6141daf69a00
