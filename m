@@ -1,19 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/haskellPackages: add nativeBuildInputs to shell env
-Date: Thu, 21 Dec 2017 14:26:43 +0000
-Message-ID: <28033.c353363849@nixpkgs.nixlore.dev>
-In-Reply-To: <28033@nixpkgs.nixlore.dev>
-References: <28033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/networking-interfaces: make static routes configurable
+Date: Fri, 22 Dec 2017 15:09:16 +0000
+Message-ID: <27688.c353615872@nixpkgs.nixlore.dev>
+In-Reply-To: <27688@nixpkgs.nixlore.dev>
+References: <27688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28033#issuecomment-353363849
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688#issuecomment-353615872
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel,
-
-> I don't understand how to configure Cabal to find foreign dependencies in Nix.
-
-you'll find plenty of examples at https://github.com/basvandijk/nix-workshop/blob/master/03-finding-system-libraries/run.sh. Unfortunately, the talk that went with that repo wasn't recorded (as I hoped it would be), so the material is a little terse. Given your background, however, I'm confident that you'll be able to follow the examples just fine.
+ping
