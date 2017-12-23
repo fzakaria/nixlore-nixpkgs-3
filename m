@@ -1,26 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos: doc: implement related packages in the manual"
-Date: Sat, 23 Dec 2017 16:19:36 +0000
-Message-ID: <33006.c353734755@nixpkgs.nixlore.dev>
-In-Reply-To: <33006@nixpkgs.nixlore.dev>
-References: <33006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] virtualbox: 5.2.2 -> 5.2.4
+Date: Sat, 23 Dec 2017 16:30:00 +0000
+Message-ID: <32983.merged.1514046600@nixpkgs.nixlore.dev>
+In-Reply-To: <32983@nixpkgs.nixlore.dev>
+References: <32983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33006#issuecomment-353734755
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32983
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is all as you say, but why
-
-> Perhaps one way to handle this in the doc generation code is to handle
-> an unsupported system and skip the package, but I don't know the best
-> way.
-
-Why can't `stdenv` just allow access to `.name` and `.meta` even on
-unsupported systems? I can, of course, `filter` out unsupported packages
-from related packages in `genRelatedPackages` if someone hints at how to
-do that without triggering `check-meta.nix`, but then it would build
-differing manuals on different systems, which could cause a lot of
-confusion. I'd prefer `stdenv` to be fixed instead.
+Merged into master as c3cfdc17bf0a4e61ad5e3af3e3da6355fb9b5466.
