@@ -1,29 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos: doc: implement related packages in the manual"
-Date: Sat, 23 Dec 2017 15:46:08 +0000
-Message-ID: <33006.c353732971@nixpkgs.nixlore.dev>
-In-Reply-To: <33006@nixpkgs.nixlore.dev>
-References: <33006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cacert: add hook that sets SSL_CERT_FILE
+Date: Sat, 23 Dec 2017 15:57:37 +0000
+Message-ID: <33010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33006#issuecomment-353732971
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33010
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue as I understand it is the manual must build for all supported systems in the release.nix:
+###### Motivation for this change
 
-> , supportedSystems ? [ "x86_64-linux" "aarch64-linux" ]
+Fixes #32981
 
-the manual is built from a config:
+###### Things done
 
->   manual = buildFromConfig ({ pkgs, ... }: { }) (config: config.system.build.manual.manual);
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-and buildFromConfig builds it for every supportedSystem:
+---
 
-> buildFromConfig = module: sel: forAllSystems (system: hydraJob (sel (import ./lib/eval-config.nix {
-
-where forAllSystems iterates over each supportedSystem.
-
-Perhaps one way to handle this in the doc generation code is to handle an unsupported system and skip the package, but I don't know the best way. Out of my league too. Maybe @vcunat could provide some guidance on this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33010
+base-commit: 1531fd7351f6d0767a64816963fd82c31833788d
