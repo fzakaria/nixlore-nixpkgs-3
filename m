@@ -1,17 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pam: Support Google Authenticator for OTPs
-Date: Tue, 19 Dec 2017 16:43:43 +0000
-Message-ID: <21930.c352815865@nixpkgs.nixlore.dev>
-In-Reply-To: <21930@nixpkgs.nixlore.dev>
-References: <21930@nixpkgs.nixlore.dev>
+Subject: Re: Improve documentation on how to generate NixOS ISO
+Date: Sat, 23 Dec 2017 14:44:24 +0000
+Message-ID: <21840.c353729658@nixpkgs.nixlore.dev>
+In-Reply-To: <21840@nixpkgs.nixlore.dev>
+References: <21840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930#issuecomment-352815865
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21840#issuecomment-353729658
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough.
-
-What's missing right now is tests, I think, and I'm not sure how to test this. Any tips?
+Fixed in 4bee34dcc5e6886aac8c868410f12a670da03062.
