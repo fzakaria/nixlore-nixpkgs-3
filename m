@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add OCaml libraries: psq, lru, faraday, farfadet, digestif
-Date: Sat, 23 Dec 2017 08:29:17 +0000
-Message-ID: <32585.merged.1514017757@nixpkgs.nixlore.dev>
-In-Reply-To: <32585@nixpkgs.nixlore.dev>
-References: <32585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.8.5 -> 0.8.8, refactored
+Date: Sat, 23 Dec 2017 08:38:51 +0000
+Message-ID: <32924.c353714362@nixpkgs.nixlore.dev>
+In-Reply-To: <32924@nixpkgs.nixlore.dev>
+References: <32924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32585
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32924#issuecomment-353714362
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3d363546a96946637973efe4e6c0fd23ecc405f.
+It's done with pleasure. Thanks for the support, and constructive feedback.
