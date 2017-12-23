@@ -1,15 +1,19 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub unstable archive tracking issue
-Date: Sat, 23 Dec 2017 12:25:15 +0000
-Message-ID: <32997.c353723506@nixpkgs.nixlore.dev>
-In-Reply-To: <32997@nixpkgs.nixlore.dev>
-References: <32997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] backport terraform improvements to 17.09
+Date: Sat, 23 Dec 2017 12:25:37 +0000
+Message-ID: <33003.r85422412@nixpkgs.nixlore.dev>
+In-Reply-To: <33003@nixpkgs.nixlore.dev>
+References: <33003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32997#issuecomment-353723506
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33003#pullrequestreview-85422412
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor yeah or something like fetchunpack.
+Failure for system: x86_64-darwin
+
+```
+Merge failed
+```
