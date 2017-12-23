@@ -1,15 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lezed1" <lezed1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] virtualbox: 5.2.2 -> 5.2.4
-Date: Sat, 23 Dec 2017 03:00:20 +0000
-Message-ID: <32983.c353703083@nixpkgs.nixlore.dev>
-In-Reply-To: <32983@nixpkgs.nixlore.dev>
-References: <32983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflare-warp: init at 2017.12.1
+Date: Sat, 23 Dec 2017 03:02:12 +0000
+Message-ID: <32998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32983#issuecomment-353703083
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32998
+X-GitHub-Login: lezed1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! The tests were broken by 0d27df280f7ed502bba65e2ea13469069f9b275a (as can be seen at https://hydra.nixos.org/build/65928567). /cc @dezgeg (not to blame, but to inform).
+###### Motivation for this change
+`cloudflare-warp` allows you to serve a website behind Cloudflare without opening any port.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32998
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
