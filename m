@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mariadb: 10.2.9 -> 10.2.11
-Date: Sat, 23 Dec 2017 11:29:15 +0000
-Message-ID: <32928.r85421792@nixpkgs.nixlore.dev>
-In-Reply-To: <32928@nixpkgs.nixlore.dev>
-References: <32928@nixpkgs.nixlore.dev>
+Subject: Re: GitHub unstable archive tracking issue
+Date: Sat, 23 Dec 2017 11:34:24 +0000
+Message-ID: <32997.c353721530@nixpkgs.nixlore.dev>
+In-Reply-To: <32997@nixpkgs.nixlore.dev>
+References: <32997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32928#pullrequestreview-85421792
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32997#issuecomment-353721530
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt-4: error build with mariadb connector-c
+s/fetchzip/fetcharchive/ ?
