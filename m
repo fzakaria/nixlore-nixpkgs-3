@@ -1,25 +1,35 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos: doc: implement related packages in the manual"
-Date: Sat, 23 Dec 2017 13:00:40 +0000
-Message-ID: <33006.c353725014@nixpkgs.nixlore.dev>
-In-Reply-To: <33006@nixpkgs.nixlore.dev>
-References: <33006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse-ldap3: doCheck = false
+Date: Sat, 23 Dec 2017 13:05:14 +0000
+Message-ID: <33008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33006#issuecomment-353725014
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33008
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure this is not a problem made by my PR. I did your thing on
-my `nixos/related-packages` branch and it succeeds:
+###### Motivation for this change
+Fixes #32729
 
-```
-HOME=/homeless-shelter NIX_PATH=nixpkgs=$(pwd) nix-instantiate ./nixos/release.nix -A manual --option restrict-eval true --option build-timeout 1800 --argstr system x86_64-linux --show-trace                                                          
-warning: you did not specify ‘--add-root’; the result might be removed by the garbage collector
-/nix/store/64srhwmmx4anfsj4k38shv9g8f0cjk7c-nixos-manual.drv
-```
+I believe this might be fallout from the recent changes to setuptools.
+We do not yet have ldaptor packaged, so this simply disables the check.
 
-Does reverting really help? If so I'm gonna be puzzled, since I didn't
-touch anything of essence in `xen` expressions.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33008
+base-commit: 02a8c433dc24b73e7ccad3e09dbdebe178adcf3e
