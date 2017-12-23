@@ -1,15 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SkypeExport: init at 1.4.0
-Date: Sat, 23 Dec 2017 02:06:15 +0000
-Message-ID: <32694.merged.1513994775@nixpkgs.nixlore.dev>
-In-Reply-To: <32694@nixpkgs.nixlore.dev>
-References: <32694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ubootClearfog: add
+Date: Sat, 23 Dec 2017 02:14:04 +0000
+Message-ID: <32996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32694
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32996
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3d7e4565134dbaf13a67413abf7a1f2af98b51f.
+###### Motivation for this change
+This adds the `ubootClearfog` package, and `openssl` as a `buildInput` (as it's needed in some uboot configurations), like this one.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32996
+base-commit: e3d7e4565134dbaf13a67413abf7a1f2af98b51f
