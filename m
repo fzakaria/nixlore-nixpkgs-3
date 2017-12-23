@@ -1,15 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic-builder: Support installing internal libs.
-Date: Sat, 23 Dec 2017 14:40:32 +0000
-Message-ID: <32993.c353729450@nixpkgs.nixlore.dev>
-In-Reply-To: <32993@nixpkgs.nixlore.dev>
-References: <32993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos: doc: implement related packages in the manual"
+Date: Sat, 23 Dec 2017 14:47:44 +0000
+Message-ID: <33006.c353729810@nixpkgs.nixlore.dev>
+In-Reply-To: <33006@nixpkgs.nixlore.dev>
+References: <33006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32993#issuecomment-353729450
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33006#issuecomment-353729810
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK was able to fully build ghc-ide-engine, including `haddock-library_1_4_4` with its internal libraries, on top of this PR.
+> It did help, maybe merge master in to your branch and try again?
+
+Yes, cherry-picking those patches back does break it on master.
+Bisecting shows that it breaks on the last commit in my branch.
+Moreover, removing `relatedPackages =` lines from `xen-dom0.nix` in that
+commit fixes it. Which means the problem is with evaluating `xen`
+expressions inside `genRelatedPackages`. `genRelatedPackages` accesses
+`package.name` and `package.meta` while generating the docbook blob and
+that fails.
+
+Is in no longer allowed to touch those attrs on `master`? Why does it
+mention `aarch64-linux`? Is the manual built for the `aarch64-linux` on
+`x86_64-linux` or what?
