@@ -1,15 +1,15 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logstash: Listen on 127.0.0.1 instead of 0.0.0.0
-Date: Fri, 22 Dec 2017 22:45:09 +0000
-Message-ID: <32500.c353686156@nixpkgs.nixlore.dev>
-In-Reply-To: <32500@nixpkgs.nixlore.dev>
-References: <32500@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container destroy terminates before container is destroyed
+Date: Sat, 23 Dec 2017 00:10:42 +0000
+Message-ID: <32545.c353693563@nixpkgs.nixlore.dev>
+In-Reply-To: <32545@nixpkgs.nixlore.dev>
+References: <32545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32500#issuecomment-353686156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32545#issuecomment-353693563
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb Thank you
+[Patch](https://github.com/nh2/nixpkgs/commit/3a67fbbf2b7db4e6c3aab4b6d755bb6a12bed15c)
