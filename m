@@ -1,15 +1,15 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve documentation on how to generate NixOS ISO
-Date: Sat, 23 Dec 2017 14:44:25 +0000
-Message-ID: <21840.closed.1514040265@nixpkgs.nixlore.dev>
-In-Reply-To: <21840@nixpkgs.nixlore.dev>
-References: <21840@nixpkgs.nixlore.dev>
+Subject: Re: nix-channel --update buries SSL cert problems
+Date: Sat, 23 Dec 2017 15:01:38 +0000
+Message-ID: <21628.c353730527@nixpkgs.nixlore.dev>
+In-Reply-To: <21628@nixpkgs.nixlore.dev>
+References: <21628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21628#issuecomment-353730527
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is not a Nixpkgs issue: NixOS/nix#728.
