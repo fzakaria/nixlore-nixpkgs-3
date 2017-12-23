@@ -1,31 +1,31 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] General ruby improvements for vagrant from source
-Date: Sat, 23 Dec 2017 18:43:28 +0000
-Message-ID: <33014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bundler-env: Remove unused args
+Date: Sat, 23 Dec 2017 18:43:29 +0000
+Message-ID: <33014.patch.aa9fc7ee25e6@nixpkgs.nixlore.dev>
+In-Reply-To: <33014@nixpkgs.nixlore.dev>
+References: <33014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33014/commits/aa9fc7ee25e6440be461b4d58b54ef8707076865
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Extracted general Ruby infrastructure improvements out of #30952.
-Review commit-by commit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/33014
-base-commit: 426c513c14c10feac6a6afb1a810f74d8a16ed6e
+ pkgs/development/ruby-modules/bundler-env/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
+index 2e2653621a76..5d1489ba2005 100644
+--- a/pkgs/development/ruby-modules/bundler-env/default.nix
++++ b/pkgs/development/ruby-modules/bundler-env/default.nix
+@@ -1,7 +1,4 @@
+-{ stdenv, runCommand, writeText, writeScript, writeScriptBin, ruby, lib
+-, callPackage, defaultGemConfig, fetchurl, fetchgit, buildRubyGem, buildEnv
+-, linkFarm, git, makeWrapper, bundler, tree
+-}@defs:
++{ ruby, lib, callPackage, defaultGemConfig, buildEnv, bundler }@defs:
+ 
+ { name ? null
+ , pname ? null
