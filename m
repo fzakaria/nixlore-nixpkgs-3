@@ -1,31 +1,36 @@
 From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bundler-env: Remove unused args
-Date: Sat, 23 Dec 2017 18:43:29 +0000
-Message-ID: <33014.patch.aa9fc7ee25e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ruby-modules: Allow overriding gemset
+Date: Sat, 23 Dec 2017 18:43:30 +0000
+Message-ID: <33014.patch.8686b98612dc@nixpkgs.nixlore.dev>
 In-Reply-To: <33014@nixpkgs.nixlore.dev>
 References: <33014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33014/commits/aa9fc7ee25e6440be461b4d58b54ef8707076865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33014/commits/8686b98612dc41d14df2a1f09a313d9084e5f6b6
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows patching the gemset output by bundix from a default.nix
+file, making it easier to perform updates since the bundix update no
+longer has to be manually updated.
 ---
- pkgs/development/ruby-modules/bundler-env/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/ruby-modules/bundled-common/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
-index 2e2653621a76..5d1489ba2005 100644
---- a/pkgs/development/ruby-modules/bundler-env/default.nix
-+++ b/pkgs/development/ruby-modules/bundler-env/default.nix
-@@ -1,7 +1,4 @@
--{ stdenv, runCommand, writeText, writeScript, writeScriptBin, ruby, lib
--, callPackage, defaultGemConfig, fetchurl, fetchgit, buildRubyGem, buildEnv
--, linkFarm, git, makeWrapper, bundler, tree
--}@defs:
-+{ ruby, lib, callPackage, defaultGemConfig, buildEnv, bundler }@defs:
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index 64a88d8f7b83..1f31aec886a6 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -29,7 +29,9 @@ with  import ./functions.nix { inherit lib gemConfig; };
+ let
+   gemFiles = bundlerFiles args;
  
- { name ? null
- , pname ? null
+-  importedGemset = import gemFiles.gemset;
++  importedGemset = if builtins.typeOf gemFiles.gemset == "path"
++    then import gemFiles.gemset
++    else gemFiles.gemset;
+ 
+   filteredGemset = filterGemset { inherit ruby groups; } importedGemset;
+ 
