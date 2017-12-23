@@ -1,20 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-generate-config: generate updateMicrocode
-Date: Sat, 23 Dec 2017 22:13:41 +0000
-Message-ID: <33018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Bump lhapdf, yoda, rivet
+Date: Sat, 23 Dec 2017 22:51:20 +0000
+Message-ID: <33019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33018
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33019
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if `nixos-generate-config` generated `hardware.cpu.intel.updateMicrocode` and `hardware.cpu.amd.updateMicrocode` options (only `lib.mkDefault`).
+###### Motivation for this change
 
-Processors without microcode update might run with misbehaving flashed microcode: https://lists.debian.org/debian-devel/2017/06/msg00308.html
+###### Things done
 
-/cc @copumpkin
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33018
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33019
+base-commit: cc8705dcc656663169c9b376c32f3cd1a83a9083
