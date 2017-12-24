@@ -1,33 +1,46 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calcurse: 4.2.0 -> 4.3.0
-Date: Sun, 24 Dec 2017 19:21:04 +0000
-Message-ID: <33036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calcurse: 4.2.0 -> 4.3.0
+Date: Sun, 24 Dec 2017 19:21:05 +0000
+Message-ID: <33036.patch.8f23d2972756@nixpkgs.nixlore.dev>
+In-Reply-To: <33036@nixpkgs.nixlore.dev>
+References: <33036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33036/commits/8f23d297275602d7374687e5e43f213b29827809
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-* Update calcurse
-* Fix `calcurse-caldav`. It previously just executed `python3`, but now successfully executes with the proper dependencies. I would appreciate feedback on the best way to patch the shebang, this was just the one I figured out
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/calcurse/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33036
-base-commit: ae03a11c86398dd5eee048b13f0430ace00408be
+diff --git a/pkgs/applications/misc/calcurse/default.nix b/pkgs/applications/misc/calcurse/default.nix
+index 3f22d1629e27..917c190076f0 100644
+--- a/pkgs/applications/misc/calcurse/default.nix
++++ b/pkgs/applications/misc/calcurse/default.nix
+@@ -2,19 +2,19 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "calcurse-${version}";
+-  version = "4.2.2";
++  version = "4.3.0";
+ 
+   src = fetchurl {
+     url = "http://calcurse.org/files/${name}.tar.gz";
+-    sha256 = "0il0y06akdqgy0f9p40m4x6arn66nh7sr1w1i41bszycs7div266";
++    sha256 = "16jzg0nasnxdlz23i121x41pq5kbxmjzk52c5d863rg117fc7v1i";
+   };
+ 
+   buildInputs = [ncurses gettext python3 ];
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postInstall = ''
+-    makeWrapper ${python3}/bin/python3 $out/bin/calcurse-caldav 
+-      '';
++    makeWrapper ${python3}/bin/python3 $out/bin/calcurse-caldav
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "A calendar and scheduling application for the command line";
