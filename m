@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbmuxd service: init
-Date: Sat, 23 Dec 2017 12:27:27 +0000
-Message-ID: <30518.c353723596@nixpkgs.nixlore.dev>
-In-Reply-To: <30518@nixpkgs.nixlore.dev>
-References: <30518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-manager:init at 2017-10-11
+Date: Sun, 24 Dec 2017 11:48:27 +0000
+Message-ID: <30330.c353779964@nixpkgs.nixlore.dev>
+In-Reply-To: <30330@nixpkgs.nixlore.dev>
+References: <30330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30518#issuecomment-353723596
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30330#issuecomment-353779964
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I don't know how to make it work without starting as root. Can be merged like this imo, the service could be really useful for some people.
+I would like if @peterhoeg could review this pr,now that all automatic checks have passed
