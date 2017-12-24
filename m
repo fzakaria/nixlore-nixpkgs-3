@@ -1,62 +1,74 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openwsman: 2.6.0 -> 2.6.5
-Date: Sun, 24 Dec 2017 02:04:21 +0000
-Message-ID: <33024.patch.ede3aea02a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wsmancli: clean-ups
+Date: Sun, 24 Dec 2017 02:04:22 +0000
+Message-ID: <33024.patch.da0d8e217478@nixpkgs.nixlore.dev>
 In-Reply-To: <33024@nixpkgs.nixlore.dev>
 References: <33024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33024/commits/ede3aea02a31b57333dfbc1b3d5c5bca9ae0ac31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33024/commits/da0d8e2174785f2ebe69fe884102ab8f6fcba985
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/openwsman/default.nix           | 37 +++++++++----------
- 1 file changed, 18 insertions(+), 19 deletions(-)
+ pkgs/tools/system/wsmancli/default.nix | 53 +++++++++++---------------
+ 1 file changed, 22 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/libraries/openwsman/default.nix b/pkgs/development/libraries/openwsman/default.nix
-index b179ca8803c1..df2c23266c50 100644
---- a/pkgs/development/libraries/openwsman/default.nix
-+++ b/pkgs/development/libraries/openwsman/default.nix
-@@ -1,16 +1,20 @@
--{ fetchurl, stdenv, autoconf, automake, libtool, pkgconfig, libxml2, curl, cmake, pam, sblim-sfcc }:
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig
-+, curl, libxml2, pam, sblim-sfcc }:
+diff --git a/pkgs/tools/system/wsmancli/default.nix b/pkgs/tools/system/wsmancli/default.nix
+index bd6ec17ceec1..ca35dae5827c 100644
+--- a/pkgs/tools/system/wsmancli/default.nix
++++ b/pkgs/tools/system/wsmancli/default.nix
+@@ -1,45 +1,36 @@
+-{ fetchurl, stdenv, autoconf, automake, libtool, pkgconfig, openwsman, openssl }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
++, openssl, openwsman }:
  
  stdenv.mkDerivation rec {
 -  version = "2.6.0";
-   name = "openwsman-${version}";
-+  version = "2.6.5";
+   name = "wsmancli-${version}";
++  version = "2.6.0";
  
 -  src = fetchurl {
--    url = "https://github.com/Openwsman/openwsman/archive/v${version}.tar.gz";
--    sha256 = "0gw2dsjxzpchg3s85kplwgp9xhd9l7q4fh37iy7r203pvir4k6s4";
+-    url = "https://github.com/Openwsman/wsmancli/archive/v${version}.tar.gz";
+-    sha256 = "03ay6sa4ii8h6rr3l2qiqqml8xl6gplrlg4v2avdh9y6sihfyvvn";
 +  src = fetchFromGitHub {
 +    owner  = "Openwsman";
-+    repo   = "openwsman";
++    repo   = "wsmancli";
 +    rev    = "v${version}";
-+    sha256 = "1r0zslgpcr4m20car4s3hsccy10xcb39qhpw3dhpjv42xsvvs5xv";
++    sha256 = "0a67fz9lj7xkyfqim6ai9kj7v6hzx94r1bg0g0l5dymgng648b9j";
    };
  
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ autoconf automake libtool libxml2 curl cmake pam sblim-sfcc ];
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+
-+  buildInputs = [ curl libxml2 pam sblim-sfcc ];
+-  buildInputs = [ autoconf automake libtool openwsman openssl ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
  
-   cmakeFlags = [
-     "-DCMAKE_BUILD_RUBY_GEM=no"
-@@ -22,18 +26,13 @@ stdenv.mkDerivation rec {
+-  preConfigure = ''
+-    ./bootstrap
++  buildInputs = [ openwsman openssl ];
  
-   configureFlags = "--disable-more-warnings";
+-    configureFlagsArray=(
+-      LIBS="-L${openssl.out}/lib -lssl -lcrypto"
+-    )
++  postPatch = ''
++    touch AUTHORS NEWS README
+   '';
  
 -  meta = {
--    description = "Openwsman server implementation and client api with bindings";
++  meta = with stdenv.lib; {
+     description = "Openwsman command-line client";
 -
--    homepage = https://github.com/Openwsman/openwsman;
--    downloadPage = "https://github.com/Openwsman/openwsman/releases";
+-    longDescription =
+-      '' Openwsman provides a command-line tool, wsman, to perform basic
+-         operations on the command-line. These operations include Get, Put,
+-         Invoke, Identify, Delete, Create, and Enumerate. The command-line tool
+-         also has several switches to allow for optional features of the
+-         WS-Management specification and Testing.
+-      '';
+-
+-    homepage = https://github.com/Openwsman/wsmancli;
+-    downloadPage = "https://github.com/Openwsman/wsmancli/releases";
 -
 -    maintainers = [ stdenv.lib.maintainers.deepfire ];
 -
@@ -64,13 +76,15 @@ index b179ca8803c1..df2c23266c50 100644
 -
 -    platforms = stdenv.lib.platforms.gnu;  # arbitrary choice
 -
-+  meta = with stdenv.lib; {
-+    description  = "Openwsman server implementation and client API with bindings";
-+    downloadPage = https://github.com/Openwsman/openwsman/releases;
-+    homepage     = https://openwsman.github.io;
-+    license      = licenses.bsd3;
-+    maintainers  = with maintainers; [ deepfire ];
-+    platforms    = platforms.unix;
++    longDescription = ''
++      Openwsman provides a command-line tool, wsman, to perform basic
++      operations on the command-line. These operations include Get, Put,
++      Invoke, Identify, Delete, Create, and Enumerate. The command-line tool
++      also has several switches to allow for optional features of the
++      WS-Management specification and Testing.
++    '';
++    downloadPage = https://github.com/Openwsman/wsmancli/releases;
++    inherit (openwsman.meta) homepage license maintainers platforms;
      inherit version;
    };
  }
