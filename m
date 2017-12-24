@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rhvoice: init at 0.5
-Date: Sun, 24 Dec 2017 03:30:43 +0000
-Message-ID: <32979.rc158592977@nixpkgs.nixlore.dev>
-In-Reply-To: <32979.patch.2e034c575ab6@nixpkgs.nixlore.dev>
-References: <32979@nixpkgs.nixlore.dev> <32979.patch.2e034c575ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] crystal: 0.23.1 -> 0.24.1
+Date: Sun, 24 Dec 2017 03:47:40 +0000
+Message-ID: <33029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32979#discussion_r158592977
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33029
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
-> @@ -62,9 +66,15 @@ in stdenv.mkDerivation rec {
-> [...]
-> +  patches = [ ./add_rhvoice_module.patch ./set_nix_defaultModule.patch ];
-> +
->    postPatch = ''
-> -    substituteInPlace config/speechd.conf --replace "DefaultModule espeak" "DefaultModule ${selectedDefaultModule}"
-> +    substituteInPlace config/speechd.conf --replace "nixDefault" "${selectedDefaultModule}"
-> +    substituteInPlace config/speechd.conf --replace "sd_rhvoice" "${rhvoice}/bin/sd_rhvoice"
-> +    substituteInPlace config/speechd.conf --replace "RHVoice.conf" "${rhvoice}/etc/RHVoice/RHVoice.conf"
-> +    ${stdenv.lib.optionalString withPico ''
+###### Motivation for this change
 
-This conditional is not needed since the svox dependency can be compiled out. RHVoice, on the other hand, cannot so that one should get a conditional. Though, I would move enabling the rhvoice to a NixOS module.
+New stable release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+* upstream renamed `doc` target to `docs`
+* upstream now provides statically linked version of prebuilt compiler, so there is no need to fix binary anymore
+* I use my own `unpackPhase` because upstream provided archives (source and the compiler binary) have the same top directory name
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33029
+base-commit: ae03a11c86398dd5eee048b13f0430ace00408be
