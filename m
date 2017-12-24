@@ -1,27 +1,66 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: 0.23.1 -> 0.24.1
-Date: Sun, 24 Dec 2017 11:48:49 +0000
-Message-ID: <33029.r85439783@nixpkgs.nixlore.dev>
-In-Reply-To: <33029@nixpkgs.nixlore.dev>
-References: <33029@nixpkgs.nixlore.dev>
+Subject: Networking NAT is not working with firewall enabled
+Date: Sun, 24 Dec 2017 12:08:30 +0000
+Message-ID: <33030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33029#pullrequestreview-85439783
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33030
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+## Issue description
+I am trying to setup a router with NAT.
+Network Address Translation is not working with `networking.firewall.enable = true;`, but it works with `networking.firewall.enable = false;`.
+
+### Steps to reproduce
+My settings:
+
+``` nix
+{
+
+networking = {
+  networkmanager.enable = true;
+  firewall = {
+    enable = true;
+    allowPing = true;
+    allowedTCPPorts = [ 22 ];
+    allowedUDPPorts = [ ];
+    logRefusedConnections = true;
+    logRefusedPackets = true;
+    extraCommands = ''
+      iptables  -I INPUT -p tcp -m tcp --dport 22 ! -s 192.168.1.1/24 -j nixos-fw-log-refuse
+    '';
+  };
+  nat = {
+    enable = true;
+    internalInterfaces = [ "enp3s0" ];
+    externalInterface = "enp2s0";
+    internalIPs = [ "192.168.1.1/24" ];
+  };
+};
+
+}
 ```
-clang -fPIC    -c -o src/ext/sigfault.o src/ext/sigfault.c
-ar -rcs src/ext/libcrystal.a src/ext/sigfault.o
-./bin/crystal build --release  -o .build/crystal src/compiler/crystal.cr -D without_openssl -D without_zlib
-[warn] kq_init: detected broken kqueue; not using.: Undefined error: 0
-Assertion failed: (cast<DISubprogram>(Scope)->describes(MF->getFunction())), function getOrCreateRegularScope, file /var/cache/omnibus/src/llvm/llvm-3.9.1.src/lib/CodeGen/LexicalScopes.cpp, line 159.
-/private/tmp/nix-build-crystal-0.24.1.drv-0/crystal-0.24.1/../crystal-0.24.1-2/bin/crystal: line 102: 66095 Abort trap: 6           "$INSTALL_DIR/embedded/bin/crystal" "$@"
-make: *** [Makefile:118: .build/crystal] Error 134
-builder for ‘/nix/store/k95kd0pbsqx2vkwk8jym9ffx9jnn07i3-crystal-0.24.1.drv’ failed with exit code 2
-cannot build derivation ‘/nix/store/r7cfh4506cmmyknnm7a7n15c3mpqhkw8-shards-0.7.2.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/k95kd0pbsqx2vkwk8jym9ffx9jnn07i3-crystal-0.24.1.drv’, ‘/nix/store/r7cfh4506cmmyknnm7a7n15c3mpqhkw8-shards-0.7.2.drv’ failed
+
+> `192.168.1.1` is the IP of the router I am trying to setup
+
+On another machine:
+- `ip r add 8.8.8.8 via 192.168.1.1`
+- `mtr 8.8.8.8`
+
+## Technical details
+
 ```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.70, NixOS, 18.03pre-git (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - nixpkgs: `/nix/store/pgi61hdwa4jl0dvq3dqbhli6r955br01-nixpkgs-5b6c5964b088997d9600dd8b4f21033aefb5f067`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33030
