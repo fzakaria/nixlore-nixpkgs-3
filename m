@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openwsman: 2.6.0 -> 2.6.5
-Date: Sun, 24 Dec 2017 13:04:02 +0000
-Message-ID: <33024.r85441273@nixpkgs.nixlore.dev>
+Date: Sun, 24 Dec 2017 13:06:10 +0000
+Message-ID: <33024.r85441299@nixpkgs.nixlore.dev>
 In-Reply-To: <33024@nixpkgs.nixlore.dev>
 References: <33024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33024#pullrequestreview-85441273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33024#pullrequestreview-85441299
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: aarch64-linux
 
 ```
-Package ‘linux-pam-1.3.0’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/pam/default.nix:53 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0
+shrinking /nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0/bin/wseventmgr
+shrinking /nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0/bin/wsman
+gzipping man pages under /nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0/share/man/
+stripping (with flags -S) in /nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0/bin
+patching script interpreter paths in /nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0
+checking for references to /build in /nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0...
+/nix/store/v2czkdlisgnwaw413mh0j6cz49haimzz-sblim-sfcc-2.2.9
+/nix/store/2a63qhj7isl0rxa766yk4xv8m1af4vxz-openwsman-2.6.5
+/nix/store/xbp9iph8jf87zhf07v62lqp4xi0g1fm2-wsmancli-2.6.0
 ```
