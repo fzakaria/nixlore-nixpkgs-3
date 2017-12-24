@@ -1,15 +1,18 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flexget: issues with cherrypy
-Date: Sun, 24 Dec 2017 13:54:27 +0000
-Message-ID: <32982.closed.1514123667@nixpkgs.nixlore.dev>
-In-Reply-To: <32982@nixpkgs.nixlore.dev>
-References: <32982@nixpkgs.nixlore.dev>
+Subject: nixos-generate-config: enable hdapsd for laptops with a HDD?
+Date: Sun, 24 Dec 2017 14:05:45 +0000
+Message-ID: <33033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32982
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33033
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`services.hdapsd.enable`:
+
+>  Whether to enable Hard Drive Active Protection System Daemon, devices are detected and managed automatically by udev and systemd.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33033
