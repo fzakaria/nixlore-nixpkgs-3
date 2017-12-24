@@ -1,48 +1,33 @@
-From: "Langston Barrett" <langston.barrett@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] calcurse: fix calcurse-caldav
-Date: Sun, 24 Dec 2017 19:21:06 +0000
-Message-ID: <33036.patch.a5c8e64570fb@nixpkgs.nixlore.dev>
-In-Reply-To: <33036@nixpkgs.nixlore.dev>
-References: <33036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] enlightenment, gnome3, mate: fix XDG_MENU_PREFIX
+Date: Sun, 24 Dec 2017 21:38:00 +0000
+Message-ID: <33037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33036/commits/a5c8e64570fbee3d380d571b35b9fcfd1355e0eb
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33037
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calcurse/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/calcurse/default.nix b/pkgs/applications/misc/calcurse/default.nix
-index 917c190076f0..d4b07cb91dcd 100644
---- a/pkgs/applications/misc/calcurse/default.nix
-+++ b/pkgs/applications/misc/calcurse/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, ncurses, gettext, python3, makeWrapper }:
-+{ stdenv, fetchurl, ncurses, gettext, python3, python3Packages, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "calcurse-${version}";
-@@ -9,11 +9,17 @@ stdenv.mkDerivation rec {
-     sha256 = "16jzg0nasnxdlz23i121x41pq5kbxmjzk52c5d863rg117fc7v1i";
-   };
- 
--  buildInputs = [ncurses gettext python3 ];
-+  buildInputs = [ ncurses gettext python3 ];
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Build Python environment with httplib2 for calcurse-caldav
-+  pythonEnv = python3Packages.python.buildEnv.override {
-+    extraLibs = [ python3Packages.httplib2 ];
-+  };
-+  propogatedBuildInputs = [ pythonEnv ];
-+
-   postInstall = ''
--    makeWrapper ${python3}/bin/python3 $out/bin/calcurse-caldav
-+    substituteInPlace $out/bin/calcurse-caldav --replace /usr/bin/python3 ${pythonEnv}/bin/python3
-   '';
- 
-   meta = with stdenv.lib; {
+The environment variable `XDG_MENU_PREFIX` is documented on the [Desktop Menu Specification](https://developer.gnome.org/menu-spec/).
+
+Its value is missing an `-` at the end, and the enlightenment one should be `e-`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33037
+base-commit: ae03a11c86398dd5eee048b13f0430ace00408be
