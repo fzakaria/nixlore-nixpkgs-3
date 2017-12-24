@@ -1,69 +1,76 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sblim-sfcc: minor cleanups
-Date: Sun, 24 Dec 2017 02:04:20 +0000
-Message-ID: <33024.patch.24b4a7f09ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openwsman: 2.6.0 -> 2.6.5
+Date: Sun, 24 Dec 2017 02:04:21 +0000
+Message-ID: <33024.patch.ede3aea02a31@nixpkgs.nixlore.dev>
 In-Reply-To: <33024@nixpkgs.nixlore.dev>
 References: <33024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33024/commits/24b4a7f09ef60fb808453fe26ace134143de882e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33024/commits/ede3aea02a31b57333dfbc1b3d5c5bca9ae0ac31
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/sblim-sfcc/default.nix          | 34 +++++++++----------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+ .../libraries/openwsman/default.nix           | 37 +++++++++----------
+ 1 file changed, 18 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/sblim-sfcc/default.nix b/pkgs/development/libraries/sblim-sfcc/default.nix
-index 016cc6f0472f..ba0b8f4e996f 100644
---- a/pkgs/development/libraries/sblim-sfcc/default.nix
-+++ b/pkgs/development/libraries/sblim-sfcc/default.nix
-@@ -1,30 +1,28 @@
--{ fetchgit, stdenv, autoconf, automake, libtool, curl }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, curl }:
+diff --git a/pkgs/development/libraries/openwsman/default.nix b/pkgs/development/libraries/openwsman/default.nix
+index b179ca8803c1..df2c23266c50 100644
+--- a/pkgs/development/libraries/openwsman/default.nix
++++ b/pkgs/development/libraries/openwsman/default.nix
+@@ -1,16 +1,20 @@
+-{ fetchurl, stdenv, autoconf, automake, libtool, pkgconfig, libxml2, curl, cmake, pam, sblim-sfcc }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig
++, curl, libxml2, pam, sblim-sfcc }:
  
  stdenv.mkDerivation rec {
--  version = "2.2.9";
-   name = "sblim-sfcc-${version}";
-+  version = "2.2.9"; # this is technically 2.2.9-preview
+-  version = "2.6.0";
+   name = "openwsman-${version}";
++  version = "2.6.5";
  
--  src = fetchgit {
--    url = "https://github.com/kkaempf/sblim-sfcc.git";
--    rev = "f70fecb410a53531e4fe99d39cf81b581819cac9";
--    sha256 = "1hsxim284qzldh599gf6khxj80g8q5263xl3lj3hdndxbhbs843v";
+-  src = fetchurl {
+-    url = "https://github.com/Openwsman/openwsman/archive/v${version}.tar.gz";
+-    sha256 = "0gw2dsjxzpchg3s85kplwgp9xhd9l7q4fh37iy7r203pvir4k6s4";
 +  src = fetchFromGitHub {
-+    owner  = "kkaempf";
-+    repo   = "sblim-sfcc";
-+    rev    = "514a76af2020fd6dc6fc380df76cbe27786a76a2";
-+    sha256 = "06c1mskl9ixbf26v88w0lvn6v2xd6n5f0jd5mckqrn9j4vmh70hs";
++    owner  = "Openwsman";
++    repo   = "openwsman";
++    rev    = "v${version}";
++    sha256 = "1r0zslgpcr4m20car4s3hsccy10xcb39qhpw3dhpjv42xsvvs5xv";
    };
  
--  preConfigure = "./autoconfiscate.sh";
-+  buildInputs = [ curl ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ autoconf automake libtool libxml2 curl cmake pam sblim-sfcc ];
++  nativeBuildInputs = [ cmake pkgconfig ];
++
++  buildInputs = [ curl libxml2 pam sblim-sfcc ];
  
--  buildInputs = [ autoconf automake libtool curl ];
-+  nativeBuildInputs = [ autoreconfHook ];
+   cmakeFlags = [
+     "-DCMAKE_BUILD_RUBY_GEM=no"
+@@ -22,18 +26,13 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = "--disable-more-warnings";
  
 -  meta = {
--    description = "Small Footprint CIM Client Library";
+-    description = "Openwsman server implementation and client api with bindings";
 -
--    homepage = https://sourceforge.net/projects/sblim/;
+-    homepage = https://github.com/Openwsman/openwsman;
+-    downloadPage = "https://github.com/Openwsman/openwsman/releases";
 -
 -    maintainers = [ stdenv.lib.maintainers.deepfire ];
 -
--    license = stdenv.lib.licenses.cpl10;
+-    license = stdenv.lib.licenses.bsd3;
 -
 -    platforms = stdenv.lib.platforms.gnu;  # arbitrary choice
-+  enableParallelBuilding = true;
- 
+-
 +  meta = with stdenv.lib; {
-+    description = "Small Footprint CIM Client Library";
-+    homepage    = https://sourceforge.net/projects/sblim/;
-+    license     = licenses.cpl10;
-+    maintainers = with maintainers; [ deepfire ];
-+    platforms   = platforms.unix;
++    description  = "Openwsman server implementation and client API with bindings";
++    downloadPage = https://github.com/Openwsman/openwsman/releases;
++    homepage     = https://openwsman.github.io;
++    license      = licenses.bsd3;
++    maintainers  = with maintainers; [ deepfire ];
++    platforms    = platforms.unix;
      inherit version;
    };
  }
