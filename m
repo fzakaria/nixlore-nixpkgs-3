@@ -1,31 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mate: fix XDG_MENU_PREFIX
-Date: Sun, 24 Dec 2017 21:38:03 +0000
-Message-ID: <33037.patch.40e7deef4e9a@nixpkgs.nixlore.dev>
-In-Reply-To: <33037@nixpkgs.nixlore.dev>
-References: <33037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell docs: change wording in the "Miscellaneous Topics" section
+Date: Sun, 24 Dec 2017 21:41:39 +0000
+Message-ID: <33038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33037/commits/40e7deef4e9aa3342da954b12e3d5d9c29ed97ac
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33038
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/mate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-index ab8a0a48b483..6ec56f2b1535 100644
---- a/nixos/modules/services/x11/desktop-managers/mate.nix
-+++ b/nixos/modules/services/x11/desktop-managers/mate.nix
-@@ -47,7 +47,7 @@ in
-         # Find theme engines
-         export GTK_PATH=${config.system.path}/lib/gtk-3.0:${config.system.path}/lib/gtk-2.0
- 
--        export XDG_MENU_PREFIX=mate
-+        export XDG_MENU_PREFIX=mate-
- 
-         # Find the mouse
-         export XCURSOR_PATH=~/.icons:${config.system.path}/share/icons
+To me this reads more naturally (I'm not a native English speaker though).
+
+###### Things done
+
+- [x] built the manual
+- [x] re-read the relevant section
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33038
+base-commit: ae03a11c86398dd5eee048b13f0430ace00408be
