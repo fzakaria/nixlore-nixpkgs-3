@@ -1,37 +1,27 @@
-From: "Dmitry Moskowski" <me@corpix.ru>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshd: Start after network target
-Date: Sun, 24 Dec 2017 15:01:59 +0000
-Message-ID: <33035.patch.ed26bc5931ec@nixpkgs.nixlore.dev>
-In-Reply-To: <33035@nixpkgs.nixlore.dev>
-References: <33035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hslib: Function to extract the haskell build inputs of a package.
+Date: Sun, 24 Dec 2017 15:04:21 +0000
+Message-ID: <33012.rc158603986@nixpkgs.nixlore.dev>
+In-Reply-To: <33012.rc158595210@nixpkgs.nixlore.dev>
+References: <33012@nixpkgs.nixlore.dev> <33012.rc158595210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33035/commits/ed26bc5931ec487ee1f5622e6bac02e8f75377a6
-X-GitHub-Login: corpix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33012#discussion_r158603986
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ssh/sshd.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -146,25 +139,11 @@ let
+> [...]
+> -  isSystemPkg = x: !isHaskellPkg x;
+> -
+> -  allPkgconfigDepends = pkgconfigDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
+> -                        optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
+> +  inherit (haskellLib.extractBuildInputs ghc (args // { inherit doCheck doBenchmark; }))
+> +    allPkgconfigDepends propagatedBuildInputs otherBuildInputs haskellBuildInputs systemBuildInputs;
+>  
+>    nativeBuildInputs = optional (allPkgconfigDepends != []) pkgconfig ++
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index f0fddcca766f..aa9c0fa1c09f 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -248,13 +248,10 @@ in
-       let
-         service =
-           { description = "SSH Daemon";
--
-             wantedBy = optional (!cfg.startWhenNeeded) "multi-user.target";
--
-+            after = [ "network.target" ];
-             stopIfChanged = false;
--
-             path = [ cfgc.package pkgs.gawk ];
--
-             environment.LD_LIBRARY_PATH = nssModulesPath;
- 
-             preStart =
+Nothing has changed with these, they're not available in pkg.env either...
