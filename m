@@ -1,22 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] General ruby improvements for vagrant from source
-Date: Sun, 24 Dec 2017 13:51:15 +0000
-Message-ID: <33014.rc158602616@nixpkgs.nixlore.dev>
-In-Reply-To: <33014.patch.36f1bcbeb85d@nixpkgs.nixlore.dev>
-References: <33014@nixpkgs.nixlore.dev> <33014.patch.36f1bcbeb85d@nixpkgs.nixlore.dev>
+Subject: Re: Flexget: issues with cherrypy
+Date: Sun, 24 Dec 2017 13:54:27 +0000
+Message-ID: <32982.c353785553@nixpkgs.nixlore.dev>
+In-Reply-To: <32982@nixpkgs.nixlore.dev>
+References: <32982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33014#discussion_r158602616
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32982#issuecomment-353785553
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-> @@ -41,7 +41,6 @@ lib.makeOverridable (
->  , patches ? []
->  , gemPath ? []
->  , dontStrip ? true
-> -, remotes ? ["https://rubygems.org"]
-
-couldn't that be kept for backward-compatibility?
+seems to have been resolved by this https://github.com/NixOS/nixpkgs/commit/7952288ac348a0d13e373e3060b199b9c1754f7e
