@@ -1,16 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-generate-config: enable tp_smapi for old ThinkPads
-Date: Sun, 24 Dec 2017 02:24:33 +0000
-Message-ID: <33026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znapzend service: stateless setup
+Date: Sun, 24 Dec 2017 02:25:56 +0000
+Message-ID: <32914.r85432713@nixpkgs.nixlore.dev>
+In-Reply-To: <32914@nixpkgs.nixlore.dev>
+References: <32914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33026
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32914#pullrequestreview-85432713
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: http://www.thinkwiki.org/wiki/Tp_smapi
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33026
+Reviewed-by: orivej <orivej@users.noreply.github.com>
