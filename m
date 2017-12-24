@@ -1,37 +1,37 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "Dmitry Moskowski" <me@corpix.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshd: Start after network target
-Date: Sun, 24 Dec 2017 15:01:58 +0000
-Message-ID: <33035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshd: Start after network target
+Date: Sun, 24 Dec 2017 15:01:59 +0000
+Message-ID: <33035.patch.ed26bc5931ec@nixpkgs.nixlore.dev>
+In-Reply-To: <33035@nixpkgs.nixlore.dev>
+References: <33035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33035/commits/ed26bc5931ec487ee1f5622e6bac02e8f75377a6
 X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have switched an interface(on which sshd listens) to static ip address and after reboot I got this:
-```
-Dec 24 14:28:30 router sshd[826]: error: Bind to port 22 on 10.0.10.1 failed: Cannot assign requested address.
-Dec 24 14:28:30 router sshd[826]: fatal: Cannot bind any address.
-```
-So I decided to add a `network.target` as a dependency to sshd service.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/ssh/sshd.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33035
-base-commit: ae03a11c86398dd5eee048b13f0430ace00408be
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index f0fddcca766f..aa9c0fa1c09f 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -248,13 +248,10 @@ in
+       let
+         service =
+           { description = "SSH Daemon";
+-
+             wantedBy = optional (!cfg.startWhenNeeded) "multi-user.target";
+-
++            after = [ "network.target" ];
+             stopIfChanged = false;
+-
+             path = [ cfgc.package pkgs.gawk ];
+-
+             environment.LD_LIBRARY_PATH = nssModulesPath;
+ 
+             preStart =
