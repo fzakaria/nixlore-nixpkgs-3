@@ -1,29 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC/RDY] neomutt: 2017-12-08 -> 2017-12-15
-Date: Sun, 24 Dec 2017 11:46:47 +0000
-Message-ID: <32546.rc158600272@nixpkgs.nixlore.dev>
-In-Reply-To: <32546.rc158590867@nixpkgs.nixlore.dev>
-References: <32546@nixpkgs.nixlore.dev> <32546.rc158590867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: Fixes build with missing SWIG_PACKAGE
+Date: Sun, 24 Dec 2017 13:41:18 +0000
+Message-ID: <32230.rc158602452@nixpkgs.nixlore.dev>
+In-Reply-To: <32230.rc154436981@nixpkgs.nixlore.dev>
+References: <32230@nixpkgs.nixlore.dev> <32230.rc154436981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32546#discussion_r158600272
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32230#discussion_r158602452
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-> @@ -15,24 +18,26 @@ let
+> diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
+> @@ -17,8 +17,14 @@ stdenv.mkDerivation rec {
 > [...]
+>      qtbase qtsvg xorg.libpthreadstubs xorg.libXdmcp qtx11extras vulkan-loader
+>    ];
+> +
+>    nativeBuildInputs = [ cmake makeWrapper pkgconfig python3 bison autoconf automake pcre ];
 >  
->    buildInputs = [
->      cyrus_sasl gss gpgme kerberos libidn ncurses
-> -    notmuch openssl perl lmdb
-> +    notmuch openssl perl lmdb gettext
->      mime-types
-> -  ];
-> +    nullmailer # default to null, so its optional.
+> +  SWIG_PACKAGE = fetchurl {
+> +    url = "https://github.com/baldurk/swig/archive/renderdoc-modified-1.zip";
+> +    sha256 = "0xxvkkaa5rp2xnnms6i1i4kbvq9fj3is0kiawwdix4hfys16m4mz";
 
-> nullmailer ? null only tells the users reading this file that it is supported to override nullmailer with null.
-
-Does that mean you think ` +, withSendmail ? true, nullmailer ` would be more readable?
+@bkchr What errors did you encounter?
