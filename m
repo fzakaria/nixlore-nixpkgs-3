@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: 0.23.1 -> 0.24.1
-Date: Sun, 24 Dec 2017 18:16:30 +0000
-Message-ID: <33029.r85446632@nixpkgs.nixlore.dev>
-In-Reply-To: <33029@nixpkgs.nixlore.dev>
-References: <33029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] calcurse: 4.2.0 -> 4.3.0
+Date: Sun, 24 Dec 2017 19:21:04 +0000
+Message-ID: <33036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33029#pullrequestreview-85446632
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33036
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-gzip -c bin/shards > shards-0.7.2_linux_x86_64.gz
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v9bds6znlwvzab4sjc917r0fqkcd7hhw-shards-0.7.2
-shrinking /nix/store/v9bds6znlwvzab4sjc917r0fqkcd7hhw-shards-0.7.2/bin/shards
-stripping (with flags -S) in /nix/store/v9bds6znlwvzab4sjc917r0fqkcd7hhw-shards-0.7.2/bin 
-patching script interpreter paths in /nix/store/v9bds6znlwvzab4sjc917r0fqkcd7hhw-shards-0.7.2
-checking for references to /tmp/nix-build-shards-0.7.2.drv-0 in /nix/store/v9bds6znlwvzab4sjc917r0fqkcd7hhw-shards-0.7.2...
-/nix/store/v9bds6znlwvzab4sjc917r0fqkcd7hhw-shards-0.7.2
-/nix/store/62vnfz1rs5a1xkicvn2zjn0nym3yygwy-crystal-0.24.1
-```
+###### Things done
+* Update calcurse
+* Fix `calcurse-caldav`. It previously just executed `python3`, but now successfully executes with the proper dependencies. I would appreciate feedback on the best way to patch the shebang, this was just the one I figured out
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33036
+base-commit: ae03a11c86398dd5eee048b13f0430ace00408be
