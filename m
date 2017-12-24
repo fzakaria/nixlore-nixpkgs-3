@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuntox: init at 0.0.8
-Date: Sun, 24 Dec 2017 01:39:32 +0000
-Message-ID: <32823.c353759996@nixpkgs.nixlore.dev>
-In-Reply-To: <32823@nixpkgs.nixlore.dev>
-References: <32823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bump lhapdf, yoda, rivet
+Date: Sun, 24 Dec 2017 01:47:14 +0000
+Message-ID: <33019.merged.1514080034@nixpkgs.nixlore.dev>
+In-Reply-To: <33019@nixpkgs.nixlore.dev>
+References: <33019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32823#issuecomment-353759996
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33019
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This causes the PreStart script to fail!
-
-What causes the PreStart script to fail? How can I reproduce it?
+Merged into master as 1f1081d701f0b23b4ded74cb390156f3c2a2fa9a.
