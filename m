@@ -1,42 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] mate-themes: 3.22.13 -> 3.22.14
-Date: Sun, 24 Dec 2017 02:10:21 +0000
-Message-ID: <33025.patch.45c4bdbc5832@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] pluma: 1.18.2 -> 1.18.3
+Date: Sun, 24 Dec 2017 02:10:22 +0000
+Message-ID: <33025.patch.5aa32d732e8b@nixpkgs.nixlore.dev>
 In-Reply-To: <33025@nixpkgs.nixlore.dev>
 References: <33025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33025/commits/45c4bdbc5832683dbd086aa2982a05a8f169563e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33025/commits/5aa32d732e8bd3f612b19e51194a0741e997b6b1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-themes/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/mate/pluma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
-index a80c54803d80..c29c0560cd1d 100644
---- a/pkgs/desktops/mate/mate-themes/default.nix
-+++ b/pkgs/desktops/mate/mate-themes/default.nix
-@@ -7,15 +7,15 @@ stdenv.mkDerivation rec {
-   # There is no 3.24 release.
-   major-ver = if stdenv.lib.versionOlder gnome3.version "3.23" then gnome3.version else "3.22";
-   minor-ver = {
--    "3.20" = "22";
--    "3.22" = "13";
-+    "3.20" = "23";
-+    "3.22" = "14";
-   }."${major-ver}";
+diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
+index a290c404469c..d6d3d46f7cd6 100644
+--- a/pkgs/desktops/mate/pluma/default.nix
++++ b/pkgs/desktops/mate/pluma/default.nix
+@@ -4,11 +4,11 @@ stdenv.mkDerivation rec {
+   name = "pluma-${version}";
+   version = "${major-ver}.${minor-ver}";
+   major-ver = "1.18";
+-  minor-ver = "2";
++  minor-ver = "3";
  
    src = fetchurl {
-     url = "http://pub.mate-desktop.org/releases/themes/${major-ver}/${name}.tar.xz";
-     sha256 = {
--      "3.20" = "1yjj5w7zvyjyg0k21nwk438jjsnj0qklsf0z5pmmp1jff1vxyck4";
--      "3.22" = "1p7w63an8qs15hkj79nppy7471glv0rm1b0himn3c4w69q8qdc9i";
-+      "3.20" = "0xmcm1kmkhbakhwy5vvx3gll5v2gvihwnbf0gyjf75fys6h3818g";
-+      "3.22" = "09fqvlnmrvc73arl7jv9ygkxi46lw7c1q8qra6w3ap7x83f9zdak";
-     }."${major-ver}";
+     url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
+-    sha256 = "1z0938yiygxipj2a77n9dv8v4253snrc5gbbnarcnim9xba2j3zz";
++    sha256 = "1bz2jvjfz761hcvhcbkz8sc4xf0iyixh5w0k7bx69qkwwdc0gxi0";
    };
  
+   nativeBuildInputs = [
