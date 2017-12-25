@@ -1,21 +1,21 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
-Date: Mon, 25 Dec 2017 17:24:06 +0000
-Message-ID: <33054.r85493486@nixpkgs.nixlore.dev>
+Date: Mon, 25 Dec 2017 17:24:11 +0000
+Message-ID: <33054.r85493489@nixpkgs.nixlore.dev>
 In-Reply-To: <33054@nixpkgs.nixlore.dev>
 References: <33054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#pullrequestreview-85493486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#pullrequestreview-85493489
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Failure for system: aarch64-linux
 
 ```
-Package ‘ghc-6.10.2-binary’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/compilers/ghc/6.10.2-binary.nix:97 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Package ‘ghc-6.10.2-binary’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/compilers/ghc/6.10.2-binary.nix:97 is not supported on ‘aarch64-linux’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
