@@ -1,15 +1,28 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
-Date: Mon, 25 Dec 2017 22:34:24 +0000
-Message-ID: <33054.c353893713@nixpkgs.nixlore.dev>
+Date: Mon, 25 Dec 2017 22:34:40 +0000
+Message-ID: <33054.r85497243@nixpkgs.nixlore.dev>
 In-Reply-To: <33054@nixpkgs.nixlore.dev>
 References: <33054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#issuecomment-353893713
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#pullrequestreview-85497243
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskell.compiler.ghc7103Binary haskell.compiler.ghc821Binary haskell.compiler.ghc784Binary
+Failure for system: aarch64-linux
+
+```
+Package ‘ghc-7.10.3-binary’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/development/compilers/ghc/7.10.3-binary.nix:21 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
