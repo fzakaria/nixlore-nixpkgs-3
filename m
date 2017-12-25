@@ -1,62 +1,80 @@
 From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] liblcf: init at 0.5.3
-Date: Mon, 25 Dec 2017 02:30:02 +0000
-Message-ID: <33040.patch.1c58e91a407c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] easyrpg-player: init at 0.5.3
+Date: Mon, 25 Dec 2017 02:30:03 +0000
+Message-ID: <33040.patch.46edd63af9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <33040@nixpkgs.nixlore.dev>
 References: <33040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33040/commits/1c58e91a407cac1b28edeecaf77947bf13b0abc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33040/commits/46edd63af9f9a0d32ed00052fba08aae4055837d
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/liblcf/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/liblcf/default.nix
+ pkgs/games/easyrpg-player/default.nix | 41 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/games/easyrpg-player/default.nix
 
-diff --git a/pkgs/development/libraries/liblcf/default.nix b/pkgs/development/libraries/liblcf/default.nix
+diff --git a/pkgs/games/easyrpg-player/default.nix b/pkgs/games/easyrpg-player/default.nix
 new file mode 100644
-index 000000000000..95b6b657fa2b
+index 000000000000..be45866a7dd7
 --- /dev/null
-+++ b/pkgs/development/libraries/liblcf/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, expat, icu }:
++++ b/pkgs/games/easyrpg-player/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, cmake, doxygen ? null, pkgconfig, freetype ? null, harfbuzz ? null
++, liblcf, libpng, libsndfile ? null, libxmp ? null, libvorbis ? null, mpg123 ? null
++, opusfile ? null, pixman, SDL2, speexdsp ? null, wildmidi ? null, zlib }:
 +
 +stdenv.mkDerivation rec {
-+  name = "liblcf-${version}";
++  name = "easyrpg-player-${version}";
 +  version = "0.5.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "EasyRPG";
-+    repo = "liblcf";
++    repo = "Player";
 +    rev = version;
-+    sha256 = "1y3pbl3jxan9f0cb1rxkibqjc0h23jm3jlwlv0xxn2pgw8l0fk34";
++    sha256 = "1cn3g08ap6cf812s8p3ilf31q7y7y4knp1s0gk45mqcz215cpd8q";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  buildInputs = [ expat icu ];
++  nativeBuildInputs = [ cmake doxygen pkgconfig ];
++
++  buildInputs = [
++    freetype
++    harfbuzz
++    liblcf
++    libpng
++    libsndfile
++    libxmp
++    libvorbis
++    mpg123
++    opusfile
++    SDL2
++    pixman
++    speexdsp
++    wildmidi
++    zlib
++  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/EasyRPG/liblcf;
-+    license = licenses.mit;
++    homepage = https://easyrpg.org/;
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ yegortimoshenko ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3da75c9420e7..21bce8538608 100644
+index 21bce8538608..35f123c629ac 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9415,6 +9415,8 @@ with pkgs;
+@@ -18008,6 +18008,8 @@ with pkgs;
  
-   liblastfm = callPackage ../development/libraries/liblastfm { };
+   d2x_rebirth = callPackage ../games/d2x-rebirth { };
  
-+  liblcf = callPackage ../development/libraries/liblcf { };
++  easyrpg-player = callPackage ../games/easyrpg-player { };
 +
-   liblqr1 = callPackage ../development/libraries/liblqr-1 { };
+   eboard = callPackage ../games/eboard { };
  
-   liblockfile = callPackage ../development/libraries/liblockfile { };
+   eduke32 = callPackage ../games/eduke32 { };
