@@ -1,15 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos: doc: implement related packages in the manual"
-Date: Mon, 25 Dec 2017 18:40:36 +0000
-Message-ID: <33006.c353884474@nixpkgs.nixlore.dev>
-In-Reply-To: <33006@nixpkgs.nixlore.dev>
-References: <33006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-gtk-greeter: add configuration options for clock format and indicators
+Date: Mon, 25 Dec 2017 18:41:12 +0000
+Message-ID: <33032.c353884502@nixpkgs.nixlore.dev>
+In-Reply-To: <33032@nixpkgs.nixlore.dev>
+References: <33032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33006#issuecomment-353884474
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33032#issuecomment-353884502
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #33057. Its a relevant to that bug part of nixos/related-packages-v3, but with a bit simpler and cleaner implementation.
+> The only thing missing is adding instructions to the release notes `nixos/doc/manual/release-notes/rl-1803.xml`
+
+Done. Please, revise it.
