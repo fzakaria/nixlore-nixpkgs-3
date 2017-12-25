@@ -1,28 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.38 -> 1.39
-Date: Mon, 25 Dec 2017 20:10:33 +0000
-Message-ID: <33048.r85495805@nixpkgs.nixlore.dev>
-In-Reply-To: <33048@nixpkgs.nixlore.dev>
-References: <33048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: 4.14.8 -> 4.14.9
+Date: Mon, 25 Dec 2017 20:12:41 +0000
+Message-ID: <33049.c353888933@nixpkgs.nixlore.dev>
+In-Reply-To: <33049@nixpkgs.nixlore.dev>
+References: <33049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33048#pullrequestreview-85495805
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33049#issuecomment-353888933
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Due to changes in the way stacktraces are produced on x86_64.
+
+From the changelog on stable@vger.kernel.org:
 
 ```
-/nix/store/fymvdc7d2pl8ygi36wp6pxk5wn6fpi3d-rclone-1.39/share/go/src/github.com/ncw/rclone/vendor/github.com/stretchr/testify/.travis.govet.sh: interpreter directive changed from "/bin/bash" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/bash"
-/nix/store/fymvdc7d2pl8ygi36wp6pxk5wn6fpi3d-rclone-1.39/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/plan9/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/bash"
-/nix/store/fymvdc7d2pl8ygi36wp6pxk5wn6fpi3d-rclone-1.39/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/plan9/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/bash"
-/nix/store/fymvdc7d2pl8ygi36wp6pxk5wn6fpi3d-rclone-1.39/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/plan9/mksysnum_plan9.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/sh"
-/nix/store/fymvdc7d2pl8ygi36wp6pxk5wn6fpi3d-rclone-1.39/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/bash"
-/nix/store/fymvdc7d2pl8ygi36wp6pxk5wn6fpi3d-rclone-1.39/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/bash"
-/nix/store/fymvdc7d2pl8ygi36wp6pxk5wn6fpi3d-rclone-1.39/share/go/src/github.com/ncw/rclone/vendor/google.golang.org/appengine/internal/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/bash -e"
-gzipping man pages under /nix/store/xrmczk49pbi4vgykc1i52qp88766pg50-rclone-1.39-man/share/man/
-patching script interpreter paths in /nix/store/xrmczk49pbi4vgykc1i52qp88766pg50-rclone-1.39-man
-/nix/store/v5bhlq4pjck8ff68d64bbxmnnkwslwfg-rclone-1.39-bin
+
+Josh Poimboeuf (12):
+      objtool: Don't report end of section error after an empty unwind hint
+      x86/head: Remove confusing comment
+      x86/head: Remove unused 'bad_address' code
+      x86/head: Fix head ELF function annotations
+      x86/boot: Annotate verify_cpu() as a callable function
+      x86/xen: Fix xen head ELF annotations
+      x86/xen: Add unwind hint annotations
+      x86/head: Add unwind hint annotations
+      x86/unwind: Rename unwinder config options to 'CONFIG_UNWINDER_*'
+      x86/unwind: Make CONFIG_UNWINDER_ORC=y the default in kconfig for 64-bit
+      x86/asm: Don't use the confusing '.ifeq' directive
+      x86/unwinder: Handle stack overflows more gracefully
+
 ```
+
+
+Those changes seem to be backports from the 4.15 development. I can
+dig deeper if you need more details.
