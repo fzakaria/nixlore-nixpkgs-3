@@ -1,17 +1,32 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm-gtk-greeter: add configuration options for clock format and indicators
-Date: Mon, 25 Dec 2017 11:03:59 +0000
-Message-ID: <33032.c353861216@nixpkgs.nixlore.dev>
-In-Reply-To: <33032@nixpkgs.nixlore.dev>
-References: <33032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darktable: 2.2.5 -> 2.4.0
+Date: Mon, 25 Dec 2017 11:21:21 +0000
+Message-ID: <33046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33032#issuecomment-353861216
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33046
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we should default to having more/all of the builtin indicators shown? What do you all think? I wonder what's the reasoning of upstream changing the defaults.
+###### Motivation for this change
+New version released yesterday.
 
-I am most missing the `~power` indicator in the new upstream defaults. I think it could be added to NixOS defaults.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33046
+base-commit: 0e762cdc0e6ad200239b003ed38f26de1de35b5d
