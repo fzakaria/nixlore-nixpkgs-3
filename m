@@ -1,45 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] atril: enable caja
-Date: Mon, 25 Dec 2017 01:17:22 +0000
-Message-ID: <33039.patch.5d93cdee76e7@nixpkgs.nixlore.dev>
-In-Reply-To: <33039@nixpkgs.nixlore.dev>
-References: <33039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] easyrpg-player: init at 0.5.3
+Date: Mon, 25 Dec 2017 02:30:01 +0000
+Message-ID: <33040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/5d93cdee76e75a326568ba659f2b26c86590479f
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33040
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/mate/atril/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
-index 5b02c6ad117f..ab00cdce6714 100644
---- a/pkgs/desktops/mate/atril/default.nix
-+++ b/pkgs/desktops/mate/atril/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, intltool, gtk3, libxml2, libsecret, poppler, itstool, mate, hicolor_icon_theme, wrapGAppsHook }:
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk3, libxml2, libsecret, poppler, itstool, caja, mate-desktop, hicolor_icon_theme, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   name = "atril-${version}";
-@@ -23,12 +23,13 @@ stdenv.mkDerivation rec {
-     libsecret
-     libxml2
-     poppler
-+    caja
-+    mate-desktop
-     hicolor_icon_theme
--    mate.mate-desktop
-   ];
--
--  configureFlags = [ "--disable-caja" ];
-   
-+  makeFlags = [ "cajaextensiondir=$$out/lib/caja/extensions-2.0" ];
-+
-   meta = {
-     description = "A simple multi-page document viewer for the MATE desktop";
-     homepage = http://mate-desktop.org;
+Playing RPG Maker 2000 games, like OFF: http://offgame.wikia.com/wiki/Downloads
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33040
+base-commit: 4be298bf6d517a87ccafb15d8f3d9534a1c27868
