@@ -1,87 +1,78 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] mate-screensaver: init at 1.18.2
-Date: Mon, 25 Dec 2017 01:17:02 +0000
-Message-ID: <33039.patch.310cab8ad798@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] mate-calc: init at 1.18.1
+Date: Mon, 25 Dec 2017 01:17:03 +0000
+Message-ID: <33039.patch.790c3f67d92f@nixpkgs.nixlore.dev>
 In-Reply-To: <33039@nixpkgs.nixlore.dev>
 References: <33039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/310cab8ad7982b8cd96938f9622262c6b475fd89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/790c3f67d92fb32b7598ac96391533ae0bcba9c6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix                |  2 +
- .../mate/mate-screensaver/default.nix         | 42 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-screensaver/default.nix
+ pkgs/desktops/mate/default.nix           |  2 ++
+ pkgs/desktops/mate/mate-calc/default.nix | 33 ++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/desktops/mate/mate-calc/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 8f139ad217e8..70e41c98f7ea 100644
+index 70e41c98f7ea..6e6af380e09a 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -31,6 +31,7 @@ let
-     mate-power-manager = callPackage ./mate-power-manager { };
-     mate-session-manager = callPackage ./mate-session-manager { };
-     mate-settings-daemon = callPackage ./mate-settings-daemon { };
-+    mate-screensaver = callPackage ./mate-screensaver { };
-     mate-terminal = callPackage ./mate-terminal { };
-     mate-themes = callPackage ./mate-themes { };
-     mate-user-guide = callPackage ./mate-user-guide { };
-@@ -64,6 +65,7 @@ let
+@@ -18,6 +18,7 @@ let
+     libmateweather = callPackage ./libmateweather { };
+     marco = callPackage ./marco { };
+     mate-backgrounds = callPackage ./mate-backgrounds { };
++    mate-calc = callPackage ./mate-calc { };
+     mate-common = callPackage ./mate-common { };
+     mate-control-center = callPackage ./mate-control-center { };
+     mate-desktop = callPackage ./mate-desktop { };
+@@ -62,6 +63,7 @@ let
+       engrampa
+       eom
+       mate-backgrounds
++      mate-calc
        mate-icon-theme-faenza
        mate-media
        mate-power-manager
-+      mate-screensaver
-       mate-terminal
-       mate-user-guide
-       pluma
-diff --git a/pkgs/desktops/mate/mate-screensaver/default.nix b/pkgs/desktops/mate/mate-screensaver/default.nix
+diff --git a/pkgs/desktops/mate/mate-calc/default.nix b/pkgs/desktops/mate/mate-calc/default.nix
 new file mode 100644
-index 000000000000..dbaebb4c7be4
+index 000000000000..b00bcc27ac51
 --- /dev/null
-+++ b/pkgs/desktops/mate/mate-screensaver/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk3, dbus_glib, libXScrnSaver, libnotify, pam, systemd, mate-desktop, mate-menus, wrapGAppsHook }:
++++ b/pkgs/desktops/mate/mate-calc/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, gtk3, libxml2, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mate-screensaver-${version}";
++  name = "mate-calc-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "2";
++  minor-ver = "1";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "03za7ssww095i49braaq0di5ir9g6wxh1n5hfgy6b3w9nb0j1y2p";
++    sha256 = "1h6kr9qb1kaw8jvfm7xmqm1wqnxsw2iwha5vl38b986x4zm2b712";
 +  };
 +
 +  nativeBuildInputs = [
 +    pkgconfig
 +    intltool
++    itstool
 +    wrapGAppsHook
 +  ];
 +
 +  buildInputs = [
 +    gtk3
-+    dbus_glib
-+    libXScrnSaver
-+    libnotify
-+    pam
-+    systemd
-+    mate-desktop
-+    mate-menus
++    libxml2
 +  ];
 +
-+  configureFlags = "--without-console-kit";
-+
-+  makeFlags = "DBUS_SESSION_SERVICE_DIR=$(out)/etc";
-+
 +  meta = with stdenv.lib; {
-+    description = "Screen saver and locker for the MATE desktop";
++    description = "Calculator for the MATE desktop";
 +    homepage = http://mate-desktop.org;
-+    license = with licenses; [ gpl2Plus lgpl2Plus ];
++    license = [ licenses.gpl2Plus ];
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
 +  };
