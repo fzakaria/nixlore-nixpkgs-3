@@ -1,19 +1,33 @@
-From: "avodonosov" <avodonosov@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox out of date on release-17.09; needs newer rust version
-Date: Mon, 25 Dec 2017 03:08:16 +0000
-Message-ID: <32655.c353822637@nixpkgs.nixlore.dev>
-In-Reply-To: <32655@nixpkgs.nixlore.dev>
-References: <32655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: 1.38 -> 1.39
+Date: Mon, 25 Dec 2017 03:16:13 +0000
+Message-ID: <33041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32655#issuecomment-353822637
-X-GitHub-Login: avodonosov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33041
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it supports 32 bit - I'm writing this from a 32 bit firefox 57.0.2 installed from the nixos 17.09 channel.
+###### Motivation for this change
 
-FWIW, nixos unstable still fails to install firefox 32 bit.
+See changelog here: https://github.com/ncw/rclone/blob/master/docs/content/changelog.md
 
-Thanks a lot - the issue seems to be resolved.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33041
+base-commit: 4be298bf6d517a87ccafb15d8f3d9534a1c27868
