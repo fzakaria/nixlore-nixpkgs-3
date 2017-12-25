@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] enlightenment, gnome3, mate: fix XDG_MENU_PREFIX
-Date: Mon, 25 Dec 2017 06:15:09 +0000
-Message-ID: <33037.merged.1514182509@nixpkgs.nixlore.dev>
-In-Reply-To: <33037@nixpkgs.nixlore.dev>
-References: <33037@nixpkgs.nixlore.dev>
+Subject: Re: solvespace release-17.09
+Date: Mon, 25 Dec 2017 06:39:14 +0000
+Message-ID: <32819.c353837458@nixpkgs.nixlore.dev>
+In-Reply-To: <32819@nixpkgs.nixlore.dev>
+References: <32819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33037
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32819#issuecomment-353837458
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e0387a1e6425066ea2fd838e35ffc7325bc6729.
+@nickbeljaev I could have tried reproducing this in VirtualBox, but since you already did, could you share your image (VirtualBox > File > Export Appliance)?
