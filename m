@@ -1,28 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xrvdg" <xrvdg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
-Date: Mon, 25 Dec 2017 17:31:01 +0000
-Message-ID: <33054.r85493606@nixpkgs.nixlore.dev>
-In-Reply-To: <33054@nixpkgs.nixlore.dev>
-References: <33054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hl1110 : init at 3.0.1-1
+Date: Mon, 25 Dec 2017 17:31:09 +0000
+Message-ID: <32605.rc158651519@nixpkgs.nixlore.dev>
+In-Reply-To: <32605.rc158591000@nixpkgs.nixlore.dev>
+References: <32605@nixpkgs.nixlore.dev> <32605.rc158591000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#pullrequestreview-85493606
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32605#discussion_r158651519
+X-GitHub-Login: xrvdg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8761,6 +8761,8 @@ with pkgs;
+>      inherit (perlPackages) IOStringy;
+>    };
+>  
+> +  hl1110 = callPackage_i686 ../misc/cups/drivers/hl1110 { };
 
-```
-Loading package array-0.5.0.0 ... linking ... done.
-Loading package deepseq-1.3.0.2 ... linking ... done.
-Loading package containers-0.5.5.1 ... linking ... done.
-Loading package pretty-1.1.1.1 ... linking ... done.
-Loading package template-haskell ... linking ... done.
-Linking main ...
-compilation ok
-/nix/store/hvkaw2q9apgdbnjbqv330v4lksv8frsm-ghc-7.10.3-binary
-/nix/store/41wf0hpwbga1x9flr8fyandz1b523yay-ghc-8.2.1-binary
-/nix/store/5dy9j7278h56ayx4xbx9dnimyp2a9yhd-ghc-7.8.4-binary
-```
+Just wanted to let you know that I've read your comment, but I haven't been in the position to test the change; even though it is trivial. Will get to it this week.
