@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.1.0 -> 0.3.0
-Date: Mon, 25 Dec 2017 13:20:03 +0000
-Message-ID: <33047.c353869190@nixpkgs.nixlore.dev>
-In-Reply-To: <33047@nixpkgs.nixlore.dev>
-References: <33047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nrsc5: init at 20171129
+Date: Mon, 25 Dec 2017 13:21:55 +0000
+Message-ID: <32926.merged.1514208115@nixpkgs.nixlore.dev>
+In-Reply-To: <32926@nixpkgs.nixlore.dev>
+References: <32926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33047#issuecomment-353869190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32926
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lheckemann
+Merged into master as 31637d09413c871b030c021eecf3abcee7c8b160.
