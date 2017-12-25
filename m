@@ -1,21 +1,19 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Haskell multiple outputs: bin etc lib (take three)
-Date: Mon, 25 Dec 2017 16:18:55 +0000
-Message-ID: <32629.c353878460@nixpkgs.nixlore.dev>
-In-Reply-To: <32629@nixpkgs.nixlore.dev>
-References: <32629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-gtk-greeter: add configuration options for clock format and indicators
+Date: Mon, 25 Dec 2017 16:55:36 +0000
+Message-ID: <33032.c353880112@nixpkgs.nixlore.dev>
+In-Reply-To: <33032@nixpkgs.nixlore.dev>
+References: <33032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32629#issuecomment-353878460
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33032#issuecomment-353880112
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> $ nix-build -A haskellPackages.hspec-meta
-> these derivations will be built:
->   /nix/store/6sr84x4z0ff9j0xbmm9mfxc43fkx25j4-hspec-meta-2.4.4.drv
-> [snip]
-> checking for references to /tmp/nix-build-hspec-meta-2.4.4.drv-0 in /nix/store/iji5cysb6cfwzddwh5maz5r31dwak172-hspec-meta-2.4.4-lib...
-> cycle detected in the references of '/nix/store/ih60kbmw7wdr7ph9hg77ygn2vn1h017g-hspec-meta-2.4.4' from '/nix/store/iji5cysb6cfwzddwh5maz5r31dwak172-hspec-meta-2.4.4-lib'
->
+Having found no explanation in upstream for the change, I don't know whether to recommend following the upstream defaults, or diverging in order to maintain a consistent NixOS experience.
+
+This pull request takes the former approach, and I think that's fine. The only thing missing is adding  instructions to the release notes `nixos/doc/manual/release-notes/rl-1803.xml`. The example shown in the NixOS module config `["~host" "~spacer" "~clock" "~spacer" "~session" "~language" "~a11y" "~power" ];` restores the indicators perfectly :)
+
+I tested this change in a VM using the indicators shown above and it worked. To be more specific, I tested the *shutdown* and *restart* functionality only, since *hibernate* is not available in my scenario and I don't know what to expect from *suspend*.
