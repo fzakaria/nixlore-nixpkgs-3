@@ -1,41 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] fixup! pythonPackages.milksnake: init at 0.1.1
-Date: Mon, 25 Dec 2017 14:23:01 +0000
-Message-ID: <33052.patch.68bffe9ceaae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] fixup! vdirsyncer: 0.16.3 -> 0.17.0a1
+Date: Mon, 25 Dec 2017 14:23:02 +0000
+Message-ID: <33052.patch.11ed20c81a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <33052@nixpkgs.nixlore.dev>
 References: <33052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33052/commits/68bffe9ceaae155165a76261ad39139eced1847f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33052/commits/11ed20c81a1c44eefb5c2878f92c1365e44009b7
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/milksnake/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/vdirsyncer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/milksnake/default.nix b/pkgs/development/python-modules/milksnake/default.nix
-index e210f256c083..d3290bfba180 100644
---- a/pkgs/development/python-modules/milksnake/default.nix
-+++ b/pkgs/development/python-modules/milksnake/default.nix
-@@ -1,16 +1,15 @@
--{ lib, python3Packages, buildPythonPackage, fetchurl }:
-+{ lib, buildPythonPackage, fetchurl, cffi }:
+diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
+index 39ee0bd5b8a9..d1a3a8beb37f 100644
+--- a/pkgs/tools/misc/vdirsyncer/default.nix
++++ b/pkgs/tools/misc/vdirsyncer/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, python3Packages, glibcLocales, pkgs }:
++{ stdenv, fetchurl, python3Packages, glibcLocales, pkgs, rust, cargo }:
  
- buildPythonPackage rec {
-   pname = "milksnake";
-   version = "0.1.1";
--  name = "${pname}-${version}";
+ # Packaging documentation at:
+ # https://github.com/untitaker/vdirsyncer/blob/master/docs/packaging.rst
+@@ -22,8 +22,8 @@ pythonPackages.buildPythonApplication rec {
+     atomicwrites
+     milksnake
  
-   src = fetchurl {
-     url = "https://pypi.python.org/packages/04/12/358c2c7a27f06a71d69e44a4b7f62411524c25e6c7284b5a0f757a9ba068/milksnake-0.1.1.zip";
-     sha256 = "12bdyc2kjqpiq8wrbsk7ymcq2xdakri3bsvaqgsyzj33wyzbcwzy";
-   };
- 
--  buildInputs = with python3Packages; [
-+  propagatedBuildInputs = [
-    cffi
+-    pkgs.cargo
+-    pkgs.rustc
++    cargo
++    rustc
    ];
  
+   buildInputs = with pythonPackages; [hypothesis pytest pytest-localserver pytest-subtesthack setuptools_scm ] ++ [ glibcLocales ];
