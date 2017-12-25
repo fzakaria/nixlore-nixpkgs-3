@@ -1,31 +1,41 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: 2.7.0 -> 2.7.1
-Date: Mon, 25 Dec 2017 20:53:28 +0000
-Message-ID: <33058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: 2.7.0 -> 2.7.1
+Date: Mon, 25 Dec 2017 20:53:29 +0000
+Message-ID: <33058.patch.2dca67864dc6@nixpkgs.nixlore.dev>
+In-Reply-To: <33058@nixpkgs.nixlore.dev>
+References: <33058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33058/commits/2dca67864dc6b0684680f1e012d681476a217002
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes macOS paste bracketing issue with iTerm
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes paste bracketing issue with iTerm (macOS)
 ---
+ pkgs/shells/fish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33058
-base-commit: 26d1f2eba8f46528a833c9ca9ad33bbd462c0dc1
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index ec99f2bbf8de..490832d31d8b 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -88,7 +88,7 @@ let
+ 
+   fish = stdenv.mkDerivation rec {
+     name = "fish-${version}";
+-    version = "2.7.0";
++    version = "2.7.1";
+ 
+     etcConfigAppendix = builtins.toFile "etc-config.appendix.fish" etcConfigAppendixText;
+ 
+@@ -96,7 +96,7 @@ let
+       # There are differences between the release tarball and the tarball github packages from the tag
+       # Hence we cannot use fetchFromGithub
+       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${name}.tar.gz";
+-      sha256 = "1jvvm27hp46w0cia14lfz6161dkz8b935j1m7j38i7rgx75bfxis";
++      sha256 = "0nhc3yc5lnnan7zmxqqxm07rdpwjww5ijy45ll2njdc6fnfb2az4";
+     };
+ 
+     buildInputs = [ ncurses libiconv pcre2 ];
