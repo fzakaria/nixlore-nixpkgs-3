@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
-Date: Mon, 25 Dec 2017 22:57:04 +0000
-Message-ID: <33054.r85497518@nixpkgs.nixlore.dev>
+Date: Mon, 25 Dec 2017 22:59:15 +0000
+Message-ID: <33054.r85497532@nixpkgs.nixlore.dev>
 In-Reply-To: <33054@nixpkgs.nixlore.dev>
 References: <33054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#pullrequestreview-85497518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#pullrequestreview-85497532
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Failure for system: x86_64-darwin
 
 ```
-Package ‘ghc-7.10.3-binary’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/compilers/ghc/7.10.3-binary.nix:21 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+/nix/store/gwib0z9njhrqwb3v9fk8vic2z2xywnvz-ghc-7.8.4-binary/lib/ghc-7.8.4/haskell2010-1.1.2.0
+"/nix/store/gwib0z9njhrqwb3v9fk8vic2z2xywnvz-ghc-7.8.4-binary/lib/ghc-7.8.4/bin/ghc-pkg" --force --global-package-db "/nix/store/gwib0z9njhrqwb3v9fk8vic2z2xywnvz-ghc-7.8.4-binary/lib/ghc-7.8.4/package.conf.d" update rts/dist/package.conf.install
+dyld: Library not loaded: @executable_path/libiconv.dylib
+  Referenced from: /nix/store/gwib0z9njhrqwb3v9fk8vic2z2xywnvz-ghc-7.8.4-binary/lib/ghc-7.8.4/bin/ghc-pkg
+  Reason: no suitable image found.  Did find:
+	/usr/lib/libiconv.dylib: file system sandbox blocked stat()
+make[1]: *** [ghc.mk:908: install_packages] Abort trap: 6
+make: *** [Makefile:24: install] Error 2
+builder for '/nix/store/2jrd83idfq2ydkfkcpgdi5785d1czr4d-ghc-7.8.4-binary.drv' failed with exit code 2
+error: build of '/nix/store/2jrd83idfq2ydkfkcpgdi5785d1czr4d-ghc-7.8.4-binary.drv', '/nix/store/3s5s5bapwic00qjm9z373bvv42b9rgwz-ghc-8.2.1-binary.drv' failed
 ```
