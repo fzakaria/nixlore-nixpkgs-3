@@ -1,26 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: enable tp_smapi for old ThinkPads
-Date: Mon, 25 Dec 2017 17:54:48 +0000
-Message-ID: <33026.c353882668@nixpkgs.nixlore.dev>
-In-Reply-To: <33026@nixpkgs.nixlore.dev>
-References: <33026@nixpkgs.nixlore.dev>
+Subject: Re: package: update vdirsyncer to account for the new rust dependancy
+Date: Mon, 25 Dec 2017 17:56:14 +0000
+Message-ID: <33050.c353882733@nixpkgs.nixlore.dev>
+In-Reply-To: <33050@nixpkgs.nixlore.dev>
+References: <33050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33026#issuecomment-353882668
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33050#issuecomment-353882733
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I meant in general, not in the specific case, for example in #33033 I can't think of a reliable way to detect if the system is a laptop or not.
-
-```
-cat /sys/devices/virtual/dmi/id/chassis_type 
-```
-
-List of chassis type IDs: 
-https://github.com/jhcloos/flashrom/blob/5ccc913c9d445b4c9e5611b2fa54bb73ea7c9676/dmi.c#L79
-
-> Without going too off-topic, I have a X200 with libreboot on it, so tp_smapi does not work. Is there a way to detect this condition?
-
-I envy you. Could you show me your `dmesg`?
+It's super hacky but at least this manages to build - https://github.com/NixOS/nixpkgs/compare/master...pbogdan:pr_33052?expand=1 (based on the referenced PR).
+I don't actually use the package myself so not quite sure how to test it doesn't fail at runtime. Also the current version of rustc from nixpkgs seems to panic a fair amount when building so the build may need to be restarted a few times before it succeeds :-(.
+@teto perhaps at the very least that would let you test if the new version fixes your issue? (assuming it doesn't fail at runtime because of my hacks).
