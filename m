@@ -1,41 +1,60 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] mate: let caja find extensions and gsettings schemas
-Date: Mon, 25 Dec 2017 01:17:18 +0000
-Message-ID: <33039.patch.ec718ac5aad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] mate: remove cajaWithExtensions
+Date: Mon, 25 Dec 2017 01:17:19 +0000
+Message-ID: <33039.patch.7ecd3cf344c9@nixpkgs.nixlore.dev>
 In-Reply-To: <33039@nixpkgs.nixlore.dev>
 References: <33039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/ec718ac5aad28b7545d9b7f11d6a23914cde1001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/7ecd3cf344c9aebd1efb3ee10a418ca5924f572f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/mate.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/desktops/mate/caja/cajaWithExtensions.nix | 11 -----------
+ pkgs/desktops/mate/default.nix                 |  5 +----
+ 2 files changed, 1 insertion(+), 15 deletions(-)
+ delete mode 100644 pkgs/desktops/mate/caja/cajaWithExtensions.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-index d8f8c2258e4f..e70bd51bdcfe 100644
---- a/nixos/modules/services/x11/desktop-managers/mate.nix
-+++ b/nixos/modules/services/x11/desktop-managers/mate.nix
-@@ -67,6 +67,18 @@ in
-         # Find the mouse
-         export XCURSOR_PATH=~/.icons:${config.system.path}/share/icons
+diff --git a/pkgs/desktops/mate/caja/cajaWithExtensions.nix b/pkgs/desktops/mate/caja/cajaWithExtensions.nix
+deleted file mode 100644
+index cb315d7f09a2..000000000000
+--- a/pkgs/desktops/mate/caja/cajaWithExtensions.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{ buildEnv, makeWrapper, caja, extensions ? [] }:
+-
+-buildEnv {
+-  name = "cajaWithExtensions-${caja.version}";
+-  meta = caja.meta // { description = "File manager (including extensions) for the MATE desktop"; };
+-  paths = [ caja ] ++ extensions;
+-  buildInputs = [ makeWrapper ];
+-  postBuild = ''
+-    wrapProgram "$out/bin/caja" --set CAJA_EXTENSION_DIRS "$out/lib/caja/extensions-2.0"
+-  '';
+-}
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+index e0763725899d..0c495fd190e5 100644
+--- a/pkgs/desktops/mate/default.nix
++++ b/pkgs/desktops/mate/default.nix
+@@ -9,9 +9,6 @@ let
+     caja = callPackage ./caja { };
+     caja-dropbox = callPackage ./caja-dropbox { };
+     caja-extensions = callPackage ./caja-extensions { };
+-    cajaWithExtensions = callPackage ./caja/cajaWithExtensions.nix {
+-      extensions = [ caja-extensions ];
+-    };
+     engrampa = callPackage ./engrampa { };
+     eom = callPackage ./eom { };
+     libmatekbd = callPackage ./libmatekbd { };
+@@ -69,7 +66,7 @@ let
  
-+        # Let caja find extensions
-+        export CAJA_EXTENSION_DIRS=$CAJA_EXTENSION_DIRS''${CAJA_EXTENSION_DIRS:+:}${config.system.path}/lib/caja/extensions-2.0
-+
-+        # Let caja extensions find gsettings schemas
-+        ${concatMapStrings (p: ''
-+          if [ -d "${p}/lib/caja/extensions-2.0" ]; then
-+            ${addToXDGDirs p}
-+          fi
-+          '')
-+          config.environment.systemPackages
-+        }
-+
-         # Let mate-panel find applets
-         export MATE_PANEL_APPLETS_DIR=$MATE_PANEL_APPLETS_DIR''${MATE_PANEL_APPLETS_DIR:+:}${config.system.path}/share/mate-panel/applets
-         export MATE_PANEL_EXTRA_MODULES=$MATE_PANEL_EXTRA_MODULES''${MATE_PANEL_EXTRA_MODULES:+:}${config.system.path}/lib/mate-panel/applets
+     extraPackages = [
+       atril
+-      cajaWithExtensions
++      caja-extensions
+       engrampa
+       eom
+       mate-applets
