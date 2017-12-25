@@ -1,31 +1,27 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos: doc: implement related packages in the manual"
-Date: Mon, 25 Dec 2017 00:58:10 +0000
-Message-ID: <33006.c353810845@nixpkgs.nixlore.dev>
-In-Reply-To: <33006@nixpkgs.nixlore.dev>
-References: <33006@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/27] mate-desktop: some fixes, improvements, and new packages
+Date: Mon, 25 Dec 2017 01:16:55 +0000
+Message-ID: <33039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33006#issuecomment-353810845
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why can't `stdenv` just allow access to `.name` and `.meta` even on
-> unsupported systems? 
+###### Things done
 
-I think I accidentally made that happen. Please see my
-nixos/related-packages-v3 branch. It's not ideal, but it works. Btw, I
-can guess why it works, but I'm not really sure (I just read the related
-code and thought "hm... what if I hack `addPassthru` a little bit" and,
-surprise, it worked).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Now the manual builds as expected, but those three patches have a
-side-effect of allowing access not only to `.name` and `.meta`
-attributes but to any non-output attribute of a derivation without
-checking the meta. I think this should've been the semantics from the
-start but maybe some tests somewhere depend on the previous way of doing
-things.
-
-In short, please play with it too.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33039
+base-commit: 33a4de2941d49269229267c13eec02551b4437b6
