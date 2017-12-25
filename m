@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easyrpg-player: init at 0.5.3
-Date: Mon, 25 Dec 2017 20:49:01 +0000
-Message-ID: <33040.r85496219@nixpkgs.nixlore.dev>
-In-Reply-To: <33040@nixpkgs.nixlore.dev>
-References: <33040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
+Date: Mon, 25 Dec 2017 22:11:58 +0000
+Message-ID: <33054.c353893025@nixpkgs.nixlore.dev>
+In-Reply-To: <33054@nixpkgs.nixlore.dev>
+References: <33054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33040#pullrequestreview-85496219
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#issuecomment-353893025
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+@GrahamcOfBorg build haskell.compiler.ghc7103Binary haskell.compiler.ghc821Binary haskell.compiler.ghc784Binary
