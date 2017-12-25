@@ -1,40 +1,35 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: 1.38 -> 1.39
-Date: Mon, 25 Dec 2017 03:16:14 +0000
-Message-ID: <33041.patch.f6ee45efc257@nixpkgs.nixlore.dev>
-In-Reply-To: <33041@nixpkgs.nixlore.dev>
-References: <33041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin stdenv: Make stdenv.cc, not stdenv itself, bring in libcxx
+Date: Mon, 25 Dec 2017 03:18:12 +0000
+Message-ID: <33042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33041/commits/f6ee45efc257fbf5fd07090ffdd9ba266d9cf4f2
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33042
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index ad51703bd6fe..71df7a0fb1e7 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "rclone-${version}";
--  version = "1.38";
-+  version = "1.39";
- 
-   goPackagePath = "github.com/ncw/rclone";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "ncw";
-     repo = "rclone";
-     rev = "v${version}";
--    sha256 = "0f56qm4lz55anzqf6dmjfywmvqy10zi5cl69zz8lda8lmvrpjm1d";
-+    sha256 = "1x9qxhqkbyd7kd52ai9p996ppslh73xarn5w4ljaa97wwm5vwwsg";
-   };
- 
-   outputs = [ "bin" "out" "man" ];
+`stdenvNoCC` should not inject any C++ standard library, just as it doesn't inject any C standard library. `stdenv` still does, but only indirectly through `stdenv.cc`. Wrapped clangs can be simplified now that they don't need to worry about clobbering CoreFoundation when replacing the C++ standard library implementation.
+
+This generally-good cleanup should assist with debugging some C++ failures in #26805.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33042
+base-commit: 98ef3b8a93e1f7405a4113b1eb16e86d4739c1e9
