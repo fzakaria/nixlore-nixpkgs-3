@@ -1,99 +1,74 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] mate-user-share: init at 1.18.0
-Date: Mon, 25 Dec 2017 01:17:14 +0000
-Message-ID: <33039.patch.d7ef41937e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] mozo: init at 1.18.0
+Date: Mon, 25 Dec 2017 01:17:15 +0000
+Message-ID: <33039.patch.b1a4e9ca7f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <33039@nixpkgs.nixlore.dev>
 References: <33039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/d7ef41937e8f58553327f74194a25e9d9e61b92e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/b1a4e9ca7f4f0af94f5d0ba80c3bb0629d80e4e5
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix                |  2 +
- .../desktops/mate/mate-user-share/default.nix | 54 +++++++++++++++++++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-user-share/default.nix
+ pkgs/desktops/mate/default.nix      |  2 ++
+ pkgs/desktops/mate/mozo/default.nix | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/desktops/mate/mozo/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 3ece3feb55c0..0118b3fefff8 100644
+index 0118b3fefff8..8dba4804a4b5 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -41,6 +41,7 @@ let
-     mate-terminal = callPackage ./mate-terminal { };
-     mate-themes = callPackage ./mate-themes { };
+@@ -43,6 +43,7 @@ let
      mate-user-guide = callPackage ./mate-user-guide { };
-+    mate-user-share = callPackage ./mate-user-share { };
+     mate-user-share = callPackage ./mate-user-share { };
      mate-utils = callPackage ./mate-utils { };
++    mozo = callPackage ./mozo { };
      pluma = callPackage ./pluma { };
  
-@@ -81,6 +82,7 @@ let
-       mate-system-monitor
-       mate-terminal
+     basePackages = [
+@@ -84,6 +85,7 @@ let
        mate-user-guide
-+      #mate-user-share
+       #mate-user-share
        mate-utils
++      mozo
        pluma
      ];
-diff --git a/pkgs/desktops/mate/mate-user-share/default.nix b/pkgs/desktops/mate/mate-user-share/default.nix
+   
+diff --git a/pkgs/desktops/mate/mozo/default.nix b/pkgs/desktops/mate/mozo/default.nix
 new file mode 100644
-index 000000000000..afacad527782
+index 000000000000..b376736c473d
 --- /dev/null
-+++ b/pkgs/desktops/mate/mate-user-share/default.nix
-@@ -0,0 +1,54 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, itstool, gtk3, dbus_glib, libnotify, libxml2, libcanberra_gtk3, caja, mod_dnssd, apacheHttpd, hicolor_icon_theme, wrapGAppsHook }:
++++ b/pkgs/desktops/mate/mozo/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, pkgconfig, intltool, mate-menus, pythonPackages }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mate-user-share-${version}";
++  name = "mozo-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
 +  minor-ver = "0";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "0w7r7jmm12n41hcxj1pfk3f0xy69cddx7ga490x191rdpcb3ry1n";
++    sha256 = "04yn9bw64q5a5kvpmkb7rb3mlp11pmnvkbphficsgb0368fj895b";
 +  };
++  
++  pythonPath = [ mate-menus pythonPackages.pygobject3 ];
 +
-+  nativeBuildInputs = [
-+    pkgconfig
-+    intltool
-+    itstool
-+    wrapGAppsHook
-+  ];
++  nativeBuildInputs = [ pkgconfig intltool pythonPackages.wrapPython ];
 +
-+  buildInputs = [
-+    gtk3
-+    dbus_glib
-+    libnotify
-+    libcanberra_gtk3
-+    libxml2
-+    caja
-+    hicolor_icon_theme
-+    # Should mod_dnssd and apacheHttpd be runtime dependencies?
-+    # In gnome-user-share they are not.
-+    #mod_dnssd
-+    #apacheHttpd
-+  ];
++  buildInputs = [ pythonPackages.python ] ++ pythonPath;
 +
-+  preConfigure = ''
-+    sed -e 's,^LoadModule dnssd_module.\+,LoadModule dnssd_module ${mod_dnssd}/modules/mod_dnssd.so,' \
-+      -e 's,''${HTTP_MODULES_PATH},${apacheHttpd}/modules,' \
-+      -i data/dav_user_2.4.conf
-+  '';
-+
-+  configureFlags = [
-+    "--with-httpd=${apacheHttpd.out}/bin/httpd"
-+    "--with-modules-path=${apacheHttpd.dev}/modules"
-+    "--with-cajadir=$(out)/lib/caja/extensions-2.0"
-+  ];
++  preFixup = "wrapPythonPrograms";
 +
 +  meta = with stdenv.lib; {
-+    description = "User level public file sharing for the MATE desktop";
-+    homepage = https://github.com/mate-desktop/mate-user-share;
-+    license = with licenses; [ gpl2Plus ];
++    description = "MATE Desktop menu editor";
++    homepage = https://github.com/mate-desktop/mozo;
++    license = with licenses; [ lgpl2Plus ];
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
 +  };
