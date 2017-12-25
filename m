@@ -1,28 +1,31 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] General ruby improvements for vagrant from source
-Date: Mon, 25 Dec 2017 00:48:09 +0000
-Message-ID: <33014.c353810353@nixpkgs.nixlore.dev>
-In-Reply-To: <33014@nixpkgs.nixlore.dev>
-References: <33014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos: doc: implement related packages in the manual"
+Date: Mon, 25 Dec 2017 00:58:10 +0000
+Message-ID: <33006.c353810845@nixpkgs.nixlore.dev>
+In-Reply-To: <33006@nixpkgs.nixlore.dev>
+References: <33006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33014#issuecomment-353810353
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33006#issuecomment-353810845
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting a bunch of merge conflicts with nox-review, mind rebasing? Otherwise it looks good.
+> Why can't `stdenv` just allow access to `.name` and `.meta` even on
+> unsupported systems? 
 
-```
-Auto-merging pkgs/development/node-packages/node-packages-v8.nix
-CONFLICT (add/add): Merge conflict in pkgs/development/node-packages/node-packages-v8.nix
-Auto-merging pkgs/development/node-packages/node-packages-v8.json
-CONFLICT (add/add): Merge conflict in pkgs/development/node-packages/node-packages-v8.json
-Auto-merging pkgs/development/node-packages/node-packages-v6.nix
-CONFLICT (content): Merge conflict in pkgs/development/node-packages/node-packages-v6.nix
-Auto-merging pkgs/development/node-packages/node-packages-v4.nix
-CONFLICT (content): Merge conflict in pkgs/development/node-packages/node-packages-v4.nix
-Auto-merging pkgs/development/node-packages/default-v8.nix
-CONFLICT (add/add): Merge conflict in pkgs/development/node-packages/default-v8.nix
-```
+I think I accidentally made that happen. Please see my
+nixos/related-packages-v3 branch. It's not ideal, but it works. Btw, I
+can guess why it works, but I'm not really sure (I just read the related
+code and thought "hm... what if I hack `addPassthru` a little bit" and,
+surprise, it worked).
+
+Now the manual builds as expected, but those three patches have a
+side-effect of allowing access not only to `.name` and `.meta`
+attributes but to any non-output attribute of a derivation without
+checking the meta. I think this should've been the semantics from the
+start but maybe some tests somewhere depend on the previous way of doing
+things.
+
+In short, please play with it too.
