@@ -1,27 +1,50 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/27] mate-desktop: some fixes, improvements, and new packages
-Date: Mon, 25 Dec 2017 01:16:55 +0000
-Message-ID: <33039@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/27] mate-session-manager: add debug option to mate service
+Date: Mon, 25 Dec 2017 01:16:56 +0000
+Message-ID: <33039.patch.53c8358632fe@nixpkgs.nixlore.dev>
+In-Reply-To: <33039@nixpkgs.nixlore.dev>
+References: <33039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/53c8358632fe75dde1f5f527178769e246e57040
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/33039
-base-commit: 33a4de2941d49269229267c13eec02551b4437b6
+ .../modules/services/x11/desktop-managers/mate.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index ab8a0a48b483..401200624b91 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -20,10 +20,14 @@ in
+ {
+   options = {
+ 
+-    services.xserver.desktopManager.mate.enable = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = "Enable the MATE desktop environment";
++    services.xserver.desktopManager.mate = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Enable the MATE desktop environment";
++      };
++
++      debug = mkEnableOption "mate-session debug messages";
+     };
+ 
+     environment.mate.excludePackages = mkOption {
+@@ -55,7 +59,7 @@ in
+         # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
+         ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
+ 
+-        ${pkgs.mate.mate-session-manager}/bin/mate-session &
++        ${pkgs.mate.mate-session-manager}/bin/mate-session ${optionalString cfg.debug "--debug"} &
+         waitPID=$!
+       '';
+     };
