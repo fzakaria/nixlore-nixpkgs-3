@@ -1,21 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin stdenv: Make stdenv.cc, not stdenv itself, bring in libcxx
-Date: Mon, 25 Dec 2017 05:35:12 +0000
-Message-ID: <33042.r85460882@nixpkgs.nixlore.dev>
-In-Reply-To: <33042@nixpkgs.nixlore.dev>
-References: <33042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Mon, 25 Dec 2017 06:09:26 +0000
+Message-ID: <32866.c353834967@nixpkgs.nixlore.dev>
+In-Reply-To: <32866@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33042#pullrequestreview-85460882
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-353834967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I have not tested, but the changes look good.
-
-The title seems misleading, as stdenv still brings libcxx, but stdenvNoCC no longer does.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+I cleaned it up a little, making the optional packages required, adding `brltty` and `liblouis`. Hopefully, this is ready to be squashed and merged.
