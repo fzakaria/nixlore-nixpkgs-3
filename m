@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: explicitly disable lmdb
-Date: Mon, 25 Dec 2017 13:14:14 +0000
-Message-ID: <32951.c353868846@nixpkgs.nixlore.dev>
-In-Reply-To: <32951@nixpkgs.nixlore.dev>
-References: <32951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-app-engine-go-sdk: 1.9.55 -> 1.9.61
+Date: Mon, 25 Dec 2017 13:15:50 +0000
+Message-ID: <32963.merged.1514207750@nixpkgs.nixlore.dev>
+In-Reply-To: <32963@nixpkgs.nixlore.dev>
+References: <32963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32951#issuecomment-353868846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32963
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to be expected with unsandboxed builds, of course, but seeing as the expression already disables lots of stuff explicitly I suppose it makes sense to do so for lmbd as well. Thank you.
+Merged into master as 53f17ff6e9cc1d558f3b4209b9d0a8d02a701480.
