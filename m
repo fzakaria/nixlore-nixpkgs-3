@@ -1,38 +1,33 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "yesbox" <yesbox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oil: 0.1.0 -> 0.3.0
-Date: Mon, 25 Dec 2017 12:44:59 +0000
-Message-ID: <33047.patch.f1be2aea3501@nixpkgs.nixlore.dev>
-In-Reply-To: <33047@nixpkgs.nixlore.dev>
-References: <33047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: 1.38 -> 1.39
+Date: Mon, 25 Dec 2017 13:01:30 +0000
+Message-ID: <33048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33047/commits/f1be2aea3501f7c0bcdbe3a72ebd7873111a4c5f
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33048
+X-GitHub-Login: yesbox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Updates rclone to 1.39.
+https://rclone.org/changelog/
 
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index ec7dbbbf5ffc..ab475a63499c 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, lib, fetchurl, coreutils }:
- let
--  version = "0.1.0";
-+  version = "0.3.0";
- in
- stdenv.mkDerivation {
-   name = "oil-${version}";
- 
-   src = fetchurl {
-     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
--    sha256 = "0cf7jwwgvcq7q6zq8g5pi464hnn83b2km0nv6711qgqbxmsw85nx";
-+    sha256 = "0j4fyn6xjaf29xqyzm09ahazmq9v1hkxv4kps7n3lzdfr32a4kk9";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33048
+base-commit: 0e762cdc0e6ad200239b003ed38f26de1de35b5d
