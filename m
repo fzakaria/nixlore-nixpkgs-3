@@ -1,31 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] way-cooler: 0.6.2 -> 0.7.0
-Date: Mon, 25 Dec 2017 09:41:14 +0000
-Message-ID: <33044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lua5_3: add one more library name convention
+Date: Mon, 25 Dec 2017 09:41:15 +0000
+Message-ID: <33044.patch.6d37be44da26@nixpkgs.nixlore.dev>
+In-Reply-To: <33044@nixpkgs.nixlore.dev>
+References: <33044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33044/commits/6d37be44da26f9f0c1effeae690d85cdb5e16ee6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/lua-5/5.3.nix          | 2 +-
+ pkgs/development/interpreters/lua-5/lua-5.3-dso.make | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33044
-base-commit: 92cdd7d3ae556575f6bde88d0daa27cc8eb04971
+diff --git a/pkgs/development/interpreters/lua-5/5.3.nix b/pkgs/development/interpreters/lua-5/5.3.nix
+index a512a2513134..1c6063b80aca 100644
+--- a/pkgs/development/interpreters/lua-5/5.3.nix
++++ b/pkgs/development/interpreters/lua-5/5.3.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.${version}.dylib" INSTALL_DATA='cp -d' )
+   '' else ''
+     makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=linux CFLAGS="-DLUA_USE_LINUX -O2 -fPIC${if compat then " -DLUA_COMPAT_ALL" else ""}" LDFLAGS="-fPIC" V=${luaversion} R=${version})
+-    installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.a liblua.so liblua.so.${luaversion} liblua.so.${version}" INSTALL_DATA='cp -d' )
++    installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.a liblua.so liblua.so.${luaversion} liblua.so.${version} liblua${luaversion}.so" INSTALL_DATA='cp -d' )
+     cat ${./lua-5.3-dso.make} >> src/Makefile
+     sed -e 's/ALL_T *= */& $(LUA_SO)/' -i src/Makefile
+   '';
+diff --git a/pkgs/development/interpreters/lua-5/lua-5.3-dso.make b/pkgs/development/interpreters/lua-5/lua-5.3-dso.make
+index c70dbc4f9cc2..6fb03c26fd82 100644
+--- a/pkgs/development/interpreters/lua-5/lua-5.3-dso.make
++++ b/pkgs/development/interpreters/lua-5/lua-5.3-dso.make
+@@ -5,4 +5,4 @@ $(LUA_SO): $(CORE_O) $(LIB_O)
+ 	$(CC) -shared -ldl -Wl,-soname,$(LUA_SO).$(V) -o $@.$(R) $? -lm $(MYLDFLAGS)
+ 	ln -sf $(LUA_SO).$(R) $(LUA_SO).$(V)
+ 	ln -sf $(LUA_SO).$(R) $(LUA_SO)
+-
++	ln -sf $(LUA_SO).$(R) liblua$(V).so
