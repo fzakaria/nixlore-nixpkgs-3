@@ -1,19 +1,18 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm-gtk-greeter: add configuration options for clock format and indicators
-Date: Mon, 25 Dec 2017 16:55:36 +0000
-Message-ID: <33032.c353880112@nixpkgs.nixlore.dev>
-In-Reply-To: <33032@nixpkgs.nixlore.dev>
-References: <33032@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: enable tp_smapi for old ThinkPads
+Date: Mon, 25 Dec 2017 17:13:46 +0000
+Message-ID: <33026.c353880914@nixpkgs.nixlore.dev>
+In-Reply-To: <33026@nixpkgs.nixlore.dev>
+References: <33026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33032#issuecomment-353880112
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33026#issuecomment-353880914
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having found no explanation in upstream for the change, I don't know whether to recommend following the upstream defaults, or diverging in order to maintain a consistent NixOS experience.
+I meant in general, not in the specific case, for example in #33033 I can't think of a reliable way to detect if the system is a laptop or not.
+I agree that the place to generate a configuration according to the underlying system is `nixos-generate-config`, now that I read the source I recognize that it already does hardware recognition. Maybe it's worth looking into a way to integrate it with the knowledge inside `nixos-hardware`.
 
-This pull request takes the former approach, and I think that's fine. The only thing missing is adding  instructions to the release notes `nixos/doc/manual/release-notes/rl-1803.xml`. The example shown in the NixOS module config `["~host" "~spacer" "~clock" "~spacer" "~session" "~language" "~a11y" "~power" ];` restores the indicators perfectly :)
-
-I tested this change in a VM using the indicators shown above and it worked. To be more specific, I tested the *shutdown* and *restart* functionality only, since *hibernate* is not available in my scenario and I don't know what to expect from *suspend*.
+Without going too off-topic, I have a X200 with libreboot on it, so tp_smapi does not work. Is there a way to detect this condition?
