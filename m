@@ -1,15 +1,15 @@
-From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MPV or GnomeMPV not play video files
-Date: Sun, 24 Dec 2017 19:21:58 +0000
-Message-ID: <32272.c353799640@nixpkgs.nixlore.dev>
-In-Reply-To: <32272@nixpkgs.nixlore.dev>
-References: <32272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swagger-codegen: Init at 2.2.1
+Date: Mon, 25 Dec 2017 13:31:51 +0000
+Message-ID: <32325.merged.1514208711@nixpkgs.nixlore.dev>
+In-Reply-To: <32325@nixpkgs.nixlore.dev>
+References: <32325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32272#issuecomment-353799640
-X-GitHub-Login: TerkiKerel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32325
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hedning thank you for your interest. i will not try to edit the system files ... I am not expert user. Nix is independed and portable. I will wait for solution.
+Merged into master as 68eb89313e16e4819e37af1f22578a55f4fd9c78.
