@@ -1,34 +1,64 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: 4.14.8 -> 4.14.9
-Date: Mon, 25 Dec 2017 13:53:29 +0000
-Message-ID: <33049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: 4.14.8 -> 4.14.9
+Date: Mon, 25 Dec 2017 13:53:30 +0000
+Message-ID: <33049.patch.63e3eae02f73@nixpkgs.nixlore.dev>
+In-Reply-To: <33049@nixpkgs.nixlore.dev>
+References: <33049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33049/commits/63e3eae02f7342c8fc62bc458dae3bea95815f7d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Besides fixes for the recent BPF issues there is also a patch included
 that fixes booting on aarch64 (e.g. RPi3) ;-)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix    | 4 ++--
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33049
-base-commit: b03ac7d22b65f4719c8efbdf3400b5c2a927aa79
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index ffb0974e0522..c854f880ab94 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ import ./generic.nix (args // rec {
+-  version = "4.14.8";
++  version = "4.14.9";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
+@@ -13,6 +13,6 @@ import ./generic.nix (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0cwk9liv79hw5l34xvwnf05spx1jvv8q8w9lfbw4lw8xldxwbg3f";
++    sha256 = "1vqllh36wss4dsdvb12zchy6hjaniyxcla5cg8962xrkim2bpk6g";
+   };
+ } // (args.argsOverride or {}))
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 9124559ef7a0..355fbde62680 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -234,7 +234,7 @@ let
+     };
+ in
+ 
+-assert stdenv.lib.versionAtLeast version "4.15" -> libelf != null;
++assert stdenv.lib.versionAtLeast version "4.14" -> libelf != null;
+ assert stdenv.lib.versionAtLeast version "4.15" -> utillinux != null;
+ stdenv.mkDerivation ((drvAttrs config stdenv.platform (kernelPatches ++ nativeKernelPatches) configfile) // {
+   name = "linux-${version}";
+@@ -243,7 +243,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.platform (kernelPatches ++ nativeKe
+ 
+   nativeBuildInputs = [ perl bc nettools openssl gmp libmpc mpfr ]
+       ++ optional (stdenv.platform.kernelTarget == "uImage") ubootTools
+-      ++ optional (stdenv.lib.versionAtLeast version "4.15") libelf
++      ++ optional (stdenv.lib.versionAtLeast version "4.14") libelf
+       ++ optional (stdenv.lib.versionAtLeast version "4.15") utillinux
+       ;
+ 
