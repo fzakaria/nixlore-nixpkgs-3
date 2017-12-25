@@ -1,54 +1,29 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to override some arguments in qemu package.
-Date: Mon, 25 Dec 2017 17:56:05 +0000
-Message-ID: <33056@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
+Date: Mon, 25 Dec 2017 18:33:26 +0000
+Message-ID: <33057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33056
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```Nix
-nixpkgs.config.packageOverrides = pkgs: {
-  qemu_kvm = pkgs.qemu_kvm.override {
-    sdlSupport = false;
-    pulseSupport = false;
-    vncSupport = false;
-    spiceSupport = false;
-    xenSupport = false;
-    usbredirSupport = false;
-  };
-};
+###### Motivation for this change
+I want to have #32424 reverted by #33006 because of the bug uncovered in the discussion of #33006.
+This patchset seems to fix the problem.
 
-virtualisation.libvirtd = {
-  enable = true;
-  enableKVM = true;
-};
-```
+/cc @vcunat @grahamc
 
-It doesn't work...
+###### Things done
 
-But this working (only qemu_kvm package, without virtualisation.libvirtd):
-
-```Nix
-environment.systemPackages = with pkgs; [
-  (
-    qemu_kvm.override {
-      sdlSupport = false;
-      pulseSupport = false;
-      vncSupport = false;
-      spiceSupport = false;
-      xenSupport = false;
-      usbredirSupport = false;
-    }
-  )
-];
-```
-
-Why?
+- [X] Both pass and fail checks evaluate fine.
+- [X] No hashes change.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33056
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33057
+base-commit: a904ffa756aad646d9ce49eaef28471098fd7d4f
