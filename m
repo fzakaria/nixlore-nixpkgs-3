@@ -1,12 +1,12 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/27] mate-indicator-applet: init at 1.18.1
-Date: Mon, 25 Dec 2017 01:17:09 +0000
-Message-ID: <33039.patch.0e1d65914314@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/27] mate-sensors-applet: init at 1.18.3
+Date: Mon, 25 Dec 2017 01:17:10 +0000
+Message-ID: <33039.patch.7752e3640f4a@nixpkgs.nixlore.dev>
 In-Reply-To: <33039@nixpkgs.nixlore.dev>
 References: <33039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/0e1d659143147639e5c995f71f83fe6f8305f1e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039/commits/7752e3640f4a87d643c9d0c4a93f2df6e79eb0e1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,78 +14,74 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/mate/default.nix                |  2 +
- .../mate/mate-indicator-applet/default.nix    | 45 +++++++++++++++++++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-indicator-applet/default.nix
+ .../mate/mate-sensors-applet/default.nix      | 41 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/desktops/mate/mate-sensors-applet/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 99109689738a..377e3284013b 100644
+index 377e3284013b..3ece3feb55c0 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -25,6 +25,7 @@ let
-     mate-desktop = callPackage ./mate-desktop { };
-     mate-icon-theme = callPackage ./mate-icon-theme { };
-     mate-icon-theme-faenza = callPackage ./mate-icon-theme-faenza { };
-+    mate-indicator-applet = callPackage ./mate-indicator-applet { };
-     mate-media = callPackage ./mate-media { };
-     mate-menus = callPackage ./mate-menus { };
-     mate-netbook = callPackage ./mate-netbook { };
-@@ -70,6 +71,7 @@ let
-       mate-backgrounds
-       mate-calc
-       mate-icon-theme-faenza
-+      mate-indicator-applet
-       mate-media
+@@ -33,6 +33,7 @@ let
+     mate-panel = callPackage ./mate-panel { };
+     mate-polkit = callPackage ./mate-polkit { };
+     mate-power-manager = callPackage ./mate-power-manager { };
++    mate-sensors-applet = callPackage ./mate-sensors-applet { };
+     mate-session-manager = callPackage ./mate-session-manager { };
+     mate-settings-daemon = callPackage ./mate-settings-daemon { };
+     mate-screensaver = callPackage ./mate-screensaver { };
+@@ -76,6 +77,7 @@ let
        mate-netbook
        mate-power-manager
-diff --git a/pkgs/desktops/mate/mate-indicator-applet/default.nix b/pkgs/desktops/mate/mate-indicator-applet/default.nix
+       mate-screensaver
++      mate-sensors-applet
+       mate-system-monitor
+       mate-terminal
+       mate-user-guide
+diff --git a/pkgs/desktops/mate/mate-sensors-applet/default.nix b/pkgs/desktops/mate/mate-sensors-applet/default.nix
 new file mode 100644
-index 000000000000..7d863a929e7a
+index 000000000000..ed98ffaa645b
 --- /dev/null
-+++ b/pkgs/desktops/mate/mate-indicator-applet/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk3, libindicator-gtk3, mate-panel, hicolor_icon_theme, wrapGAppsHook }:
++++ b/pkgs/desktops/mate/mate-sensors-applet/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, gtk3, libxml2, libxslt, libatasmart, libnotify, dbus_glib, lm_sensors, mate-panel, hicolor_icon_theme, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mate-indicator-applet-${version}";
++  name = "mate-sensors-applet-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "1";
++  minor-ver = "3";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "1h77f1gbz1a8l9xyq5fk75bs58mcwx6pbk6db33v0v1mwq6cidiv";
++    sha256 = "1nm68rhp73kgvs7wwsgs5zbvq3lzaanl5s5nnn28saiknjbz1mcx";
 +  };
 +
 +  nativeBuildInputs = [
 +    pkgconfig
 +    intltool
++    itstool
 +    wrapGAppsHook
 +  ];
 +
++  # maybe add nvidia-settings later on
 +  buildInputs = [
 +    gtk3
-+    libindicator-gtk3
++    libxml2
++    libxslt
++    libatasmart
++    libnotify
++    dbus_glib
++    lm_sensors
 +    mate-panel
 +    hicolor_icon_theme
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/mate-desktop/mate-indicator-applet;
-+    description = "MATE panel indicator applet";
-+    longDescription = ''
-+      A small applet to display information from various applications
-+      consistently in the panel.
-+       
-+      The indicator applet exposes Ayatana Indicators in the MATE Panel.
-+      Ayatana Indicators are an initiative by Canonical to provide crisp and
-+      clean system and application status indication. They take the form of
-+      an icon and associated menu, displayed (usually) in the desktop panel.
-+      Existing indicators include the Message Menu, Battery Menu and Sound
-+      menu.
-+    '';
-+    license = with licenses; [ gpl3Plus lgpl2Plus ];
-+    platforms = platforms.unix;
++    homepage = https://github.com/mate-desktop/mate-sensors-applet;
++    description = "MATE panel applet for hardware sensors";
++    license = with licenses; [ gpl2Plus ];
++    platforms = platforms.linux;
 +    maintainers = [ maintainers.romildo ];
 +  };
 +}
