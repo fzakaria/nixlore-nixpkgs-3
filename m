@@ -1,21 +1,19 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pkgs.nixos function
-Date: Tue, 26 Dec 2017 09:33:23 +0000
-Message-ID: <32422.r85531158@nixpkgs.nixlore.dev>
-In-Reply-To: <32422@nixpkgs.nixlore.dev>
-References: <32422@nixpkgs.nixlore.dev>
+Subject: Re: nixos/doc/manual: incompatibilities are not reflected
+Date: Tue, 26 Dec 2017 09:49:25 +0000
+Message-ID: <32156.c353947655@nixpkgs.nixlore.dev>
+In-Reply-To: <32156@nixpkgs.nixlore.dev>
+References: <32156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32422#pullrequestreview-85531158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32156#issuecomment-353947655
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry for the late answer, I think creating one per issue is the best way to keep it updated, as these are likely contributed by different persons with different reviewers.
 
-This patch looks good, with the comment addressed.
+Feel free to do as you prefer, one per PR should be the best for reviewers. One big PR should imply that you will need multiple reviewers to double check all your commits, and might take more time to get everything merged without additional round-trips.
 
-I also think that this at least deserved to figure in the release notes with an example, as this might help a lot of users to add NixOS configurations to Hydra.
-
-Reviewed-by: nbp <nbp@users.noreply.github.com>
+@globin Maybe this could be added to the release management check-list? i.e. to ping each person who added such backward incompatibility notice to double check examples in the documentation to ensure that all examples are still working as expected.
