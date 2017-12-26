@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: Avoid patchShebangs in the darwin build
-Date: Tue, 26 Dec 2017 21:36:02 +0000
-Message-ID: <33084.r85592439@nixpkgs.nixlore.dev>
-In-Reply-To: <33084@nixpkgs.nixlore.dev>
-References: <33084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ack: 2.16 -> 2.22
+Date: Tue, 26 Dec 2017 21:36:18 +0000
+Message-ID: <33068.r85592467@nixpkgs.nixlore.dev>
+In-Reply-To: <33068@nixpkgs.nixlore.dev>
+References: <33068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33084#pullrequestreview-85592439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33068#pullrequestreview-85592467
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+Success for system: x86_64-linux
 
 ```
-cannot build derivation ‘/nix/store/snn1c2g9395apg9m0bnlgmnm0wp77ygg-yaml-0.8.25.drv’: 17 dependencies couldn't be built
-cannot build derivation ‘/nix/store/ig7gi36gxa21h2wvfn8kgkh9cjsnmn0c-x509-system-1.6.6.drv’: 6 dependencies couldn't be built
-cannot build derivation ‘/nix/store/h8f6mdfmskcl45b5h5hxfpyvqap9piki-x509-validation-1.6.9.drv’: 15 dependencies couldn't be built
-cannot build derivation ‘/nix/store/vixjq0z2vncrg818pvklvij763jb40yk-tls-1.4.0.drv’: 14 dependencies couldn't be built
-cannot build derivation ‘/nix/store/3hjqfnikz92994zk5nc5rwsv9b310sr1-connection-0.2.8.drv’: 11 dependencies couldn't be built
-cannot build derivation ‘/nix/store/79y9yka3nc0hpamc6mv7f6xpv1vmi6v4-http-client-tls-0.3.5.1.drv’: 14 dependencies couldn't be built
-cannot build derivation ‘/nix/store/0w7fzaykgyyc6cvwba15m1iwf34qz3jg-pandoc-2.0.5.drv’: 42 dependencies couldn't be built
-cannot build derivation ‘/nix/store/faansijryr9m4nwsr4h6h98bhdijxx37-xen-4.5.5.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/dhhm1z5nrs3drcdgbyccv1sxnq1svn2l-libvirt-3.10.0.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/dhhm1z5nrs3drcdgbyccv1sxnq1svn2l-libvirt-3.10.0.drv’ failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/ygdf0ayhi9s31slgc2nk744nr86kzgal-perl-ack-2.22
+stripping (with flags -S) in /nix/store/ygdf0ayhi9s31slgc2nk744nr86kzgal-perl-ack-2.22/lib  /nix/store/ygdf0ayhi9s31slgc2nk744nr86kzgal-perl-ack-2.22/bin 
+patching script interpreter paths in /nix/store/ygdf0ayhi9s31slgc2nk744nr86kzgal-perl-ack-2.22
+checking for references to /tmp/nix-build-perl-ack-2.22.drv-0 in /nix/store/ygdf0ayhi9s31slgc2nk744nr86kzgal-perl-ack-2.22...
+shrinking RPATHs of ELF executables and libraries in /nix/store/1w7l52sbn8mdjkgwyqax5976jlrimxrr-perl-ack-2.22-man
+gzipping man pages under /nix/store/1w7l52sbn8mdjkgwyqax5976jlrimxrr-perl-ack-2.22-man/share/man/
+patching script interpreter paths in /nix/store/1w7l52sbn8mdjkgwyqax5976jlrimxrr-perl-ack-2.22-man
+checking for references to /tmp/nix-build-perl-ack-2.22.drv-0 in /nix/store/1w7l52sbn8mdjkgwyqax5976jlrimxrr-perl-ack-2.22-man...
+/nix/store/4zm1y55az7dykrcgr3fbrpkxmh5higkp-perl-File-Next-1.16
+/nix/store/ygdf0ayhi9s31slgc2nk744nr86kzgal-perl-ack-2.22
 ```
