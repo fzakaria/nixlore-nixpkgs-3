@@ -1,109 +1,126 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] gnome3: switch to updateScript
-Date: Tue, 26 Dec 2017 20:15:33 +0000
-Message-ID: <33086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] gnome3: add updateScript
+Date: Tue, 26 Dec 2017 20:15:34 +0000
+Message-ID: <33086.patch.cc1d6fcbcb83@nixpkgs.nixlore.dev>
+In-Reply-To: <33086@nixpkgs.nixlore.dev>
+References: <33086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33086/commits/cc1d6fcbcb83608f7a1c86c103e55bb1728c1ad6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This will allow us to get rid of those pesky `src.nix` files.
-
-I also have a script for semi-automatic removal of the `src` files in the rest of the GNOME packages:
-
-inlinesrcs.py
-```python
-import os
-import os.path
-import re
-import subprocess
-import time
-
-src_import = 'inherit (import ./src.nix fetchurl) name src;'
-
-name_pattern = re.compile(r'name = "(?P<name>[^"]+)-(?P<version>[^"]+)";')
-major_pattern = re.compile(r'major = "(?P<major>\d+.\d+)";')
-minor_pattern = re.compile(r'minor = "(?P<minor>\d+)";')
-url_pattern = re.compile(r'url = "?mirror://gnome/sources/[^/]+/[^/]+/[^";]+\.(?P<ext>(?:tar\.|t)(?:[gx]z|bz2))"?;')
-hash_pattern = re.compile(r'sha256 = "(?P<hash>[^"]+?)";')
-import_pattern = re.compile('\n( +){}'.format(re.escape(src_import)))
-
-def gen_attrs(name, version, ext, hash, name_attr_exists):
-    attr_path_fragment = '' if name_attr_exists else f' attrPath = "gnome3.{name}";'
-    return ('\n' r'\1name = "' + name + r'-${version}";' '\n'
-        r'\1version = "' + version + '";\n'
-        '\n'
-        r'\1src = fetchurl {' '\n'
-        r'\1  url = "mirror://gnome/sources/' + name + r'/${gnome3.versionBranch version}/${name}.' + ext + '";\n'
-        r'\1  sha256 = "' + hash + '";\n'
-        r'\1};' '\n\n'
-        r'\1passthru = {' '\n'
-        r'\1  updateScript = gnome3.updateScript { packageName = "' + name + '";' + attr_path_fragment + ' };' '\n'
-        r'\1};')
-
-
-def inline_src(derivation):
-    src = os.path.join(os.path.dirname(derivation), 'src.nix')
-
-    with open(src) as f:
-        src_data = f.read()
-        name_match = name_pattern.search(src_data)
-        major_match = major_pattern.search(src_data)
-        minor_match = minor_pattern.search(src_data)
-        url_match = url_pattern.search(src_data)
-        hash_match = hash_pattern.search(src_data)
-
-        # print(name_match, major_match, minor_match, url_match, hash_match)
-        if not name_match or not url_match or not hash_match:
-            print("Could not match src of derivation {}".format(derivation))
-            return
-
-    name = name_match.group('name')
-    version = "{}.{}".format(major_match.group('major'), minor_match.group('minor')) if major_match and minor_match else name_match.group('version')
-    ext = url_match.group('ext')
-    hash = hash_match.group('hash')
-    name_attr_exists = subprocess.call(['nix-instantiate', '-A', name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
-    # print(name, version, ext, hash, name_attr_exists)
-
-    with open(derivation) as f:
-        drv_data = f.read()
-
-    with open(derivation, 'w') as f:
-        new_attrs = gen_attrs(name, version, ext, hash, name_attr_exists)
-        new_drw = import_pattern.sub(new_attrs, drv_data)
-        f.write(new_drw)
-
-    time.sleep(0.02)
-    subprocess.call(['git', 'rm', src])
-    time.sleep(0.02)
-    subprocess.call(['git', 'add', derivation])
-
-if __name__ == '__main__':
-    derivations = subprocess.run(['rg', '-lF', src_import, 'pkgs'], check=True, stdout=subprocess.PIPE).stdout.decode('utf-8').strip().split('\n')
-    for derivation in derivations:
-        inline_src(derivation)
-
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/default.nix            |  8 ++-
+ pkgs/desktops/gnome-3/find-latest-version.py | 58 ++++++++++++++++++++
+ pkgs/desktops/gnome-3/update.nix             | 11 ++++
+ 3 files changed, 76 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/gnome-3/find-latest-version.py
+ create mode 100644 pkgs/desktops/gnome-3/update.nix
 
-cc @garbas, @lheckemann
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33086
-base-commit: b0a57be4feef0a6243ffd8fcbfd2f41b584839b4
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index 9388c9198966..80e9058bfb1c 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs }:
++{ pkgs, lib }:
+ 
+ let
+ 
+@@ -13,6 +13,12 @@ let
+ 
+   callPackage = pkgs.newScope self;
+ 
++  # Convert a version to branch (3.26.18 → 3.26)
++  # Used for finding packages on GNOME mirrors
++  versionBranch = version: builtins.concatStringsSep "." (lib.take 2 (lib.splitString "." version));
++
++  updateScript = callPackage ./update.nix { };
++
+   version = "3.26";
+   maintainers = with pkgs.lib.maintainers; [ lethalman jtojnar ];
+ 
+diff --git a/pkgs/desktops/gnome-3/find-latest-version.py b/pkgs/desktops/gnome-3/find-latest-version.py
+new file mode 100644
+index 000000000000..e6089c69c042
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/find-latest-version.py
+@@ -0,0 +1,58 @@
++import argparse
++import json
++import requests
++import sys
++
++def version_to_list(version):
++    return list(map(int, version.split('.')))
++
++def odd_unstable(version_str, selected):
++    version = version_to_list(version_str)
++    if len(version) < 2:
++        return True
++
++    even = version[1] % 2 == 0
++    if selected == 'stable':
++        return even
++    else:
++        return not even
++
++def no_policy(version, selected):
++    return True
++
++version_policies = {
++    'odd-unstable': odd_unstable,
++    'none': no_policy,
++}
++
++def make_version_policy(version_predicate, selected):
++    return lambda version: version_predicate(version, selected)
++
++parser = argparse.ArgumentParser(description='Find latest version for a GNOME package by crawling their release server.')
++parser.add_argument('package-name', help='Name of the directory in https://ftp.gnome.org/pub/GNOME/sources/ containing the package.')
++parser.add_argument('version-policy', help='Policy determining which versions are considered stable. For most GNOME packages, odd minor versions are unstable but there are exceptions.', choices=version_policies.keys(), nargs='?', default='odd-unstable')
++parser.add_argument('requested-release', help='Most of the time, we will want to update to stable version but sometimes it is useful to test.', choices=['stable', 'unstable'], nargs='?', default='stable')
++
++
++if __name__ == '__main__':
++    args = parser.parse_args()
++
++    package_name = getattr(args, 'package-name')
++    requested_release = getattr(args, 'requested-release')
++    version_predicate = version_policies[getattr(args, 'version-policy')]
++    version_policy = make_version_policy(version_predicate, requested_release)
++
++    # The structure of cache.json: https://gitlab.gnome.org/Infrastructure/sysadmin-bin/blob/master/ftpadmin#L762
++    cache = json.loads(requests.get('https://ftp.gnome.org/pub/GNOME/sources/{}/cache.json'.format(package_name)).text)
++    if type(cache) != list or cache[0] != 4:
++        print('Unknown format of cache.json file.', file=sys.stderr)
++        sys.exit(1)
++
++    versions = cache[2][package_name]
++    versions = sorted(filter(version_policy, versions), key=version_to_list)
++
++    if len(versions) == 0:
++        print('No versions matched.', file=sys.stderr)
++        sys.exit(1)
++
++    print(versions[-1])
+diff --git a/pkgs/desktops/gnome-3/update.nix b/pkgs/desktops/gnome-3/update.nix
+new file mode 100644
+index 000000000000..b7a6ce16d11f
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/update.nix
+@@ -0,0 +1,11 @@
++{ lib, writeScript, python3, common-updater-scripts, coreutils, gnugrep, gnused }:
++{ packageName, attrPath ? packageName, versionPolicy ? "odd-unstable" }:
++
++let
++  python = python3.withPackages (p: [ p.requests ]);
++in writeScript "update-${packageName}" ''
++  set -o errexit
++  PATH=${lib.makeBinPath [ common-updater-scripts coreutils gnugrep gnused python ]}
++  latest_tag=$(python "${./find-latest-version.py}" "${packageName}" "${versionPolicy}" "stable")
++  update-source-version "${attrPath}" "$latest_tag"
++''
