@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: Avoid patchShebangs in the darwin build
-Date: Tue, 26 Dec 2017 20:35:01 +0000
-Message-ID: <33084.r85588480@nixpkgs.nixlore.dev>
-In-Reply-To: <33084@nixpkgs.nixlore.dev>
-References: <33084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qutebrowser: make gstreamer and pdfjs configurable
+Date: Tue, 26 Dec 2017 20:41:25 +0000
+Message-ID: <33074.rc158738577@nixpkgs.nixlore.dev>
+In-Reply-To: <33074.patch.8d2ff1e8cc46@nixpkgs.nixlore.dev>
+References: <33074@nixpkgs.nixlore.dev> <33074.patch.8d2ff1e8cc46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33084#pullrequestreview-85588480
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33074#discussion_r158738577
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -1,9 +1,15 @@
+> [...]
+> +, makeWrapper, wrapGAppsHook, qtbase, pyqt5, jinja2, pygments
+> +, pyyaml, pypeg2, pyopengl, cssutils, glib_networking, asciidoc
+> +, docbook_xml_dtd_45, docbook_xsl, libxml2, libxslt, attrs
+> +, gst-plugins-base ? null
+> +, gst-plugins-good ? null
+> +, gst-plugins-bad  ? null
+> +, gst-plugins-ugly ? null
+> +, gst-libav        ? null
 
-```
-copying path '/nix/store/cz76yg431fh92i25g6m7qcidnp1k7bal-libpciaccess-0.14' from 'https://cache.nixos.org'...
-copying path '/nix/store/685zfm904y82qbzm1srm1qyxya2h1v38-numactl-2.0.10' from 'https://cache.nixos.org'...
-copying path '/nix/store/2yj6w4ls43h8miims3if9vvjh9vyhp3a-numad-0.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/48qxncwafxwg3b43k38dyijd61yjs3z3-parted-3.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/jrd4wi7qg1jrr6lbbwnn67xi68d1fnmr-yajl-2.1.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/sr8536mljvjkm429r4mpm58rrxlzynng-zfs-user-0.7.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/5ja0x47hza8niddyzxhpan3rihvb3zwc-dbus-1.10.24' from 'https://cache.nixos.org'...
-copying path '/nix/store/iws9x1jjfy6b7rhgh63572if7s7sbkz9-pm-utils-1.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/ly14zsg5703jnxrc5a3m04pv7zzmrirk-libvirt-3.10.0' from 'https://cache.nixos.org'...
-/nix/store/ly14zsg5703jnxrc5a3m04pv7zzmrirk-libvirt-3.10.0
-```
+No need for these to be `? null` I think?
