@@ -1,17 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Tue, 26 Dec 2017 17:27:08 +0000
-Message-ID: <32866.c353992357@nixpkgs.nixlore.dev>
-In-Reply-To: <32866@nixpkgs.nixlore.dev>
-References: <32866@nixpkgs.nixlore.dev>
+Subject: Re: package: update vdirsyncer to account for the new rust dependancy
+Date: Tue, 26 Dec 2017 17:51:08 +0000
+Message-ID: <33050.c353994593@nixpkgs.nixlore.dev>
+In-Reply-To: <33050@nixpkgs.nixlore.dev>
+References: <33050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-353992357
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33050#issuecomment-353994593
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not really test it. Orca suggests xw driver, which is not built on Nix because it requires some GUI toolkit or something (https://github.com/brltty/brltty/blob/8d0c5c3dc4a22dcc85f5a129e73388375405521e/configure.ac#L1527).
-
-For help, you probably need to have `yelp` installed.
+Yes, unfortunately rustc seems to panic quite a lot in nondeterministic fashion :-(. I'm not sure why that is but I eventually succeeded building the package (with sandboxing enabled) after retrying a few times.
+The panics happen with other packages too so I don't think it's something specific to vdirsyncer but other than retrying I don't know of any other work around.
