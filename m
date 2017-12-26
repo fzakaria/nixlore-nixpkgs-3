@@ -1,17 +1,17 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Networking NAT is not working with firewall enabled
-Date: Tue, 26 Dec 2017 20:26:14 +0000
-Message-ID: <33030.c354009718@nixpkgs.nixlore.dev>
-In-Reply-To: <33030@nixpkgs.nixlore.dev>
-References: <33030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cacert: add hook that sets SSL_CERT_FILE
+Date: Tue, 26 Dec 2017 20:32:13 +0000
+Message-ID: <33010.c354010275@nixpkgs.nixlore.dev>
+In-Reply-To: <33010@nixpkgs.nixlore.dev>
+References: <33010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33030#issuecomment-354009718
-X-GitHub-Login: corpix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33010#issuecomment-354010275
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos thanks for suggestion, I will try it, but not now(I have solved the problem with firewall extraCommands).
+I am not sure how tests work, but a test like the one I had described in my ticket would be nice to have for something as important as git. It shouldn't checkout all of nixpkgs, but a mini test repository like NixOS/testRepo could be used. 
 
-But, anyway, if this will work then this thing is strange, probably it should be more simple with nix.
+Just an idea.
