@@ -1,36 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] init: create /dev/root in stage 2 too
-Date: Tue, 26 Dec 2017 09:05:50 +0000
-Message-ID: <33067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grub-install.pl: more details on blkid failure
+Date: Tue, 26 Dec 2017 09:05:51 +0000
+Message-ID: <33067.patch.0b9e32621c80@nixpkgs.nixlore.dev>
+In-Reply-To: <33067@nixpkgs.nixlore.dev>
+References: <33067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33067/commits/0b9e32621c80074852da91cc57624334bfe6ed27
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Solves (same problem)
-https://github.com/NixOS/nixpkgs/issues/32406
-https://github.com/NixOS/nixops/issues/795
-
-Create the symlink /dev/root in stage2 as in some cases (like when /proc is not available) stage 1 can't create it. I moved the /proc/cmdline parsing after /proc gets mounted.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/loader/grub/install-grub.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33067
-base-commit: 2341c81427420be95cd9f8640e3e96e3e317c645
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index cc03e54ead63..8bd203106f55 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -182,7 +182,7 @@ sub GrubFs {
+                 # Based on the type pull in the identifier from the system
+                 my ($status, @devInfo) = runCommand("@utillinux@/bin/blkid -o export @{[$fs->device]}");
+                 if ($status != 0) {
+-                    die "Failed to get blkid info for @{[$fs->mount]} on @{[$fs->device]}";
++                    die "Failed to get blkid info (returned $status) for @{[$fs->mount]} on @{[$fs->device]}";
+                 }
+                 my @matches = join("", @devInfo) =~ m/@{[uc $fsIdentifier]}=([^\n]*)/;
+                 if ($#matches != 0) {
