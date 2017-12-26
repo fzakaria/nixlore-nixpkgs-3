@@ -1,165 +1,75 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chkrootkit: some tests result show INFECTED.
-Date: Tue, 26 Dec 2017 23:12:16 +0000
-Message-ID: <33091@nixpkgs.nixlore.dev>
+Subject: growpart on new (C5/M5) AWS instances fails to increase root partition
+Date: Tue, 26 Dec 2017 23:32:31 +0000
+Message-ID: <33092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33091
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33092
+X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+
+When trying to use the new AWS C5 and M5 instance types `growpart` fails with an error in stage-1-init:
 ```
-root@nixos_root_server> chkrootkit                                                                                                                                                                                                                                           ~
-ROOTDIR is `/'
-Checking `amd'... not found
-Checking `basename'... INFECTED
-Checking `biff'... not found
-Checking `chfn'... not infected
-Checking `chsh'... not infected
-Checking `cron'... not found
-Checking `crontab'... not found
-Checking `date'... /bin/sh
-INFECTED
-Checking `du'... not infected
-Checking `dirname'... INFECTED
-Checking `echo'... INFECTED
-Checking `egrep'... not infected
-Checking `env'... INFECTED
-Checking `find'... not infected
-Checking `fingerd'... not found
-Checking `gpm'... not found
-Checking `grep'... not infected
-Checking `hdparm'... not found
-Checking `su'... not infected
-Checking `ifconfig'... not infected
-Checking `inetd'... not tested
-Checking `inetdconf'... not found
-Checking `identd'... not found
-Checking `init'... not infected
-Checking `killall'... not found
-Checking `ldsopreload'... can't exec ./strings-static, not tested
-Checking `login'... not infected
-Checking `ls'... not infected
-Checking `lsof'... not found
-Checking `mail'... not found
-Checking `mingetty'... not found
-Checking `netstat'... not infected
-Checking `named'... not found
-Checking `passwd'... not infected
-Checking `pidof'... not infected
-Checking `pop2'... not found
-Checking `pop3'... not found
-Checking `ps'... not infected
-Checking `pstree'... not found
-Checking `rpcinfo'... not found
-Checking `rlogind'... not found
-Checking `rshd'... not found
-Checking `slogin'... not found
-Checking `sendmail'... not found
-Checking `sshd'... not infected
-Checking `syslogd'... not tested
-Checking `tar'... not infected
-Checking `tcpd'... not infected
-Checking `tcpdump'... not infected
-Checking `top'... not infected
-Checking `telnetd'... not found
-Checking `timed'... not found
-Checking `traceroute'... not found
-Checking `vdir'... not infected
-Checking `w'... not infected
-Checking `write'... not infected
-Checking `aliens'... no suspect files
-Searching for sniffer's logs, it may take a while... nothing found
-Searching for HiDrootkit's default dir... nothing found
-Searching for t0rn's default files and dirs... nothing found
-Searching for t0rn's v8 defaults... nothing found
-Searching for Lion Worm default files and dirs... nothing found
-Searching for RSHA's default files and dir... nothing found
-Searching for RH-Sharpe's default files... nothing found
-Searching for Ambient's rootkit (ark) default files and dirs... nothing found
-Searching for suspicious files and dirs, it may take a while... /run/current-system/sw/bin/find: ‘/usr/lib’: No such file or directory
-/run/current-system/sw/bin/find: ‘/usr/lib’: No such file or directory
-nothing found
-Searching for LPD Worm files and dirs... nothing found
-Searching for Ramen Worm files and dirs... nothing found
-Searching for Maniac files and dirs... nothing found
-Searching for RK17 files and dirs... /run/current-system/sw/bin/find: ‘/sbin’: No such file or directory
-nothing found
-Searching for Ducoci rootkit... nothing found
-Searching for Adore Worm... /run/current-system/sw/bin/find: ‘/usr/lib’: No such file or directory
-nothing found
-Searching for ShitC Worm... nothing found
-Searching for Omega Worm... nothing found
-Searching for Sadmind/IIS Worm... nothing found
-Searching for MonKit... nothing found
-Searching for Showtee... nothing found
-Searching for OpticKit... nothing found
-Searching for T.R.K... nothing found
-Searching for Mithra... nothing found
-Searching for LOC rootkit... nothing found
-Searching for Romanian rootkit... nothing found
-Searching for Volc rootkit... nothing found
-Searching for Gold2 rootkit... nothing found
-Searching for TC2 Worm default files and dirs... nothing found
-Searching for Anonoying rootkit default files and dirs... nothing found
-Searching for ZK rootkit default files and dirs... nothing found
-Searching for ShKit rootkit default files and dirs... nothing found
-Searching for AjaKit rootkit default files and dirs... nothing found
-Searching for zaRwT rootkit default files and dirs... nothing found
-Searching for Madalin rootkit default files... nothing found
-Searching for Fu rootkit default files... nothing found
-Searching for ESRK rootkit default files... nothing found
-Searching for rootedoor... nothing found
-Searching for ENYELKM rootkit default files... nothing found
-Searching for common ssh-scanners default files... nothing found
-Searching for Linux/Ebury - Operation Windigo ssh... not tested
-Searching for 64-bit Linux Rootkit ... nothing found
-Searching for 64-bit Linux Rootkit modules... nothing found
-Searching for Mumblehard Linux ... nothing found
-Searching for Backdoor.Linux.Mokes.a ... nothing found
-Searching for Malicious TinyDNS ... nothing found
-Searching for Linux.Xor.DDoS ... nothing found
-Searching for suspect PHP files... nothing found
-Searching for anomalies in shell history files... nothing found
-Checking `asp'... not infected
-Checking `bindshell'... not infected
-Checking `lkm'... not tested: can't exec 
-Checking `rexedcs'... not found
-Checking `sniffer'... not tested: can't exec ./ifpromisc
-Checking `w55808'... not infected
-Checking `wted'... not tested: can't exec ./chkwtmp
-Checking `scalper'... not infected
-Checking `slapper'... not infected
-Checking `z2'... not tested: can't exec ./chklastlog
-Checking `chkutmp'... not tested: can't exec ./chkutmp
-Checking `OSX_RSPLUG'... not tested
+[    2.942859] stage-1-init: FAILED: partition-number must be a number
+```
+While investigating I found that these new instances use a different storage driver for the root device:
+http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nvme-ebs-volumes.html
+This causes issue because the way growpart is called in stage-1-init from here:
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/grow-partition.nix#L36-L44
+```
+    boot.initrd.postDeviceCommands = ''
+      rootDevice="${config.fileSystems."/".device}"
+      if [ -e "$rootDevice" ]; then
+        rootDevice="$(readlink -f "$rootDevice")"
+        parentDevice="$(lsblk -npo PKNAME "$rootDevice")"
+        TMPDIR=/run sh $(type -P growpart) "$parentDevice" "''${rootDevice#$parentDevice}"
+        udevadm settle
+      fi
+    '';
+```
+calls it with `partition-number` of `p1` instead of just `1`: (boot.trace enabled dmesg output)
+```
+[    3.110620] stage-1-init: + TMPDIR=/run sh /nix/store/wv2hhn6xcnfqgd7blq8fp27gg8fvzxqj-extra-utils/bin/growpart /dev/nvme0n1 p1
+[    3.111210] stage-1-init: FAILED: partition-number must be a number
 ```
 
-Why there is some packages has `INFECTED`?
-I think that is because some binaries patched for correct working with nix-store, but i'm not sure...
+I found what I believe is a related issue: https://bugs.launchpad.net/cloud-initramfs-tools/+bug/1697695
+
+So that I can keep working on testing out these new instance types I put a probably really gross hack in a fork of nixpkgs:
+https://github.com/extole/nixpkgs/pull/3/files#diff-8e04ff5e80705e77d2a4ff12ea3dda78
+```
+-        TMPDIR=/run sh $(type -P growpart) "$parentDevice" "''${rootDevice#$parentDevice}"
+ +        # support nvme style partitions on AWS
+ +        if echo "$parentDevice" | grep nvme >/dev/null 2>&1; then
+ +          partitionNumber="''${rootDevice#''${parentDevice}p}"
+ +        else
+ +          partitionNumber="''${rootDevice#$parentDevice}"
+ +        fi
+ +        TMPDIR=/run sh $(type -P growpart) "$parentDevice" "$partitionNumber"
+```
 
 ### Steps to reproduce
-```Nix
-environment.systemPackages = with pkgs; [
-  binutils
-  chkrootkit
-];
-```
 
-`# chkrootkit`
+Build an AMI off of nixpkgs@67f9fd9e9f1b8e6e97e5f495ebf5e58f79c5c318 and deploy the AMI with a root device definition larger than the AMI so it tries to resize the partition on boot. Login to the instance and note that its root partition is the AMI's size not what you gave it on launch.
 
 
 ## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
  - system: `"x86_64-linux"`
- - host os: `Linux 4.9.71, NixOS, 17.09.2476.53e6d671a96 (Hummingbird)`
- - multi-user?: `yes`
+ - host os: `Linux 4.9.70, NixOS, 18.03pre-git (Impala)`
+ - multi-user?: `no`
  - sandbox: `yes`
  - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2476.53e6d671a96"`
+ - channels(root): `"nixos-18.03pre-git"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33091
+GitHub: https://github.com/NixOS/nixpkgs/issues/33092
