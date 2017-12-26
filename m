@@ -1,27 +1,19 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hslib: Function to extract the haskell build inputs of a package.
-Date: Tue, 26 Dec 2017 12:54:34 +0000
-Message-ID: <33012.rc158703014@nixpkgs.nixlore.dev>
-In-Reply-To: <33012.rc158595210@nixpkgs.nixlore.dev>
-References: <33012@nixpkgs.nixlore.dev> <33012.rc158595210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
+Date: Tue, 26 Dec 2017 13:22:36 +0000
+Message-ID: <32954.c353968362@nixpkgs.nixlore.dev>
+In-Reply-To: <32954@nixpkgs.nixlore.dev>
+References: <32954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33012#discussion_r158703014
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954#issuecomment-353968362
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -146,25 +139,11 @@ let
-> [...]
-> -  isSystemPkg = x: !isHaskellPkg x;
-> -
-> -  allPkgconfigDepends = pkgconfigDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
-> -                        optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
-> +  inherit (haskellLib.extractBuildInputs ghc (args // { inherit doCheck doBenchmark; }))
-> +    allPkgconfigDepends propagatedBuildInputs otherBuildInputs haskellBuildInputs systemBuildInputs;
->  
->    nativeBuildInputs = optional (allPkgconfigDepends != []) pkgconfig ++
+Right, now I remember why I dropped the attempts.  In bootstrapping, at the point when `glibc` is built, I see no easy way to get any `fetch` of a file with unstable hash (generated tarball or patches).
 
-I just mean that the definition of nativeBuildInputs hasn't changed nor has its usage. Nothing in this PR required extracting it out. There's no reason not to do so in the future if there's a need, but there's also no reason to do so now...
+I now tried also `fetchTarball` wrapped in a fixed-output derivation, but for some reason it always re-fetches even if the fixed-output derivation is in the store already (insufficient laziness?).  BTW, the auto-updating feature got stuck in the meantime (http 503 if I try to unstuck it), though it's hopefully just a transient problem.
+
+I assumed the update part would be the clear one and we may focus on the RHEL patch, but it's the other way.  Unless you bring any idea how to do this without `postFetch` or you bring code adding the necessary stuff to linux boostrapping, I'm merging this as it is in a couple days.
