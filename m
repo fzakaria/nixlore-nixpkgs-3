@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm-gtk-greeter: add configuration options for clock format and indicators
-Date: Tue, 26 Dec 2017 00:07:39 +0000
-Message-ID: <33032.c353896918@nixpkgs.nixlore.dev>
-In-Reply-To: <33032@nixpkgs.nixlore.dev>
-References: <33032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin stdenv: Make stdenv.cc, not stdenv itself, bring in libcxx
+Date: Tue, 26 Dec 2017 00:39:15 +0000
+Message-ID: <33042.c353898256@nixpkgs.nixlore.dev>
+In-Reply-To: <33042@nixpkgs.nixlore.dev>
+References: <33042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33032#issuecomment-353896918
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33042#issuecomment-353898256
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's an extra fullstop in the sentence
+@orivej expanded title and description, hopefully that helps.
 
-Fixed.
+@LnL7 yeah that might still be a good idea, but this is an easy incremental step only impacting Darwin.
