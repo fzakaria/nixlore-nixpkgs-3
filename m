@@ -1,38 +1,34 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] numix-icon-theme-square: 17-09-13 -> 17-12-25
-Date: Tue, 26 Dec 2017 18:14:41 +0000
-Message-ID: <33080.patch.12629c689546@nixpkgs.nixlore.dev>
-In-Reply-To: <33080@nixpkgs.nixlore.dev>
-References: <33080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jmeter: 2.11 -> 3.3 and fix java command not found
+Date: Tue, 26 Dec 2017 19:09:33 +0000
+Message-ID: <33081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33080/commits/12629c689546f082c495fd59be2c236ee9d50905
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33081
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-square/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
-index 90040c8fc286..503a66b736f6 100644
---- a/pkgs/data/icons/numix-icon-theme-square/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "${package-name}-${version}";
-   package-name = "numix-icon-theme-square";
--  version = "17-09-13";
-+  version = "17-12-25";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = package-name;
-     rev = version;
--    sha256 = "1grpm902hiid561fbp9y1rb9z21y8d1krjgxgs7j8qnpx380sd5x";
-+    sha256 = "07rcfkz3c1z5fwqiib4r1bm964mpwf1f128xm8kz55xp6w1c7zgl";
-   };
- 
-   buildInputs = [ numix-icon-theme ];
+- jmeter: 2.11 -> 3.3 
+- fix java command not found
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33081
+base-commit: 4271a210b0ac9fbbea5382ddee1cfa835f3e35b9
