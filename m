@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradio: 6.0.2 -> 7.0
-Date: Tue, 26 Dec 2017 20:43:48 +0000
-Message-ID: <33064.r85589073@nixpkgs.nixlore.dev>
-In-Reply-To: <33064@nixpkgs.nixlore.dev>
-References: <33064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: Avoid patchShebangs in the darwin build
+Date: Tue, 26 Dec 2017 20:45:10 +0000
+Message-ID: <33084.r85589160@nixpkgs.nixlore.dev>
+In-Reply-To: <33084@nixpkgs.nixlore.dev>
+References: <33084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33064#pullrequestreview-85589073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33084#pullrequestreview-85589160
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Success for system: x86_64-darwin
 
 ```
-Running custom install script '/nix/store/0v219z55akk9lfaa1fv8987cr1if3wj9-python3-3.6.4/bin/python3.6m /nix/store/6lpvdlvap6n2g59n4b3izsnwg8hyy9kg-meson-0.44.0/bin/meson --internal gettext install --subdir=po --localedir=share/locale --pkgname=gradio'
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/m7s7fz0kr79nm771j35z4mbylqkcyi2c-gradio-7.0/bin/gradio
-shrinking RPATHs of ELF executables and libraries in /nix/store/m7s7fz0kr79nm771j35z4mbylqkcyi2c-gradio-7.0
-shrinking /nix/store/m7s7fz0kr79nm771j35z4mbylqkcyi2c-gradio-7.0/bin/.gradio-wrapped
-stripping (with flags -S) in /nix/store/m7s7fz0kr79nm771j35z4mbylqkcyi2c-gradio-7.0/bin
-patching script interpreter paths in /nix/store/m7s7fz0kr79nm771j35z4mbylqkcyi2c-gradio-7.0
-checking for references to /build in /nix/store/m7s7fz0kr79nm771j35z4mbylqkcyi2c-gradio-7.0...
-/nix/store/m7s7fz0kr79nm771j35z4mbylqkcyi2c-gradio-7.0
+Removing /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/share/gtk-doc
+rmdir: failed to remove '/nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/share': Directory not empty
+gzipping man pages under /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/share/man/
+stripping (with flags -S) in /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/lib  /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/libexec  /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/bin  /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/sbin
+patching script interpreter paths in /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0
+/nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/bin/virt-pki-validate: interpreter directive changed from "/bin/sh" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/sh"
+/nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/bin/virt-xml-validate: interpreter directive changed from "/bin/sh" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/sh"
+/nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hiv85an0qyzj6ps88f5pvkbbdj8238nj-bash-4.4-p12/bin/sh"
+moving /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/sbin/* to /nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0/bin
+/nix/store/l9pyyrga3zwkka9ik02c88fb6pnw67lj-libvirt-3.10.0
 ```
