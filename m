@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.7.0 -> 1.9.0
-Date: Tue, 26 Dec 2017 20:54:24 +0000
-Message-ID: <33009.r85589790@nixpkgs.nixlore.dev>
-In-Reply-To: <33009@nixpkgs.nixlore.dev>
-References: <33009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
+Date: Tue, 26 Dec 2017 21:05:01 +0000
+Message-ID: <33054.c354013110@nixpkgs.nixlore.dev>
+In-Reply-To: <33054@nixpkgs.nixlore.dev>
+References: <33054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33009#pullrequestreview-85589790
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#issuecomment-354013110
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+@peti seems to not break anything. I have a follow-up PR that wires up boot packages (and thus removes long ghc chain). But currently ghcjs fails on master: https://hydra.nixos.org/job/nixpkgs/trunk/haskell.compiler.ghcjs.x86_64-linux
 
-```
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/libexec/netdata/plugins.d/charts.d.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cvbdn77044rj012x7xfv1dj2dv9zqkcd-bash-4.4-p12/bin/bash"
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/libexec/netdata/plugins.d/charts.d.dryrun-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cvbdn77044rj012x7xfv1dj2dv9zqkcd-bash-4.4-p12/bin/bash"
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/libexec/netdata/plugins.d/cgroup-network-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cvbdn77044rj012x7xfv1dj2dv9zqkcd-bash-4.4-p12/bin/bash"
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/libexec/netdata/plugins.d/cgroup-name.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cvbdn77044rj012x7xfv1dj2dv9zqkcd-bash-4.4-p12/bin/bash"
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/libexec/netdata/plugins.d/alarm-test.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cvbdn77044rj012x7xfv1dj2dv9zqkcd-bash-4.4-p12/bin/bash"
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/libexec/netdata/plugins.d/alarm-notify.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cvbdn77044rj012x7xfv1dj2dv9zqkcd-bash-4.4-p12/bin/bash"
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/libexec/netdata/plugins.d/alarm-email.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cvbdn77044rj012x7xfv1dj2dv9zqkcd-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0...
-moving /nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/sbin/* to /nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0/bin
-/nix/store/00srrpp4cq6kb53d14y5s2j2d96va2xv-netdata-1.9.0
-```
+I think we should add `haskell.compiler` to the release set when testing new changes.
