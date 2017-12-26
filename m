@@ -1,27 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser: make gstreamer and pdfjs configurable
-Date: Tue, 26 Dec 2017 21:31:41 +0000
-Message-ID: <33074.rc158741499@nixpkgs.nixlore.dev>
-In-Reply-To: <33074.rc158738577@nixpkgs.nixlore.dev>
-References: <33074@nixpkgs.nixlore.dev> <33074.rc158738577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: Avoid patchShebangs in the darwin build
+Date: Tue, 26 Dec 2017 21:36:02 +0000
+Message-ID: <33084.r85592439@nixpkgs.nixlore.dev>
+In-Reply-To: <33084@nixpkgs.nixlore.dev>
+References: <33084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33074#discussion_r158741499
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33084#pullrequestreview-85592439
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-> @@ -1,9 +1,15 @@
-> [...]
-> +, makeWrapper, wrapGAppsHook, qtbase, pyqt5, jinja2, pygments
-> +, pyyaml, pypeg2, pyopengl, cssutils, glib_networking, asciidoc
-> +, docbook_xml_dtd_45, docbook_xsl, libxml2, libxslt, attrs
-> +, gst-plugins-base ? null
-> +, gst-plugins-good ? null
-> +, gst-plugins-bad  ? null
-> +, gst-plugins-ugly ? null
-> +, gst-libav        ? null
+Failure for system: x86_64-linux
 
-I meant to add an assert ` !=null`. I just gave a look at all-packages.nix: the package is called with arguments `inherit (gst_all_1) [...]` (and the same for python packages) so they are always defined? Is it good practice or should I remove it and use `gst_all_1` inside the expression?
+```
+cannot build derivation ‘/nix/store/snn1c2g9395apg9m0bnlgmnm0wp77ygg-yaml-0.8.25.drv’: 17 dependencies couldn't be built
+cannot build derivation ‘/nix/store/ig7gi36gxa21h2wvfn8kgkh9cjsnmn0c-x509-system-1.6.6.drv’: 6 dependencies couldn't be built
+cannot build derivation ‘/nix/store/h8f6mdfmskcl45b5h5hxfpyvqap9piki-x509-validation-1.6.9.drv’: 15 dependencies couldn't be built
+cannot build derivation ‘/nix/store/vixjq0z2vncrg818pvklvij763jb40yk-tls-1.4.0.drv’: 14 dependencies couldn't be built
+cannot build derivation ‘/nix/store/3hjqfnikz92994zk5nc5rwsv9b310sr1-connection-0.2.8.drv’: 11 dependencies couldn't be built
+cannot build derivation ‘/nix/store/79y9yka3nc0hpamc6mv7f6xpv1vmi6v4-http-client-tls-0.3.5.1.drv’: 14 dependencies couldn't be built
+cannot build derivation ‘/nix/store/0w7fzaykgyyc6cvwba15m1iwf34qz3jg-pandoc-2.0.5.drv’: 42 dependencies couldn't be built
+cannot build derivation ‘/nix/store/faansijryr9m4nwsr4h6h98bhdijxx37-xen-4.5.5.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/dhhm1z5nrs3drcdgbyccv1sxnq1svn2l-libvirt-3.10.0.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/dhhm1z5nrs3drcdgbyccv1sxnq1svn2l-libvirt-3.10.0.drv’ failed
+```
