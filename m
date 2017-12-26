@@ -1,31 +1,28 @@
-From: "James-E-A" <James-E-A@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: palemoon: enable devltools by default?
-Date: Tue, 26 Dec 2017 17:26:13 +0000
-Message-ID: <33078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmdstan: 2.9.0 -> 2.17.1
+Date: Tue, 26 Dec 2017 17:29:22 +0000
+Message-ID: <33076.r85574089@nixpkgs.nixlore.dev>
+In-Reply-To: <33076@nixpkgs.nixlore.dev>
+References: <33076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33078
-X-GitHub-Login: James-E-A
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33076#pullrequestreview-85574089
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description + Steps to reproduce
+Success for system: x86_64-linux
 
-When installing Pale Moon via `nix-env -i palemoon`, the Element Inspector, Network Monitor, and all the rest are missing.
-
-## Technical details
-
-According to https://developer.palemoon.org/Developer_Guide:Build_Instructions/Pale_Moon/Linux,
-
-> Make sure [`.mozconfig`] contains at least the following for a build that is similar to official builds:
->````
->[…]
->ac_add_options --enable-devtools
->[…]
->````
-
-While I'm sure that, given enough knowledge of Nix, this could be overridden by the end-user, it should be configured by default like the official builds..such an important piece of the browser should not be left out by default, especially when it's part of the official build configuration.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33078
+```
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+/nix/store/8qcarkhamwg60hdsj7v3lbml06x4v6bb-cmdstan-2.17.1
+```
