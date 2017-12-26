@@ -1,25 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jeaye" <jeaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
-Date: Mon, 25 Dec 2017 23:47:23 +0000
-Message-ID: <33057.c353896175@nixpkgs.nixlore.dev>
-In-Reply-To: <33057@nixpkgs.nixlore.dev>
-References: <33057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] color_coded: init at 2017-10-30
+Date: Tue, 26 Dec 2017 00:10:31 +0000
+Message-ID: <33060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#issuecomment-353896175
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33060
+X-GitHub-Login: jeaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> functions that modify data structures take structures as the last argument (because you commonly have to curry them)
+###### Motivation for this change
+It's a popular vim plugin which I'd like to have on my NixOS machines.
 
-This is true of basic functions in functional programming, but easy currying is not the ultimate merit of a function.  Agreement of the name with the order of arguments is more important.  Moreover, often currying is more confusing than useful, especially if the number of arguments is large, such as in your 5 argument version of `extendDerivation`, and it imposes the argument order that hinders reading in the typical non-carried case.
+###### Things done
 
-> But I'd rather add a function that covers all the use cases I can come up with, than introduce copy-paste later
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-You don't have to choose between these two alternatives.  It is bad to copy and paste (not always), but it is also bad to support imaginary use cases at the cost of additional complexity of mysterious features that make one question "what is this for? where is it used? oh, it is not?".  It is better to abstract and generalize as necessary and in a way supported by existing (or just written) code.
+---
 
-> `customization.nix` has copious amounts of copy-paste already, just look at the code there, like all the functions that modify outputs follow the same pattern, I would just generalize-rewrite half the functions there if I weren't sure it would cause the usual amounts of bikeshedding
+This is a bit messier than it would be with `mkDerivation`, but I've found that `buildVimPluginFrom2Nix` doesn't seem to have very good CMake support.
 
-In `customization.nix` only `addPassthru` and `hydraJob` modify outputs, and they seem dissimilar enough to be kept separate.  If your generalization would increase both the line count and the effort to understand concrete uses, it will have negative value even if it decreased copy-paste.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33060
+base-commit: 40eb14c972a216aae546ba713bf3b1a85dd20a99
