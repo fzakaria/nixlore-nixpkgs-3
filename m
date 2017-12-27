@@ -1,33 +1,39 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liferea: 1.12.0 -> 1.12.1
-Date: Wed, 27 Dec 2017 16:35:51 +0000
-Message-ID: <33111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liferea: 1.12.0 -> 1.12.1
+Date: Wed, 27 Dec 2017 16:35:52 +0000
+Message-ID: <33111.patch.0fef1ed1b17d@nixpkgs.nixlore.dev>
+In-Reply-To: <33111@nixpkgs.nixlore.dev>
+References: <33111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33111/commits/0fef1ed1b17deb5d9b84179d9bd07fa4dcca53b9
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Liferea has a new bugfix release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33111
-base-commit: b15eea6f3102e31aad3f60826ac0637b892688a9
+diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
+index 2e67cea4c93c..743da7958067 100644
+--- a/pkgs/applications/networking/newsreaders/liferea/default.nix
++++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
+@@ -6,13 +6,13 @@
+ 
+ let
+   pname = "liferea";
+-  version = "1.12.0";
++  version = "1.12.1";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${name}.tar.bz2";
+-    sha256 = "02qzg85l2vrja2qwzdbrfa4z1lp5p6lp528bv74abmxz5wlpif70";
++    sha256 = "14qx3x2xjcnydc4ma8vdac63phas7jzwbjl4b9r5hf6vxv3mpvdq";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook python3Packages.wrapPython intltool pkgconfig ];
