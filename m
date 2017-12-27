@@ -1,29 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
-Date: Wed, 27 Dec 2017 11:30:04 +0000
-Message-ID: <33057.rc158800774@nixpkgs.nixlore.dev>
-In-Reply-To: <33057.rc158794126@nixpkgs.nixlore.dev>
-References: <33057@nixpkgs.nixlore.dev> <33057.rc158794126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sata: support SATA drive timeouts
+Date: Wed, 27 Dec 2017 11:46:03 +0000
+Message-ID: <33095.c354102153@nixpkgs.nixlore.dev>
+In-Reply-To: <33095@nixpkgs.nixlore.dev>
+References: <33095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#discussion_r158800774
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33095#issuecomment-354102153
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -142,13 +142,22 @@ rec {
-> [...]
->          };
->  
->        outputsList = map outputToAttrListElement outputs;
-> -  in commonAttrs // { outputUnspecified = true; };
-> +    in commonAttrs // {
-> +      outputUnspecified = true;
-> +      drvPath = assert condition; drv.drvPath;
-> +      outPath = assert condition; drv.outPath;
+> I'm not sure it belongs in the services.smartd namespace.
 
-> `check-meta.nix` will throw before the assertion can catch it
-
-`check-meta.nix` is being changed in this PR to return a boolean.
+That's an excellent point. It should be under ```hardware``` instead. I'll take a look.
