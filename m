@@ -1,32 +1,17 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] melpaStablePackages.rcirc-menu: mark broken
-Date: Wed, 27 Dec 2017 14:02:57 +0000
-Message-ID: <33108.patch.4eb60747556e@nixpkgs.nixlore.dev>
-In-Reply-To: <33108@nixpkgs.nixlore.dev>
-References: <33108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum-ltc: 2.6.4.2 -> 2.9.3.1
+Date: Wed, 27 Dec 2017 14:34:37 +0000
+Message-ID: <33104.r85664077@nixpkgs.nixlore.dev>
+In-Reply-To: <33104@nixpkgs.nixlore.dev>
+References: <33104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33108/commits/4eb60747556e7901d6fbf85c01f6edd9e72e746b
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33104#pullrequestreview-85664077
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/emacs-modes/melpa-stable-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-index a2ba794933ea..6d23d508228b 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-@@ -164,6 +164,9 @@ self:
-       # upstream issue: missing file header
-       qiita = markBroken super.qiita;
- 
-+      # upstream issue: missing file header
-+      rcirc-menu = markBroken super.rcirc-menu;
-+
-       # upstream issue: missing file header
-       speech-tagger = markBroken super.speech-tagger;
- 
+It also seems there's a [requirement](https://github.com/pooler/electrum-ltc/blob/36712dafc001d49f0c43d906fceba871c061baab/setup.py#L48) on PySocks.
