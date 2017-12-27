@@ -1,34 +1,15 @@
 From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: stack-1.6.3 needs unliftio-0.2.1.0
-Date: Wed, 27 Dec 2017 05:50:04 +0000
-Message-ID: <33097.c354056806@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2017 05:59:51 +0000
+Message-ID: <33097.c354057733@nixpkgs.nixlore.dev>
 In-Reply-To: <33097@nixpkgs.nixlore.dev>
 References: <33097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33097#issuecomment-354056806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33097#issuecomment-354057733
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the override that needs to be applied:
-
-        unliftio = callPackage
-          ({ mkDerivation, async, base, deepseq, directory, filepath
-           , transformers, unix, unliftio-core
-           }:
-           mkDerivation {
-             pname = "unliftio";
-             version = "0.2.1.0";
-             sha256 = "09i17ajszvr1cm4x31k157mlfinxsmrmkxmjsmlvsxvch58m2lgi";
-             libraryHaskellDepends = [
-               async base deepseq directory filepath transformers unix
-               unliftio-core
-             ];
-             homepage = "https://github.com/fpco/unliftio/tree/master/unliftio#readme";
-             description = "The MonadUnliftIO typeclass for unlifting monads to IO (batteries included)";
-             license = stdenv.lib.licenses.mit;
-           }) {};
-
-But I haven't been able to figure out where to put it.
+How did this happen? Did Stack really publish a revision of [all-cabal-hashes](https://github.com/commercialhaskell/all-cabal-hashes/commit/72f75113ede74a720c73526754eeb8b0dc4f5f9a) in which Stack doesn't compile?
