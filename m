@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] way-cooler: 0.6.2 -> 0.7.0
-Date: Wed, 27 Dec 2017 17:11:08 +0000
-Message-ID: <33044.rc158843398@nixpkgs.nixlore.dev>
-In-Reply-To: <33044.rc158811583@nixpkgs.nixlore.dev>
-References: <33044@nixpkgs.nixlore.dev> <33044.rc158811583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
+Date: Wed, 27 Dec 2017 20:31:53 +0000
+Message-ID: <33054.c354173650@nixpkgs.nixlore.dev>
+In-Reply-To: <33054@nixpkgs.nixlore.dev>
+References: <33054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33044#discussion_r158843398
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33054#issuecomment-354173650
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/way-cooler/default.nix b/pkgs/applications/window-managers/way-cooler/default.nix
-> @@ -9,65 +9,62 @@ let
-> [...]
->  
-> -    way-cooler = attrs: { buildInputs = [ wlc cairo libxkbcommon fakegit ]; };
-> +    way-cooler = attrs: { buildInputs = [ wlc cairo libxkbcommon fakegit gdk_pixbuf lua5_3 ]; };
->      dbus = attrs: { buildInputs = [ pkgconfig dbus_libs ]; };
->      gobject-sys = attrs: { buildInputs = [ dbus_glib ]; };
-> +    gio-sys = attrs: { buildInputs = [ dbus_glib ]; };
-> +    gdk-pixbuf-sys = attrs: { buildInputs = [ dbus_glib ]; };
-> +    gdk-pixbuf = attrs: { buildInputs = [ dbus_glib gdk_pixbuf ]; };
-
-@ne-sted Indeed, thanks!
+@domenkozar, I'd prefer to merge the additional changes in a separate PR. Let's make small, continuous steps. If something goes wrong, a sequence of small incremental is easier to bisect and to find the cause of the issue.
