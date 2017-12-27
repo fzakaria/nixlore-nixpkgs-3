@@ -1,24 +1,22 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "kim0" <kim0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghcjsHEAD doesn't build anymore
-Date: Wed, 27 Dec 2017 21:09:13 +0000
-Message-ID: <33113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum-ltc: 2.6.4.2 -> 2.9.3.1
+Date: Wed, 27 Dec 2017 21:18:06 +0000
+Message-ID: <33104.rc158868952@nixpkgs.nixlore.dev>
+In-Reply-To: <33104.rc158805821@nixpkgs.nixlore.dev>
+References: <33104@nixpkgs.nixlore.dev> <33104.rc158805821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33113
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33104#discussion_r158868952
+X-GitHub-Login: kim0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After about an hour of debugging I've been able to work out this "tree of failure":
+> diff --git a/pkgs/applications/misc/electrum-ltc/default.nix b/pkgs/applications/misc/electrum-ltc/default.nix
+> @@ -23,6 +23,7 @@ python2Packages.buildPythonApplication rec {
+>      protobuf
+>      dnspython
+>      jsonrpclib
+> +    pyaes
 
-* GHC 8.0:
-  * cabal-install doesn't build, because it wants Cabal 2.0 which isn't bundled with GHC.
-    * We don't have an older version of cabal-install in the Hackage package set anymore?? `haskell.packages.ghc802.cabal-install` doesn't build at all. WTF?
-* GHC 8.2:
-  * shelly doesn't build, but we can just skip the checkPhase for that.
-  * haddock-api wants a haddock-library version that isn't in the Hackage package set.
-    * If I override the version of haddock-library, the haddock-api build gives me this error: `cp: missing destination file operand after '/private/tmp/nix-build-haddock-api-2.18.1.drv-0/package.conf.d/'` because haddock-library doesn't have anything in its package.conf.d directory. Why not??
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33113
+I've removed slowaes and added pysocks
