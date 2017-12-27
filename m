@@ -1,32 +1,31 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usbguard service: `rules` option should be of type 'lines'
-Date: Wed, 27 Dec 2017 15:28:33 +0000
-Message-ID: <33109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usbguard service: `rules` option should be of type 'lines'
+Date: Wed, 27 Dec 2017 15:28:34 +0000
+Message-ID: <33109.patch.8dc8bad74b6e@nixpkgs.nixlore.dev>
+In-Reply-To: <33109@nixpkgs.nixlore.dev>
+References: <33109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33109/commits/8dc8bad74b6eacceceb7c3be56adc9eae53dcbbe
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `services.usbguard.rules` option expects a string comprized of lines. To make this option more usable, I changed the type of the option from `str` to `lines`. This does not break any existing config.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/security/usbguard.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33109
-base-commit: b15eea6f3102e31aad3f60826ac0637b892688a9
+diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+index 1f2c56a9efa1..4e685e633354 100644
+--- a/nixos/modules/services/security/usbguard.nix
++++ b/nixos/modules/services/security/usbguard.nix
+@@ -56,7 +56,7 @@ in {
+       };
+ 
+       rules = mkOption {
+-        type = types.nullOr types.str;
++        type = types.nullOr types.lines;
+         default = null;
+         example = ''
+           allow with-interface equals { 08:*:* }
