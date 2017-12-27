@@ -1,15 +1,24 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "joseph-long" <joseph-long@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrootenv: breaks when root contains broken symlink
-Date: Wed, 27 Dec 2017 22:48:08 +0000
-Message-ID: <33106.c354189887@nixpkgs.nixlore.dev>
-In-Reply-To: <33106@nixpkgs.nixlore.dev>
-References: <33106@nixpkgs.nixlore.dev>
+Subject: Re: No HTTPS after enabling ACME for nginx virtualHosts in 17.09
+Date: Wed, 27 Dec 2017 22:48:57 +0000
+Message-ID: <33116.c354190098@nixpkgs.nixlore.dev>
+In-Reply-To: <33116@nixpkgs.nixlore.dev>
+References: <33116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-354189887
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33116#issuecomment-354190098
+X-GitHub-Login: joseph-long
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan: This is really bad. Can you drop by IRC?
+I realized I hadn't done `nixos-rebuild switch --upgrade` or that there were newer commits on `17.09`.
+
+No longer getting the above error, but not getting HTTPS. 
+
+```
+$ curl -i https://127.0.0.1
+curl: (7) Failed to connect to 127.0.0.1 port 443: Connection refused
+```
+
+(I checked and I have `networking.firewall.allowedTCPPorts = [ 80 443 8000 8080 ];`.)
