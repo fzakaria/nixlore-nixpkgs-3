@@ -1,27 +1,21 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
-Date: Wed, 27 Dec 2017 10:48:01 +0000
-Message-ID: <33057.rc158796439@nixpkgs.nixlore.dev>
-In-Reply-To: <33057.patch.fac3d49e486c@nixpkgs.nixlore.dev>
-References: <33057@nixpkgs.nixlore.dev> <33057.patch.fac3d49e486c@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2017 10:53:40 +0000
+Message-ID: <33057.r85650833@nixpkgs.nixlore.dev>
+In-Reply-To: <33057@nixpkgs.nixlore.dev>
+References: <33057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#discussion_r158796439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#pullrequestreview-85650833
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -1,11 +1,11 @@
-> [...]
-> +# check fails; returns `true` otherwise.
->  
-> -{ lib, config, system, meta, derivationArg, mkDerivationArg }:
-> +{ lib, config, system, meta, derivationArg }:
->  
->  let
-> -  attrs = mkDerivationArg; # TODO: probably get rid of passing this one
-> +  attrs = derivationArg // { inherit meta; };
+Approved.
 
-Revert this line, or keep it for another patch.  Doing this will actually create a new attribute set based on `derivationArg` only to lookup the `meta` attribute, while doing this on the `mkDerivationArg` will not create any new attribute set.
+I have been bitten by this issue many times in the past, mostly due to other platform packages.
+
+One question still, is there any use of having an eager check, or this only matters for packages which are in the dependency tree.  For example, one use-case of an eager validity check might be to completely refuse the addition of packages having a specific license in Nixpkgs code.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
