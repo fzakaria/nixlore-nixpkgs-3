@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustc: 1.21.0 -> 1.22.1
-Date: Tue, 26 Dec 2017 19:53:18 +0000
-Message-ID: <31982.r85585642@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2017 14:15:15 +0000
+Message-ID: <31982.c354119816@nixpkgs.nixlore.dev>
 In-Reply-To: <31982@nixpkgs.nixlore.dev>
 References: <31982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31982#pullrequestreview-85585642
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31982#issuecomment-354119816
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+@LnL7 are you going to look into it? The other platforms is just a timeout because rust takes a long time to compile.
 
-```
-Assembling stage1 compiler (aarch64-unknown-linux-gnu)
-Building stage1 std artifacts (aarch64-unknown-linux-gnu -> aarch64-unknown-linux-gnu)
-   Compiling cc v1.0.0
-   Compiling unwind v0.0.0 (file:///build/rustc-1.22.1-src/src/libunwind)
-   Compiling libc v0.2.31
-   Compiling core v0.0.0 (file:///build/rustc-1.22.1-src/src/libcore)
-   Compiling filetime v0.1.12
-   Compiling build_helper v0.1.0 (file:///build/rustc-1.22.1-src/src/build_helper)
-building of '/nix/store/zv3divslir38fikscza7x60lbp3fldm4-rustc-1.22.1.drv' timed out after 3600 seconds
-error: build of '/nix/store/zv3divslir38fikscza7x60lbp3fldm4-rustc-1.22.1.drv' failed
-```
+The last change I pushed allows for git dependencies in the Cargo.lock, but it will mean updating all the cargoSha256 again. I will do it but I want to get rust sorted out first.
