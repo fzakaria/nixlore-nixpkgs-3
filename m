@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Clean up multi-arch tools and usage
-Date: Wed, 27 Dec 2017 21:45:25 +0000
-Message-ID: <33087.merged.1514411125@nixpkgs.nixlore.dev>
-In-Reply-To: <33087@nixpkgs.nixlore.dev>
-References: <33087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plasma5: add qtvirtualkeyboard support
+Date: Wed, 27 Dec 2017 21:53:55 +0000
+Message-ID: <33115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33087
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33115
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad1a1ee7dddf12dd018021d5b86ac3fbd8f95a70.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   ~~- [ ] macOS~~
+   ~~- [ ] other Linux distributions~~
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33115
+base-commit: 47a71e942656ca3b24858022a8b7e9507b46fbf7
