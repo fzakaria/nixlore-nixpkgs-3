@@ -1,32 +1,44 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] testssl: refactor and improve expression
-Date: Wed, 27 Dec 2017 12:26:48 +0000
-Message-ID: <33105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] testssl: refactor and improve expression
+Date: Wed, 27 Dec 2017 12:26:49 +0000
+Message-ID: <33105.patch.f3ec623b7048@nixpkgs.nixlore.dev>
+In-Reply-To: <33105@nixpkgs.nixlore.dev>
+References: <33105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33105/commits/f3ec623b7048da2252572f19c72233b1312d941a
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This just improves readability of the expression.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/testssl/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33105
-base-commit: 5c66d653a267ecbddcc0e7d0025564006105dc51
+diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
+index dc7c961856d6..50ebee4a0ce5 100644
+--- a/pkgs/applications/networking/testssl/default.nix
++++ b/pkgs/applications/networking/testssl/default.nix
+@@ -1,7 +1,11 @@
+ { stdenv, fetchFromGitHub, pkgs }:
+ 
+-stdenv.mkDerivation rec {
++let
+   version = "2.9.5-1";
++  pwdBinPath = "${stdenv.lib.makeBinPath (with pkgs; [ coreutils ])}/pwd";
++  opensslBinPath = "${stdenv.lib.makeBinPath (with pkgs; [ openssl ])}/openssl";
++
++in stdenv.mkDerivation rec {
+   name = "testssl.sh-${version}";
+ 
+   src = fetchFromGitHub {
+@@ -17,8 +21,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./testssl.patch ];
+ 
+-  pwdBinPath = "${stdenv.lib.makeBinPath (with pkgs; [ coreutils ])}/pwd";
+-  opensslBinPath = "${stdenv.lib.makeBinPath (with pkgs; [ openssl ])}/openssl";
+   postPatch = ''
+     sed -i -e "s|/bin/pwd|${pwdBinPath}|g"                                     \
+            -e "s|TESTSSL_INSTALL_DIR:-\"\"|TESTSSL_INSTALL_DIR:-\"$out\"|g"    \
