@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Feh_is_added_to_the_system_PATH_when_=E2=80=9Conly=E2=80=9D?= =?utf-8?q?_Xfce_is_enabled.?=
-Date: Thu, 21 Dec 2017 01:44:07 +0000
-Message-ID: <17450.closed.1513820647@nixpkgs.nixlore.dev>
-In-Reply-To: <17450@nixpkgs.nixlore.dev>
-References: <17450@nixpkgs.nixlore.dev>
+Subject: Re: Unfree software is unintuitively hidden for new users
+Date: Wed, 27 Dec 2017 08:24:48 +0000
+Message-ID: <17126.c354074499@nixpkgs.nixlore.dev>
+In-Reply-To: <17126@nixpkgs.nixlore.dev>
+References: <17126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17450
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-354074499
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Another one: https://botbot.me/freenode/nixos/2017-12-27/?msg=95086544&page=3
