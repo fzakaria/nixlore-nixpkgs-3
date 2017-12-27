@@ -1,28 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protocol: init at 20171226
+Subject: Re: [PATCH 0/1] bazel: 0.8.0 -> 0.9.0
 Date: Wed, 27 Dec 2017 22:50:57 +0000
-Message-ID: <33065.r85744249@nixpkgs.nixlore.dev>
-In-Reply-To: <33065@nixpkgs.nixlore.dev>
-References: <33065@nixpkgs.nixlore.dev>
+Message-ID: <33082.r85744248@nixpkgs.nixlore.dev>
+In-Reply-To: <33082@nixpkgs.nixlore.dev>
+References: <33082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33065#pullrequestreview-85744249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33082#pullrequestreview-85744248
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+Failure for system: aarch64-linux
 
 ```
-Testing Valid Spec 'Field_32:32,Field_16:16,Field_56:56?numbers=0'
-Testing Valid Spec 'Field_32:32,Field_16:16,Field_32:32?numbers=0'
-Testing Valid Spec 'Field_8:8,Field_8:8,Field_8:8,Field_8:8,Field_12:12,Field_17:17,Field_22:22,Field_8:8,Field_5:5?numbers=0'
-Testing Valid Spec 'Field_16:16,Field_8:8,Field_8:8?numbers=0,bits=16'
-Testing Valid Spec 'Field_16:16,Field_32:32?numbers=0,bits=16'
-Testing Valid Spec 'Field_64:64?numbers=0,bits=16'
-Testing Valid Spec 'Field_64:64?bits=64'
-Testing Valid Spec 'Source Port:16,Destination Port:16,Sequence Number:32,Acknowledgment Number:32,Offset:4,Res.:4,Flags:8,Window:16,Checksum:16,Urgent Pointer:16,Options:24,Padding:8'
-Testing Valid Spec 'Field_32:32?numbers=0,startchar=1,endchar=2,oddchar=3,evenchar=4,sepchar=5'
-/nix/store/cbbmg69dznwm6jvbv4444wida7a9vawq-python3.6-protocol-20171226
+error: while evaluating the attribute 'buildInputs' of the derivation 'bazel-0.9.0' at /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/stdenv/generic/make-derivation.nix:98:11:
+while evaluating the attribute 'buildInputs' of the derivation 'openjdk-8u152b16' at /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/stdenv/generic/make-derivation.nix:98:11:
+while evaluating the attribute 'buildCommand' of the derivation 'openjdk-bootstrap' at /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/stdenv/generic/make-derivation.nix:98:11:
+No bootstrap for system
 ```
