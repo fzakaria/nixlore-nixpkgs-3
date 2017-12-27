@@ -1,27 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildkite: allow configuration and actual use of agent-specific hooks
-Date: Wed, 27 Dec 2017 18:21:22 +0000
-Message-ID: <32387.rc158851280@nixpkgs.nixlore.dev>
-In-Reply-To: <32387.rc155831169@nixpkgs.nixlore.dev>
-References: <32387@nixpkgs.nixlore.dev> <32387.rc155831169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: Fixes build with missing SWIG_PACKAGE
+Date: Wed, 27 Dec 2017 22:58:50 +0000
+Message-ID: <32230.c354191745@nixpkgs.nixlore.dev>
+In-Reply-To: <32230@nixpkgs.nixlore.dev>
+References: <32230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32387#discussion_r158851280
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32230#issuecomment-354191745
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-> @@ -98,10 +106,12 @@ in
-> [...]
->              meta-data="${cfg.meta-data}"
-> -            hooks-path="${pkgs.buildkite-agent}/share/hooks"
-> +            hooks-path="${cfg.hooks-path}"
->              build-path="/var/lib/buildkite-agent/builds"
->              bootstrap-script="${pkgs.buildkite-agent}/share/bootstrap.sh"
->              EOF
-> +
-> +            chmod +x ${cfg.hooks-path}/* 2>/dev/null || true # Guard against read-only paths.
-
-Done.
+@Mic92 @joachifm, sorry for taking that long to update the pull request. Now it works and uses fetchFromGitHub.
