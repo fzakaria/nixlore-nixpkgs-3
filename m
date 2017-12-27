@@ -1,15 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] kde-applications: 17.08.3 -> 17.12.0
-Date: Wed, 27 Dec 2017 14:23:41 +0000
-Message-ID: <32927.c354120937@nixpkgs.nixlore.dev>
-In-Reply-To: <32927@nixpkgs.nixlore.dev>
-References: <32927@nixpkgs.nixlore.dev>
+Subject: Re: Xfce: "Don't show this message again" not working
+Date: Wed, 27 Dec 2017 15:52:23 +0000
+Message-ID: <32894.c354133093@nixpkgs.nixlore.dev>
+In-Reply-To: <32894@nixpkgs.nixlore.dev>
+References: <32894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927#issuecomment-354120937
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32894#issuecomment-354133093
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working great here. @ttuegel, do you want this to go to staging first or we merge straight to master?
+I couldn't reproduce this with other applets. On a general note, I would also suggest to use connman, I find that it works much better than NetworkManager:
+
+```
+{ pkgs, ... }:
+
+{
+  networking = {
+    connman.enable = true;
+    wireless = {
+      enable = true;
+      # Workaround for https://github.com/NixOS/nixpkgs/issues/23196
+      networks.dummy.psk = "dummy123";
+    };
+  };
+
+  environment.systemPackages = with pkgs; [
+    connman-gtk
+    gnome3.dconf
+  ];
+}
+```
