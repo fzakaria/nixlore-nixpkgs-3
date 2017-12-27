@@ -1,37 +1,30 @@
 From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Werkzerg reloader crashes due to Nix wrapped scripts
-Date: Wed, 27 Dec 2017 00:21:34 +0000
-Message-ID: <33093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] werkzeug: patch reloader to find nix wrapped python scripts
+Date: Wed, 27 Dec 2017 00:30:54 +0000
+Message-ID: <33094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33094
 X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Fixes #33093
 
-Werkzerg (a python framework; used by Flask for example) has a function that reloads the server while you are developing it.  This crashes on NixOS, since it is wrapped as a shell script:
+###### Motivation for this change
 
-```
- * Serving Flask app "main"
- * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
- * Restarting with stat
-  File "/nix/store/ya4r3zvl1abad8rkql804q9slhbp3n5d-python3.6-Flask-0.12.2/bin/flask", line 2
-    export PATH=/nix/store/839vm39v1wnb6zw0hn66g834n08735yg-python3-3.6.3/bin:/nix/store/ya4r3zvl1abad8rkql804q9slhbp3n5d-python3.6-Flask-0.12.2/bin:/nix/store/wl6gn1ll6zfxpv3k7a6aq7sdq47f0xzx-python3.6-setuptools-36.4.0/bin${PATH:+:}$PATH
-              ^
-SyntaxError: invalid syntax
-```
+Currently, the werkzeug will crash if the entrypoint is wrapped by Nix (for example;
 
-Werkzerg tried to reload the app based on `sys.argv[0]`; however, this is mangled by NixOS and does not point to the real python script.
+This commit adds a patch to fix this.  This patch is quite Nix specific; and therefore would not make sense to upstream.
 
-### Steps to reproduce
+An alternate way to fix this would be to stop Nix from changing the `sys.argv[0]` value when wrapping python scripts.  However, I assume that the `sys.argv[0]` reassignment happens for a reason; and it is simple to patch werkzeug.
 
-Using flask (aka. `nix-env -i python3.6-Flask`)
+###### How to test
 
-Create a file `main.py`:
+This can be tested using Flask.
 
+Create a script `main.py`:
 ```python3
 from flask import Flask
 
@@ -41,34 +34,29 @@ app = Flask(__name__)
 def index():
     return 'Hello World'
 ```
-
-Attempt to run it with the reloader:
-
+Then run it using Flask:
 ```
+nix-env -i python3.6-Flask
 FLASK_APP=main.py flask run --reloader
 ```
+When using the old version; this will crash during startup (as descried in https://github.com/NixOS/nixpkgs/issues/33093).
 
-Currently, it will crash with the error as above:
+When using the patch; this will run and not crash.  The reloader will as intended.
 
-```
- * Serving Flask app "main"
- * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
- * Restarting with stat
-  File "/nix/store/ya4r3zvl1abad8rkql804q9slhbp3n5d-python3.6-Flask-0.12.2/bin/flask", line 2
-    export PATH=/nix/store/839vm39v1wnb6zw0hn66g834n08735yg-python3-3.6.3/bin:/nix/store/ya4r3zvl1abad8rkql804q9slhbp3n5d-python3.6-Flask-0.12.2/bin:/nix/store/wl6gn1ll6zfxpv3k7a6aq7sdq47f0xzx-python3.6-setuptools-36.4.0/bin${PATH:+:}$PATH
-              ^
-SyntaxError: invalid syntax
-```
+###### Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.66, NixOS, 17.09.2281.b4a0c011e81 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2281.b4a0c011e81"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33093
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33094
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
