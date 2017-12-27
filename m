@@ -1,15 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: Avoid patchShebangs in the darwin build
-Date: Wed, 27 Dec 2017 00:51:46 +0000
-Message-ID: <33084.c354030893@nixpkgs.nixlore.dev>
-In-Reply-To: <33084@nixpkgs.nixlore.dev>
-References: <33084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sata: support SATA drive timeouts
+Date: Wed, 27 Dec 2017 01:20:20 +0000
+Message-ID: <33095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33084#issuecomment-354030893
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33095
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm @johbo any idea why it is failing on Linux?
+###### Motivation for this change
+
+SATA tries support setting a timeout value to avoid a software RAID crapping out completely in case of failure. I've been running with this enabled for 6 months but as I haven't had any dying disks I don't know if it *actually* does what I think it does...
+
+Cc: @kevlar1818
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33095
+base-commit: 303d7b10d7d8deb602851b8b8b152eba6b0927e9
