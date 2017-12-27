@@ -1,87 +1,32 @@
-From: "Owen Lynch" <oclynch888@gmail.com>
+From: "olynch" <olynch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] denemo: init at 2.2.0
-Date: Wed, 27 Dec 2017 02:59:08 +0000
-Message-ID: <33098.patch.ee4aa5632041@nixpkgs.nixlore.dev>
-In-Reply-To: <33098@nixpkgs.nixlore.dev>
-References: <33098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pjsip: 2.6 -> 2.7.1
+Date: Wed, 27 Dec 2017 03:13:20 +0000
+Message-ID: <33099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33098/commits/ee4aa56320410481399caaa3e505bbe6d37730cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33099
 X-GitHub-Login: olynch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/denemo/default.nix | 37 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  6 +++-
- 2 files changed, 42 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/audio/denemo/default.nix
+###### Motivation for this change
+Updated version, fixed compilation issue (ld has trouble linking c++ binaries).
 
-diff --git a/pkgs/applications/audio/denemo/default.nix b/pkgs/applications/audio/denemo/default.nix
-new file mode 100644
-index 000000000000..be941bc3db29
---- /dev/null
-+++ b/pkgs/applications/audio/denemo/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchurl, pkgconfig
-+, libjack2, gettext, intltool, guile_2_0, lilypond
-+, glib, libxml2, librsvg, libsndfile, aubio
-+, gtk3, gtksourceview, evince, fluidsynth, rubberband
-+, portaudio, portmidi, fftw, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  name = "denemo-${version}";
-+  version = "2.2.0";
-+
-+  src = fetchurl {
-+    url = "http://ftp.gnu.org/gnu/denemo/denemo-${version}.tar.gz";
-+    sha256 = "18zcs4xmfj4vpzi15dj7k5bjzzzlr3sjf9xhrrgy4samrrdpqzfh";
-+  };
-+
-+  buildInputs = [
-+    libjack2 gettext guile_2_0 lilypond pkgconfig glib libxml2 librsvg libsndfile
-+    aubio gtk3 gtksourceview evince fluidsynth rubberband portaudio fftw portmidi
-+    makeWrapper
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/denemo --prefix PATH : ${lilypond}/bin
-+  '';
-+
-+  nativeBuildInputs = [
-+    intltool
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Music notation and composition software used with lilypond";
-+    homepage = http://denemo.org;
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.olynch ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc415f624c85..ca3e3cf2f89a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1220,7 +1220,7 @@ with pkgs;
-   mpdris2 = callPackage ../tools/audio/mpdris2 { };
- 
-   nfdump = callPackage ../tools/networking/nfdump { };
--  
-+
-   nrsc5 = callPackage ../applications/misc/nrsc5 { };
- 
-   onboard = callPackage ../applications/misc/onboard { };
-@@ -14484,6 +14484,10 @@ with pkgs;
- 
-   devede = callPackage ../applications/video/devede { };
- 
-+  denemo = callPackage ../applications/audio/denemo {
-+    inherit (gnome3) gtksourceview;
-+  };
-+
-   dvb_apps  = callPackage ../applications/video/dvb-apps { };
- 
-   dvdauthor = callPackage ../applications/video/dvdauthor { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33099
+base-commit: 59087261172d07e377c81e2ab799f1633d35039c
