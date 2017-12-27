@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add new dep on at_spi2_atk
-Date: Wed, 27 Dec 2017 08:33:50 +0000
-Message-ID: <33062.c354075773@nixpkgs.nixlore.dev>
-In-Reply-To: <33062@nixpkgs.nixlore.dev>
-References: <33062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.8.0 -> 0.9.0
+Date: Wed, 27 Dec 2017 08:36:47 +0000
+Message-ID: <33082.c354076160@nixpkgs.nixlore.dev>
+In-Reply-To: <33082@nixpkgs.nixlore.dev>
+References: <33082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33062#issuecomment-354075773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33082#issuecomment-354076160
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @msteen
+Can you use the template.
