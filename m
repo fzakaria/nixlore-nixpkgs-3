@@ -1,31 +1,53 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plasma5: add qtvirtualkeyboard support
-Date: Wed, 27 Dec 2017 21:53:55 +0000
-Message-ID: <33115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5: Add qtvirtualkeyboard submodule
+Date: Wed, 27 Dec 2017 21:53:56 +0000
+Message-ID: <33115.patch.907face4642e@nixpkgs.nixlore.dev>
+In-Reply-To: <33115@nixpkgs.nixlore.dev>
+References: <33115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33115/commits/907face4642ed705c69c114dc6961b9eef2e9fa6
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   ~~- [ ] macOS~~
-   ~~- [ ] other Linux distributions~~
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/5.9/default.nix             | 3 ++-
+ .../libraries/qt-5/modules/qtvirtualkeyboard.nix            | 6 ++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33115
-base-commit: 47a71e942656ca3b24858022a8b7e9507b46fbf7
+diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
+index 0582a9f3f825..7bf61c98086a 100644
+--- a/pkgs/development/libraries/qt-5/5.9/default.nix
++++ b/pkgs/development/libraries/qt-5/5.9/default.nix
+@@ -91,6 +91,7 @@ let
+       qtsvg = callPackage ../modules/qtsvg.nix {};
+       qttools = callPackage ../modules/qttools.nix {};
+       qttranslations = callPackage ../modules/qttranslations.nix {};
++      qtvirtualkeyboard = callPackage ../modules/qtvirtualkeyboard.nix {};
+       qtwayland = callPackage ../modules/qtwayland.nix {};
+       qtwebchannel = callPackage ../modules/qtwebchannel.nix {};
+       qtwebengine = callPackage ../modules/qtwebengine.nix {};
+@@ -104,7 +105,7 @@ let
+         qtcharts qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
+         qtimageformats qtlocation qtmultimedia qtquickcontrols qtscript
+         qtsensors qtserialport qtsvg qttools qttranslations qtwebsockets
+-        qtx11extras qtxmlpatterns
++        qtx11extras qtxmlpatterns qtvirtualkeyboard
+       ] ++ optional (!stdenv.isDarwin) qtwayland
+         ++ optional (stdenv.isDarwin) qtmacextras);
+ 
+diff --git a/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix b/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
+new file mode 100644
+index 000000000000..2ba720c8eedc
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
+@@ -0,0 +1,6 @@
++{ qtModule, qtbase, qtdeclarative, qtsvg, hunspell  }:
++
++qtModule {
++  name = "qtvirtualkeyboard";
++  qtInputs = [ qtbase qtdeclarative qtsvg hunspell ];
++}
