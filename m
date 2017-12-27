@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "ar: command not found" in cross-compiling glibc-2.26-75-armv6l-unknown-linux-gnueabihf-armv6l-unknown-linux-gnueabihf
-Date: Wed, 27 Dec 2017 13:51:20 +0000
-Message-ID: <33023.c354116815@nixpkgs.nixlore.dev>
-In-Reply-To: <33023@nixpkgs.nixlore.dev>
-References: <33023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] kde-applications: 17.08.3 -> 17.12.0
+Date: Wed, 27 Dec 2017 14:23:41 +0000
+Message-ID: <32927.c354120937@nixpkgs.nixlore.dev>
+In-Reply-To: <32927@nixpkgs.nixlore.dev>
+References: <32927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33023#issuecomment-354116815
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32927#issuecomment-354120937
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So feel free to rebase your changes on the second one instead, @bgamari and I should be able to encorperate it there ahead of the first being merged.
+Working great here. @ttuegel, do you want this to go to staging first or we merge straight to master?
