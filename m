@@ -1,39 +1,31 @@
-From: "Bojan Nikolic" <bojan@bnikolic.co.uk>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bintools-wrapper: symlink all programs that do not need wrapping
-Date: Wed, 27 Dec 2017 16:04:37 +0000
-Message-ID: <33110.patch.fdfcae0ea00e@nixpkgs.nixlore.dev>
-In-Reply-To: <33110@nixpkgs.nixlore.dev>
-References: <33110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.21.0 -> 0.21.2
+Date: Wed, 27 Dec 2017 16:15:30 +0000
+Message-ID: <33083.c354136560@nixpkgs.nixlore.dev>
+In-Reply-To: <33083@nixpkgs.nixlore.dev>
+References: <33083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33110/commits/fdfcae0ea00e39a2ea90aa61bdd22f7735d785b4
-X-GitHub-Login: bnikolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33083#issuecomment-354136560
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/bintools-wrapper/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+I can grant you access to an aarch64 build box but not Darwin:
+https://github.com/nix-community/aarch64-build-box
+On Wed, Dec 27, 2017 at 10:40 AM Kamil Chmielewski <notifications@github.com>
+wrote:
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 0dcae204824d..83584569fa6d 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -141,10 +141,12 @@ stdenv.mkDerivation {
-     '')
- 
-     + ''
--      # Create a symlink to as (the assembler).
--      if [ -e $ldPath/${targetPrefix}as ]; then
--        ln -s $ldPath/${targetPrefix}as $out/bin/${targetPrefix}as
--      fi
-+      # Create symlinks to programs that do not need wraps
-+      for exe in addr2line coffdump gprof nm readelf strip ar dlltool objcopy size sysdump as dllwrap objdump srconv windmc c++filt elfedit nlmconv ranlib strings windres; do 
-+        if [ -e $ldPath/${targetPrefix}$exe ]; then
-+           ln -s $ldPath/${targetPrefix}$exe $out/bin/${targetPrefix}$exe
-+        fi
-+      done
- 
-     '' + (if !useMacosReexportHack then ''
-       wrap ${targetPrefix}ld ${./ld-wrapper.sh} ''${ld:-$ldPath/${targetPrefix}ld}
+> How can I rerun darwin/aarch64 builds? I can try to fix it.
+>
+> —
+> You are receiving this because you were mentioned.
+>
+>
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/33083#issuecomment-354131306>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AYRM6tfbzG0bNHPA97PRoSYFcWma5BmWks5tEmTogaJpZM4RM97i>
+> .
+>
