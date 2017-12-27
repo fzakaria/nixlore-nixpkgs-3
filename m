@@ -1,32 +1,32 @@
 From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] melpaStablePackages.eterm-256color: fix bad `markBroken`
-Date: Wed, 27 Dec 2017 14:02:55 +0000
-Message-ID: <33108.patch.8043782b8f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] melpaStablePackages.insert-shebang: mark broken
+Date: Wed, 27 Dec 2017 14:02:56 +0000
+Message-ID: <33108.patch.85fbf141aead@nixpkgs.nixlore.dev>
 In-Reply-To: <33108@nixpkgs.nixlore.dev>
 References: <33108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33108/commits/8043782b8f3a77e9943bb18c4238ff25db0704c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33108/commits/85fbf141aeadee0192c873277a831f091b9e720f
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I type `emacs` much more readily than `eterm`.
 ---
- pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../applications/editors/emacs-modes/melpa-stable-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-index b0ccf8349ca0..486d392307a5 100644
+index 486d392307a5..a2ba794933ea 100644
 --- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
 +++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-@@ -86,7 +86,7 @@ self:
-       };
+@@ -118,6 +118,9 @@ self:
+       # upstream issue: missing file header
+       initsplit = markBroken super.initsplit;
  
-       # upstream issue: doesn't build
--      eterm-256color = markBroken super.emacs-256color;
-+      eterm-256color = markBroken super.eterm-256color;
++      # upstream issue: recipe fails
++      insert-shebang = markBroken super.insert-shebang;
++
+       # Expects bash to be at /bin/bash
+       ivy-rtags = markBroken super.ivy-rtags;
  
-       # upstream issue: missing dependency highlight
-       evil-search-highlight-persist = markBroken super.evil-search-highlight-persist;
