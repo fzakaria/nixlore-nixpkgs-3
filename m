@@ -1,74 +1,28 @@
-From: "Sam Parkinson" <sam@sam.today>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werkzerg: patch reloader to find nix wrapped python scripts
-Date: Wed, 27 Dec 2017 00:30:55 +0000
-Message-ID: <33094.patch.0337355ef812@nixpkgs.nixlore.dev>
-In-Reply-To: <33094@nixpkgs.nixlore.dev>
-References: <33094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: Avoid patchShebangs in the darwin build
+Date: Wed, 27 Dec 2017 00:50:40 +0000
+Message-ID: <33084.r85601663@nixpkgs.nixlore.dev>
+In-Reply-To: <33084@nixpkgs.nixlore.dev>
+References: <33084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33094/commits/0337355ef8125423635e69817cb6bfe2d743d77e
-X-GitHub-Login: samdroid-apps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33084#pullrequestreview-85601663
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #33093
----
- ...-wrapped-path-when-reloading-scripts.patch | 35 +++++++++++++++++++
- .../python-modules/werkzeug/default.nix       |  1 +
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/werkzeug/0001-Check-wrapped-path-when-reloading-scripts.patch
+Failure for system: x86_64-linux
 
-diff --git a/pkgs/development/python-modules/werkzeug/0001-Check-wrapped-path-when-reloading-scripts.patch b/pkgs/development/python-modules/werkzeug/0001-Check-wrapped-path-when-reloading-scripts.patch
-new file mode 100644
-index 000000000000..c825ab93c016
---- /dev/null
-+++ b/pkgs/development/python-modules/werkzeug/0001-Check-wrapped-path-when-reloading-scripts.patch
-@@ -0,0 +1,35 @@
-+From ed50577064391a247e03082dcebf5ba118020bd6 Mon Sep 17 00:00:00 2001
-+From: Sam Parkinson <sam@sam.today>
-+Date: Wed, 27 Dec 2017 11:15:59 +1100
-+Subject: [PATCH] Check wrapped path when reloading scripts
-+
-+Nix wraps the python script in a shell script for system installed
-+utils (like Flask).  This previously caused a crash; as python can not
-+run a shell script.
-+
-+This commit makes the reloader check for the wrapped version; so
-+that the reloader finds the python script as it expects
-+---
-+ werkzeug/_reloader.py | 6 ++++++
-+ 1 file changed, 6 insertions(+)
-+
-+diff --git a/werkzeug/_reloader.py b/werkzeug/_reloader.py
-+index c4ca2714..883879b7 100644
-+--- a/werkzeug/_reloader.py
-++++ b/werkzeug/_reloader.py
-+@@ -60,6 +60,12 @@ def _get_args_for_reloading():
-+     if os.name == 'nt' and not os.path.exists(py_script) and \
-+        os.path.exists(py_script + '.exe'):
-+         py_script += '.exe'
-++
-++    dirname, basename = os.path.split(py_script)
-++    nix_inner = os.path.join(dirname, '.{}-wrapped'.format(basename))
-++    if os.path.isfile(nix_inner):
-++        py_script = nix_inner
-++
-+     rv.append(py_script)
-+     rv.extend(sys.argv[1:])
-+     return rv
-+-- 
-+2.15.0
-+
-diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-index 5979d895a747..00b8a0ba277d 100644
---- a/pkgs/development/python-modules/werkzeug/default.nix
-+++ b/pkgs/development/python-modules/werkzeug/default.nix
-@@ -11,6 +11,7 @@ buildPythonPackage rec {
-     inherit pname version;
-     sha256 = "09mv4cya3lywkn4mi3qrqmjgwiw99kdk03dk912j8da6ny3pnflh";
-   };
-+  patches = [ ./0001-Check-wrapped-path-when-reloading-scripts.patch ];
- 
-   LC_ALL = "en_US.UTF-8";
- 
+```
+cannot build derivation ‘/nix/store/snn1c2g9395apg9m0bnlgmnm0wp77ygg-yaml-0.8.25.drv’: 17 dependencies couldn't be built
+cannot build derivation ‘/nix/store/ig7gi36gxa21h2wvfn8kgkh9cjsnmn0c-x509-system-1.6.6.drv’: 6 dependencies couldn't be built
+cannot build derivation ‘/nix/store/h8f6mdfmskcl45b5h5hxfpyvqap9piki-x509-validation-1.6.9.drv’: 15 dependencies couldn't be built
+cannot build derivation ‘/nix/store/vixjq0z2vncrg818pvklvij763jb40yk-tls-1.4.0.drv’: 14 dependencies couldn't be built
+cannot build derivation ‘/nix/store/3hjqfnikz92994zk5nc5rwsv9b310sr1-connection-0.2.8.drv’: 11 dependencies couldn't be built
+cannot build derivation ‘/nix/store/79y9yka3nc0hpamc6mv7f6xpv1vmi6v4-http-client-tls-0.3.5.1.drv’: 14 dependencies couldn't be built
+cannot build derivation ‘/nix/store/0w7fzaykgyyc6cvwba15m1iwf34qz3jg-pandoc-2.0.5.drv’: 42 dependencies couldn't be built
+cannot build derivation ‘/nix/store/faansijryr9m4nwsr4h6h98bhdijxx37-xen-4.5.5.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/dhhm1z5nrs3drcdgbyccv1sxnq1svn2l-libvirt-3.10.0.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/dhhm1z5nrs3drcdgbyccv1sxnq1svn2l-libvirt-3.10.0.drv’ failed
+```
