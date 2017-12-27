@@ -1,128 +1,28 @@
-From: "joseph-long" <joseph-long@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No HTTPS after enabling ACME for nginx virtualHosts in 17.09
-Date: Wed, 27 Dec 2017 22:55:57 +0000
-Message-ID: <33116.c354191420@nixpkgs.nixlore.dev>
-In-Reply-To: <33116@nixpkgs.nixlore.dev>
-References: <33116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmeter: 2.11 -> 3.3 and fix java command not found
+Date: Wed, 27 Dec 2017 23:08:30 +0000
+Message-ID: <33081.r85745593@nixpkgs.nixlore.dev>
+In-Reply-To: <33081@nixpkgs.nixlore.dev>
+References: <33081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33116#issuecomment-354191420
-X-GitHub-Login: joseph-long
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33081#pullrequestreview-85745593
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contents of 6mvj4mlb8ldpa33wdp2i13fq6a81r3d8-nginx.conf
+Success for system: x86_64-linux
 
 ```
-user nginx nginx;
-error_log stderr;
-daemon off;
-
-
-
-events {
-  
-}
-
-
-http {
-  include /nix/store/hzfvxq1g1awvzabhhzlmbgsyfxarf9f8-nginx-1.12.1/conf/mime.types;
-  include /nix/store/hzfvxq1g1awvzabhhzlmbgsyfxarf9f8-nginx-1.12.1/conf/fastcgi.conf;
-  include /nix/store/hzfvxq1g1awvzabhhzlmbgsyfxarf9f8-nginx-1.12.1/conf/uwsgi_params;
-
-  
-  
-
-  # optimisation
-sendfile on;
-tcp_nopush on;
-tcp_nodelay on;
-keepalive_timeout 65;
-types_hash_max_size 2048;
-
-
-  ssl_protocols TLSv1.2;
-  ssl_ciphers EECDH+aRSA+AESGCM:EDH+aRSA:EECDH+aRSA:+AES256:+AES128:+SHA1:!CAMELLIA:!SEED:!3DES:!DES:!RC4:!eNULL;
-  
-
-  ssl_session_cache shared:SSL:42m;
-ssl_session_timeout 23m;
-ssl_ecdh_curve secp384r1;
-ssl_prefer_server_ciphers on;
-ssl_stapling on;
-ssl_stapling_verify on;
-
-
-  gzip on;
-gzip_disable "msie6";
-gzip_proxied any;
-gzip_comp_level 9;
-gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
-gzip_vary on;
-
-
-  proxy_redirect          off;
-proxy_connect_timeout   90;
-proxy_send_timeout      90;
-proxy_read_timeout      90;
-proxy_http_version      1.0;
-include /nix/store/1xx57vizpzwz22b0al0cwbqv8sp9zyix-nginx-recommended-proxy-headers.conf;
-
-
-  # $connection_upgrade is used for websocket proxying
-  map $http_upgrade $connection_upgrade {
-      default upgrade;
-      ''      close;
-  }
-  client_max_body_size 10m;
-
-  server_tokens off;
-
-  
-
-  
-
-server {
-  listen 0.0.0.0:80 ;
-listen [::]:80 ;
-  server_name joseph-long.com www.joseph-long.com;
-  location /.well-known/acme-challenge {
-  
-  root /var/lib/acme/acme-challenge;
-  auth_basic off;
-}
-
-
-  
-  
-  
-
-  
-
-  location / {
-  
-  
-  
-  
-  
-  root /srv/www;
-  
-  
-  
-}
-
-
-  
-}
-
-
-  
-
-  
-}
-
-
-
-
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/bin/shutdown.sh: interpreter directive changed from "/bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/bin/jmeter: interpreter directive changed from " /bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/bin/heapdump.sh: interpreter directive changed from "/bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/bin/mirror-server: interpreter directive changed from "/bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/bin/jmeter-server: interpreter directive changed from "/bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/bin/mirror-server.sh: interpreter directive changed from "/bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/extras/schematic.sh: interpreter directive changed from " /bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3/extras/proxycert.sh: interpreter directive changed from "/bin/sh" to "/nix/store/65l6hr8snf4v823f974k97jc65i7bhvf-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-jmeter-3.3.drv-0 in /nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3...
+/nix/store/4h8q5413i4lbifwh6y649s3aaf712988-jmeter-3.3
 ```
