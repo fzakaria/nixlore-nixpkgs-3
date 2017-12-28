@@ -1,36 +1,132 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Ingolf Wagner" <contact@ingolf-wagner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vcvrack: init at 0.5.1
-Date: Thu, 28 Dec 2017 11:50:44 +0000
-Message-ID: <33132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rtmidi: 2.1.1 -> 3.0.0 (as rtmidi3)
+Date: Thu, 28 Dec 2017 11:50:45 +0000
+Message-ID: <33132.patch.5db4ef45637c@nixpkgs.nixlore.dev>
+In-Reply-To: <33132@nixpkgs.nixlore.dev>
+References: <33132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132/commits/5db4ef45637c8bfa6d0efde69406fdfad8891585
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-VCVRack is an aweseome tool and a joy to play around with.
-I had to update `rtmidi` and `glew` to make it work (they are separate commits though)
-
-I'm not sure about the version handling of `rtmidi` this is a major version bump (2.1.1 -> 3.0.0).
-Somebody should check this thing with the `nox` I'm not that deep into `Nix` to understand what is going on there.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (using [my overlay](https://github.com/mrVanDalo/nix-overlay) )
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/audio/rtmidi/default.nix        | 29 -------------------
+ .../libraries/audio/rtmidi/rtmidi2.nix        | 29 +++++++++++++++++++
+ .../libraries/audio/rtmidi/rtmidi3.nix        | 14 +++++++++
+ pkgs/top-level/all-packages.nix               |  6 +++-
+ 4 files changed, 48 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/libraries/audio/rtmidi/default.nix
+ create mode 100644 pkgs/development/libraries/audio/rtmidi/rtmidi2.nix
+ create mode 100644 pkgs/development/libraries/audio/rtmidi/rtmidi3.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33132
-base-commit: fbbb6c54afbbda0e38268c09b3d8803a0e345977
+diff --git a/pkgs/development/libraries/audio/rtmidi/default.nix b/pkgs/development/libraries/audio/rtmidi/default.nix
+deleted file mode 100644
+index 022c55045967..000000000000
+--- a/pkgs/development/libraries/audio/rtmidi/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2, alsaLib, pkgconfig }:
+-
+-stdenv.mkDerivation rec {
+-  version = "2.1.1";
+-  name = "rtmidi-${version}";
+-
+-  src = fetchFromGitHub {
+-    owner = "thestk";
+-    repo = "rtmidi";
+-    rev = "${version}";
+-    sha256 = "11pl45lp8sq5xkpipwk622w508nw0qcxr03ibicqn1lsws0hva96";
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ autoconf automake libtool libjack2 alsaLib ];
+-
+-  preConfigure = ''
+-    ./autogen.sh --no-configure
+-    ./configure
+-  '';
+-
+-  meta = {
+-    description = "A set of C++ classes that provide a cross platform API for realtime MIDI input/output";
+-    homepage =  http://www.music.mcgill.ca/~gary/rtmidi/;
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = [ stdenv.lib.maintainers.magnetophon ];
+-    platforms = with stdenv.lib.platforms; linux ++ darwin;
+-  };
+-}
+diff --git a/pkgs/development/libraries/audio/rtmidi/rtmidi2.nix b/pkgs/development/libraries/audio/rtmidi/rtmidi2.nix
+new file mode 100644
+index 000000000000..022c55045967
+--- /dev/null
++++ b/pkgs/development/libraries/audio/rtmidi/rtmidi2.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2, alsaLib, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  version = "2.1.1";
++  name = "rtmidi-${version}";
++
++  src = fetchFromGitHub {
++    owner = "thestk";
++    repo = "rtmidi";
++    rev = "${version}";
++    sha256 = "11pl45lp8sq5xkpipwk622w508nw0qcxr03ibicqn1lsws0hva96";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ autoconf automake libtool libjack2 alsaLib ];
++
++  preConfigure = ''
++    ./autogen.sh --no-configure
++    ./configure
++  '';
++
++  meta = {
++    description = "A set of C++ classes that provide a cross platform API for realtime MIDI input/output";
++    homepage =  http://www.music.mcgill.ca/~gary/rtmidi/;
++    license = stdenv.lib.licenses.mit;
++    maintainers = [ stdenv.lib.maintainers.magnetophon ];
++    platforms = with stdenv.lib.platforms; linux ++ darwin;
++  };
++}
+diff --git a/pkgs/development/libraries/audio/rtmidi/rtmidi3.nix b/pkgs/development/libraries/audio/rtmidi/rtmidi3.nix
+new file mode 100644
+index 000000000000..5b75118aa2d0
+--- /dev/null
++++ b/pkgs/development/libraries/audio/rtmidi/rtmidi3.nix
+@@ -0,0 +1,14 @@
++{ stdenv, fetchFromGitHub, rtmidi2 }:
++
++rtmidi2.overrideAttrs (oldAttrs: rec {
++  name    = "rtmidi-${version}";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner  = "thestk";
++    repo   = "rtmidi";
++    rev    = "v${version}";
++    sha256 = "1z4sj85vvnmvg4pjjs963ghi69srb63jp5xpck46dcb9wgypdviy";
++  };
++
++})
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dffab832a9d9..395b0306a622 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4283,7 +4283,11 @@ with pkgs;
+ 
+   rtaudio = callPackage ../development/libraries/audio/rtaudio { };
+ 
+-  rtmidi = callPackage ../development/libraries/audio/rtmidi { };
++  rtmidi2 = callPackage ../development/libraries/audio/rtmidi/rtmidi2.nix { };
++  rtmidi3 = callPackage ../development/libraries/audio/rtmidi/rtmidi3.nix {
++    inherit (self) rtmidi2;
++  };
++  rtmidi = rtmidi2;
+ 
+   openmpi = callPackage ../development/libraries/openmpi { };
+ 
