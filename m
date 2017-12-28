@@ -1,36 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chkrootkit: some tests result show INFECTED.
-Date: Thu, 28 Dec 2017 23:27:49 +0000
-Message-ID: <33091.c354373941@nixpkgs.nixlore.dev>
-In-Reply-To: <33091@nixpkgs.nixlore.dev>
-References: <33091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: don't propagate frameworks
+Date: Thu, 28 Dec 2017 23:42:04 +0000
+Message-ID: <33153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33091#issuecomment-354373941
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33153
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using #33152 and this nix expression:
+###### Motivation for this change
 
-(modify local path to an appropriate location)
+###### Things done
 
-```
-with import /home/will/nixpkgs {};
-mkShell {
-  nativeBuildInputs = [
-    (coreutils.override { singleBinary = false; })
-    binutils
-    chkrootkit
-  ];
-}
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Results in much better output.  Also, consider using the -q flag to be less noisy:
+---
 
-```
-$ cd /path/containing/above/default-dot-nix
-$ sudo nix-shell
-$ chkrootkit -q
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33153
+base-commit: c333e9b348860cac02accf7dba803c00b3819a85
