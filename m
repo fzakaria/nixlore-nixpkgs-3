@@ -1,27 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bnikolic" <bnikolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.chainer: init at 3.2.0
-Date: Thu, 28 Dec 2017 08:54:15 +0000
-Message-ID: <33123.rc158914547@nixpkgs.nixlore.dev>
-In-Reply-To: <33123.rc158907789@nixpkgs.nixlore.dev>
-References: <33123@nixpkgs.nixlore.dev> <33123.rc158907789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: symlink all programs that do not need wrapping
+Date: Thu, 28 Dec 2017 09:01:52 +0000
+Message-ID: <33110.c354254602@nixpkgs.nixlore.dev>
+In-Reply-To: <33110@nixpkgs.nixlore.dev>
+References: <33110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123#discussion_r158914547
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33110#issuecomment-354254602
+X-GitHub-Login: bnikolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    numpy
-> +    six
-> +    wheel
-> +  ];
-> +
-> +  CUDA_PATH = "${cudatoolkit}";
-> +  CFLAGS = "-I ${cudnn}/include -I ${nccl}/include";
-> +  LDFLAGS = "-L ${cudnn}/lib -L ${nccl}/lib";
+When cross-compiling neither bintools is added directly to the path as far as I can see:
 
-Nix sets those variables in python since it is based on [`mkDerivation`](https://github.com/NixOS/nixpkgs/blob/53c2210812aab64dec10d156720047adea5e5bec/pkgs/development/interpreters/python/mk-python-derivation.nix#L63).
+    nix-shell /home/bnikolic/oss/nixpkgs -I /home/bnikolic/oss/  -A windows.mingw_w64 --arg crossSystem '(import <nixpkgs/lib>).systems.examples.mingwW64'
+    [nix-shell:~]$ env | grep binutils
+
+    [nix-shell:~]$
+
+Instead they the GCC-wrapper symlinks to executables from binutils-wrapper (as far as I can understand things). Presumably this is why the assembler is already symlinked from the plain binutils to the wrapped version ?
