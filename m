@@ -1,27 +1,35 @@
-From: "hyphon81" <hyphon81@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.chainer: init at 3.2.0
-Date: Thu, 28 Dec 2017 09:59:38 +0000
-Message-ID: <33123.rc158921730@nixpkgs.nixlore.dev>
-In-Reply-To: <33123.rc158915546@nixpkgs.nixlore.dev>
-References: <33123@nixpkgs.nixlore.dev> <33123.rc158915546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qsyncthingtray: build with native browser to allow for Qt > 5.6
+Date: Thu, 28 Dec 2017 10:01:12 +0000
+Message-ID: <33128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123#discussion_r158921730
-X-GitHub-Login: hyphon81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33128
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    cudatoolkit
-> +  ];
-> +
-> +  BUILDDIR = "./";
-> +  PREFIX = "$out";
-> +  CUDA_HOME = "${cudatoolkit}";
-> +  CUDA_LIB = "${cudatoolkit.lib}/lib";
+###### Motivation for this change
 
-Thanks!
+This means we can drop the Qt 5.6 dependency. I've been running with it here for some time without problems.
+
+Cc: @zraexy
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33128
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
