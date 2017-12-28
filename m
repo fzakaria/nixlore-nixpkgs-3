@@ -1,44 +1,27 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yle-dl: 2.28 -> 2.30
-Date: Thu, 28 Dec 2017 14:03:28 +0000
-Message-ID: <33136.patch.3c46c0e55f46@nixpkgs.nixlore.dev>
-In-Reply-To: <33136@nixpkgs.nixlore.dev>
-References: <33136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: wire up new binary ghc for bootstrapping
+Date: Thu, 28 Dec 2017 14:21:12 +0000
+Message-ID: <33129.rc158949490@nixpkgs.nixlore.dev>
+In-Reply-To: <33129.patch.695a026f5fb5@nixpkgs.nixlore.dev>
+References: <33129@nixpkgs.nixlore.dev> <33129.patch.695a026f5fb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33136/commits/3c46c0e55f46b4abf6e298fd06b665e61a144cdc
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33129#discussion_r158949490
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yle-dl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -63,41 +66,41 @@ in rec {
+> [...]
+> +      bootPkgs = packages.ghc821Binary;
+>        inherit (bootPkgs) alex happy;
+>        inherit buildPlatform targetPlatform;
+>        selfPkgs = packages.ghcHEAD;
+>      };
+>      ghcjs = packages.ghc7103.callPackage ../development/compilers/ghcjs {
+> -      bootPkgs = packages.ghc7103;
+> +      bootPkgs = packages.ghc821Binary;
 
-diff --git a/pkgs/tools/misc/yle-dl/default.nix b/pkgs/tools/misc/yle-dl/default.nix
-index 34ac4cb7366f..2967892521ca 100644
---- a/pkgs/tools/misc/yle-dl/default.nix
-+++ b/pkgs/tools/misc/yle-dl/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchFromGitHub, rtmpdump, php, pythonPackages }:
-+{ stdenv, fetchFromGitHub, rtmpdump, php, pythonPackages, ffmpeg }:
- 
- pythonPackages.buildPythonApplication rec {
-   name = "yle-dl-${version}";
--  version = "2.28";
-+  version = "2.30";
- 
-   src = fetchFromGitHub {
-     owner = "aajanki";
-     repo = "yle-dl";
-     rev = version;
--    sha256 = "1nb3gmkizgkd09slihc2iaf3rh1s7bdhy9zydkfghmqi7nv4mmq0";
-+    sha256 = "08qqsg0rmp4xfzmla81f0a4vblqfw3rh90wvxm91vbm6937b4i7i";
-   };
- 
--  propagatedBuildInputs = with pythonPackages; [ lxml pyamf pycrypto requests ];
-+  propagatedBuildInputs = with pythonPackages; [ lxml pyamf pycrypto requests future ffmpeg ];
-   pythonPath = [ rtmpdump php ];
- 
-   doCheck = false; # tests require network access
+IIRC GHCJS needs older but I forget
