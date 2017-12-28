@@ -1,31 +1,39 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mercurial: don't propagate frameworks
-Date: Thu, 28 Dec 2017 23:42:04 +0000
-Message-ID: <33153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercurial: don't propagate frameworks
+Date: Thu, 28 Dec 2017 23:42:05 +0000
+Message-ID: <33153.patch.b3facac2cd67@nixpkgs.nixlore.dev>
+In-Reply-To: <33153@nixpkgs.nixlore.dev>
+References: <33153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33153/commits/b3facac2cd6785a61f2eb30f5f7334ee30ee50e9
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/version-management/mercurial/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33153
-base-commit: c333e9b348860cac02accf7dba803c00b3819a85
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index 774aa1082bc8..1de1fda2a5e5 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -18,12 +18,12 @@ in python2Packages.buildPythonApplication {
+ 
+   inherit python; # pass it so that the same version can be used in hg2git
+ 
+-  buildInputs = [ makeWrapper docutils unzip ];
++  buildInputs = [ makeWrapper docutils unzip ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ ApplicationServices ];
+ 
+-  propagatedBuildInputs = [ hg-git dulwich ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ ApplicationServices cf-private ];
++  propagatedBuildInputs = [ hg-git dulwich ];
+ 
+-  makeFlags = "PREFIX=$(out)";
++  makeFlags = [ "PREFIX=$(out)" ];
+ 
+   postInstall = (stdenv.lib.optionalString guiSupport
+     ''
