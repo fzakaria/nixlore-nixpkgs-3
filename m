@@ -1,39 +1,24 @@
-From: "jpdoyle" <jpdoyle@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Teensyduino: "processing/app/Base.class" wrong size, unsupported Arduino version. Does not match Arduino 1.8.2
-Date: Thu, 28 Dec 2017 21:28:14 +0000
-Message-ID: <33147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added 'An Anarchist FAQ' (AFAQ) package.
+Date: Thu, 28 Dec 2017 21:31:21 +0000
+Message-ID: <33141.rc159001360@nixpkgs.nixlore.dev>
+In-Reply-To: <33141.rc158982381@nixpkgs.nixlore.dev>
+References: <33141@nixpkgs.nixlore.dev> <33141.rc158982381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33147
-X-GitHub-Login: jpdoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33141#discussion_r159001360
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/misc/anarchism/default.nix b/pkgs/misc/anarchism/default.nix
+> @@ -0,0 +1,42 @@
+> +{ stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "anarchism-${version}";
 
-The `teensyduino` package currently will indefinitely hang when trying to install. By spinning up a VNC connection to the xvfb server the installer works in, I discovered that it is failing because "processing/app/Base.class" is determined to be the wrong size. I suspect this is due to binary patching in the `arduino` package.
+Context: https://lists.debian.org/debian-devel/1999/03/msg01628.html
 
-### Steps to reproduce
-
-- run `nix-shell -p teensyduino` or another nix command that installs `teensyduino`
-- Once it reaches `Waiting for Teensyduino to install (about 1 minute)...`, run `nix-shell -p x11vnc -p tightvnc --command "x11vnc -display :99 -localhost >/dev/null 2>&1 & (sleep 1s; vncviewer :0)"` to observe the teensy installer's X session.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.70, NixOS, 17.09.2430.ed3b1bc8448 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2430.ed3b1bc8448"`
- - channels(joe): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33147
+Including this package in Debian has been a mistake that I would not like to see repeated here. Software distributions are not a proper place for political debate: accepting this package would set a precedent to accept other similar packages, including those that manifest political viewpoints from the opposite side of the spectrum.
