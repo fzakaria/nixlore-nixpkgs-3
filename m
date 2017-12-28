@@ -1,42 +1,42 @@
 From: "hyphon81" <zero812n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages.cupy: init at 2.2.0
-Date: Thu, 28 Dec 2017 04:02:53 +0000
-Message-ID: <33123.patch.0184f60c1c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.chainer: init at 3.2.0
+Date: Thu, 28 Dec 2017 04:02:54 +0000
+Message-ID: <33123.patch.7ccceeaccafc@nixpkgs.nixlore.dev>
 In-Reply-To: <33123@nixpkgs.nixlore.dev>
 References: <33123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123/commits/0184f60c1c2053f45faa017d291834db58354a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123/commits/7ccceeaccafccf764f7aca0feb616b5022d5b148
 X-GitHub-Login: hyphon81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cupy/default.nix           | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/cupy/default.nix
+ .../python-modules/chainer/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chainer/default.nix
 
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
 new file mode 100644
-index 000000000000..6ac91c0aa255
+index 000000000000..06a455176a2a
 --- /dev/null
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, python, buildPythonPackage
-+, fetchPypi, isPy3k, linuxPackages, gcc5
-+, fastrlock, numpy, six, wheel, pytest, mock
-+, cudatoolkit, cudnn, nccl
++++ b/pkgs/development/python-modules/chainer/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, lib, python
++, buildPythonPackage, fetchPypi, isPy3k
++, filelock, protobuf, numpy, pytest, mock
++, cupy, cudaSupport ? false
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cupy";
-+  version = "2.2.0";
++  pname = "chainer";
++  version = "3.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0si0ri8azxvxh3lpm4l4g60jf4nwzibi53yldbdbzb1svlqq060r";
++    sha256 = "0mbc8kwk7pvg03bf0j57a48gr6rsdg4lzmyj0dak8y2l4lmyskpw";
 +  };
 +
 +  checkInputs = [
@@ -44,46 +44,33 @@ index 000000000000..6ac91c0aa255
 +    mock
 +  ];
 +
-+  nativeBuildInputs = [
-+    gcc5
-+  ];
-+
 +  propagatedBuildInputs = [
-+    cudatoolkit
-+    cudnn
-+    linuxPackages.nvidia_x11
-+    nccl
-+    fastrlock
++    filelock
++    protobuf
 +    numpy
-+    six
-+    wheel
-+  ];
++  ] ++ lib.optionals cudaSupport [ cupy ];
 +
 +  # In python3, test was failed...
 +  doCheck = !isPy3k;
 +
 +  meta = with stdenv.lib; {
-+    description = "A NumPy-compatible matrix library accelerated by CUDA";
-+    homepage = https://cupy.chainer.org/;
++    description = "A flexible framework of neural networks for deep learning";
++    homepage = https://chainer.org/;
 +    license = licenses.mit;
-+    platforms = [ "x86_64-linux" ];
 +    maintainers = with maintainers; [ hyphon81 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a45d8b271773..cd565923431c 100644
+index cd565923431c..d277ae430468 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1567,6 +1567,12 @@ in {
+@@ -1467,6 +1467,9 @@ in {
+       substituteInPlace setup.py --replace "argparse" ""
+     '';
  
-   cufflinks = callPackage ../development/python-modules/cufflinks { };
- 
-+  cupy = callPackage ../development/python-modules/cupy {
-+    cudatoolkit = pkgs.cudatoolkit8;
-+    cudnn = pkgs.cudnn6_cudatoolkit8;
-+    nccl = pkgs.nccl;
++  chainer = callPackage ../development/python-modules/chainer {
++    cudaSupport = pkgs.config.cudaSupport or false;
 +  };
-+
-   cx_Freeze = callPackage ../development/python-modules/cx_freeze {};
  
-   cvxopt = buildPythonPackage rec {
+   channels = callPackage ../development/python-modules/channels {};
+ 
