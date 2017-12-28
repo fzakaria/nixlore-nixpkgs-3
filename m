@@ -1,20 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpseverywhere: 0.4.5 -> 0.6.5
-Date: Thu, 28 Dec 2017 15:55:56 +0000
-Message-ID: <30352.rc158962662@nixpkgs.nixlore.dev>
-In-Reply-To: <30352.rc153927102@nixpkgs.nixlore.dev>
-References: <30352@nixpkgs.nixlore.dev> <30352.rc153927102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] Update to Mariadb 10.2
+Date: Thu, 28 Dec 2017 17:00:47 +0000
+Message-ID: <30546.c354320397@nixpkgs.nixlore.dev>
+In-Reply-To: <30546@nixpkgs.nixlore.dev>
+References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30352#discussion_r158962662
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546#issuecomment-354320397
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
-> @@ -1,24 +1,33 @@
-> -{stdenv, fetchurl, gnome3, glib, json_glib, libxml2, libarchive, libsoup, gobjectIntrospection, meson, ninja, pkgconfig,  valadoc}:
-> +{stdenv, fetchurl, gnome3, glib, json_glib, libarchive, libsoup, gobjectIntrospection, meson, ninja, pkgconfig,  valadoc}:
+@vcunat I've just rebased this and will trigger another eval after a currently running one has finished.
 
-Since [Vala 0.38.0](https://wiki.gnome.org/Projects/Vala/Release#Vala_0.38.0)
+This could either be merged into master and back into staging or go through staging, which would you prefer? The builds are cached due to it having its own jobset.
