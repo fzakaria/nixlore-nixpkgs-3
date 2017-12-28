@@ -1,15 +1,22 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flink: 1.3.2 -> 1.4.0
-Date: Thu, 28 Dec 2017 18:49:31 +0000
-Message-ID: <33143.c354335837@nixpkgs.nixlore.dev>
+Date: Thu, 28 Dec 2017 18:49:47 +0000
+Message-ID: <33143.r85866602@nixpkgs.nixlore.dev>
 In-Reply-To: <33143@nixpkgs.nixlore.dev>
 References: <33143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33143#issuecomment-354335837
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33143#pullrequestreview-85866602
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build flink
+Failure for system: aarch64-linux
+
+```
+error: while evaluating the attribute 'buildInputs' of the derivation 'flink-1.4.0' at /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/stdenv/generic/make-derivation.nix:98:11:
+while evaluating the attribute 'buildInputs' of the derivation 'openjdk-8u152b16' at /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/stdenv/generic/make-derivation.nix:98:11:
+while evaluating the attribute 'buildCommand' of the derivation 'openjdk-bootstrap' at /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/stdenv/generic/make-derivation.nix:98:11:
+No bootstrap for system
+```
