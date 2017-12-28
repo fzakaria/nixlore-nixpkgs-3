@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-steam-integration: init at 0.7.2
-Date: Thu, 28 Dec 2017 20:22:59 +0000
-Message-ID: <33051.c354352631@nixpkgs.nixlore.dev>
-In-Reply-To: <33051@nixpkgs.nixlore.dev>
-References: <33051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add csfml package
+Date: Thu, 28 Dec 2017 21:04:02 +0000
+Message-ID: <33000.merged.1514495042@nixpkgs.nixlore.dev>
+In-Reply-To: <33000@nixpkgs.nixlore.dev>
+References: <33000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33051#issuecomment-354352631
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33000
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @abbradar
+Merged into master as e9886dde9b2d69840ca10fadf444bd3ad2d3d281.
