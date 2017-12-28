@@ -1,27 +1,40 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added 'An Anarchist FAQ' (AFAQ) package.
-Date: Thu, 28 Dec 2017 18:40:43 +0000
-Message-ID: <33141.rc158983235@nixpkgs.nixlore.dev>
-In-Reply-To: <33141.patch.7bb6261129c6@nixpkgs.nixlore.dev>
-References: <33141@nixpkgs.nixlore.dev> <33141.patch.7bb6261129c6@nixpkgs.nixlore.dev>
+Subject: kindlegen: Cannot unpack on macOS
+Date: Thu, 28 Dec 2017 18:41:15 +0000
+Message-ID: <33145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33141#discussion_r158983235
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33145
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/anarchism/default.nix b/pkgs/misc/anarchism/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    longDescription = ''
-> +      The Anarchist FAQ is an excellent source of information regarding
-> +      Anarchist (libertarian socialist) theory and practice. It covers all major
-> +      topics, from the basics of Anarchism to very specific discussions of
-> +      politics, social organization, and economics.
-> +    '';
-> +    homepage = http://www.anarchistfaq.org;
-> +    license = stdenv.lib.licenses.gpl2;
+## Issue description
+```
+nix-env -iA nixpkgs.kindlegen
 
-It's actually under GNU FDL, see: https://en.wikipedia.org/wiki/An_Anarchist_FAQ
+installing ‘kindlegen-2.9’
+these derivations will be built:
+  /nix/store/k3d5lz3sh174g32gpagmyigjhmcrrjmf-kindlegen-2.9.drv
+building path(s) ‘/nix/store/hc7pi5h59bb36f51kx2h2g5q29br8m69-kindlegen-2.9’
+unpacking sources
+unpacking source archive /nix/store/50xpj502d880q3rrgpxlfw73kyy6idcx-KindleGen_Mac_i386_v2_9.zip
+do not know how to unpack source archive /nix/store/50xpj502d880q3rrgpxlfw73kyy6idcx-KindleGen_Mac_i386_v2_9.zip
+builder for ‘/nix/store/k3d5lz3sh174g32gpagmyigjhmcrrjmf-kindlegen-2.9.drv’ failed with exit code 1
+error: build of ‘/nix/store/k3d5lz3sh174g32gpagmyigjhmcrrjmf-kindlegen-2.9.drv’ failed
+```
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.3.0, macOS 10.13.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(bodem): `""`
+ - channels(root): `"nixpkgs-18.03pre120540.b8f7027360"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33145
