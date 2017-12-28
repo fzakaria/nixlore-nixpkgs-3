@@ -1,22 +1,39 @@
-From: "kim0" <kim0@users.noreply.github.com>
+From: "jpdoyle" <jpdoyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-ltc: 2.6.4.2 -> 2.9.3.1
-Date: Thu, 28 Dec 2017 21:13:40 +0000
-Message-ID: <33104.c354358798@nixpkgs.nixlore.dev>
-In-Reply-To: <33104@nixpkgs.nixlore.dev>
-References: <33104@nixpkgs.nixlore.dev>
+Subject: Teensyduino: "processing/app/Base.class" wrong size, unsupported Arduino version. Does not match Arduino 1.8.2
+Date: Thu, 28 Dec 2017 21:28:14 +0000
+Message-ID: <33147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33104#issuecomment-354358798
-X-GitHub-Login: kim0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33147
+X-GitHub-Login: jpdoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asymmetric .. I guess it's working fine for me on linux x64
+## Issue description
+
+The `teensyduino` package currently will indefinitely hang when trying to install. By spinning up a VNC connection to the xvfb server the installer works in, I discovered that it is failing because "processing/app/Base.class" is determined to be the wrong size. I suspect this is due to binary patching in the `arduino` package.
+
+### Steps to reproduce
+
+- run `nix-shell -p teensyduino` or another nix command that installs `teensyduino`
+- Once it reaches `Waiting for Teensyduino to install (about 1 minute)...`, run `nix-shell -p x11vnc -p tightvnc --command "x11vnc -display :99 -localhost >/dev/null 2>&1 & (sleep 1s; vncviewer :0)"` to observe the teensy installer's X session.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
 
 ```
-kim0@rttm:~/nixpkgs$ /nix/store/ys37yj8qjd1688406v0hh1zxd3973k3r-electrum-ltc-2.9.3.1/bin/electrum-ltc make_seed
-orbit proud latin enjoy kingdom erosion exclude discover evoke sadness hover axis
-kim0@rttm:~/nixpkgs$ /nix/store/ys37yj8qjd1688406v0hh1zxd3973k3r-electrum-ltc-2.9.3.1/bin/electrum-ltc version
-2.9.3.1
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.70, NixOS, 17.09.2430.ed3b1bc8448 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.2430.ed3b1bc8448"`
+ - channels(joe): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33147
