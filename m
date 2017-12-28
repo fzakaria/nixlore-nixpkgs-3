@@ -1,33 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chkrootkit: fixup relative path usage
-Date: Thu, 28 Dec 2017 23:24:37 +0000
-Message-ID: <33152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chkrootkit: fixup relative path usage
+Date: Thu, 28 Dec 2017 23:24:38 +0000
+Message-ID: <33152.patch.fec590e594a5@nixpkgs.nixlore.dev>
+In-Reply-To: <33152@nixpkgs.nixlore.dev>
+References: <33152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33152/commits/fec590e594a530ff45fea5e3bf73b3c745359ff5
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Help find the binaries installed alongside!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/chkrootkit/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33152
-base-commit: c333e9b348860cac02accf7dba803c00b3819a85
+diff --git a/pkgs/tools/security/chkrootkit/default.nix b/pkgs/tools/security/chkrootkit/default.nix
+index d4a2304b21bb..0cc026f0c877 100644
+--- a/pkgs/tools/security/chkrootkit/default.nix
++++ b/pkgs/tools/security/chkrootkit/default.nix
+@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+   # TODO: a lazy work-around for linux build failure ...
+   makeFlags = [ "STATIC=" ];
+ 
++   postPatch = ''
++    substituteInPlace chkrootkit \
++      --replace " ./" " $out/bin/"
++   '';
++
+   installPhase = ''
+     mkdir -p $out/sbin
+     cp check_wtmpx chkdirs chklastlog chkproc chkrootkit chkutmp chkwtmp ifpromisc strings-static $out/sbin
