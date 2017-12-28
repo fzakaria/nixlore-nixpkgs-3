@@ -1,15 +1,15 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: universal-ctags can't create tempfile
-Date: Thu, 28 Dec 2017 10:21:38 +0000
-Message-ID: <33124.c354265715@nixpkgs.nixlore.dev>
-In-Reply-To: <33124@nixpkgs.nixlore.dev>
-References: <33124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: wire up new binary ghc for bootstrapping
+Date: Thu, 28 Dec 2017 10:25:01 +0000
+Message-ID: <33129.c354266149@nixpkgs.nixlore.dev>
+In-Reply-To: <33129@nixpkgs.nixlore.dev>
+References: <33129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33124#issuecomment-354265715
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33129#issuecomment-354266149
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto My fail, but with that change, I still reproduce the error
+Pushed in e7fee0e327afc61edb0a9f086baa4f1528af174c; test builds are running at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
