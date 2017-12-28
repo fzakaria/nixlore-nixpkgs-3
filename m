@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mariadb: 10.2.9 -> 10.2.11
-Date: Thu, 28 Dec 2017 12:48:49 +0000
-Message-ID: <32928.rc158938806@nixpkgs.nixlore.dev>
-In-Reply-To: <32928.rc158926946@nixpkgs.nixlore.dev>
-References: <32928@nixpkgs.nixlore.dev> <32928.rc158926946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hslib: Function to extract the haskell build inputs of a package.
+Date: Thu, 28 Dec 2017 16:25:01 +0000
+Message-ID: <33012.closed.1514478301@nixpkgs.nixlore.dev>
+In-Reply-To: <33012@nixpkgs.nixlore.dev>
+References: <33012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32928#discussion_r158938806
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33012
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/akonadi/default.nix b/pkgs/applications/kde/akonadi/default.nix
-> @@ -20,10 +23,10 @@ mkDerivation {
-> [...]
-> -    ''-DNIXPKGS_MYSQL_MYSQLD="${lib.getBin mysql}/bin/mysqld"''
-> -    ''-DNIXPKGS_MYSQL_MYSQLADMIN="${lib.getBin mysql}/bin/mysqladmin"''
-> -    ''-DNIXPKGS_MYSQL_MYSQL_INSTALL_DB="${lib.getBin mysql}/bin/mysql_install_db"''
-> -    ''-DNIXPKGS_MYSQL_MYSQLCHECK="${lib.getBin mysql}/bin/mysqlcheck"''
-> +    ''-DNIXPKGS_MYSQL_MYSQLD="${mysql}/bin/mysqld"''
-> +    ''-DNIXPKGS_MYSQL_MYSQLADMIN="${mysql}/bin/mysqladmin"''
-> +    ''-DNIXPKGS_MYSQL_MYSQL_INSTALL_DB="${mysql}/bin/mysql_install_db"''
-> +    ''-DNIXPKGS_MYSQL_MYSQLCHECK="${mysql}/bin/mysqlcheck"''
-
-ok, rebased
+Closed without merging.
