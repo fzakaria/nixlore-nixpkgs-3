@@ -1,82 +1,57 @@
 From: "hyphon81" <zero812n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nccl: init at 1.3.4-1
-Date: Thu, 28 Dec 2017 04:02:50 +0000
-Message-ID: <33123.patch.05573d3e0675@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.fastrlock: init at 0.3
+Date: Thu, 28 Dec 2017 04:02:51 +0000
+Message-ID: <33123.patch.a9379a6d67ce@nixpkgs.nixlore.dev>
 In-Reply-To: <33123@nixpkgs.nixlore.dev>
 References: <33123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123/commits/05573d3e06750c5e1154f72d2e7d96d4e87d2237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123/commits/a9379a6d67cee2e0eaf2a53c9aca18ebf6e79eee
 X-GitHub-Login: hyphon81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/nccl/default.nix   | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/nccl/default.nix
+ .../python-modules/fastrlock/default.nix       | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastrlock/default.nix
 
-diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+diff --git a/pkgs/development/python-modules/fastrlock/default.nix b/pkgs/development/python-modules/fastrlock/default.nix
 new file mode 100644
-index 000000000000..c4deccff5b7e
+index 000000000000..848f01d6e16b
 --- /dev/null
-+++ b/pkgs/development/libraries/science/math/nccl/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, fetchFromGitHub
-+, gcc5, eject, cudatoolkit
-+}:
++++ b/pkgs/development/python-modules/fastrlock/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
-+stdenv.mkDerivation rec {
-+  name = "cudatoolkit-${cudatoolkit.majorVersion}-nccl-${version}";
-+  version = "1.3.4-1";
++buildPythonPackage rec {
++  pname = "fastrlock";
++  version = "0.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "nccl";
-+    rev = "v${version}";
-+    sha256 = "0fvnrfn572lc6i2a3xyhbifm53ivcrr46z6cqr3b0bwb1iq79m7q";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "00mr9b15d539z89ng5nf89s2ryhk90xwx95jal77ma0wslixrk5d";
 +  };
 +
-+  nativeBuildInputs = [
-+    gcc5
-+    eject
-+  ];
-+
-+  propagatedBuildInputs = [
-+    cudatoolkit
-+  ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "CUDA_HOME=${cudatoolkit}"
-+    "CUDA_LIB=${cudatoolkit.lib}/lib"
-+  ];
-+
 +  meta = with stdenv.lib; {
-+    description = ''
-+      NVIDIA Collective Communications Library.
-+      Multi-GPU and multi-node collective communication primitives.
-+    '';
-+    homepage = https://developer.nvidia.com/nccl;
-+    license = licenses.bsd3;
-+    platforms = [ "x86_64-linux" ];
++    homepage = https://github.com/scoder/fastrlock;
++    description = "A fast RLock implementation for CPython";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hyphon81 ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 912714a45509..ac97b71d91bf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3545,6 +3545,10 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 06feb11c1842..043a5141a6cc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8148,6 +8148,8 @@ in {
  
-   nbd = callPackage ../tools/networking/nbd { };
+   fastimport = callPackage ../development/python-modules/fastimport { };
  
-+  nccl = callPackage ../development/libraries/science/math/nccl {
-+    cudatoolkit = cudatoolkit8;
-+  };
++  fastrlock = callPackage ../development/python-modules/fastrlock {};
 +
-   ndjbdns = callPackage ../tools/networking/ndjbdns { };
+   feedgen = callPackage ../development/python-modules/feedgen { };
  
-   ndppd = callPackage ../applications/networking/ndppd { };
+   feedgenerator = callPackage ../development/python-modules/feedgenerator {
