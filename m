@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.chainer: init at 3.2.0
-Date: Thu, 28 Dec 2017 12:03:33 +0000
-Message-ID: <33123.r85809561@nixpkgs.nixlore.dev>
-In-Reply-To: <33123@nixpkgs.nixlore.dev>
-References: <33123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Buildkite build-hook option
+Date: Thu, 28 Dec 2017 12:09:36 +0000
+Message-ID: <33133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123#pullrequestreview-85809561
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33133
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Forward port https://github.com/NixOS/nixpkgs/pull/32387
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33133
+base-commit: 1dc391d92b8f6da6451eeb1e26ff174f0395665b
