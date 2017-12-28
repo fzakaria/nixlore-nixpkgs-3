@@ -1,21 +1,21 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fdr: 4.2.0 -> 4.2.3
-Date: Thu, 28 Dec 2017 15:09:47 +0000
-Message-ID: <33138.r85834243@nixpkgs.nixlore.dev>
+Date: Thu, 28 Dec 2017 15:09:52 +0000
+Message-ID: <33138.r85834257@nixpkgs.nixlore.dev>
 In-Reply-To: <33138@nixpkgs.nixlore.dev>
 References: <33138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33138#pullrequestreview-85834243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33138#pullrequestreview-85834257
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+Failure for system: x86_64-darwin
 
 ```
-Package ‘fdr-4.2.3’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/applications/science/programming/fdr/default.nix:64 has an unfree license (‘unfreeRedistributable’), refusing to evaluate.
+Package ‘fdr-4.2.3’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/science/programming/fdr/default.nix:64 has an unfree license (‘unfreeRedistributable’), refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowUnfree = true; }
