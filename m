@@ -1,50 +1,44 @@
 From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] supervise: 1.0.0 -> 1.1.0
-Date: Thu, 28 Dec 2017 18:10:18 +0000
-Message-ID: <33144.patch.01bf38440961@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.supervise_api: fix deps on Python 2
+Date: Thu, 28 Dec 2017 18:10:19 +0000
+Message-ID: <33144.patch.b2b00358e80e@nixpkgs.nixlore.dev>
 In-Reply-To: <33144@nixpkgs.nixlore.dev>
 References: <33144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33144/commits/01bf384409618a6ece3d507c7222106657328c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33144/commits/b2b00358e80ea6a0a9f24211411717e1bddd3bd7
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/supervise/default.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/supervise_api/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
-index 838663c30720..b6e0700e47f9 100644
---- a/pkgs/tools/system/supervise/default.nix
-+++ b/pkgs/tools/system/supervise/default.nix
-@@ -1,22 +1,15 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchzip }:
+diff --git a/pkgs/development/python-modules/supervise_api/default.nix b/pkgs/development/python-modules/supervise_api/default.nix
+index 85f0106db65d..99c6dfaf9397 100644
+--- a/pkgs/development/python-modules/supervise_api/default.nix
++++ b/pkgs/development/python-modules/supervise_api/default.nix
+@@ -2,6 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , supervise
++, isPy3k
++, whichcraft
+ }:
  
- stdenv.mkDerivation rec {
- 
-   name = "supervise-${version}";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
--  src = fetchFromGitHub {
--    owner = "catern";
--    repo = "supervise";
--    rev = "v${version}";
--    sha256 = "1cjdxgns3gh2ir4kcmjdmc480w8sm49inws0ihhjmnisjy4100lg";
-+  src = fetchzip {
-+    url = "https://github.com/catern/supervise/releases/download/v${version}/supervise-${version}.tar.gz";
-+    sha256 = "0i20znchvydk8ww31ka4b0wjkaizz38racwgvqj32idwhqgar5x2";
+ buildPythonPackage rec {
+@@ -15,7 +17,11 @@ buildPythonPackage rec {
+     sha256 = "e6982633a924cb5192d2291d25b366ff311876a31b0f5961471b39d87397ef5b";
    };
  
--  installPhase = ''
--    mkdir -p $out/bin
--    cp supervise unlinkwait -t $out/bin
--  '';
--
-   meta = with stdenv.lib; {
-     homepage = https://github.com/catern/supervise;
-     description = "A minimal unprivileged process supervisor making use of modern Linux features";
+-  propagatedBuildInputs = [ supervise ];
++  propagatedBuildInputs = [
++    supervise
++  ] ++ lib.optionals ( !isPy3k ) [
++    whichcraft
++  ];
+ 
+   # no tests
+   doCheck = false;
