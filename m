@@ -1,43 +1,33 @@
 From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildkite: address review suggestions
-Date: Thu, 28 Dec 2017 12:09:38 +0000
-Message-ID: <33133.patch.da9bf94b9410@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] buildkite-agent: change hooksPath type to 'path' (and prevent it from hitting the store)
+Date: Thu, 28 Dec 2017 12:09:39 +0000
+Message-ID: <33133.patch.a423d5e21259@nixpkgs.nixlore.dev>
 In-Reply-To: <33133@nixpkgs.nixlore.dev>
 References: <33133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33133/commits/da9bf94b94109d4c2fcc7addab2e5dca72976549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33133/commits/a423d5e21259bc052e22379871e2e3bef95eef9a
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 3aec59c99ff6692468a069fa8a8d6a05000fca81)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- .../services/continuous-integration/buildkite-agent.nix      | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../modules/services/continuous-integration/buildkite-agent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-index 41a1cc9d6420..62ab1157d098 100644
+index 62ab1157d098..ac6514dfb37e 100644
 --- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
 +++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-@@ -48,9 +48,10 @@ in
-         '';
+@@ -49,7 +49,7 @@ in
        };
  
--      hooks-path = mkOption {
-+      hooksPath = mkOption {
-         type = types.str;
+       hooksPath = mkOption {
+-        type = types.str;
++        type = types.path;
          default = "${pkgs.buildkite-agent}/share/hooks";
-+        defaultText = "${pkgs.buildkite-agent}/share/hooks";
+         defaultText = "${pkgs.buildkite-agent}/share/hooks";
          description = ''
-           Path to the directory storing the hooks.
-         '';
-@@ -126,8 +127,6 @@ in
-             hooks-path="${cfg.hooks-path}"
-             bootstrap-script="${pkgs.buildkite-agent}/share/bootstrap.sh"
-             EOF
--
--            chmod +x ${cfg.hooks-path}/* 2>/dev/null || true # Guard against read-only paths.
-           '';
- 
-         serviceConfig =
