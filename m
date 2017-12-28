@@ -1,15 +1,28 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sway: 0.15.0 -> 0.15.1
-Date: Thu, 28 Dec 2017 12:53:17 +0000
-Message-ID: <33134.c354283978@nixpkgs.nixlore.dev>
+Date: Thu, 28 Dec 2017 12:53:33 +0000
+Message-ID: <33134.r85815305@nixpkgs.nixlore.dev>
 In-Reply-To: <33134@nixpkgs.nixlore.dev>
 References: <33134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33134#issuecomment-354283978
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33134#pullrequestreview-85815305
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build sway
+Failure for system: x86_64-darwin
+
+```
+Package ‘sway-0.15.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/window-managers/sway/default.nix:34 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
