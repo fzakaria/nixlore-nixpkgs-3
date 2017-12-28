@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.chainer: init at 3.2.0
-Date: Thu, 28 Dec 2017 16:54:08 +0000
-Message-ID: <33123.merged.1514480048@nixpkgs.nixlore.dev>
-In-Reply-To: <33123@nixpkgs.nixlore.dev>
-References: <33123@nixpkgs.nixlore.dev>
+Subject: chrootenv: add NIX_CHROOTENV_PATH, use UnionFS instead of bind mounts
+Date: Thu, 28 Dec 2017 17:02:45 +0000
+Message-ID: <33140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33140
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ccceeaccafccf764f7aca0feb616b5022d5b148.
+That would cut a lot of complexity from chrootenv and related shell scripts: blacklisting, binding, cleanup would all go away, `/host` mount would be redundant. It would also make chrootenv a lot more flexible.
+
+`NIX_CHROOTENV_PATH` is simply a UnionFS path. If not present, it defaults to `/=rw`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33140
