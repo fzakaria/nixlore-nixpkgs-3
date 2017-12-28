@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdr: 4.2.0 -> 4.2.3
-Date: Thu, 28 Dec 2017 15:09:54 +0000
-Message-ID: <33138.r85834262@nixpkgs.nixlore.dev>
-In-Reply-To: <33138@nixpkgs.nixlore.dev>
-References: <33138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: wire up new binary ghc for bootstrapping
+Date: Thu, 28 Dec 2017 15:11:48 +0000
+Message-ID: <33129.rc158956318@nixpkgs.nixlore.dev>
+In-Reply-To: <33129.rc158949490@nixpkgs.nixlore.dev>
+References: <33129@nixpkgs.nixlore.dev> <33129.rc158949490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33138#pullrequestreview-85834262
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33129#discussion_r158956318
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -63,41 +66,41 @@ in rec {
+> [...]
+> +      bootPkgs = packages.ghc821Binary;
+>        inherit (bootPkgs) alex happy;
+>        inherit buildPlatform targetPlatform;
+>        selfPkgs = packages.ghcHEAD;
+>      };
+>      ghcjs = packages.ghc7103.callPackage ../development/compilers/ghcjs {
+> -      bootPkgs = packages.ghc7103;
+> +      bootPkgs = packages.ghc821Binary;
 
-```
-Package ‘fdr-4.2.3’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/applications/science/programming/fdr/default.nix:64 has an unfree license (‘unfreeRedistributable’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+I haven't bothered since it's broken before this PR.
