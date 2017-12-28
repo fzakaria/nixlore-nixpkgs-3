@@ -1,39 +1,15 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: don't propagate frameworks
-Date: Thu, 28 Dec 2017 23:42:05 +0000
-Message-ID: <33153.patch.b3facac2cd67@nixpkgs.nixlore.dev>
-In-Reply-To: <33153@nixpkgs.nixlore.dev>
-References: <33153@nixpkgs.nixlore.dev>
+Subject: Re: chrootenv: breaks when root contains broken symlink
+Date: Thu, 28 Dec 2017 23:45:23 +0000
+Message-ID: <33106.c354375583@nixpkgs.nixlore.dev>
+In-Reply-To: <33106@nixpkgs.nixlore.dev>
+References: <33106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33153/commits/b3facac2cd6785a61f2eb30f5f7334ee30ee50e9
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-354375583
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/mercurial/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 774aa1082bc8..1de1fda2a5e5 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -18,12 +18,12 @@ in python2Packages.buildPythonApplication {
- 
-   inherit python; # pass it so that the same version can be used in hg2git
- 
--  buildInputs = [ makeWrapper docutils unzip ];
-+  buildInputs = [ makeWrapper docutils unzip ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ ApplicationServices ];
- 
--  propagatedBuildInputs = [ hg-git dulwich ]
--    ++ stdenv.lib.optionals stdenv.isDarwin [ ApplicationServices cf-private ];
-+  propagatedBuildInputs = [ hg-git dulwich ];
- 
--  makeFlags = "PREFIX=$(out)";
-+  makeFlags = [ "PREFIX=$(out)" ];
- 
-   postInstall = (stdenv.lib.optionalString guiSupport
-     ''
+I'm so sorry to keep bugging you. If I may ask for one more favour could you explain how mount is not failing - it seems "/bin" is being mounted onto "nix" which doesn't appear to exist, with the error not being handled. If I strace that programme mount does indeed fail. If I mount "/bin" onto "bin" (created right before hand) it does list contents of that folder.
