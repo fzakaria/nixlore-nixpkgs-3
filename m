@@ -1,22 +1,27 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "hyphon81" <hyphon81@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Multiple lib output directories for llvm package
-Date: Thu, 28 Dec 2017 09:58:44 +0000
-Message-ID: <33127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.chainer: init at 3.2.0
+Date: Thu, 28 Dec 2017 09:59:38 +0000
+Message-ID: <33123.rc158921730@nixpkgs.nixlore.dev>
+In-Reply-To: <33123.rc158915546@nixpkgs.nixlore.dev>
+References: <33123@nixpkgs.nixlore.dev> <33123.rc158915546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33127
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33123#discussion_r158921730
+X-GitHub-Login: hyphon81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When packaging ldc I had the problem that it was not building on NixOS because of a missing file in llvm. I found a workaround to make it build but the main problem still exists.
-ldc needs 'lib/cmake/llvm/LLVMConfig.cmake' and searches it via llvm-config --libdirs but this returns the path to the output path lib of llvm and the file really is in the lib directory of the normal output path of llvm.
-I guess that the problem is only reproducible if enableSharedLibraries is true because only then the lib output is created for llvm as it seems.
+> diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    cudatoolkit
+> +  ];
+> +
+> +  BUILDDIR = "./";
+> +  PREFIX = "$out";
+> +  CUDA_HOME = "${cudatoolkit}";
+> +  CUDA_LIB = "${cudatoolkit.lib}/lib";
 
-See also http://forum.dlang.org/post/zwdoxghatwpzepbfzpsb@forum.dlang.org and following comments.
-
-cc @Ericson2314 @LnL7 @vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33127
+Thanks!
