@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: wire up new binary ghc for bootstrapping
-Date: Thu, 28 Dec 2017 18:28:41 +0000
-Message-ID: <33129.merged.1514485721@nixpkgs.nixlore.dev>
-In-Reply-To: <33129@nixpkgs.nixlore.dev>
-References: <33129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added 'An Anarchist FAQ' (AFAQ) package.
+Date: Thu, 28 Dec 2017 18:29:14 +0000
+Message-ID: <33141.r85863149@nixpkgs.nixlore.dev>
+In-Reply-To: <33141@nixpkgs.nixlore.dev>
+References: <33141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33129
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33141#pullrequestreview-85863149
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d54384bb80721f1311a4fa2048ae7571e37c045b.
+Changes requested.
+
+Heh :-) Seriously, though, should we package political books in Nixpkgs? I'd rather not do that.
