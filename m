@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yle-dl: 2.28 -> 2.30
-Date: Thu, 28 Dec 2017 15:07:34 +0000
-Message-ID: <33136.merged.1514473654@nixpkgs.nixlore.dev>
-In-Reply-To: <33136@nixpkgs.nixlore.dev>
-References: <33136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdr: 4.2.0 -> 4.2.3
+Date: Thu, 28 Dec 2017 15:09:40 +0000
+Message-ID: <33138.c354302762@nixpkgs.nixlore.dev>
+In-Reply-To: <33138@nixpkgs.nixlore.dev>
+References: <33138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33138#issuecomment-354302762
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f297764c5a29fb8b953f166cb826be6e425330f7.
+@GrahamcOfBorg build fdr
