@@ -1,15 +1,15 @@
-From: "jpdoyle" <jpdoyle@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add csfml package
-Date: Thu, 28 Dec 2017 19:48:43 +0000
-Message-ID: <33000.c354347828@nixpkgs.nixlore.dev>
-In-Reply-To: <33000@nixpkgs.nixlore.dev>
-References: <33000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-steam-integration: init at 0.7.2
+Date: Thu, 28 Dec 2017 20:10:48 +0000
+Message-ID: <33051.c354351078@nixpkgs.nixlore.dev>
+In-Reply-To: <33051@nixpkgs.nixlore.dev>
+References: <33051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33000#issuecomment-354347828
-X-GitHub-Login: jpdoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33051#issuecomment-354351078
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl have my revisions addressed your concerns?
+cc @jagajaga, any opinions on this?
