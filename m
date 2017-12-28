@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yEd: 3.17.1 -> 3.17.2
-Date: Thu, 28 Dec 2017 12:54:34 +0000
-Message-ID: <33131.r85815429@nixpkgs.nixlore.dev>
-In-Reply-To: <33131@nixpkgs.nixlore.dev>
-References: <33131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma5: add qtvirtualkeyboard support
+Date: Thu, 28 Dec 2017 13:01:08 +0000
+Message-ID: <33115.r85816271@nixpkgs.nixlore.dev>
+In-Reply-To: <33115@nixpkgs.nixlore.dev>
+References: <33115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33131#pullrequestreview-85815429
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33115#pullrequestreview-85816271
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+Approved.
 
-```
-Package ‘yEd-3.17.2’ in /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/pkgs/applications/graphics/yed/default.nix:27 has an unfree license (‘unfree’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
