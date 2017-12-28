@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: Set target_os to "macos" on darwin
-Date: Thu, 28 Dec 2017 14:47:16 +0000
-Message-ID: <33137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: Set target_os to "macos" on darwin
+Date: Thu, 28 Dec 2017 14:47:17 +0000
+Message-ID: <33137.patch.bdf031dd4f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <33137@nixpkgs.nixlore.dev>
+References: <33137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33137/commits/bdf031dd4f1d5296689b01415a22b90f5b1fa228
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,20 @@ Content-Transfer-Encoding: 8bit
 The rust compiler uses "macos" as "target_os" conditional on Mac OS[1]
 
 [1] https://github.com/rust-lang/rust/blob/8e7a609e635b728eba65d471c985ab462dc4cfc7/src/librustc_back/target/x86_64_apple_darwin.rs#L29
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/build-rust-crate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33137
-base-commit: eb05f92c08f378efa5ce0f2eafddaf40088b840e
+diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
+index 8a9a07fd7a8f..4d5fbf1fcbf2 100644
+--- a/pkgs/build-support/rust/build-rust-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate.nix
+@@ -98,7 +98,7 @@ let makeDeps = dependencies:
+       export CARGO_PKG_AUTHORS="${authors}"
+ 
+       export CARGO_CFG_TARGET_ARCH=${buildPlatform.parsed.cpu.name}
+-      export CARGO_CFG_TARGET_OS=${buildPlatform.parsed.kernel.name}
++      export CARGO_CFG_TARGET_OS=${if buildPlatform.isDarwin then "macos" else buildPlatform.parsed.kernel.name}
+       export CARGO_CFG_TARGET_FAMILY="unix"
+       export CARGO_CFG_UNIX=1
+       export CARGO_CFG_TARGET_ENV="gnu"
