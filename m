@@ -1,27 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-13: init
-Date: Fri, 29 Dec 2017 00:59:42 +0000
-Message-ID: <32763.rc159015776@nixpkgs.nixlore.dev>
-In-Reply-To: <32763.rc159013443@nixpkgs.nixlore.dev>
-References: <32763@nixpkgs.nixlore.dev> <32763.rc159013443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hslib: Function to extract the haskell build inputs of a package.
+Date: Fri, 29 Dec 2017 02:25:48 +0000
+Message-ID: <33012.c354388624@nixpkgs.nixlore.dev>
+In-Reply-To: <33012@nixpkgs.nixlore.dev>
+References: <33012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#discussion_r159015776
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33012#issuecomment-354388624
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce4-13/xfce4-terminal/default.nix b/pkgs/desktops/xfce4-13/xfce4-terminal/default.nix
-> @@ -0,0 +1,15 @@
-> [...]
-> +mkXfceDerivation rec {
-> +  category = "apps";
-> +  pname = "xfce4-terminal";
-> +  version = "0.8.6";
-> +
-> +  sha256 = "1a0b2ih552zhbbx1fc5ad80nafvkc5my3gw89as4mvycnhyd5inj";
-> +
-> +  buildInputs = [ gtk3 libxfce4ui vte ];
-
-I see, then I'll wrap all Xfce apps.
+@peti this was open for 5 days and had a positive review from another significant contributor with no comments from you. Was there any problem with this?
