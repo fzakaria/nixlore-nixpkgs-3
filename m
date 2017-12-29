@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitschemeX11: init at 9.2
-Date: Fri, 29 Dec 2017 03:39:47 +0000
-Message-ID: <33100.r85909472@nixpkgs.nixlore.dev>
-In-Reply-To: <33100@nixpkgs.nixlore.dev>
-References: <33100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastpbkdf2: init at version 1.0.0
+Date: Fri, 29 Dec 2017 03:40:29 +0000
+Message-ID: <33155.rc159022570@nixpkgs.nixlore.dev>
+In-Reply-To: <33155.patch.2ec2408bef89@nixpkgs.nixlore.dev>
+References: <33155@nixpkgs.nixlore.dev> <33155.patch.2ec2408bef89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33100#pullrequestreview-85909472
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33155#discussion_r159022570
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+> diff --git a/pkgs/development/libraries/fastpbkdf2/default.nix b/pkgs/development/libraries/fastpbkdf2/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    cp *.a $out/lib
+> +    cp fastpbkdf2.h $out/include/fastpbkdf2
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A fast PBKDF2-HMAC-{SHA1,SHA256,SHA512} implementation in C";
+> +    homepage = https://github.com/ctz/fastpbkdf2;
+> +    licenses = licenses.cc0;
 
-```
-checking for stdlib.h... yes
-checking for string.h... yes
-checking for memory.h... yes
-checking for strings.h... yes
-checking for inttypes.h... yes
-checking for stdint.h... yes
-checking for unistd.h... yes
-checking for native-code support... configure: error: unable to determine native-code type
-builder for '/nix/store/3wdh0rgpmx1ww2vd0ngynb1dmmk9kcgh-mit-scheme-x11-9.2.drv' failed with exit code 1
-error: build of '/nix/store/3wdh0rgpmx1ww2vd0ngynb1dmmk9kcgh-mit-scheme-x11-9.2.drv' failed
-```
+Doesn't evaluate. It should be `license = licenses.cc0;`
