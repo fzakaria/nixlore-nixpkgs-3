@@ -1,49 +1,32 @@
-From: "Adam Fidel" <refuse@gmail.com>
+From: "pinktrink" <pinktrink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Change fetchurl to fetchFromGitHub and update license
-Date: Fri, 29 Dec 2017 01:32:14 +0000
-Message-ID: <33155.patch.2ec2408bef89@nixpkgs.nixlore.dev>
-In-Reply-To: <33155@nixpkgs.nixlore.dev>
-References: <33155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdrivefs: 0.14.8 -> 0.14.9
+Date: Fri, 29 Dec 2017 01:37:09 +0000
+Message-ID: <33156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33155/commits/2ec2408bef89eea4ade7b93a7409fabfdc9511c7
-X-GitHub-Login: ledif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33156
+X-GitHub-Login: pinktrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fastpbkdf2/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Patch version bump. I thought that the minor version bump would bring it up to date with the README in master, turns out it doesn't. Figured I'd pull request anyway.
 
-diff --git a/pkgs/development/libraries/fastpbkdf2/default.nix b/pkgs/development/libraries/fastpbkdf2/default.nix
-index f1fca014b875..e781e2aab838 100644
---- a/pkgs/development/libraries/fastpbkdf2/default.nix
-+++ b/pkgs/development/libraries/fastpbkdf2/default.nix
-@@ -1,11 +1,13 @@
--{ stdenv, fetchurl, openssl }:
-+{ stdenv, fetchFromGitHub, openssl }:
- 
- stdenv.mkDerivation {
-   name = "fastpbkdf2-1.0.0";
-   
--  src = fetchurl {
--    url = https://github.com/ctz/fastpbkdf2/archive/v1.0.0.tar.gz;
--    sha256 = "492874e2088dd38cfa74b1b3a99c0b907ecb8da96c656e618353a2e825b8c152";
-+  src = fetchFromGitHub {
-+    owner = "ctz";
-+    repo = "fastpbkdf2";
-+    rev = "v1.0.0";
-+    sha256 = "09ax0h4ik3vhvp3s98lic93l3g9f4v1jkr5k6z4g1lvm7s3lrha2";
-   };
-   
-   buildInputs = [ openssl ];
-@@ -23,7 +25,7 @@ stdenv.mkDerivation {
-   meta = with stdenv.lib; {
-     description = "A fast PBKDF2-HMAC-{SHA1,SHA256,SHA512} implementation in C";
-     homepage = https://github.com/ctz/fastpbkdf2;
--    licenses = licenses.cc0;
-+    license = licenses.cc0;
-     maintainers = with maintainers; [ ledif ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33156
+base-commit: c162a98bb41119d1669066e45ec0dd04f7d2674e
