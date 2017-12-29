@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fasheng" <fasheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musl dynamic linked binary use glibc dynamic linker (not musl)
-Date: Sat, 16 Dec 2017 09:46:43 +0000
-Message-ID: <25178.c352172863@nixpkgs.nixlore.dev>
-In-Reply-To: <25178@nixpkgs.nixlore.dev>
-References: <25178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: optional NetworkManager dnsmasq integration
+Date: Fri, 29 Dec 2017 14:39:32 +0000
+Message-ID: <25337.c354454006@nixpkgs.nixlore.dev>
+In-Reply-To: <25337@nixpkgs.nixlore.dev>
+References: <25337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-352172863
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25337#issuecomment-354454006
+X-GitHub-Login: fasheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, so you propose to handle libc change like cross-compilation.  I expect that will be more practical when having more dependencies...
+Well, some users like me just want disable NetworkManager's builtin dns operations with config `dns=none` in NetworkManager.conf. But looks this commit make it impossible ;(
+
+So how about revert to the old option style like https://github.com/NixOS/nixpkgs/pull/15560 did?
+```diff
++      dns = mkOption {
++        type = types.enum [ "default" "dnsmasq" "none" ];
++        default = "default";
++        description = ''
++          Set the DNS (resolv.conf) processing mode.
++        '';
++      };
+```
+
+By the way, NetworkManager in NixOS use builtin dnsmasq with argument `--conf-dir=/etc/NetworkManager/dnsmasq.d` that most distros did, hope this will be improved so user could customize the builtin dnsmasq.
