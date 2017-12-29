@@ -1,22 +1,21 @@
-From: "01mf02" <01mf02@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Aspell returns an empty dictionary list
-Date: Fri, 29 Dec 2017 17:55:32 +0000
-Message-ID: <29492.c354478692@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 18:07:23 +0000
+Message-ID: <29492.c354480201@nixpkgs.nixlore.dev>
 In-Reply-To: <29492@nixpkgs.nixlore.dev>
 References: <29492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29492#issuecomment-354478692
-X-GitHub-Login: 01mf02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29492#issuecomment-354480201
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I tested the new aspell with ba4cefe4ae70cfb9121281f508ed5d9fa9dbc662 now. My test in the OP still returns no dictionaries. However, reading the commit message of ba4cefe4ae70cfb9121281f508ed5d9fa9dbc662, this is actually to be expected:
+@01mf02 when we have tools that have (optional) run-time dependencies, there are basically two options one can take:
+1. Write the derivation so that during run-time it searces `PATH` and the Nix profiles and whatever other env variables
+2. Record absolute paths to all dependencies, so that everything is pulled in.
 
-> [...] in some cases, when used as dependency by another derivation,
-> the passed dictionaries will be missing. However, invoking aspell directly should be fine.
+You can install `aspell`, and its dictionaries separately, and `aspell` can function this way by scanning the profiles for the dictionaries. This is an implementation of solution 1). The `aspellWithDicts` function does 2).
 
-Aspell is used as a dependency by many other derivations, so that fix pretty seriously limits the usability of aspell.
-Furthermore, ba4cefe4ae70cfb9121281f508ed5d9fa9dbc662 adds a patch to load the right dictionary directories, but does actually not enable the patch when building aspellWithDicts. I do not understand why ...
-Any idea how to proceed here? Unfortunately, the committer of the fix, Rostislav Beneš, seems not to be on GitHub ...
+Which approach are you interested in, and what is not working for that approach? Looking at the two implementations, it seems `aspellWithDicts` doesn't set `data-dir`.
