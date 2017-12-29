@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xfce4-13: init
-Date: Fri, 29 Dec 2017 00:11:04 +0000
-Message-ID: <32763.rc159013443@nixpkgs.nixlore.dev>
-In-Reply-To: <32763.patch.21159d8f1738@nixpkgs.nixlore.dev>
-References: <32763@nixpkgs.nixlore.dev> <32763.patch.21159d8f1738@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 00:18:41 +0000
+Message-ID: <32763.rc159013854@nixpkgs.nixlore.dev>
+In-Reply-To: <32763.rc159013443@nixpkgs.nixlore.dev>
+References: <32763@nixpkgs.nixlore.dev> <32763.rc159013443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#discussion_r159013443
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#discussion_r159013854
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ gtk3 libxfce4ui vte ];
 
-I noticed in #33154 that `wrapGAppsHook` is required.
+It isn't. Just built `xfce4-13.xfce4-terminal`, runs without `wrapGAppsHook` set.
+
+![screenshot_2017-12-29_00-18-06](https://user-images.githubusercontent.com/1643293/34426382-cae1604a-ec2d-11e7-8ad4-9a3362246e69.png)
