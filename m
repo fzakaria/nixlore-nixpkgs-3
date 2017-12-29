@@ -1,24 +1,33 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libelf required by some module compilation (on kernel >= 4.14.9)
-Date: Fri, 29 Dec 2017 16:29:39 +0000
-Message-ID: <33166.rc159079780@nixpkgs.nixlore.dev>
-In-Reply-To: <33166.rc159064626@nixpkgs.nixlore.dev>
-References: <33166@nixpkgs.nixlore.dev> <33166.rc159064626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde2-decoration: init at 2017-03-15
+Date: Fri, 29 Dec 2017 16:36:30 +0000
+Message-ID: <33173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33166#discussion_r159079780
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33173
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-> @@ -25,7 +26,8 @@ let
->  
->        patches = [ ./const.patch ./install_prefix.patch ];
->  
-> -      nativeBuildInputs = [ autoreconfHook ];
-> +      nativeBuildInputs = [ autoreconfHook ]
-> +        ++ optional (stdenv.lib.versionAtLeast kernel.version "4.14") libelf;
+###### Motivation for this change
 
-done.
+Add "new" window decoration for Plasma 5
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33173
+base-commit: 11bdc1da6f7c3b74cd5373b473f263365360286a
