@@ -1,27 +1,31 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update supervise, supervise_api
-Date: Fri, 29 Dec 2017 17:26:24 +0000
-Message-ID: <33144.rc159084987@nixpkgs.nixlore.dev>
-In-Reply-To: <33144.rc159024883@nixpkgs.nixlore.dev>
-References: <33144@nixpkgs.nixlore.dev> <33144.rc159024883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb galera: init at 25.3.23
+Date: Fri, 29 Dec 2017 17:32:06 +0000
+Message-ID: <33176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33144#discussion_r159084987
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33176
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
-> @@ -1,22 +1,15 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
->  
->    name = "supervise-${version}";
-> -  version = "1.0.0";
-> +  version = "1.1.0";
->  
-> -  src = fetchFromGitHub {
+###### Motivation for this change
 
-This tarball is not the raw source, it's after running autoreconf to generate ./configure scripts, and creating a tarball with "make distcheck"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33176
+base-commit: 641a62305305692c294ab3f67c597bc90067a667
