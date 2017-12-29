@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init subdl package
-Date: Fri, 29 Dec 2017 03:49:25 +0000
-Message-ID: <33088.r85909881@nixpkgs.nixlore.dev>
-In-Reply-To: <33088@nixpkgs.nixlore.dev>
-References: <33088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: use upstream recommended options
+Date: Fri, 29 Dec 2017 03:51:43 +0000
+Message-ID: <33107.rc159023090@nixpkgs.nixlore.dev>
+In-Reply-To: <33107.patch.3efe021416f8@nixpkgs.nixlore.dev>
+References: <33107@nixpkgs.nixlore.dev> <33107.patch.3efe021416f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33088#pullrequestreview-85909881
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33107#discussion_r159023090
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+> @@ -59,12 +59,18 @@ stdenv.mkDerivation rec {
+> [...]
+>      ac_add_options --enable-application=browser
+>      ac_add_options --enable-official-branding
+>      ac_add_options --enable-optimize="-O2"
+> +    ac_add_options --enable-release
+> +    ac_add_options --enable-devtools
+>      ac_add_options --enable-jemalloc
+>      ac_add_options --enable-shared-js
+> +    ac_add_options --enable-strip
 
-```
-install: creating directory '/nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl'
-install: creating directory '/nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl/bin'
-'subdl' -> '/nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl/bin/subdl'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl
-stripping (with flags -S) in /nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl/bin
-patching script interpreter paths in /nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl
-/nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl/bin/subdl: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/0v219z55akk9lfaa1fv8987cr1if3wj9-python3-3.6.4/bin/python3"
-checking for references to /build in /nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl...
-/nix/store/g7mas7ix05dgz8gs96bfpaiii3r27jb0-subdl
-```
+This might be redundant, we strip in `fixupPhase`.
