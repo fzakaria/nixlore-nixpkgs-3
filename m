@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: maintenance update and support RHEL 6 -like kernels
-Date: Fri, 29 Dec 2017 09:02:53 +0000
-Message-ID: <32954.merged.1514538173@nixpkgs.nixlore.dev>
-In-Reply-To: <32954@nixpkgs.nixlore.dev>
-References: <32954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: adds an argument to enable flambda
+Date: Fri, 29 Dec 2017 09:49:15 +0000
+Message-ID: <32946.merged.1514540955@nixpkgs.nixlore.dev>
+In-Reply-To: <32946@nixpkgs.nixlore.dev>
+References: <32946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32954
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32946
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 87acb2b9fdb990ccb9f94a061b9bc21e4d31e0e1.
+Merged into master as efcb39233debaa9aa2d382c1710811bd71afda15.
