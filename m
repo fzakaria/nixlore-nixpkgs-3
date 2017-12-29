@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 57.0.2 -> 57.0.3, firefox-esr: 52.5.2esr -> 52.5.3esr
-Date: Fri, 29 Dec 2017 01:06:08 +0000
-Message-ID: <33130.merged.1514509568@nixpkgs.nixlore.dev>
-In-Reply-To: <33130@nixpkgs.nixlore.dev>
-References: <33130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: Add QT_QPA_PLATFORM_PLUGIN_PATH
+Date: Fri, 29 Dec 2017 01:08:07 +0000
+Message-ID: <33146.c354382978@nixpkgs.nixlore.dev>
+In-Reply-To: <33146@nixpkgs.nixlore.dev>
+References: <33146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33130
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33146#issuecomment-354382978
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c162a98bb41119d1669066e45ec0dd04f7d2674e.
+cc @ttuegel
