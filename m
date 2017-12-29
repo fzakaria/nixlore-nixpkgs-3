@@ -1,15 +1,19 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "hslib: Function to extract the haskell build inputs of a package.""
-Date: Fri, 29 Dec 2017 18:07:46 +0000
-Message-ID: <33158.c354480243@nixpkgs.nixlore.dev>
-In-Reply-To: <33158@nixpkgs.nixlore.dev>
-References: <33158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrootenv: rewrite on top of GLib
+Date: Fri, 29 Dec 2017 18:14:22 +0000
+Message-ID: <33139.c354481044@nixpkgs.nixlore.dev>
+In-Reply-To: <33139@nixpkgs.nixlore.dev>
+References: <33139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33158#issuecomment-354480243
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#issuecomment-354481044
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, I have been using this functionality for months to build nix-buffer environments, and finally gave up and implemented #23023 when I found another use case in building hoogle-ready environments. This specific PR is unlikely to be used much within nixpkgs itself, but the feature it enables has been tested actively by production haskell development teams.
+According to [docs](https://developer.gnome.org/glib/stable/glib-Message-Logging.html#g-error) it seems `g_error` calls `abort` instead of `exit` which results in a coredump and is not intended for user-facing errors.
+
+This seems inappropriate for at least the error path that prints messages to the user about running `sysctl`.
+
+Maybe make a pass with this in mind, or instead adjust the g_perr macro to just log and exit instead?
