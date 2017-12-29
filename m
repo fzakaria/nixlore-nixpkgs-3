@@ -1,30 +1,33 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "psychon" <psychon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
-Date: Fri, 29 Dec 2017 15:12:39 +0000
-Message-ID: <33132.rc159071306@nixpkgs.nixlore.dev>
-In-Reply-To: <33132.rc159023621@nixpkgs.nixlore.dev>
-References: <33132@nixpkgs.nixlore.dev> <33132.rc159023621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Awesome search
+Date: Fri, 29 Dec 2017 15:13:26 +0000
+Message-ID: <33169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#discussion_r159071306
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33169
+X-GitHub-Login: psychon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcvrack/default.nix b/pkgs/applications/audio/vcvrack/default.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share}
-> +    cp Rack $out/share
-> +    ln -s ../share/Rack $out/bin/Rack
-> +    ln -s ../share/Rack $out/bin/VCVRack
-> +
-> +    cp -r res     $out/share/
+###### Motivation for this change
 
-I don't understand what you mean by 
-> having a separate derivation that installs everything to `$out` and a wrapper that links binaries from the "bare" derivation to $out/bin.
+Issue #14164 is about `$LD_LIBRARY_PATH` being set & inherited from processes spawned from awesome. This change reduces the number of environment variables that are set when starting awesome by instead using some awesome-specific command line arguments.
 
-Do you mean I should install everything in `$out/share/vcvrack/` ?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested using `services.xserver.windowManager.awesome.luaModules = [ pkgs.luaPackages.luaposix ];` (second commit) and by testing that awesome still starts (first commit; i.e. it still finds LGI).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33169
+base-commit: 40a3d775a5887ccc944d009032f70f0dd2b891f7
