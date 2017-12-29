@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chrootenv: rewrite on top of GLib
-Date: Fri, 29 Dec 2017 06:34:46 +0000
-Message-ID: <33139.rc159029503@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 07:33:17 +0000
+Message-ID: <33139.rc159032391@nixpkgs.nixlore.dev>
 In-Reply-To: <33139.rc159025961@nixpkgs.nixlore.dev>
 References: <33139@nixpkgs.nixlore.dev> <33139.rc159025961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#discussion_r159029503
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#discussion_r159032391
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      kill(getpid(), WTERMSIG(status));
 > +  }
 
-If the child overrode the default of ignoring a signal and died on receiving it, it did not exit cleanly and chrootenv should not return 0.
+You are right, it's better to return 1 in this case. I've added it, see https://github.com/NixOS/nixpkgs/pull/33139/commits/ac40a57cea695493e0da2b91530688ea2da4f240.
