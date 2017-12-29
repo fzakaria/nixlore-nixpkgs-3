@@ -1,16 +1,24 @@
-From: "vidbina" <vidbina@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
-Date: Fri, 29 Dec 2017 14:09:40 +0000
-Message-ID: <33148.c354450503@nixpkgs.nixlore.dev>
-In-Reply-To: <33148@nixpkgs.nixlore.dev>
-References: <33148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libelf required by some module compilation (on kernel >= 4.14.9)
+Date: Fri, 29 Dec 2017 14:19:41 +0000
+Message-ID: <33166.rc159065926@nixpkgs.nixlore.dev>
+In-Reply-To: <33166.rc159064626@nixpkgs.nixlore.dev>
+References: <33166@nixpkgs.nixlore.dev> <33166.rc159064626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#issuecomment-354450503
-X-GitHub-Login: vidbina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33166#discussion_r159065926
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clarifying. I hope I wont cost you much more time due to confusion on my side or failure to get 💩 right.
-Here goes another shot 😁
+> diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
+> @@ -25,7 +26,8 @@ let
+>  
+>        patches = [ ./const.patch ./install_prefix.patch ];
+>  
+> -      nativeBuildInputs = [ autoreconfHook ];
+> +      nativeBuildInputs = [ autoreconfHook ]
+> +        ++ optional (stdenv.lib.versionAtLeast kernel.version "4.14") libelf;
+
+sure, it could be cleaner.
