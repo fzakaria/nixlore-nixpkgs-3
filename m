@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wxmaxima: 15.04.0 -> 17.10.1
-Date: Fri, 29 Dec 2017 08:23:17 +0000
-Message-ID: <31657.c354414642@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 08:26:44 +0000
+Message-ID: <31657.c354414971@nixpkgs.nixlore.dev>
 In-Reply-To: <31657@nixpkgs.nixlore.dev>
 References: <31657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31657#issuecomment-354414642
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31657#issuecomment-354414971
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@8573 Ah, sorry. This is how it reports its version when it is built with [autotools](https://github.com/andrejv/wxmaxima/blob/Version-17.10.1/configure.ac#L4); we should switch to [cmake](https://github.com/andrejv/wxmaxima/blob/Version-17.10.1/CMakeLists.txt#L4).
+Ah! Okay, thanks for the information.
