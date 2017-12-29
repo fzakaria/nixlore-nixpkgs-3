@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chrootenv: rewrite on top of GLib
-Date: Fri, 29 Dec 2017 05:16:39 +0000
-Message-ID: <33139.rc159025961@nixpkgs.nixlore.dev>
-In-Reply-To: <33139.patch.4b1cf5afb8d2@nixpkgs.nixlore.dev>
-References: <33139@nixpkgs.nixlore.dev> <33139.patch.4b1cf5afb8d2@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 05:18:30 +0000
+Message-ID: <33139.rc159026052@nixpkgs.nixlore.dev>
+In-Reply-To: <33139.rc159025961@nixpkgs.nixlore.dev>
+References: <33139@nixpkgs.nixlore.dev> <33139.rc159025961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#discussion_r159025961
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#discussion_r159026052
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      kill(getpid(), WTERMSIG(status));
 > +  }
 
-It is not obvious that the equivalent of `return EX_OSERR;` of the old version is unneeded in the new version: the signal that terminated the child process may be ignored by default and not terminate chrootenv.
+If signal is ignored, chrootenv will return 0. This seems to be logical behavior.
