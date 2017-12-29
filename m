@@ -1,27 +1,73 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
-Date: Fri, 29 Dec 2017 15:03:09 +0000
-Message-ID: <33132.rc159070244@nixpkgs.nixlore.dev>
-In-Reply-To: <33132.rc159023472@nixpkgs.nixlore.dev>
-References: <33132@nixpkgs.nixlore.dev> <33132.rc159023472@nixpkgs.nixlore.dev>
+Subject: services.physlock.lockOn.extraTargets does not lock after startup
+Date: Fri, 29 Dec 2017 15:03:44 +0000
+Message-ID: <33168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#discussion_r159070244
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33168
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcvrack/default.nix b/pkgs/applications/audio/vcvrack/default.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    # patch RtAudio include
-> +    sed src/core/AudioInterface.cpp -i -e "s@RtAudio.h@rtaudio/RtAudio.h@"
-> +
-> +    # otherwise we will not find the fonts and pulgins
-> +    sed src/asset.cpp -i -e "46s@.*@dir = \"$out/share\"\;@"
-> +    sed src/asset.cpp -i -e "49s@.*@dir = \"$out/share\"\;@"
+## Issue description
 
-I replace a specific line here. Not sure how to do that with `substituteInPlace`.
+``services.physlock.lockOn.extraTargets`` does not lock after startup when configured per the example in the help.
+
+### Steps to reproduce
+
+With this config:
+
+
+```
+services.xserver.displayManager.lightdm = {
+  enable = true;
+  autoLogin.enable = true;
+  autoLogin.user = "magnetophon";
+};
+
+services.physlock = {
+  enable = true;
+  lockOn = {
+    suspend = true;
+    hibernate = true;
+    extraTargets = ["display-manager.service"];
+  };
+```
+
+I get this  error in ``systemctl status physlock.service``:
+
+
+```
+systemd[1]: Starting Physlock...
+physlock-start[774]: physlock: Unable to detect user of tty1
+```
+
+It does work when I use:
+```
+services.xserver.displayManager.slim = {
+  enable = true;
+  defaultUser = "bart";
+  autoLogin = true;
+  extraConfig = ''
+    sessionstart_cmd    ${pkgs.physlock}/bin/physlock -ds
+  '';
+};
+
+```
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.8, NixOS, 18.03pre123588.ade98dc442e (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(bart): `""`
+ - channels(root): `"nixos-18.03pre123588.ade98dc442e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33168
