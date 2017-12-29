@@ -1,35 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] treewide: A few misc cross changes from #26805
-Date: Fri, 29 Dec 2017 22:29:26 +0000
-Message-ID: <33185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gawk: Enable cross-compilation
+Date: Fri, 29 Dec 2017 22:29:27 +0000
+Message-ID: <33185.patch.6f4cfe0570e1@nixpkgs.nixlore.dev>
+In-Reply-To: <33185@nixpkgs.nixlore.dev>
+References: <33185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33185/commits/6f4cfe0570e1a72f4731a82ff0d98018150db962
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These are already tested. They should be uncontroversial, and in the Qt cases I talked them over with @ttuegel (this is an unintersting subset of what we talked about in the thread).
-
-Trying to lesson the diff before #26805 is (hopefully very soon!) merged.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/gawk/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33185
-base-commit: 4d3282f71efb30538b8c8a3fda19db26e7c1f307
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 65d0a1e4c00a..6783158ca77e 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
+     (if interactive then "--with-readline=${readline.dev}" else "--without-readline")
+   ];
+ 
++  makeFlags = "AR=${stdenv.cc.targetPrefix}ar";
++
+   inherit doCheck;
+ 
+   postInstall = ''
