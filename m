@@ -1,17 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-compute-image: Remove fetch-ssh-keys.service
-Date: Fri, 29 Dec 2017 04:24:18 +0000
-Message-ID: <33004.c354396139@nixpkgs.nixlore.dev>
-In-Reply-To: <33004@nixpkgs.nixlore.dev>
-References: <33004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm 5: 5.0.0 -> 5.0.1
+Date: Fri, 29 Dec 2017 04:54:29 +0000
+Message-ID: <32870.c354397855@nixpkgs.nixlore.dev>
+In-Reply-To: <32870@nixpkgs.nixlore.dev>
+References: <32870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33004#issuecomment-354396139
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32870#issuecomment-354397855
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this only fix the Google Compute image for use with NixOps?
-
-This patch doesn't seem to address <https://github.com/NixOS/nixpkgs/issues/24273#issuecomment-290604096>.
+Ping! @LnL7 is this something you can look into, or maybe ping someone who can? Thanks! :D
