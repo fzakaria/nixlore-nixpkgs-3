@@ -1,34 +1,32 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNU Octave has lost its GUI?
-Date: Fri, 29 Dec 2017 05:36:45 +0000
-Message-ID: <33160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minimodem: 0.19->0.24
+Date: Fri, 29 Dec 2017 06:09:56 +0000
+Message-ID: <33161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33160
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33161
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update version, and change source to GitHub
 
-When I first tried GNU Octave on NixOS maybe a year ago, it had a GUI.
+###### Things done
 
-When I run GNU Octave now, it doesn't show a GUI, whether I run it from `dmenu_run` or in the command-line as `octave` or even `octave --force-gui`. In the last case, it doesn't even mention that it's ignoring the `--force-gui` option.
-
-### Steps to reproduce
-
-Run GNU Octave. For comprehensiveness, run it from a GUI and in the command-line as `octave` and `octave --force-gui`.
-
-## Technical details
-
- - system: `"x86_64-linux"`                                                                                                                                                                                        
- - host os: `Linux 4.13.9, NixOS, 18.03pre123588.ade98dc442e (Impala)`                                                                                                                                             
- - multi-user?: `yes`                                                                                                                                                                                              
- - sandbox: `yes`                                                                                                                                                                                                  
- - version: `nix-env (Nix) 1.11.16`                                                                                                                                                                                
- - channels(root): `"nixos-18.03pre123588.ade98dc442e"`                                                                                                                                                            
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33160
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33161
+base-commit: 1f3f774bbed3b982353ddd3e236127727f3d717b
