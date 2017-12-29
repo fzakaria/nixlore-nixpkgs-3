@@ -1,15 +1,32 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libelf required by some module compilation (on kernel >= 4.14.9)
-Date: Fri, 29 Dec 2017 14:03:13 +0000
-Message-ID: <33166.c354449783@nixpkgs.nixlore.dev>
-In-Reply-To: <33166@nixpkgs.nixlore.dev>
-References: <33166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmeter: 2.11 -> 3.3 and fix java command not found
+Date: Fri, 29 Dec 2017 14:03:25 +0000
+Message-ID: <33081.c354449811@nixpkgs.nixlore.dev>
+In-Reply-To: <33081@nixpkgs.nixlore.dev>
+References: <33081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33166#issuecomment-354449783
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33081#issuecomment-354449811
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we not duplicate this `stdenv.lib.optional (stdenv.lib.versionAtLeast kernel.version "4.14") libelf` logic in multiple places? Instead, have the kernel package set `passthru.moduleBuildDependencies` (or something) and use that in the module packages.
+No, please don’t. The aarch64 issue will be solved elsewhere.
+On Fri, Dec 29, 2017 at 6:52 AM Alexandre Peyroux <notifications@github.com>
+wrote:
+
+> Should we add?
+>
+> platforms = [  "x86_64-linux" "x86_64-darwin" ];
+>
+> —
+> You are receiving this because you were mentioned.
+>
+>
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/33081#issuecomment-354436634>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AYRM6rSpNKtyzMoJCPW0EspSnsb5dqbQks5tFNJ7gaJpZM4RM8_j>
+> .
+>
