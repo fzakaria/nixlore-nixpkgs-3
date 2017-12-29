@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbake: init at 2.5.1
-Date: Fri, 29 Dec 2017 02:26:46 +0000
-Message-ID: <33101.c354388692@nixpkgs.nixlore.dev>
-In-Reply-To: <33101@nixpkgs.nixlore.dev>
-References: <33101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Revert "hslib: Function to extract the haskell build inputs of a package.""
+Date: Fri, 29 Dec 2017 02:31:51 +0000
+Message-ID: <33158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33101#issuecomment-354388692
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33158
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleanup in 59087261172
+Trying again waiting on review from @peti.
+
+This reverts commit 65138e8a411244c81aefa21be280323d30010b96.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33158
+base-commit: bc167e69ee85614f266e6dfbd9e15eb61d4384c4
