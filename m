@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cacert: add hook that sets SSL_CERT_FILE
-Date: Fri, 29 Dec 2017 13:24:45 +0000
-Message-ID: <33010.r85954344@nixpkgs.nixlore.dev>
-In-Reply-To: <33010@nixpkgs.nixlore.dev>
-References: <33010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: 4.14.8 -> 4.14.9
+Date: Fri, 29 Dec 2017 14:05:43 +0000
+Message-ID: <33049.c354450051@nixpkgs.nixlore.dev>
+In-Reply-To: <33049@nixpkgs.nixlore.dev>
+References: <33049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33010#pullrequestreview-85954344
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33049#issuecomment-354450051
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+I think most of the build breakage just needs to be solved in nixpkgs by e.g. https://github.com/NixOS/nixpkgs/pull/33166
