@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libelf required by some module compilation (on kernel >= 4.14.9)
-Date: Fri, 29 Dec 2017 21:09:28 +0000
-Message-ID: <33166.closed.1514581768@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 21:26:00 +0000
+Message-ID: <33166.c354502297@nixpkgs.nixlore.dev>
 In-Reply-To: <33166@nixpkgs.nixlore.dev>
 References: <33166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33166
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33166#issuecomment-354502297
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks!
