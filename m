@@ -1,42 +1,49 @@
 From: "Adam Fidel" <refuse@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add maintainer
-Date: Fri, 29 Dec 2017 01:32:13 +0000
-Message-ID: <33155.patch.0bc989035f07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Change fetchurl to fetchFromGitHub and update license
+Date: Fri, 29 Dec 2017 01:32:14 +0000
+Message-ID: <33155.patch.2ec2408bef89@nixpkgs.nixlore.dev>
 In-Reply-To: <33155@nixpkgs.nixlore.dev>
 References: <33155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33155/commits/0bc989035f074ce594d7fd4e93719783c3fe995c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33155/commits/2ec2408bef89eea4ade7b93a7409fabfdc9511c7
 X-GitHub-Login: ledif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                               | 1 +
- pkgs/development/libraries/fastpbkdf2/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/libraries/fastpbkdf2/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index d835c917e2e5..b0e6c4d2f114 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -361,6 +361,7 @@
-   ldesgoui = "Lucas Desgouilles <ldesgoui@gmail.com>";
-   league = "Christopher League <league@contrapunctus.net>";
-   lebastr = "Alexander Lebedev <lebastr@gmail.com>";
-+  ledif = "Adam Fidel <refuse@gmail.com>";
-   leemachin = "Lee Machin <me@mrl.ee>";
-   leenaars = "Michiel Leenaars <ml.software@leenaa.rs>";
-   leonardoce = "Leonardo Cecchi <leonardo.cecchi@gmail.com>";
 diff --git a/pkgs/development/libraries/fastpbkdf2/default.nix b/pkgs/development/libraries/fastpbkdf2/default.nix
-index 14e9550c2a2c..f1fca014b875 100644
+index f1fca014b875..e781e2aab838 100644
 --- a/pkgs/development/libraries/fastpbkdf2/default.nix
 +++ b/pkgs/development/libraries/fastpbkdf2/default.nix
-@@ -24,5 +24,6 @@ stdenv.mkDerivation {
+@@ -1,11 +1,13 @@
+-{ stdenv, fetchurl, openssl }:
++{ stdenv, fetchFromGitHub, openssl }:
+ 
+ stdenv.mkDerivation {
+   name = "fastpbkdf2-1.0.0";
+   
+-  src = fetchurl {
+-    url = https://github.com/ctz/fastpbkdf2/archive/v1.0.0.tar.gz;
+-    sha256 = "492874e2088dd38cfa74b1b3a99c0b907ecb8da96c656e618353a2e825b8c152";
++  src = fetchFromGitHub {
++    owner = "ctz";
++    repo = "fastpbkdf2";
++    rev = "v1.0.0";
++    sha256 = "09ax0h4ik3vhvp3s98lic93l3g9f4v1jkr5k6z4g1lvm7s3lrha2";
+   };
+   
+   buildInputs = [ openssl ];
+@@ -23,7 +25,7 @@ stdenv.mkDerivation {
+   meta = with stdenv.lib; {
      description = "A fast PBKDF2-HMAC-{SHA1,SHA256,SHA512} implementation in C";
      homepage = https://github.com/ctz/fastpbkdf2;
-     licenses = licenses.cc0;
-+    maintainers = with maintainers; [ ledif ];
+-    licenses = licenses.cc0;
++    license = licenses.cc0;
+     maintainers = with maintainers; [ ledif ];
    };
  }
