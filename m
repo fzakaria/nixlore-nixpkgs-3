@@ -1,15 +1,27 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: use upstream recommended options
-Date: Fri, 29 Dec 2017 04:38:17 +0000
-Message-ID: <33107.merged.1514522297@nixpkgs.nixlore.dev>
-In-Reply-To: <33107@nixpkgs.nixlore.dev>
-References: <33107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastpbkdf2: init at version 1.0.0
+Date: Fri, 29 Dec 2017 04:40:25 +0000
+Message-ID: <33155.rc159024657@nixpkgs.nixlore.dev>
+In-Reply-To: <33155.rc159022688@nixpkgs.nixlore.dev>
+References: <33155@nixpkgs.nixlore.dev> <33155.rc159022688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33155#discussion_r159024657
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 082416febb3cf873e94e304e27c79ffcbb7e57bf.
+> diff --git a/pkgs/development/libraries/fastpbkdf2/default.nix b/pkgs/development/libraries/fastpbkdf2/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  preBuild = ''
+> +    makeFlagsArray=(CFLAGS="-std=c99 -O3 -g")
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{lib,include/fastpbkdf2}
+> +    cp *.a $out/lib
+
+I see, OK!
