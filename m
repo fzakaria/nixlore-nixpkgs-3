@@ -1,17 +1,21 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: Add QT_QPA_PLATFORM_PLUGIN_PATH
-Date: Fri, 29 Dec 2017 00:03:30 +0000
-Message-ID: <33146.c354377331@nixpkgs.nixlore.dev>
-In-Reply-To: <33146@nixpkgs.nixlore.dev>
-References: <33146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-terminal: 0.6.3 -> 0.8.6
+Date: Fri, 29 Dec 2017 00:08:40 +0000
+Message-ID: <33154.c354377835@nixpkgs.nixlore.dev>
+In-Reply-To: <33154@nixpkgs.nixlore.dev>
+References: <33154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33146#issuecomment-354377331
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33154#issuecomment-354377835
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm the comments claim that this is not a problem one NixOS. However, I am running NixOS, did install the package using `nix-env`, and still I see this problem unless I correct it as I am doing in this patch. Clearly there's something else wrong.
+Sorry, can't merge this precisely because they drop GTK+2. Xfce that is currently maintained in the tree corresponds to Xfce 4.12 branch, and xfce4-termianal 0.8 follows Xfce 4.13 branch. 
 
-Grepping for `QT_QPA_PLATFORM_PLUGIN_PATH` in `nixpkgs` suggests a couple other packages doing this as well.
+There are some optionally available Xfce packages that use GTK+3, which is why there is `libxfce4ui_gtk3`, for example, but having them around will pose a problem with switching to new Xfce, and I'd rather not add to that problem.
+
+Also mind that these GTK+3 packages are rarely used, because NixOS module `services.xserver.desktopManager.xfce` never pulls them in. One will likely have to setup an overlay or package override to use these packages.
+
+Check out https://github.com/NixOS/nixpkgs/pull/32763, which also has xfce4-terminal 0.8.6. If you see any bugs in currently packaged xfce4-terminal, I will port fixes, just open an issue. I plan to commit complete Xfce 4.13 soon.
