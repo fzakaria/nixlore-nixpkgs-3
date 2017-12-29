@@ -1,17 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.14.8 -> 4.14.9
-Date: Fri, 29 Dec 2017 10:51:25 +0000
-Message-ID: <33049.c354430522@nixpkgs.nixlore.dev>
-In-Reply-To: <33049@nixpkgs.nixlore.dev>
-References: <33049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: Fix `destroy` terminating before it's done. Fixes #32545
+Date: Fri, 29 Dec 2017 11:00:40 +0000
+Message-ID: <32992.rc159049490@nixpkgs.nixlore.dev>
+In-Reply-To: <32992.rc158586048@nixpkgs.nixlore.dev>
+References: <32992@nixpkgs.nixlore.dev> <32992.rc158586048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33049#issuecomment-354430522
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32992#discussion_r159049490
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `spl`, `splUnstable` (and with that `zfs` and `zfsUnstable` and probably a few more out of tree kernel modules as well (some online sources indicate that the nvidia driver also broke with this update but I have not yet tested to build nvidia).
+> diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+> @@ -214,29 +214,32 @@ sub writeNixOSConfig {
+> [...]
+>  }
+>  
+>  sub terminateContainer {
+> +    my $leader = getLeader;
+>      system("machinectl", "terminate", $containerName) == 0
+>          or die "$0: failed to terminate container\n";
+> +    # Wait for the leader process to exit
+> +    while ( kill 0, $leader ) { sleep 1 }
 
-I'm inclined to revert this until the next minor release.
+I suggest we add a comment to improve reliability, this is an improvement on it's own compared to current implementation.
