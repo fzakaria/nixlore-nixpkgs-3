@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonix: init at 0.1.0
-Date: Fri, 29 Dec 2017 17:11:45 +0000
-Message-ID: <33174.rc159083763@nixpkgs.nixlore.dev>
-In-Reply-To: <33174.patch.7e20ba95151b@nixpkgs.nixlore.dev>
-References: <33174@nixpkgs.nixlore.dev> <33174.patch.7e20ba95151b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Mingw_w64 fix to get cross-compilation working again
+Date: Fri, 29 Dec 2017 17:16:44 +0000
+Message-ID: <33167.rc159084172@nixpkgs.nixlore.dev>
+In-Reply-To: <33167.patch.771bae04e8eb@nixpkgs.nixlore.dev>
+References: <33167@nixpkgs.nixlore.dev> <33167.patch.771bae04e8eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33174#discussion_r159083763
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33167#discussion_r159084172
+X-GitHub-Login: DavidEGrayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonix/default.nix b/pkgs/development/python-modules/pythonix/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, ninja, meson, pkgconfig, gcc7, nixUnstable, isPy3k }:
-> +
-> +assert isPy3k;
-> +
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+> @@ -155,13 +155,13 @@ let version = "6.4.0";
+> [...]
+>            "--enable-hash-synchronization"
+> -          "--disable-libssp"
+> +          "--enable-libssp"
+>            "--disable-nls"
+>            "--with-dwarf2"
+>            # I think noone uses shared gcc libs in mingw, so we better do the same.
+>            # In any case, mingw32 g++ linking is broken by default with shared libs,
+>            # unless adding "-lsupc++" to any linking command. I don't know why.
 
-Please mark it as a Python module. It can be marked as a module with `toPythonModule`. This is needed e.g. for `python.buildEnv`.
+So this old comment about mingw32 g++ linking being broken with shared libs must be wrong.
