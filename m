@@ -1,31 +1,22 @@
-From: "Nick Hu" <me@nickhu.co.uk>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm-hs: fix llvm-config dependency
-Date: Fri, 29 Dec 2017 22:40:33 +0000
-Message-ID: <33187.patch.47c1711f6863@nixpkgs.nixlore.dev>
-In-Reply-To: <33187@nixpkgs.nixlore.dev>
-References: <33187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils: Fix cross, again
+Date: Fri, 29 Dec 2017 22:41:42 +0000
+Message-ID: <33186.rc159109028@nixpkgs.nixlore.dev>
+In-Reply-To: <33186.patch.cc44e04472bf@nixpkgs.nixlore.dev>
+References: <33186@nixpkgs.nixlore.dev> <33186.patch.cc44e04472bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33187/commits/47c1711f68632a36c63fa3cd8df9f78f92da1e52
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33186#discussion_r159109028
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+> @@ -164,6 +164,20 @@ stdenv.mkDerivation {
+>        set +u
+>      '';
+>  
+> +  emulation = let
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index da8d5b3dd0da..8a8c6a90a957 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -258,7 +258,7 @@ self: super: builtins.intersectAttrs super {
-       }
-     );
- 
--  llvm-hs = super.llvm-hs.override { llvm-config = pkgs.llvm_4; };
-+  llvm-hs = super.llvm-hs.override { llvm-config = pkgs.llvm_5; };
- 
-   # Needs help finding LLVM.
-   spaceprobe = addBuildTool super.spaceprobe self.llvmPackages.llvm;
+I think I will move this to the lib, with some of the other misc per-tool stuff / provide a way for `{build,host,target}Platform` (e.g. via `crossConfig`) to override it. That, however, is a non-hash-breaking change so no reason to rush it now.
