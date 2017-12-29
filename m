@@ -1,36 +1,17 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 2.22.2 -> 2.23
-Date: Fri, 29 Dec 2017 18:56:01 +0000
-Message-ID: <33178.patch.c8c5b022ecde@nixpkgs.nixlore.dev>
-In-Reply-To: <33178@nixpkgs.nixlore.dev>
-References: <33178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "hslib: Function to extract the haskell build inputs of a package.""
+Date: Fri, 29 Dec 2017 18:56:37 +0000
+Message-ID: <33158.c354486211@nixpkgs.nixlore.dev>
+In-Reply-To: <33158@nixpkgs.nixlore.dev>
+References: <33158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33178/commits/c8c5b022ecdee0b58d29a4ac601830a252ee482c
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33158#issuecomment-354486211
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/feh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Then I have to duplicate all of the logic in generic.nix, and keep them up to date. 
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index b447fa7810f4..478e9d2b4530 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "feh-${version}";
--  version = "2.22.2";
-+  version = "2.23";
- 
-   src = fetchurl {
-     url = "https://feh.finalrewind.org/${name}.tar.bz2";
--    sha256 = "1kcflv4jb4250g94nqn28i98xqvvci8w7vqpfr62gxlp16z1za05";
-+    sha256 = "18922zv8ckm82r1ap1yn7plbk6djpj02za2ahng58sjj2fw3rpqn";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+Yes, that is true. However, I find that preferable over exposing internals of the generic builder in a public API that other people then want to rely on. Once we do that, we can no longer change internals of our build function without breaking 3rd party code that may not even be a part of Nixpkgs.
