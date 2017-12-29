@@ -1,15 +1,15 @@
 From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: K3b doesn't work
-Date: Fri, 29 Dec 2017 12:01:43 +0000
-Message-ID: <19154.c354437497@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 16:07:05 +0000
+Message-ID: <19154.c354464765@nixpkgs.nixlore.dev>
 In-Reply-To: <19154@nixpkgs.nixlore.dev>
 References: <19154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-354437497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-354464765
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to burn a blu-ray with 17.09.2138.48bf1f43cd (Hummingbird) with K3b without using root. K3b showed an error at the end of the burning process (99% done) but the disc seemed perfectly readable by other computers. I think I've had the same issue before NixOS with K3b on other Linux distros too.
+Well, this was weird: After successfully writing two discs, I got the permission error on one project which tried to write multiple files to a blu-ray. When I removed all but one file, the disc wrote ok (see my previous comment). I didn't start debugging whether the issue was the number of files (greater than one), the total size of files (although well below maximum capacity), the file types or something else. But anyway it worked with one file with size around 25-35GB but not with three files totalling to size around 45GB (capacity ~50GB). Anyway, just thought I'd share if this helps someone else.
