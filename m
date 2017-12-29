@@ -1,25 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added 'An Anarchist FAQ' (AFAQ) package.
-Date: Fri, 29 Dec 2017 18:47:06 +0000
-Message-ID: <33141.c354485012@nixpkgs.nixlore.dev>
-In-Reply-To: <33141@nixpkgs.nixlore.dev>
-References: <33141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "hslib: Function to extract the haskell build inputs of a package.""
+Date: Fri, 29 Dec 2017 18:53:19 +0000
+Message-ID: <33158.c354485791@nixpkgs.nixlore.dev>
+In-Reply-To: <33158@nixpkgs.nixlore.dev>
+References: <33158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33141#issuecomment-354485012
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33158#issuecomment-354485791
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And if it turns out to make sense to distribute books through Nix, then the political content of the books would be irrelevant.
+Then I have to duplicate all of the logic in generic.nix, and keep them up to date. I would strongly prefer my original approach of just re-exporting this information in passthru, or the approach of this PR to share the logic. I expect doing otherwise to cause eventual divergence, hopefully that will be caught quickly by me but most likely will be caught by a developer who is not a nix expert and will, at best, expend several of their (and, eventually, my) hours and some of their goodwill toward nix-based development environments to fix the issue. I do not understand why neither of the solutions I proposed that would keep things in sync is acceptable.
 
-That would only be true if genuinely no particular criteria were applied to accepting books other than willingness of someone to maintain them. It seems highly improbable to me that that would actually be the case, while distributed systems like Web or IPFS solve this problem by not relying on any single authority for making data publicly accessible.
-
-Distributed systems also work around censorship issue, where some books are acceptable in some jurisdictions but are banned in others.
-
-In other words, hypothetical Nixbooks would never work for political material.
-
-Software for the most part doesn't pose ethical/moral issues in itself and is only concerned about practicality. Games, movies and fiction all also have a practical purpose, that of enjoyment. Political material is inherently different because it incentivizes action in the real world, and divides people into friends and enemies, the latter being more pronounced in radical books like one in this pull request.
-
-Also please note that maintaining something in software distribution has a lot of overhead, because, unlike in Web or IPFS, accepting something requires some top-down effort and that doesn't scale well. Coping with this overhead only makes sense when it has practical advantages.
+That being said, if you insist I'll push a version of this without the changes to generic-builder.nix.
