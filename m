@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HylaFAX+: init at 5.5.8
-Date: Tue, 21 Nov 2017 12:13:45 +0000
-Message-ID: <19392.c346008839@nixpkgs.nixlore.dev>
-In-Reply-To: <19392@nixpkgs.nixlore.dev>
-References: <19392@nixpkgs.nixlore.dev>
+Subject: Re: K3b doesn't work
+Date: Fri, 29 Dec 2017 12:01:43 +0000
+Message-ID: <19154.c354437497@nixpkgs.nixlore.dev>
+In-Reply-To: <19154@nixpkgs.nixlore.dev>
+References: <19154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392#issuecomment-346008839
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-354437497
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg I think the refactored version by @Mic92 addresses some of the discussion. I asked about closing the PR after merging whatever further work on top of this PR has been done.
-
-In general, closed PRs are visible in a separate tab and are displayed in search; availability of the branch actually depends on whether you keep it in your fork.
+I managed to burn a blu-ray with 17.09.2138.48bf1f43cd (Hummingbird) with K3b without using root. K3b showed an error at the end of the burning process (99% done) but the disc seemed perfectly readable by other computers. I think I've had the same issue before NixOS with K3b on other Linux distros too.
