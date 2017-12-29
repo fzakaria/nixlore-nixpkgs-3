@@ -1,19 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
-Date: Fri, 29 Dec 2017 14:55:56 +0000
-Message-ID: <32947.r85965392@nixpkgs.nixlore.dev>
-In-Reply-To: <32947@nixpkgs.nixlore.dev>
-References: <32947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [RFC] Neovim wrapper
+Date: Fri, 29 Dec 2017 14:57:59 +0000
+Message-ID: <32657.c354456110@nixpkgs.nixlore.dev>
+In-Reply-To: <32657@nixpkgs.nixlore.dev>
+References: <32657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#pullrequestreview-85965392
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32657#issuecomment-354456110
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Great work! Please feel free to merge. I have added one more minor nit that you may want to address beforhand.
-
-Reviewed-by: peti <peti@users.noreply.github.com>
+It seems to work here so setting this to RFC, hopefully others can test it too.
+in neovim 0.2.2, one can set g:clipboard so the current patch
+`sed -i -e "s|'xsel|'${xsel}/bin/xsel|" $out/share/nvim/runtime/autoload/provider/clipboard.vim`
+could be replaced too.
