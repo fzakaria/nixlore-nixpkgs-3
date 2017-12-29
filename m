@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chrootenv: rewrite on top of GLib
-Date: Fri, 29 Dec 2017 18:20:34 +0000
-Message-ID: <33139.c354481763@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2017 18:31:05 +0000
+Message-ID: <33139.c354483069@nixpkgs.nixlore.dev>
 In-Reply-To: <33139@nixpkgs.nixlore.dev>
 References: <33139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#issuecomment-354481763
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#issuecomment-354483069
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not to bikeshed but I can't help but wonder how much of benefit glib brings here compared to C++ or something (g_autofree patterns, etc.)?
+I think C++ is a bad language because it's very complex.
 
-Regardless I'd appreciate, if for my curiosity if nothing else, a mention of the role glib plays in obtaining the improvements in this PR or to what extent they're orthogonal?
+`g_autofree` is negligible convenience, and improvement mostly comes from utility functions: `g_build_filename`, `g_mkdtemp_full` (handles `chmod`), `g_file_test`, `g_dir_open` (doesn't return `.` and `..` unlike `opendir`), `g_strv_contains`.
