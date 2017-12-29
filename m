@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libelf required by some module compilation (on kernel >= 4.14.9)
-Date: Fri, 29 Dec 2017 21:26:00 +0000
-Message-ID: <33166.c354502297@nixpkgs.nixlore.dev>
-In-Reply-To: <33166@nixpkgs.nixlore.dev>
-References: <33166@nixpkgs.nixlore.dev>
+Subject: Re: spl/zfs broken by 4.14.9 kernel bump
+Date: Fri, 29 Dec 2017 21:27:53 +0000
+Message-ID: <33164.c354502475@nixpkgs.nixlore.dev>
+In-Reply-To: <33164@nixpkgs.nixlore.dev>
+References: <33164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33166#issuecomment-354502297
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33164#issuecomment-354502475
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Fixed by https://github.com/NixOS/nixpkgs/pull/33166
