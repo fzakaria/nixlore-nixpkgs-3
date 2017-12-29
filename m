@@ -1,10 +1,12 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pelican: Disable pandoc support for now
-Date: Fri, 29 Dec 2017 17:20:18 +0000
-Message-ID: <33175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pelican: Disable pandoc support for now
+Date: Fri, 29 Dec 2017 17:20:19 +0000
+Message-ID: <33175.patch.5b7f9db5c551@nixpkgs.nixlore.dev>
+In-Reply-To: <33175@nixpkgs.nixlore.dev>
+References: <33175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33175/commits/5b7f9db5c551ad2dbb7165f66275bcd795ab83ee
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +18,23 @@ support until a fix will be applied upstream.
 
 Kept a note in the buildInputs so that the improvement opportunity can be
 spotted again on future updates of pelican.
-
-###### Motivation for this change
-
-Noticed that the build of pelican is failing since a few days: https://hydra.nixos.org/job/nixpkgs/trunk/python36Packages.pelican.x86_64-linux
-
-Got hit by it myself a few hours ago.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pelican/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33175
-base-commit: 805e25988f779476f8aed7d13d9fcfaa47010dab
+diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
+index e48623ef5b3d..c13be981f095 100644
+--- a/pkgs/development/python-modules/pelican/default.nix
++++ b/pkgs/development/python-modules/pelican/default.nix
+@@ -25,7 +25,10 @@ buildPythonPackage rec {
+ 
+   buildInputs = [
+     glibcLocales
+-    pandoc
++    # Note: Pelican has to adapt to a changed CLI of pandoc before enabling this
++    # again. Compare https://github.com/getpelican/pelican/pull/2252.
++    # Version 3.7.1 is incompatible with our current pandoc version.
++    # pandoc
+     git
+     mock
+     nose
