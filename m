@@ -1,24 +1,45 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libelf required by some module compilation (on kernel >= 4.14.9)
-Date: Fri, 29 Dec 2017 15:46:44 +0000
-Message-ID: <33166.rc159075141@nixpkgs.nixlore.dev>
-In-Reply-To: <33166.rc159064626@nixpkgs.nixlore.dev>
-References: <33166@nixpkgs.nixlore.dev> <33166.rc159064626@nixpkgs.nixlore.dev>
+Subject: Restarting nginx hangs forever
+Date: Fri, 29 Dec 2017 15:46:55 +0000
+Message-ID: <33172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33166#discussion_r159075141
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33172
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-> @@ -25,7 +26,8 @@ let
->  
->        patches = [ ./const.patch ./install_prefix.patch ];
->  
-> -      nativeBuildInputs = [ autoreconfHook ];
-> +      nativeBuildInputs = [ autoreconfHook ]
-> +        ++ optional (stdenv.lib.versionAtLeast kernel.version "4.14") libelf;
+## Issue description
 
-@dguibert Are you working on this? I'd like to fix this asap and would do it myself otherwise.
+On one of my servers, when I deploy it with `nixops`, or simply run `systemctl restart nginx.service` (which nixops also calls), that just hangs without any output.
+
+`systemctl status nginx.service` says:
+
+```
+● nginx.service - Nginx Web Server
+  Loaded: loaded (/nix/store/0047j5y9c7g7dfmq8y5ikqfrzdk0ijyc-unit-nginx.service/nginx.service; enabled; vendor preset: enabled)
+  Active: inactive (dead) since Fri 2017-12-29 15:34:44 UTC; 1min 37s ago
+Main PID: 20703 (code=exited, status=0/SUCCESS)
+
+Dec 29 15:34:43 node-1 systemd[1]: nginx.service: Current command vanished from the unit file, execution of the command list won't be resumed.
+Dec 29 15:34:43 node-1 nginx[20703]: 2017/12/29 15:34:43 [error] 20712#20712: *435807 connect() failed (111: Connection refused) while connecting to upstream, cli
+Dec 29 15:34:43 node-1 nginx[20703]: 2017/12/29 15:34:43 [error] 20712#20712: *435808 connect() failed (111: Connection refused) while connecting to upstream, cli
+Dec 29 15:34:44 node-1 systemd[1]: Stopping Nginx Web Server...
+Dec 29 15:34:44 node-1 systemd[1]: Stopped Nginx Web Server.
+```
+
+The weird thing here is that there's no `Starting ...` line after the `Stopped ...` line, so I'm wondering if this is a systemd bug or a bug in my config or NixOS's way of configuring nginx in this case.
+
+I'm also not sure why I'm getting `Current command vanished from the unit file` here.
+
+### Steps to reproduce
+
+Not sure yet.
+
+## Technical details
+
+On top of nixpkgs commit a2845aa0327713f5ca1a0631241559fe7950b203.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33172
