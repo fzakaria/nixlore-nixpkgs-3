@@ -1,33 +1,36 @@
-From: "psychon" <psychon@users.noreply.github.com>
+From: "Uli Schlachter" <psychon@znc.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Awesome search
-Date: Fri, 29 Dec 2017 15:13:26 +0000
-Message-ID: <33169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] awesome: Use --search instead of $LUA_PATH
+Date: Fri, 29 Dec 2017 15:13:27 +0000
+Message-ID: <33169.patch.062abd9eab89@nixpkgs.nixlore.dev>
+In-Reply-To: <33169@nixpkgs.nixlore.dev>
+References: <33169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33169/commits/062abd9eab89d83260b81d765d02310e130e1dbb
 X-GitHub-Login: psychon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Issue #14164 is about `$LD_LIBRARY_PATH` being set & inherited from processes spawned from awesome. This change reduces the number of environment variables that are set when starting awesome by instead using some awesome-specific command line arguments.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested using `services.xserver.windowManager.awesome.luaModules = [ pkgs.luaPackages.luaposix ];` (second commit) and by testing that awesome still starts (first commit; i.e. it still finds LGI).
-
+Instead of polluting the environment with environment variables which
+are inherited by processes spawned from awesome, use the command line
+argument "--search" to add things to the search path.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/33169
-base-commit: 40a3d775a5887ccc944d009032f70f0dd2b891f7
+ pkgs/applications/window-managers/awesome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index 4043c05e3d6d..ca596cdfddc1 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -49,8 +49,8 @@ with luaPackages; stdenv.mkDerivation rec {
+   postInstall = ''
+     wrapProgram $out/bin/awesome \
+       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-      --prefix LUA_CPATH ";" '${lgi}/lib/lua/${lua.luaversion}/?.so' \
+-      --prefix LUA_PATH ";" '${lgi}/share/lua/${lua.luaversion}/?.lua' \
++      --add-flags '--search ${lgi}/lib/lua/${lua.luaversion}' \
++      --add-flags '--search ${lgi}/share/lua/${lua.luaversion}' \
+       --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+       --prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH" \
+       --prefix PATH : "${stdenv.lib.makeBinPath [ compton unclutter procps iproute coreutils curl alsaUtils findutils xterm ]}"
