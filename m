@@ -1,24 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mesonConfigurePhase fails when build file exists
-Date: Sat, 30 Dec 2017 01:58:12 +0000
-Message-ID: <33195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
+Date: Sat, 30 Dec 2017 02:09:03 +0000
+Message-ID: <33132.c354521874@nixpkgs.nixlore.dev>
+In-Reply-To: <33132@nixpkgs.nixlore.dev>
+References: <33132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33195
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#issuecomment-354521874
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the source contains a `build` file like [mediaplayer GNOME Shell extension](https://github.com/NixOS/nixpkgs/pull/33180), the following error is displayed:
+Thank you a lot for your work! I'll review it now.
 
-```
-Error during basic setup:
+For loop, here is an inspiration for future packages if need arises: https://github.com/yegortimoshenko/nixpkgs/blob/05dc1bd798d1a445b9d2459d41229ea50e349564/pkgs/tools/inputmethods/ibus/default.nix#L38
 
-build is not a directory
-```
-
-We could use a tempdir like [triton does](https://github.com/triton/triton/blob/3159432934b9535b708a008740653ba42afd7291/pkgs/all-pkgs/m/meson/setup-hook.sh#L16).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33195
+But of course it's not required for merge.
