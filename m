@@ -1,15 +1,15 @@
-From: "vidbina" <vidbina@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
-Date: Sat, 30 Dec 2017 21:16:58 +0000
-Message-ID: <33148.c354568837@nixpkgs.nixlore.dev>
-In-Reply-To: <33148@nixpkgs.nixlore.dev>
-References: <33148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8812au: fix build
+Date: Sat, 30 Dec 2017 21:24:55 +0000
+Message-ID: <33209.c354569161@nixpkgs.nixlore.dev>
+In-Reply-To: <33209@nixpkgs.nixlore.dev>
+References: <33209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#issuecomment-354568837
-X-GitHub-Login: vidbina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33209#issuecomment-354569161
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor isn't this one of the problems Nix aims to eliminate? I'm really curious to know what's different on your box because packages should either build everywhere or fail everywhere, right? These packages may be worthless to you but if your curiosity every sparks you to explore this further at that other time give me a shout. This kind of bugs me out because it ruins the Nix dream for me.
+Discussion in https://github.com/NixOS/nixpkgs/pull/33166 may be relevant.
