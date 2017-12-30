@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: don't propagate frameworks
-Date: Sat, 30 Dec 2017 00:37:52 +0000
-Message-ID: <33153.merged.1514594272@nixpkgs.nixlore.dev>
-In-Reply-To: <33153@nixpkgs.nixlore.dev>
-References: <33153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brotli: 1.0.1 -> 1.0.2
+Date: Sat, 30 Dec 2017 00:42:59 +0000
+Message-ID: <33189.merged.1514594579@nixpkgs.nixlore.dev>
+In-Reply-To: <33189@nixpkgs.nixlore.dev>
+References: <33189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33153
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33189
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36326ed55dafc7c6acf31591192d0f47adb04abd.
+Merged into master as 1d4222566eb62d5946b44b8e9119b66489bd8c3e.
