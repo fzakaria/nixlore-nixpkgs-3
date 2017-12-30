@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rage: 0.2.1 -> 0.3.0
-Date: Sat, 30 Dec 2017 09:28:33 +0000
-Message-ID: <33200.merged.1514626113@nixpkgs.nixlore.dev>
-In-Reply-To: <33200@nixpkgs.nixlore.dev>
-References: <33200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
+Date: Sat, 30 Dec 2017 09:50:32 +0000
+Message-ID: <33057.c354537128@nixpkgs.nixlore.dev>
+In-Reply-To: <33057@nixpkgs.nixlore.dev>
+References: <33057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33200
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#issuecomment-354537128
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70faf4f5a2228ffc2229395330f98d27601341d8.
+Unfortunately this cripples filtering in `nix-env -qa`, because `nix-env` touches neither of the two attributes by default.  I've fought that in #22277.  TL; DR: my conclusion there was to put the checks on the point when the `name` attribute is evaluated, as that's one of the few that `nix-env` does touch.  EDIT: the effect on the new `nix search` command seems the same, by a quick test.
+
+*This issue of evaluation checks got really more complicated than I anticipated and I didn't manage to fix all problems before getting distracted by more urgent problems, though I _do_ plan to get back to it. BTW, changing `nix-env` would be cleaner, but such a change would be probably much more difficult to push through, especially to 1.11.*
