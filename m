@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
-Date: Sat, 30 Dec 2017 16:07:48 +0000
-Message-ID: <33148.rc159124644@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2017 16:17:48 +0000
+Message-ID: <33148.rc159124752@nixpkgs.nixlore.dev>
 In-Reply-To: <33148.rc159124181@nixpkgs.nixlore.dev>
 References: <33148@nixpkgs.nixlore.dev> <33148.rc159124181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#discussion_r159124644
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#discussion_r159124752
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      license = licenses.unfree;
 > +      platforms = [ "i686-linux" "x86_64-linux" ];
 
-so all the
-```
-else if stdenv.system == "i686-linux" then fetchurl
-```
-can be dropped as well then, right?
+A few minutes after the push it dawned upon me that I had those obsolete `stdenv.system` checks in there. They're gone now. :wink:
