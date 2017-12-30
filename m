@@ -1,33 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Breaking change release note for bintools-wrapper
-Date: Sat, 30 Dec 2017 02:30:21 +0000
-Message-ID: <33196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Breaking change release note for bintools-wrapper
+Date: Sat, 30 Dec 2017 02:30:22 +0000
+Message-ID: <33196.patch.d67e0921e9de@nixpkgs.nixlore.dev>
+In-Reply-To: <33196@nixpkgs.nixlore.dev>
+References: <33196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33196/commits/d67e0921e9de2888eaa36912d9c95185dc6ee195
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#29396 needs an announcement.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1803.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33196
-base-commit: abcfa6f608f7265ebe2036d414ae1a1450b8aa71
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index 6329ec705821..971d88e8a9c6 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -95,6 +95,14 @@ following incompatible changes:</para>
+       <link xlink:href="https://search.nix.gsc.io/?q=stateVersion">here</link>.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      <literal>cc-wrapper</literal>has been split in two; there is now also a <literal>bintools-wrapper</literal>.
++      The most commonly used files in <filename>nix-support</filename> are now split between the two wrappers.
++      Some commonly used ones, like <filename>nix-support/dynamic-linker</filename>, are duplicated for backwards compatability, even though they rightly belong only in <literal>bintools-wrapper</literal>.
++      Other more obscure ones are just moved.
++    </para>
++  </listitem>
+ </itemizedlist>
+ 
+ </section>
