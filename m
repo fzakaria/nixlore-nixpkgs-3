@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python: absl-py: 0.1.5 -> 0.1.7
-Date: Sat, 30 Dec 2017 15:47:30 +0000
-Message-ID: <33204.patch.2ec466e6d904@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python: aenum: 2.0.8 -> 2.0.9
+Date: Sat, 30 Dec 2017 15:47:31 +0000
+Message-ID: <33204.patch.15ceedc57275@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/2ec466e6d9043b7a17cb51e45ec14d43c01bf171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/15ceedc5727518e85cf92adab33d6e2d4d369318
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/absl-py/default.nix | 4 ++--
+ pkgs/development/python-modules/aenum/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/absl-py/default.nix b/pkgs/development/python-modules/absl-py/default.nix
-index 1c9fa3d786fb..ca43e122a307 100644
---- a/pkgs/development/python-modules/absl-py/default.nix
-+++ b/pkgs/development/python-modules/absl-py/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
+index 3aa03aaa5993..45e7f8915acf 100644
+--- a/pkgs/development/python-modules/aenum/default.nix
++++ b/pkgs/development/python-modules/aenum/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "absl-py";
--  version = "0.1.5";
-+  version = "0.1.7";
+   pname = "aenum";
+-  version = "2.0.8";
++  version = "2.0.9";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "94943ed0cd77077fe2d18e79b2f28d3e92f585f7d1c6edc75e640121f3c5d580";
-+    sha256 = "4ea22ae860f3a556511291e7f1284942199c81377f47ec4248163defb1b9e6ee";
+-    sha256 = "3209fa41b8c41345442e8d9b5158a57d3e96d84c3d5ebbe8e521e1e2eff1598d";
++    sha256 = "d98bc55136d696fcf323760c3db0de489da9e41fd51283fa6f90205deb85bf6a";
    };
  
-   propagatedBuildInputs = [ six ];
+   doCheck = !isPy3k;
