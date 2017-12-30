@@ -1,33 +1,15 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: Rename jws_private_key to openid_connect_signing_key
-Date: Sat, 30 Dec 2017 03:13:16 +0000
-Message-ID: <33197.patch.b95cdd4f6cb5@nixpkgs.nixlore.dev>
-In-Reply-To: <33197@nixpkgs.nixlore.dev>
-References: <33197@nixpkgs.nixlore.dev>
+Subject: Re: Windows Cross Compilation
+Date: Sat, 30 Dec 2017 03:21:48 +0000
+Message-ID: <33182.c354524586@nixpkgs.nixlore.dev>
+In-Reply-To: <33182@nixpkgs.nixlore.dev>
+References: <33182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33197/commits/b95cdd4f6cb547a3ce09608396db85a49f39d237
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33182#issuecomment-354524586
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See
-https://github.com/gitlabhq/omnibus-gitlab/commit/24d56df29b156576f16fca84257304c2f062e9db
----
- nixos/modules/services/misc/gitlab.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 7b2b40e59232..cd042ad1695e 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -70,7 +70,7 @@ let
-       secret_key_base: ${cfg.secrets.secret}
-       otp_key_base: ${cfg.secrets.otp}
-       db_key_base: ${cfg.secrets.db}
--      jws_private_key: ${builtins.toJSON cfg.secrets.jws}
-+      openid_connect_signing_key: ${builtins.toJSON cfg.secrets.jws}
-   '';
- 
-   gitlabConfig = {
+@bnikolic that's really really weird? Especially if you are still on a branch using https://github.com/NixOS/nixpkgs/pull/26805. I'm headed to sleep, but feel free to drop an attribute path to test.
