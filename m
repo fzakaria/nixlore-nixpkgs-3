@@ -1,23 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
-Date: Sat, 30 Dec 2017 02:59:05 +0000
-Message-ID: <33132.rc159115663@nixpkgs.nixlore.dev>
-In-Reply-To: <33132.rc159115330@nixpkgs.nixlore.dev>
-References: <33132@nixpkgs.nixlore.dev> <33132.rc159115330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update supervise, supervise_api
+Date: Sat, 30 Dec 2017 02:59:29 +0000
+Message-ID: <33144.rc159115671@nixpkgs.nixlore.dev>
+In-Reply-To: <33144.rc159024883@nixpkgs.nixlore.dev>
+References: <33144@nixpkgs.nixlore.dev> <33144.rc159024883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#discussion_r159115663
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33144#discussion_r159115671
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/rtmidi/default.nix b/pkgs/development/libraries/audio/rtmidi/default.nix
-> @@ -1,14 +1,14 @@
->  { stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2, alsaLib, pkgconfig }:
+> diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
+> @@ -1,22 +1,15 @@
+> [...]
 >  
 >  stdenv.mkDerivation rec {
-> -  version = "2.1.1";
-> +  version = "3.0.0";
+>  
+>    name = "supervise-${version}";
+> -  version = "1.0.0";
+> +  version = "1.1.0";
+>  
+> -  src = fetchFromGitHub {
 
-This can be done via `nix-shell -p nox --run "nox-review pr 33132"`, but it will involve a lot of rebuilding.
+Yes, I am aware, but this is the official release tarball and it does not need autoreconfHook.
