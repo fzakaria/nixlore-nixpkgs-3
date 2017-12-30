@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python: pylast: 1.9.0 -> 2.0.0
-Date: Sat, 30 Dec 2017 15:48:42 +0000
-Message-ID: <33204.patch.f4a9470f0d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python: pylint: 1.7.4 -> 1.8.1
+Date: Sat, 30 Dec 2017 15:48:43 +0000
+Message-ID: <33204.patch.bc459a8176b0@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/f4a9470f0d42a72e3fcd010c69cb3d0bbd4e178a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/bc459a8176b02d320da3ee1f3855ae7b793201d0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylast/default.nix | 4 ++--
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 99bcb9357dc8..1fcc72115049 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -2,12 +2,12 @@
- 
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index afe3bf8e503d..79337663c627 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -4,11 +4,11 @@
  buildPythonPackage rec {
-   pname = "pylast";
--  version = "1.9.0";
-+  version = "2.0.0";
    name = "${pname}-${version}";
+   pname = "pylint";
+-  version = "1.7.4";
++  version = "1.8.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ae1c4105cbe704d9ac10ba57ac4c26bc576cc33978f1b578101b20c6a2360ca4";
-+    sha256 = "8e4d4962aa12d67bd357e1aa596a146b2e97afd943b5c9257e555014d13b3065";
+-    sha256 = "1f65b3815c3bf7524b845711d54c4242e4057dd93826586620239ecdfe591fb1";
++    sha256 = "3035e44e37cd09919e9edad5573af01d7c6b9c52a0ebb4781185ae7ab690458b";
    };
  
-   propagatedBuildInputs = [ certifi six ];
+   buildInputs = [ pytest pytestrunner mccabe configparser backports_functools_lru_cache ];
