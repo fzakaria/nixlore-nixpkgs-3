@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: pexpect: 4.3.0 -> 4.3.1
-Date: Sat, 30 Dec 2017 15:48:29 +0000
-Message-ID: <33204.patch.7a3101587d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: phonenumbers: 8.8.6 -> 8.8.8
+Date: Sat, 30 Dec 2017 15:48:30 +0000
+Message-ID: <33204.patch.96c077134e00@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/7a3101587d17a68ec443d2726866a9e9e9e354bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/96c077134e0037d0e2f8010bcd2d1297a25718f5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pexpect/default.nix | 4 ++--
+ pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pexpect/default.nix b/pkgs/development/python-modules/pexpect/default.nix
-index c5d1e8ef3c44..da8d5db359b0 100644
---- a/pkgs/development/python-modules/pexpect/default.nix
-+++ b/pkgs/development/python-modules/pexpect/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
+index d5c4eaa781bd..69808a7bff3b 100644
+--- a/pkgs/development/python-modules/phonenumbers/default.nix
++++ b/pkgs/development/python-modules/phonenumbers/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "pexpect";
--  version = "4.3.0";
-+  version = "4.3.1";
+   pname = "phonenumbers";
+-  version = "8.8.6";
++  version = "8.8.8";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1nfjmz81gsixv22dywidakm7pff3ly1i4yly950bfp8gz1r0iaq0";
-+    sha256 = "8e287b171dbaf249d0b06b5f2e88cb7e694651d2d0b8c15bccb83170d3c55575";
+-    sha256 = "ab1fa853350dde91be672192b427169b29e3348c236e46ad7a757e4ac8163c8c";
++    sha256 = "ff2f492e49c212bb7185954efe09e68583a67daec586c02c49bc728c343d4eb0";
    };
  
-   # Wants to run pythonin a subprocess
+   meta = {
