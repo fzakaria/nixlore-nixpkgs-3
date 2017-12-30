@@ -1,17 +1,18 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "tiramiseb" <tiramiseb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrootenv: breaks when root contains broken symlink
-Date: Sat, 30 Dec 2017 06:03:47 +0000
-Message-ID: <33106.c354529695@nixpkgs.nixlore.dev>
-In-Reply-To: <33106@nixpkgs.nixlore.dev>
-References: <33106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.mediaplayer: init at 3.5
+Date: Sat, 30 Dec 2017 07:29:20 +0000
+Message-ID: <33180.c354532237@nixpkgs.nixlore.dev>
+In-Reply-To: <33180@nixpkgs.nixlore.dev>
+References: <33180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-354529695
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33180#issuecomment-354532237
+X-GitHub-Login: tiramiseb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i also just ran into this bug, i had a `/lib64` symlink pointing to `lib`, but nixos aint got a `/lib`!, so it failed hard
+Thanks for your comments!
+Obviously, it is cleaner this way. I had a hard time understanding the magic behind the derivations yesterday :sweat_smile: 
 
-also, running `chrootenv` as root somehow deleted `/bin/sh`!
+Sorry for the last commit message which does not fit the contribution rules; I fixed the conflict directly in the github interface...
