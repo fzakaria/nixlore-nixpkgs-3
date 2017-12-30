@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python: jsonpatch: 1.16 -> 1.20
-Date: Sat, 30 Dec 2017 15:48:13 +0000
-Message-ID: <33204.patch.45ebdc3ca04e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python: Keras: 2.1.1 -> 2.1.2
+Date: Sat, 30 Dec 2017 15:48:14 +0000
+Message-ID: <33204.patch.8c22f1eaf1fc@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/45ebdc3ca04ea9b923a4a6630fc3f21185e11ea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/8c22f1eaf1fcd2a13319f8530e688449d02898e4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonpatch/default.nix | 4 ++--
+ pkgs/development/python-modules/keras/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonpatch/default.nix b/pkgs/development/python-modules/jsonpatch/default.nix
-index 39f36b1d9494..89817c85956b 100644
---- a/pkgs/development/python-modules/jsonpatch/default.nix
-+++ b/pkgs/development/python-modules/jsonpatch/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index d88b6e4999b2..b6c56cc8bc68 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "jsonpatch";
--  version = "1.16";
-+  version = "1.20";
+   pname = "Keras";
+-  version = "2.1.1";
++  version = "2.1.2";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f025c28a08ce747429ee746bb21796c3b6417ec82288f8fe6514db7398f2af8a";
-+    sha256 = "b12594a0cfe634bdd2a5c027250af2dd84932d493568e88ae722871edc3eb02d";
+-    sha256 = "f0ca2458c60d9711edf4291230b31795307ad3781cb6232ff4792b53c8f55123";
++    sha256 = "3ee56fc129d9d00b1916046e50056047836f97ada59df029e5661fb34442d5e8";
    };
  
-   # test files are missing
+   checkInputs = [
