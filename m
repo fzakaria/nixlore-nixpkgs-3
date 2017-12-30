@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos: add the strongswan-swanctl service
-Date: Sun, 24 Dec 2017 01:17:09 +0000
-Message-ID: <27958.c353758924@nixpkgs.nixlore.dev>
-In-Reply-To: <27958@nixpkgs.nixlore.dev>
-References: <27958@nixpkgs.nixlore.dev>
+Subject: Re: Document pinning nixpkgs in manual
+Date: Sat, 30 Dec 2017 11:15:35 +0000
+Message-ID: <27994.c354540720@nixpkgs.nixlore.dev>
+In-Reply-To: <27994@nixpkgs.nixlore.dev>
+References: <27994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958#issuecomment-353758924
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27994#issuecomment-354540720
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last commit reduces the number of options by 396 (from 1152 to 756).
+It's been done in https://nixos.wiki/wiki/How_to_fetch_Nixpkgs_with_an_empty_NIX_PATH
