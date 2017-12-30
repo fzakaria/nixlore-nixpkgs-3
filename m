@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python: easy-thumbnails: 2.4.2 -> 2.5
-Date: Sat, 30 Dec 2017 15:47:52 +0000
-Message-ID: <33204.patch.ffebbd2f8d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python: Eve: 0.7.4 -> 0.7.5
+Date: Sat, 30 Dec 2017 15:47:53 +0000
+Message-ID: <33204.patch.78d6446a20f5@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/ffebbd2f8d27b13d9fa24cfa2d95740538b711fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/78d6446a20f5074bb3cc22fa4954b3142bd558e5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/easy-thumbnails/default.nix | 4 ++--
+ pkgs/development/python-modules/eve/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/easy-thumbnails/default.nix b/pkgs/development/python-modules/easy-thumbnails/default.nix
-index 38e201849c19..fbe5c02771db 100644
---- a/pkgs/development/python-modules/easy-thumbnails/default.nix
-+++ b/pkgs/development/python-modules/easy-thumbnails/default.nix
-@@ -5,7 +5,7 @@
- buildPythonPackage rec {
-   pname = "easy-thumbnails";
-   name = "${pname}-${version}";
--  version = "2.4.2";
-+  version = "2.5";
+diff --git a/pkgs/development/python-modules/eve/default.nix b/pkgs/development/python-modules/eve/default.nix
+index 1a9b684a9f34..d77b912fe0de 100644
+--- a/pkgs/development/python-modules/eve/default.nix
++++ b/pkgs/development/python-modules/eve/default.nix
+@@ -3,12 +3,12 @@
  
-   meta = {
-     description = "Easy thumbnails for Django";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "Eve";
+-  version = "0.7.4";
++  version = "0.7.5";
+   name  = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8cad7ea4fb2b800284e842d8a44f685cbc1968535be04c24a4bbf6e6dbc550c4";
-+    sha256 = "e244d1f26027fc32c6ca60ffb0169a39099446f614b0433e907a2588ae7d9b95";
+-    sha256 = "0xihl5w2m4vkp0515qjibiy88pk380n5jmj8n9hh7q40b1vx1kwb";
++    sha256 = "dd4ffbc4725220ffdc8e32f8566c8870efaecdc238d0f96b18e1e83227eca55d";
    };
  
-   propagatedBuildInputs = [ django pillow ];
+   patches = [
