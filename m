@@ -1,27 +1,27 @@
 From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Sat, 30 Dec 2017 03:38:08 +0000
-Message-ID: <26805.rc159116104@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2017 03:43:47 +0000
+Message-ID: <26805.rc159116180@nixpkgs.nixlore.dev>
 In-Reply-To: <26805.patch.edfe42f3bab5@nixpkgs.nixlore.dev>
 References: <26805@nixpkgs.nixlore.dev> <26805.patch.edfe42f3bab5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r159116104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r159116180
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-> @@ -179,68 +179,285 @@ genericBuild
+> @@ -1353,8 +1570,55 @@ someVar=$(stripHash $name)
 > [...]
-> +    As a general programming principle, dependencies are always <emphasis>specified</emphasis> as interfaces, not concrete implementation.
-> +  </para></footnote>
-> +  But even if one is not cross compiling, the platforms imply whether or not the dependency is needed at run-time or build-time, a concept that makes perfect sense outside of cross compilation.
-> +  For now, the run-time/build-time distinction is just a hint for mental clarity, but in the future it perhaps could be enforced.
-> +</para>
-> +<para>
-> +  The extension of <envar>PATH</envar> with dependencies, alluded to above, proceeds according to the relative platforms alone.
-> +  The process is carried only for dependencies whose host platform matches the new derivation's build platform–i.e. which runs on the directory where the new derivation will be built.
+> +  Packages adding a hook should not hard code a specific hook, but rather choose a variable <emphasis>relative</emphasis> to how they are included.
+> +  Returning to the C compiler wrapper example, if it itself is an <literal>n</literal> dependency, then it only wants to accumulate flags from <literal>n + 1</literal> dependencies, as only those ones match the compiler's target platform.
+> +  The <envar>hostOffset</envar> variable is defined with the current dependency's host offset <envar>targetOffset</envar> with its target offset, before it's setup hook is sourced.
+> +  Additionally, since most environment hooks don't care about the target platform,
+> +  That means the setup hook can append to the right bash array by doing something like
+> +  <programlisting language="bash">
+> +addEnvHooks "$hostOffset" myBashFunction
+> +  </programlisting>
 
-"carried out" perhaps?
+Would it be possible to add an index entry for `addEnvHooks`?
