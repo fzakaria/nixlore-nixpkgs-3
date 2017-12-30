@@ -1,15 +1,29 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: disableWhileTyping = false by default
-Date: Sat, 30 Dec 2017 22:57:21 +0000
-Message-ID: <33215.merged.1514674641@nixpkgs.nixlore.dev>
-In-Reply-To: <33215@nixpkgs.nixlore.dev>
-References: <33215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: add wrapper testing for libGL
+Date: Sat, 30 Dec 2017 23:02:14 +0000
+Message-ID: <33213.c354573482@nixpkgs.nixlore.dev>
+In-Reply-To: <33213@nixpkgs.nixlore.dev>
+References: <33213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33215
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33213#issuecomment-354573482
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 122720ff2bb5cedfbe4820e12c16f1034893abaa.
+Maybe my build/test-environment was somehow tainted; I don't understand it either. I will dig into it tomorrow and try to get a proper and clean build.
+
+As for the heredoc:
+```
+if [ x ]; then
+  if [ y ]; then
+    echo <<EOF >&2
+This is ugly
+And breaks indentation.
+EOF
+  fi
+fi
+```
+I'm not reall happy with this.
+```
