@@ -1,37 +1,27 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Breaking change release note for bintools-wrapper
-Date: Sat, 30 Dec 2017 02:30:22 +0000
-Message-ID: <33196.patch.d67e0921e9de@nixpkgs.nixlore.dev>
-In-Reply-To: <33196@nixpkgs.nixlore.dev>
-References: <33196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
+Date: Sat, 30 Dec 2017 02:31:32 +0000
+Message-ID: <33132.rc159115330@nixpkgs.nixlore.dev>
+In-Reply-To: <33132.patch.5db4ef45637c@nixpkgs.nixlore.dev>
+References: <33132@nixpkgs.nixlore.dev> <33132.patch.5db4ef45637c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33196/commits/d67e0921e9de2888eaa36912d9c95185dc6ee195
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#discussion_r159115330
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1803.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/libraries/audio/rtmidi/default.nix b/pkgs/development/libraries/audio/rtmidi/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2, alsaLib, pkgconfig }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "2.1.1";
+> +  version = "3.0.0";
 
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-index 6329ec705821..971d88e8a9c6 100644
---- a/nixos/doc/manual/release-notes/rl-1803.xml
-+++ b/nixos/doc/manual/release-notes/rl-1803.xml
-@@ -95,6 +95,14 @@ following incompatible changes:</para>
-       <link xlink:href="https://search.nix.gsc.io/?q=stateVersion">here</link>.
-     </para>
-   </listitem>
-+  <listitem>
-+    <para>
-+      <literal>cc-wrapper</literal>has been split in two; there is now also a <literal>bintools-wrapper</literal>.
-+      The most commonly used files in <filename>nix-support</filename> are now split between the two wrappers.
-+      Some commonly used ones, like <filename>nix-support/dynamic-linker</filename>, are duplicated for backwards compatability, even though they rightly belong only in <literal>bintools-wrapper</literal>.
-+      Other more obscure ones are just moved.
-+    </para>
-+  </listitem>
- </itemizedlist>
- 
- </section>
+From [RtMidi page](http://www.music.mcgill.ca/~gary/rtmidi/):
+
+> The version number has been bumped to 3.0.0 because of the past API change concerning the renaming of the RtError class to RtMidiError.
+
+That might be problematic, I'll check if this bump breaks other packages and if it does, I'll add a separate derivation for v3...
