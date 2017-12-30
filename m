@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: htmlmin: 0.1.11 -> 0.1.12
-Date: Sat, 30 Dec 2017 15:48:07 +0000
-Message-ID: <33204.patch.08ebd1618b8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: httpbin: 0.5.0 -> 0.6.2
+Date: Sat, 30 Dec 2017 15:48:08 +0000
+Message-ID: <33204.patch.0a447a6a3da3@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/08ebd1618b8e855bc36fb36af3009bae3a8aa75f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/0a447a6a3da3087b9ca6ebf3ce1eb277d41cdebd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/htmlmin/default.nix | 4 ++--
+ pkgs/development/python-modules/httpbin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/htmlmin/default.nix b/pkgs/development/python-modules/htmlmin/default.nix
-index 2206b3559bae..8df4b3813c41 100644
---- a/pkgs/development/python-modules/htmlmin/default.nix
-+++ b/pkgs/development/python-modules/htmlmin/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPythonPackage, fetchPypi }:
+diff --git a/pkgs/development/python-modules/httpbin/default.nix b/pkgs/development/python-modules/httpbin/default.nix
+index d11d6b3668f6..2f24a1ab72bd 100644
+--- a/pkgs/development/python-modules/httpbin/default.nix
++++ b/pkgs/development/python-modules/httpbin/default.nix
+@@ -10,12 +10,12 @@
+ 
  buildPythonPackage rec {
-   pname = "htmlmin";
--  version = "0.1.11";
-+  version = "0.1.12";
+   pname = "httpbin";
+-  version = "0.5.0";
++  version = "0.6.2";
    name = "${pname}-${version}";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f27fb96fdddeb1725ee077be532c7bea23288c69d0e996e7798f24fae7a14e5e";
-+    sha256 = "50c1ef4630374a5d723900096a961cff426dff46b48f34d194a81bbe14eca178";
+-    sha256 = "6b57f563900ecfe126015223a259463848daafbdc2687442317c0992773b9054";
++    sha256 = "0afa0486a76305cac441b5cc80d5d4ccd82b20875da7c5119ecfe616cefef45f";
    };
  
-   # Tests run fine in a normal source checkout, but not when being built by nix.
+   propagatedBuildInputs = [ flask markupsafe decorator itsdangerous six ];
