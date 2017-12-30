@@ -1,30 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8812au: fix build
-Date: Sat, 30 Dec 2017 18:29:46 +0000
-Message-ID: <33209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8812au: fix build with Linux >= 4.14.9
+Date: Sat, 30 Dec 2017 18:29:47 +0000
+Message-ID: <33209.patch.7448d1f06070@nixpkgs.nixlore.dev>
+In-Reply-To: <33209@nixpkgs.nixlore.dev>
+References: <33209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33209/commits/7448d1f06070caf5bc60458e8f414c78082cfc13
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Failure to build. Please also backport to 17.09
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/33209
-base-commit: d3962b5bd2176d1acfa74a02920d47b3523eb0f3
+ pkgs/os-specific/linux/rtl8812au/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+index 4ea6b35e377e..c79de39d5dac 100644
+--- a/pkgs/os-specific/linux/rtl8812au/default.nix
++++ b/pkgs/os-specific/linux/rtl8812au/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  buildInputs = kernel.moduleBuildDependencies;
++
+   hardeningDisable = [ "pic" ];
+ 
+   NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
