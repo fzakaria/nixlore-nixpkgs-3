@@ -1,19 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leocad: 17.02 -> 17.07
-Date: Sat, 30 Dec 2017 01:16:37 +0000
-Message-ID: <33193.c354519575@nixpkgs.nixlore.dev>
-In-Reply-To: <33193@nixpkgs.nixlore.dev>
-References: <33193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: 2.2.3 -> 2.3.1
+Date: Sat, 30 Dec 2017 01:17:54 +0000
+Message-ID: <33170.rc159114223@nixpkgs.nixlore.dev>
+In-Reply-To: <33170.patch.40ab1bed8a35@nixpkgs.nixlore.dev>
+References: <33170@nixpkgs.nixlore.dev> <33170.patch.40ab1bed8a35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33193#issuecomment-354519575
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33170#discussion_r159114223
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko I think .spec is unrelated, only used for RPM builds?
+> diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>    src = fetchurl {
+>      url = "https://static.wallabag.org/releases/wallabag-release-${version}.tar.gz";
+> -    sha256 = "0myqarwny9p53g2gmwmg1mcn17jlx5ah0bri13panhf7ryvmrzhk";
+> +    sha256 = "1qk7jicni5g8acpjybrwnwf7zknk3b0mxiv5876lrsajcxdxwnf4";
+>    };
+>  
+> -  outputs = [ "out" "doc" ];
+> +  outputs = [ "out" ];
 
-The `[leocad.pro` file](https://github.com/leozide/leocad/blob/41c342f46f4e445caa8cf65f3151c51ed401782a/leocad.pro#L30) mentions g++... but only when using qt4 (?!) ?
-
-So maybe qt5 will solve all our problems? *hopeful face*
+Why?
