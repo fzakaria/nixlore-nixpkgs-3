@@ -1,24 +1,21 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.cabal-helper build failed on current master
-Date: Sat, 30 Dec 2017 20:42:52 +0000
-Message-ID: <32969.c354567273@nixpkgs.nixlore.dev>
-In-Reply-To: <32969@nixpkgs.nixlore.dev>
-References: <32969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-lib: evaluate nixpkgs on armv6l and armv7l
+Date: Sat, 30 Dec 2017 21:25:52 +0000
+Message-ID: <32641.c354569196@nixpkgs.nixlore.dev>
+In-Reply-To: <32641@nixpkgs.nixlore.dev>
+References: <32641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32969#issuecomment-354567273
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32641#issuecomment-354569196
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, here is something that doesn't work: Adding the following lines to `nixpkgs/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix`:
-```nix
-# cabal-helper-0.7.3.0 needs Cabal<1.25
-  cabal-helper = overrideCabal super.cabal-helper (drv: {
-       setupHaskellDepends = [
-         self.base self.Cabal_1_24_2_0 self.containers self.directory self.filepath
-         self.process self.template-haskell self.transformers
-       ];
-  });
-```
+Really looking forward to see more armv7l support!
+
+Since christmas, I found time to take a look at some of my arm boards, which would clearly benefit from better support in NixOS.
+
+Adding builds for those architectures to hydra would help a lot to track down build failures.
+
+/cc @dezgeg
