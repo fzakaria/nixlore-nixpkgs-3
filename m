@@ -1,26 +1,17 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: add wrapper testing for libGL
-Date: Sat, 30 Dec 2017 22:03:32 +0000
-Message-ID: <33213.c354570901@nixpkgs.nixlore.dev>
-In-Reply-To: <33213@nixpkgs.nixlore.dev>
-References: <33213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libinput: disableWhileTyping = false by default
+Date: Sat, 30 Dec 2017 22:06:36 +0000
+Message-ID: <33215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33213#issuecomment-354570901
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33215
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko  checking for /host/etc/NIXOS causes the following assert to fail:
-```
-if [ -e /host/etc/NIXOS ]; then
-```
+Enabling it is not a libinput default, and makes it impossible to play games, or even use shortcuts comfortably. More importantly, libinput palm rejection is good enough to prevent accidental cursor movement on typing.
 
-```
-sudo: /nix/store/3xsjm8rfpy0ysfjs1pcybj33fsigszgp-wrapper.c:203: main: Assertion `!(st.st_mode & S_ISUID) || (st.st_uid == geteuid())' failed.
-```
-
-Any pointers?
-
-Also, the HEREDOC leads to ugly indentations; what's your preference here?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33215
+base-commit: 810ec3f8bd573f437c850935de707c4025cb57db
