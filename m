@@ -1,15 +1,19 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8812au: fix build
-Date: Sat, 30 Dec 2017 21:24:55 +0000
-Message-ID: <33209.c354569161@nixpkgs.nixlore.dev>
-In-Reply-To: <33209@nixpkgs.nixlore.dev>
-References: <33209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
+Date: Sat, 30 Dec 2017 21:29:01 +0000
+Message-ID: <33148.c354569322@nixpkgs.nixlore.dev>
+In-Reply-To: <33148@nixpkgs.nixlore.dev>
+References: <33148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33209#issuecomment-354569161
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#issuecomment-354569322
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discussion in https://github.com/NixOS/nixpkgs/pull/33166 may be relevant.
+@vidbina: Yes, you are absolutely right about Nix. But no, these packages are not worthless to me.
+
+The thing is that Nix only cares about the _build_ environment. I may have a different _runtime_ environment than you, based on what packages and services I have on my system. The build worked just fine, it was the runtime that broke.
+
+As a quick test I did try to run one of the bitscope packages in a clean environment (env -i ...) but no success. I'll have bisect my config to find what causes the breakage.
