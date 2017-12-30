@@ -1,10 +1,12 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskell docs: add info about hoogle's --local flag to section 9.5.2.3
-Date: Sat, 30 Dec 2017 22:37:56 +0000
-Message-ID: <33217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskell docs: add info about hoogle's --local flag to section 9.5.2.3
+Date: Sat, 30 Dec 2017 22:37:57 +0000
+Message-ID: <33217.patch.ae1e304a60a7@nixpkgs.nixlore.dev>
+In-Reply-To: <33217@nixpkgs.nixlore.dev>
+References: <33217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33217/commits/ae1e304a60a702b983fa1890e1ebcbfef96b1f61
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +18,25 @@ Since version 5 `hoogle server`s --local flag solves the problem with links from
 `http:` to `file:` URIs:
 
     hoogle server --local -p 8080
-
-###### Motivation for this change
-
-Using the --local flag is easier than the workarounds and not very discoverable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/haskell.section.md | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33217
-base-commit: c29d2fde74d03178ed42655de6dee389f2b7d37f
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 3b8971c295bb..e5b725b1d5e2 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -337,7 +337,12 @@ Finally, you can run
+ hoogle server -p 8080 --local
+ ```
+ and navigate to http://localhost:8080/ for your own local
+-[Hoogle](https://www.haskell.org/hoogle/).
++[Hoogle](https://www.haskell.org/hoogle/). Note, however, that Firefox and
++possibly other browsers disallow navigation from `http:` to `file:` URIs for
++security reasons, which might be quite an inconvenience. Since version 5 hoogle
++server has a `--local` flag that solves the problem. For older versions see
++[this page](http://kb.mozillazine.org/Links_to_local_pages_do_not_work) for
++workarounds.
+ 
+ ### How to build a Haskell project using Stack
+ 
