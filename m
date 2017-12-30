@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python: pyopencl: 2017.2 -> 2017.2.2
-Date: Sat, 30 Dec 2017 15:48:46 +0000
-Message-ID: <33204.patch.9b677fa3c673@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python: PySoundFile: 0.8.1 -> 0.9.0.post1
+Date: Sat, 30 Dec 2017 15:48:47 +0000
+Message-ID: <33204.patch.9b035f246193@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/9b677fa3c673ba01aef3c7ab631a37d2f44ac613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/9b035f246193c3ceaa686596a508db7ffc617ceb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopencl/default.nix | 4 ++--
+ pkgs/development/python-modules/pysoundfile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index 9d5661f4d589..133c5e85780d 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pysoundfile/default.nix b/pkgs/development/python-modules/pysoundfile/default.nix
+index ef67ed85cc03..aa7d23c5fcb5 100644
+--- a/pkgs/development/python-modules/pysoundfile/default.nix
++++ b/pkgs/development/python-modules/pysoundfile/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "pyopencl";
--  version = "2017.2";
-+  version = "2017.2.2";
-   name = "${pname}-${version}";
- 
-   buildInputs = [ pytest opencl-headers ocl-icd ];
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   pname = "PySoundFile";
+-  version = "0.8.1";
++  version = "0.9.0.post1";
+   name = pname + "-" + version;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "039b689a58eb98e27a577ac086210deae959f40d657487f3199d2d217c270ff9";
-+    sha256 = "d2f7b04d2e819c6e90d6366b7712a7452a39fba218e51b11b02c85ab07fd2983";
+-    sha256 = "72c3e23b7c9998460ec78176084ea101e3439596ab29df476bc8508708df84df";
++    sha256 = "43dd46a2afc0484c26930a7e59eef9365cee81bce7a4aadc5699f788f60d32c3";
    };
  
-   # gcc: error: pygpu_language_opencl.cpp: No such file or directory
+     checkInputs = [ pytest ];
