@@ -1,15 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell docs: add info about hoogle's --local flag to section 9.5.2.3
-Date: Sat, 30 Dec 2017 23:39:34 +0000
-Message-ID: <33217.c354575081@nixpkgs.nixlore.dev>
-In-Reply-To: <33217@nixpkgs.nixlore.dev>
-References: <33217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: Clean, reducing duplication
+Date: Sat, 30 Dec 2017 23:40:18 +0000
+Message-ID: <33188.r86038335@nixpkgs.nixlore.dev>
+In-Reply-To: <33188@nixpkgs.nixlore.dev>
+References: <33188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33217#issuecomment-354575081
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33188#pullrequestreview-86038335
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 I'm not on nixos, how would one use this, is it just installing it?
+Approved.
+
+I've not reviewed this too thoroughly but looks fine generally, you can even probably drop the PIC stuff, see inline comments.
+
+Reviewed-by: globin <globin@users.noreply.github.com>
