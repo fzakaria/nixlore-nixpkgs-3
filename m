@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python: Nikola: 7.8.10 -> 7.8.11
-Date: Sat, 30 Dec 2017 15:48:24 +0000
-Message-ID: <33204.patch.d77c9ef3f5cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python: nilearn: 0.3.1 -> 0.4.0
+Date: Sat, 30 Dec 2017 15:48:25 +0000
+Message-ID: <33204.patch.00a9a8f88931@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/d77c9ef3f5cf19b2d167c3f6395cd5a09f013fb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/00a9a8f889319ec3ee54fef477ef7e129e183466
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/Nikola/default.nix | 4 ++--
+ pkgs/development/python-modules/nilearn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
-index f281a02d49b6..8f8d91c64d2f 100644
---- a/pkgs/development/python-modules/Nikola/default.nix
-+++ b/pkgs/development/python-modules/Nikola/default.nix
-@@ -30,7 +30,7 @@
- buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "Nikola";
--  version = "7.8.10";
-+  version = "7.8.11";
+diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+index 16036a691791..6133abac7052 100644
+--- a/pkgs/development/python-modules/nilearn/default.nix
++++ b/pkgs/development/python-modules/nilearn/default.nix
+@@ -3,12 +3,12 @@
  
-   # Nix contains only Python 3 supported version of doit, which is a dependency
-   # of Nikola. Python 2 support would require older doit 0.29.0 (which on the
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "nilearn";
+-  version = "0.3.1";
++  version = "0.4.0";
+   name = pname + "-" + version;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e242c3d0dd175d95a0baf5268b108081ba160b83ceafec8c9bc2ec0a24a56537";
-+    sha256 = "10d95b3af84e61496ef729665eafa2235fd0fd4cc6c57644dd0f2c19a968dd0f";
+-    sha256 = "0kkarh5cdcd2czs0bf0s1g51qas84mfxfq0dzd7k5h5l0qr4zy06";
++    sha256 = "bb692254bde35d7e1d3d1534d9b3117810b35a744724625f150fbbc64d519c02";
    };
  
-   meta = {
+   checkPhase = "nosetests --exclude with_expand_user nilearn/tests";
