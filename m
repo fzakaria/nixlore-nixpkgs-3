@@ -1,15 +1,19 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallabag: 2.2.3 -> 2.3.1
-Date: Sat, 30 Dec 2017 13:25:42 +0000
-Message-ID: <33170.merged.1514640342@nixpkgs.nixlore.dev>
-In-Reply-To: <33170@nixpkgs.nixlore.dev>
-References: <33170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
+Date: Sat, 30 Dec 2017 13:30:00 +0000
+Message-ID: <33148.c354546391@nixpkgs.nixlore.dev>
+In-Reply-To: <33148@nixpkgs.nixlore.dev>
+References: <33148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33170
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#issuecomment-354546391
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7000b03cd851175cda5bd6ce8d25cab7d341c38.
+Dammit. I am costing you more time after all 😝. Anyways my systems is `17.09.2320.68a8b335c86` (Hummingbird) with kernel 4.9.67 and arch x86_64.
+
+Post-`nixos-collect-garbage`, I built the entire circus and get working binaries (see example below for bitscope.chart) but I am downloading the demo VirtualBox image to try it in there as well. Hopefully I can reproduce the error message to investigate this matter (from another machine). Might be that I need to add glibc to the library inputs. I was hoping that testing it in `nix-shell --pure` would guarantee that I would have everything necessary included in my package, but let's see if that's the case.
+
+[![asciicast](https://asciinema.org/a/ae017f0SSrflyXjO5h0RzvnWt.png)](https://asciinema.org/a/ae017f0SSrflyXjO5h0RzvnWt)
