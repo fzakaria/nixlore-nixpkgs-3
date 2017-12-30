@@ -1,23 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Breaking change release note for bintools-wrapper
-Date: Sat, 30 Dec 2017 02:33:12 +0000
-Message-ID: <33196.rc159115350@nixpkgs.nixlore.dev>
-In-Reply-To: <33196.rc159115333@nixpkgs.nixlore.dev>
-References: <33196@nixpkgs.nixlore.dev> <33196.rc159115333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
+Date: Sat, 30 Dec 2017 02:53:12 +0000
+Message-ID: <33132.rc159115579@nixpkgs.nixlore.dev>
+In-Reply-To: <33132.rc159115330@nixpkgs.nixlore.dev>
+References: <33132@nixpkgs.nixlore.dev> <33132.rc159115330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33196#discussion_r159115350
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#discussion_r159115579
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-> @@ -95,6 +95,15 @@ following incompatible changes:</para>
->        <link xlink:href="https://search.nix.gsc.io/?q=stateVersion">here</link>.
->      </para>
->    </listitem>
-> +  <listitem>
-> +    <warning>This belongs in Nixpkgs release notes, were we to have it</warning>
+> diff --git a/pkgs/development/libraries/audio/rtmidi/default.nix b/pkgs/development/libraries/audio/rtmidi/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2, alsaLib, pkgconfig }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "2.1.1";
+> +  version = "3.0.0";
 
-Motivation: For another different one, I want to hyperlink a nixpkgs manual section, which is only readily done from within the nixpkgs manual.
+I don't know how to do that by now. Not a long term NixOS user. But I create a ticket to learn that too.
