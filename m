@@ -1,27 +1,36 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrootenv: rewrite on top of GLib
-Date: Sat, 30 Dec 2017 03:24:32 +0000
-Message-ID: <33139.rc159115962@nixpkgs.nixlore.dev>
-In-Reply-To: <33139.patch.4b1cf5afb8d2@nixpkgs.nixlore.dev>
-References: <33139@nixpkgs.nixlore.dev> <33139.patch.4b1cf5afb8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r2-cutter: init at 1.1(.0), radare2 qt gui
+Date: Sat, 30 Dec 2017 03:55:54 +0000
+Message-ID: <33198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#discussion_r159115962
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33198
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-> @@ -0,0 +1,150 @@
-> [...]
-> +#include <glib/gstdio.h>
-> +
-> +#include <errno.h>
-> +#include <sched.h>
-> +#include <unistd.h>
-> +
-> +#define g_perr(s, err) g_error("%s#L%d: %s: %s", __func__, __LINE__, s, g_strerror(err))
-> +#define g_perrno(s) g_perr(s, errno)
+Naming "r2-cutter" since "cutter" already exists,
+but AFAIK this naming is not used anywhere else currently.
 
-`g_` is a glib namespace, you should not define names starting with `g_`.
+###### Motivation for this change
+
+Updated version of #32345 for 1.1 release (and new radare2 in #33194)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33198
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
