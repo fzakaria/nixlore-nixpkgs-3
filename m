@@ -1,15 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django: add 2.0 release
-Date: Sat, 30 Dec 2017 15:30:06 +0000
-Message-ID: <32852.merged.1514647806@nixpkgs.nixlore.dev>
-In-Reply-To: <32852@nixpkgs.nixlore.dev>
-References: <32852@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.cabal-helper build failed on current master
+Date: Sat, 30 Dec 2017 15:54:36 +0000
+Message-ID: <32969.c354553137@nixpkgs.nixlore.dev>
+In-Reply-To: <32969@nixpkgs.nixlore.dev>
+References: <32969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32852
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32969#issuecomment-354553137
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d4de1eac81e58f45727a069811bc7fb9b07177d.
+Looking at [this issue](https://github.com/DanielG/ghc-mod/issues/909), I would have thought that this is rather related to cabal 2.0, but I don't understand it.
+
+When I do the following steps, I can build it (manually) without errors:
+```
+cabal get cabal-helper
+cd cabal-helper-0.7.3.0
+cabal sandbox init
+cabal install --only-dependencies
+cabal build
+```
+
+So somehow when installing the derivation, the environment must be set up incorrectly somehow.
