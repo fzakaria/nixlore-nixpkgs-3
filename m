@@ -1,27 +1,27 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallabag: 2.2.3 -> 2.3.1
-Date: Sat, 30 Dec 2017 11:28:26 +0000
-Message-ID: <33170.rc159121139@nixpkgs.nixlore.dev>
-In-Reply-To: <33170.rc159114223@nixpkgs.nixlore.dev>
-References: <33170@nixpkgs.nixlore.dev> <33170.rc159114223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Steam controller userspace driver
+Date: Sat, 30 Dec 2017 11:51:06 +0000
+Message-ID: <33201.rc159121392@nixpkgs.nixlore.dev>
+In-Reply-To: <33201.rc159120876@nixpkgs.nixlore.dev>
+References: <33201@nixpkgs.nixlore.dev> <33201.rc159120876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33170#discussion_r159121139
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33201#discussion_r159121392
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
-> @@ -2,16 +2,16 @@
+> diff --git a/pkgs/development/python-modules/libusb1/default.nix b/pkgs/development/python-modules/libusb1/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
->    src = fetchurl {
->      url = "https://static.wallabag.org/releases/wallabag-release-${version}.tar.gz";
-> -    sha256 = "0myqarwny9p53g2gmwmg1mcn17jlx5ah0bri13panhf7ryvmrzhk";
-> +    sha256 = "1qk7jicni5g8acpjybrwnwf7zknk3b0mxiv5876lrsajcxdxwnf4";
->    };
->  
-> -  outputs = [ "out" "doc" ];
-> +  outputs = [ "out" ];
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "03b7xrz8vqg8w0za5r503jhcmbd1ls5610jcja1rqz833nf0v4wc";
+> +  };
+> +
+> +  patchPhase = lib.optionalString stdenv.isLinux ''
+> +    substituteInPlace usb1/libusb1.py --replace \
+> +      "ctypes.util.find_library(base_name)" "'${libusb1}/lib/libusb-1.0.so'"
 
-The documentation has been moved from the main repository into a [doc repository](https://github.com/wallabag/doc) (see https://github.com/wallabag/wallabag/issues/3114).
+Ok, done.
