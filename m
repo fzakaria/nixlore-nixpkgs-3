@@ -1,19 +1,33 @@
-From: "dnadlinger" <dnadlinger@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple lib output directories for llvm package
-Date: Sat, 30 Dec 2017 14:56:54 +0000
-Message-ID: <33127.c354550310@nixpkgs.nixlore.dev>
-In-Reply-To: <33127@nixpkgs.nixlore.dev>
-References: <33127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vim-plugins: don't override default phases
+Date: Sat, 30 Dec 2017 14:57:27 +0000
+Message-ID: <33203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33127#issuecomment-354550310
-X-GitHub-Login: dnadlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33203
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This flag doesn't seem to exist before LLVM 4, not sure if that's a deal-breaker for upstream LDC or not (your thread seems to be using LLVM 5 so hopefully not).
+The buildPhase is still disabled by default unless it's customized.
 
-> LDC supports LLVM 3.7 and up afaik so I guess that's not a viable solution.
+###### Motivation for this change
 
-Yep, we can't currently use that flag then, unfortunately. However, it seems like there should be a better way to implement the JIT runtime linker flag lookup, or it should have a manual override at the very least – if someone can come up with a generic fix, we'll gladly merge it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33203
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
