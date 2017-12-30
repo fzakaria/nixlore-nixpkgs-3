@@ -1,29 +1,30 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: add wrapper testing for libGL
-Date: Sat, 30 Dec 2017 23:02:14 +0000
-Message-ID: <33213.c354573482@nixpkgs.nixlore.dev>
-In-Reply-To: <33213@nixpkgs.nixlore.dev>
-References: <33213@nixpkgs.nixlore.dev>
+Subject: steam: game dev tycoon doesn't work
+Date: Sat, 30 Dec 2017 23:09:39 +0000
+Message-ID: <33218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33213#issuecomment-354573482
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33218
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe my build/test-environment was somehow tainted; I don't understand it either. I will dig into it tomorrow and try to get a proper and clean build.
+## Issue description
 
-As for the heredoc:
+Game Dev Tycoon fails to start. This is the error message:
 ```
-if [ x ]; then
-  if [ y ]; then
-    echo <<EOF >&2
-This is ugly
-And breaks indentation.
-EOF
-  fi
-fi
+./gamedevtycoon64-bin: error while loading shared libraries: libX11.so.6: cannot open shared object file: No such file or directory
 ```
-I'm not reall happy with this.
-```
+
+### Steps to reproduce
+
+Install steam, start Game Dev Tycoon.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.71, NixOS, 17.09.git.cae4047 (Hummingbird)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33218
