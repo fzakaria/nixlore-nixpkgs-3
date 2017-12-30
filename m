@@ -1,17 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
-Date: Sat, 30 Dec 2017 20:42:07 +0000
-Message-ID: <33148.r86036308@nixpkgs.nixlore.dev>
-In-Reply-To: <33148@nixpkgs.nixlore.dev>
-References: <33148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: add wrapper testing for libGL
+Date: Sat, 30 Dec 2017 21:06:22 +0000
+Message-ID: <33213.rc159129550@nixpkgs.nixlore.dev>
+In-Reply-To: <33213.patch.f4c9cc6878ee@nixpkgs.nixlore.dev>
+References: <33213@nixpkgs.nixlore.dev> <33213.patch.f4c9cc6878ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#pullrequestreview-86036308
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33213#discussion_r159129550
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+> @@ -103,7 +106,15 @@ in buildFHSUserEnv rec {
+> [...]
+>  
+> -  runScript = "steam";
+> +  runScript = writeScript "steam-wrapper.sh" ''
+> +    #!${stdenv.shell}
+> +    glxinfo >/dev/null 2>&1
+> +    if [ ! "$?" = "0" ]; then
+> +      echo "*** WARNING: Test for 32-bit libGL unsuccessful."
+> +      echo "             This could mean you forgot to activate hardware.opengl.driSupport32Bit"
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+This should go into `stderr`. Also,  heredoc would be preferrable:
+```
+cat <<EOF > /dev/stderr
+WARNING: Test for 32-bit libGL unsuccessful.
+This could mean you forgot to activate hardware.opengl.driSupport32Bit
+EOF
+```
