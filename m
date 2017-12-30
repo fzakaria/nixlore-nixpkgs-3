@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: Fixes build with missing SWIG_PACKAGE
-Date: Fri, 29 Dec 2017 20:03:43 +0000
-Message-ID: <32230.merged.1514577823@nixpkgs.nixlore.dev>
-In-Reply-To: <32230@nixpkgs.nixlore.dev>
-References: <32230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2-cutter: init at 1.0(.0), radare2 qt gui
+Date: Sat, 30 Dec 2017 03:56:20 +0000
+Message-ID: <32345.c354525693@nixpkgs.nixlore.dev>
+In-Reply-To: <32345@nixpkgs.nixlore.dev>
+References: <32345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32230
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32345#issuecomment-354525693
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56518ff5ac232b41a96f3c191103e309309cbe9e.
+Closing in favor of #33198.
