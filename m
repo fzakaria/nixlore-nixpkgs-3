@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl: warn on GitHub/GitLab ref archives
-Date: Fri, 29 Dec 2017 21:31:29 +0000
-Message-ID: <32999.c354502772@nixpkgs.nixlore.dev>
-In-Reply-To: <32999@nixpkgs.nixlore.dev>
-References: <32999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
+Date: Sat, 30 Dec 2017 13:27:01 +0000
+Message-ID: <32947.c354546260@nixpkgs.nixlore.dev>
+In-Reply-To: <32947@nixpkgs.nixlore.dev>
+References: <32947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32999#issuecomment-354502772
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#issuecomment-354546260
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT3: not a mass rebuild :-)  They're fixed-output derivations, and the output is kept the same.  (Derivation hash changes, but output path is the same and the change doesn't "propagate".)
+Pure Cabal projects with deps managed by Nix. =]
 
-*I would fear potential for increasing evaluation time, in case it was an evaluation check.*
+Awesome, so it should just work. ♥
+
+Thank you! ♥ ♥
+
+Finally I can get rid of Intero and those hacks, which are ±useless, cf. https://github.com/michalrus/intero-nix-shim/issues/7.
