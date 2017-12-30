@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python: SQLAlchemy: 1.1.15 -> 1.2.0
-Date: Sat, 30 Dec 2017 15:49:01 +0000
-Message-ID: <33204.patch.08e3e050e6cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python: sqlmap: 1.1.11 -> 1.1.12
+Date: Sat, 30 Dec 2017 15:49:02 +0000
+Message-ID: <33204.patch.9c485acbc19f@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/08e3e050e6cfdfb884474482e3cabae9fa540470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/9c485acbc19f7bc7c4c2c3c6970ecd378937ae56
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 9b3a5fa20396..488e78cb4ee4 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
+index 2c85bdbe3d1c..e89abbd595a9 100644
+--- a/pkgs/development/python-modules/sqlmap/default.nix
++++ b/pkgs/development/python-modules/sqlmap/default.nix
+@@ -5,12 +5,12 @@
+ 
  buildPythonPackage rec {
-   pname = "SQLAlchemy";
+   pname = "sqlmap";
+-  version = "1.1.11";
++  version = "1.1.12";
    name = "${pname}-${version}";
--  version = "1.1.15";
-+  version = "1.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8b79a5ed91cdcb5abe97b0045664c55c140aec09e5dd5c01303e23de5fe7a95a";
-+    sha256 = "7dda3e0b1b12215e3bb05368d1abbf7d747112a43738e0a4e6deb466b83fd88e";
+-    sha256 = "bb5297df9cd97316b3c7ca64f8e31cae5cc6b94c015afd84c546877f1f77d6e4";
++    sha256 = "86a1078ceb1e79f891633c7e4c7b07949fd9135a0e4c0738abd5111e2e6b96c0";
    };
  
-   checkInputs = [
+   # No tests in archive
