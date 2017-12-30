@@ -1,27 +1,30 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrootenv: rewrite on top of GLib
-Date: Sat, 30 Dec 2017 18:18:47 +0000
-Message-ID: <33139.rc159126615@nixpkgs.nixlore.dev>
-In-Reply-To: <33139.rc159115962@nixpkgs.nixlore.dev>
-References: <33139@nixpkgs.nixlore.dev> <33139.rc159115962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtl8812au: fix build
+Date: Sat, 30 Dec 2017 18:29:46 +0000
+Message-ID: <33209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#discussion_r159126615
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33209
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-> @@ -0,0 +1,150 @@
-> [...]
-> +#include <glib/gstdio.h>
-> +
-> +#include <errno.h>
-> +#include <sched.h>
-> +#include <unistd.h>
-> +
-> +#define g_perr(s, err) g_error("%s#L%d: %s: %s", __func__, __LINE__, s, g_strerror(err))
-> +#define g_perrno(s) g_perr(s, errno)
+###### Motivation for this change
+Failure to build. Please also backport to 17.09
 
-Sure, and names themselves are misleading (`perror` doesn't abort). I've pushed a new version with `fail` and `fail_if` macros: I think that separates concerns much better than previously used error macros, and names are much more straightforward. `fail_if` also cuts some boilerplate.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33209
+base-commit: d3962b5bd2176d1acfa74a02920d47b3523eb0f3
