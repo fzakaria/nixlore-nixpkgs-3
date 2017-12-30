@@ -1,28 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] color_coded: init at 2017-10-30
-Date: Sat, 30 Dec 2017 21:57:19 +0000
-Message-ID: <33060.r86037240@nixpkgs.nixlore.dev>
-In-Reply-To: <33060@nixpkgs.nixlore.dev>
-References: <33060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: add wrapper testing for libGL
+Date: Sat, 30 Dec 2017 22:03:32 +0000
+Message-ID: <33213.c354570901@nixpkgs.nixlore.dev>
+In-Reply-To: <33213@nixpkgs.nixlore.dev>
+References: <33213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33060#pullrequestreview-86037240
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33213#issuecomment-354570901
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+@yegortimoshenko  checking for /host/etc/NIXOS causes the following assert to fail:
+```
+if [ -e /host/etc/NIXOS ]; then
+```
 
 ```
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-/nix/store/gfndqcxlm6w907zx15zz3jlm5rd2kani-vimplugin-color_coded-2017-10-30
+sudo: /nix/store/3xsjm8rfpy0ysfjs1pcybj33fsigszgp-wrapper.c:203: main: Assertion `!(st.st_mode & S_ISUID) || (st.st_uid == geteuid())' failed.
 ```
+
+Any pointers?
+
+Also, the HEREDOC leads to ugly indentations; what's your preference here?
