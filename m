@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libresolv: fix library version
-Date: Sat, 30 Dec 2017 15:01:04 +0000
-Message-ID: <33179.merged.1514646064@nixpkgs.nixlore.dev>
-In-Reply-To: <33179@nixpkgs.nixlore.dev>
-References: <33179@nixpkgs.nixlore.dev>
+Subject: Re: python.pkgs.scikitlearn: Can't install on i686
+Date: Sat, 30 Dec 2017 15:13:08 +0000
+Message-ID: <33202.c354551107@nixpkgs.nixlore.dev>
+In-Reply-To: <33202@nixpkgs.nixlore.dev>
+References: <33202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33179
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33202#issuecomment-354551107
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d2b02d662ef78d70c16ac564dfe2454522e9a424.
+i686 is no longer supported since 17.09. Also, this package is in need of a maintainer, since I will no longer maintain it. PR's are more than welcome to fix the i686 support.
