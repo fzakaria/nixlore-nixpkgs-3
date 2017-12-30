@@ -1,33 +1,67 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "Andrew R. M" <nixy@nixy.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arc-kde-theme: init 2017-11-09
-Date: Sat, 30 Dec 2017 17:24:22 +0000
-Message-ID: <33208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arc-kde-theme: init 2017-11-09
+Date: Sat, 30 Dec 2017 17:24:23 +0000
+Message-ID: <33208.patch.03ae8444842c@nixpkgs.nixlore.dev>
+In-Reply-To: <33208@nixpkgs.nixlore.dev>
+References: <33208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33208/commits/03ae8444842c0ce470c844b308ea97bf633ee605
 X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was looking to add some QT themes besides breeze to KDE. I looked through nixpkgs and couldn't find any other themes to base this off of. I've tested this and it seems to work, but if there is any way to make it better let me know.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/themes/arc-kde/default.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/misc/themes/arc-kde/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33208
-base-commit: 9297a84a856b18d0823b76fa38e42853e8ff3e96
+diff --git a/pkgs/misc/themes/arc-kde/default.nix b/pkgs/misc/themes/arc-kde/default.nix
+new file mode 100644
+index 000000000000..42ff954a46ba
+--- /dev/null
++++ b/pkgs/misc/themes/arc-kde/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "arc-kde-theme-${version}";
++  version = "2017-11-09";
++
++  src = fetchFromGitHub {
++    owner = "PapirusDevelopmentTeam";
++    repo = "arc-kde";
++    rev = "a0abe6fc5ebf74f9ae88b8a2035957cc16f706f5";
++    sha256 = "1p6f4ny97096nb054lrgyjwikmvg0qlbcnsjag7m5dfbclfnvzkg";
++  };
++
++  makeFlags = ["PREFIX=$(out)" ];
++
++  # Make this a fixed-output derivation
++  outputHashMode = "recursive";
++  outputHashAlgo = "sha256";
++  ouputHash = "2c2def57092a399aa1c450699cbb8639f47d751157b18db17";
++
++  meta = {
++    description = "A port of the arc theme for Plasma";
++    homepage = https://git.io/arc-kde;
++    license = stdenv.lib.licenses.gpl3;
++    maintainers = [ stdenv.lib.maintainers.nixy ];
++    platforms = stdenv.lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0f250a834d3f..b8b7121957b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -667,6 +667,8 @@ with pkgs;
+ 
+   arc-theme = callPackage ../misc/themes/arc { };
+ 
++  arc-kde-theme = callPackage ../misc/themes/arc-kde { };
++
+   adapta-gtk-theme = callPackage ../misc/themes/adapta { };
+ 
+   aria2 = callPackage ../tools/networking/aria2 {
