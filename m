@@ -1,48 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultenv: 0.5.0 -> 0.5.3
-Date: Sat, 30 Dec 2017 15:58:12 +0000
-Message-ID: <33205.patch.b124cdc6b68f@nixpkgs.nixlore.dev>
-In-Reply-To: <33205@nixpkgs.nixlore.dev>
-References: <33205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
+Date: Sat, 30 Dec 2017 16:07:48 +0000
+Message-ID: <33148.rc159124644@nixpkgs.nixlore.dev>
+In-Reply-To: <33148.rc159124181@nixpkgs.nixlore.dev>
+References: <33148@nixpkgs.nixlore.dev> <33148.rc159124181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33205/commits/b124cdc6b68f81c6ae9d60ae6c92d79a746ed7af
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#discussion_r159124644
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/haskell/vaultenv/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/bitscope/common.nix b/pkgs/applications/science/electronics/bitscope/common.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    inherit (attrs) version src;
+> +
+> +    name = "${toolName}-${version}";
+> +
+> +    meta = with stdenv.lib; {
+> +      homepage = http://bitscope.com/software/;
+> +      license = licenses.unfree;
+> +      platforms = [ "i686-linux" "x86_64-linux" ];
 
-diff --git a/pkgs/development/tools/haskell/vaultenv/default.nix b/pkgs/development/tools/haskell/vaultenv/default.nix
-index 9b5a19700ff6..b607cc5604cd 100644
---- a/pkgs/development/tools/haskell/vaultenv/default.nix
-+++ b/pkgs/development/tools/haskell/vaultenv/default.nix
-@@ -1,17 +1,20 @@
--{ mkDerivation, fetchurl, async, base, bytestring, http-conduit, lens
--, lens-aeson, optparse-applicative, retry, stdenv, text, unix
-+{ mkDerivation, fetchzip, async, base, bytestring, hpack, http-conduit
-+, lens, lens-aeson, optparse-applicative, retry, stdenv, text, unix
- , unordered-containers, utf8-string
- }:
- 
- mkDerivation rec {
-   pname = "vaultenv";
--  version = "0.5.0";
-+  version = "0.5.3";
- 
--  src = fetchurl {
-+  src = fetchzip {
-     url = "https://github.com/channable/vaultenv/archive/v${version}.tar.gz";
--    sha256 = "0hdcxq88cf3ygnikkppyg3fcf7xmwm9zif7274j3n34p9vd8xci3";
-+    sha256 = "1kxq2pp8l8xf7xwjyd9cwyi7z192013s6psq5fk8jrkkhrk8z3li";
-   };
- 
-+  buildTools = [ hpack ];
-+  preConfigure = "hpack .";
-+
-   isLibrary = false;
-   isExecutable = true;
-   executableHaskellDepends = [
+so all the
+```
+else if stdenv.system == "i686-linux" then fetchurl
+```
+can be dropped as well then, right?
