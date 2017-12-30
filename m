@@ -1,31 +1,27 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "jeaye" <jeaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtl8812au: fix build with Linux >= 4.14.9
-Date: Sat, 30 Dec 2017 18:29:47 +0000
-Message-ID: <33209.patch.7448d1f06070@nixpkgs.nixlore.dev>
-In-Reply-To: <33209@nixpkgs.nixlore.dev>
-References: <33209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] color_coded: init at 2017-10-30
+Date: Sat, 30 Dec 2017 18:43:35 +0000
+Message-ID: <33060.rc159127074@nixpkgs.nixlore.dev>
+In-Reply-To: <33060.rc159109697@nixpkgs.nixlore.dev>
+References: <33060@nixpkgs.nixlore.dev> <33060.rc159109697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33209/commits/7448d1f06070caf5bc60458e8f414c78082cfc13
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33060#discussion_r159127074
+X-GitHub-Login: jeaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8812au/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+> @@ -941,6 +942,35 @@ rec {
+> [...]
+> +    buildPhase = ''
+> +      patchShebangs .
+> +      sed -i "s/add_dependencies(\S\+ \S\+_track_api)//" CMakeLists.txt
+> +
+> +      clang_version=$(clang --version | head -1 | sed 's/clang version \(\S\+\).*/\1/')
+> +      . ./lib/generate_sources ${llvm_39} $clang_version
+> +
+> +      cmake -DDOWNLOAD_CLANG=0 .
 
-diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
-index 4ea6b35e377e..c79de39d5dac 100644
---- a/pkgs/os-specific/linux/rtl8812au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8812au/default.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  buildInputs = kernel.moduleBuildDependencies;
-+
-   hardeningDisable = [ "pic" ];
- 
-   NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
+Excellent. Thank you!
