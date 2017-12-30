@@ -1,23 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.cabal-helper build failed on current master
-Date: Sat, 30 Dec 2017 21:38:35 +0000
-Message-ID: <32969.c354569762@nixpkgs.nixlore.dev>
-In-Reply-To: <32969@nixpkgs.nixlore.dev>
-References: <32969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-lib: evaluate nixpkgs on armv6l and armv7l
+Date: Sat, 30 Dec 2017 22:19:11 +0000
+Message-ID: <32641.merged.1514672351@nixpkgs.nixlore.dev>
+In-Reply-To: <32641@nixpkgs.nixlore.dev>
+References: <32641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32969#issuecomment-354569762
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32641
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of the problem is that nix doesn't really invoke cabal to build the package. I.e., try the following:
-
-```
-nix-shell -p haskell.compiler.ghc821
-cabal get cabal-helper
-cd cabal-helper-0.7.3.0
-ghc Setup.hs
-```
-This will fail with the same error, since ghc doesn't care about the `Cabal` library version.
+Merged into master as b1a2e1caef0879ff427ce34abbbbdea9dfb75d00.
