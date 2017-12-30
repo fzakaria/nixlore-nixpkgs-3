@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot Install google-chrome (404).
-Date: Sat, 23 Dec 2017 21:49:31 +0000
-Message-ID: <25880.closed.1514065771@nixpkgs.nixlore.dev>
-In-Reply-To: <25880@nixpkgs.nixlore.dev>
-References: <25880@nixpkgs.nixlore.dev>
+Subject: Re: On Darwin, Haskell packages that use hsc2hs cannot be built with GHCJS due to missing libiconv
+Date: Sat, 30 Dec 2017 10:34:26 +0000
+Message-ID: <25665.c354539078@nixpkgs.nixlore.dev>
+In-Reply-To: <25665@nixpkgs.nixlore.dev>
+References: <25665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25880
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25665#issuecomment-354539078
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there some pattern or way to check? What brings in iconv?
