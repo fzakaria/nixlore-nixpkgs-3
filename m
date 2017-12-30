@@ -1,17 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
-Date: Sat, 30 Dec 2017 10:51:56 +0000
-Message-ID: <33148.r86028589@nixpkgs.nixlore.dev>
-In-Reply-To: <33148@nixpkgs.nixlore.dev>
-References: <33148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Steam controller userspace driver
+Date: Sat, 30 Dec 2017 11:01:51 +0000
+Message-ID: <33201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#pullrequestreview-86028589
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33201
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Purely selfish reason: I'm getting one so this needs to be packaged.
+I'll soon add a module as well.
 
-I'd like to know why I'm unable to run the tools. (Also, tiny coding style commented earlier.)
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test (none)
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33201
+base-commit: f0f6515bb8902f851cd9b271b179e8075832eaaa
