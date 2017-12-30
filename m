@@ -1,46 +1,47 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: game dev tycoon doesn't work
-Date: Sat, 30 Dec 2017 23:15:20 +0000
-Message-ID: <33218.c354573988@nixpkgs.nixlore.dev>
-In-Reply-To: <33218@nixpkgs.nixlore.dev>
-References: <33218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: add wrapper testing for libGL
+Date: Sat, 30 Dec 2017 23:24:13 +0000
+Message-ID: <33213.c354574356@nixpkgs.nixlore.dev>
+In-Reply-To: <33213@nixpkgs.nixlore.dev>
+References: <33213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33218#issuecomment-354573988
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33213#issuecomment-354574356
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. I tried that:
+Compare:
 ```
-$ git diff -U10
-diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
-index 73c3ccf6375..4a8e88e939f 100644
---- a/pkgs/games/steam/runtime-wrapped.nix
-+++ b/pkgs/games/steam/runtime-wrapped.nix
-@@ -8,20 +8,21 @@ assert !(nativeOnly && runtimeOnly);
- let
-   runtimePkgs = with pkgs; [
-     # Required
-     glib
-     gtk2
-     bzip2
-     zlib
-     gdk_pixbuf
- 
-     # Without these it silently fails
-+    xlibs.libX11
-     xlibs.libXinerama
-     xlibs.libXdamage
-     xlibs.libXcursor
-     xlibs.libXrender
-     xlibs.libXScrnSaver
-     xlibs.libXxf86vm
-     xlibs.libXi
-     xlibs.libSM
-     xlibs.libICE
-     gnome2.GConf
+  wrapperScript = ''
+    if [ -e /host/etc/NIXOS ]; then
+      echo "**" >&2
+      echo "WARNING: Steam is not set up. Add the following options to /etc/nixos/configuration.nix" >&2
+      echo "and then run `sudo nixos-rebuild switch`:" >&2
+      echo "{" >&2
+      echo "hardware.opengl.driSupport32Bit = true;" >&2
+      echo "hardware.pulseaudio.support32Bit = true;" >&2
+      echo "}" >&2
+      echo "**" >&2
+    fi
+  '';
 ```
-
-But it didn't help.
+and:
+```
+  wrapperScript = ''
+    if [ -e /host/etc/NIXOS ]; then
+      cat <<EOF >&2
+**
+WARNING: Steam is not set up. Add the following options to /etc/nixos/configuration.nix
+and then run `sudo nixos-rebuild switch`:
+{ 
+  hardware.opengl.driSupport32Bit = true;
+  hardware.pulseaudio.support32Bit = true;
+}
+**
+EOF
+    fi
+  '';
+```
+Breaking indentation is actually a feature: it lets you fit 80 chars in a line no matter how deep your shell script is nested up to that point.
