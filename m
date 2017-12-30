@@ -1,65 +1,74 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonpackages.libusb1: init at 1.6.4
-Date: Sat, 30 Dec 2017 11:01:52 +0000
-Message-ID: <33201.patch.c3b98dcead1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] steamcontroller: init at 2017-08-11
+Date: Sat, 30 Dec 2017 11:01:53 +0000
+Message-ID: <33201.patch.aa6a18a6d932@nixpkgs.nixlore.dev>
 In-Reply-To: <33201@nixpkgs.nixlore.dev>
 References: <33201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33201/commits/c3b98dcead1d369f4848fd0e95625ef214477cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33201/commits/aa6a18a6d932b4a29b990d7ff0857133831f09b4
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libusb1/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/libusb1/default.nix
+ pkgs/misc/drivers/steamcontroller/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/misc/drivers/steamcontroller/default.nix
 
-diff --git a/pkgs/development/python-modules/libusb1/default.nix b/pkgs/development/python-modules/libusb1/default.nix
+diff --git a/pkgs/misc/drivers/steamcontroller/default.nix b/pkgs/misc/drivers/steamcontroller/default.nix
 new file mode 100644
-index 000000000000..adf1bc236183
+index 000000000000..d44c90d198a9
 --- /dev/null
-+++ b/pkgs/development/python-modules/libusb1/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, libusb1 }:
++++ b/pkgs/misc/drivers/steamcontroller/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, lib, fetchFromGitHub, python3Packages, libusb1, linuxHeaders
++, GyroplotSupport ? false
++}:
 +
-+buildPythonPackage rec {
-+  pname = "libusb1";
-+  version = "1.6.4";
++with python3Packages;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "03b7xrz8vqg8w0za5r503jhcmbd1ls5610jcja1rqz833nf0v4wc";
++buildPythonApplication rec {
++  name = "steamcontroller-${version}";
++  version = "2017-08-11";
++
++  src = fetchFromGitHub {
++    owner  = "ynsta";
++    repo   = "steamcontroller";
++    rev    = "80928ce237925e0d0d7a65a45b481435ba6b931e";
++    sha256 = "0lv9j2zv8fmkmc0x9r7fa8zac2xrwfczms35qz1nfa1hr84wniid";
 +  };
 +
-+  postPatch = lib.optionalString stdenv.isLinux ''
-+    substituteInPlace usb1/libusb1.py --replace \
-+      "ctypes.util.find_library(base_name)" \
-+      "'${libusb1}/lib/libusb${stdenv.hostPlatform.extensions.sharedLibrary}'"
++  postPatch = ''
++    substituteInPlace src/uinput.py --replace \
++      "/usr/include" "${linuxHeaders}/include"
 +  '';
 +
 +  buildInputs = [ libusb1 ];
++  propagatedBuildInputs =
++    [ psutil python3Packages.libusb1 ]
++    ++ lib.optionals GyroplotSupport [ pyqtgraph pyside ];
 +
 +  meta = with stdenv.lib; {
-+    homepage    = https://github.com/vpelletier/python-libusb1;
-+    description = "Python ctype-based wrapper around libusb1";
-+    license     = licenses.lgpl2Plus;
++    description = "A standalone Steam controller driver";
++    homepage    = https://github.com/ynsta/steamcontroller;
++    license     = licenses.mit;
 +    maintainers = with maintainers; [ rnhmjoj ];
++    platforms   = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f0bbdd9dc73..6047e1f83cd3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4002,6 +4002,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 547e0704d398..493857d878da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19746,6 +19746,8 @@ with pkgs;
  
-   libtmux = callPackage ../development/python-modules/libtmux { };
+   splix = callPackage ../misc/cups/drivers/splix { };
  
-+  libusb1 = callPackage ../development/python-modules/libusb1 { inherit (pkgs) libusb1; };
++  steamcontroller = callPackage ../misc/drivers/steamcontroller { };
 +
-   linuxfd = callPackage ../development/python-modules/linuxfd { };
+   streamripper = callPackage ../applications/audio/streamripper { };
  
-   locket = buildPythonPackage rec {
+   sqsh = callPackage ../development/tools/sqsh { };
