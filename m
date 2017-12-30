@@ -1,38 +1,27 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python: Theano: 0.9.0 -> 1.0.1
-Date: Sat, 30 Dec 2017 15:49:09 +0000
-Message-ID: <33204.patch.be07136f1dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <33204@nixpkgs.nixlore.dev>
-References: <33204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitscope: init at 2017-12-28
+Date: Sat, 30 Dec 2017 15:51:53 +0000
+Message-ID: <33148.rc159124437@nixpkgs.nixlore.dev>
+In-Reply-To: <33148.rc159124181@nixpkgs.nixlore.dev>
+References: <33148@nixpkgs.nixlore.dev> <33148.rc159124181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/be07136f1dd871a9b23aec21af6beb622a8ad414
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33148#discussion_r159124437
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Theano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/bitscope/common.nix b/pkgs/applications/science/electronics/bitscope/common.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    inherit (attrs) version src;
+> +
+> +    name = "${toolName}-${version}";
+> +
+> +    meta = with stdenv.lib; {
+> +      homepage = http://bitscope.com/software/;
+> +      license = licenses.unfree;
+> +      platforms = [ "i686-linux" "x86_64-linux" ];
 
-diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
-index e0ff839ce1b7..03dc825218e2 100644
---- a/pkgs/development/python-modules/Theano/default.nix
-+++ b/pkgs/development/python-modules/Theano/default.nix
-@@ -35,13 +35,13 @@ let
- in buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "Theano";
--  version = "0.9.0";
-+  version = "1.0.1";
- 
-   disabled = isPyPy || pythonOlder "2.6" || (isPy3k && pythonOlder "3.3");
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "05xwg00da8smkvkh6ywbywqzj8dw7x840jr74wqhdy9icmqncpbl";
-+    sha256 = "88d8aba1fe2b6b75eacf455d01bc7e31e838c5a0fb8c13dde2d9472495ff4662";
-   };
- 
-   postPatch = ''
+I just took it out. Not sure at all and if it isn't supported anymore I don't see the point keeping it there :wink:. Thanks for pointing that out.
