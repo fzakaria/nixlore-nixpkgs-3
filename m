@@ -1,25 +1,26 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell docs: add info about hoogle's --local flag to section 9.5.2.3
-Date: Sat, 30 Dec 2017 22:40:56 +0000
-Message-ID: <33217.rc159130600@nixpkgs.nixlore.dev>
-In-Reply-To: <33217@nixpkgs.nixlore.dev>
-References: <33217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: add wrapper testing for libGL
+Date: Sat, 30 Dec 2017 22:43:41 +0000
+Message-ID: <33213.c354572732@nixpkgs.nixlore.dev>
+In-Reply-To: <33213@nixpkgs.nixlore.dev>
+References: <33213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33217#discussion_r159130600
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33213#issuecomment-354572732
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/haskell.md b/doc/languages-frameworks/haskell.md
-> @@ -339,8 +339,9 @@ hoogle server -p 8080
->  and navigate to http://localhost:8080/ for your own local
->  [Hoogle](https://www.haskell.org/hoogle/). Note, however, that Firefox and
->  possibly other browsers disallow navigation from `http:` to `file:` URIs for
-> -security reasons, which might be quite an inconvenience. See [this
-> -page](http://kb.mozillazine.org/Links_to_local_pages_do_not_work) for
-> +security reasons, which might be quite an inconvenience. Since version 5 hoogle
-> +server has a `--local` flag that solves the problem. For older versions see
+I don't understand why it fails: it works in underlying `chrootenv` and `steam-run`:
 
-Can you describe how it solves the problem (by serving the files,) so people know the implications up front?
+```
+$ ./chrootenv sh -c 'if [ -e /host/etc/NIXOS ]; then echo dakkon; fi'
+dakkon
+$ steam-run sh -c 'if [ -e /host/etc/NIXOS ]; then echo morte; fi'
+morte
+```
+
+> Also, the HEREDOC leads to ugly indentations; what's your preference here?
+
+It is just less error-prone: for example, if someone were to add another line to the message, with echo they would have to wrap it in `echo "..." > /dev/stderr` or something equivalent, while with heredoc they would just add another line. It's ugly syntactically, but semantically it's much prettier than the alternative, because it forms a single multi-line string, while echo presents itself as series of lines that only incidentally form a cohesive message.
