@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python: ropper: 1.10.10 -> 1.11.2
-Date: Sat, 30 Dec 2017 15:48:54 +0000
-Message-ID: <33204.patch.9469c95cf966@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python: Scrapy: 1.4.0 -> 1.5.0
+Date: Sat, 30 Dec 2017 15:48:55 +0000
+Message-ID: <33204.patch.4a877f70c5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <33204@nixpkgs.nixlore.dev>
 References: <33204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/9469c95cf966e7391ea677b4d2ab4651b58cdcf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33204/commits/4a877f70c5e0314c52b393bf95a4fd9e32f7b921
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ropper/default.nix | 4 ++--
+ pkgs/development/python-modules/scrapy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ropper/default.nix b/pkgs/development/python-modules/ropper/default.nix
-index f7ef16b02bbd..61b544451962 100644
---- a/pkgs/development/python-modules/ropper/default.nix
-+++ b/pkgs/development/python-modules/ropper/default.nix
-@@ -8,11 +8,11 @@
- buildPythonApplication rec {
-   name = "${pname}-${version}";
-   pname = "ropper";
--  version = "1.10.10";
-+  version = "1.11.2";
+diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
+index 5b40c74a1819..005d02e60472 100644
+--- a/pkgs/development/python-modules/scrapy/default.nix
++++ b/pkgs/development/python-modules/scrapy/default.nix
+@@ -2,7 +2,7 @@
+   testfixtures, pillow, six, twisted, w3lib, lxml, queuelib, pyopenssl,
+   service-identity, parsel, pydispatcher, cssselect, lib }:
+ buildPythonPackage rec {
+-    version = "1.4.0";
++    version = "1.5.0";
+     pname = "Scrapy";
+     name = "${pname}-${version}";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1676e07947a19df9d17002307a7555c2647a4224d6f2869949e8fc4bd18f2e87";
-+    sha256 = "2183feedfe8b01a27301eee07383b481ece01b2319bdba3afebe33e19ca14aa3";
-   };
-   # XXX tests rely on user-writeable /dev/shm to obtain process locks and return PermissionError otherwise
-   # workaround: sudo chmod 777 /dev/shm
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+ 
+     src = fetchurl {
+       url = "mirror://pypi/S/Scrapy/${name}.tar.gz";
+-      sha256 = "04a08f027eef5d271342a016439533c81ba46f14bfcf230fecf602e99beaf233";
++      sha256 = "31a0bf05d43198afaf3acfb9b4fb0c09c1d7d7ff641e58c66e36117f26c4b755";
+     };
+ 
+     meta = with lib; {
