@@ -1,27 +1,15 @@
-From: "jeaye" <jeaye@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] color_coded: init at 2017-10-30
-Date: Sat, 30 Dec 2017 18:43:35 +0000
-Message-ID: <33060.rc159127074@nixpkgs.nixlore.dev>
-In-Reply-To: <33060.rc159109697@nixpkgs.nixlore.dev>
-References: <33060@nixpkgs.nixlore.dev> <33060.rc159109697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitlbee-discord: init at 2017-12-27
+Date: Sat, 30 Dec 2017 19:02:54 +0000
+Message-ID: <33210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33060#discussion_r159127074
-X-GitHub-Login: jeaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33210
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-> @@ -941,6 +942,35 @@ rec {
-> [...]
-> +    buildPhase = ''
-> +      patchShebangs .
-> +      sed -i "s/add_dependencies(\S\+ \S\+_track_api)//" CMakeLists.txt
-> +
-> +      clang_version=$(clang --version | head -1 | sed 's/clang version \(\S\+\).*/\1/')
-> +      . ./lib/generate_sources ${llvm_39} $clang_version
-> +
-> +      cmake -DDOWNLOAD_CLANG=0 .
-
-Excellent. Thank you!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33210
+base-commit: 2c557e1663edeaa685e6e292f7acf71f510fffb9
