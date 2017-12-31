@@ -1,27 +1,34 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell docs: add info about hoogle's --local flag to section 9.5.2.3
-Date: Sun, 31 Dec 2017 01:07:01 +0000
-Message-ID: <33217.rc159132062@nixpkgs.nixlore.dev>
-In-Reply-To: <33217@nixpkgs.nixlore.dev>
-References: <33217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apparmor: 2.10 -> 2.12.0
+Date: Sun, 31 Dec 2017 01:07:14 +0000
+Message-ID: <33222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33217#discussion_r159132062
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33222
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/haskell.md b/doc/languages-frameworks/haskell.md
-> @@ -334,16 +334,30 @@ navigate there.
-> [...]
->  and navigate to http://localhost:8080/ for your own local
-> -[Hoogle](https://www.haskell.org/hoogle/). Note, however, that Firefox and
-> -possibly other browsers disallow navigation from `http:` to `file:` URIs for
-> -security reasons, which might be quite an inconvenience. Since version 5 hoogle
-> -server has a `--local` flag that solves the problem. For older versions see
-> +[Hoogle](https://www.haskell.org/hoogle/). The `--local` flag makes the hoogle
-> +server serve files from your nix store over http, without the flag it will use
-> +`file:\\` URIs. Note, however, that Firefox and possibly other browsers
+###### Motivation for this change
+New apparmor release
 
-You accidentally flipped some slashes here
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) (`dnscrypt-proxy.nix` is using apparmor and passes)
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc maintainers @thoughtpolice @joachifm @Phreedom
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33222
+base-commit: a09a320e203d3e4fa7d5f74270fefe07dd882847
