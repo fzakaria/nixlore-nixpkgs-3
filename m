@@ -1,61 +1,214 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] clamsmtp: init at 1.10
-Date: Sun, 31 Dec 2017 03:11:39 +0000
-Message-ID: <33230.patch.234ed169ca4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] clamsmtp module: initialize
+Date: Sun, 31 Dec 2017 03:11:40 +0000
+Message-ID: <33230.patch.8715a8ca1893@nixpkgs.nixlore.dev>
 In-Reply-To: <33230@nixpkgs.nixlore.dev>
 References: <33230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33230/commits/234ed169ca4cd46bcc797840e6470d9764445f75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33230/commits/8715a8ca1893f9ae74f931d9749f8bc37f498f07
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/clamsmtp/default.nix | 20 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  4 +++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/servers/mail/clamsmtp/default.nix
+ nixos/modules/module-list.nix            |   1 +
+ nixos/modules/services/mail/clamsmtp.nix | 176 +++++++++++++++++++++++
+ 2 files changed, 177 insertions(+)
+ create mode 100644 nixos/modules/services/mail/clamsmtp.nix
 
-diff --git a/pkgs/servers/mail/clamsmtp/default.nix b/pkgs/servers/mail/clamsmtp/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 405dc3823d52..6caee0a9ae25 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -261,6 +261,7 @@
+   ./services/logging/rsyslogd.nix
+   ./services/logging/syslog-ng.nix
+   ./services/logging/syslogd.nix
++  ./services/mail/clamsmtp.nix
+   ./services/mail/dovecot.nix
+   ./services/mail/dspam.nix
+   ./services/mail/exim.nix
+diff --git a/nixos/modules/services/mail/clamsmtp.nix b/nixos/modules/services/mail/clamsmtp.nix
 new file mode 100644
-index 000000000000..9386be321b45
+index 000000000000..bd50e31c31d8
 --- /dev/null
-+++ b/pkgs/servers/mail/clamsmtp/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchurl }:
++++ b/nixos/modules/services/mail/clamsmtp.nix
+@@ -0,0 +1,176 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "clamsmtp-" + version;
-+  version = "1.10";
++with lib;
++let
++  cfg = config.services.clamsmtp;
++  clamdSocket = "/run/clamav/clamd.ctl"; # See services/security/clamav.nix
++in
++{
++  ##### interface
++  options = {
++    services.clamsmtp = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to enable clamsmtp.";
++      };
 +
-+  src = fetchurl {
-+    url = "http://thewalter.net/stef/software/clamsmtp/${name}.tar.gz";
-+    sha256 = "0apr1pxifw6f1rbbsdrrwzs1dnhybg4hda3qqhqcw7p14r5xnbx5";
++      instances = mkOption {
++        description = "Instances of clamsmtp to run.";
++        type = types.listOf (types.submodule { options = {
++          action = mkOption {
++            type = types.enum [ "bounce" "drop" "pass" ];
++            default = "drop";
++            description =
++              ''
++                Action to take when a virus is detected.
++
++                Note that viruses often spoof sender addresses, so bouncing is
++                in most cases not a good idea.
++              '';
++          };
++
++          header = mkOption {
++            type = types.str;
++            default = "";
++            example = "X-Virus-Scanned: ClamAV using ClamSMTP";
++            description =
++              ''
++                A header to add to scanned messages. See clamsmtpd.conf(5) for
++                more details. Empty means no header.
++              '';
++          };
++
++          keepAlives = mkOption {
++            type = types.int;
++            default = 0;
++            description =
++              ''
++                Number of seconds to wait between each NOOP sent to the sending
++                server. 0 to disable.
++
++                This is meant for slow servers where the sending MTA times out
++                waiting for clamd to scan the file.
++              '';
++          };
++
++          listen = mkOption {
++            type = types.str;
++            example = "127.0.0.1:10025";
++            description =
++              ''
++                Address to wait for incoming SMTP connections on. See
++                clamsmtpd.conf(5) for more details.
++              '';
++          };
++
++          quarantine = mkOption {
++            type = types.bool;
++            default = false;
++            description =
++              ''
++                Whether to quarantine files that contain viruses by leaving them
++                in the temporary directory.
++              '';
++          };
++
++          maxConnections = mkOption {
++            type = types.int;
++            default = 64;
++            description = "Maximum number of connections to accept at once.";
++          };
++
++          outAddress = mkOption {
++            type = types.str;
++            description =
++              ''
++                Address of the SMTP server to send email to once it has been
++                scanned.
++              '';
++          };
++
++          tempDirectory = mkOption {
++            type = types.str;
++            default = "/var/tmp";
++            description =
++              ''
++                Temporary directory that needs to be accessible to both clamd
++                and clamsmtpd. Note that clamd runs by default with
++                PrivateTmp=yes.
++              '';
++          };
++
++          timeout = mkOption {
++            type = types.int;
++            default = 180;
++            description = "Time-out for network connections.";
++          };
++
++          transparentProxy = mkOption {
++            type = types.bool;
++            default = false;
++            description = "Enable clamsmtp's transparent proxy support.";
++          };
++
++          virusAction = mkOption {
++            type = with types; nullOr path;
++            default = null;
++            description =
++              ''
++                Command to run when a virus is found. Please see VIRUS ACTION in
++                clamsmtpd(8) for a discussion of this option and its safe use.
++              '';
++          };
++
++          xClient = mkOption {
++            type = types.bool;
++            default = false;
++            description =
++              ''
++                Send the XCLIENT command to the receiving server, for forwarding
++                client addresses and connection information if the receiving
++                server supports this feature.
++              '';
++          };
++        };});
++      };
++    };
 +  };
 +
-+  meta = with stdenv.lib; {
-+    description = "SMTP filter that allows to check for viruses using the ClamAV
-+                   anti-virus software";
-+    homepage = http://thewalter.net/stef/software/clamsmtp/;
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.ekleog ];
-+    platforms = platforms.all;
-+  };
++  ##### implementation
++  config = let
++    configfile = conf: pkgs.writeText "clamsmtpd.conf"
++      ''
++        Action: ${conf.action}
++        ClamAddress: ${clamdSocket}
++        Header: ${conf.header}
++        KeepAlives: ${toString conf.keepAlives}
++        Listen: ${conf.listen}
++        Quarantine: ${if conf.quarantine then "on" else "off"}
++        MaxConnections: ${toString conf.maxConnections}
++        OutAddress: ${conf.outAddress}
++        TempDirectory: ${conf.tempDirectory}
++        TimeOut: ${toString conf.timeout}
++        TransparentProxy: ${if conf.transparentProxy then "on" else "off"}
++        User: clamav
++        ${optionalString (conf.virusAction != null) "VirusAction: ${conf.virusAction}"}
++        XClient: ${if conf.xClient then "on" else "off"}
++      '';
++  in
++    mkIf cfg.enable {
++      assertions = [
++        { assertion = config.services.clamav.daemon.enable;
++          message = "clamsmtp requires clamav to be enabled";
++        }
++      ];
++
++      systemd.services = listToAttrs (imap1 (i: conf:
++        nameValuePair "clamsmtp-${toString i}" {
++          description = "ClamSMTP instance ${toString i}";
++          wantedBy = [ "multi-user.target" ];
++          script = "exec ${pkgs.clamsmtp}/bin/clamsmtpd -f ${configfile conf}";
++          serviceConfig.Type = "forking";
++        }
++      ) cfg.instances);
++    };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 547e0704d398..92fb04d6a836 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11676,7 +11676,9 @@ with pkgs;
- 
-   cayley = callPackage ../servers/cayley { };
- 
--  charybdis = callPackage ../servers/irc/charybdis {};
-+  charybdis = callPackage ../servers/irc/charybdis { };
-+
-+  clamsmtp = callPackage ../servers/mail/clamsmtp { };
- 
-   clickhouse = callPackage ../servers/clickhouse { };
- 
