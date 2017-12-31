@@ -1,23 +1,31 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
+Subject: [PATCH 0/1] gpodder: 3.9.3 -> 3.10.0
 Date: Sun, 31 Dec 2017 01:42:10 +0000
-Message-ID: <33132.rc159132312@nixpkgs.nixlore.dev>
-In-Reply-To: <33132.rc159115330@nixpkgs.nixlore.dev>
-References: <33132@nixpkgs.nixlore.dev> <33132.rc159115330@nixpkgs.nixlore.dev>
+Message-ID: <33224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#discussion_r159132312
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33224
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/rtmidi/default.nix b/pkgs/development/libraries/audio/rtmidi/default.nix
-> @@ -1,14 +1,14 @@
->  { stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2, alsaLib, pkgconfig }:
->  
->  stdenv.mkDerivation rec {
-> -  version = "2.1.1";
-> +  version = "3.0.0";
+###### Motivation for this change
 
-I tried that, but I get "merge conflicts" (dont know why, and where) I'm using nixos stable (17.09 I think). So I can't do these checks I guess
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33224
+base-commit: ff555bdaebcc8ed44d7dd428871a4696e32e08f1
