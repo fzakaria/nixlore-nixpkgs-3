@@ -1,23 +1,25 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udiskie: 1.7.2 -> 1.7.3
-Date: Sun, 31 Dec 2017 13:31:33 +0000
-Message-ID: <33206.c354603944@nixpkgs.nixlore.dev>
-In-Reply-To: <33206@nixpkgs.nixlore.dev>
-References: <33206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beegfs: init at 6.17
+Date: Sun, 31 Dec 2017 13:40:50 +0000
+Message-ID: <33157.rc159140463@nixpkgs.nixlore.dev>
+In-Reply-To: <33157.rc159133919@nixpkgs.nixlore.dev>
+References: <33157@nixpkgs.nixlore.dev> <33157.rc159133919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33206#issuecomment-354603944
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33157#discussion_r159140463
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempting to build this fails for me:
-```
-installing
-/tmp/nix-build-udiskie-1.7.3.drv-0/source/dist /tmp/nix-build-udiskie-1.7.3.drv-0/source
-Processing ./udiskie-1.7.3-py2-none-any.whl
-Collecting PyYAML (from udiskie==1.7.3)
-  Could not find a version that satisfies the requirement PyYAML (from udiskie==1.7.3) (from versions: )
-No matching distribution found for PyYAML (from udiskie==1.7.3)
-```
+> diff --git a/nixos/tests/beegfs.nix b/nixos/tests/beegfs.nix
+> @@ -0,0 +1,117 @@
+> +import ./make-test.nix ({ pkgs, ... } :
+> +
+> +let
+> +  connAuthFile="beegfs/auth-def.key";
+> + 
+> +  client = { config, pkgs, lib, ... } : {
+> +    networking.firewall.enable = false;
+
+This was respected with `openFirewall` boolean option in various services.
