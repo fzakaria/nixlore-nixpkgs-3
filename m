@@ -1,31 +1,17 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] clamsmtp module: depend on clamav-daemon
-Date: Sun, 31 Dec 2017 03:11:42 +0000
-Message-ID: <33230.patch.045026ace607@nixpkgs.nixlore.dev>
-In-Reply-To: <33230@nixpkgs.nixlore.dev>
-References: <33230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrootenv: rewrite on top of GLib
+Date: Sun, 31 Dec 2017 03:57:53 +0000
+Message-ID: <33139.c354583886@nixpkgs.nixlore.dev>
+In-Reply-To: <33139@nixpkgs.nixlore.dev>
+References: <33139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33230/commits/045026ace60756397704783517c49ef623d2b3ff
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33139#issuecomment-354583886
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/clamsmtp.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@orivej: Thanks for the review!
 
-diff --git a/nixos/modules/services/mail/clamsmtp.nix b/nixos/modules/services/mail/clamsmtp.nix
-index 1d576e3cbbe5..8f4f39aa7288 100644
---- a/nixos/modules/services/mail/clamsmtp.nix
-+++ b/nixos/modules/services/mail/clamsmtp.nix
-@@ -168,6 +168,8 @@ in
-           description = "ClamSMTP instance ${toString i}";
-           wantedBy = [ "multi-user.target" ];
-           script = "exec ${pkgs.clamsmtp}/bin/clamsmtpd -f ${configfile conf}";
-+          after = [ "clamav-daemon.service" ];
-+          requires = [ "clamav-daemon.service" ];
-           serviceConfig.Type = "forking";
-           serviceConfig.PrivateTmp = "yes";
-           unitConfig.JoinsNamespaceOf = "clamav-daemon.service";
+I still want to implement a different order of messages in case of failed `unshare`, and the only clean way that I could come up with is via a SIGABRT or SIGTRAP handler. The problem is that if I use GLib logging from the handler, call to any logging function results in recursion warning and a subsequent abort (which is technically what I want to do anyway, but it doesn't let me print two messages).
