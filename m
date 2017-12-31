@@ -1,47 +1,16 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rspamd module: add extraConfig parameter
-Date: Sun, 31 Dec 2017 02:30:47 +0000
-Message-ID: <33226.patch.cbc16e7084ef@nixpkgs.nixlore.dev>
-In-Reply-To: <33226@nixpkgs.nixlore.dev>
-References: <33226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
+Date: Sun, 31 Dec 2017 02:36:53 +0000
+Message-ID: <33132.c354581477@nixpkgs.nixlore.dev>
+In-Reply-To: <33132@nixpkgs.nixlore.dev>
+References: <33132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33226/commits/cbc16e7084ef46ec899cfbebb74a863699131711
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#issuecomment-354581477
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/rspamd.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-index 6d403e448e04..b80aa48f2c86 100644
---- a/nixos/modules/services/mail/rspamd.nix
-+++ b/nixos/modules/services/mail/rspamd.nix
-@@ -31,6 +31,8 @@ let
-       ${mkBindSockets cfg.bindUISocket}
-         .include "$CONFDIR/worker-controller.inc"
-       }
-+
-+      ${cfg.extraConfig}
-    '';
- 
- in
-@@ -79,6 +81,15 @@ in
-         '';
-       };
- 
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        description = ''
-+          Extra configuration to add at the end of the rspamd configuration
-+          file.
-+        '';
-+      };
-+
-       user = mkOption {
-         type = types.string;
-         default = "rspamd";
+@yegortimoshenko  I had some time yesterday, and I improved the plugin part using map. 
+I also put some more plugins. There are (plugin manager proposed on the website is not working as expected, so it is a good idea to deliver as much plugins as possible I would say)
