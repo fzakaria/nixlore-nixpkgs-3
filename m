@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ison5002" <ison5002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] opencv: 3.3.1 -> 3.4.0
-Date: Sun, 31 Dec 2017 08:08:18 +0000
-Message-ID: <33225.c354591084@nixpkgs.nixlore.dev>
-In-Reply-To: <33225@nixpkgs.nixlore.dev>
-References: <33225@nixpkgs.nixlore.dev>
+Subject: Re: error: value is null while a set was expected, at linux/nvidia-x11/generic.nix
+Date: Sun, 31 Dec 2017 08:24:30 +0000
+Message-ID: <33234.c354591654@nixpkgs.nixlore.dev>
+In-Reply-To: <33234@nixpkgs.nixlore.dev>
+References: <33234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33225#issuecomment-354591084
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33234#issuecomment-354591654
+X-GitHub-Login: ison5002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix build of `ogrepaged`.
+I'm also getting this issue with both "nvidia" and "nvidiaBeta".
