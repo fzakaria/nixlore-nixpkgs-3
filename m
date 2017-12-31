@@ -1,32 +1,66 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hash_extender: init at 2017-04-10
-Date: Sun, 31 Dec 2017 18:09:39 +0000
-Message-ID: <33253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hash_extender: init at 2017-04-10
+Date: Sun, 31 Dec 2017 18:09:40 +0000
+Message-ID: <33253.patch.3f5c80056af5@nixpkgs.nixlore.dev>
+In-Reply-To: <33253@nixpkgs.nixlore.dev>
+References: <33253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33253/commits/3f5c80056af5ebb1f799a1dd7ae38057bfc6d288
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR adds the [hash_extender](https://github.com/iagox86/hash_extender) software to the nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/hash_extender/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/security/hash_extender/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33253
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/tools/security/hash_extender/default.nix b/pkgs/tools/security/hash_extender/default.nix
+new file mode 100644
+index 000000000000..0c5691a1e106
+--- /dev/null
++++ b/pkgs/tools/security/hash_extender/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, openssl }:
++
++stdenv.mkDerivation rec {
++  name = "hash_extender-${version}";
++  version = "2017-04-10";
++
++  src = fetchFromGitHub {
++    owner = "iagox86";
++    repo = "hash_extender";
++    rev = "d27581e062dd0b534074e11d7d311f65a6d7af21";
++    sha256 = "1npwbgqaynjh5x39halw43i116v89sxkpa1g1bbvc1lpi8hkhhcb";
++  };
++
++  buildInputs = [ openssl ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp hash_extender $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Tool to automate hash length extension attacks";
++    homepage = https://github.com/iagox86/hash_extender;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ geistesk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b31298701e6..ee6523d65502 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2609,6 +2609,8 @@ with pkgs;
+ 
+   hashcat = callPackage ../tools/security/hashcat { };
+ 
++  hash_extender = callPackage ../tools/security/hash_extender { };
++
+   hash-slinger = callPackage ../tools/security/hash-slinger { };
+ 
+   hal-flash = callPackage ../os-specific/linux/hal-flash { };
