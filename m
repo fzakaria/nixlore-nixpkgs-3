@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacious: 3.8.2 -> 3.9
-Date: Sun, 31 Dec 2017 18:31:51 +0000
-Message-ID: <33249.r86051913@nixpkgs.nixlore.dev>
-In-Reply-To: <33249@nixpkgs.nixlore.dev>
-References: <33249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subsurface: 4.7.2 -> 4.7.5
+Date: Sun, 31 Dec 2017 18:33:41 +0000
+Message-ID: <33251.r86051940@nixpkgs.nixlore.dev>
+In-Reply-To: <33251@nixpkgs.nixlore.dev>
+References: <33251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33249#pullrequestreview-86051913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33251#pullrequestreview-86051940
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-Package ‘audacious-3.9’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/audio/audacious/default.nix:62 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/hjy6p3l1ip65kx3dbxb5qsw66f87v8qi-subsurface-4.7.5
+shrinking /nix/store/hjy6p3l1ip65kx3dbxb5qsw66f87v8qi-subsurface-4.7.5/bin/.subsurface-wrapped
+stripping (with flags -S) in /nix/store/hjy6p3l1ip65kx3dbxb5qsw66f87v8qi-subsurface-4.7.5/bin 
+patching script interpreter paths in /nix/store/hjy6p3l1ip65kx3dbxb5qsw66f87v8qi-subsurface-4.7.5
+checking for references to /tmp/nix-build-subsurface-4.7.5.drv-0 in /nix/store/hjy6p3l1ip65kx3dbxb5qsw66f87v8qi-subsurface-4.7.5...
+postPatchMkspecs
+postMoveQtStaticLibs
+/nix/store/hjy6p3l1ip65kx3dbxb5qsw66f87v8qi-subsurface-4.7.5
 ```
