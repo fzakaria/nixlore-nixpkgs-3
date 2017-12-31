@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mupdf: support for macOS
-Date: Sun, 31 Dec 2017 19:32:44 +0000
-Message-ID: <33254.r86052489@nixpkgs.nixlore.dev>
-In-Reply-To: <33254@nixpkgs.nixlore.dev>
-References: <33254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dump1090: fix html path
+Date: Sun, 31 Dec 2017 21:19:30 +0000
+Message-ID: <33255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33254#pullrequestreview-86052489
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33255
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-patching script interpreter paths in /nix/store/l1igj6raxinnzzpl9w40hhw0gcc35kdm-mupdf-1.12.0
-checking for references to /tmp/nix-build-mupdf-1.12.0.drv-0 in /nix/store/l1igj6raxinnzzpl9w40hhw0gcc35kdm-mupdf-1.12.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/0i6wy64fcjivqwrjxfyipdjs563ssq0r-mupdf-1.12.0-man
-gzipping man pages under /nix/store/0i6wy64fcjivqwrjxfyipdjs563ssq0r-mupdf-1.12.0-man/share/man/
-patching script interpreter paths in /nix/store/0i6wy64fcjivqwrjxfyipdjs563ssq0r-mupdf-1.12.0-man
-checking for references to /tmp/nix-build-mupdf-1.12.0.drv-0 in /nix/store/0i6wy64fcjivqwrjxfyipdjs563ssq0r-mupdf-1.12.0-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/ad54g8k9rwzm8j5njhphf7hgfz8h6481-mupdf-1.12.0-doc
-patching script interpreter paths in /nix/store/ad54g8k9rwzm8j5njhphf7hgfz8h6481-mupdf-1.12.0-doc
-checking for references to /tmp/nix-build-mupdf-1.12.0.drv-0 in /nix/store/ad54g8k9rwzm8j5njhphf7hgfz8h6481-mupdf-1.12.0-doc...
-/nix/store/g3ml4xcp502mwcdk3j584273h8lj7108-mupdf-1.12.0-bin
-```
+Running `dump1090 --net` and navigating to port `8080` does not work because the `makeFlags` were incorrectly specified, causing the program to look in `ut/share/dump1090` for its HTML resources. The `makeFlags` are escaped but not expanded, so they need to use the parenthesized variable syntax required by GNU Make.
+
+I also added the `view1090` binary to the package output. This should be run after `dump1090 --net` is started.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33255
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
