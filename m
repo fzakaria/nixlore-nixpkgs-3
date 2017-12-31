@@ -1,35 +1,39 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "Luke Sandell" <lasandell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dump1090: fix html path
-Date: Sun, 31 Dec 2017 21:19:30 +0000
-Message-ID: <33255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dump1090: fix html path
+Date: Sun, 31 Dec 2017 21:19:31 +0000
+Message-ID: <33255.patch.50524a911e21@nixpkgs.nixlore.dev>
+In-Reply-To: <33255@nixpkgs.nixlore.dev>
+References: <33255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33255/commits/50524a911e21485b51cef533c81b05bd11ed22e1
 X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Running `dump1090 --net` and navigating to port `8080` does not work because the `makeFlags` were incorrectly specified, causing the program to look in `ut/share/dump1090` for its HTML resources. The `makeFlags` are escaped but not expanded, so they need to use the parenthesized variable syntax required by GNU Make.
-
-I also added the `view1090` binary to the package output. This should be run after `dump1090 --net` is started.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Use correct variable syntax for GNU Make so that HTML resources
+can be found when running `dump1090 --net`. Additionally, add
+view1090 binary to output.
 ---
+ pkgs/applications/misc/dump1090/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33255
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/misc/dump1090/default.nix b/pkgs/applications/misc/dump1090/default.nix
+index 3e9fe133d93c..29f6c6085602 100644
+--- a/pkgs/applications/misc/dump1090/default.nix
++++ b/pkgs/applications/misc/dump1090/default.nix
+@@ -15,11 +15,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libusb rtl-sdr ];
+ 
+-  makeFlags = [ "PREFIX=$out" ];
++  makeFlags = [ "PREFIX=$(out)" ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin $out/share
+-    cp -v dump1090 $out/bin/dump1090
++    cp -v dump1090 view1090 $out/bin
+     cp -vr public_html $out/share/dump1090
+   '';
+ 
