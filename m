@@ -1,111 +1,52 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] ogre: package old version 1.9.1 for mygui, rigsofrods, and stuntrally
-Date: Sun, 31 Dec 2017 01:59:20 +0000
-Message-ID: <33225.patch.a1c21efdad97@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] ogrepaged: patch to make it build with ogre-1.10
+Date: Sun, 31 Dec 2017 01:59:21 +0000
+Message-ID: <33225.patch.56ec6ee97e67@nixpkgs.nixlore.dev>
 In-Reply-To: <33225@nixpkgs.nixlore.dev>
 References: <33225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33225/commits/a1c21efdad97338ec48243aaa135b0d3b0054811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33225/commits/56ec6ee97e671fd02057ea7a9d4174fb96cac58e
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ogre/1.9.x.nix | 46 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  7 +++-
- 2 files changed, 52 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/ogre/1.9.x.nix
+ .../libraries/ogrepaged/default.nix           | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ogre/1.9.x.nix b/pkgs/development/libraries/ogre/1.9.x.nix
-new file mode 100644
-index 000000000000..b3b6e918bdea
---- /dev/null
-+++ b/pkgs/development/libraries/ogre/1.9.x.nix
-@@ -0,0 +1,46 @@
-+{ fetchFromGitHub, stdenv, lib
-+, cmake, mesa
-+, freetype, freeimage, zziplib, randrproto, libXrandr
-+, libXaw, freeglut, libXt, libpng, boost, ois
-+, xproto, libX11, libXmu, libSM, pkgconfig
-+, libXxf86vm, xf86vidmodeproto, libICE
-+, renderproto, libXrender
-+, withNvidiaCg ? false, nvidia_cg_toolkit
-+, withSamples ? false }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ogre";
-+  version = "1.9.1";
-+  name = "${pname}-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "OGRECave";
-+    repo = "ogre";
-+    rev = "v${version}";
-+    sha256 = "11lfgzqaps3728dswrq3cbwk7aicigyz08q4hfyy6ikc6m35r4wg";
-+  };
-+
-+  cmakeFlags = [ "-DOGRE_BUILD_SAMPLES=${toString withSamples}" ]
-+    ++ map (x: "-DOGRE_BUILD_PLUGIN_${x}=on")
-+           ([ "BSP" "OCTREE" "PCZ" "PFX" ] ++ lib.optional withNvidiaCg "CG")
-+    ++ map (x: "-DOGRE_BUILD_RENDERSYSTEM_${x}=on") [ "GL" ];
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs =
-+   [ cmake mesa
-+     freetype freeimage zziplib randrproto libXrandr
-+     libXaw freeglut libXt libpng boost ois
-+     xproto libX11 libXmu libSM pkgconfig
-+     libXxf86vm xf86vidmodeproto libICE
-+     renderproto libXrender
-+   ] ++ lib.optional withNvidiaCg nvidia_cg_toolkit;
-+
-+  meta = {
-+    description = "A 3D engine";
-+    homepage = http://www.ogre3d.org/;
-+    maintainers = [ stdenv.lib.maintainers.raskin ];
-+    platforms = stdenv.lib.platforms.linux;
-+    license = stdenv.lib.licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f58fb68dbd41..7575635da867 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10195,7 +10195,9 @@ with pkgs;
+diff --git a/pkgs/development/libraries/ogrepaged/default.nix b/pkgs/development/libraries/ogrepaged/default.nix
+index 2408c3e49041..e4045bcd5dc4 100644
+--- a/pkgs/development/libraries/ogrepaged/default.nix
++++ b/pkgs/development/libraries/ogrepaged/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, pkgconfig, ois, ogre, libX11, boost }:
++{ stdenv, fetchurl, fetchpatch, cmake, pkgconfig, ois, ogre, libX11, boost }:
  
-   mygpoclient = pythonPackages.mygpoclient;
- 
--  mygui = callPackage ../development/libraries/mygui {};
-+  mygui = callPackage ../development/libraries/mygui {
-+    ogre = ogre1_9;
-+  };
- 
-   mysocketw = callPackage ../development/libraries/mysocketw { };
- 
-@@ -10270,6 +10272,7 @@ with pkgs;
-   ode = callPackage ../development/libraries/ode { };
- 
-   ogre = callPackage ../development/libraries/ogre {};
-+  ogre1_9 = callPackage ../development/libraries/ogre/1.9.x.nix {};
- 
-   ogrepaged = callPackage ../development/libraries/ogrepaged { };
- 
-@@ -18370,6 +18373,7 @@ with pkgs;
- 
-   rigsofrods = callPackage ../games/rigsofrods {
-     angelscript = angelscript_2_22;
-+    ogre = ogre1_9;
-     mygui = mygui.override {
-       withOgre = true;
-     };
-@@ -18464,6 +18468,7 @@ with pkgs;
+ stdenv.mkDerivation rec {
+   name = "ogre-paged-${version}";
+@@ -9,6 +9,23 @@ stdenv.mkDerivation rec {
+     sha256 = "17j7rw9wbkynxbhm2lay3qgjnnagb2vd5jn9iijnn2lf8qzbgy82";
    };
  
-   stuntrally = callPackage ../games/stuntrally {
-+    ogre = ogre1_9;
-     mygui = mygui.override {
-       withOgre = true;
-     };
++  patches = [
++    # These patches come from https://github.com/RigsOfRods/ogre-pagedgeometry/pull/6
++    # and make ogre-paged build with ogre-1.10.
++    (fetchpatch {
++      url = "https://github.com/RigsOfRods/ogre-pagedgeometry/commit/2d4df577decba37ec3cdafc965deae0f6d31fe45.patch";
++      sha256 = "0mdqa9w1p6cmli6976v4wi0sw9r4p5prkj7lzfd1877wk11c9c73";
++    })
++    (fetchpatch {
++      url = "https://github.com/RigsOfRods/ogre-pagedgeometry/commit/4d81789ec6f55e294a5ad040ea7abe2b415cbc92.patch";
++      sha256 = "17q8djdz2y3g46azxc3idhyvi6vf0sqkxld4bbyp3l9zn7dq76rp";
++    })
++    (fetchpatch {
++      url = "https://github.com/RigsOfRods/ogre-pagedgeometry/commit/10f7c5ce5b422e9cbac59d466f3567a24c8831a4.patch";
++      sha256 = "1kk0dbadzg73ai99l3w04q51sil36vzbkaqc79mdwy0vjrn4ardb";
++    })
++  ];
++
+   buildInputs = [ ois ogre libX11 boost ];
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
