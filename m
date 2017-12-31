@@ -1,25 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beegfs: init at 6.17
-Date: Sun, 31 Dec 2017 13:40:50 +0000
-Message-ID: <33157.rc159140463@nixpkgs.nixlore.dev>
-In-Reply-To: <33157.rc159133919@nixpkgs.nixlore.dev>
-References: <33157@nixpkgs.nixlore.dev> <33157.rc159133919@nixpkgs.nixlore.dev>
+Subject: Non-merged Plasma themes
+Date: Sun, 31 Dec 2017 13:44:04 +0000
+Message-ID: <33245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33157#discussion_r159140463
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33245
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/beegfs.nix b/nixos/tests/beegfs.nix
-> @@ -0,0 +1,117 @@
-> +import ./make-test.nix ({ pkgs, ... } :
-> +
-> +let
-> +  connAuthFile="beegfs/auth-def.key";
-> + 
-> +  client = { config, pkgs, lib, ... } : {
-> +    networking.firewall.enable = false;
+## Issue description
 
-This was respected with `openFirewall` boolean option in various services.
+- [x] Kvantum theme engine https://github.com/NixOS/nixpkgs/pull/27593
+- [x] "KDE 2" window decoration https://github.com/NixOS/nixpkgs/pull/33173
+- [x] Arc full theme https://github.com/NixOS/nixpkgs/pull/33208
+
+Calling Plasma maintainer @ttuegel
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33245
