@@ -1,30 +1,57 @@
 From: "Maxim Dzabraev" <dzabraew@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add new maintainer
-Date: Sun, 31 Dec 2017 16:53:04 +0000
-Message-ID: <33252.patch.548a14a7b7ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pysigset: init at 0.3.2
+Date: Sun, 31 Dec 2017 16:53:05 +0000
+Message-ID: <33252.patch.b7681eddba4b@nixpkgs.nixlore.dev>
 In-Reply-To: <33252@nixpkgs.nixlore.dev>
 References: <33252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33252/commits/548a14a7b7eea422afe3a139cb77ec0ab4b7ea76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33252/commits/b7681eddba4beff886a3d066281a461f52987aab
 X-GitHub-Login: dzabraev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/pysigset/default.nix        | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysigset/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 4b9fc86f67d1..9889f74a32cc 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -189,6 +189,7 @@
-   dtzWill = "Will Dietz <nix@wdtz.org>";
-   dupgit = "Olivier Delhomme <olivier.delhomme@free.fr>";
-   dywedir = "Vladyslav M. <dywedir@protonmail.ch>";
-+  dzabraev = "Maksim Dzabraev <dzabraew@gmail.com>";
-   e-user = "Alexander Kahl <nixos@sodosopa.io>";
-   earldouglas = "James Earl Douglas <james@earldouglas.com>";
-   ebzzry = "Rommel Martinez <ebzzry@ebzzry.io>";
+diff --git a/pkgs/development/python-modules/pysigset/default.nix b/pkgs/development/python-modules/pysigset/default.nix
+new file mode 100644
+index 000000000000..85bcf56f0628
+--- /dev/null
++++ b/pkgs/development/python-modules/pysigset/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "pysigset";
++  version = "0.3.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0ym44z3nwp8chfi7snmknkqnl2q9bghzv9p923r8w748i5hvyxx8";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Provides access to sigprocmask(2) and friends and convenience wrappers to python application developers wanting to SIG_BLOCK and SIG_UNBLOCK signals";
++    homepage = https://github.com/ossobv/pysigset;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ dzabraev ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c1cc710c13a..75a877fb8507 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23240,6 +23240,8 @@ EOF
+   ephem = callPackage ../development/python-modules/ephem { };
+ 
+   voluptuous = callPackage ../development/python-modules/voluptuous { };
++
++  pysigset = callPackage ../development/python-modules/pysigset { };
+ });
+ 
+ in fix' (extends overrides packages)
