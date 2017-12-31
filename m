@@ -1,15 +1,23 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] opencv: 3.3.1 -> 3.4.0
-Date: Sun, 31 Dec 2017 11:29:44 +0000
-Message-ID: <33225.c354598859@nixpkgs.nixlore.dev>
-In-Reply-To: <33225@nixpkgs.nixlore.dev>
-References: <33225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Breaking change release note for bintools-wrapper
+Date: Sun, 31 Dec 2017 12:03:23 +0000
+Message-ID: <33196.rc159138892@nixpkgs.nixlore.dev>
+In-Reply-To: <33196.rc159115333@nixpkgs.nixlore.dev>
+References: <33196@nixpkgs.nixlore.dev> <33196.rc159115333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33225#issuecomment-354598859
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33196#discussion_r159138892
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej thanks for the heads-up, I should've checked that. I've patched ogrepaged to build with ogre-1.10.
+> diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+> @@ -95,6 +95,15 @@ following incompatible changes:</para>
+>        <link xlink:href="https://search.nix.gsc.io/?q=stateVersion">here</link>.
+>      </para>
+>    </listitem>
+> +  <listitem>
+> +    <warning>This belongs in Nixpkgs release notes, were we to have it</warning>
+
+I think I'd agree, simply by looking at my behaviour of grepping through both every time I look for something. But that discussion should not start here, but rather on the mailing list or an RFC. :)
