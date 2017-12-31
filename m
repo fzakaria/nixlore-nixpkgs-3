@@ -1,33 +1,82 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bdsync: init at 0.10.1
-Date: Sun, 31 Dec 2017 13:22:28 +0000
-Message-ID: <33243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bdsync: init at 0.10.1
+Date: Sun, 31 Dec 2017 13:22:29 +0000
+Message-ID: <33243.patch.d4f51de3b08b@nixpkgs.nixlore.dev>
+In-Reply-To: <33243@nixpkgs.nixlore.dev>
+References: <33243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33243/commits/d4f51de3b08b5fb3b2eb22210e711200951ca238
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bdsync: a fast block device synchronizing tool https://github.com/TargetHolding/bdsync
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/bdsync/default.nix | 43 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/backup/bdsync/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33243
-base-commit: 98b6bc278aab0dd6039a15f77979bb84f62d63f2
+diff --git a/pkgs/tools/backup/bdsync/default.nix b/pkgs/tools/backup/bdsync/default.nix
+new file mode 100644
+index 000000000000..8ef846a8dca3
+--- /dev/null
++++ b/pkgs/tools/backup/bdsync/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchFromGitHub, openssl, coreutils, which }:
++
++stdenv.mkDerivation rec {
++
++  name = "${pname}-${version}";
++  pname = "bdsync";
++  version = "0.10.1";
++
++  src = fetchFromGitHub {
++    owner = "TargetHolding";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "144hlbk3k29l7sja6piwhd2jsnzzsak13fcjbahd6m8yimxyb2nf";
++  };
++
++  postPatch = ''
++    patchShebangs ./tests.sh
++    patchShebangs ./tests/
++  '';
++
++  buildInputs = [ openssl coreutils which ];
++
++  doCheck = true;
++  checkPhase = ''
++    make test
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    mkdir -p $out/share/man/man1
++    cp bdsync $out/bin/
++    cp bdsync.1 $out/share/man/man1/
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Fast block device synchronizing tool";
++    homepage = https://github.com/TargetHolding/bdsync;
++    license = licenses.gpl2;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ jluttine ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57c15125d2a3..dd867e3e14ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1314,6 +1314,8 @@ with pkgs;
+ 
+   bats = callPackage ../development/interpreters/bats { };
+ 
++  bdsync = callPackage ../tools/backup/bdsync { };
++
+   beanstalkd = callPackage ../servers/beanstalkd { };
+ 
+   beets = callPackage ../tools/audio/beets {
