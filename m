@@ -1,21 +1,32 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: Add QT_QPA_PLATFORM_PLUGIN_PATH
-Date: Sun, 31 Dec 2017 17:53:57 +0000
-Message-ID: <33146.c354616656@nixpkgs.nixlore.dev>
-In-Reply-To: <33146@nixpkgs.nixlore.dev>
-References: <33146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hash_extender: init at 2017-04-10
+Date: Sun, 31 Dec 2017 18:09:39 +0000
+Message-ID: <33253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33146#issuecomment-354616656
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33253
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If revert will result in breakage, I'd rather have Krita broken in nix-shell rather than anywhere else.
+###### Motivation for this change
+This PR adds the [hash_extender](https://github.com/iagox86/hash_extender) software to the nixpkgs.
 
-The current situation is: Qt applications are broken in nix-shell, but work *if* the user installs them following the instructions. But integration plugins (themes, non-standard input methods, etc.) work! Of course, that hardly matters if the application doesn't run. And if the maintainer sets `QT_QPA_PLATFORM_PLUGIN_PATH`, integration probably breaks anyway.
+###### Things done
 
-The alternative is: Qt applications work everywhere, but integration plugins (themes, input methods) may be broken if the package maintainer and user don't follow instructions. This is essentially the state of affairs with GTK 3, and everybody seems happy enough with that.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In that light, the alternative seems strictly *less* broken than the current state of affairs, and anyway I cannot keep fielding the same bug reports over and over and over.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33253
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
