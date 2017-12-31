@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FeedReader 2.0
-Date: Thu, 23 Nov 2017 18:30:38 +0000
-Message-ID: <26090.r78782485@nixpkgs.nixlore.dev>
-In-Reply-To: <26090@nixpkgs.nixlore.dev>
-References: <26090@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer portable should be as a new package
+Date: Sun, 31 Dec 2017 16:08:21 +0000
+Message-ID: <26137.c354611821@nixpkgs.nixlore.dev>
+In-Reply-To: <26137@nixpkgs.nixlore.dev>
+References: <26137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26090#pullrequestreview-78782485
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26137#issuecomment-354611821
+X-GitHub-Login: TerkiKerel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
++1
+Teamviewer standalone is Teamviewer's official release. And it does not need root privilages. 
+see here: https://www.teamviewer.com/tr/download/linux/ tar package
+
+It should be a nix package.
