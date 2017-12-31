@@ -1,40 +1,73 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] john: Fix extra utility programs
-Date: Sun, 31 Dec 2017 23:57:50 +0000
-Message-ID: <33257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] john: Fix extra utility programs
+Date: Sun, 31 Dec 2017 23:57:51 +0000
+Message-ID: <33257.patch.96f07d6b61f8@nixpkgs.nixlore.dev>
+In-Reply-To: <33257@nixpkgs.nixlore.dev>
+References: <33257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33257/commits/96f07d6b61f8c741af216d96b9dd4ed1cc9f5ab0
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `john` package includes a number of extra utilities, mostly of the form "x2john" where "x" is some password file format. These are written either in python, perl, or included in the "john" executable and available when called through a symlink.
-
-This commit (mostly) fixes these utilities. Previously, the symlinks were not included, and the perl/python scripts wouldn't run since they didn't have correct shebang lines or dependencies. This should correct that.
-
-One important note is that some utilities have versions written in multiple languages (for whatever reason). For example, aix2john.pl and aix2john.py, as well as dmg2john and dmg2john.py. The previous build script would strip off the .{pl,py} extension of python and perl scripts, which would clobber these identically named utilities. I've left the .{pl,py} extensions as-is in my commit.
-
-Finally, I've left a TODO in for a couple of utilities (radius2john.pl and lion2john-alt.pl) that are still not working, because their dependencies are not packaged in nixpkgs.
-
-CC @offline
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/john/default.nix | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33257
-base-commit: 8d2b39fccabb4caa5fd9c44f7153adc78654e753
+diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
+index 37946b940cf1..7552b21ed333 100644
+--- a/pkgs/tools/security/john/default.nix
++++ b/pkgs/tools/security/john/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, openssl, nss, nspr, kerberos, gmp, zlib, libpcap, re2
+-, writeText, gcc
++, writeText, gcc, pythonPackages, perl, perlPackages, makeWrapper
+ }:
+ 
+ with stdenv.lib;
+@@ -35,7 +35,11 @@ stdenv.mkDerivation rec {
+   '';
+   configureFlags = [ "--disable-native-macro" ];
+ 
+-  buildInputs = [ openssl nss nspr kerberos gmp zlib libpcap re2 gcc ];
++  buildInputs = [ openssl nss nspr kerberos gmp zlib libpcap re2 gcc pythonPackages.wrapPython perl makeWrapper ];
++  propagatedBuildInputs = (with pythonPackages; [ dpkt scapy lxml ]) ++ # For pcap2john.py
++                          (with perlPackages; [ DigestMD4 DigestMD5 DigestSHA1 GetoptLong MIMEBase64 # For pass_gen.pl
++                                                NetLDAP ]); # For sha-dump.pl
++                          # TODO: Get dependencies for radius2john.pl and lion2john-alt.pl
+ 
+   # gcc -DAC_BUILT -Wall vncpcap2john.o memdbg.o -g    -lpcap -fopenmp -o ../run/vncpcap2john
+   # gcc: error: memdbg.o: No such file or directory
+@@ -43,18 +47,23 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_COMPILE = [ "-DJOHN_SYSTEMWIDE=1" ];
+ 
+-  installPhase = ''
+-    mkdir -p "$out/etc/john" "$out/share/john" "$out/share/doc/john"
+-    find ../run -mindepth 1 -maxdepth 1 -type f -executable \
+-      -exec "${stdenv.shell}" "${writeText "john-binary-install.sh" ''
+-        filename="$(basename "$1")"
+-        install -vD "$1" "$out/bin/''${filename%.*}"
+-      ''}" {} \;
++  postInstall = ''
++    mkdir -p "$out/bin" "$out/etc/john" "$out/share/john" "$out/share/doc/john"
++    find -L ../run -mindepth 1 -maxdepth 1 -type f -executable \
++      -exec cp -d {} "$out/bin" \;
+     cp -vt "$out/etc/john" ../run/*.conf
+     cp -vt "$out/share/john" ../run/*.chr ../run/password.lst
+     cp -vrt "$out/share/doc/john" ../doc/*
+   '';
+ 
++  postFixup = ''
++    wrapPythonPrograms
++
++    for i in $out/bin/*.pl; do
++      wrapProgram "$i" --prefix PERL5LIB : $PERL5LIB
++    done
++  '';
++
+   meta = {
+     description = "John the Ripper password cracker";
+     license = licenses.gpl2;
