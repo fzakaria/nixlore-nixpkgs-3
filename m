@@ -1,22 +1,27 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils: Fix cross, again
-Date: Sun, 31 Dec 2017 04:45:37 +0000
-Message-ID: <33186.rc159133755@nixpkgs.nixlore.dev>
-In-Reply-To: <33186.rc159109053@nixpkgs.nixlore.dev>
-References: <33186@nixpkgs.nixlore.dev> <33186.rc159109053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beegfs: init at 6.17
+Date: Sun, 31 Dec 2017 05:03:43 +0000
+Message-ID: <33157.rc159133854@nixpkgs.nixlore.dev>
+In-Reply-To: <33157.patch.b7fdefc8a418@nixpkgs.nixlore.dev>
+References: <33157@nixpkgs.nixlore.dev> <33157.patch.b7fdefc8a418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33186#discussion_r159133755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33157#discussion_r159133854
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-> @@ -53,6 +53,14 @@ stdenv.mkDerivation rec {
->      # elf32-littlearm-vxworks in favor of the first.
->      # https://github.com/NixOS/nixpkgs/pull/30484#issuecomment-345472766
->      ./disambiguate-arm-targets.patch
+> diff --git a/nixos/modules/services/network-filesystems/beegfs.nix b/nixos/modules/services/network-filesystems/beegfs.nix
+> @@ -0,0 +1,344 @@
+> [...]
 > +
+> +  options = {
+> +    services.beegfsEnable = mkEnableOption "BeeGFS";
+> +
+> +    services.beegfs = mkOption {
+> +      default = {};
+> +      description = ''
+> +        BeeGFS configurations. Every mount point requires a seperate configuration.
 
-Ah, you meant `always-search-rpath.patch` below.
+"separate"
