@@ -1,17 +1,22 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrootenv: breaks when root contains broken symlink
-Date: Sun, 31 Dec 2017 04:37:58 +0000
-Message-ID: <33106.c354584926@nixpkgs.nixlore.dev>
-In-Reply-To: <33106@nixpkgs.nixlore.dev>
-References: <33106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils: Fix cross, again
+Date: Sun, 31 Dec 2017 04:43:18 +0000
+Message-ID: <33186.rc159133735@nixpkgs.nixlore.dev>
+In-Reply-To: <33186.rc159109053@nixpkgs.nixlore.dev>
+References: <33186@nixpkgs.nixlore.dev> <33186.rc159109053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-354584926
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33186#discussion_r159133735
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seemingly `ftw` is not safe when dealing with multiple processes, particularly mount point detection, even though it's marked as thread-safe in man pages. This has been fixed in 25b35f4ffbe27072ddfdecc7f28cb49bfc6832b0, three days ago, and nixos-unstable channel last advanced four days ago.
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+> @@ -53,6 +53,14 @@ stdenv.mkDerivation rec {
+>      # elf32-littlearm-vxworks in favor of the first.
+>      # https://github.com/NixOS/nixpkgs/pull/30484#issuecomment-345472766
+>      ./disambiguate-arm-targets.patch
+> +
 
-This really should not happen: `ftw` with `FTW_MOUNT` should never cross boundaries, but it seems to break when called from child process (?). I'm not sure if it's glibc bug, or some bug in kernel mount namespace code (more likely than former), or intended, but I do hope that nixos-unstable advances as soon as possible.
+I have reported this at https://sourceware.org/bugzilla/show_bug.cgi?id=22458, with no response so far. (Said so in https://github.com/NixOS/nixpkgs/pull/30484#issuecomment-345491222.)
