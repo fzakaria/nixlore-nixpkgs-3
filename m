@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Migrate from qt4 to qt5 [WIP]
-Date: Sun, 31 Dec 2017 10:03:12 +0000
-Message-ID: <33239.c354595481@nixpkgs.nixlore.dev>
-In-Reply-To: <33239@nixpkgs.nixlore.dev>
-References: <33239@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_latest.facetimehd doesn't build
+Date: Sun, 31 Dec 2017 10:12:25 +0000
+Message-ID: <33220.c354595848@nixpkgs.nixlore.dev>
+In-Reply-To: <33220@nixpkgs.nixlore.dev>
+References: <33220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33239#issuecomment-354595481
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33220#issuecomment-354595848
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to take on some Qt4 apps too. List of files mentioning Qt4: [truncated, moved to #33248]
+Same solution as 5997b4f3db89b738c498bb7786f2e95b3b9b5dcd
