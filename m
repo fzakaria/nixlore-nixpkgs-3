@@ -1,17 +1,35 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udiskie: 1.7.2 -> 1.7.3
-Date: Sun, 31 Dec 2017 00:56:36 +0000
-Message-ID: <33206.c354578375@nixpkgs.nixlore.dev>
-In-Reply-To: <33206@nixpkgs.nixlore.dev>
-References: <33206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mupdf: 1.11 -> 1.12.0
+Date: Sun, 31 Dec 2017 00:58:54 +0000
+Message-ID: <33221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33206#issuecomment-354578375
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33221
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed it to python 3 in https://github.com/NixOS/nixpkgs/commit/f772b8d2983ff75d460ab1d85fe067ccef866fb7
+###### Motivation for this change
 
-Works nicely. Thanks!
+Update mupdf to the last version
+
+https://mupdf.com/news.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33221
+base-commit: f772b8d2983ff75d460ab1d85fe067ccef866fb7
