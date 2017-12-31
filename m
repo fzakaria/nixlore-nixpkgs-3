@@ -1,31 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adapta-gtk-theme: 3.92.1.72 -> 3.93.0.1
-Date: Sun, 31 Dec 2017 12:48:40 +0000
-Message-ID: <33242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adapta-gtk-theme: 3.92.1.72 -> 3.93.0.1
+Date: Sun, 31 Dec 2017 12:48:41 +0000
+Message-ID: <33242.patch.96003af66c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <33242@nixpkgs.nixlore.dev>
+References: <33242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33242/commits/96003af66c6f30e917b92094eacc5faffedfb8b6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [3.93.0.1](https://github.com/adapta-project/adapta-gtk-theme/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/33242
-base-commit: 98b6bc278aab0dd6039a15f77979bb84f62d63f2
+ pkgs/misc/themes/adapta/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
+index ade47704bae3..9d63e9c3aafc 100644
+--- a/pkgs/misc/themes/adapta/default.nix
++++ b/pkgs/misc/themes/adapta/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adapta-gtk-theme-${version}";
+-  version = "3.92.1.72";
++  version = "3.93.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "adapta-project";
+     repo = "adapta-gtk-theme";
+     rev = version;
+-    sha256 = "19kav8m6aj4h7qg0z92k09lppzdgy6h9lxxv3qqqrl3hmg7bn0sx";
++    sha256 = "0l662l66ja8dsakcgwg6ab69lkl0va0r5h74dr6yjdsy0q4h2m7h";
+   };
+ 
+   preferLocalBuild = true;
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with stdenv.lib; {
+-    description = "An adaptive Gtk+ theme based on Material Design";
++    description = "An adaptive Gtk+ theme based on Material Design Guidelines";
+     homepage = https://github.com/adapta-project/adapta-gtk-theme;
+     license = with licenses; [ gpl2 cc-by-sa-30 ];
+     platforms = platforms.linux;
