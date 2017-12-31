@@ -1,15 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-lib: evaluate nixpkgs on armv6l and armv7l
-Date: Sat, 30 Dec 2017 22:19:11 +0000
-Message-ID: <32641.merged.1514672351@nixpkgs.nixlore.dev>
-In-Reply-To: <32641@nixpkgs.nixlore.dev>
-References: <32641@nixpkgs.nixlore.dev>
+Subject: Re: How to use buildRustCrate?
+Date: Sun, 31 Dec 2017 01:56:59 +0000
+Message-ID: <32720.c354580266@nixpkgs.nixlore.dev>
+In-Reply-To: <32720@nixpkgs.nixlore.dev>
+References: <32720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32641
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32720#issuecomment-354580266
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1a2e1caef0879ff427ce34abbbbdea9dfb75d00.
+@matthiasbeyer 
+
+You might be recursively importing the whole project (with artefacts in `./target` etc.) which doesn't work well with `nix`. You can see `filters` I use in https://github.com/NixOS/nixpkgs/issues/31172
+
+But for `carnix`, you could try wiping your `target` first or something.
