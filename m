@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znapzend service: stateless setup
-Date: Sun, 31 Dec 2017 03:45:41 +0000
-Message-ID: <32914.merged.1514691941@nixpkgs.nixlore.dev>
-In-Reply-To: <32914@nixpkgs.nixlore.dev>
-References: <32914@nixpkgs.nixlore.dev>
+Subject: Re: "ar: command not found" in cross-compiling glibc-2.26-75-armv6l-unknown-linux-gnueabihf-armv6l-unknown-linux-gnueabihf
+Date: Sun, 31 Dec 2017 04:10:59 +0000
+Message-ID: <33023.c354584258@nixpkgs.nixlore.dev>
+In-Reply-To: <33023@nixpkgs.nixlore.dev>
+References: <33023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32914
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33023#issuecomment-354584258
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54d01b0e97f50c3fe87a41ebbbef36bb4ddc1e7b.
+#26805 has landed in staging
