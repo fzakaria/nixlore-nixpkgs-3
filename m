@@ -1,31 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Non-merged Plasma themes
-Date: Sun, 31 Dec 2017 13:44:04 +0000
-Message-ID: <33245@nixpkgs.nixlore.dev>
+Subject: Re: PapreFS aborts on unstable
+Date: Sun, 31 Dec 2017 13:45:05 +0000
+Message-ID: <33244.c354604596@nixpkgs.nixlore.dev>
+In-Reply-To: <33244@nixpkgs.nixlore.dev>
+References: <33244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33245
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33244#issuecomment-354604596
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-- [x] Kvantum theme engine https://github.com/NixOS/nixpkgs/pull/27593
-- [x] "KDE 2" window decoration https://github.com/NixOS/nixpkgs/pull/33173
-- [x] Arc full theme https://github.com/NixOS/nixpkgs/pull/33208
-
-Calling Plasma maintainer @ttuegel
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33245
+I think I've found a fix: add `pkgs.gnome3.gconf` to `services.dbus.packages`. Now there is a problem that all of the options are unavailable, but that is another issue.
