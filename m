@@ -1,31 +1,15 @@
-From: "Luke Sandell" <lasandell@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Change wsjtx derivation to use postPatch hook
-Date: Sun, 31 Dec 2017 15:51:09 +0000
-Message-ID: <33247.patch.a39b41b7f160@nixpkgs.nixlore.dev>
-In-Reply-To: <33247@nixpkgs.nixlore.dev>
-References: <33247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Migrate from qt4 to qt5 [WIP]
+Date: Sun, 31 Dec 2017 16:03:22 +0000
+Message-ID: <33239.c354611530@nixpkgs.nixlore.dev>
+In-Reply-To: <33239@nixpkgs.nixlore.dev>
+References: <33239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33247/commits/a39b41b7f16017a6b25950e19646cbb0ea231b9c
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33239#issuecomment-354611530
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wsjtx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/wsjtx/default.nix b/pkgs/applications/misc/wsjtx/default.nix
-index 729f6d1bc492..8a23134e3ed0 100644
---- a/pkgs/applications/misc/wsjtx/default.nix
-+++ b/pkgs/applications/misc/wsjtx/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ fftw fftwFloat libusb1 qtbase qtmultimedia qtserialport ];
- 
-   # Composite build has its own patch step after it extracts the inner archives
--  patchPhase = "cp ${./wsjtx.patch} wsjtx.patch";
-+  postPatch = "cp ${./wsjtx.patch} wsjtx.patch";
- 
-   meta = with stdenv.lib; {
-     description = "Weak-signal digital communication modes for amateur radio";
+Sounds reasonable for `xxdiff`, for `openscenegraph` I am not sure whether `flightgear` or `speed_dreams` care about Qt support in the library. Hopefully they use as much as `openmw`, though.
