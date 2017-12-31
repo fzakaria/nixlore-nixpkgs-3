@@ -1,33 +1,33 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clamav module: replace mkIf [] with optional
-Date: Sun, 31 Dec 2017 02:46:09 +0000
-Message-ID: <33228.patch.4314be4592a8@nixpkgs.nixlore.dev>
-In-Reply-To: <33228@nixpkgs.nixlore.dev>
-References: <33228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dkimproxy-out module: initialize
+Date: Sun, 31 Dec 2017 02:58:38 +0000
+Message-ID: <33229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33228/commits/4314be4592a8d6e02be7868e509054fd38773bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33229
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/clamav.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
-index 957252db59af..89a105aa2a5f 100644
---- a/nixos/modules/services/security/clamav.nix
-+++ b/nixos/modules/services/security/clamav.nix
-@@ -105,8 +105,8 @@ in
- 
-     systemd.services.clamav-daemon = optionalAttrs cfg.daemon.enable {
-       description = "ClamAV daemon (clamd)";
--      after = mkIf cfg.updater.enable [ "clamav-freshclam.service" ];
--      requires = mkIf cfg.updater.enable [ "clamav-freshclam.service" ];
-+      after = optional cfg.updater.enable "clamav-freshclam.service";
-+      requires = optional cfg.updater.enable "clamav-freshclam.service";
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ clamdConfigFile ];
- 
+Add a module for easily configuring `dkimproxy-out`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33229
+base-commit: ff555bdaebcc8ed44d7dd428871a4696e32e08f1
