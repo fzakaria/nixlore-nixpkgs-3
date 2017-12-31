@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell docs: add info about hoogle's --local flag to section 9.5.2.3
-Date: Sat, 30 Dec 2017 23:57:24 +0000
-Message-ID: <33217.c354575844@nixpkgs.nixlore.dev>
-In-Reply-To: <33217@nixpkgs.nixlore.dev>
-References: <33217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: Clean, reducing duplication
+Date: Sun, 31 Dec 2017 00:05:38 +0000
+Message-ID: <33188.c354576358@nixpkgs.nixlore.dev>
+In-Reply-To: <33188@nixpkgs.nixlore.dev>
+References: <33188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33217#issuecomment-354575844
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33188#issuecomment-354576358
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toonn ah yeah nixos system(d) services are not yet available to non-nixos users.
+@globin Ah, you mentioned that before, and I guess I forgot! turns out the option was unused so it was dead code anyways.
