@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/85] python: markdown2: 2.3.4 -> 2.3.5
-Date: Mon, 01 Jan 2018 09:49:50 +0000
-Message-ID: <33269.patch.dd13f4ae564c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/85] python: marshmallow: 2.13.5 -> 2.13.6
+Date: Mon, 01 Jan 2018 09:49:51 +0000
+Message-ID: <33269.patch.5ff9d2f91b40@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/dd13f4ae564c4af4768da9ceceb9906b2c3f15db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/5ff9d2f91b408e5e2cad08f2ecdb3b35df39779e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/markdown2.nix | 4 ++--
+ pkgs/development/python-modules/marshmallow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/markdown2.nix b/pkgs/development/python-modules/markdown2.nix
-index f614eb0747bb..2b576cd3b056 100644
---- a/pkgs/development/python-modules/markdown2.nix
-+++ b/pkgs/development/python-modules/markdown2.nix
-@@ -2,12 +2,12 @@
- 
+diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+index 17325d3204d0..96bf1a3a22a1 100644
+--- a/pkgs/development/python-modules/marshmallow/default.nix
++++ b/pkgs/development/python-modules/marshmallow/default.nix
+@@ -5,7 +5,7 @@
  buildPythonPackage rec {
-   pname = "markdown2";
--  version = "2.3.4";
-+  version = "2.3.5";
+   pname = "marshmallow";
    name = "${pname}-${version}";
+-  version = "2.13.5";
++  version = "2.13.6";
  
-   src = fetchurl {
-     url = "mirror://pypi/m/markdown2/${name}.zip";
--    sha256 = "264731e7625402227ff6fb01f2d814882da7705432659a18a419c508e8bfccb1";
-+    sha256 = "8bb9a24eb2aa02f1427aabe46483f0f0215ab18c8a345315ae8e2ee3c3a09c03";
+   meta = {
+     homepage = "https://github.com/marshmallow-code/marshmallow";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "048rzdkvnais51xdiy27nail5vxjb4ggw3vd60prn1q11lf16wig";
++    sha256 = "e3e83f11cade65fc78482a7620f01f82080f032b5fb51756e396635ebc711c75";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [ dateutil simplejson ];
