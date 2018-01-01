@@ -1,38 +1,33 @@
-From: "tiramiseb" <tiramiseb@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GSettings schema of installed software not available to gsettings program or dconf-editor
-Date: Mon, 01 Jan 2018 16:29:43 +0000
-Message-ID: <33277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin -> 57.0.3 (release-17.09)
+Date: Mon, 01 Jan 2018 16:30:01 +0000
+Message-ID: <33278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277
-X-GitHub-Login: tiramiseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33278
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-```
-$ gsettings list-schemas | grep -i gedit
-$ 
-```
+Update firefox-bin to avoid update messages. Based on commit d41197c731f84bd84404186cc7e4fcbf947951cd from master.
 
-I have also notices that `/nix/store/k5zrf5gz97938mymfsawgfncyyv1caly-gedit-3.22.1/share` is not in the `XDG_DATA_DIRS` environment variable, it may be the cause of all this.
+###### Things done
 
-I started a discussion about a similar topic on the mailing list, however please note this is not the same. I am now running NixOS unstable. On 17.09, the gsettings schemas were not overriden correctly. Here, the schema for gedit is "not there". The other schema I had problem with (Tilix) is now okay. This issue looks specific to gedit.
-
-### Steps to reproduce
-
-Install gedit. Try the aforementioned command.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.73, NixOS, 18.03.git.0bbf671 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33277
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33278
+base-commit: 0778a70335cd0f655919c32f9c927b3eb37ae9eb
