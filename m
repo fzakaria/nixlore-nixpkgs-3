@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/85] python: credstash: 1.13.3 -> 1.13.4
-Date: Mon, 01 Jan 2018 09:49:27 +0000
-Message-ID: <33269.patch.2036040cf18b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/85] python: csscompressor: 0.9.4 -> 0.9.5
+Date: Mon, 01 Jan 2018 09:49:28 +0000
+Message-ID: <33269.patch.2a6f6aa17429@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/2036040cf18bb4e03f9341577b2ecbc29bc270bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/2a6f6aa174294b7e75dec77b24688a1ac5dfdead
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/credstash/default.nix | 4 ++--
+ pkgs/development/python-modules/csscompressor.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/credstash/default.nix b/pkgs/development/python-modules/credstash/default.nix
-index 9f61018ceabb..810a6a7bd8e3 100644
---- a/pkgs/development/python-modules/credstash/default.nix
-+++ b/pkgs/development/python-modules/credstash/default.nix
-@@ -2,12 +2,12 @@
- 
+diff --git a/pkgs/development/python-modules/csscompressor.nix b/pkgs/development/python-modules/csscompressor.nix
+index a9aad8d40e5f..8d0e7a58e76a 100644
+--- a/pkgs/development/python-modules/csscompressor.nix
++++ b/pkgs/development/python-modules/csscompressor.nix
+@@ -1,12 +1,12 @@
+ { stdenv, buildPythonPackage, fetchPypi }:
  buildPythonPackage rec {
-   pname    = "credstash";
--  version = "1.13.3";
-+  version = "1.13.4";
+   pname = "csscompressor";
+-  version = "0.9.4";
++  version = "0.9.5";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1x2dh4rs5sahb8h2xznhq7srcm2zl9ykc72a8iqpq4dz7l9k7x7i";
-+    sha256 = "676cc03a6143dec260c78aeef09d08a64faf27c411f8a94f6d9338e985879f81";
+-    sha256 = "0e12f125b88379d7b680636d94a3c8fa14bed1de2358f7f9a9e6749e222cff3b";
++    sha256 = "afa22badbcf3120a4f392e4d22f9fff485c044a1feda4a950ecc5eba9dd31a05";
    };
  
-   propagatedBuildInputs = [ cryptography boto3 pyyaml docutils ];
+   doCheck = false; # No tests
