@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] mentorToolchains.armEabi: Updates homepage URL.
-Date: Mon, 01 Jan 2018 04:13:30 +0000
-Message-ID: <33263.patch.9af225781d37@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] speex: Updates homepage URL.
+Date: Mon, 01 Jan 2018 04:13:31 +0000
+Message-ID: <33263.patch.ef8259f6a1df@nixpkgs.nixlore.dev>
 In-Reply-To: <33263@nixpkgs.nixlore.dev>
 References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/9af225781d375236f449a8e42e6eacb26a4bfcbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/ef8259f6a1df7ac868bd4a44608ed73be7e70a15
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This commit automatically fixes the following problem:
 
-> Homepage link
-> "http://www.mentor.com/embedded-software/sourcery-tools/sourcery-codebench/editi
-> ons/lite-edition/" is a permanent redirect to
-> "https://www.mentor.com/embedded-software/sourcery-tools/sourcery-codebench/edit
-> ions/lite-edition/" and should be updated
+> Homepage link "http://www.speex.org/" is a permanent redirect to
+> "https://www.speex.org/" and should be updated
 
 (Commit automatically made using repology-autofixer)
 ---
- pkgs/development/compilers/mentor/default.nix | 2 +-
+ pkgs/development/libraries/speex/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/mentor/default.nix b/pkgs/development/compilers/mentor/default.nix
-index 74905c6ffae4..7cd3c1793661 100644
---- a/pkgs/development/compilers/mentor/default.nix
-+++ b/pkgs/development/compilers/mentor/default.nix
-@@ -46,7 +46,7 @@ let
+diff --git a/pkgs/development/libraries/speex/default.nix b/pkgs/development/libraries/speex/default.nix
+index 602359965f12..173b460a0ab2 100644
+--- a/pkgs/development/libraries/speex/default.nix
++++ b/pkgs/development/libraries/speex/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   ];
  
-       meta = with stdenv.lib; {
-         inherit description;
--        homepage = http://www.mentor.com/embedded-software/sourcery-tools/sourcery-codebench/editions/lite-edition/;
-+        homepage = https://www.mentor.com/embedded-software/sourcery-tools/sourcery-codebench/editions/lite-edition/;
-         license = licenses.gpl3;
-         platforms = platforms.linux;
-         maintainers = [ maintainers.bjornfor ];
+   meta = with stdenv.lib; {
+-    homepage = http://www.speex.org/;
++    homepage = https://www.speex.org/;
+     description = "An Open Source/Free Software patent-free audio compression format designed for speech";
+     license = licenses.bsd3;
+     platforms = platforms.unix;
