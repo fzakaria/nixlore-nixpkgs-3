@@ -1,70 +1,78 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] python.pkgs.splinter: init at 0.7.7
-Date: Mon, 01 Jan 2018 17:05:58 +0000
-Message-ID: <33280.patch.ad2df95a2c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] searx: 0.12.0 -> 0.13.1
+Date: Mon, 01 Jan 2018 17:05:59 +0000
+Message-ID: <33280.patch.7a2454bd4e03@nixpkgs.nixlore.dev>
 In-Reply-To: <33280@nixpkgs.nixlore.dev>
 References: <33280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/ad2df95a2c0f5d73bb72ef1995619172dc0a24af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/7a2454bd4e031d017b3d454656edfaac965434dd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/splinter/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/splinter/default.nix
+ pkgs/servers/web-apps/searx/default.nix | 33 ++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/splinter/default.nix b/pkgs/development/python-modules/splinter/default.nix
-new file mode 100644
-index 000000000000..abd9bd230d40
---- /dev/null
-+++ b/pkgs/development/python-modules/splinter/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, selenium
-+, flask
-+, coverage
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "splinter";
-+  version = "0.7.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "f97119f84d339067169451d56043f37f6b0a504a17a7ac6e48c91c012be72af6";
-+  };
-+
-+  propagatedBuildInputs = [ selenium ];
-+
-+  checkInputs = [ flask coverage ];
-+
-+  # No tests included
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Browser abstraction for web acceptance testing";
-+    homepage = https://github.com/cobrateam/splinter;
-+    license = lib.licenses.bsd3;
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 89f7f61cd239..db4bad252720 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17392,6 +17392,8 @@ in {
-     };
-   });
+diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
+index 1c5f52d4938e..28eeeb112591 100644
+--- a/pkgs/servers/web-apps/searx/default.nix
++++ b/pkgs/servers/web-apps/searx/default.nix
+@@ -1,34 +1,43 @@
+ { lib, pythonPackages, fetchFromGitHub }:
  
-+  splinter = callPackage ../development/python-modules/splinter { };
-+
-   spotipy = callPackage ../development/python-modules/spotipy { };
+-pythonPackages.buildPythonApplication rec {
+-  name = "searx-${version}";
+-  version = "0.12.0";
+-  namePrefix = "";
++with pythonPackages;
  
-   Pweave = buildPythonPackage (rec {
++buildPythonApplication rec {
++  pname = "searx";
++  version = "0.13.1";
++
++  # Can not use PyPI because certain test files are missing.
+   src = fetchFromGitHub {
+     owner = "asciimoo";
+     repo = "searx";
+     rev = "v${version}";
+-    sha256 = "196lk8dpv8fsjgmwlqik6j6rabvfid41fir6lzqy03hv7ydcw1k0";
++    sha256 = "0nizxq9ggf9g8f8pxn2hfm0kn20356v65h4cj9s73n742nkv6ani";
+   };
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace 'certifi==2017.1.23' 'certifi' \
+-      --replace 'lxml==3.7.3' 'lxml' \
+-      --replace 'pyopenssl==16.2.0' 'pyopenssl' \
++      --replace 'certifi==2017.11.5' 'certifi' \
++      --replace 'flask==0.12.2' 'flask==0.12.*' \
++      --replace 'flask-babel==0.11.2' 'flask-babel==0.11.*' \
++      --replace 'lxml==4.1.1' 'lxml==4.1.*' \
++      --replace 'idna==2.5' 'idna' \
+       --replace 'pygments==2.1.3' 'pygments>=2.1,<3.0' \
+-      --replace 'flask==0.12' 'flask==0.12.*' \
+-      --replace 'requests[socks]==2.13.0' 'requests[socks]==2.*' \
+-      --replace 'python-dateutil==2.6.0' 'python-dateutil==2.6.*'
++      --replace 'pyopenssl==17.4.0' 'pyopenssl' \
++      --replace 'python-dateutil==2.6.1' 'python-dateutil==2.6.*'
+   '';
+ 
+-  propagatedBuildInputs = with pythonPackages; [
++  propagatedBuildInputs = [
+     pyyaml lxml grequests flaskbabel flask requests
+     gevent speaklater Babel pytz dateutil pygments
+     pyasn1 pyasn1-modules ndg-httpsclient certifi pysocks
+   ];
+ 
++  checkInputs = [ splinter mock plone-testing robotsuite unittest2 ];
++
++  preCheck = ''
++    rm tests/test_robot.py # A variable that is imported is commented out
++  '';
++
+   meta = with lib; {
+     homepage = https://github.com/asciimoo/searx;
+     description = "A privacy-respecting, hackable metasearch engine";
