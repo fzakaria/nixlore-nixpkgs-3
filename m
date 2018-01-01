@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidsdk fails on unstable
-Date: Sat, 23 Dec 2017 17:02:53 +0000
-Message-ID: <24753.closed.1514048573@nixpkgs.nixlore.dev>
-In-Reply-To: <24753@nixpkgs.nixlore.dev>
-References: <24753@nixpkgs.nixlore.dev>
+Subject: Re: Gparted reports incorrect partition schemes when zfs is present
+Date: Mon, 01 Jan 2018 19:16:22 +0000
+Message-ID: <24912.c354670951@nixpkgs.nixlore.dev>
+In-Reply-To: <24912@nixpkgs.nixlore.dev>
+References: <24912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24753
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24912#issuecomment-354670951
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We have 0.30 now &ndash; do you/someone (still) use such a setup?
