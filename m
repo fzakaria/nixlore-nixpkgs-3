@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/85] python: semver: 2.7.8 -> 2.7.9
-Date: Mon, 01 Jan 2018 09:50:18 +0000
-Message-ID: <33269.patch.4535b8b55914@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/85] python: smart_open: 1.5.3 -> 1.5.6
+Date: Mon, 01 Jan 2018 09:50:19 +0000
+Message-ID: <33269.patch.962e202f9e1d@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/4535b8b559144fbf5d09a84b33bd813d85aa54aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/962e202f9e1d87bc580d0a9a9cf21cebce8b8682
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/semver/default.nix | 4 ++--
+ pkgs/development/python-modules/smart_open/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/semver/default.nix b/pkgs/development/python-modules/semver/default.nix
-index f2f3069fbf9f..9a309d1e3b94 100644
---- a/pkgs/development/python-modules/semver/default.nix
-+++ b/pkgs/development/python-modules/semver/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/smart_open/default.nix b/pkgs/development/python-modules/smart_open/default.nix
+index 436d85102d81..2e2020f61f09 100644
+--- a/pkgs/development/python-modules/smart_open/default.nix
++++ b/pkgs/development/python-modules/smart_open/default.nix
+@@ -12,11 +12,11 @@
  buildPythonPackage rec {
+   pname = "smart_open";
    name = "${pname}-${version}";
-   pname = "semver";
--  version = "2.7.8";
-+  version = "2.7.9";
+-  version = "1.5.3";
++  version = "1.5.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a6212f5c552452e306502ac8476bbca48af62db29c4528fdd91d319d0a44b07b";
-+    sha256 = "1ffb55fb86a076cf7c161e6b5931f7da59f15abe217e0f24cea96cc8eec50f42";
+-    sha256 = "0m5j71f7f36s17v4mwv0bxg4azknvcy82rbjp28b4vifrjd6dm7s";
++    sha256 = "8fd2de1c359bd0074bd6d334a5b9820ae1c5b6ba563970b95052bace4b71baeb";
    };
  
-   # No tests in archive
+   propagatedBuildInputs = [ boto bz2file requests responses moto ];
