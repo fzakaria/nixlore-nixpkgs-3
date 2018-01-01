@@ -1,17 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxterminal: init at 0.3.1
-Date: Mon, 01 Jan 2018 23:07:05 +0000
-Message-ID: <33240.r86071338@nixpkgs.nixlore.dev>
-In-Reply-To: <33240@nixpkgs.nixlore.dev>
-References: <33240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Postgresql security updates
+Date: Mon, 01 Jan 2018 23:17:12 +0000
+Message-ID: <33300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33240#pullrequestreview-86071338
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33300
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Postgresql security updates for all postgresql minor versions. Fixes three CVEs.
 
-Oops sorry that was supposed to be a "request changes" review.
+More information available in the release announcement https://www.postgresql.org/about/news/1801/
+
+Should be backported once merged.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33300
+base-commit: e4beb97b9c9a31fd9eb1b6d4e8b5ecebc7e8bb5d
