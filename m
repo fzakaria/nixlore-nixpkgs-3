@@ -1,70 +1,35 @@
-From: "Ruben Maher" <r@rkm.id.au>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flow: 0.61.0 -> 0.62.0
-Date: Mon, 01 Jan 2018 09:47:46 +0000
-Message-ID: <33268.patch.8d03bcad73ec@nixpkgs.nixlore.dev>
-In-Reply-To: <33268@nixpkgs.nixlore.dev>
-References: <33268@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/85] Python: upgrade package set (17.09)
+Date: Mon, 01 Jan 2018 09:49:13 +0000
+Message-ID: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33268/commits/8d03bcad73eccc2c1798b66a5fd11a460716a362
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 12 +++++++-----
- pkgs/top-level/all-packages.nix                  |  3 ++-
- 2 files changed, 9 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 539a8ef59b75..e1b11397b30f 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -1,16 +1,17 @@
--{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices, findlib, camlp4, sedlex, ocamlbuild, ocaml_lwt }:
-+{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices,
-+  findlib, camlp4, sedlex, ocamlbuild, ocaml_lwt, wtf8, dtoa }:
- 
- with lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.61.0";
-+  version = "0.62.0";
-   name = "flow-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "0742hcg97gw6zsvm5j30rfyj71n71pfag3vcmjdh7yamn8gpn8ga";
-+    sha256 = "03la72wgsh7s063h2l171h74c84haqsinnnk8fwifq3id0gq6xk1";
-   };
- 
-   installPhase = ''
-@@ -18,8 +19,9 @@ stdenv.mkDerivation rec {
-     cp bin/flow $out/bin/
-   '';
- 
--  buildInputs = [ ocaml libelf findlib camlp4 sedlex ocamlbuild ocaml_lwt ]
--    ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
-+  buildInputs = [
-+    ocaml libelf findlib camlp4 sedlex ocamlbuild ocaml_lwt wtf8 dtoa
-+  ] ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
- 
-   meta = with stdenv.lib; {
-     description = "A static type checker for JavaScript";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b31298701e6..2df95aed72ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7404,7 +7404,8 @@ with pkgs;
-   flow = callPackage ../development/tools/analysis/flow {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-     inherit (darwin) cf-private;
--    inherit (ocamlPackages) ocaml findlib camlp4 sedlex ocamlbuild ocaml_lwt;
-+    inherit (ocamlPackages) ocaml findlib camlp4 sedlex ocamlbuild ocaml_lwt
-+      wtf8 dtoa;
-   };
- 
-   framac = callPackage ../development/tools/analysis/frama-c { };
+Automatically generated updates. Note these are only patch releases (assuming semantic versioning).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+Hydra job: https://hydra.nixos.org/jobset/nixpkgs/python-unstable
+Reference Hydra job: https://hydra.nixos.org/eval/1422558
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33269
+base-commit: 0adc0668b370bde0e04d95c18474d115ba7a1251
