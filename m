@@ -1,38 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/85] python: nltk: 3.2.4 -> 3.2.5
-Date: Mon, 01 Jan 2018 09:49:55 +0000
-Message-ID: <33269.patch.5940cd760a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/85] python: numpy: 1.13.1 -> 1.13.3
+Date: Mon, 01 Jan 2018 09:49:56 +0000
+Message-ID: <33269.patch.89abc9126d23@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/5940cd760a0507753d36b8a52133858a4c9d3567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/89abc9126d236365726fd6488eb21be8fb5210e1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nltk.nix | 4 ++--
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nltk.nix b/pkgs/development/python-modules/nltk.nix
-index 302bd89be02c..d30e030a0498 100644
---- a/pkgs/development/python-modules/nltk.nix
-+++ b/pkgs/development/python-modules/nltk.nix
-@@ -1,13 +1,13 @@
- { fetchurl, buildPythonPackage, isPy33, lib, six, pythonAtLeast, pythonOlder }:
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 19d135fc0e1d..5457bb26331f 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
--  version = "3.2.4";
-+  version = "3.2.5";
-   pname = "nltk";
+   pname = "numpy";
+-  version = "1.13.1";
++  version = "1.13.3";
    name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://pypi/n/nltk/nltk-${version}.tar.gz";
--    sha256 = "8682ae52f5de4f2ba7b77bd78222a38575ad01ef29946214b254dfdf93a3a0eb";
-+    sha256 = "2661f9971d983db314bbebd51ba770811a362c6597fd0f303bb1d3beadcb4834";
+     url = "mirror://pypi/n/numpy/numpy-${version}.zip";
+-    sha256 = "c9b0283776085cb2804efff73e9955ca279ba4edafd58d3ead70b61d209c4fbb";
++    sha256 = "36ee86d5adbabc4fa2643a073f93d5504bdfed37a149a3a49f4dde259f35a750";
    };
  
-   propagatedBuildInputs = [ six ];
+   disabled = isPyPy;
