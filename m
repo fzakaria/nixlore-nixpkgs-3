@@ -1,63 +1,36 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdf-tools doesn't build epdfinfo binary
-Date: Mon, 01 Jan 2018 20:52:26 +0000
-Message-ID: <33296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Qt5: 5.9.3 -> 5.10.0
+Date: Mon, 01 Jan 2018 20:55:38 +0000
+Message-ID: <33297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33296
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33297
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+I hope that I tackled all required extra packages in other pull requests. (`nox review` is taking ages)
 
-With my emacs configuration:
+@LnL7 can you try that on Mac?
 
-```
-  ((emacsPackagesNgGen emacs).emacsWithPackages (epkgs: [
-    epkgs.elpaPackages.exwm
-    epkgs.melpaPackages.counsel-projectile
-    epkgs.melpaPackages.general
-    epkgs.melpaPackages.nix-sandbox
-    epkgs.melpaStablePackages.counsel
-    epkgs.melpaStablePackages.emojify
-    epkgs.melpaStablePackages.evil
-    epkgs.melpaStablePackages.evil-escape
-    epkgs.melpaStablePackages.evil-magit
-    epkgs.melpaStablePackages.evil-surround
-    epkgs.melpaStablePackages.eyebrowse
-    epkgs.melpaStablePackages.flycheck-haskell
-    epkgs.melpaStablePackages.haskell-mode
-    epkgs.melpaStablePackages.magit
-    epkgs.melpaStablePackages.markdown-mode
-    epkgs.melpaStablePackages.nix-mode
-    epkgs.melpaStablePackages.nixos-options
-    epkgs.melpaStablePackages.pdf-tools
-    epkgs.melpaStablePackages.projectile
-    epkgs.melpaStablePackages.py-autopep8
-    epkgs.melpaStablePackages.smart-mode-line
-    epkgs.melpaStablePackages.typo
-    epkgs.melpaStablePackages.weechat
-    epkgs.melpaStablePackages.yaml-mode
-    ]))
-```
+@ttuegel
 
-I get an emacs-pdf-tools directory under `/nix/store`, but his doesn't contain the necessary `epdfinfo` binary.
+###### Things done
 
-### Steps to reproduce
-
-See above.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.71, NixOS, 18.03pre123588.ade98dc442e (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre123588.ade98dc442e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33296
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33297
+base-commit: 25b70085204e4324b7dc8e712735291cd6cf81ab
