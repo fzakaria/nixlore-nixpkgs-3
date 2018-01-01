@@ -1,15 +1,31 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A function to compose overlays?
-Date: Mon, 01 Jan 2018 00:58:12 +0000
-Message-ID: <33258.c354631189@nixpkgs.nixlore.dev>
-In-Reply-To: <33258@nixpkgs.nixlore.dev>
-References: <33258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] airspy: enable Darwin building
+Date: Mon, 01 Jan 2018 01:21:05 +0000
+Message-ID: <33259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33258#issuecomment-354631189
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33259
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @edolstra @nbp @peti @copumpkin @ttuegel
+improves #32378 which disabled gnuradio-osmosdr on darwin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33259
+base-commit: a8d515add59ba9730209cc401a69b07d731de9ae
