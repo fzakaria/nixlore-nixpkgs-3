@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/85] python: dyn: 1.6.3 -> 1.6.4
-Date: Mon, 01 Jan 2018 09:49:34 +0000
-Message-ID: <33269.patch.b1bbb9e63bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/85] python: easy-thumbnails: 2.4.1 -> 2.4.2
+Date: Mon, 01 Jan 2018 09:49:35 +0000
+Message-ID: <33269.patch.fb142773f5dd@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/b1bbb9e63bed10b9d92c04b7204a10cf2e965c0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/fb142773f5dd3aabbae1b784fdda72f7cf3432c9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dyn/default.nix | 4 ++--
+ pkgs/development/python-modules/easy-thumbnails/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dyn/default.nix b/pkgs/development/python-modules/dyn/default.nix
-index e4bbe4e071d9..a645bd9cc842 100644
---- a/pkgs/development/python-modules/dyn/default.nix
-+++ b/pkgs/development/python-modules/dyn/default.nix
-@@ -3,12 +3,12 @@
- 
+diff --git a/pkgs/development/python-modules/easy-thumbnails/default.nix b/pkgs/development/python-modules/easy-thumbnails/default.nix
+index 79743f8ac0d6..38e201849c19 100644
+--- a/pkgs/development/python-modules/easy-thumbnails/default.nix
++++ b/pkgs/development/python-modules/easy-thumbnails/default.nix
+@@ -5,7 +5,7 @@
  buildPythonPackage rec {
-   pname = "dyn";
--  version = "1.6.3";
-+  version = "1.6.4";
-   name  = "${pname}-${version}";
+   pname = "easy-thumbnails";
+   name = "${pname}-${version}";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   meta = {
+     description = "Easy thumbnails for Django";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1xq90fliix5nbv934s3wf2pahmx6m2b9y0kqwn192c76qh7xlzib";
-+    sha256 = "f3843938edac38cddf8e0bd2e0e884bb1b7845c265ae3605cd9e27eb98f90956";
+-    sha256 = "0w228b6hx8k4r15v7z62hyg99qp6xp4mdkgqs1ah64fyqxp1riaw";
++    sha256 = "8cad7ea4fb2b800284e842d8a44f685cbc1968535be04c24a4bbf6e6dbc550c4";
    };
  
-   buildInputs = [ glibcLocales ];
+   propagatedBuildInputs = [ django pillow ];
