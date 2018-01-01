@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] mps: Updates homepage URL.
-Date: Mon, 01 Jan 2018 04:12:42 +0000
-Message-ID: <33263.patch.34fd0126f318@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] mrtg: Updates homepage URL.
+Date: Mon, 01 Jan 2018 04:12:43 +0000
+Message-ID: <33263.patch.9fc3cd218812@nixpkgs.nixlore.dev>
 In-Reply-To: <33263@nixpkgs.nixlore.dev>
 References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/34fd0126f318f603505975f4a6c590717f3df9f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/9fc3cd2188120c2e5dc842404b9a0bfadea74c03
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 This commit automatically fixes the following problem:
 
-> Homepage link "http://www.ravenbrook.com/project/mps" is a permanent redirect to
-> "https://www.ravenbrook.com/project/mps" and should be updated
+> Homepage link "http://oss.oetiker.ch/mrtg/" is a permanent redirect to
+> "https://oss.oetiker.ch/mrtg/" and should be updated
 
 (Commit automatically made using repology-autofixer)
 ---
- pkgs/development/libraries/mps/default.nix | 4 ++--
+ pkgs/tools/misc/mrtg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mps/default.nix b/pkgs/development/libraries/mps/default.nix
-index 4e4ddfb63899..5a841f165cab 100644
---- a/pkgs/development/libraries/mps/default.nix
-+++ b/pkgs/development/libraries/mps/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "1.116.0";
+diff --git a/pkgs/tools/misc/mrtg/default.nix b/pkgs/tools/misc/mrtg/default.nix
+index 5a4278888575..7657b072aa89 100644
+--- a/pkgs/tools/misc/mrtg/default.nix
++++ b/pkgs/tools/misc/mrtg/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+   name = "mrtg-${version}";
  
    src = fetchurl {
--    url    = "http://www.ravenbrook.com/project/mps/release/${version}/mps-kit-${version}.tar.gz";
-+    url    = "https://www.ravenbrook.com/project/mps/release/${version}/mps-kit-${version}.tar.gz";
-     sha256 = "1k7vnanpgawnj84x2xs6md57pfib9p7c3acngqzkl3c2aqw8qay0";
+-    url = "http://oss.oetiker.ch/mrtg/pub/${name}.tar.gz";
++    url = "https://oss.oetiker.ch/mrtg/pub/${name}.tar.gz";
+     sha256 = "0r93ipscfp7py0b1dcx65s58q7dlwndqhprf8w4945a0h2p7zyjy";
    };
  
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
  
    meta = {
-     description = "A flexible memory management and garbage collection library";
--    homepage    = "http://www.ravenbrook.com/project/mps";
-+    homepage    = "https://www.ravenbrook.com/project/mps";
-     license     = stdenv.lib.licenses.sleepycat;
-     platforms   = stdenv.lib.platforms.linux;
-     maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
+     description = "The Multi Router Traffic Grapher";
+-    homepage = http://oss.oetiker.ch/mrtg/;
++    homepage = https://oss.oetiker.ch/mrtg/;
+     license = stdenv.lib.licenses.gpl2;
+     maintainers = [ stdenv.lib.maintainers.robberer ];
+     platforms = stdenv.lib.platforms.unix;
