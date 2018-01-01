@@ -1,27 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: add gnome3.gnome-builder
-Date: Mon, 01 Jan 2018 10:14:41 +0000
-Message-ID: <33270.rc159152636@nixpkgs.nixlore.dev>
-In-Reply-To: <33270.rc159152606@nixpkgs.nixlore.dev>
-References: <33270@nixpkgs.nixlore.dev> <33270.rc159152606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flow: 0.61.0 -> 0.62.0
+Date: Mon, 01 Jan 2018 10:15:18 +0000
+Message-ID: <33268.c354646178@nixpkgs.nixlore.dev>
+In-Reply-To: <33268@nixpkgs.nixlore.dev>
+References: <33268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270#discussion_r159152636
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33268#issuecomment-354646178
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/devtools/gnome-builder/default.nix b/pkgs/desktops/gnome-3/devtools/gnome-builder/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +, webkitgtk
-> +, wrapGAppsHook
-> +, ...}:
-> +
-> +let
-> +  version = "3.27.2";
-> +  name = "gnome-builder-${version}";
-> +  pythonPath = with python3Packages; python3Packages.makePythonPath [ libpeas pygobject3 ];
+https://github.com/NixOS/nixpkgs/pull/33268/files#diff-ae150982bc168abdc088644e55da93beR27 oof, that's what I get for copying the description verbatim.
 
-Ok, still in the state where I just got it to (finally) got it to startup. I'll work on that next.
+For the record, I forgot to escape the inner quotes and didn't notice because nix-build evaluated correctly.
