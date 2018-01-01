@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine fails to execute 64bit binaries
-Date: Sat, 30 Dec 2017 14:28:34 +0000
-Message-ID: <28486.c354548988@nixpkgs.nixlore.dev>
-In-Reply-To: <28486@nixpkgs.nixlore.dev>
-References: <28486@nixpkgs.nixlore.dev>
+Subject: Re: emacs: pdf-tools binary server no longer installed
+Date: Mon, 01 Jan 2018 20:49:53 +0000
+Message-ID: <28468.c354675554@nixpkgs.nixlore.dev>
+In-Reply-To: <28468@nixpkgs.nixlore.dev>
+References: <28468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28486#issuecomment-354548988
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-354675554
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in manual testing, 64bit binaries work with the patch
+I'm currently using the nixos-unstable channel and when adding `melpaStablePackages.pdf-tools` to my `emacsWithPackages` list, I get a /nix/store/...emacs-pdf-tools-0.8/ directory _not_ containing an epdfinfo binary. Is this broken currently?
