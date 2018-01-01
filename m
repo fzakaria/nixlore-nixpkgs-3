@@ -1,98 +1,98 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] python.pkgs.networkx: move expression
-Date: Mon, 01 Jan 2018 17:06:05 +0000
-Message-ID: <33280.patch.8cbb718fa397@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] python.pkgs.partd: move expression
+Date: Mon, 01 Jan 2018 17:06:06 +0000
+Message-ID: <33280.patch.8b5c5fb7c555@nixpkgs.nixlore.dev>
 In-Reply-To: <33280@nixpkgs.nixlore.dev>
 References: <33280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/8cbb718fa397054e13469bb6faef33b6586be603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/8b5c5fb7c5559b4f34e2bcf01b3b819615f81ae8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/networkx/default.nix       | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +-------------
- 2 files changed, 35 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/networkx/default.nix
+ .../python-modules/partd/default.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +------------
+ 2 files changed, 36 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/partd/default.nix
 
-diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
+diff --git a/pkgs/development/python-modules/partd/default.nix b/pkgs/development/python-modules/partd/default.nix
 new file mode 100644
-index 000000000000..f6fc4139c858
+index 000000000000..da0ffe07de9c
 --- /dev/null
-+++ b/pkgs/development/python-modules/networkx/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/partd/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, decorator
-+, isPy36
-+, isPyPy
++, pytest
++, locket
++, numpy
++, pandas
++, pyzmq
++, toolz
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "networkx";
-+  version = "1.11";
-+
-+  # Currently broken on PyPy.
-+  # https://github.com/networkx/networkx/pull/1361
-+  disabled = isPyPy;
++  pname = "partd";
++  version = "0.3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1f74s56xb4ggixiq0vxyfxsfk8p20c7a099lpcf60izv1php03hd";
++    sha256 = "066d254d2dh9xcanffgkjgwxpz5v0059b063bij10fvzl2y49hzx";
 +  };
 +
-+  checkInputs = [ nose ];
-+  propagatedBuildInputs = [ decorator ];
++  checkInputs = [ pytest ];
 +
-+  # 17 failures with 3.6 https://github.com/networkx/networkx/issues/2396#issuecomment-304437299
-+  doCheck = !(isPy36);
++  propagatedBuildInputs = [ locket numpy pandas pyzmq toolz ];
++
++  checkPhase = ''
++    rm partd/tests/test_zmq.py # requires network & fails
++    py.test
++  '';
 +
 +  meta = {
-+    homepage = "https://networkx.github.io/";
-+    description = "Library for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks";
-+    license = lib.licenses.bsd3;
++    description = "Appendable key-value storage";
++    license = with lib.licenses; [ bsd3 ];
++    homepage = https://github.com/dask/partd/;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d48551b2581c..13189b0df907 100644
+index 13189b0df907..446b2b7f4f0c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20941,31 +20941,7 @@ EOF
-     };
-   };
+@@ -12656,30 +12656,7 @@ in {
  
--  networkx = buildPythonPackage rec {
--    version = "1.11";
--    name = "networkx-${version}";
--
--    # Currently broken on PyPy.
--    # https://github.com/networkx/networkx/pull/1361
--    disabled = isPyPy;
+   parso = callPackage ../development/python-modules/parso { };
+ 
+-  partd = buildPythonPackage rec {
+-    name = "partd-${version}";
+-    version = "0.3.7";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/networkx/${name}.tar.gz";
--      sha256 = "1f74s56xb4ggixiq0vxyfxsfk8p20c7a099lpcf60izv1php03hd";
+-      url = "mirror://pypi/p/partd/${name}.tar.gz";
+-      sha256 = "066d254d2dh9xcanffgkjgwxpz5v0059b063bij10fvzl2y49hzx";
 -    };
 -
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [ decorator ];
+-    buildInputs = with self; [ pytest ];
 -
--    # 17 failures with 3.6 https://github.com/networkx/networkx/issues/2396#issuecomment-304437299
--    doCheck = !(isPy36);
+-    propagatedBuildInputs = with self; [ locket numpy pandas pyzmq toolz ];
+-
+-    checkPhase = ''
+-      rm partd/tests/test_zmq.py # requires network & fails
+-      py.test
+-    '';
 -
 -    meta = {
--      homepage = "https://networkx.github.io/";
--      description = "Library for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks";
--      license = licenses.bsd3;
+-      description = "Appendable key-value storage";
+-      license = with licenses; [ bsd3 ];
+-      homepage = https://github.com/dask/partd/;
 -    };
 -  };
-+  networkx = callPackage ../development/python-modules/networkx { };
++  partd = callPackage ../development/python-modules/partd { };
  
-   ofxclient = callPackage ../development/python-modules/ofxclient {};
- 
+   patch = buildPythonPackage rec {
+     name = "${pname}-${version}";
