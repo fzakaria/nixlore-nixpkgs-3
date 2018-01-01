@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/85] python: pyjwkest: 1.3.2 -> 1.3.6
-Date: Mon, 01 Jan 2018 09:50:08 +0000
-Message-ID: <33269.patch.e061746aaa4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/85] python: pylint: 1.7.2 -> 1.7.5
+Date: Mon, 01 Jan 2018 09:50:09 +0000
+Message-ID: <33269.patch.c66f36aad1dc@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/e061746aaa4d7af86372dcdd816dc49d5faf51b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/c66f36aad1dc6d8301e4cbbbea0329ba263c4aad
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyjwkest/default.nix | 4 ++--
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjwkest/default.nix b/pkgs/development/python-modules/pyjwkest/default.nix
-index 03cea021be8c..105f479c3532 100644
---- a/pkgs/development/python-modules/pyjwkest/default.nix
-+++ b/pkgs/development/python-modules/pyjwkest/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 8c0fd1b7a8fe..aebcdc926965 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -4,11 +4,11 @@
  buildPythonPackage rec {
-   pname = "pyjwkest";
    name = "${pname}-${version}";
--  version = "1.3.2";
-+  version = "1.3.6";
- 
-   meta = {
-     description = "Implementation of JWT, JWS, JWE and JWK";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   pname = "pylint";
+-  version = "1.7.2";
++  version = "1.7.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "11rrswsmma3wzi2qnmq929323yc6i9fkjsv8zr7b3vajd72yr49d";
-+    sha256 = "60e1369db5fe67014450877f9933ff587be404a2be9eebccc0cadd4ec6236f78";
+-    sha256 = "ea6afb93a9ed810cf52ff3838eb3a15e2bf6a81b80de0eaede1ce442caa5ca69";
++    sha256 = "dd20d6f17e7ea9d3a3a35c5d56ba2c50fdfdb7192096a1095f1791d072bc59a1";
    };
  
-   buildInputs = [ pytest ];
+   buildInputs = [ pytest pytestrunner mccabe configparser backports_functools_lru_cache ];
