@@ -1,44 +1,75 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP: add gnome3.gnome-builder
-Date: Mon, 01 Jan 2018 10:03:04 +0000
-Message-ID: <33270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] template-glib: init at 3.28.0
+Date: Mon, 01 Jan 2018 10:03:05 +0000
+Message-ID: <33270.patch.a03bce13391b@nixpkgs.nixlore.dev>
+In-Reply-To: <33270@nixpkgs.nixlore.dev>
+References: <33270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270/commits/a03bce13391bc7db0bb3992e431ce71c27e1af57
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was tempted to build a GTK application using gnome-builder. This is my current WIP on getting it to run on NixOS.
-
-Current remaining issues:
-
-- [x] Add `meta` attribute to the new packages
-- [x] icons in gnome-builder do not show up
-- [ ] python modules throw many errors e.g.:
-  - `TypeError: must be an interface`
-  - `NotImplementedError: <GType void (4)>`
-- [ ] Templates for new projects do not render (probably related to the previous issues)
-- [x] `typelib` seems to have constructed an invalid path to a shared library during build:
-  `WARNING: Failed to load shared library '/nix/store/x30dzq82zv0w4nxg42bd7q60zlmi6jk0-gnome-builder-3.27.2/lib/libide-1.0.so' referenced by the typelib: /nix/store/x30dzq82zv0w4nxg42bd7q60zlmi6jk0-gnome-builder-3.27.2/lib/libide-1.0.so: cannot open shared object file: No such file or directory`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/template-glib/default.nix       | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/libraries/template-glib/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33270
-base-commit: 67e2de195a4aa0a50ffb1e1ba0b4fb531dca67dc
+diff --git a/pkgs/development/libraries/template-glib/default.nix b/pkgs/development/libraries/template-glib/default.nix
+new file mode 100644
+index 000000000000..6ce02d588a97
+--- /dev/null
++++ b/pkgs/development/libraries/template-glib/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl, meson, ninja, pkgconfig, glib, gobjectIntrospection, flex, bison, vala, gettext, gnome3, gtk-doc, docbook_xsl, docbook_xml_dtd_43 }:
++let
++  version = "3.28.0";
++  pname = "template-glib";
++in
++stdenv.mkDerivation {
++  name = "${pname}-${version}";
++
++  outputs = [ "out" "dev" "devdoc" ];
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "18bic41f9cx8h6n5bz80z4ridb8c1h1yscicln8zsn23zmp44x3c";
++  };
++
++  buildInputs = [ meson ninja pkgconfig gettext flex bison vala glib gtk-doc docbook_xsl docbook_xml_dtd_43 ];
++  nativeBuildInputs = [ glib gobjectIntrospection ];
++
++  mesonFlags = [
++    "-Denable_gtk_doc=true"
++  ];
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with stdenv.lib; {
++    description = "A library for template expansion which supports calling into GObject Introspection from templates";
++    homepage = https://gitlab.gnome.org/GNOME/template-glib;
++    license = licenses.lgpl21Plus;
++    maintainers = gnome3.maintainers;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 644f5d821e68..b715810af2d5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14965,6 +14965,8 @@ with pkgs;
+ 
+   theano = callPackage ../data/fonts/theano { };
+ 
++  template-glib = callPackage ../development/libraries/template-glib { };
++
+   tempora_lgc = callPackage ../data/fonts/tempora-lgc { };
+ 
+   terminus_font = callPackage ../data/fonts/terminus-font { };
