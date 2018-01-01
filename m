@@ -1,28 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phantomjs2: Fixes build with Qt5.10
-Date: Mon, 01 Jan 2018 20:30:49 +0000
-Message-ID: <33290.r86068849@nixpkgs.nixlore.dev>
-In-Reply-To: <33290@nixpkgs.nixlore.dev>
-References: <33290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update libwebsockets from 2.3.0 to 2.4.1
+Date: Mon, 01 Jan 2018 20:47:44 +0000
+Message-ID: <33295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33290#pullrequestreview-86068849
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33295
+X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+###### Motivation for this change
 
-```
-flex --noline --nounistd --outfile=generated/Tokenizer_lex.cpp src/compiler/preprocessor/Tokenizer.l
-bison --no-lines --skeleton=yacc.c --defines=generated/glslang_tab.h --output=generated/glslang_tab.cpp src/compiler/glslang.y
-make[2]: *** [Makefile.ANGLE.DerivedSources:417: generated/glslang_tab.h] Illegal instruction: 4
-make[2]: Leaving directory '/private/tmp/nix-build-qtwebkit-5.9.1.drv-0/qtwebkit-opensource-src-5.9.1/Source/ThirdParty/ANGLE'
-make[1]: *** [Makefile.ANGLE:42: sub-DerivedSources-pri-make_first-ordered] Error 2
-make[1]: Leaving directory '/private/tmp/nix-build-qtwebkit-5.9.1.drv-0/qtwebkit-opensource-src-5.9.1/Source/ThirdParty/ANGLE'
-make: *** [Makefile:139: sub-Source-ThirdParty-ANGLE-ANGLE-pro-make_first-ordered] Error 2
-builder for ‘/nix/store/i7vvxx276ia8mf5iibkhznh660rr8f07-qtwebkit-5.9.1.drv’ failed with exit code 2
-cannot build derivation ‘/nix/store/9k3zj6388p7qs4m37hdgdbjlx7hlr9a2-phantomjs-2.1.1.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/9k3zj6388p7qs4m37hdgdbjlx7hlr9a2-phantomjs-2.1.1.drv’ failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33295
+base-commit: 3d692437c4a8bdab86d8640d12aad437b007b84c
