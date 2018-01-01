@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/85] python: pyopencl: 2017.2 -> 2017.2.2
-Date: Mon, 01 Jan 2018 09:50:10 +0000
-Message-ID: <33269.patch.232f6b8de395@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/85] python: pyrtlsdr: 0.2.5 -> 0.2.7
+Date: Mon, 01 Jan 2018 09:50:11 +0000
+Message-ID: <33269.patch.7444a086f616@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/232f6b8de39503ab03ce1ee27f2291890335b82d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/7444a086f6163d164c2779becca10666cdd8ec4c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopencl/default.nix | 4 ++--
+ pkgs/development/python-modules/pyrtlsdr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index 9d5661f4d589..133c5e85780d 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pyrtlsdr/default.nix b/pkgs/development/python-modules/pyrtlsdr/default.nix
+index 274e5b61c14f..0d50686f8924 100644
+--- a/pkgs/development/python-modules/pyrtlsdr/default.nix
++++ b/pkgs/development/python-modules/pyrtlsdr/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "pyopencl";
--  version = "2017.2";
-+  version = "2017.2.2";
+   pname = "pyrtlsdr";
+-  version = "0.2.5";
++  version = "0.2.7";
    name = "${pname}-${version}";
- 
-   buildInputs = [ pytest opencl-headers ocl-icd ];
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "039b689a58eb98e27a577ac086210deae959f40d657487f3199d2d217c270ff9";
-+    sha256 = "d2f7b04d2e819c6e90d6366b7712a7452a39fba218e51b11b02c85ab07fd2983";
+-    sha256 = "dd041143b68628c713c2227c78c40b0b4a0cb5d08df116f7bdc5f83c529be0e4";
++    sha256 = "7942fe2e7821d09206002ea7e820e694094b3f964885123eb6eee1167f39b8da";
    };
  
-   # gcc: error: pygpu_language_opencl.cpp: No such file or directory
+   buildInputs = [ pypandoc pandoc ];
