@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/85] python: phonenumbers: 8.8.2 -> 8.8.8
-Date: Mon, 01 Jan 2018 09:50:00 +0000
-Message-ID: <33269.patch.fa78cabd3c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/85] python: piexif: 1.0.12 -> 1.0.13
+Date: Mon, 01 Jan 2018 09:50:01 +0000
+Message-ID: <33269.patch.7dfc4ff91043@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/fa78cabd3c8b70914f02dd599d28931ecf1af629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/7dfc4ff91043a957d3a11dc2ca652a4e768864d9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
+ pkgs/development/python-modules/piexif/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 5f54fb12ec23..69808a7bff3b 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -2,12 +2,12 @@
- 
+diff --git a/pkgs/development/python-modules/piexif/default.nix b/pkgs/development/python-modules/piexif/default.nix
+index 2c921959852a..c4aa8dcf16c9 100644
+--- a/pkgs/development/python-modules/piexif/default.nix
++++ b/pkgs/development/python-modules/piexif/default.nix
+@@ -3,7 +3,7 @@
  buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.8.2";
-+  version = "8.8.8";
    name = "${pname}-${version}";
+   pname = "piexif";
+-  version = "1.0.12";
++  version = "1.0.13";
  
+   # pillow needed for unit tests
+   buildInputs = [ pillow ];
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0xwis5hvp2wmnzqxax8896vhyb3q2fs9l9ilvyr44jdh3342dxpx";
-+    sha256 = "ff2f492e49c212bb7185954efe09e68583a67daec586c02c49bc728c343d4eb0";
+     extension = "zip";
+-    sha256 = "15dvdr7b5xxsbsq5k6kq8h0xnzrkqzc08dzlih48a21x27i02bii";
++    sha256 = "1d3dde03bd6298393645bc11d585b67a6ea98fd7e9e1aded6d5d6ec3e4cfbdda";
    };
  
-   meta = {
+   meta = with stdenv.lib; {
