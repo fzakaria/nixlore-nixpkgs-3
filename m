@@ -1,67 +1,70 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] python.pkgs.plone-testing: init at 5.1.1
-Date: Mon, 01 Jan 2018 17:05:57 +0000
-Message-ID: <33280.patch.32020d06a3cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] python.pkgs.splinter: init at 0.7.7
+Date: Mon, 01 Jan 2018 17:05:58 +0000
+Message-ID: <33280.patch.ad2df95a2c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <33280@nixpkgs.nixlore.dev>
 References: <33280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/32020d06a3cb87512969f48864256013bbad5592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/ad2df95a2c0f5d73bb72ef1995619172dc0a24af
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plone-testing/default.nix  | 27 +++++++++++++++++++
+ .../python-modules/splinter/default.nix       | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/plone-testing/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/splinter/default.nix
 
-diff --git a/pkgs/development/python-modules/plone-testing/default.nix b/pkgs/development/python-modules/plone-testing/default.nix
+diff --git a/pkgs/development/python-modules/splinter/default.nix b/pkgs/development/python-modules/splinter/default.nix
 new file mode 100644
-index 000000000000..910fc034e365
+index 000000000000..abd9bd230d40
 --- /dev/null
-+++ b/pkgs/development/python-modules/plone-testing/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/splinter/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, zope_testing
-+, setuptools
++, selenium
++, flask
++, coverage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "plone.testing";
-+  version = "5.1.1";
++  pname = "splinter";
++  version = "0.7.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2ca558a910b93355b760535b233518be3a06c58e46160487bf802b6f7cb1e511";
++    sha256 = "f97119f84d339067169451d56043f37f6b0a504a17a7ac6e48c91c012be72af6";
 +  };
 +
-+  propagatedBuildInputs = [ setuptools zope_testing ];
++  propagatedBuildInputs = [ selenium ];
 +
-+  # Huge amount of testing dependencies (including Zope2)
++  checkInputs = [ flask coverage ];
++
++  # No tests included
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Testing infrastructure for Zope and Plone projects";
-+    homepage = https://github.com/plone/plone.testing;
++    description = "Browser abstraction for web acceptance testing";
++    homepage = https://github.com/cobrateam/splinter;
 +    license = lib.licenses.bsd3;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 53367981a249..89f7f61cd239 100644
+index 89f7f61cd239..db4bad252720 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12073,6 +12073,8 @@ in {
+@@ -17392,6 +17392,8 @@ in {
      };
-   };
+   });
  
-+  plone-testing = callPackage ../development/python-modules/plone-testing { };
++  splinter = callPackage ../development/python-modules/splinter { };
 +
-   ply = buildPythonPackage (rec {
-     name = "ply-3.8";
+   spotipy = callPackage ../development/python-modules/spotipy { };
  
+   Pweave = buildPythonPackage (rec {
