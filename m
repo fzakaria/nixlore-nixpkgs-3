@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/85] python: pyspread: 1.1 -> 1.1.1
-Date: Mon, 01 Jan 2018 09:50:12 +0000
-Message-ID: <33269.patch.4af6144548b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/85] python: pytest: 3.2.1 -> 3.2.5
+Date: Mon, 01 Jan 2018 09:50:13 +0000
+Message-ID: <33269.patch.d9d91195045f@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/4af6144548b5a50c537e3d4bf39b67be17387960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/d9d91195045f91a9a848f03ff1c4a10055f6cc34
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyspread/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspread/default.nix b/pkgs/development/python-modules/pyspread/default.nix
-index 2f275005c199..7fbda048ca33 100644
---- a/pkgs/development/python-modules/pyspread/default.nix
-+++ b/pkgs/development/python-modules/pyspread/default.nix
-@@ -19,11 +19,11 @@
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 32ad71de7044..bb2e19c5233d 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -2,7 +2,7 @@
+ , setuptools_scm
+ }:
  buildPythonPackage rec {
+-  version = "3.2.1";
++  version = "3.2.5";
+   pname = "pytest";
    name = "${pname}-${version}";
-   pname = "pyspread";
--  version = "1.1";
-+  version = "1.1.1";
+ 
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0m1a4zvzrfrnc42j8mrbm7747w03nzyl9z02wjagccmlhi6nd9hx";
-+    sha256 = "b90edb92c7fce3b8332cdddd3dd1c72ba14440ab39a10ca89c9888ad973a8862";
+-    sha256 = "4c2159d2be2b4e13fa293e7a72bdf2f06848a017150d5c6d35112ce51cfd74ce";
++    sha256 = "6d5bd4f7113b444c55a3bbb5c738a3dd80d43563d063fc42dcb0aaefbdd78b81";
    };
  
-   propagatedBuildInputs = [ numpy wxPython matplotlib pycairo python-gnupg xlrd xlwt jedi pyenchant basemap pygtk ];
+   buildInputs = [ hypothesis setuptools_scm ];
