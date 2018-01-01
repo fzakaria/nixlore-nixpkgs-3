@@ -1,32 +1,45 @@
-From: "f--t" <f--t@users.noreply.github.com>
+From: "ft" <ft@zeus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] supercollider: added alsaLib as dependency, req. for MIDI on Linux
-Date: Mon, 01 Jan 2018 03:49:08 +0000
-Message-ID: <33262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] supercollider: added alsaLib as dependency, req. for MIDI on Linux
+Date: Mon, 01 Jan 2018 03:49:09 +0000
+Message-ID: <33262.patch.9de04fb800f3@nixpkgs.nixlore.dev>
+In-Reply-To: <33262@nixpkgs.nixlore.dev>
+References: <33262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33262/commits/9de04fb800f3a678f3711cfbe63310a4d06a737c
 X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently ```MIDIClient.init``` command in SC fails mysteriously on Linux. SC requires alsa at compile time to enable MIDI. This commit fixes that issue.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/supercollider/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33262
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index 642fd928f41d..e294888ead73 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -1,6 +1,8 @@
+ { stdenv, fetchurl, cmake, pkgconfig
+ , libjack2, libsndfile, fftw, curl, gcc
+ , libXt, qtbase, qttools, qtwebkit, readline
++, withAlsa ? !stdenv.isDarwin, alsaLib             # ALSA is required for MIDI to work in SC
++, withAvahi ? false, avahi                         # Avahai is optional dependency
+ , useSCEL ? false, emacs
+ }:
+ 
+@@ -24,10 +26,12 @@ stdenv.mkDerivation rec {
+     -DSC_EL=${if useSCEL then "ON" else "OFF"}
+   '';
+ 
+-  nativeBuildInputs = [ cmake pkgconfig qttools ];
++  nativeBuildInputs = [cmake pkgconfig qttools ]
++    ++ optional withAlsa alsaLib;
+ 
+   buildInputs = [
+     gcc libjack2 libsndfile fftw curl libXt qtbase qtwebkit readline ]
++      ++ optional withAvahi avahi
+       ++ optional useSCEL emacs;
+ 
+   meta = {
