@@ -1,30 +1,20 @@
-From: "Tristan Helmich" <fadenb@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lldpd module: create a lldpd user as system user
-Date: Mon, 01 Jan 2018 13:28:25 +0000
-Message-ID: <33273.patch.3b7434966136@nixpkgs.nixlore.dev>
-In-Reply-To: <33273@nixpkgs.nixlore.dev>
-References: <33273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Update a bunch (148+) of homepages (permanent redirect problems as found by repology)
+Date: Mon, 01 Jan 2018 13:30:03 +0000
+Message-ID: <33263.c354653474@nixpkgs.nixlore.dev>
+In-Reply-To: <33263@nixpkgs.nixlore.dev>
+References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33273/commits/3b74349661360dc77a0c2fa70f9db722b74be022
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263#issuecomment-354653474
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/lldpd.nix | 1 +
- 1 file changed, 1 insertion(+)
+It is a hard choice, with regards to the contributing guidelines, whether to make a huge commit, or one commit per URL. It can be argued both ways!
 
-diff --git a/nixos/modules/services/networking/lldpd.nix b/nixos/modules/services/networking/lldpd.nix
-index ba4e1b1542fe..db1534edfd7c 100644
---- a/nixos/modules/services/networking/lldpd.nix
-+++ b/nixos/modules/services/networking/lldpd.nix
-@@ -24,6 +24,7 @@ in
-       description = "lldpd user";
-       group = "_lldpd";
-       home = "/var/run/lldpd";
-+      isSystemUser = true;
-     };
-     users.extraGroups._lldpd = {};
- 
+ * One commit per change, using the appropriate commit naming rules. This "pollutes" the global history, but makes each change an easy to understand, logical change, with regards to the history of that file.
+ * One big commit, has a more generic commit message, but does not "pollute" the global history. This does make the change way bigger, making a file's local history weirder to understand when glancing at it. One big commit makes it inconvenient to explain each change with the *exact* problems fixed.
+
+For this particular problem fixer, the permanent redirects, it is expected that the next time the script is used, a really low number of changes will need to be done, making many commits much more palatable.
