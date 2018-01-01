@@ -1,17 +1,37 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
-Date: Mon, 01 Jan 2018 22:27:06 +0000
-Message-ID: <33132.c354681513@nixpkgs.nixlore.dev>
-In-Reply-To: <33132@nixpkgs.nixlore.dev>
-References: <33132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qt5: 5.9.3 -> 5.10.0
+Date: Mon, 01 Jan 2018 22:29:25 +0000
+Message-ID: <33297.r86070678@nixpkgs.nixlore.dev>
+In-Reply-To: <33297@nixpkgs.nixlore.dev>
+References: <33297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#issuecomment-354681513
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33297#pullrequestreview-86070678
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not publishing this earlier as I totally forgot about it but here's my hackish attempt - I've packaged the dependencies as well (if it makes sense to add them) https://github.com/sorki/nixpkgs/commit/2508164a9fa4cda912f8260a916a355d27811e20
-
-Regarding plugins I really like what you did. To make the built-in plugin-manager working too you need to pass `VERSION` to make, see https://github.com/sorki/nixpkgs/commit/5264512c61a75cbdfec4b0910a864076de545fe4#diff-0a96701bbd982f577aab66458a659b5eR59
+Failure for system: x86_64-darwin
+```
+/nix/store/cmgjkmgri309v29jxfdfzwzk8i79514y-apple-framework-Foundation/Library/Frameworks/Foundation.framework/Headers/NSPortCoder.h:18:1: warning: method has no return type specified; defaults to 'id' [-Wmissing-method-return-type]
++ portCoderWithReceivePort:(NSPort *)rcvPort sendPort:(NSPort *)sndPort components:(NSArray *)comps NS_DEPRECATED(10_0, 10_7, 2_0, NA);
+^
+  (id)
+qcorewlanengine.mm:290:5: error: type arguments cannot be applied to non-parameterized class 'NSArray'
+    NSArray<NSString *> *wifiInterfaces = [CWWiFiClient interfaceNames];
+    ^      ~~~~~~~~~~~~
+qcorewlanengine.mm:605:5: error: type arguments cannot be applied to non-parameterized class 'NSArray'
+    NSArray<NSString *> *wifiInterfaces = [CWWiFiClient interfaceNames];
+    ^      ~~~~~~~~~~~~
+4 warnings and 2 errors generated.
+make[4]: *** [Makefile:2068: .obj/qcorewlanengine.o] Error 1
+make[4]: Leaving directory '/private/tmp/nix-build-qtbase-5.10.0.drv-0/qtbase-everywhere-src-5.10.0/src/plugins/bearer/corewlan'
+make[3]: *** [Makefile:46: sub-corewlan-make_first] Error 2
+make[3]: Leaving directory '/private/tmp/nix-build-qtbase-5.10.0.drv-0/qtbase-everywhere-src-5.10.0/src/plugins/bearer'
+make[2]: *** [Makefile:78: sub-bearer-make_first] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-qtbase-5.10.0.drv-0/qtbase-everywhere-src-5.10.0/src/plugins'
+make[1]: *** [Makefile:722: sub-plugins-make_first] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-qtbase-5.10.0.drv-0/qtbase-everywhere-src-5.10.0/src'
+make: *** [Makefile:49: sub-src-make_first] Error 2
+```
