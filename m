@@ -1,10 +1,12 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: Add module parameter extraConfigFiles
-Date: Mon, 01 Jan 2018 15:46:29 +0000
-Message-ID: <33276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: Add module parameter extraConfigFiles
+Date: Mon, 01 Jan 2018 15:46:30 +0000
+Message-ID: <33276.patch.96ebc4119b8f@nixpkgs.nixlore.dev>
+In-Reply-To: <33276@nixpkgs.nixlore.dev>
+References: <33276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33276/commits/96ebc4119b8f0db9a711640478ebc49fc0e543c0
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,21 +15,43 @@ Content-Transfer-Encoding: 8bit
 This allows to configure additional configuration files for Synapse. This way
 secrets can be kept in a secure place on the file system without a need to go
 through the Nix store.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/matrix-synapse.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33276
-base-commit: 066ec6a149550b2076b6e6245f371d2c9974ffc6
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index 11463cf4500a..80979547d339 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -578,6 +578,18 @@ in {
+           Extra config options for matrix-synapse.
+         '';
+       };
++      extraConfigFiles = mkOption {
++        type = types.listOf types.path;
++        default = [];
++        description = ''
++          Extra config files to include.
++
++          The configuration files will be included based on the command line
++          argument --config-path. This allows to configure secrets without
++          having to go through the Nix store, e.g. based on deployment keys if
++          NixOPS is in use.
++        '';
++      };
+       logConfig = mkOption {
+         type = types.lines;
+         default = readFile ./matrix-synapse-log_config.yaml;
+@@ -627,7 +639,11 @@ in {
+         Group = "matrix-synapse";
+         WorkingDirectory = cfg.dataDir;
+         PermissionsStartOnly = true;
+-        ExecStart = "${cfg.package}/bin/homeserver --config-path ${configFile} --keys-directory ${cfg.dataDir}";
++        ExecStart = ''
++          ${cfg.package}/bin/homeserver \
++            ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
++            --keys-directory ${cfg.dataDir}
++        '';
+         Restart = "on-failure";
+       };
+     };
