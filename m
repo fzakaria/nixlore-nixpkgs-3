@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] ocaml-top: Updates homepage URL.
-Date: Mon, 01 Jan 2018 04:13:03 +0000
-Message-ID: <33263.patch.3af2f47a13d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] octoprint: Updates homepage URL.
+Date: Mon, 01 Jan 2018 04:13:04 +0000
+Message-ID: <33263.patch.92e0829903bc@nixpkgs.nixlore.dev>
 In-Reply-To: <33263@nixpkgs.nixlore.dev>
 References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/3af2f47a13d7fa5525a537dc30d677347c8a1301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/92e0829903bcb953cefed414703bc83fe9372525
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This commit automatically fixes the following problem:
 
-> Homepage link "http://www.typerex.org/ocaml-top.html" is a permanent redirect to
-> "https://www.typerex.org/ocaml-top.html" and should be updated
+> Homepage link "http://octoprint.org/" is a permanent redirect to
+> "https://octoprint.org/" and should be updated
 
 (Commit automatically made using repology-autofixer)
 ---
- pkgs/development/tools/ocaml/ocaml-top/default.nix | 2 +-
+ pkgs/applications/misc/octoprint/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-index e9331d078cf3..3cf70d66ddbd 100644
---- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
-+++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
-   inherit (jbuilder) installPhase;
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index a6d40c75c1c0..972fbfb7b072 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -101,7 +101,7 @@ in pythonPackages.buildPythonApplication rec {
+   checkPhase = "nosetests";
  
-   meta = {
--    homepage = http://www.typerex.org/ocaml-top.html;
-+    homepage = https://www.typerex.org/ocaml-top.html;
-     license = stdenv.lib.licenses.gpl3;
-     description = "A simple cross-platform OCaml code editor built for top-level evaluation";
-     platforms = ocamlPackages.ocaml.meta.platforms or [];
+   meta = with stdenv.lib; {
+-    homepage = http://octoprint.org/;
++    homepage = https://octoprint.org/;
+     description = "The snappy web interface for your 3D printer";
+     license = licenses.agpl3;
+     maintainers = with maintainers; [ abbradar ];
