@@ -1,40 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/85] python: natsort: 5.1.0 -> 5.1.1
-Date: Mon, 01 Jan 2018 09:49:53 +0000
-Message-ID: <33269.patch.28ddaed645e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/85] python: Nikola: 7.8.10 -> 7.8.11
+Date: Mon, 01 Jan 2018 09:49:54 +0000
+Message-ID: <33269.patch.cc207fa48a59@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/28ddaed645e65fc42ad0ecfbadd371216d21be08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/cc207fa48a59991d807935f9369121811a9f3ec9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/natsort/default.nix | 4 ++--
+ pkgs/development/python-modules/Nikola/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
-index 7041768c2097..4fc1f7255c60 100644
---- a/pkgs/development/python-modules/natsort/default.nix
-+++ b/pkgs/development/python-modules/natsort/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
+index f281a02d49b6..8f8d91c64d2f 100644
+--- a/pkgs/development/python-modules/Nikola/default.nix
++++ b/pkgs/development/python-modules/Nikola/default.nix
+@@ -30,7 +30,7 @@
  buildPythonPackage rec {
    name = "${pname}-${version}";
-   pname = "natsort";
--  version = "5.1.0";
-+  version = "5.1.1";
+   pname = "Nikola";
+-  version = "7.8.10";
++  version = "7.8.11";
  
-   buildInputs = [
-     hypothesis
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   # Nix contains only Python 3 supported version of doit, which is a dependency
+   # of Nikola. Python 2 support would require older doit 0.29.0 (which on the
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5db0fd17c9f8ef3d54962a6e46159ce4807c630f0931169cd15ce54f2ac395b9";
-+    sha256 = "9ffbfb74bf3fc3905be1b9b052ed865675651e38fcd972ed1ed5c64a02f93cbd";
+-    sha256 = "e242c3d0dd175d95a0baf5268b108081ba160b83ceafec8c9bc2ec0a24a56537";
++    sha256 = "10d95b3af84e61496ef729665eafa2235fd0fd4cc6c57644dd0f2c19a968dd0f";
    };
  
-   # do not run checks on nix_run_setup.py
+   meta = {
