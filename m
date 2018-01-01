@@ -1,36 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/85] python: ECPy: 0.8.1 -> 0.8.2
-Date: Mon, 01 Jan 2018 09:49:36 +0000
-Message-ID: <33269.patch.dcab736a41ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/85] python: edward: 1.3.3 -> 1.3.4
+Date: Mon, 01 Jan 2018 09:49:37 +0000
+Message-ID: <33269.patch.7d9c7eeb6031@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/dcab736a41ea64f5e016b85daf723b6834abdb71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/7d9c7eeb60311d53e4e4d5067f031fcdf32813f3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ecpy/default.nix | 4 ++--
+ pkgs/development/python-modules/edward/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ecpy/default.nix b/pkgs/development/python-modules/ecpy/default.nix
-index 6fd445a89f5a..25ca8dabf2bf 100644
---- a/pkgs/development/python-modules/ecpy/default.nix
-+++ b/pkgs/development/python-modules/ecpy/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/edward/default.nix b/pkgs/development/python-modules/edward/default.nix
+index 93ac292282a6..d29174209a9d 100644
+--- a/pkgs/development/python-modules/edward/default.nix
++++ b/pkgs/development/python-modules/edward/default.nix
+@@ -3,14 +3,14 @@
+ 
  buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "ECPy";
--  version = "0.8.1";
-+  version = "0.8.2";
+   pname = "edward";
+-  version = "1.3.3";
++  version = "1.3.4";
+   name  = "${pname}-${version}";
+ 
+   disabled = !(isPy27 || pythonAtLeast "3.4");
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0ab60sx4bbsmccwmdvz1023r0cbzi4phar4ipzn5npdj5gw1ny4l";
-+    sha256 = "0509a90714448ef47ef727cb7aee3415995c883c945e972521b5838fa4c50e24";
+-    sha256 = "104d58321c5040235b3039ae3215c3c7881073e6aa88bb0b8ca1141ca87c4891";
++    sha256 = "10d6d7886235f4b9fa4ba401daef87c27937a04d2763f507643d730e51de37b6";
    };
  
-   buildInputs = [ hidapi pycrypto pillow protobuf future ];
+   # disabled for now due to Tensorflow trying to create files in $HOME:
