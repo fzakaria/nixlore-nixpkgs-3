@@ -1,50 +1,54 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] template-glib: init at 3.28.0
-Date: Mon, 01 Jan 2018 10:03:05 +0000
-Message-ID: <33270.patch.a03bce13391b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jsonrpc-glib: init at 3.28.1
+Date: Mon, 01 Jan 2018 10:03:06 +0000
+Message-ID: <33270.patch.0ec600928e55@nixpkgs.nixlore.dev>
 In-Reply-To: <33270@nixpkgs.nixlore.dev>
 References: <33270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270/commits/a03bce13391bc7db0bb3992e431ce71c27e1af57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270/commits/0ec600928e556daf79ed612179be575eb54d6435
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/template-glib/default.nix       | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/template-glib/default.nix
+ .../libraries/jsonrpc-glib/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/libraries/jsonrpc-glib/default.nix
 
-diff --git a/pkgs/development/libraries/template-glib/default.nix b/pkgs/development/libraries/template-glib/default.nix
+diff --git a/pkgs/development/libraries/jsonrpc-glib/default.nix b/pkgs/development/libraries/jsonrpc-glib/default.nix
 new file mode 100644
-index 000000000000..6ce02d588a97
+index 000000000000..a73122d8253e
 --- /dev/null
-+++ b/pkgs/development/libraries/template-glib/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchurl, meson, ninja, pkgconfig, glib, gobjectIntrospection, flex, bison, vala, gettext, gnome3, gtk-doc, docbook_xsl, docbook_xml_dtd_43 }:
++++ b/pkgs/development/libraries/jsonrpc-glib/default.nix
+@@ -0,0 +1,40 @@
++{ stdenv, fetchurl, meson, ninja, glib, json-glib, pkgconfig, gobjectIntrospection, vala, gtk-doc, docbook_xsl, docbook_xml_dtd_43, gnome3 }:
 +let
-+  version = "3.28.0";
-+  pname = "template-glib";
++  version = "3.28.1";
++  pname = "jsonrpc-glib";
 +in
 +stdenv.mkDerivation {
 +  name = "${pname}-${version}";
 +
 +  outputs = [ "out" "dev" "devdoc" ];
 +
++  nativeBuildInputs = [ meson ninja pkgconfig gobjectIntrospection vala gtk-doc docbook_xsl docbook_xml_dtd_43 ];
++  buildInputs = [ glib json-glib ];
++
 +  src = fetchurl {
 +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "18bic41f9cx8h6n5bz80z4ridb8c1h1yscicln8zsn23zmp44x3c";
++    sha256 = "0avff2ldjvwrb8rnzlgslagdjf6x7bmdx69rsq20k6f38icw4ang";
 +  };
-+
-+  buildInputs = [ meson ninja pkgconfig gettext flex bison vala glib gtk-doc docbook_xsl docbook_xml_dtd_43 ];
-+  nativeBuildInputs = [ glib gobjectIntrospection ];
 +
 +  mesonFlags = [
 +    "-Denable_gtk_doc=true"
 +  ];
++
++  # Tests fail non-deterministically
++  # https://gitlab.gnome.org/GNOME/jsonrpc-glib/issues/2
++  doCheck = false;
 +
 +  passthru = {
 +    updateScript = gnome3.updateScript {
@@ -53,23 +57,23 @@ index 000000000000..6ce02d588a97
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "A library for template expansion which supports calling into GObject Introspection from templates";
-+    homepage = https://gitlab.gnome.org/GNOME/template-glib;
++    description = "A library to communicate using the JSON-RPC 2.0 specification";
++    homepage = https://gitlab.gnome.org/GNOME/jsonrpc-glib;
 +    license = licenses.lgpl21Plus;
 +    maintainers = gnome3.maintainers;
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 644f5d821e68..b715810af2d5 100644
+index b715810af2d5..06fc4d31b2ed 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14965,6 +14965,8 @@ with pkgs;
+@@ -9778,6 +9778,8 @@ with pkgs;
+     emscripten = emscripten.override {python=python2;};
+   };
  
-   theano = callPackage ../data/fonts/theano { };
- 
-+  template-glib = callPackage ../development/libraries/template-glib { };
++  jsonrpc-glib = callPackage ../development/libraries/jsonrpc-glib { };
 +
-   tempora_lgc = callPackage ../data/fonts/tempora-lgc { };
+   libjson = callPackage ../development/libraries/libjson { };
  
-   terminus_font = callPackage ../data/fonts/terminus-font { };
+   libb64 = callPackage ../development/libraries/libb64 { };
