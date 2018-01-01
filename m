@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
-Date: Mon, 01 Jan 2018 01:36:02 +0000
-Message-ID: <32947.c354632408@nixpkgs.nixlore.dev>
-In-Reply-To: <32947@nixpkgs.nixlore.dev>
-References: <32947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Haskell multiple outputs: bin etc lib (take three)
+Date: Mon, 01 Jan 2018 05:27:30 +0000
+Message-ID: <32629.c354637336@nixpkgs.nixlore.dev>
+In-Reply-To: <32629@nixpkgs.nixlore.dev>
+References: <32629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#issuecomment-354632408
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32629#issuecomment-354637336
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Ah, this is due to the lts bump. Will take a look soon.
+_Disabled notification on the jobset, after getting lots of "success" e-mails._
