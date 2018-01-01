@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/85] python: zetup: 0.2.34 -> 0.2.42
-Date: Mon, 01 Jan 2018 09:50:31 +0000
-Message-ID: <33269.patch.96de65c785e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/85] python: zope.interface: 4.4.2 -> 4.4.3
+Date: Mon, 01 Jan 2018 09:50:32 +0000
+Message-ID: <33269.patch.5b957da32dce@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/96de65c785e34570527f2bc4cdb7d7aca4d32401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/5b957da32dce45967c4416cc3ee5572db37e029a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zetup/default.nix | 4 ++--
+ pkgs/development/python-modules/zope_interface/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zetup/default.nix b/pkgs/development/python-modules/zetup/default.nix
-index 0c1ece54fb68..c6b5900c6272 100644
---- a/pkgs/development/python-modules/zetup/default.nix
-+++ b/pkgs/development/python-modules/zetup/default.nix
-@@ -5,11 +5,11 @@
- buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "zetup";
--  version = "0.2.34";
-+  version = "0.2.42";
+diff --git a/pkgs/development/python-modules/zope_interface/default.nix b/pkgs/development/python-modules/zope_interface/default.nix
+index 7af2d11e25c5..32f756a3cdd6 100644
+--- a/pkgs/development/python-modules/zope_interface/default.nix
++++ b/pkgs/development/python-modules/zope_interface/default.nix
+@@ -6,12 +6,12 @@
  
+ buildPythonPackage rec {
+   pname = "zope.interface";
+-  version = "4.4.2";
++  version = "4.4.3";
+   name = "${pname}-${version}";
+   
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0k4lm51b5qjy7yxy3n5z8vc5hlvjcsfsvwjgqzkr0pisysar1kpf";
-+    sha256 = "6c9e25249f3014ed2162398772ccf1a5e8a4e9e66c74e3c7f6683945a6a3d84c";
+-    sha256 = "4e59e427200201f69ef82956ddf9e527891becf5b7cde8ec3ce39e1d0e262eb0";
++    sha256 = "d6d26d5dfbfd60c65152938fcb82f949e8dada37c041f72916fef6621ba5c5ce";
    };
  
-   checkPhase = ''
+   propagatedBuildInputs = [ zope_event ];
