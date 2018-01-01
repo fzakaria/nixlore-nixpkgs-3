@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] musescore: Updates homepage URL.
-Date: Mon, 01 Jan 2018 04:12:44 +0000
-Message-ID: <33263.patch.33f2473e3694@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] mysql55: Updates homepage URL.
+Date: Mon, 01 Jan 2018 04:12:45 +0000
+Message-ID: <33263.patch.cebd4816ab88@nixpkgs.nixlore.dev>
 In-Reply-To: <33263@nixpkgs.nixlore.dev>
 References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/33f2473e3694317650a5b3fd74b12c21616d192e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/cebd4816ab882aa9857d08a3b0b2b8e7052bb45e
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This commit automatically fixes the following problem:
 
-> Homepage link "http://musescore.org/" is a permanent redirect to
-> "https://musescore.org/" and should be updated
+> Homepage link "http://www.mysql.com/" is a permanent redirect to
+> "https://www.mysql.com/" and should be updated
 
 (Commit automatically made using repology-autofixer)
 ---
- pkgs/applications/audio/musescore/default.nix | 2 +-
+ pkgs/servers/sql/mysql/5.5.x.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-index 9d6f2fc9c8f9..f56ca009f1e0 100644
---- a/pkgs/applications/audio/musescore/default.nix
-+++ b/pkgs/applications/audio/musescore/default.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/sql/mysql/5.5.x.nix b/pkgs/servers/sql/mysql/5.5.x.nix
+index 28e7824cd423..9d47eeceaa07 100644
+--- a/pkgs/servers/sql/mysql/5.5.x.nix
++++ b/pkgs/servers/sql/mysql/5.5.x.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+   passthru.mysqlVersion = "5.5";
  
-   meta = with stdenv.lib; {
-     description = "Music notation and composition software";
--    homepage = http://musescore.org/;
-+    homepage = https://musescore.org/;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.vandenoever ];
+   meta = {
+-    homepage = http://www.mysql.com/;
++    homepage = https://www.mysql.com/;
+     description = "The world's most popular open source database";
+     platforms = stdenv.lib.platforms.unix;
+   };
