@@ -1,35 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/85] python: relatorio: 0.7.0 -> 0.7.1
-Date: Mon, 01 Jan 2018 09:50:15 +0000
-Message-ID: <33269.patch.a7be67d8c583@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/85] python: restructuredtext_lint: 1.1.1 -> 1.1.2
+Date: Mon, 01 Jan 2018 09:50:16 +0000
+Message-ID: <33269.patch.963f876cbb06@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/a7be67d8c583ffeb19c914579cffbd549f9518e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/963f876cbb06d748fb674bd025388c4d8f02ff6c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/relatorio/default.nix | 4 ++--
+ .../python-modules/restructuredtext_lint/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/relatorio/default.nix b/pkgs/development/python-modules/relatorio/default.nix
-index 1010766cf2da..5e1ea8b46424 100644
---- a/pkgs/development/python-modules/relatorio/default.nix
-+++ b/pkgs/development/python-modules/relatorio/default.nix
-@@ -3,10 +3,10 @@
+diff --git a/pkgs/development/python-modules/restructuredtext_lint/default.nix b/pkgs/development/python-modules/restructuredtext_lint/default.nix
+index 1a863c629738..e58066cbef4d 100644
+--- a/pkgs/development/python-modules/restructuredtext_lint/default.nix
++++ b/pkgs/development/python-modules/restructuredtext_lint/default.nix
+@@ -11,12 +11,12 @@
+ 
  buildPythonPackage rec {
-   pname = "relatorio";
+   pname = "restructuredtext_lint";
+-  version = "1.1.1";
++  version = "1.1.2";
    name = "${pname}-${version}";
--  version = "0.7.0";
-+  version = "0.7.1";
-   src = fetchurl {
-     url = "mirror://pypi/r/relatorio/${name}.tar.gz";
--    sha256 = "efd68d96573b15c59c24a8f420ed14210ce51de535a8470d14381f2bed69d845";
-+    sha256 = "744f1e39313f037a0ab52a154338ece151d83e5442a9278db1f8ce450ce6c2cd";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "167e8adaa5bdc30531ee91760d6c216b306a8a3372aad34b1f72d8adcc5e011e";
++    sha256 = "9201d354e22c27be61cf6d8212da6e10c875eec7ec8d1bdb1067b2a5ba931637";
    };
-   propagatedBuildInputs = [
-     genshi
+ 
+   checkInputs = [ nose flake8 pyyaml testtools ];
