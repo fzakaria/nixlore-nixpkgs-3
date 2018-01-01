@@ -1,15 +1,27 @@
-From: "RubenAstudillo" <RubenAstudillo@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hakuneko: mark as broken
-Date: Mon, 01 Jan 2018 11:16:17 +0000
-Message-ID: <33264.c354648193@nixpkgs.nixlore.dev>
-In-Reply-To: <33264@nixpkgs.nixlore.dev>
-References: <33264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: add gnome3.gnome-builder
+Date: Mon, 01 Jan 2018 11:17:13 +0000
+Message-ID: <33270.rc159153621@nixpkgs.nixlore.dev>
+In-Reply-To: <33270.rc159152606@nixpkgs.nixlore.dev>
+References: <33270@nixpkgs.nixlore.dev> <33270.rc159152606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33264#issuecomment-354648193
-X-GitHub-Login: RubenAstudillo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270#discussion_r159153621
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep. The thing is I don't even know how to ship an electron app. I hope this will signal interest on somebody to put the effort (I am also reading about it).
+> diff --git a/pkgs/desktops/gnome-3/devtools/gnome-builder/default.nix b/pkgs/desktops/gnome-3/devtools/gnome-builder/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +, webkitgtk
+> +, wrapGAppsHook
+> +, ...}:
+> +
+> +let
+> +  version = "3.27.2";
+> +  name = "gnome-builder-${version}";
+> +  pythonPath = with python3Packages; python3Packages.makePythonPath [ libpeas pygobject3 ];
+
+`libpeas` doesn't seem to actually provide any `.py` files. It is just a shared lib that supports loading python addons.
