@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/85] python: dask: 0.15.2 -> 0.15.4
-Date: Mon, 01 Jan 2018 09:49:29 +0000
-Message-ID: <33269.patch.cc91008c2118@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/85] python: discogs-client: 2.2.0 -> 2.2.1
+Date: Mon, 01 Jan 2018 09:49:30 +0000
+Message-ID: <33269.patch.761417a0a6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/cc91008c2118fdc7b3f94e0dd94768524215b28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/761417a0a6f5109f9a21188cea9939cbf8bacd68
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
+ pkgs/development/python-modules/discogs_client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index b1d39e493b7a..c319e6535e92 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/discogs_client/default.nix b/pkgs/development/python-modules/discogs_client/default.nix
+index d6891b0e157f..ae56fd5f7e59 100644
+--- a/pkgs/development/python-modules/discogs_client/default.nix
++++ b/pkgs/development/python-modules/discogs_client/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "0.15.2";
-+  version = "0.15.4";
+   pname = "discogs-client";
+-  version = "2.2.0";
++  version = "2.2.1";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "abe6758540fdbc260f14ee71cebc3ab88682e24ff147afa89375b7006f57d3ed";
-+    sha256 = "cb93b8260f5f854ccf26b52bdc700600a08e6b7527085c7b7d63c04238bab9ea";
+-    sha256 = "1kjm4zyxlkv8cjyd4zl0yslbkmfz4ga9nm3d2glpw3nmvmvajn40";
++    sha256 = "9e32b5e45cff41af8025891c71aa3025b3e1895de59b37c11fd203a8af687414";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ requests oauthlib ];
