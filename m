@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/85] python: pylint: 1.7.2 -> 1.7.5
-Date: Mon, 01 Jan 2018 09:50:09 +0000
-Message-ID: <33269.patch.c66f36aad1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/85] python: pyopencl: 2017.2 -> 2017.2.2
+Date: Mon, 01 Jan 2018 09:50:10 +0000
+Message-ID: <33269.patch.232f6b8de395@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/c66f36aad1dc6d8301e4cbbbea0329ba263c4aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/232f6b8de39503ab03ce1ee27f2291890335b82d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ pkgs/development/python-modules/pyopencl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 8c0fd1b7a8fe..aebcdc926965 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
+index 9d5661f4d589..133c5e85780d 100644
+--- a/pkgs/development/python-modules/pyopencl/default.nix
++++ b/pkgs/development/python-modules/pyopencl/default.nix
+@@ -15,7 +15,7 @@
+ 
  buildPythonPackage rec {
+   pname = "pyopencl";
+-  version = "2017.2";
++  version = "2017.2.2";
    name = "${pname}-${version}";
-   pname = "pylint";
--  version = "1.7.2";
-+  version = "1.7.5";
+ 
+   buildInputs = [ pytest opencl-headers ocl-icd ];
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ea6afb93a9ed810cf52ff3838eb3a15e2bf6a81b80de0eaede1ce442caa5ca69";
-+    sha256 = "dd20d6f17e7ea9d3a3a35c5d56ba2c50fdfdb7192096a1095f1791d072bc59a1";
+-    sha256 = "039b689a58eb98e27a577ac086210deae959f40d657487f3199d2d217c270ff9";
++    sha256 = "d2f7b04d2e819c6e90d6366b7712a7452a39fba218e51b11b02c85ab07fd2983";
    };
  
-   buildInputs = [ pytest pytestrunner mccabe configparser backports_functools_lru_cache ];
+   # gcc: error: pygpu_language_opencl.cpp: No such file or directory
