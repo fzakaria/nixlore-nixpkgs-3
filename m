@@ -1,22 +1,32 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchShebangs: preserve times, resolves #33084
-Date: Mon, 01 Jan 2018 20:10:11 +0000
-Message-ID: <33281.rc159162672@nixpkgs.nixlore.dev>
-In-Reply-To: <33281.patch.d98f4d70df99@nixpkgs.nixlore.dev>
-References: <33281@nixpkgs.nixlore.dev> <33281.patch.d98f4d70df99@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: init at 2.5.0
+Date: Mon, 01 Jan 2018 20:11:38 +0000
+Message-ID: <33293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33281#discussion_r159162672
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33293
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -54,7 +54,11 @@ patchShebangs() {
->                  echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
->                  # escape the escape chars so that sed doesn't interpret them
->                  escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
-> +                # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33084
+###### Motivation for this change
+Add [ruby 2.5.0](https://www.ruby-lang.org/en/news/2017/12/25/ruby-2-5-0-released/)
 
-Golfing: `mtime=$(stat -c '%Y' "$f"); whatever; touch -d @$mtime "$f"` (I think that does the same thing, works with GNU, at least ...)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33293
+base-commit: f59a0f7f1a6d968e0e05bd7d3188f32f17eb226f
