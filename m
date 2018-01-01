@@ -1,38 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/85] python: astropy: 2.0.1 -> 2.0.3
-Date: Mon, 01 Jan 2018 09:49:21 +0000
-Message-ID: <33269.patch.9569a98b0f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/85] python: bcrypt: 3.1.3 -> 3.1.4
+Date: Mon, 01 Jan 2018 09:49:22 +0000
+Message-ID: <33269.patch.06c138acfbb1@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/9569a98b0f3573472816dfcd7eb3960b25a7e7e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/06c138acfbb1e9d388da206b2eb5e18905451709
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astropy/default.nix | 4 ++--
+ pkgs/development/python-modules/bcrypt.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-index ba73c232c89a..514762b7a37d 100644
---- a/pkgs/development/python-modules/astropy/default.nix
-+++ b/pkgs/development/python-modules/astropy/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/bcrypt.nix b/pkgs/development/python-modules/bcrypt.nix
+index d159ff8fe902..72800d2f6c29 100644
+--- a/pkgs/development/python-modules/bcrypt.nix
++++ b/pkgs/development/python-modules/bcrypt.nix
+@@ -4,13 +4,13 @@
+ with stdenv.lib;
+ 
  buildPythonPackage rec {
-   
-   pname = "astropy";
--  version = "2.0.1";
-+  version = "2.0.3";
- 
+-  version = "3.1.3";
++  version = "3.1.4";
+   pname = "bcrypt";
    name = "${pname}-${version}";
-   doCheck = false; #Some tests are failing. More importantly setup.py hangs on completion. Needs fixing with a proper shellhook.
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "25e0881a392a2e03b4a705cf9592f01894d23f64797323b21387efa8ea9ec03e";
-+    sha256 = "fdfc0248f6250798ed6d1327be609cb901db89ae01fc768cfbc9e263bdf56f4f";
-   };
  
-   propagatedBuildInputs = [ pytest numpy ]; # yes it really has pytest in install_requires
+   src = fetchurl {
+     url = "mirror://pypi/b/bcrypt/${name}.tar.gz";
+-    sha256 = "6645c8d0ad845308de3eb9be98b6fd22a46ec5412bfc664a423e411cdd8f5488";
++    sha256 = "67ed1a374c9155ec0840214ce804616de49c3df9c5bc66740687c1c9b1cd9e8d";
+   };
+   buildInputs = [ pycparser mock pytest py ];
+   propagatedBuildInputs = [ six ] ++ optional (!isPyPy) cffi;
