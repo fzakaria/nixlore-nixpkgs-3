@@ -1,22 +1,22 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttfautohint: 1.7 -> 1.8.1
-Date: Mon, 01 Jan 2018 21:29:20 +0000
-Message-ID: <33294.rc159164063@nixpkgs.nixlore.dev>
-In-Reply-To: <33294.rc159163902@nixpkgs.nixlore.dev>
-References: <33294@nixpkgs.nixlore.dev> <33294.rc159163902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchShebangs: preserve times, resolves #33084
+Date: Mon, 01 Jan 2018 21:52:39 +0000
+Message-ID: <33281.rc159164496@nixpkgs.nixlore.dev>
+In-Reply-To: <33281.rc159162672@nixpkgs.nixlore.dev>
+References: <33281@nixpkgs.nixlore.dev> <33281.rc159162672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33294#discussion_r159164063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33281#discussion_r159164496
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ttfautohint/qt510.patch b/pkgs/tools/misc/ttfautohint/qt510.patch
-> @@ -0,0 +1,11 @@
-> +--- a/configure	2017-12-29 01:10:59.201970193 +0100
-> ++++ b/configure	2017-12-29 01:10:40.161330131 +0100
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -54,7 +54,11 @@ patchShebangs() {
+>                  echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
+>                  # escape the escape chars so that sed doesn't interpret them
+>                  escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
+> +                # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33084
 
-Judging by the fact that ttfautohint `configure.ac` doesn't have `qmake_version_sed` at all, it's brought in by Autotools and this could be solved just by autoreconfing the package (i.e. regenerating `configure` script). Could you please try adding `autoreconfHook` to `nativeBuildInputs`?
-
-(We should really autoreconf all Autotools packages).
+It seems error-prone to convert `%y` format into format accepted by `touch`. If local suffix is problematic, `mktemp` could be used in beginning of `patchShebangs` to reserve a unique file name in `/tmp` and then that one file can be used as a buffer.
