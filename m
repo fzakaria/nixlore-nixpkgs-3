@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/85] python: plaster_pastedeploy: 0.4.1 -> 0.4.2
-Date: Mon, 01 Jan 2018 09:50:02 +0000
-Message-ID: <33269.patch.4841a1d8fee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/85] python: plotly: 2.0.15 -> 2.0.16
+Date: Mon, 01 Jan 2018 09:50:03 +0000
+Message-ID: <33269.patch.6402b01f1ff5@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/4841a1d8fee9f8d242bb3cc39f2d5138b8a564b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/6402b01f1ff53d2b997e3075cd0b6b7e5560c129
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plaster-pastedeploy/default.nix            | 4 ++--
+ pkgs/development/python-modules/plotly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plaster-pastedeploy/default.nix b/pkgs/development/python-modules/plaster-pastedeploy/default.nix
-index 330ecfc7c672..03182c902655 100644
---- a/pkgs/development/python-modules/plaster-pastedeploy/default.nix
-+++ b/pkgs/development/python-modules/plaster-pastedeploy/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index ac3c4f1d3246..75937e7c4aa4 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "plaster_pastedeploy";
--  version = "0.4.1";
-+  version = "0.4.2";
+   pname = "plotly";
+-  version = "2.0.15";
++  version = "2.0.16";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1lrbkya5birfmg9gnfcnsa9id28klmjcqbm33rcg69pv9sfld4jv";
-+    sha256 = "2a401228c7cfbe38f728249e75af7a666f91c61d642cbb8fcb78a71df69d2754";
+-    sha256 = "0ecd16a11778674c63615a590e22f79307801eaf009b399bf7e46c486dec8f99";
++    sha256 = "88db14a8a42bc92d0d5d7e411659e5497376c572f40e8e681280199f0d41a540";
    };
  
-   checkPhase = ''
+   propagatedBuildInputs = [
