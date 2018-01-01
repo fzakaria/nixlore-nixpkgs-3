@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/85] python: coverage: 4.4.1 -> 4.4.2
-Date: Mon, 01 Jan 2018 09:49:26 +0000
-Message-ID: <33269.patch.7686f3f49160@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/85] python: credstash: 1.13.3 -> 1.13.4
+Date: Mon, 01 Jan 2018 09:49:27 +0000
+Message-ID: <33269.patch.2036040cf18b@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/7686f3f4916010838e01cc17c341488de38743d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/2036040cf18bb4e03f9341577b2ecbc29bc270bd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coverage/default.nix | 4 ++--
+ pkgs/development/python-modules/credstash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coverage/default.nix b/pkgs/development/python-modules/coverage/default.nix
-index 137cef06b9e2..1c58ecb9aa61 100644
---- a/pkgs/development/python-modules/coverage/default.nix
-+++ b/pkgs/development/python-modules/coverage/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/credstash/default.nix b/pkgs/development/python-modules/credstash/default.nix
+index 9f61018ceabb..810a6a7bd8e3 100644
+--- a/pkgs/development/python-modules/credstash/default.nix
++++ b/pkgs/development/python-modules/credstash/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "coverage";
--  version = "4.4.1";
-+  version = "4.4.2";
+   pname    = "credstash";
+-  version = "1.13.3";
++  version = "1.13.4";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7a9c44400ee0f3b4546066e0710e1250fd75831adc02ab99dda176ad8726f424";
-+    sha256 = "309d91bd7a35063ec7a0e4d75645488bfab3f0b66373e7722f23da7f5b0f34cc";
+-    sha256 = "1x2dh4rs5sahb8h2xznhq7srcm2zl9ykc72a8iqpq4dz7l9k7x7i";
++    sha256 = "676cc03a6143dec260c78aeef09d08a64faf27c411f8a94f6d9338e985879f81";
    };
  
-   # No tests in archive
+   propagatedBuildInputs = [ cryptography boto3 pyyaml docutils ];
