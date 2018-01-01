@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] keychain: Updates homepage URL.
-Date: Mon, 01 Jan 2018 04:12:12 +0000
-Message-ID: <33263.patch.0713d680ba74@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ledger: Updates homepage URL.
+Date: Mon, 01 Jan 2018 04:12:13 +0000
+Message-ID: <33263.patch.2b3c27437880@nixpkgs.nixlore.dev>
 In-Reply-To: <33263@nixpkgs.nixlore.dev>
 References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/0713d680ba7472ff5b12b1090ccb3c796e338ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/2b3c274378803bdf769cfcc59cd1d6be84edb85c
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This commit automatically fixes the following problem:
 
-> Homepage link "http://www.funtoo.org/Keychain" is a permanent redirect to
-> "https://www.funtoo.org/Keychain" and should be updated
+> Homepage link "http://ledger-cli.org/" is a permanent redirect to
+> "https://ledger-cli.org/" and should be updated
 
 (Commit automatically made using repology-autofixer)
 ---
- pkgs/tools/misc/keychain/default.nix | 2 +-
+ pkgs/applications/office/ledger/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/keychain/default.nix b/pkgs/tools/misc/keychain/default.nix
-index f5b1b950c131..b8b7666934b8 100644
---- a/pkgs/tools/misc/keychain/default.nix
-+++ b/pkgs/tools/misc/keychain/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+index 2d66fe4b309e..bb6e529f5d29 100644
+--- a/pkgs/applications/office/ledger/default.nix
++++ b/pkgs/applications/office/ledger/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   '';
  
-   meta = {
-     description = "Keychain management tool";
--    homepage = http://www.funtoo.org/Keychain;
-+    homepage = https://www.funtoo.org/Keychain;
-     license = stdenv.lib.licenses.gpl2;
-     # other platforms are untested (AFAIK)
-     platforms =
+   meta = with stdenv.lib; {
+-    homepage = http://ledger-cli.org/;
++    homepage = https://ledger-cli.org/;
+     description = "A double-entry accounting system with a command-line reporting interface";
+     license = licenses.bsd3;
+ 
