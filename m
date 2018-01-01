@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Sun, 31 Dec 2017 18:23:05 +0000
-Message-ID: <31094.merged.1514744585@nixpkgs.nixlore.dev>
-In-Reply-To: <31094@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev>
+Subject: Re: Meson produces incorrect rpath for local libraries
+Date: Mon, 01 Jan 2018 04:36:50 +0000
+Message-ID: <31222.c354636328@nixpkgs.nixlore.dev>
+In-Reply-To: <31222@nixpkgs.nixlore.dev>
+References: <31222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31222#issuecomment-354636328
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d3e821156e278da1785e09ea0f38448e0637c091.
+The epiphany issue was fixed in c95491cb86dc93c13df5152766dc682e52cdf1e2.
