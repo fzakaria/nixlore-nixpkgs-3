@@ -1,15 +1,15 @@
-From: "jflanglois" <jflanglois@users.noreply.github.com>
+From: "mirh" <mirh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Intel graphics performance degraded after upgrade to kernel 4.14
-Date: Sun, 31 Dec 2017 18:33:32 +0000
-Message-ID: <31999.c354618268@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2018 11:48:57 +0000
+Message-ID: <31999.c354649313@nixpkgs.nixlore.dev>
 In-Reply-To: <31999@nixpkgs.nixlore.dev>
 References: <31999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31999#issuecomment-354618268
-X-GitHub-Login: jflanglois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31999#issuecomment-354649313
+X-GitHub-Login: mirh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying `i915.enable_psr=0` kernel argument has no effect.
+A guy on manjaro forums said to try [something along the lines of] `cvt 1920 1080 60`
