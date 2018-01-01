@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/85] python: asana: 0.6.2 -> 0.6.5
-Date: Mon, 01 Jan 2018 09:49:19 +0000
-Message-ID: <33269.patch.c7ed1f5a4fd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/85] python: asgi_ipc: 1.4.1 -> 1.4.2
+Date: Mon, 01 Jan 2018 09:49:20 +0000
+Message-ID: <33269.patch.53b17647dfba@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/c7ed1f5a4fd8da40d80ed98c7fd3b0a0e986cf36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/53b17647dfba09c79d30c6249f9baf37a7363f24
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asana/default.nix | 4 ++--
+ pkgs/development/python-modules/asgi_ipc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
-index 346257db098f..e5ff44eabd7b 100644
---- a/pkgs/development/python-modules/asana/default.nix
-+++ b/pkgs/development/python-modules/asana/default.nix
-@@ -4,7 +4,7 @@
- 
+diff --git a/pkgs/development/python-modules/asgi_ipc/default.nix b/pkgs/development/python-modules/asgi_ipc/default.nix
+index 41de61dbccae..a60109b6e8c7 100644
+--- a/pkgs/development/python-modules/asgi_ipc/default.nix
++++ b/pkgs/development/python-modules/asgi_ipc/default.nix
+@@ -2,13 +2,13 @@
+   asgiref, msgpack, posix_ipc
+ }:
  buildPythonPackage rec {
-   pname = "asana";
--  version = "0.6.2";
-+  version = "0.6.5";
+-  version = "1.4.1";
++  version = "1.4.2";
+   pname = "asgi_ipc";
    name = "${pname}-${version}";
  
-   meta = {
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0skai72392n3i1c4bl3hn2kh5lj990qsbasdwkbjdcy6vq57jggf";
-+    sha256 = "eab8d24c2a4670b541b75da2f4bf5b995fe71559c1338da53ce9039f7b19c9a0";
+   src = fetchurl {
+     url = "mirror://pypi/a/asgi_ipc/${name}.tar.gz";
+-    sha256 = "87cc9dda476d28f335261b73f0f3070f28847718de2e64da9a80492638203e43";
++    sha256 = "2403f41184405791b05e7aee570bd6ccd47e2d91845d78fe17adcf58ef48c037";
    };
  
-   buildInputs = [ pytest ];
+   propagatedBuildInputs = [ asgiref msgpack posix_ipc ];
