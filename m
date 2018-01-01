@@ -1,71 +1,71 @@
 From: "Ruben Maher" <r@rkm.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.dtoa: init at 0.3.1
-Date: Mon, 01 Jan 2018 09:47:44 +0000
-Message-ID: <33268.patch.9d87e8395fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.wtf8: init at 1.0.1
+Date: Mon, 01 Jan 2018 09:47:45 +0000
+Message-ID: <33268.patch.671fb2d2d7fc@nixpkgs.nixlore.dev>
 In-Reply-To: <33268@nixpkgs.nixlore.dev>
 References: <33268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33268/commits/9d87e8395fe7af0ffd4f24e76d32a44f2350407c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33268/commits/671fb2d2d7fcbf639cb106f91f438540e64208ed
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/dtoa/default.nix            | 32 +++++++++++++++++++
+ .../ocaml-modules/wtf8/default.nix            | 32 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
  2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/dtoa/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/wtf8/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/dtoa/default.nix b/pkgs/development/ocaml-modules/dtoa/default.nix
+diff --git a/pkgs/development/ocaml-modules/wtf8/default.nix b/pkgs/development/ocaml-modules/wtf8/default.nix
 new file mode 100644
-index 000000000000..47d761894d50
+index 000000000000..4cde95c0c4cc
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/dtoa/default.nix
++++ b/pkgs/development/ocaml-modules/wtf8/default.nix
 @@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, ocaml, findlib, jbuilder, ounit }:
++{ stdenv, fetchurl, ocaml, findlib, jbuilder }:
 +
 +assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
 +
 +stdenv.mkDerivation rec {
-+  pname = "dtoa";
++  pname = "wtf8";
 +  name = "ocaml-${pname}-${version}";
-+  version = "0.3.1";
++  version = "1.0.1";
 +
 +  src = fetchurl {
 +    url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
-+    sha256 = "0rzysj07z2q6gk0yhjxnjnba01vmdb9x32wwna10qk3rrb8r2pnn";
++    sha256 = "1msg3vycd3k8qqj61sc23qks541cxpb97vrnrvrhjnqxsqnh6ygq";
 +  };
 +
 +  unpackCmd = "tar xjf $src";
 +
-+  buildInputs = [ ocaml findlib jbuilder ounit ];
++  buildInputs = [ ocaml findlib jbuilder ];
 +
-+  buildPhase = "jbuilder build -p dtoa";
++  buildPhase = "jbuilder build -p wtf8";
 +
 +  inherit (jbuilder) installPhase;
 +
 +  createFindLibDestdir = true;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/flowtype/ocaml-dtoa;
-+    description = "Converts OCaml floats into strings (doubles to ascii, \"d to a\"), using the efficient Grisu3 algorithm.";
++    homepage = https://github.com/flowtype/ocaml-wtf8;
++    description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates.";
 +    license = licenses.mit;
 +    platforms = ocaml.meta.platforms or [];
 +    maintainers = [ maintainers.eqyiel ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 67d77c570fa4..b74f9009aece 100644
+index b74f9009aece..4a7c77172cc0 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -208,6 +208,8 @@ let
+@@ -681,6 +681,8 @@ let
  
-     dolog = callPackage ../development/ocaml-modules/dolog { };
+     wasm = callPackage ../development/ocaml-modules/wasm { };
  
-+    dtoa = callPackage ../development/ocaml-modules/dtoa { };
++    wtf8 = callPackage ../development/ocaml-modules/wtf8 { };
 +
-     easy-format = callPackage ../development/ocaml-modules/easy-format { };
+     x509 = callPackage ../development/ocaml-modules/x509 { };
  
-     eff = callPackage ../development/interpreters/eff { };
+     xmlm = callPackage ../development/ocaml-modules/xmlm { };
