@@ -1,15 +1,18 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "coveralls" <coveralls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evolution-ews missing, needed for exchange support
-Date: Thu, 28 Dec 2017 20:10:29 +0000
-Message-ID: <12847.c354351041@nixpkgs.nixlore.dev>
-In-Reply-To: <12847@nixpkgs.nixlore.dev>
-References: <12847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gup: 0.5.1 -> 0.5.3
+Date: Mon, 01 Jan 2018 08:36:15 +0000
+Message-ID: <12587.c354643007@nixpkgs.nixlore.dev>
+In-Reply-To: <12587@nixpkgs.nixlore.dev>
+References: <12587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12847#issuecomment-354351041
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12587#issuecomment-354643007
+X-GitHub-Login: coveralls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although, the first google hit for `libGL.so.1: undefined symbol: drmGetDevices2` is your #26617 @gilligan ... could it be that you're in a similar situation with mismatched system and user packages again?
+
+[![Coverage Status](https://coveralls.io/builds/14857033/badge)](https://coveralls.io/builds/14857033)
+
+Changes Unknown when pulling **b82d5ef857f581e60af7dbe9ef875aeff70ef7d1 on timbertson:gup** into ** on NixOS:master**.
