@@ -1,36 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/85] python: smart_open: 1.5.3 -> 1.5.6
-Date: Mon, 01 Jan 2018 09:50:19 +0000
-Message-ID: <33269.patch.962e202f9e1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/85] python: Sphinx: 1.6.3 -> 1.6.5
+Date: Mon, 01 Jan 2018 09:50:20 +0000
+Message-ID: <33269.patch.e94f152847bb@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/962e202f9e1d87bc580d0a9a9cf21cebce8b8682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/e94f152847bb9929480dfaabd6f4288998f5091c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/smart_open/default.nix | 4 ++--
+ pkgs/development/python-modules/sphinx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smart_open/default.nix b/pkgs/development/python-modules/smart_open/default.nix
-index 436d85102d81..2e2020f61f09 100644
---- a/pkgs/development/python-modules/smart_open/default.nix
-+++ b/pkgs/development/python-modules/smart_open/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index a96a31824f78..e83ab1c724aa 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -27,10 +27,10 @@
  buildPythonPackage rec {
-   pname = "smart_open";
    name = "${pname}-${version}";
--  version = "1.5.3";
-+  version = "1.5.6";
- 
+   pname = "Sphinx";
+-  version = "1.6.3";
++  version = "1.6.5";
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0m5j71f7f36s17v4mwv0bxg4azknvcy82rbjp28b4vifrjd6dm7s";
-+    sha256 = "8fd2de1c359bd0074bd6d334a5b9820ae1c5b6ba563970b95052bace4b71baeb";
+-    sha256 = "af8bdb8c714552b77d01d4536e3d6d2879d6cb9d25423d29163d5788e27046e6";
++    sha256 = "c6de5dbdbb7a0d7d2757f4389cc00e8f6eb3c49e1772378967a12cfcf2cfe098";
    };
+   LC_ALL = "en_US.UTF-8";
  
-   propagatedBuildInputs = [ boto bz2file requests responses moto ];
