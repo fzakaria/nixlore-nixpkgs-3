@@ -1,39 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/85] python: pycryptodomex: 3.4.5 -> 3.4.7
-Date: Mon, 01 Jan 2018 09:50:06 +0000
-Message-ID: <33269.patch.78f92d1df6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/85] python: pydot: 1.2.3 -> 1.2.4
+Date: Mon, 01 Jan 2018 09:50:07 +0000
+Message-ID: <33269.patch.97381b09b23c@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/78f92d1df6bfc7557a09e0ebd9f0c2f3621e71a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/97381b09b23cdc43ead3c9a2933b9641cc443bb0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycryptodomex/default.nix | 4 ++--
+ pkgs/development/python-modules/pydot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycryptodomex/default.nix b/pkgs/development/python-modules/pycryptodomex/default.nix
-index 1d1ac67732a3..35a7213306f9 100644
---- a/pkgs/development/python-modules/pycryptodomex/default.nix
-+++ b/pkgs/development/python-modules/pycryptodomex/default.nix
-@@ -3,7 +3,7 @@
- buildPythonPackage rec {
-   pname = "pycryptodomex";
-   name = "${pname}-${version}";
--  version = "3.4.5";
-+  version = "3.4.7";
+diff --git a/pkgs/development/python-modules/pydot/default.nix b/pkgs/development/python-modules/pydot/default.nix
+index be0b4eabfa8a..98d4b33939a2 100644
+--- a/pkgs/development/python-modules/pydot/default.nix
++++ b/pkgs/development/python-modules/pydot/default.nix
+@@ -8,12 +8,12 @@
  
-   meta = {
-     description = "A self-contained cryptographic library for Python";
-@@ -13,6 +13,6 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "pydot";
+-  version = "1.2.3";
++  version = "1.2.4";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1n5w5ls5syapmb39kavqgz2sa9pinzx4c9dvwa2147gj0hkh87wj";
-+    sha256 = "52aa2e540d06d63636e4b5356957c520611e28a88386bad4d18980e4b00e0b5a";
+-    sha256 = "edb5d3f249f97fbd9c4bb16959e61bc32ecf40eee1a9f6d27abe8d01c0a73502";
++    sha256 = "92d2e2d15531d00710f2d6fb5540d2acabc5399d464f2f20d5d21073af241eb6";
    };
- }
+   checkInputs = [ chardet ];
+   # No tests in archive
