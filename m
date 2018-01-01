@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] mrtg: Updates homepage URL.
-Date: Mon, 01 Jan 2018 04:12:43 +0000
-Message-ID: <33263.patch.9fc3cd218812@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] musescore: Updates homepage URL.
+Date: Mon, 01 Jan 2018 04:12:44 +0000
+Message-ID: <33263.patch.33f2473e3694@nixpkgs.nixlore.dev>
 In-Reply-To: <33263@nixpkgs.nixlore.dev>
 References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/9fc3cd2188120c2e5dc842404b9a0bfadea74c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/33f2473e3694317650a5b3fd74b12c21616d192e
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This commit automatically fixes the following problem:
 
-> Homepage link "http://oss.oetiker.ch/mrtg/" is a permanent redirect to
-> "https://oss.oetiker.ch/mrtg/" and should be updated
+> Homepage link "http://musescore.org/" is a permanent redirect to
+> "https://musescore.org/" and should be updated
 
 (Commit automatically made using repology-autofixer)
 ---
- pkgs/tools/misc/mrtg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/musescore/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/mrtg/default.nix b/pkgs/tools/misc/mrtg/default.nix
-index 5a4278888575..7657b072aa89 100644
---- a/pkgs/tools/misc/mrtg/default.nix
-+++ b/pkgs/tools/misc/mrtg/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-   name = "mrtg-${version}";
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 9d6f2fc9c8f9..f56ca009f1e0 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = "http://oss.oetiker.ch/mrtg/pub/${name}.tar.gz";
-+    url = "https://oss.oetiker.ch/mrtg/pub/${name}.tar.gz";
-     sha256 = "0r93ipscfp7py0b1dcx65s58q7dlwndqhprf8w4945a0h2p7zyjy";
-   };
- 
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "The Multi Router Traffic Grapher";
--    homepage = http://oss.oetiker.ch/mrtg/;
-+    homepage = https://oss.oetiker.ch/mrtg/;
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = [ stdenv.lib.maintainers.robberer ];
-     platforms = stdenv.lib.platforms.unix;
+   meta = with stdenv.lib; {
+     description = "Music notation and composition software";
+-    homepage = http://musescore.org/;
++    homepage = https://musescore.org/;
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.vandenoever ];
