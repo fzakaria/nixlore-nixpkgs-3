@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/85] python: restructuredtext_lint: 1.1.1 -> 1.1.2
-Date: Mon, 01 Jan 2018 09:50:16 +0000
-Message-ID: <33269.patch.963f876cbb06@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/85] python: scikit-learn: 0.19.0 -> 0.19.1
+Date: Mon, 01 Jan 2018 09:50:17 +0000
+Message-ID: <33269.patch.4fc2ed63b65f@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/963f876cbb06d748fb674bd025388c4d8f02ff6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/4fc2ed63b65fce4ed1df360a8d812621793ef14c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/restructuredtext_lint/default.nix          | 4 ++--
+ pkgs/development/python-modules/scikitlearn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/restructuredtext_lint/default.nix b/pkgs/development/python-modules/restructuredtext_lint/default.nix
-index 1a863c629738..e58066cbef4d 100644
---- a/pkgs/development/python-modules/restructuredtext_lint/default.nix
-+++ b/pkgs/development/python-modules/restructuredtext_lint/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
+index eb669adff457..b2826588a288 100644
+--- a/pkgs/development/python-modules/scikitlearn/default.nix
++++ b/pkgs/development/python-modules/scikitlearn/default.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "restructuredtext_lint";
--  version = "1.1.1";
-+  version = "1.1.2";
+   pname = "scikit-learn";
+-  version = "0.19.0";
++  version = "0.19.1";
    name = "${pname}-${version}";
+   disabled = stdenv.isi686;  # https://github.com/scikit-learn/scikit-learn/issues/5534
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "167e8adaa5bdc30531ee91760d6c216b306a8a3372aad34b1f72d8adcc5e011e";
-+    sha256 = "9201d354e22c27be61cf6d8212da6e10c875eec7ec8d1bdb1067b2a5ba931637";
+-    sha256 = "07q261l9145c9xr8b4pcsa08ih1ifhclp05i4xwg43cyamkwpx94";
++    sha256 = "5ca0ad32ee04abe0d4ba02c8d89d501b4e5e0304bdf4d45c2e9875a735b323a0";
    };
  
-   checkInputs = [ nose flake8 pyyaml testtools ];
+   buildInputs = [ nose pillow gfortran glibcLocales ];
