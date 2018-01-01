@@ -1,35 +1,34 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchShebangs: preserve times, resolves #33084
-Date: Mon, 01 Jan 2018 17:07:23 +0000
-Message-ID: <33281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchShebangs: preserve times, resolves #33084
+Date: Mon, 01 Jan 2018 17:07:24 +0000
+Message-ID: <33281.patch.d98f4d70df99@nixpkgs.nixlore.dev>
+In-Reply-To: <33281@nixpkgs.nixlore.dev>
+References: <33281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33281/commits/d98f4d70df998d64eaea2465a5b09e62fff88e27
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/33084#issuecomment-354655336. Please test: I haven't.
-
-/cc @johbo
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/patch-shebangs.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33281
-base-commit: 4fe3297686b19e92d77542da107efa23848f83ce
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index 4317a5f4dade..a52db09ef237 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -54,7 +54,11 @@ patchShebangs() {
+                 echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
+                 # escape the escape chars so that sed doesn't interpret them
+                 escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
++                # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33084
++                cp -p "$f" "$f.tmp"
+                 sed -i -e "1 s|.*|#\!$escapedInterpreterLine|" "$f"
++                touch -r "$f.tmp" "$f"
++                rm "$f.tmp"
+             fi
+         fi
+     done
