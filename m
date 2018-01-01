@@ -1,15 +1,19 @@
-From: "tiramiseb" <tiramiseb@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for db generation to the dconf module
-Date: Mon, 01 Jan 2018 15:58:34 +0000
-Message-ID: <33275.c354660465@nixpkgs.nixlore.dev>
-In-Reply-To: <33275@nixpkgs.nixlore.dev>
-References: <33275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Clamsmtp package and module
+Date: Mon, 01 Jan 2018 15:59:13 +0000
+Message-ID: <33230.c354660499@nixpkgs.nixlore.dev>
+In-Reply-To: <33230@nixpkgs.nixlore.dev>
+References: <33230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33275#issuecomment-354660465
-X-GitHub-Login: tiramiseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33230#issuecomment-354660499
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, being able to provide the dconf profile as an in-line text (like the "text" option for etc files) would be great too, especially for such a file which would generally have 2 or 3 lines...
+Shame on me. Somehow when testing I didn't notice this...
+
+Now it looks like `clamsmtp` works with `clamdscan` and without `PrivateTmp`, meaning https://github.com/NixOS/nixpkgs/pull/33228 is no longer required for this module to work to full capacity.
+
+Thanks! :)
