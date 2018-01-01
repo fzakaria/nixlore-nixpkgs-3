@@ -1,17 +1,22 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A function to compose overlays?
-Date: Mon, 01 Jan 2018 21:20:34 +0000
-Message-ID: <33258.c354677972@nixpkgs.nixlore.dev>
-In-Reply-To: <33258@nixpkgs.nixlore.dev>
-References: <33258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchShebangs: preserve times, resolves #33084
+Date: Mon, 01 Jan 2018 21:20:35 +0000
+Message-ID: <33281.rc159163907@nixpkgs.nixlore.dev>
+In-Reply-To: <33281.rc159162672@nixpkgs.nixlore.dev>
+References: <33281@nixpkgs.nixlore.dev> <33281.rc159162672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33258#issuecomment-354677972
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33281#discussion_r159163907
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth, the comment says of two only? And to my eye, the implementation confirms that:
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -54,7 +54,11 @@ patchShebangs() {
+>                  echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
+>                  # escape the escape chars so that sed doesn't interpret them
+>                  escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
+> +                # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33084
 
-https://github.com/NixOS/nixpkgs/blob/0ea0e3cf719e2a238ecd5e9918cc30e2b642cce4/lib/fixed-points.nix#L46-L53
+`stat -c '%y'` then?
