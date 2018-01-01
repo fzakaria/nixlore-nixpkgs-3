@@ -1,71 +1,70 @@
 From: "Ruben Maher" <r@rkm.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.wtf8: init at 1.0.1
-Date: Mon, 01 Jan 2018 09:47:45 +0000
-Message-ID: <33268.patch.671fb2d2d7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] flow: 0.61.0 -> 0.62.0
+Date: Mon, 01 Jan 2018 09:47:46 +0000
+Message-ID: <33268.patch.8d03bcad73ec@nixpkgs.nixlore.dev>
 In-Reply-To: <33268@nixpkgs.nixlore.dev>
 References: <33268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33268/commits/671fb2d2d7fcbf639cb106f91f438540e64208ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33268/commits/8d03bcad73eccc2c1798b66a5fd11a460716a362
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/wtf8/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/wtf8/default.nix
+ pkgs/development/tools/analysis/flow/default.nix | 12 +++++++-----
+ pkgs/top-level/all-packages.nix                  |  3 ++-
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/wtf8/default.nix b/pkgs/development/ocaml-modules/wtf8/default.nix
-new file mode 100644
-index 000000000000..4cde95c0c4cc
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/wtf8/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, ocaml, findlib, jbuilder }:
-+
-+assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
-+
-+stdenv.mkDerivation rec {
-+  pname = "wtf8";
-+  name = "ocaml-${pname}-${version}";
-+  version = "1.0.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
-+    sha256 = "1msg3vycd3k8qqj61sc23qks541cxpb97vrnrvrhjnqxsqnh6ygq";
-+  };
-+
-+  unpackCmd = "tar xjf $src";
-+
-+  buildInputs = [ ocaml findlib jbuilder ];
-+
-+  buildPhase = "jbuilder build -p wtf8";
-+
-+  inherit (jbuilder) installPhase;
-+
-+  createFindLibDestdir = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/flowtype/ocaml-wtf8;
-+    description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates.";
-+    license = licenses.mit;
-+    platforms = ocaml.meta.platforms or [];
-+    maintainers = [ maintainers.eqyiel ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b74f9009aece..4a7c77172cc0 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -681,6 +681,8 @@ let
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 539a8ef59b75..e1b11397b30f 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -1,16 +1,17 @@
+-{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices, findlib, camlp4, sedlex, ocamlbuild, ocaml_lwt }:
++{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices,
++  findlib, camlp4, sedlex, ocamlbuild, ocaml_lwt, wtf8, dtoa }:
  
-     wasm = callPackage ../development/ocaml-modules/wasm { };
+ with lib;
  
-+    wtf8 = callPackage ../development/ocaml-modules/wtf8 { };
-+
-     x509 = callPackage ../development/ocaml-modules/x509 { };
+ stdenv.mkDerivation rec {
+-  version = "0.61.0";
++  version = "0.62.0";
+   name = "flow-${version}";
  
-     xmlm = callPackage ../development/ocaml-modules/xmlm { };
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "0742hcg97gw6zsvm5j30rfyj71n71pfag3vcmjdh7yamn8gpn8ga";
++    sha256 = "03la72wgsh7s063h2l171h74c84haqsinnnk8fwifq3id0gq6xk1";
+   };
+ 
+   installPhase = ''
+@@ -18,8 +19,9 @@ stdenv.mkDerivation rec {
+     cp bin/flow $out/bin/
+   '';
+ 
+-  buildInputs = [ ocaml libelf findlib camlp4 sedlex ocamlbuild ocaml_lwt ]
+-    ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
++  buildInputs = [
++    ocaml libelf findlib camlp4 sedlex ocamlbuild ocaml_lwt wtf8 dtoa
++  ] ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
+ 
+   meta = with stdenv.lib; {
+     description = "A static type checker for JavaScript";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b31298701e6..2df95aed72ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7404,7 +7404,8 @@ with pkgs;
+   flow = callPackage ../development/tools/analysis/flow {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+     inherit (darwin) cf-private;
+-    inherit (ocamlPackages) ocaml findlib camlp4 sedlex ocamlbuild ocaml_lwt;
++    inherit (ocamlPackages) ocaml findlib camlp4 sedlex ocamlbuild ocaml_lwt
++      wtf8 dtoa;
+   };
+ 
+   framac = callPackage ../development/tools/analysis/frama-c { };
