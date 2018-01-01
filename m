@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] megatools: Updates homepage URL.
-Date: Mon, 01 Jan 2018 04:12:29 +0000
-Message-ID: <33263.patch.aeb15b90f314@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] meh: Updates homepage URL.
+Date: Mon, 01 Jan 2018 04:12:30 +0000
+Message-ID: <33263.patch.eabde56103cc@nixpkgs.nixlore.dev>
 In-Reply-To: <33263@nixpkgs.nixlore.dev>
 References: <33263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/aeb15b90f314a9460c4762f38215061c2880dda7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33263/commits/eabde56103cc6486fce67c4a82928f8feb90c206
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This commit automatically fixes the following problem:
 
-> Homepage link "http://megatools.megous.com/" is a permanent redirect to
-> "https://megatools.megous.com/" and should be updated
+> Homepage link "http://www.johnhawthorn.com/meh/" is a permanent redirect to
+> "https://www.johnhawthorn.com/meh/" and should be updated
 
 (Commit automatically made using repology-autofixer)
 ---
- pkgs/tools/networking/megatools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/meh/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/megatools/default.nix b/pkgs/tools/networking/megatools/default.nix
-index 7c7c63ef230c..a59aee83b939 100644
---- a/pkgs/tools/networking/megatools/default.nix
-+++ b/pkgs/tools/networking/megatools/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-   version = "1.9.98";
+diff --git a/pkgs/applications/graphics/meh/default.nix b/pkgs/applications/graphics/meh/default.nix
+index ac2a194b7ca4..c25c1277ee0b 100644
+--- a/pkgs/applications/graphics/meh/default.nix
++++ b/pkgs/applications/graphics/meh/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = "http://megatools.megous.com/builds/${name}.tar.gz";
-+    url = "https://megatools.megous.com/builds/${name}.tar.gz";
-     sha256 = "0vx1farp0dpg4zwvxdbfdnzjk9qx3sn109p1r1zl3g3xsaj221cv";
+   meta = {
+     description = "A minimal image viewer using raw XLib";
+-    homepage = http://www.johnhawthorn.com/meh/;
++    homepage = https://www.johnhawthorn.com/meh/;
+     license = stdenv.lib.licenses.mit;
+     platforms = stdenv.lib.platforms.linux;
    };
- 
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Command line client for Mega.co.nz";
--    homepage = http://megatools.megous.com/;
-+    homepage = https://megatools.megous.com/;
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.viric maintainers.AndersonTorres ];
-     platforms = platforms.linux;
