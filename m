@@ -1,40 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/85] python: marshmallow: 2.13.5 -> 2.13.6
-Date: Mon, 01 Jan 2018 09:49:51 +0000
-Message-ID: <33269.patch.5ff9d2f91b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/85] python: marshmallow-sqlalchemy: 0.13.1 -> 0.13.2
+Date: Mon, 01 Jan 2018 09:49:52 +0000
+Message-ID: <33269.patch.7e1c19786dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/5ff9d2f91b408e5e2cad08f2ecdb3b35df39779e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/7e1c19786dccb9d288437ad5517316cb9701a5c5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/marshmallow/default.nix | 4 ++--
+ .../python-modules/marshmallow-sqlalchemy/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
-index 17325d3204d0..96bf1a3a22a1 100644
---- a/pkgs/development/python-modules/marshmallow/default.nix
-+++ b/pkgs/development/python-modules/marshmallow/default.nix
+diff --git a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+index a024d73037f9..656f7f44f965 100644
+--- a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
 @@ -5,7 +5,7 @@
  buildPythonPackage rec {
-   pname = "marshmallow";
+   pname = "marshmallow-sqlalchemy";
    name = "${pname}-${version}";
--  version = "2.13.5";
-+  version = "2.13.6";
+-  version = "0.13.1";
++  version = "0.13.2";
  
    meta = {
-     homepage = "https://github.com/marshmallow-code/marshmallow";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "048rzdkvnais51xdiy27nail5vxjb4ggw3vd60prn1q11lf16wig";
-+    sha256 = "e3e83f11cade65fc78482a7620f01f82080f032b5fb51756e396635ebc711c75";
+-    sha256 = "0082ca2wwc9bymzkp1mr1l5h6rq0k1csv3vcq8ab24x0hdyg5qgk";
++    sha256 = "9804ef2829f781f469a06528d107c2a763f109c687266ab8b1f000f9684184ae";
    };
  
-   propagatedBuildInputs = [ dateutil simplejson ];
+   propagatedBuildInputs = [ marshmallow sqlalchemy ];
