@@ -1,33 +1,40 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ckb: 0.2.8 -> 2018-01-01
-Date: Mon, 01 Jan 2018 19:09:04 +0000
-Message-ID: <33286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ckb: 0.2.8 -> 2018-01-01
+Date: Mon, 01 Jan 2018 19:09:05 +0000
+Message-ID: <33286.patch.82021aa07daa@nixpkgs.nixlore.dev>
+In-Reply-To: <33286@nixpkgs.nixlore.dev>
+References: <33286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33286/commits/82021aa07daabf61ea8e60f0b91f4c401febcff3
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The upstream package has not had a release since May 2017, but the master branch has had a lot of updates since, including support for new devices. I therefore thought it made sense to update the nixos package to the latest master commit.
-I don't know if this is common practise though, so if we'd rather follow releases I could as easily make a `ckb-unstable` package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ckb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33286
-base-commit: f59a0f7f1a6d968e0e05bd7d3188f32f17eb226f
+diff --git a/pkgs/tools/misc/ckb/default.nix b/pkgs/tools/misc/ckb/default.nix
+index a0dbc6fd4fe9..59a8fe933352 100644
+--- a/pkgs/tools/misc/ckb/default.nix
++++ b/pkgs/tools/misc/ckb/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, libudev, pkgconfig, qtbase, qmake, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.2.8";
++  version = "2018-01-01";
+   name = "ckb-next-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "mattanger";
+     repo = "ckb-next";
+-    rev = "v${version}";
+-    sha256 = "0b3h1d54mdyfcx46zvsd7dfqf2656h4jjkiw044170gnfdzxjb3w";
++    rev = "a0e35b5ba4d624210bf40f6c20891d8327ea17dc";
++    sha256 = "14lkhwmpka9vy2xrrsh3lbhqz3dkjvvqshqpg1h1w8qsqaqk3r6m";
+   };
+ 
+   buildInputs = [
