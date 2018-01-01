@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/85] python: zc.buildout: 2.9.4 -> 2.9.6
-Date: Mon, 01 Jan 2018 09:49:24 +0000
-Message-ID: <33269.patch.9c238cf512e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/85] python: cheroot: 5.5.0 -> 5.5.2
+Date: Mon, 01 Jan 2018 09:49:25 +0000
+Message-ID: <33269.patch.21512c8d09e3@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/9c238cf512e78da6255f31db026c275a7f128e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/21512c8d09e313290b7538e4385413947bc024a7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/buildout-nix/default.nix | 4 ++--
+ pkgs/development/python-modules/cheroot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/buildout-nix/default.nix b/pkgs/development/python-modules/buildout-nix/default.nix
-index fcb46f4bac14..5d9ce690fe67 100644
---- a/pkgs/development/python-modules/buildout-nix/default.nix
-+++ b/pkgs/development/python-modules/buildout-nix/default.nix
-@@ -2,12 +2,12 @@
- 
+diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
+index c20cbabe0d61..00fe133e79f4 100644
+--- a/pkgs/development/python-modules/cheroot/default.nix
++++ b/pkgs/development/python-modules/cheroot/default.nix
+@@ -6,11 +6,11 @@
  buildPythonPackage rec {
-   pname = "zc.buildout";
--  version = "2.9.4";
-+  version = "2.9.6";
-   name = "${pname}-nix-${version}";
+   name = "${pname}-${version}";
+   pname = "cheroot";
+-  version = "5.5.0";
++  version = "5.5.2";
  
-   src = fetchurl {
-     url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "df56cc55735e984510986c633090ad0d64f59d7e42d1aac57ecf04ab183d1053";
-+    sha256 = "f8bb89b5a6b82800812c10766ad07c3ef8f06ef156e28e1f735fe8b41f96e91e";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1fhyk8lgs2blfx4zjvwsy6f0ynrs5fwnnr3qf07r6c4j3gwlkqsr";
++    sha256 = "2c6476ed8f12354c2785594965bad693060716335280d6d60013f56f38032af8";
    };
  
-   patches = [ ./nix.patch ];
+   propagatedBuildInputs = [ six ];
