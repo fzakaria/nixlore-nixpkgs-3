@@ -1,29 +1,61 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A function to compose overlays?
-Date: Mon, 01 Jan 2018 00:56:05 +0000
-Message-ID: <33258@nixpkgs.nixlore.dev>
+Subject: Re: chrootenv: breaks when root contains broken symlink
+Date: Mon, 01 Jan 2018 00:57:01 +0000
+Message-ID: <33106.c354631156@nixpkgs.nixlore.dev>
+In-Reply-To: <33106@nixpkgs.nixlore.dev>
+References: <33106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33258
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-354631156
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn’t it be useful to have a function in `lib` to compose overlays? It’s short to define, but perhaps non-trivial (given we have no types in Nix — *nb.*, I’m not sure if my definition is really correct):
-
-```nix
-{
-  composeOverlays = overlays: self: super:
-    lib.foldl' (lib.flip lib.extends) (lib.const super) overlays self;
-}
+Try to apply the following patch on top of master:
 ```
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+index c03a1710f45..e4ee66dbd16 100644
+--- a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
++++ b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+@@ -70,7 +70,7 @@ void spit(const char *path, char *fmt, ...) {
+ 
+ int nftw_remove(const char *path, const struct stat *sb, int type,
+                 struct FTW *ftw) {
+-  return remove(path);
++  g_message("%s: %lu", path, sb->st_dev);
+ }
+ 
+ int main(gint argc, gchar **argv) {
+@@ -125,8 +125,7 @@ int main(gint argc, gchar **argv) {
+     int status;
+ 
+     fail_if(waitpid(cpid, &status, 0) != cpid);
+-    fail_if(nftw(prefix, nftw_remove, getdtablesize(),
+-                 FTW_DEPTH | FTW_MOUNT | FTW_PHYS));
++    fail_if(nftw(prefix, nftw_remove, getdtablesize(), 0));
+ 
+     if (WIFEXITED(status))
+       return WEXITSTATUS(status);
 
-It would also be more in line with what is promised in these slides: https://nbp.github.io/slides/NixCon/2017.NixpkgsOverlays/ (→ slide 25).
-
-This way the user can define expression files that themselves are valid overlays (*not* lists of overlays) and which themselves comprise of other valid overlays.
-
-I.e. the user can compose the overlays…
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33258
+```
+Build with:
+```
+nix-build -E "with import <nixpkgs> {}; callPackage ./pkgs/build-support/build-fhs-userenv/chrootenv { }"
+```
+Output:
+```
+** Message: /tmp/chrootenvP79BCZ: 27
+** Message: /tmp/chrootenvP79BCZ/boot: 27
+** Message: /tmp/chrootenvP79BCZ/home: 27
+** Message: /tmp/chrootenvP79BCZ/dev: 27
+** Message: /tmp/chrootenvP79BCZ/proc: 27
+** Message: /tmp/chrootenvP79BCZ/sys: 27
+** Message: /tmp/chrootenvP79BCZ/run: 27
+** Message: /tmp/chrootenvP79BCZ/tmp: 27
+** Message: /tmp/chrootenvP79BCZ/var: 27
+** Message: /tmp/chrootenvP79BCZ/root: 27
+** Message: /tmp/chrootenvP79BCZ/nix: 27
+** Message: /tmp/chrootenvP79BCZ/host: 27
+```
+This seems to be done at kernel level. It seems to me that directories are iterated through only inside the mount namespace (i.e. in the child process), and not outside of it, although that doesn't explain why I can't reproduce it anyway.
