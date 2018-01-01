@@ -1,81 +1,55 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] python.pkgs.brotlipy: move expression
-Date: Mon, 01 Jan 2018 17:06:09 +0000
-Message-ID: <33280.patch.a1ab0a604704@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] python: brotlipy: 0.6.0 -> 0.7.0
+Date: Mon, 01 Jan 2018 17:06:10 +0000
+Message-ID: <33280.patch.b998bfa8ba92@nixpkgs.nixlore.dev>
 In-Reply-To: <33280@nixpkgs.nixlore.dev>
 References: <33280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/a1ab0a6047043f096cc2175eb934e50cbc6fc547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33280/commits/b998bfa8ba92a049a3ac911fb048c230f9c23991
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/brotlipy/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +------------
- 2 files changed, 26 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/brotlipy/default.nix
+ .../python-modules/brotlipy/default.nix           | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/brotlipy/default.nix b/pkgs/development/python-modules/brotlipy/default.nix
-new file mode 100644
-index 000000000000..010b7019777e
---- /dev/null
+index 010b7019777e..1dd2a070480f 100644
+--- a/pkgs/development/python-modules/brotlipy/default.nix
 +++ b/pkgs/development/python-modules/brotlipy/default.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, cffi
-+, enum34
-+, construct
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "brotlipy";
-+  version = "0.6.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "10s2y19zywfkf3sksrw81czhva759aki0clld2pnnlgf64sz7016";
-+  };
-+
-+  propagatedBuildInputs = [ cffi enum34 construct ];
-+
-+  meta = {
-+    description = "Python bindings for the reference Brotli encoder/decoder";
-+    homepage = "https://github.com/python-hyper/brotlipy/";
-+    license = lib.licenses.mit;
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 446b2b7f4f0c..af5c82436afc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10501,23 +10501,7 @@ in {
+@@ -4,19 +4,30 @@
+ , cffi
+ , enum34
+ , construct
++, pytest
++, hypothesis
+ }:
  
-   mistune = callPackage ../development/python-modules/mistune { };
+ buildPythonPackage rec {
+   pname = "brotlipy";
+-  version = "0.6.0";
++  version = "0.7.0";
  
--  brotlipy = buildPythonPackage rec {
--    name = "brotlipy-${version}";
--    version = "0.6.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/brotlipy/${name}.tar.gz";
--      sha256 = "10s2y19zywfkf3sksrw81czhva759aki0clld2pnnlgf64sz7016";
--    };
--
--    propagatedBuildInputs = with self; [ cffi enum34 construct ];
--
--    meta = {
--      description = "Python bindings for the reference Brotli encoder/decoder";
--      homepage = "https://github.com/python-hyper/brotlipy/";
--      license = licenses.mit;
--    };
--  };
-+  brotlipy = callPackage ../development/python-modules/brotlipy { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "10s2y19zywfkf3sksrw81czhva759aki0clld2pnnlgf64sz7016";
++    sha256 = "36def0b859beaf21910157b4c33eb3b06d8ce459c942102f16988cca6ea164df";
+   };
  
-   sortedcontainers = buildPythonPackage rec {
-     name = "sortedcontainers-${version}";
+   propagatedBuildInputs = [ cffi enum34 construct ];
+ 
++  checkInputs = [ pytest hypothesis ];
++
++  checkPhase = ''
++    py.test
++  '';
++
++  # Missing test files
++  doCheck = false;
++
+   meta = {
+     description = "Python bindings for the reference Brotli encoder/decoder";
+     homepage = "https://github.com/python-hyper/brotlipy/";
