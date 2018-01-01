@@ -1,38 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/85] python: bcrypt: 3.1.3 -> 3.1.4
-Date: Mon, 01 Jan 2018 09:49:22 +0000
-Message-ID: <33269.patch.06c138acfbb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/85] python: breathe: 4.7.2 -> 4.7.3
+Date: Mon, 01 Jan 2018 09:49:23 +0000
+Message-ID: <33269.patch.ab9c6e051797@nixpkgs.nixlore.dev>
 In-Reply-To: <33269@nixpkgs.nixlore.dev>
 References: <33269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/06c138acfbb1e9d388da206b2eb5e18905451709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33269/commits/ab9c6e051797fd8b914e60b31088a90850342ec5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bcrypt.nix | 4 ++--
+ pkgs/development/python-modules/breathe/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bcrypt.nix b/pkgs/development/python-modules/bcrypt.nix
-index d159ff8fe902..72800d2f6c29 100644
---- a/pkgs/development/python-modules/bcrypt.nix
-+++ b/pkgs/development/python-modules/bcrypt.nix
-@@ -4,13 +4,13 @@
- with stdenv.lib;
+diff --git a/pkgs/development/python-modules/breathe/default.nix b/pkgs/development/python-modules/breathe/default.nix
+index 6f539f15222c..1397dc6876fa 100644
+--- a/pkgs/development/python-modules/breathe/default.nix
++++ b/pkgs/development/python-modules/breathe/default.nix
+@@ -1,13 +1,13 @@
+ { lib, fetchurl, buildPythonPackage, docutils, six, sphinx, isPy3k }:
  
  buildPythonPackage rec {
--  version = "3.1.3";
-+  version = "3.1.4";
-   pname = "bcrypt";
+-  version = "4.7.2";
++  version = "4.7.3";
+   pname = "breathe";
    name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://pypi/b/bcrypt/${name}.tar.gz";
--    sha256 = "6645c8d0ad845308de3eb9be98b6fd22a46ec5412bfc664a423e411cdd8f5488";
-+    sha256 = "67ed1a374c9155ec0840214ce804616de49c3df9c5bc66740687c1c9b1cd9e8d";
+     url = "mirror://pypi/b/breathe/${name}.tar.gz";
+-    sha256 = "dd15efc66d65180e4c994edd15fcb642812ad04ac9c36738b28bf248d7c0be32";
++    sha256 = "d0b0e029daba6c3889d15d6c2dd4b0e9d468dc631d41021d0576c1b0dabee302";
    };
-   buildInputs = [ pycparser mock pytest py ];
-   propagatedBuildInputs = [ six ] ++ optional (!isPyPy) cffi;
+ 
+   propagatedBuildInputs = [ docutils six sphinx ];
