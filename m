@@ -1,50 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata service: fix permissions for apps.plugin
-Date: Tue, 02 Jan 2018 19:21:29 +0000
-Message-ID: <33331.rc159296026@nixpkgs.nixlore.dev>
-In-Reply-To: <33331.rc159268248@nixpkgs.nixlore.dev>
-References: <33331@nixpkgs.nixlore.dev> <33331.rc159268248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icesl: init at 2.1.10
+Date: Tue, 02 Jan 2018 19:21:34 +0000
+Message-ID: <33344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33331#discussion_r159296026
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33344
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -4,19 +4,20 @@ with lib;
->  
->  let
->    cfg = config.services.netdata;
-> -
-> -  configFile = pkgs.writeText "netdata.conf" cfg.configText;
-> +  localConfig = {
-> +    global = {
-> +      "plugins directory" =  "/run/wrappers/bin ${pkgs.netdata}/libexec/netdata/plugins.d";
+###### Motivation for this change
 
-what do you think about the following solution?
+###### Things done
 
-```diff
-╰─ % git diff
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index 5c78f5203e2..43edc7c5e08 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -4,9 +4,15 @@ with lib;
- let
-   cfg = config.services.netdata;
-+
-+  wrappedPlugins = pkgs.runCommand "wrapped-plugins" {} ''
-+    mkdir -p $out/libexec/netdata/plugins.d
-+    ln -s /run/wrappers/bin/apps.plugin $out/libexec/netdata/plugins.d/apps.plugin
-+  '';
-+
-   localConfig = {
-     global = {
--      "plugins directory" =  "/run/wrappers/bin ${pkgs.netdata}/libexec/netdata/plugins.d";
-+      "plugins directory" =  "${wrappedPlugins}/libexec/netdata/plugins.d ${pkgs.netdata}/libexec/netdata/plugins.d";
-     };
-   };
-   mkConfig = generators.toINI {} (recursiveUpdate localConfig cfg.config);
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33344
+base-commit: 58f9fd64ef3bb13a554a91757ffd736886e196c8
