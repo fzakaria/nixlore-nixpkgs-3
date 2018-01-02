@@ -1,33 +1,30 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Init thunderbolt at 0.9.2
-Date: Tue, 02 Jan 2018 19:31:30 +0000
-Message-ID: <33346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ryantrinkle
+Date: Tue, 02 Jan 2018 19:31:31 +0000
+Message-ID: <33346.patch.70cf769082d7@nixpkgs.nixlore.dev>
+In-Reply-To: <33346@nixpkgs.nixlore.dev>
+References: <33346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33346/commits/70cf769082d73aee9dac40907390f118749686ff
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add package for [thunderbolt userspace utilities](https://github.com/01org/thunderbolt-software-user-space).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33346
-base-commit: 58f9fd64ef3bb13a554a91757ffd736886e196c8
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 684bb3489b94..8a843cc101f2 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -581,6 +581,7 @@
+   ryanartecona = "Ryan Artecona <ryanartecona@gmail.com>";
+   ryansydnor = "Ryan Sydnor <ryan.t.sydnor@gmail.com>";
+   ryantm = "Ryan Mulligan <ryan@ryantm.com>";
++  ryantrinkle = "Ryan Trinkle <ryan.trinkle@gmail.com>";
+   rybern = "Ryan Bernstein <ryan.bernstein@columbia.edu>";
+   rycee = "Robert Helgesson <robert@rycee.net>";
+   ryneeverett = "Ryne Everett <ryneeverett@gmail.com>";
