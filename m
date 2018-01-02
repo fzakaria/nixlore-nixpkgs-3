@@ -1,32 +1,35 @@
-From: "adisbladis" <adis@blad.is>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nodejs-8_x: 8.9.1 -> 8.9.3
-Date: Tue, 02 Jan 2018 09:41:10 +0000
-Message-ID: <33318.patch.8a2a9492581c@nixpkgs.nixlore.dev>
-In-Reply-To: <33318@nixpkgs.nixlore.dev>
-References: <33318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: 0.1.23 to 0.1.27
+Date: Tue, 02 Jan 2018 09:41:25 +0000
+Message-ID: <33319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33318/commits/8a2a9492581c8013dbe377a9d742b63f83b81636
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33319
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v8.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-index 14dfb8164f43..e34ba8da9254 100644
---- a/pkgs/development/web/nodejs/v8.nix
-+++ b/pkgs/development/web/nodejs/v8.nix
-@@ -5,7 +5,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "8.9.1";
--    sha256 = "1q0p9zl260pd8038yvn13lw5whs480dy11ar2ijcm2hgyqhhq5pg";
-+    version = "8.9.3";
-+    sha256 = "1nmjwsdql92jh6y94jpqa8cmirw6cl3cvaiqdsjyd1bbm8xxp3bl";
-     patches = lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
-   }
+###### Motivation for this change
+
+Bump version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33319
+base-commit: a0be858835267656ac634386cabc946e5bec0fef
