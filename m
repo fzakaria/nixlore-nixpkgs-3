@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Orca: init 3.26.0
-Date: Tue, 02 Jan 2018 04:13:40 +0000
-Message-ID: <32866.c354701180@nixpkgs.nixlore.dev>
-In-Reply-To: <32866@nixpkgs.nixlore.dev>
-References: <32866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
+Date: Tue, 02 Jan 2018 04:36:49 +0000
+Message-ID: <32947.c354702432@nixpkgs.nixlore.dev>
+In-Reply-To: <32947@nixpkgs.nixlore.dev>
+References: <32947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866#issuecomment-354701180
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#issuecomment-354702432
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+@Ericson2314 That would be a huge bug in nix if true...
