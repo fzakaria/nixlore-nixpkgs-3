@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yabar-unstable: 2017-10-12 -> 2018-01-02
-Date: Tue, 02 Jan 2018 10:43:31 +0000
-Message-ID: <33317.r86114574@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2018 10:43:48 +0000
+Message-ID: <33317.r86114627@nixpkgs.nixlore.dev>
 In-Reply-To: <33317@nixpkgs.nixlore.dev>
 References: <33317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33317#pullrequestreview-86114574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33317#pullrequestreview-86114627
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: aarch64-linux
 
 ```
-Package ‘yabar-0.4.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/window-managers/yabar/build.nix:46 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+'examples/internal1.config' -> '/nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0/share/yabar/examples/internal1.config'
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0
+shrinking /nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0/bin/yabar
+gzipping man pages under /nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0/share/man/
+stripping (with flags -S) in /nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0/bin
+patching script interpreter paths in /nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0
+checking for references to /build in /nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0...
+/nix/store/mv4hbhly045zxgxn2g5mar88gnsaknha-yabar-0.4.0
 ```
