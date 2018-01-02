@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 17.{09,11} -> 17.12
-Date: Tue, 02 Jan 2018 13:16:45 +0000
-Message-ID: <33329.r86137034@nixpkgs.nixlore.dev>
-In-Reply-To: <33329@nixpkgs.nixlore.dev>
-References: <33329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge: init at 0.9.6
+Date: Tue, 02 Jan 2018 13:18:53 +0000
+Message-ID: <33316.merged.1514899133@nixpkgs.nixlore.dev>
+In-Reply-To: <33316@nixpkgs.nixlore.dev>
+References: <33316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33329#pullrequestreview-86137034
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33316
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
-
-```
-docker: exit status 1
-docker: output: 
-error: command `[ $(docker version | grep 17.12.0-ce | wc -l) = "2" ]' did not succeed (exit code 1)
-command `[ $(docker version | grep 17.12.0-ce | wc -l) = "2" ]' did not succeed (exit code 1)
-cleaning up
-killing docker (pid 173)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-docker.drv-0/vde1.ctl': Directory not empty
-builder for ‘/nix/store/wr1lh400s7gimwkicka6mcp9al8cyl0i-vm-test-run-docker.drv’ failed with exit code 255
-error: build of ‘/nix/store/wr1lh400s7gimwkicka6mcp9al8cyl0i-vm-test-run-docker.drv’ failed
-```
+Merged into master as 57a67a458fde3434e0d76e0f19d6e77a591a9f81.
