@@ -1,36 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] xterm: Fix license from BSD to 'mit', don't use string
-Date: Tue, 02 Jan 2018 18:33:02 +0000
-Message-ID: <33340.patch.9d2c5010fb9c@nixpkgs.nixlore.dev>
-In-Reply-To: <33340@nixpkgs.nixlore.dev>
-References: <33340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brotli: fix darwin build
+Date: Tue, 02 Jan 2018 18:36:32 +0000
+Message-ID: <33341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33340/commits/9d2c5010fb9c4d1d84e79fc3000a0c42c44572e5
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33341
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspecting source suggests it's MIT-X11;
-don't see mention of BSD licensing.
+###### Motivation for this change
 
-https://repology.org/metapackage/xterm/information
-shows we're currently only one marking it as BSD.
+Dependency of nix 1.12, the recent introduction of multiple outputs cased an output cycle.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/xterm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
-index 1909c48dbd4a..838043881e44 100644
---- a/pkgs/applications/misc/xterm/default.nix
-+++ b/pkgs/applications/misc/xterm/default.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     homepage = http://invisible-island.net/xterm;
--    license = "BSD";
-+    license = with stdenv.lib.licenses; [ mit ];
-     maintainers = with stdenv.lib.maintainers; [viric vrthra];
-     platforms = with stdenv.lib.platforms; linux ++ darwin;
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33341
+base-commit: d2e8c20911161ea06602d99a413437304b01b598
