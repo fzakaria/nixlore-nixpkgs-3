@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] webkitgtk: Fix webkitgtk for macOS
-Date: Tue, 02 Jan 2018 15:13:21 +0000
-Message-ID: <33307.r86160467@nixpkgs.nixlore.dev>
-In-Reply-To: <33307@nixpkgs.nixlore.dev>
-References: <33307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jemalloc: disable transparent hugepages by default on ARMv6/7
+Date: Tue, 02 Jan 2018 15:18:27 +0000
+Message-ID: <33260.merged.1514906307@nixpkgs.nixlore.dev>
+In-Reply-To: <33260@nixpkgs.nixlore.dev>
+References: <33260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33307#pullrequestreview-86160467
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33260
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
-
-```
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/SetPrototype.cpp.o
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/StringConstructor.cpp.o
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/SetIteratorPrototype.cpp.o
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/SetConstructor.cpp.o
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/StringIteratorPrototype.cpp.o
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/StringObject.cpp.o
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/StringPrototype.cpp.o
-[ 23%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/SymbolConstructor.cpp.o
-building of ‘/nix/store/l5h255j0cziyf5jpz5idgdh5vkq6jiqv-webkitgtk-2.18.4.drv’ timed out after 1800 seconds
-error: build of ‘/nix/store/l5h255j0cziyf5jpz5idgdh5vkq6jiqv-webkitgtk-2.18.4.drv’ failed
-```
+Merged into master as e9d5c55d01102f322b2b2a7d10f2d7335b1c968d.
