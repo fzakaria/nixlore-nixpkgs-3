@@ -1,89 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabar-unstable: 2017-10-12 -> 2018-01-02
-Date: Tue, 02 Jan 2018 09:35:40 +0000
-Message-ID: <33317.patch.bd40601acb64@nixpkgs.nixlore.dev>
-In-Reply-To: <33317@nixpkgs.nixlore.dev>
-References: <33317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Nodejs minor releases
+Date: Tue, 02 Jan 2018 09:41:07 +0000
+Message-ID: <33318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33317/commits/bd40601acb642ea180e0b311b1cd6a7b76c11cd5
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33318
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unstable branch of `yabar` received some minor useful changes:
+###### Motivation for this change
+Nodejs minor security release.
 
-- Fixed missprint (https://github.com/geommer/yabar/commit/f1b1eff48108654219311e63147365cd6f006593)
-- Update information on Debian installation (https://github.com/geommer/yabar/commit/ce20fe75f7bca2488168e45c577d6bb4996f7377)
-- Add indicator to show current indicator using `libxkbcommon` (https://github.com/geommer/yabar/commit/5aa1fb5eb558f58f0bcfe495b8f49414aa6d88a2)
+Only low impact security holes fixed and we are unaffected by most because we do not use a bundled openssl.
 
-The last change requires a `libxkbcommon` as additional build input.
+###### Things done
 
-Furthermore I thought that it might be better to add the dependencies of
-unstable (namely `playerctl` and `libxkbcommon`) to the `unstable.nix`
-to reduce the closure size of the stable build.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../window-managers/yabar/build.nix           |  4 +---
- .../window-managers/yabar/unstable.nix        | 22 +++++++++++++------
- 2 files changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/yabar/build.nix b/pkgs/applications/window-managers/yabar/build.nix
-index 5e92c52e521b..a5d02093e3f6 100644
---- a/pkgs/applications/window-managers/yabar/build.nix
-+++ b/pkgs/applications/window-managers/yabar/build.nix
-@@ -2,7 +2,6 @@
- , xcbutilwm, alsaLib, wirelesstools, asciidoc, libxslt, makeWrapper, docbook_xsl
- , configFile ? null, lib
- , rev, sha256, version
--, playerctl
- }:
- 
- stdenv.mkDerivation {
-@@ -21,7 +20,6 @@ stdenv.mkDerivation {
-   buildInputs = [
-     cairo gdk_pixbuf libconfig pango xcbutilwm docbook_xsl
-     alsaLib wirelesstools asciidoc libxslt makeWrapper
--    playerctl
-   ];
- 
-   postPatch = ''
-@@ -30,7 +28,7 @@ stdenv.mkDerivation {
-       --replace "a2x" "${asciidoc}/bin/a2x --no-xmllint"
-   '';
- 
--  makeFlags = [ "DESTDIR=$(out)" "PREFIX=/" "PLAYERCTL=1" ];
-+  makeFlags = [ "DESTDIR=$(out)" "PREFIX=/" ];
- 
-   postInstall = ''
-     mkdir -p $out/share/yabar/examples
-diff --git a/pkgs/applications/window-managers/yabar/unstable.nix b/pkgs/applications/window-managers/yabar/unstable.nix
-index b704c480d668..842e10ad83b7 100644
---- a/pkgs/applications/window-managers/yabar/unstable.nix
-+++ b/pkgs/applications/window-managers/yabar/unstable.nix
-@@ -1,10 +1,18 @@
--{ callPackage, attrs ? {} }:
-+{ playerctl, libxkbcommon, callPackage, attrs ? {} }:
- 
- let
--  overrides = {
--    version = "unstable-2017-10-12";
-+  pkg = callPackage ./build.nix ({
-+    version = "unstable-2018-01-02";
- 
--    rev    = "cbecc7766e37f29d50705da0a82dc76ce7c3b86e";
--    sha256 = "1wprjas3k14rxfl06mgr0xq2ra735w1c7dq4xrdvii887wnl37xb";
--  } // attrs;
--in callPackage ./build.nix overrides
-+    rev    = "d9f75933f1fdd7bec24bf7db104c7e1df2728b98";
-+    sha256 = "0ry2pgqsnl6cmvkhakm73cjqdnirkimldnmbngl6hbvggx32z8c9";
-+  } // attrs);
-+in pkg.overrideAttrs (o: {
-+  buildInputs = o.buildInputs ++ [
-+    playerctl libxkbcommon
-+  ];
-+
-+  makeFlags = o.makeFlags ++ [
-+    "PLAYERCTL=1"
-+  ];
-+})
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33318
+base-commit: a0be858835267656ac634386cabc946e5bec0fef
