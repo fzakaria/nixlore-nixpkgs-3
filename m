@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbmon: init at 0.1
-Date: Tue, 02 Jan 2018 21:56:19 +0000
-Message-ID: <33345.r86254820@nixpkgs.nixlore.dev>
-In-Reply-To: <33345@nixpkgs.nixlore.dev>
-References: <33345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin-gtk-theme: 17.10.4 -> 17.10.5
+Date: Tue, 02 Jan 2018 22:00:08 +0000
+Message-ID: <33354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33345#pullrequestreview-86254820
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33354
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+###### Things done
 
-```
-patching sources
-configuring
-no configure script, doing nothing
-building
-build flags: SHELL=/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash
-gcc -Wall -O2 -std=c99 main.c -o xkbmon -lX11
-/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash: gcc: command not found
-make: *** [Makefile:2: xkbmon] Error 127
-builder for '/nix/store/ip3ksrznd9vmvbl9nd9zs2iljxqdxhz0-xkbmon-0.1.drv' failed with exit code 2
-error: build of '/nix/store/ip3ksrznd9vmvbl9nd9zs2iljxqdxhz0-xkbmon-0.1.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33354
+base-commit: d8141bc059cb0a7aaa3329bad24c5226d46b4e71
