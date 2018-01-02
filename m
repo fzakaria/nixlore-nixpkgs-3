@@ -1,38 +1,28 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Purescript-0.11.7 fails to compile on unstable (dependencies)
-Date: Tue, 02 Jan 2018 22:12:46 +0000
-Message-ID: <33355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: 3.4.2 -> 3.5.5
+Date: Tue, 02 Jan 2018 22:14:02 +0000
+Message-ID: <33351.r86258390@nixpkgs.nixlore.dev>
+In-Reply-To: <33351@nixpkgs.nixlore.dev>
+References: <33351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33351#pullrequestreview-86258390
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure for system: x86_64-linux
 
-Purescript-0.11.7 fails to install with the error below:
 ```
-Setup: Encountered missing dependencies:
-Glob >=0.7 && <0.9, ansi-terminal >=0.6.2 && <0.7
+[3803/18621] CXX obj/third_party/icu/bundled_icui18n/currfmt.o
+[3804/18621] CXX obj/third_party/icu/bundled_icui18n/affixpatternparser.o
+[3805/18621] CXX obj/third_party/hunspell/hunspell/suggestmgr.o
+[3806/18621] CXX obj/third_party/icu/bundled_icui18n/anytrans.o
+[3807/18621] CXX obj/third_party/icu/bundled_icui18n/alphaindex.o
+[3808/18621] CXX obj/third_party/icu/bundled_icui18n/bocsu.o
+[3809/18621] CXX obj/third_party/icu/bundled_icui18n/basictz.o
+building of ‘/nix/store/w3yxnkr8r3bqgd7gyl6kb91yzri2hdf5-qtwebengine-5.9.3.drv’ timed out after 1800 seconds
+cannot build derivation ‘/nix/store/v33qbzam18fzpsg86az6pglficz1gbib-rssguard-3.5.5.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/v33qbzam18fzpsg86az6pglficz1gbib-rssguard-3.5.5.drv’ failed
 ```
-The `Glob` dependency is bumped upstream, `ansi-terminal` is not.
-
-### Steps to reproduce
-
-Run `nix-env --install purescript`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.71, NixOS, 18.03pre123588.ade98dc442e (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre124015.f59a0f7f1a6"`
- - channels(kai): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33355
