@@ -1,41 +1,28 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: Recommend use of hoogle --local
-Date: Tue, 02 Jan 2018 00:16:30 +0000
-Message-ID: <33306.patch.fa085fc07b3d@nixpkgs.nixlore.dev>
-In-Reply-To: <33306@nixpkgs.nixlore.dev>
-References: <33306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipster: 1.2.5 -> 1.4.1
+Date: Tue, 02 Jan 2018 00:16:32 +0000
+Message-ID: <33303.r86072581@nixpkgs.nixlore.dev>
+In-Reply-To: <33303@nixpkgs.nixlore.dev>
+References: <33303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33306/commits/fa085fc07b3db36ae9e5bf13ed7398ba6ca1e5d2
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33303#pullrequestreview-86072581
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works around the browser security restriction of
-disallowing links from http:// to file://.
----
- doc/languages-frameworks/haskell.md | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Success for system: x86_64-linux
 
-diff --git a/doc/languages-frameworks/haskell.md b/doc/languages-frameworks/haskell.md
-index 629db289ab1d..764fae3ce936 100644
---- a/doc/languages-frameworks/haskell.md
-+++ b/doc/languages-frameworks/haskell.md
-@@ -334,14 +334,10 @@ navigate there.
- 
- Finally, you can run
- ```shell
--hoogle server -p 8080
-+hoogle server -p 8080 --local
- ```
- and navigate to http://localhost:8080/ for your own local
--[Hoogle](https://www.haskell.org/hoogle/). Note, however, that Firefox and
--possibly other browsers disallow navigation from `http:` to `file:` URIs for
--security reasons, which might be quite an inconvenience. See [this
--page](http://kb.mozillazine.org/Links_to_local_pages_do_not_work) for
--workarounds.
-+[Hoogle](https://www.haskell.org/hoogle/).
- 
- ### How to build a Haskell project using Stack
- 
+```
+glibPreInstallPhase
+installing
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/j2z5hqlcwr5nkil2nsp3k75k07pgh03w-clipster-1.4.1
+stripping (with flags -S) in /nix/store/j2z5hqlcwr5nkil2nsp3k75k07pgh03w-clipster-1.4.1/bin 
+patching script interpreter paths in /nix/store/j2z5hqlcwr5nkil2nsp3k75k07pgh03w-clipster-1.4.1
+/nix/store/j2z5hqlcwr5nkil2nsp3k75k07pgh03w-clipster-1.4.1/bin/.clipster-wrapped: interpreter directive changed from "/usr/bin/python3" to "/nix/store/spfwvs6ypxzzzc74fbkk0hxw9dj7avk2-python3-3.6.4-env/bin/python3"
+checking for references to /tmp/nix-build-clipster-1.4.1.drv-0 in /nix/store/j2z5hqlcwr5nkil2nsp3k75k07pgh03w-clipster-1.4.1...
+/nix/store/j2z5hqlcwr5nkil2nsp3k75k07pgh03w-clipster-1.4.1
+```
