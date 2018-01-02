@@ -1,34 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meson: set checkPhase in setup hook
-Date: Tue, 02 Jan 2018 05:19:36 +0000
-Message-ID: <33311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meson: set checkPhase in setup hook
+Date: Tue, 02 Jan 2018 05:19:37 +0000
+Message-ID: <33311.patch.edd5be9effd3@nixpkgs.nixlore.dev>
+In-Reply-To: <33311@nixpkgs.nixlore.dev>
+References: <33311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33311/commits/edd5be9effd3e444bc21d1a79de3e29bd19a4448
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Removing boilerplate.
-
-###### Things done
-
-Built `json_glib` and tests are run.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/meson/setup-hook.sh         | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33311
-base-commit: aa3fa39e5cd899ae063395b69f16ca8b454fa1a5
+diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+index 25e2e69ef315..8f96e6146be0 100644
+--- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+@@ -25,3 +25,15 @@ if [ -z "$dontUseMesonConfigure" -a -z "$configurePhase" ]; then
+     setOutputFlags=
+     configurePhase=mesonConfigurePhase
+ fi
++
++mesonCheckPhase() {
++    runHook preCheck
++
++    meson test
++
++    runHook postCheck
++}
++
++if [ -z "$dontUseMesonCheck" -a -z "$checkPhase" ]; then
++    checkPhase=mesonCheckPhase
++fi
