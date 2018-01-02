@@ -1,32 +1,33 @@
-From: "benhamad" <benhamad@users.noreply.github.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandas build is failing due to tests failure
-Date: Tue, 02 Jan 2018 19:26:36 +0000
-Message-ID: <33343.c354853852@nixpkgs.nixlore.dev>
-In-Reply-To: <33343@nixpkgs.nixlore.dev>
-References: <33343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init thunderbolt at 0.9.2
+Date: Tue, 02 Jan 2018 19:31:30 +0000
+Message-ID: <33346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33343#issuecomment-354853852
-X-GitHub-Login: benhamad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33346
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to fix this using 
-```
-[chaker@cbenhamedTNTN1:~/git/nixpkgs]$ git diff                                                                                                                                                       
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix                                                                                  
-index 3d7695401f0..de21e780dd7 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -83,7 +83,7 @@ in buildPythonPackage rec {
-       -k "not test_fallback_plural and \
-           not test_ambiguous_flags and \
-           not test_ambiguous_compat and \
--          not test_argsort and not test_numpy_argsort and not test_basic_indexing \
-+          not test_argsort and not test_numpy_argsort and not test_basic_indexing and not test_unsortable\
-           ${optionalString isDarwin "and not test_locale and not test_clipboard"}"
-     runHook postCheck
-   '';
-             
-```
+###### Motivation for this change
+
+Add package for [thunderbolt userspace utilities](https://github.com/01org/thunderbolt-software-user-space).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33346
+base-commit: 58f9fd64ef3bb13a554a91757ffd736886e196c8
