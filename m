@@ -1,21 +1,22 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add the python package 'us' and update 'jellyfish'
-Date: Tue, 02 Jan 2018 17:03:42 +0000
-Message-ID: <33334.c354816331@nixpkgs.nixlore.dev>
-In-Reply-To: <33334@nixpkgs.nixlore.dev>
-References: <33334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchShebangs: preserve times, resolves #33084
+Date: Tue, 02 Jan 2018 17:05:27 +0000
+Message-ID: <33281.rc159269040@nixpkgs.nixlore.dev>
+In-Reply-To: <33281.rc159162672@nixpkgs.nixlore.dev>
+References: <33281@nixpkgs.nixlore.dev> <33281.rc159162672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33334#issuecomment-354816331
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33281#discussion_r159269040
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg @FRidh does this PR work for you because (see my comments above) I run into version issues. Here's the key error message
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -54,7 +54,11 @@ patchShebangs() {
+>                  echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
+>                  # escape the escape chars so that sed doesn't interpret them
+>                  escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
+> +                # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33084
 
-```
-Collecting jellyfish==0.5.6 (from us==1.0.0)
-  Could not find a version that satisfies the requirement jellyfish==0.5.6 (from us==1.0.0) (from versions: )
-No matching distribution found for jellyfish==0.5.6 (from us==1.0.0)
-```
+Do we have these options in the bootstrapping phase (in case this setup-hook is used there)?
