@@ -1,15 +1,15 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godef: 20160620-ee532b9 -> 20170920-b692db1
-Date: Tue, 02 Jan 2018 10:16:48 +0000
-Message-ID: <33323.c354735834@nixpkgs.nixlore.dev>
-In-Reply-To: <33323@nixpkgs.nixlore.dev>
-References: <33323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 0.12.1 -> 0.12.2
+Date: Tue, 02 Jan 2018 10:17:37 +0000
+Message-ID: <33320.c354735955@nixpkgs.nixlore.dev>
+In-Reply-To: <33320@nixpkgs.nixlore.dev>
+References: <33320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33323#issuecomment-354735834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33320#issuecomment-354735955
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg build delve
