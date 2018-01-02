@@ -1,52 +1,38 @@
-From: "zohl" <zohl@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Improve Tiny Tiny RSS service
-Date: Tue, 02 Jan 2018 20:39:17 +0000
-Message-ID: <33347.c354869558@nixpkgs.nixlore.dev>
-In-Reply-To: <33347@nixpkgs.nixlore.dev>
-References: <33347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandoc: fix build by using buildDepends to match cabal file
+Date: Tue, 02 Jan 2018 20:39:27 +0000
+Message-ID: <33352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33347#issuecomment-354869558
-X-GitHub-Login: zohl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33352
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I upgraded nixos on my server few monthes ago and got tt-rss broken too. There were problems with php configuration and wrong interpretation of exit codes in `preStart` script. Unfortunately, I manually fixed the second part and later forgot what I did.
-As for php/nginx config, mine looks now like this:
-```
-services.nginx.virtualHosts = mkIf (cfg.virtualHost != null) {
-  "${cfg.virtualHost}" = {
-    root = "${cfg.root}";
+The previously used dependency hsb2hs was a build-tools dependency,
+but file-embed is build-depends:
 
-    locations."/" = {
-      index = "index.php";
-    };
+https://github.com/jgm/pandoc/commit/ff991d1e2151479ff7dc15aba9c17251ff060408
 
-    locations."~ [^/]\.php(/|$)" = {
-      extraConfig = ''
-        fastcgi_split_path_info ^(.+?\.php)(/.*)$;
+Fixes #33349
 
-        if (!-f $document_root$fastcgi_script_name) {
-            return 404;
-        }
+###### Motivation for this change
 
-        # Mitigate https://httpoxy.org/ vulnerabilities
-        fastcgi_param HTTP_PROXY "";
+###### Things done
 
-        fastcgi_pass unix:${phpfpmSocketName};
-        fastcgi_index index.php;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-        include ${pkgs.nginx}/conf/fastcgi_params;
-        fastcgi_param PATH_INFO       $fastcgi_path_info;
-        fastcgi_param PATH_TRANSLATED $document_root$fastcgi_path_info;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        fastcgi_param HTTP_PROXY "";
-      '';
-    };
-  };
-};
-```
-As far as I remember, I got blank web page and no information in logs. Turned out, the problem was in php-variables.
-However, some people told me, that they haven't encountered any problems during setting up tt-rss.
-I had not enough time to reproduce, prepare patch and test this, so if you find this useful, feel free to include in your PR :)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33352
+base-commit: f1a6fa6eec0541d4fbc3b61aedd97c6027922976
