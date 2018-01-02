@@ -1,15 +1,15 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callCabal2nix doesn't work anymore
-Date: Tue, 02 Jan 2018 11:11:43 +0000
-Message-ID: <33235.c354745587@nixpkgs.nixlore.dev>
-In-Reply-To: <33235@nixpkgs.nixlore.dev>
-References: <33235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: Avoid patchShebangs in the darwin build
+Date: Tue, 02 Jan 2018 11:39:01 +0000
+Message-ID: <33084.c354749539@nixpkgs.nixlore.dev>
+In-Reply-To: <33084@nixpkgs.nixlore.dev>
+References: <33084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33235#issuecomment-354745587
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33084#issuecomment-354749539
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti when can we expect 2.7.2 to land in Nixpkgs?
+Cool, now I get your point about "fixing" patchShebangs, that's indeed an approach which should work as well.
