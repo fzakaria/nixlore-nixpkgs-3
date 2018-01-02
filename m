@@ -1,44 +1,30 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Improve Tiny Tiny RSS service
-Date: Tue, 02 Jan 2018 19:59:24 +0000
-Message-ID: <33347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/service.tt-rss: fix #27048
+Date: Tue, 02 Jan 2018 19:59:25 +0000
+Message-ID: <33347.patch.379ef521e789@nixpkgs.nixlore.dev>
+In-Reply-To: <33347@nixpkgs.nixlore.dev>
+References: <33347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33347/commits/379ef521e7897018dbf1c4d39a370bb382cd7c8c
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tiny Tiny RSS service was broken, see: https://github.com/NixOS/nixpkgs/issues/27048
-
-This pull request fixes that and also makes a few small improvements to the service, in my opinion. Comments and feedback welcome.
-
-To activate Tiny Tiny RSS service, this suffices:
-```
-    services.tt-rss = {
-      enable = true;
-      virtualHost = "domain.com";
-      selfUrlPath = "http://domain.com/";
-      database.type = "mysql";
-    };
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/tt-rss.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33347
-base-commit: d99321cf68a2b200112f384f311de2c1f87d39d8
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index 76b0ee6da968..35457a1cdb8f 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -479,7 +479,6 @@ let
+             fastcgi_split_path_info ^(.+\.php)(/.+)$;
+             fastcgi_pass unix:${phpfpmSocketName};
+             fastcgi_index index.php;
+-            fastcgi_param SCRIPT_FILENAME ${cfg.root}/$fastcgi_script_name;
+           '';
+         };
+       };
