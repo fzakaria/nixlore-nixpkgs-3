@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] webkitgtk: Fix webkitgtk for macOS
-Date: Tue, 02 Jan 2018 16:25:38 +0000
-Message-ID: <33307.r86179133@nixpkgs.nixlore.dev>
-In-Reply-To: <33307@nixpkgs.nixlore.dev>
-References: <33307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fac: init at 1.0.1
+Date: Tue, 02 Jan 2018 16:33:45 +0000
+Message-ID: <33332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33307#pullrequestreview-86179133
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33332
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Fixes #33321.
 
-```
-[ 39%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/MathMLNames.cpp.o
-[ 39%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/XLinkNames.cpp.o
-[ 40%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGElementWrapperFactory.cpp.o
-[ 40%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/SVGElementFactory.cpp.o
-[ 40%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/SVGNames.cpp.o
-[ 40%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/MathMLElementFactory.cpp.o
-[ 40%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/XMLNSNames.cpp.o
-[ 40%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/XMLNames.cpp.o
-building of '/nix/store/5kx1hwh6salag7h86krxzk83rsjdik3z-webkitgtk-2.18.4.drv' timed out after 3600 seconds
-error: build of '/nix/store/5kx1hwh6salag7h86krxzk83rsjdik3z-webkitgtk-2.18.4.drv' failed
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@jtojnar I've listed us both as maintainers, hopefully that's okay? :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33332
+base-commit: 2b4502c78eee1426ae1762271145193f79feaeab
