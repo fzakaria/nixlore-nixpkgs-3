@@ -1,727 +1,212 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ghc: Clean up, and add `passthru.targetPrefix`, in preparation for cross
-Date: Tue, 02 Jan 2018 22:52:46 +0000
-Message-ID: <33358.patch.a5cc983c45fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] haskell infra: Fix cross as much as possible without changing hashes
+Date: Tue, 02 Jan 2018 22:52:47 +0000
+Message-ID: <33358.patch.a224dfc2532f@nixpkgs.nixlore.dev>
 In-Reply-To: <33358@nixpkgs.nixlore.dev>
 References: <33358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33358/commits/a5cc983c45fc8b2d0f6b7aa70f0f1911d35c1a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33358/commits/a224dfc2532fd3b06ba12bd81bd76f6cecb08d9d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No hashes should be changed.
 ---
- .../compilers/ghc/6.10.2-binary.nix           |  5 ++
- pkgs/development/compilers/ghc/6.10.4.nix     |  5 ++
- pkgs/development/compilers/ghc/6.12.3.nix     |  5 ++
- .../compilers/ghc/7.0.4-binary.nix            |  5 ++
- pkgs/development/compilers/ghc/7.0.4.nix      |  5 ++
- .../compilers/ghc/7.10.3-binary.nix           |  5 ++
- pkgs/development/compilers/ghc/7.10.3.nix     | 30 ++++++++---
- pkgs/development/compilers/ghc/7.2.2.nix      | 10 +++-
- .../compilers/ghc/7.4.2-binary.nix            |  5 ++
- pkgs/development/compilers/ghc/7.4.2.nix      | 10 +++-
- pkgs/development/compilers/ghc/7.6.3.nix      | 10 +++-
- .../compilers/ghc/7.8.4-binary.nix            |  5 ++
- pkgs/development/compilers/ghc/7.8.4.nix      | 10 +++-
- pkgs/development/compilers/ghc/8.0.2.nix      | 37 ++++++++-----
- .../compilers/ghc/8.2.1-binary.nix            |  5 ++
- pkgs/development/compilers/ghc/8.2.2.nix      | 53 ++++++++++++-------
- pkgs/development/compilers/ghc/head.nix       | 48 ++++++++++-------
- 17 files changed, 187 insertions(+), 66 deletions(-)
+ .../haskell-modules/generic-builder.nix       | 37 +++++++++++--------
+ .../haskell-modules/make-package-set.nix      | 25 ++++++++-----
+ .../haskell-modules/with-packages-wrapper.nix |  5 +--
+ .../darwin/ghc-standalone-archive/default.nix |  3 +-
+ 4 files changed, 40 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/6.10.2-binary.nix b/pkgs/development/compilers/ghc/6.10.2-binary.nix
-index fb2e1a2a2595..03831f3b6b6f 100644
---- a/pkgs/development/compilers/ghc/6.10.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/6.10.2-binary.nix
-@@ -4,6 +4,9 @@
- , enableIntegerSimple ? false
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 4df554a6b396..d24b2ca4143b 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -1,7 +1,14 @@
+-{ stdenv, fetchurl, ghc, pkgconfig, glibcLocales, coreutils, gnugrep, gnused
+-, jailbreak-cabal, hscolour, cpphs, nodejs, lib, removeReferencesTo
++{ stdenv, buildPackages, ghc
++, jailbreak-cabal, hscolour, cpphs, nodejs
++, buildPlatform, hostPlatform
  }:
- 
-+# Prebuilt only does native
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
+-let isCross = (ghc.cross or null) != null; in
 +
- stdenv.mkDerivation rec {
-   version = "6.10.2";
- 
-@@ -93,6 +96,8 @@ stdenv.mkDerivation rec {
-     [ $(./main) == "yes" ]
-   '';
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/6.10.4.nix b/pkgs/development/compilers/ghc/6.10.4.nix
-index c56762edd24e..18b4385834dd 100644
---- a/pkgs/development/compilers/ghc/6.10.4.nix
-+++ b/pkgs/development/compilers/ghc/6.10.4.nix
-@@ -1,5 +1,8 @@
- {stdenv, fetchurl, libedit, ghc, perl, gmp, ncurses}:
- 
-+# TODO(@Ericson2314): Cross compilation support
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- stdenv.mkDerivation rec {
-   version = "6.10.4";
- 
-@@ -22,6 +25,8 @@ stdenv.mkDerivation rec {
- 
-   NIX_CFLAGS_COMPILE = "-fomit-frame-pointer";
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/6.12.3.nix b/pkgs/development/compilers/ghc/6.12.3.nix
-index a46ef66a8cb7..a9779ab49fb4 100644
---- a/pkgs/development/compilers/ghc/6.12.3.nix
-+++ b/pkgs/development/compilers/ghc/6.12.3.nix
-@@ -1,5 +1,8 @@
- {stdenv, fetchurl, ghc, perl, gmp, ncurses}:
- 
-+# TODO(@Ericson2314): Cross compilation support
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- stdenv.mkDerivation rec {
-   version = "6.12.3";
- 
-@@ -33,6 +36,8 @@ stdenv.mkDerivation rec {
-   # that in turn causes GHCi to abort
-   stripDebugFlags=["-S" "--keep-file-symbols"];
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/7.0.4-binary.nix b/pkgs/development/compilers/ghc/7.0.4-binary.nix
-index c518c67d16b1..d9b4ff167825 100644
---- a/pkgs/development/compilers/ghc/7.0.4-binary.nix
-+++ b/pkgs/development/compilers/ghc/7.0.4-binary.nix
-@@ -3,6 +3,9 @@
- , ncurses5, gmp, libiconv
- }:
- 
-+# Prebuilt only does native
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- let
-   libPath = stdenv.lib.makeLibraryPath ([
-     ncurses5 gmp
-@@ -131,6 +134,8 @@ stdenv.mkDerivation rec {
-     [ $(./main) == "yes" ]
-   '';
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta.license = stdenv.lib.licenses.bsd3;
-   meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
- }
-diff --git a/pkgs/development/compilers/ghc/7.0.4.nix b/pkgs/development/compilers/ghc/7.0.4.nix
-index 9d052ddb246f..a1931411d94b 100644
---- a/pkgs/development/compilers/ghc/7.0.4.nix
-+++ b/pkgs/development/compilers/ghc/7.0.4.nix
-@@ -1,5 +1,8 @@
- { stdenv, fetchurl, ghc, perl, gmp, ncurses, libiconv }:
- 
-+# TODO(@Ericson2314): Cross compilation support
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- stdenv.mkDerivation rec {
-   version = "7.0.4";
-   name = "ghc-${version}";
-@@ -42,6 +45,8 @@ stdenv.mkDerivation rec {
-   # that in turn causes GHCi to abort
-   stripDebugFlags=["-S" "--keep-file-symbols"];
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/7.10.3-binary.nix b/pkgs/development/compilers/ghc/7.10.3-binary.nix
-index 84b6157c8656..6fed39317c75 100644
---- a/pkgs/development/compilers/ghc/7.10.3-binary.nix
-+++ b/pkgs/development/compilers/ghc/7.10.3-binary.nix
-@@ -4,6 +4,9 @@
- , gcc
- }:
- 
-+# Prebuilt only does native
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- let
-   libPath = stdenv.lib.makeLibraryPath ([
-     ncurses5 gmp
-@@ -148,6 +151,8 @@ stdenv.mkDerivation rec {
-     [ $(./main) == "yes" ]
-   '';
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta.license = stdenv.lib.licenses.bsd3;
-   meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin" "armv7l-linux"];
- }
-diff --git a/pkgs/development/compilers/ghc/7.10.3.nix b/pkgs/development/compilers/ghc/7.10.3.nix
-index d573a22e0ae8..373172540db4 100644
---- a/pkgs/development/compilers/ghc/7.10.3.nix
-+++ b/pkgs/development/compilers/ghc/7.10.3.nix
-@@ -1,14 +1,28 @@
--{ stdenv, fetchurl, fetchpatch, bootPkgs, perl, ncurses, libiconv, targetPackages, coreutils
--, libxml2, libxslt, docbook_xsl, docbook_xml_dtd_45, docbook_xml_dtd_42, hscolour
-+{ stdenv, targetPackages
-+, buildPlatform, hostPlatform, targetPlatform
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+# build-tools
-+, bootPkgs, hscolour
-+, coreutils, fetchurl, fetchpatch, perl
-+, docbook_xsl, docbook_xml_dtd_45, docbook_xml_dtd_42, libxml2, libxslt
-+
-+, libiconv ? null, ncurses
-+
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
-+  enableIntegerSimple ? false, gmp ? null
- }:
- 
-+assert !enableIntegerSimple -> gmp != null;
-+
- let
-   inherit (bootPkgs) ghc;
- 
-+  # TODO(@Ericson2314) Make unconditional
-+  targetPrefix = stdenv.lib.optionalString
-+    (targetPlatform != hostPlatform)
-+    "${targetPlatform.config}-";
-+
-   docFixes = fetchurl {
-     url = "https://downloads.haskell.org/~ghc/7.10.3/ghc-7.10.3a.patch";
-     sha256 = "1j45z4kcd3w1rzm4hapap2xc16bbh942qnzzdbdjcwqznsccznf0";
-@@ -18,10 +32,10 @@ in
- 
- stdenv.mkDerivation rec {
-   version = "7.10.3";
--  name = "ghc-${version}";
-+  name = "${targetPrefix}ghc-${version}";
- 
-   src = fetchurl {
--    url = "https://downloads.haskell.org/~ghc/${version}/${name}-src.tar.xz";
-+    url = "https://downloads.haskell.org/~ghc/${version}/ghc-${version}-src.tar.xz";
-     sha256 = "1vsgmic8csczl62ciz51iv8nhrkm72lyhbz7p7id13y2w7fcx46g";
-   };
- 
-@@ -62,7 +76,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     # Install the bash completion file.
--    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/ghc
-+    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
-     # Patch scripts to include "readelf" and "cat" in $PATH.
-     for i in "$out/bin/"*; do
-@@ -73,7 +87,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    inherit bootPkgs;
-+    inherit bootPkgs targetPrefix;
-   };
- 
-   meta = {
-diff --git a/pkgs/development/compilers/ghc/7.2.2.nix b/pkgs/development/compilers/ghc/7.2.2.nix
-index dd3b5cb2ebcb..15f860dd2114 100644
---- a/pkgs/development/compilers/ghc/7.2.2.nix
-+++ b/pkgs/development/compilers/ghc/7.2.2.nix
-@@ -1,10 +1,14 @@
- { stdenv, fetchurl, ghc, perl, ncurses, libiconv
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
-+  enableIntegerSimple ? false, gmp ? null
- }:
- 
-+# TODO(@Ericson2314): Cross compilation support
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+assert !enableIntegerSimple -> gmp != null;
-+
- stdenv.mkDerivation rec {
-   version = "7.2.2";
-   name = "ghc-${version}";
-@@ -51,6 +55,8 @@ stdenv.mkDerivation rec {
-   # that in turn causes GHCi to abort
-   stripDebugFlags=["-S" "--keep-file-symbols"];
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/7.4.2-binary.nix b/pkgs/development/compilers/ghc/7.4.2-binary.nix
-index 3cb28e2c8207..70c8797c264e 100644
---- a/pkgs/development/compilers/ghc/7.4.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/7.4.2-binary.nix
-@@ -3,6 +3,9 @@
- , ncurses5, gmp, libiconv
- }:
- 
-+# Prebuilt only does native
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- let
-   libPath = stdenv.lib.makeLibraryPath ([
-     ncurses5 gmp
-@@ -133,6 +136,8 @@ stdenv.mkDerivation rec {
-     [ $(./main) == "yes" ]
-   '';
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta.license = stdenv.lib.licenses.bsd3;
-   meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
- }
-diff --git a/pkgs/development/compilers/ghc/7.4.2.nix b/pkgs/development/compilers/ghc/7.4.2.nix
-index e5bc4724c9eb..d28980a01d33 100644
---- a/pkgs/development/compilers/ghc/7.4.2.nix
-+++ b/pkgs/development/compilers/ghc/7.4.2.nix
-@@ -1,10 +1,14 @@
- { stdenv, fetchurl, ghc, perl, ncurses, libiconv
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
-+  enableIntegerSimple ? false, gmp ? null
- }:
- 
-+# TODO(@Ericson2314): Cross compilation support
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+assert !enableIntegerSimple -> gmp != null;
-+
- stdenv.mkDerivation rec {
-   version = "7.4.2";
- 
-@@ -52,6 +56,8 @@ stdenv.mkDerivation rec {
-   # that in turn causes GHCi to abort
-   stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/7.6.3.nix b/pkgs/development/compilers/ghc/7.6.3.nix
-index fde4ca2aa37d..7549b43bce17 100644
---- a/pkgs/development/compilers/ghc/7.6.3.nix
-+++ b/pkgs/development/compilers/ghc/7.6.3.nix
-@@ -1,10 +1,14 @@
- { stdenv, fetchurl, ghc, perl, ncurses, libiconv
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
-+  enableIntegerSimple ? false, gmp ? null
- }:
- 
-+# TODO(@Ericson2314): Cross compilation support
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+assert !enableIntegerSimple -> gmp != null;
-+
- let
-   # The "-Wa,--noexecstack" options might be needed only with GNU ld (as opposed
-   # to the gold linker). It prevents binaries' stacks from being marked as
-@@ -78,6 +82,8 @@ in stdenv.mkDerivation rec {
-   # that in turn causes GHCi to abort
-   stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/7.8.4-binary.nix b/pkgs/development/compilers/ghc/7.8.4-binary.nix
-index 9525536ef0dd..58a9370b3213 100644
---- a/pkgs/development/compilers/ghc/7.8.4-binary.nix
-+++ b/pkgs/development/compilers/ghc/7.8.4-binary.nix
-@@ -3,6 +3,9 @@
- , ncurses5, gmp, libiconv
- }:
- 
-+# Prebuilt only does native
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- let
-   libPath = stdenv.lib.makeLibraryPath ([
-     ncurses5 gmp
-@@ -146,6 +149,8 @@ stdenv.mkDerivation rec {
-     [ $(./main) == "yes" ]
-   '';
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta.license = stdenv.lib.licenses.bsd3;
-   meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
- }
-diff --git a/pkgs/development/compilers/ghc/7.8.4.nix b/pkgs/development/compilers/ghc/7.8.4.nix
-index 5a380c75c69f..7cea395efc99 100644
---- a/pkgs/development/compilers/ghc/7.8.4.nix
-+++ b/pkgs/development/compilers/ghc/7.8.4.nix
-@@ -1,10 +1,14 @@
- { stdenv, fetchurl, ghc, perl, ncurses, libiconv
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
-+  enableIntegerSimple ? false, gmp ? null
- }:
- 
-+# TODO(@Ericson2314): Cross compilation support
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+assert !enableIntegerSimple -> gmp != null;
-+
- stdenv.mkDerivation (rec {
-   version = "7.8.4";
-   name = "ghc-${version}";
-@@ -49,6 +53,8 @@ stdenv.mkDerivation (rec {
-   # that in turn causes GHCi to abort
-   stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta = {
-     homepage = http://haskell.org/ghc;
-     description = "The Glasgow Haskell Compiler";
-diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
-index d475e3438b4b..924f927b0bc4 100644
---- a/pkgs/development/compilers/ghc/8.0.2.nix
-+++ b/pkgs/development/compilers/ghc/8.0.2.nix
-@@ -1,21 +1,33 @@
--{ stdenv, lib, fetchurl, fetchpatch, bootPkgs, perl, ncurses, libiconv, targetPackages, coreutils
--, hscolour, patchutils, sphinx
-+{ stdenv, targetPackages
-+, buildPlatform, hostPlatform, targetPlatform
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+# build-tools
-+, bootPkgs, hscolour
-+, coreutils, fetchurl, fetchpatch, patchutils, perl, sphinx
-+
-+, libiconv ? null, ncurses
-+
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
--, cross ? null
-+  enableIntegerSimple ? false, gmp ? null
- }:
- 
-+assert !enableIntegerSimple -> gmp != null;
-+
- let
-   inherit (bootPkgs) ghc;
-+
-+  # TODO(@Ericson2314) Make unconditional
-+  targetPrefix = stdenv.lib.optionalString
-+    (targetPlatform != hostPlatform)
-+    "${targetPlatform.config}-";
- in
- stdenv.mkDerivation rec {
-   version = "8.0.2";
--  name = "ghc-${version}";
-+  name = "${targetPrefix}ghc-${version}";
- 
-   src = fetchurl {
--    url = "https://downloads.haskell.org/~ghc/8.0.2/${name}-src.tar.xz";
-+    url = "https://downloads.haskell.org/~ghc/8.0.2/ghc-${version}-src.tar.xz";
-     sha256 = "1c8qc4fhkycynk4g1f9hvk53dj6a1vvqi6bklqznns6hw59m8qhi";
-   };
- 
-@@ -47,19 +59,20 @@ stdenv.mkDerivation rec {
-     "--with-gmp-includes=${gmp.dev}/include" "--with-gmp-libraries=${gmp.out}/lib"
-   ] ++ stdenv.lib.optional stdenv.isDarwin [
-     "--with-iconv-includes=${libiconv}/include" "--with-iconv-libraries=${libiconv}/lib"
--  ] ++
-+  ] ++ stdenv.lib.optionals (targetPlatform.isDarwin && targetPlatform.isAarch64) [
-     # fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
--    lib.optional (cross.config or null == "aarch64-apple-darwin14") "--disable-large-address-space";
-+    "--disable-large-address-space"
-+  ];
- 
-   # required, because otherwise all symbols from HSffi.o are stripped, and
-   # that in turn causes GHCi to abort
-   stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
- 
-   postInstall = ''
--    paxmark m $out/lib/${name}/bin/{ghc,haddock}
-+    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
- 
-     # Install the bash completion file.
--    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/ghc
-+    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
-     # Patch scripts to include "readelf" and "cat" in $PATH.
-     for i in "$out/bin/"*; do
-@@ -70,7 +83,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    inherit bootPkgs;
-+    inherit bootPkgs targetPrefix;
-   };
- 
-   meta = {
-diff --git a/pkgs/development/compilers/ghc/8.2.1-binary.nix b/pkgs/development/compilers/ghc/8.2.1-binary.nix
-index 1242c6ae1b0f..b3b5e2eceec0 100644
---- a/pkgs/development/compilers/ghc/8.2.1-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.2.1-binary.nix
-@@ -3,6 +3,9 @@
- , ncurses5, gmp, libiconv
- }:
- 
-+# Prebuilt only does native
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
- let
-   libPath = stdenv.lib.makeLibraryPath ([
-     ncurses5 gmp
-@@ -151,6 +154,8 @@ stdenv.mkDerivation rec {
-     [ $(./main) == "yes" ]
-   '';
- 
-+  passthru = { targetPrefix = ""; };
-+
-   meta.license = stdenv.lib.licenses.bsd3;
-   meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin" "armv7l-linux" "aarch64-linux"];
- }
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index 736a6edc365b..7ff172ff3b1c 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -1,16 +1,29 @@
--{ stdenv, lib, fetchurl, bootPkgs, perl, ncurses, libiconv, binutils, coreutils
--, autoconf, automake, happy, alex, python3, sphinx, hscolour
--, buildPlatform, targetPlatform , selfPkgs, cross ? null
-+{ stdenv, targetPackages
-+, buildPlatform, hostPlatform, targetPlatform
-+, selfPkgs, cross ? null
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+# build-tools
-+, bootPkgs, alex, happy, hscolour
-+, autoconf, automake, coreutils, fetchurl, perl, python3, sphinx
-+
-+, libiconv ? null, ncurses
-+
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
-+  enableIntegerSimple ? false, gmp ? null
- }:
- 
-+assert !enableIntegerSimple -> gmp != null;
-+
- let
-   inherit (bootPkgs) ghc;
-   version = "8.2.2";
- 
-+  # TODO(@Ericson2314) Make unconditional
-+  targetPrefix = stdenv.lib.optionalString
-+    (targetPlatform != hostPlatform)
-+    "${targetPlatform.config}-";
-+
-   commonBuildInputs = [ alex autoconf automake ghc happy hscolour perl python3 sphinx ];
-   commonPreConfigure =  ''
-     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
-@@ -50,28 +63,28 @@ in stdenv.mkDerivation (rec {
- 
-   # required, because otherwise all symbols from HSffi.o are stripped, and
-   # that in turn causes GHCi to abort
--  stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
-+  stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!targetPlatform.isDarwin) "--keep-file-symbols";
- 
-   checkTarget = "test";
- 
-   postInstall = ''
--    paxmark m $out/lib/${name}/bin/{ghc,haddock}
-+    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
- 
-     # Install the bash completion file.
--    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/ghc
-+    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
-     # Patch scripts to include "readelf" and "cat" in $PATH.
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${stdenv.lib.makeBinPath [ binutils coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${stdenv.lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-     done
-   '';
- 
-   outputs = [ "out" "doc" ];
- 
-   passthru = {
--    inherit bootPkgs;
-+    inherit bootPkgs targetPrefix;
-   } // stdenv.lib.optionalAttrs (targetPlatform != buildPlatform) {
-     crossCompiler = selfPkgs.ghc.override {
-       cross = targetPlatform;
-@@ -94,24 +107,24 @@ in stdenv.mkDerivation (rec {
-   '';
- 
-   configureFlags = [
--    "CC=${stdenv.ccCross}/bin/${cross.config}-cc"
--    "LD=${stdenv.binutils}/bin/${cross.config}-ld"
--    "AR=${stdenv.binutils}/bin/${cross.config}-ar"
--    "NM=${stdenv.binutils}/bin/${cross.config}-nm"
--    "RANLIB=${stdenv.binutils}/bin/${cross.config}-ranlib"
-+    "CC=${stdenv.cc}/bin/${cross.config}-cc"
-+    "LD=${stdenv.cc.bintools}/bin/${cross.config}-ld"
-+    "AR=${stdenv.cc.bintools}/bin/${cross.config}-ar"
-+    "NM=${stdenv.cc.bintools}/bin/${cross.config}-nm"
-+    "RANLIB=${stdenv.cc.bintools}/bin/${cross.config}-ranlib"
-     "--target=${cross.config}"
-     "--enable-bootstrap-with-devel-snapshot"
-   ] ++
-     # fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
--    lib.optional (cross.config or null == "aarch64-apple-darwin14") "--disable-large-address-space";
-+    stdenv.lib.optional (cross.config or null == "aarch64-apple-darwin14") "--disable-large-address-space";
- 
--  buildInputs = commonBuildInputs ++ [ stdenv.ccCross stdenv.binutils ];
-+  buildInputs = commonBuildInputs;
- 
--  dontSetConfigureCross = true;
-+  configurePlatforms = [];
- 
-   passthru = {
-     inherit bootPkgs cross;
--    cc = "${stdenv.ccCross}/bin/${cross.config}-cc";
--    ld = "${stdenv.binutils}/bin/${cross.config}-ld";
-+    cc = "${stdenv.cc}/bin/${cross.config}-cc";
-+    ld = "${stdenv.cc}/bin/${cross.config}-ld";
-   };
- })
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 3f5dfa65958f..00cf46abd522 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -1,20 +1,33 @@
--{ stdenv, lib, fetchgit, bootPkgs, perl, ncurses, libiconv, targetPackages, coreutils
--, autoconf, automake, happy, alex, python3, buildPlatform, targetPlatform
-+{ stdenv, targetPackages
-+, buildPlatform, hostPlatform, targetPlatform
- , selfPkgs, cross ? null
- 
--  # If enabled GHC will be build with the GPL-free but slower integer-simple
-+# build-tools
-+, bootPkgs, alex, happy
-+, autoconf, automake, coreutils, fetchgit, perl, python3
-+
-+, libiconv ? null, ncurses
-+
-+, # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--, enableIntegerSimple ? false, gmp
-+  enableIntegerSimple ? false, gmp ? null
-+
- , version ? "8.5.20171209"
- }:
- 
-+assert !enableIntegerSimple -> gmp != null;
-+
- let
-   inherit (bootPkgs) ghc;
- 
--  commonBuildInputs = [ ghc perl autoconf automake happy alex python3 ];
--
-   rev = "4335c07ca7e64624819b22644d7591853826bd75";
- 
-+  # TODO(@Ericson2314) Make unconditional
-+  targetPrefix = stdenv.lib.optionalString
-+    (targetPlatform != hostPlatform)
-+    "${targetPlatform.config}-";
-+
-+  commonBuildInputs = [ ghc perl autoconf automake happy alex python3 ];
-   commonPreConfigure =  ''
-     echo ${version} >VERSION
-     echo ${rev} >GIT_COMMIT_ID
-@@ -27,7 +40,8 @@ let
-   '' + stdenv.lib.optionalString enableIntegerSimple ''
-     echo "INTEGER_LIBRARY=integer-simple" > mk/build.mk
-   '';
--in stdenv.mkDerivation (rec {
++let
++  isCross = buildPlatform != hostPlatform;
++  inherit (buildPackages)
++    fetchurl removeReferencesTo
++    pkgconfig coreutils gnugrep gnused glibcLocales;
 +in
-+stdenv.mkDerivation (rec {
-   inherit version rev;
-   name = "ghc-${version}";
  
-@@ -57,15 +71,15 @@ in stdenv.mkDerivation (rec {
+ { pname
+ , dontStrip ? (ghc.isGhcjs or false)
+@@ -20,8 +27,8 @@ let isCross = (ghc.cross or null) != null; in
+ , enableLibraryProfiling ? false
+ , enableExecutableProfiling ? false
+ # TODO enable shared libs for cross-compiling
+-, enableSharedExecutables ? !isCross && (((ghc.isGhcjs or false) || stdenv.lib.versionOlder "7.7" ghc.version))
+-, enableSharedLibraries ? !isCross && (((ghc.isGhcjs or false) || stdenv.lib.versionOlder "7.7" ghc.version))
++, enableSharedExecutables ? ((ghc.isGhcjs or false) || stdenv.lib.versionOlder "7.7" ghc.version)
++, enableSharedLibraries ? ((ghc.isGhcjs or false) || stdenv.lib.versionOlder "7.7" ghc.version)
+ , enableSplitObjs ? null # OBSOLETE, use enableDeadCodeElimination
+ , enableDeadCodeElimination ? (!stdenv.isDarwin)  # TODO: use -dead_strip  for darwin
+ , enableStaticLibraries ? true
+@@ -53,7 +60,7 @@ let isCross = (ghc.cross or null) != null; in
+ , shellHook ? ""
+ , coreSetup ? false # Use only core packages to build Setup.hs.
+ , useCpphs ? false
+-, hardeningDisable ? lib.optional (ghc.isHaLVM or false) "all"
++, hardeningDisable ? stdenv.lib.optional (ghc.isHaLVM or false) "all"
+ , enableSeparateDataOutput ? false
+ , enableSeparateDocOutput ? doHaddock
+ } @ args:
+@@ -102,10 +109,10 @@ let
+   enableParallelBuilding = (versionOlder "7.8" ghc.version && !hasActiveLibrary) || versionOlder "8.0.1" ghc.version;
  
-   # required, because otherwise all symbols from HSffi.o are stripped, and
-   # that in turn causes GHCi to abort
--  stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!stdenv.isDarwin) "--keep-file-symbols";
-+  stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!targetPlatform.isDarwin) "--keep-file-symbols";
+   crossCabalFlags = [
+-    "--with-ghc=${ghc.cross.config}-ghc"
+-    "--with-ghc-pkg=${ghc.cross.config}-ghc-pkg"
+-    "--with-gcc=${ghc.cc}"
+-    "--with-ld=${ghc.ld}"
++    "--with-ghc=${ghc.targetPrefix}ghc"
++    "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
++    "--with-gcc=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
++    "--with-ld=${stdenv.cc.bintools}/bin/${stdenv.cc.bintools.targetPrefix}ld"
+     "--with-hsc2hs=${nativeGhc}/bin/hsc2hs"
+   ] ++ (if isHaLVM then [] else ["--hsc2hs-options=--cross-compile"]);
  
-   checkTarget = "test";
+@@ -135,7 +142,7 @@ let
+   ] ++ optionals isGhcjs [
+     "--ghcjs"
+   ] ++ optionals isCross ([
+-    "--configure-option=--host=${ghc.cross.config}"
++    "--configure-option=--host=${hostPlatform.config}"
+   ] ++ crossCabalFlags);
  
-   postInstall = ''
--    paxmark m $out/lib/${name}/bin/{ghc,haddock}
-+    paxmark m $out/lib/${name}/bin/${if targetPlatform != hostPlatform then "ghc" else "{ghc,haddock}"}
+   setupCompileFlags = [
+@@ -171,8 +178,7 @@ let
+   setupBuilder = if isCross then "${nativeGhc}/bin/ghc" else ghcCommand;
+   setupCommand = "./Setup";
+   ghcCommand' = if isGhcjs then "ghcjs" else "ghc";
+-  crossPrefix = if (ghc.cross or null) != null then "${ghc.cross.config}-" else "";
+-  ghcCommand = "${crossPrefix}${ghcCommand'}";
++  ghcCommand = "${ghc.targetPrefix}${ghcCommand'}";
+   ghcCommandCaps= toUpper ghcCommand';
  
-     # Install the bash completion file.
--    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/ghc
-+    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+ in
+@@ -269,6 +275,8 @@ stdenv.mkDerivation ({
+     runHook postCompileBuildDriver
+   '';
  
-     # Patch scripts to include "readelf" and "cat" in $PATH.
-     for i in "$out/bin/"*; do
-@@ -78,7 +92,7 @@ in stdenv.mkDerivation (rec {
-   outputs = [ "out" "doc" ];
++  inherit configureFlags;
++
+   configurePhase = ''
+     runHook preConfigure
  
-   passthru = {
--    inherit bootPkgs;
-+    inherit bootPkgs targetPrefix;
-   } // stdenv.lib.optionalAttrs (targetPlatform != buildPlatform) {
-     crossCompiler = selfPkgs.ghc.override {
-       cross = targetPlatform;
-@@ -102,15 +116,15 @@ in stdenv.mkDerivation (rec {
+@@ -402,7 +410,6 @@ stdenv.mkDerivation ({
+ // optionalAttrs (postCompileBuildDriver != "") { inherit postCompileBuildDriver; }
+ // optionalAttrs (preUnpack != "")      { inherit preUnpack; }
+ // optionalAttrs (postUnpack != "")     { inherit postUnpack; }
+-// optionalAttrs (configureFlags != []) { inherit configureFlags; }
+ // optionalAttrs (patches != [])        { inherit patches; }
+ // optionalAttrs (patchPhase != "")     { inherit patchPhase; }
+ // optionalAttrs (preConfigure != "")   { inherit preConfigure; }
+@@ -421,5 +428,5 @@ stdenv.mkDerivation ({
+ // optionalAttrs (postFixup != "")      { inherit postFixup; }
+ // optionalAttrs (dontStrip)            { inherit dontStrip; }
+ // optionalAttrs (hardeningDisable != []) { inherit hardeningDisable; }
+-// optionalAttrs (stdenv.isLinux)       { LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
++// optionalAttrs (buildPlatform.isLinux){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+ )
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 7ac0ef509f41..448c6e0e4370 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -1,7 +1,10 @@
+ # This expression takes a file like `hackage-packages.nix` and constructs
+ # a full package set out of that.
  
-   configureFlags = [
-     "CC=${stdenv.cc}/bin/${cross.config}-cc"
--    "LD=${stdenv.cc}/bin/${cross.config}-ld"
--    "AR=${stdenv.cc}/bin/${cross.config}-ar"
--    "NM=${stdenv.cc}/bin/${cross.config}-nm"
--    "RANLIB=${stdenv.cc}/bin/${cross.config}-ranlib"
-+    "LD=${stdenv.cc.bintools}/bin/${cross.config}-ld"
-+    "AR=${stdenv.cc.bintools}/bin/${cross.config}-ar"
-+    "NM=${stdenv.cc.bintools}/bin/${cross.config}-nm"
-+    "RANLIB=${stdenv.cc.bintools}/bin/${cross.config}-ranlib"
-     "--target=${cross.config}"
-     "--enable-bootstrap-with-devel-snapshot"
-   ] ++
-     # fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
--    lib.optional (cross.config or null == "aarch64-apple-darwin14") "--disable-large-address-space";
-+    stdenv.lib.optional (cross.config or null == "aarch64-apple-darwin14") "--disable-large-address-space";
+-{ # package-set used for non-haskell dependencies (all of nixpkgs)
++{ # package-set used for build tools (all of nixpkgs)
++  buildPackages
++
++, # package-set used for non-haskell dependencies (all of nixpkgs)
+   pkgs
  
-   buildInputs = commonBuildInputs;
+ , # stdenv to use for building haskell packages
+@@ -28,19 +31,21 @@
+ self:
  
-@@ -118,9 +132,7 @@ in stdenv.mkDerivation (rec {
+ let
++  inherit (stdenv) buildPlatform hostPlatform;
  
-   passthru = {
-     inherit bootPkgs cross;
--
-     cc = "${stdenv.cc}/bin/${cross.config}-cc";
--
-     ld = "${stdenv.cc}/bin/${cross.config}-ld";
-   };
- })
+   inherit (stdenv.lib) fix' extends makeOverridable;
+   inherit (haskellLib) overrideCabal;
+ 
++  buildHaskellPackages = if hostPlatform != buildPlatform
++                         then self.ghc.bootPkgs
++                         else self;
++
+   mkDerivationImpl = pkgs.callPackage ./generic-builder.nix {
+     inherit stdenv;
+-    inherit (pkgs) fetchurl pkgconfig glibcLocales coreutils gnugrep gnused;
+-    nodejs = pkgs.nodejs-slim;
+-    jailbreak-cabal = if (self.ghc.cross or null) != null
+-      then self.ghc.bootPkgs.jailbreak-cabal
+-      else self.jailbreak-cabal;
++    nodejs = buildPackages.nodejs-slim;
++    inherit (buildHaskellPackages) jailbreak-cabal;
+     inherit (self) ghc;
+-    hscolour = overrideCabal self.hscolour (drv: {
++    hscolour = overrideCabal buildHaskellPackages.hscolour (drv: {
+       isLibrary = false;
+       doHaddock = false;
+       hyperlinkSource = false;      # Avoid depending on hscolour for this build.
+@@ -104,13 +109,13 @@ let
+   haskellSrc2nix = { name, src, sha256 ? null }:
+     let
+       sha256Arg = if isNull sha256 then "--sha256=" else ''--sha256="${sha256}"'';
+-    in pkgs.stdenv.mkDerivation {
++    in pkgs.buildPackages.stdenv.mkDerivation {
+       name = "cabal2nix-${name}";
+-      buildInputs = [ pkgs.haskellPackages.cabal2nix ];
++      nativeBuildInputs = [ pkgs.buildPackages.haskellPackages.cabal2nix ];
+       preferLocalBuild = true;
+       phases = ["installPhase"];
+       LANG = "en_US.UTF-8";
+-      LOCALE_ARCHIVE = pkgs.lib.optionalString pkgs.stdenv.isLinux "${pkgs.glibcLocales}/lib/locale/locale-archive";
++      LOCALE_ARCHIVE = pkgs.lib.optionalString buildPlatform.isLinux "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+       installPhase = ''
+         export HOME="$TMP"
+         mkdir -p "$out"
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index ac484b3c1124..d92201b87673 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -36,9 +36,8 @@ let
+   isHaLVM       = ghc.isHaLVM or false;
+   ghc761OrLater = isGhcjs || isHaLVM || lib.versionOlder "7.6.1" ghc.version;
+   packageDBFlag = if ghc761OrLater then "--global-package-db" else "--global-conf";
+-  ghcCommand'   = if isGhcjs then "ghcjs" else "ghc";
+-  crossPrefix = if (ghc.cross or null) != null then "${ghc.cross.config}-" else "";
+-  ghcCommand = "${crossPrefix}${ghcCommand'}";
++  ghcCommand'    = if isGhcjs then "ghcjs" else "ghc";
++  ghcCommand = "${ghc.targetPrefix}${ghcCommand'}";
+   ghcCommandCaps= lib.toUpper ghcCommand';
+   libDir        = if isHaLVM then "$out/lib/HaLVM-${ghc.version}" else "$out/lib/${ghcCommand}-${ghc.version}";
+   docDir        = "$out/share/doc/ghc/html";
+diff --git a/pkgs/os-specific/darwin/ghc-standalone-archive/default.nix b/pkgs/os-specific/darwin/ghc-standalone-archive/default.nix
+index d23328d362e0..46ba68281868 100644
+--- a/pkgs/os-specific/darwin/ghc-standalone-archive/default.nix
++++ b/pkgs/os-specific/darwin/ghc-standalone-archive/default.nix
+@@ -2,8 +2,7 @@
+ { haskellPackages, src, deps ? p : [], name }: let
+   inherit (haskellPackages) ghc ghcWithPackages;
+   with-env = ghcWithPackages deps;
+-  crossPrefix = if (ghc.cross or null) != null then "${ghc.cross.config}-" else "";
+-  ghcName = "${crossPrefix}ghc";
++  ghcName = "${ghc.targetPrefix}ghc";
+ in runCommand name { buildInputs = [ with-env cctools ]; } ''
+   mkdir -p $out/lib
+   mkdir -p $out/include
