@@ -1,27 +1,15 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Added composable version of `filterSource` to `lib`
-Date: Tue, 02 Jan 2018 18:11:05 +0000
-Message-ID: <33312.rc159281521@nixpkgs.nixlore.dev>
-In-Reply-To: <33312.rc159273889@nixpkgs.nixlore.dev>
-References: <33312@nixpkgs.nixlore.dev> <33312.rc159273889@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2018 18:15:57 +0000
+Message-ID: <33312.c354836970@nixpkgs.nixlore.dev>
+In-Reply-To: <33312@nixpkgs.nixlore.dev>
+References: <33312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33312#discussion_r159281521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33312#issuecomment-354836970
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/sources.nix b/lib/sources.nix
-> @@ -26,14 +26,29 @@ rec {
-> [...]
->  
-> -  cleanSource = builtins.filterSource cleanSourceFilter;
-> +  cleanSource = src: filterSource { filter = cleanSourceFilter; inherit src; };
-> +
-> +  # Like `builtins.filterSource`, except it will compose with itself,
-> +  # allowing you to chain multiple calls together without any
-> +  # intermediate copies being put in the nix store.
-> +  filterSource = { filter, src }:
-
-Done
+@peti Do you think it's ok to break existing uses of `haskellPackages.callCabal2nix "foo" (builtins.filterSource ...) {}` and instruct users to switch to `cleanSourceWith`? If not, we may want to hold off on merging this, as it doesn't really solve what I was originally hoping to solve.
