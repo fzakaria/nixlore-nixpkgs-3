@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: init at 2.5.0
-Date: Tue, 02 Jan 2018 09:50:37 +0000
-Message-ID: <33293.merged.1514886637@nixpkgs.nixlore.dev>
-In-Reply-To: <33293@nixpkgs.nixlore.dev>
-References: <33293@nixpkgs.nixlore.dev>
+Subject: Package fac
+Date: Tue, 02 Jan 2018 09:51:33 +0000
+Message-ID: <33321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33293
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33321
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59be35113d81ca8f433d4b0a9a3950cd18a09e7e.
+## Issue description
+
+Package [fac](https://github.com/mkchoi212/fac). This seems to be interesting, we should package it.
+
+---
+
+This issue is a friendly reminder for myself to package this some time. I do not feel offended if someone wants to do this, though!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33321
