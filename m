@@ -1,13 +1,13 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Added composable version of `filterSource` to `lib`
-Date: Tue, 02 Jan 2018 18:08:31 +0000
-Message-ID: <33312.rc159281040@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2018 18:11:05 +0000
+Message-ID: <33312.rc159281521@nixpkgs.nixlore.dev>
 In-Reply-To: <33312.rc159273889@nixpkgs.nixlore.dev>
 References: <33312@nixpkgs.nixlore.dev> <33312.rc159273889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33312#discussion_r159281040
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33312#discussion_r159281521
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # intermediate copies being put in the nix store.
 > +  filterSource = { filter, src }:
 
-`cleanSourceWith` sounds good to me.
+Done
