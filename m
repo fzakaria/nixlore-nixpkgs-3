@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bnikolic" <bnikolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: Do not force numpy support from 1.65
-Date: Tue, 02 Jan 2018 23:26:47 +0000
-Message-ID: <33359.r86270603@nixpkgs.nixlore.dev>
-In-Reply-To: <33359@nixpkgs.nixlore.dev>
-References: <33359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Correct derivation of pthreads on mingw64
+Date: Tue, 02 Jan 2018 23:29:04 +0000
+Message-ID: <33357.c354903098@nixpkgs.nixlore.dev>
+In-Reply-To: <33357@nixpkgs.nixlore.dev>
+References: <33357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33359#pullrequestreview-86270603
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33357#issuecomment-354903098
+X-GitHub-Login: bnikolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of doing a mass rebuild, we can just change the fallback value like so. I think that would be better?
+@Ericson2314 Revised -- I haven't used release-cross before so please check
