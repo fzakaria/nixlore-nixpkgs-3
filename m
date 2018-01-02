@@ -1,35 +1,53 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "Test" <test@test.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.lzma: loosen version bounds for test dependencies
-Date: Tue, 02 Jan 2018 23:48:42 +0000
-Message-ID: <33360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] loosen version bounds for lzma test dependencies
+Date: Tue, 02 Jan 2018 23:48:43 +0000
+Message-ID: <33360.patch.6ea37497cd2f@nixpkgs.nixlore.dev>
+In-Reply-To: <33360@nixpkgs.nixlore.dev>
+References: <33360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33360/commits/6ea37497cd2f95c774579122cf8f97621b9cf691
 X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The Haskell `lzma` library refuses to build, complaining that HUnit and QuickCheck are outside of the given version bounds.
-
-###### Things done
-
-One option would be to disable the unit tests, but the tests pass just fine with the versions in nixpkgs, so I just patched the cabal file to loosen the bounds.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix        |  3 +++
+ .../haskell-modules/patches/lzma-tests.patch        | 13 +++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/patches/lzma-tests.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33360
-base-commit: 0bc1642fb87041a7f4288ce2219ac6ebdb517a7c
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0ff5d4f8e03a..28043a1372ae 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -566,6 +566,9 @@ self: super: {
+   # https://github.com/alphaHeavy/lzma-enumerator/issues/3
+   lzma-enumerator = dontCheck super.lzma-enumerator;
+ 
++  # Unpin some versions
++  lzma = appendPatch super.lzma ./patches/lzma-tests.patch;
++
+   # https://github.com/BNFC/bnfc/issues/140
+   BNFC = dontCheck super.BNFC;
+ 
+diff --git a/pkgs/development/haskell-modules/patches/lzma-tests.patch b/pkgs/development/haskell-modules/patches/lzma-tests.patch
+new file mode 100644
+index 000000000000..e4e327ab6bbc
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/lzma-tests.patch
+@@ -0,0 +1,13 @@
++--- a/lzma.cabal
+++++ b/lzma.cabal
++@@ -70,8 +70,8 @@ test-suite lzma-tests
++                      , base
++                      , bytestring
++   -- additional dependencies that require version bounds
++-  build-depends:       HUnit                      >= 1.2      && <1.4
++-                     , QuickCheck                 >= 2.8      && <2.9
+++  build-depends:       HUnit                      >= 1.2      && <2
+++                     , QuickCheck                 >= 2.8      && <3
++                      , tasty                      >= 0.10     && <0.12
++                      , tasty-hunit                == 0.9.*
++                      , tasty-quickcheck           >= 0.8.3.2  && < 0.9
