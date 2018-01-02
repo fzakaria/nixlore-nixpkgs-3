@@ -1,27 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added composable version of `filterSource` to `lib`
-Date: Tue, 02 Jan 2018 16:16:44 +0000
-Message-ID: <33312.rc159258221@nixpkgs.nixlore.dev>
-In-Reply-To: <33312.rc159256099@nixpkgs.nixlore.dev>
-References: <33312@nixpkgs.nixlore.dev> <33312.rc159256099@nixpkgs.nixlore.dev>
+Subject: Re: Haskell: setupCompilerEnvironmentPhase doesn't recognize internal libraries
+Date: Tue, 02 Jan 2018 16:21:13 +0000
+Message-ID: <33149.c354805068@nixpkgs.nixlore.dev>
+In-Reply-To: <33149@nixpkgs.nixlore.dev>
+References: <33149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33312#discussion_r159258221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33149#issuecomment-354805068
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/sources.nix b/lib/sources.nix
-> @@ -26,12 +26,28 @@ rec {
-> [...]
-> +  cleanSource = filterSource cleanSourceFilter;
-> +
-> +  # Like `builtins.filterSource`, except it will compose with itself,
-> +  # allowing you to chain multiple calls together without any
-> +  # intermediate copies being put in the nix store.
-> +  filterSource = f: src:
-> +    let isPath = builtins.typeOf src == "path";
-> +    in assert isLocalSource src; rec {
-
-Or maybe not even do `storePath`, just pass `src` as-is.
+Ah, I think @hamishmack has it right here. I'll test on my macbook.
