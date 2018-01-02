@@ -1,32 +1,33 @@
-From: "Hamish Mackenzie" <Hamish.K.Mackenzie@googlemail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoclue2: Fix geoclue2 for macOS
-Date: Tue, 02 Jan 2018 00:08:42 +0000
-Message-ID: <33304.patch.c3ac19d7f6e6@nixpkgs.nixlore.dev>
-In-Reply-To: <33304@nixpkgs.nixlore.dev>
-References: <33304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeromq: 4.2.2 -> 4.2.3
+Date: Tue, 02 Jan 2018 00:15:14 +0000
+Message-ID: <33305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33304/commits/c3ac19d7f6e649447bcfb017c81886c7e12eb1c1
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33305
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/geoclue/2.0.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/geoclue/2.0.nix b/pkgs/development/libraries/geoclue/2.0.nix
-index 483ee39c2da1..eb8af048a862 100644
---- a/pkgs/development/libraries/geoclue/2.0.nix
-+++ b/pkgs/development/libraries/geoclue/2.0.nix
-@@ -23,7 +23,8 @@ stdenv.mkDerivation rec {
-      dbus dbus_glib avahi
-    ] ++ optionals (!stdenv.isDarwin) [ modemmanager ];
- 
--  propagatedBuildInputs = [ dbus dbus_glib glib glib_networking ];
-+  propagatedBuildInputs = [ dbus dbus_glib glib ] ++
-+    optionals (!stdenv.isDarwin) [ glib_networking ];
- 
-   preConfigure = ''
-      substituteInPlace configure --replace "-Werror" ""
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc maintainers @wkennington @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33305
+base-commit: 1d537f8c53a84b4d50fce23153bbf927b6993210
