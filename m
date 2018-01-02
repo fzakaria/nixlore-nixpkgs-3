@@ -1,17 +1,15 @@
-From: "imalsogreg" <imalsogreg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
-Date: Tue, 02 Jan 2018 18:10:23 +0000
-Message-ID: <32947.c354835321@nixpkgs.nixlore.dev>
-In-Reply-To: <32947@nixpkgs.nixlore.dev>
-References: <32947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver: support testing user units
+Date: Tue, 02 Jan 2018 19:04:13 +0000
+Message-ID: <32845.c354848669@nixpkgs.nixlore.dev>
+In-Reply-To: <32845@nixpkgs.nixlore.dev>
+References: <32845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#issuecomment-354835321
-X-GitHub-Login: imalsogreg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32845#issuecomment-354848669
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy @Ericson2314 Looking at the error message from cabal trying to solve version constraints, I tried (a) patching hoogle 5.0.15 to accept haskell-src-exts_1_19_1 and (b) dropping the nixpkgs override that sets haskell-src-exts to 1.20.1.
-
-This worked on my ubuntu machine. But the patch to hoogle introduces some ugly CPP to allow the newest hoogle to support both haskell-src-exts versions. So I'm wondering, is there another way to support hie-hoogle here?
+@Mic92 you're right. I changed the `systemctl` sub to replace all single quotes that might harm the execution with `\'`
