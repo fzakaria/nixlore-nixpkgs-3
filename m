@@ -1,23 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "haskellPackages.extend" and "haskellPackages.override" are incompatible
-Date: Tue, 02 Jan 2018 20:07:02 +0000
-Message-ID: <26561.c354862897@nixpkgs.nixlore.dev>
-In-Reply-To: <26561@nixpkgs.nixlore.dev>
-References: <26561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux bootstrap tools: Use same derivation whether cross compiling or not
+Date: Tue, 02 Jan 2018 23:31:34 +0000
+Message-ID: <26883.c354903485@nixpkgs.nixlore.dev>
+In-Reply-To: <26883@nixpkgs.nixlore.dev>
+References: <26883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26561#issuecomment-354862897
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26883#issuecomment-354903485
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tekul Don't use `haskellPackages.extend` :P You can use `override`, it's just annoying
-
-```nix
-haskellPackages.override (old: {
-  overrides = lib.composeExtensions (old.overrides or (_: _: {})) (self: super: {
-    # ...
-  });
-})
-```
+Merging to unblock other things. It's not a mass rebuild so easy to address anything brought up after the fact.
