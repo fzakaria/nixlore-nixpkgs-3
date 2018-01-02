@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tiramiseb" <tiramiseb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.1.3 -> 1.1.4
-Date: Tue, 02 Jan 2018 07:19:55 +0000
-Message-ID: <33309.r86087647@nixpkgs.nixlore.dev>
-In-Reply-To: <33309@nixpkgs.nixlore.dev>
-References: <33309@nixpkgs.nixlore.dev>
+Subject: Re: Provide a way to customize the xdg-user-dirs
+Date: Tue, 02 Jan 2018 07:23:49 +0000
+Message-ID: <33282.c354713401@nixpkgs.nixlore.dev>
+In-Reply-To: <33282@nixpkgs.nixlore.dev>
+References: <33282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33309#pullrequestreview-86087647
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33282#issuecomment-354713401
+X-GitHub-Login: tiramiseb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+The `xdg-user-dirs-update` command, executed in the GNOME session script you are referring to, reads the `user-dirs.defaults` file, translates it if needed and places it in `~/.config/user-dirs.dirs`. Yes, this is exactly what I am talking about.
 
-```
-shrinking /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/lib/python3.6/site-packages/borg/compress.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/lib/python3.6/site-packages/borg/hashindex.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/lib/python3.6/site-packages/borg/item.cpython-36m-aarch64-linux-gnu.so
-gzipping man pages under /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/share/man/
-stripping (with flags -S) in /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/lib  /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/bin
-patching script interpreter paths in /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4
-checking for references to /build in /nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4...
-wrapping `/nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/bin/borgfs'...
-wrapping `/nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4/bin/borg'...
-/nix/store/hrgch2xi5zjaa6msg5kni15ypldvcqrq-borgbackup-1.1.4
-```
+If `etc/xdg/user-dirs.defaults` can be customized, then the GNOME session script would copy the customized one.
