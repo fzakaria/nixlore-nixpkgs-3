@@ -1,27 +1,31 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add the python package 'us' and update 'jellyfish'
-Date: Tue, 02 Jan 2018 17:07:39 +0000
-Message-ID: <33334.rc159269528@nixpkgs.nixlore.dev>
-In-Reply-To: <33334.rc159267523@nixpkgs.nixlore.dev>
-References: <33334@nixpkgs.nixlore.dev> <33334.rc159267523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irker: cleanup manual setting of XML_CATALOG_FILES, no longer needed
+Date: Tue, 02 Jan 2018 17:07:43 +0000
+Message-ID: <33335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33334#discussion_r159269528
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33335
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/us/default.nix b/pkgs/development/python-modules/us/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +, jellyfish
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "us";
-> +  version = "1.0.0";
-> +  name = "${pname}-${version}";
-> +  doCheck = !stdenv.isDarwin;
+###### Motivation for this change
 
-I think I just copied an existing derivation - I will remove
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33335
+base-commit: c98eb9e9b982a33d00bb5ab7da8d646c63912e8e
