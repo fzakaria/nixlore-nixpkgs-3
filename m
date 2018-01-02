@@ -1,67 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/borgbackup: add test
-Date: Tue, 02 Jan 2018 08:13:32 +0000
-Message-ID: <33315.patch.8a5f77ffbc88@nixpkgs.nixlore.dev>
-In-Reply-To: <33315@nixpkgs.nixlore.dev>
-References: <33315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.1.3 -> 1.1.4
+Date: Tue, 02 Jan 2018 08:15:10 +0000
+Message-ID: <33309.c354718381@nixpkgs.nixlore.dev>
+In-Reply-To: <33309@nixpkgs.nixlore.dev>
+References: <33309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33315/commits/8a5f77ffbc8896a1f06ff4d2d61bb48d419cf66b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33309#issuecomment-354718381
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had problems to get borg's own test suite running.
-This test is intended to perform a quick smoke test to see whether we
-have missed not any important dependency necessary to create backups
-with borg.
-
-tested with:
-
-$ nix-build nixos/release.nix -A tests.borgbackup.x86_64-linux
----
- nixos/release.nix          |  1 +
- nixos/tests/borgbackup.nix | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 nixos/tests/borgbackup.nix
-
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 7c2e5b6415c5..972c89c1a411 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -227,6 +227,7 @@ in rec {
-   tests.blivet = callTest tests/blivet.nix {};
-   tests.boot = callSubTests tests/boot.nix {};
-   tests.boot-stage1 = callTest tests/boot-stage1.nix {};
-+  tests.borgbackup = callTest tests/borgbackup.nix {};
-   tests.cadvisor = callTestOnTheseSystems ["x86_64-linux"] tests/cadvisor.nix {};
-   tests.chromium = (callSubTestsOnTheseSystems ["x86_64-linux"] tests/chromium.nix {}).stable;
-   tests.cjdns = callTest tests/cjdns.nix {};
-diff --git a/nixos/tests/borgbackup.nix b/nixos/tests/borgbackup.nix
-new file mode 100644
-index 000000000000..123b02be7251
---- /dev/null
-+++ b/nixos/tests/borgbackup.nix
-@@ -0,0 +1,21 @@
-+import ./make-test.nix ({ pkgs, ...}: {
-+  name = "borgbackup";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ mic92 ];
-+  };
-+
-+  nodes = {
-+    machine = { config, pkgs, ... }: {
-+      environment.systemPackages = [ pkgs.borgbackup ];
-+    };
-+  };
-+
-+  testScript = ''
-+    my $borg = "BORG_PASSPHRASE=supersecret borg";
-+    $machine->succeed("$borg init --encryption=repokey /tmp/backup");
-+    $machine->succeed("mkdir /tmp/data/ && echo 'data' >/tmp/data/file");
-+    $machine->succeed("$borg create --stats /tmp/backup::test /tmp/data");
-+    $machine->succeed("$borg extract /tmp/backup::test");
-+    $machine->succeed('c=$(cat data/file) && echo "c = $c" >&2 && [[ "$c" == "data" ]]');
-+  '';
-+})
+tested with https://github.com/NixOS/nixpkgs/pull/33315
