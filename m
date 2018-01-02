@@ -1,27 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added composable version of `filterSource` to `lib`
-Date: Tue, 02 Jan 2018 16:57:33 +0000
-Message-ID: <33312.rc159267425@nixpkgs.nixlore.dev>
-In-Reply-To: <33312.patch.7e5f37d73b1d@nixpkgs.nixlore.dev>
-References: <33312@nixpkgs.nixlore.dev> <33312.patch.7e5f37d73b1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add the python package 'us' and update 'jellyfish'
+Date: Tue, 02 Jan 2018 16:57:45 +0000
+Message-ID: <33334.rc159267476@nixpkgs.nixlore.dev>
+In-Reply-To: <33334.patch.1d93c0901a7a@nixpkgs.nixlore.dev>
+References: <33334@nixpkgs.nixlore.dev> <33334.patch.1d93c0901a7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33312#discussion_r159267425
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33334#discussion_r159267476
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/sources.nix b/lib/sources.nix
-> @@ -26,12 +26,31 @@ rec {
+> diff --git a/pkgs/development/python-modules/us/default.nix b/pkgs/development/python-modules/us/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  cleanSource = filterSource cleanSourceFilter;
+> +, stdenv
+> +, jellyfish
+> +}:
 > +
-> +  # Like `builtins.filterSource`, except it will compose with itself,
-> +  # allowing you to chain multiple calls together without any
-> +  # intermediate copies being put in the nix store.
-> +  filterSource = f: src:
-> +    let isFiltered = src ? _is-lib-filterSource;
-> +    in assert isLocalSource src; rec {
+> +buildPythonPackage rec {
+> +  pname = "us";
+> +  version = "1.0.0";
+> +  name = "${pname}-${version}";
 
-Hmm what does this assertion actually gain us? `builtins.filterSource` itself will throw here. And note that `typeOf src == "path"` is not quite exhaustive, as you can call `builtins.filterSource` on, say `toString ./.` (though I'm not sure if there are actual cases where that matters)
+`name` line needs to be removed
