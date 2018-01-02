@@ -1,28 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 17.{09,11} -> 17.12
-Date: Tue, 02 Jan 2018 14:18:43 +0000
-Message-ID: <33329.r86148445@nixpkgs.nixlore.dev>
-In-Reply-To: <33329@nixpkgs.nixlore.dev>
-References: <33329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jemalloc: disable transparent hugepages by default on ARMv6/7
+Date: Tue, 02 Jan 2018 14:19:14 +0000
+Message-ID: <33260.rc159233952@nixpkgs.nixlore.dev>
+In-Reply-To: <33260.patch.02e95ea0b5dc@nixpkgs.nixlore.dev>
+References: <33260@nixpkgs.nixlore.dev> <33260.patch.02e95ea0b5dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33329#pullrequestreview-86148445
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33260#discussion_r159233952
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -1,18 +1,23 @@
+> -{ stdenv, fetchurl }:
+> +{ stdenv, fetchurl,
+> +  # jemalloc is unable to correctly detect transparent hugepage support on
+> +  # ARM (https://github.com/jemalloc/jemalloc/issues/526), and the default
+> +  # kernel ARMv6/7 kernel does not enable it, so we explicitly disable support
+> +  thpSupport ? !stdenv.isArm }:
 
-```
-docker: exit status 1
-syncing
-docker: running command: sync
-docker: exit status 0
-test script finished in 18.12s
-cleaning up
-killing docker (pid 173)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-docker.drv-0/vde1.ctl': Directory not empty
-/nix/store/hxz891chsy76m1km3craym7yglap7sjh-vm-test-run-docker
-```
+I would not expose this as an option.
