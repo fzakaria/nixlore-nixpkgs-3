@@ -1,15 +1,32 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 17.{09,11} -> 17.12
-Date: Tue, 02 Jan 2018 13:05:55 +0000
-Message-ID: <33329.c354762530@nixpkgs.nixlore.dev>
-In-Reply-To: <33329@nixpkgs.nixlore.dev>
-References: <33329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotty: wrap to prevent installing all the files in profile
+Date: Tue, 02 Jan 2018 13:09:59 +0000
+Message-ID: <33330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33329#issuecomment-354762530
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33330
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test docker
+###### Motivation for this change
+Fixes  #31858 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33330
+base-commit: 83a5765b1fea2472ec9cf9d179d3efd18b45c77e
