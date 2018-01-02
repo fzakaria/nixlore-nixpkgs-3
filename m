@@ -1,24 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jemalloc: disable transparent hugepages by default on ARMv6/7
-Date: Tue, 02 Jan 2018 14:19:14 +0000
-Message-ID: <33260.rc159233952@nixpkgs.nixlore.dev>
-In-Reply-To: <33260.patch.02e95ea0b5dc@nixpkgs.nixlore.dev>
-References: <33260@nixpkgs.nixlore.dev> <33260.patch.02e95ea0b5dc@nixpkgs.nixlore.dev>
+Subject: Re: error: value is null while a set was expected, at linux/nvidia-x11/generic.nix
+Date: Tue, 02 Jan 2018 14:27:28 +0000
+Message-ID: <33234.c354777210@nixpkgs.nixlore.dev>
+In-Reply-To: <33234@nixpkgs.nixlore.dev>
+References: <33234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33260#discussion_r159233952
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33234#issuecomment-354777210
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-> @@ -1,18 +1,23 @@
-> -{ stdenv, fetchurl }:
-> +{ stdenv, fetchurl,
-> +  # jemalloc is unable to correctly detect transparent hugepage support on
-> +  # ARM (https://github.com/jemalloc/jemalloc/issues/526), and the default
-> +  # kernel ARMv6/7 kernel does not enable it, so we explicitly disable support
-> +  thpSupport ? !stdenv.isArm }:
+It seems the 17.09 channel is not updating because of a failing test
+https://hydra.nixos.org/build/66945420
 
-I would not expose this as an option.
+In any case, you can upgrade using
+```
+nixos-rebuild switch -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/9fe81b5ac2bca0577042e43483096f50c46e4dbb.tar.gz
+```
