@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: set checkPhase in setup hook
-Date: Tue, 02 Jan 2018 08:38:59 +0000
-Message-ID: <33311.r86094829@nixpkgs.nixlore.dev>
-In-Reply-To: <33311@nixpkgs.nixlore.dev>
-References: <33311@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome=5Fmplayer:_1.0.4_=E2=86=92_1.0.9?=
+Date: Tue, 02 Jan 2018 08:40:11 +0000
+Message-ID: <33314.rc159186846@nixpkgs.nixlore.dev>
+In-Reply-To: <33314.rc159186457@nixpkgs.nixlore.dev>
+References: <33314@nixpkgs.nixlore.dev> <33314.rc159186457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33311#pullrequestreview-86094829
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33314#discussion_r159186846
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+> diff --git a/pkgs/development/libraries/gmtk/default.nix b/pkgs/development/libraries/gmtk/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Common functions for gnome-mplayer and gecko-mediaplayer";
+> +    homepage = https://sites.google.com/site/kdekorte2/gnomemplayer;
+> +    license = licenses.gpl2;
+> +    maintainers = gnome_mplayer.meta.maintainers;
+> +    platforms = platforms.unix;
 
-```
-Package ‘gnome-mpv-0.13’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/video/gnome-mpv/default.nix:31 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Need a more complete log
