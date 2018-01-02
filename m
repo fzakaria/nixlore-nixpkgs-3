@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ELK: 5.6.1 -> 5.6.5 & add ELK 6.1.0
-Date: Tue, 02 Jan 2018 00:28:22 +0000
-Message-ID: <32822.c354688001@nixpkgs.nixlore.dev>
-In-Reply-To: <32822@nixpkgs.nixlore.dev>
-References: <32822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Orca: init 3.26.0
+Date: Tue, 02 Jan 2018 04:13:14 +0000
+Message-ID: <32866.merged.1514866394@nixpkgs.nixlore.dev>
+In-Reply-To: <32866@nixpkgs.nixlore.dev>
+References: <32866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32822#issuecomment-354688001
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32866
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz any objections against merging this?
+Merged into master as 866c511a0afb01115786769f72c8ecafcbb84268.
