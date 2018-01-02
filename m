@@ -1,40 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] dialog: 1.3-20160209 -> 1.3-20171209
-Date: Tue, 02 Jan 2018 18:33:00 +0000
-Message-ID: <33340.patch.bf8be80ce350@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] xterm: 330 -> 331
+Date: Tue, 02 Jan 2018 18:33:01 +0000
+Message-ID: <33340.patch.73824f1e65be@nixpkgs.nixlore.dev>
 In-Reply-To: <33340@nixpkgs.nixlore.dev>
 References: <33340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33340/commits/bf8be80ce350548703725260823177255baecece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33340/commits/73824f1e65be567384a03fb3158de391f1f8e31b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://invisible-island.net/xterm/xterm.log.html#xterm_331
 ---
- pkgs/development/tools/misc/dialog/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/xterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/dialog/default.nix b/pkgs/development/tools/misc/dialog/default.nix
-index 76d34bfd5640..8c2365974843 100644
---- a/pkgs/development/tools/misc/dialog/default.nix
-+++ b/pkgs/development/tools/misc/dialog/default.nix
-@@ -13,11 +13,14 @@ assert unicodeSupport -> ncurses.unicode && ncurses != null;
+diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
+index ca26b35f29e9..1909c48dbd4a 100644
+--- a/pkgs/applications/misc/xterm/default.nix
++++ b/pkgs/applications/misc/xterm/default.nix
+@@ -3,14 +3,14 @@
+ }:
  
  stdenv.mkDerivation rec {
-   name = "dialog-${version}";
--  version = "1.3-20160209";
-+  version = "1.3-20171209";
+-  name = "xterm-330";
++  name = "xterm-331";
  
    src = fetchurl {
--    url = "ftp://invisible-island.net/dialog/${name}.tgz";
--    sha256 = "11rzh14xy9s99gxdi5i7fgmgihjqsv0ls0ksavkmip2y37rgf503";
-+    urls = [
-+      "ftp://ftp.invisible-island.net/dialog/${name}.tgz"
-+      "https://invisible-mirror.net/archives/dialog/${name}.tgz"
-+    ];
-+    sha256 = "1rk72as52f5br3wcr74d00wib41w65g8wvi36mfgybly251984r0";
+     urls = [
+      "ftp://ftp.invisible-island.net/xterm/${name}.tgz"
+      "https://invisible-mirror.net/archives/xterm/${name}.tgz"
+    ];
+-    sha256 = "1psnfmqd23v9gxj8a98nzrgvymrk0p1whwqi92gy15bbkzrgkvks";
++    sha256 = "047gk58hvj64974sg259ss5gixj7pac6halmjfz4cc6r1yimds4s";
    };
  
-   buildInputs = [ ncurses ];
+   buildInputs =
