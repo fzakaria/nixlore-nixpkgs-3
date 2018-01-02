@@ -1,43 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSettings schema of installed software not available to gsettings program or dconf-editor
-Date: Tue, 02 Jan 2018 01:00:46 +0000
-Message-ID: <33277.c354689755@nixpkgs.nixlore.dev>
-In-Reply-To: <33277@nixpkgs.nixlore.dev>
-References: <33277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] webkitgtk: Fix webkitgtk for macOS
+Date: Tue, 02 Jan 2018 01:06:14 +0000
+Message-ID: <33307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-354689755
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33307
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I mentioned in the mailing list:
+###### Motivation for this change
 
-> The problem is, gsettings (or dconf-editor) expect the schemas in some concrete locations. That obviously fails with Nix, where the schemas are spread throughout the nix store. You can provide the location manually
->
->     env XDG_DATA_DIRS=/nix/store/k5zrf5gz97938mymfsawgfncyyv1caly-gedit-3.22.1/share/gsettings-schemas/gedit-3.22.1
->     gsettings list-schemas
->
-> but it is not very convenient. Alternately, you could use a script like this:
->
-> ```bash
-> #!/usr/bin/env nix-shell
-> #!nix-shell -i bash -p glib.dev
-> schemas=""
-> for p in $NIX_PROFILES; do
->     if [[ -d "$p" ]]; then
->         for d in $(nix-store --query --references "$p"); do
->             schemas_dir=$(echo "$d"/share/gsettings-schemas/*)
->             if [[ -d "$schemas_dir/glib-2.0/schemas" ]]; then
->                 schemas="$schemas${schemas:+:}$schemas_dir"
->             fi
->         done
->     fi
-> done
-> env XDG_DATA_DIRS=$schemas gsettings "$@"
-> ```
+The latest webkitgtk in nixpkgs does not currently build on macOS.  This fixes thew build and webkitgtk seems to work correctly on macOS.
 
-As fair as I know, NixOS does not add the schema paths to environment’s `XDG_DATA_DIRS`. If you see any in the `gsettings list-schemas` command, they probably come from `services.xserver.desktopManager.gnome3.extraGSettingsOverridePackages` option.
+I have included PR https://github.com/NixOS/nixpkgs/pull/33304 (fixes geoclue2 on macOS) in this PR as it is also needed for this to work (since webkitgtk uses geoclue2).
 
-**Edit:** Fixed the `XDG_DATA_DIRS` directory in the script.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33307
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
