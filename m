@@ -1,26 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata service: fix permissions for apps.plugin
-Date: Tue, 02 Jan 2018 17:01:18 +0000
-Message-ID: <33331.rc159268248@nixpkgs.nixlore.dev>
-In-Reply-To: <33331.patch.f3cba4f6bb61@nixpkgs.nixlore.dev>
-References: <33331@nixpkgs.nixlore.dev> <33331.patch.f3cba4f6bb61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added composable version of `filterSource` to `lib`
+Date: Tue, 02 Jan 2018 17:02:34 +0000
+Message-ID: <33312.rc159268481@nixpkgs.nixlore.dev>
+In-Reply-To: <33312.rc159267425@nixpkgs.nixlore.dev>
+References: <33312@nixpkgs.nixlore.dev> <33312.rc159267425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33331#discussion_r159268248
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33312#discussion_r159268481
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -4,19 +4,20 @@ with lib;
->  
->  let
->    cfg = config.services.netdata;
-> -
-> -  configFile = pkgs.writeText "netdata.conf" cfg.configText;
-> +  localConfig = {
-> +    global = {
-> +      "plugins directory" =  "/run/wrappers/bin ${pkgs.netdata}/libexec/netdata/plugins.d";
+> diff --git a/lib/sources.nix b/lib/sources.nix
+> @@ -26,12 +26,31 @@ rec {
+> [...]
+> +  cleanSource = filterSource cleanSourceFilter;
+> +
+> +  # Like `builtins.filterSource`, except it will compose with itself,
+> +  # allowing you to chain multiple calls together without any
+> +  # intermediate copies being put in the nix store.
+> +  filterSource = f: src:
+> +    let isFiltered = src ? _is-lib-filterSource;
+> +    in assert isLocalSource src; rec {
 
-Could including `wrappers` directory lead to executable being misclassified as netdata plugins and executed?
+Hm. Yea I suppose the only way to exhaustively check that `builtins.filterSource` can take the argument would be to actually try it and catch any thrown error; but that would defeat the point since it would evaluate the intermediate filtered sources.
+
+I was using the assertion to avoid an error message that's difficult to debug, but you're right; I don't think it will work. But the question remains: How do we have `callCabal2nix` determine when it's appropriate to try to filter?
