@@ -1,33 +1,42 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brotli: fix darwin build
-Date: Tue, 02 Jan 2018 18:36:32 +0000
-Message-ID: <33341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brotli: fix darwin build
+Date: Tue, 02 Jan 2018 18:36:33 +0000
+Message-ID: <33341.patch.9d33aa50fe4f@nixpkgs.nixlore.dev>
+In-Reply-To: <33341@nixpkgs.nixlore.dev>
+References: <33341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33341/commits/9d33aa50fe4f70f23d91b9753dcb660a718bbb34
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dependency of nix 1.12, the recent introduction of multiple outputs cased an output cycle.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/brotli/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33341
-base-commit: d2e8c20911161ea06602d99a413437304b01b598
+diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+index 92146f1f178f..f4fbb3685354 100644
+--- a/pkgs/tools/compression/brotli/default.nix
++++ b/pkgs/tools/compression/brotli/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1rpg16zpr7h6vs7qr6npmqhyw4w5nkp24iq70s4dryn77m0r4mcv";
+   };
+ 
+-  buildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake ];
+ 
+   outputs = [ "out" "dev" "lib" ];
+ 
+@@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+   # and the wonderful bazel BUILD file is already there (yay case-insensitivity?)
+   prePatch = "rm BUILD";
+ 
++  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
++    cmakeFlagsArray+=("-DCMAKE_INSTALL_NAME_DIR=$lib/lib")
++  '';
++
+   meta = with stdenv.lib; {
+     inherit (src.meta) homepage;
+ 
