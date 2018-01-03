@@ -1,17 +1,18 @@
-From: "thall" <thall@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ts3client is missing a library?
-Date: Wed, 03 Jan 2018 19:26:59 +0000
-Message-ID: <33274.c355103214@nixpkgs.nixlore.dev>
-In-Reply-To: <33274@nixpkgs.nixlore.dev>
-References: <33274@nixpkgs.nixlore.dev>
+Subject: Re: Build error for llvm_5 on NixOS (unstable)
+Date: Wed, 03 Jan 2018 19:33:45 +0000
+Message-ID: <33369.c355104886@nixpkgs.nixlore.dev>
+In-Reply-To: <33369@nixpkgs.nixlore.dev>
+References: <33369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33274#issuecomment-355103214
-X-GitHub-Login: thall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33369#issuecomment-355104886
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I notice this issue for some weeks ago, and i solved it by rebuild it locally.. 
+Proof-of-concept for building 'only' manpages: https://github.com/dtzWill/nixpkgs/tree/feature/llvm-manpages-slim
+(llvm_4 only, llvm_5 should just be more of the same)
 
-Yeah you are probably right about the qt version dependency problem.
+Bummer about #24717 -- perhaps we should just leave these as separate derivations (that need to be installed separately) instead of the current sometimes-you-get-manpages-but-only-if-you-install-to-system-or-something behavior?
