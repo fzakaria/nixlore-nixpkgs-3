@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `emacsWithPackages` is broken after staging merge
-Date: Wed, 03 Jan 2018 20:37:26 +0000
-Message-ID: <33380.c355120321@nixpkgs.nixlore.dev>
-In-Reply-To: <33380@nixpkgs.nixlore.dev>
-References: <33380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 2.2.1 -> 2.2.3
+Date: Wed, 03 Jan 2018 20:37:59 +0000
+Message-ID: <33390.merged.1515011879@nixpkgs.nixlore.dev>
+In-Reply-To: <33390@nixpkgs.nixlore.dev>
+References: <33390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33380#issuecomment-355120321
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33390
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh don't both bisecting I know exactly what caused it see https://github.com/NixOS/nixpkgs/commit/804285f589ded484b530750dd1ec03b9052bcdac#commitcomment-26623842
+Merged into master as 0d407b7e522dc6a8fffc80c1abf2f49ffbbb74eb.
