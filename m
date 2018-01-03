@@ -1,189 +1,163 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] nixos/flatpak: allow specifying extra portals
-Date: Wed, 03 Jan 2018 11:06:05 +0000
-Message-ID: <33371.patch.ec80c5e4c48d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] nixos/flatpak: add test
+Date: Wed, 03 Jan 2018 11:06:06 +0000
+Message-ID: <33371.patch.1c0436371405@nixpkgs.nixlore.dev>
 In-Reply-To: <33371@nixpkgs.nixlore.dev>
 References: <33371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371/commits/ec80c5e4c48df8264e5e230bb81eb55e045382dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371/commits/1c043637140514df1205830e2ac860e57ef7a23a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/flatpak.nix   | 35 +++++++--
- .../services/x11/desktop-managers/gnome3.nix  |  1 +
- .../libraries/xdg-desktop-portal/default.nix  |  4 +
- .../respect-path-env-var.patch                | 76 +++++++++++++++++++
- 4 files changed, 108 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch
+ nixos/release.nix                             |  1 +
+ nixos/tests/flatpak.nix                       | 23 +++++
+ .../libraries/flatpak/fix-test-paths.patch    | 86 +++++++++++++++++++
+ 3 files changed, 110 insertions(+)
+ create mode 100644 nixos/tests/flatpak.nix
 
-diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
-index d191eeff990f..23480e652675 100644
---- a/nixos/modules/services/desktops/flatpak.nix
-+++ b/nixos/modules/services/desktops/flatpak.nix
-@@ -3,26 +3,45 @@
- 
- with lib;
- 
--{
-+let
-+  cfg = config.services.flatpak;
-+in {
-   ###### interface
-   options = {
-     services.flatpak = {
-       enable = mkEnableOption "flatpak";
-+
-+      extraPortals = mkOption {
-+        type = types.listOf types.package;
-+        default = [];
-+        description = ''
-+          List of additional portals to add to path. Portals allow interaction
-+          with system, like choosing files or taking screenshots. At minimum,
-+          a desktop portal implementation should be listed. GNOME already
-+          adds <package>xdg-desktop-portal-gtk</package>; for KDE, there
-+          is <package>xdg-desktop-portal-kde</package>. Other desktop
-+          environments will probably want to do the same.
-+        '';
-+      };
-     };
-   };
- 
- 
-   ###### implementation
--  config = mkIf config.services.flatpak.enable {
-+  config = mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.flatpak ];
- 
--    services.dbus.packages = [ pkgs.flatpak ];
-+    services.dbus.packages = [ pkgs.flatpak pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
-+
-+    systemd.packages = [ pkgs.flatpak pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
- 
--    systemd.packages = [ pkgs.flatpak ];
-+    environment.variables = {
-+      PATH = [
-+        "$HOME/.local/share/flatpak/exports/bin"
-+        "/var/lib/flatpak/exports/bin"
-+      ];
- 
--    environment.variables.PATH = [
--      "$HOME/.local/share/flatpak/exports/bin"
--      "/var/lib/flatpak/exports/bin"
--    ];
-+      XDG_DESKTOP_PORTAL_PATH = map (p: "${p}/share/xdg-desktop-portal/portals") cfg.extraPortals;
-+    };
-   };
- }
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 10e8ef0ed381..27b62df7097c 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -120,6 +120,7 @@ in {
-     services.xserver.libinput.enable = mkDefault true; # for controlling touchpad settings via gnome control center
-     services.udev.packages = [ pkgs.gnome3.gnome-settings-daemon ];
-     systemd.packages = [ pkgs.gnome3.vino ];
-+    services.flatpak.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
- 
-     # If gnome3 is installed, build vim for gtk3 too.
-     nixpkgs.config.vim.gui = "gtk3";
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 6721d5f00acb..98bd8ba23bb5 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -14,6 +14,10 @@ in stdenv.mkDerivation rec {
-     sha256 = "06gipd51snvlp2jp68v2c8rwbsv36kjzg9xacm81n1w4b2dpz4g0";
-   };
- 
-+  patches = [
-+    ./respect-path-env-var.patch
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkgconfig libxml2 ];
-   buildInputs = [ glib pipewire fuse ];
- 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch b/pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch
+diff --git a/nixos/release.nix b/nixos/release.nix
+index ae70b535a5e2..8151d1bac5ed 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -284,6 +284,7 @@ in rec {
+   tests.env = callTest tests/env.nix {};
+   tests.ferm = callTest tests/ferm.nix {};
+   tests.firefox = callTest tests/firefox.nix {};
++  tests.flatpak = callTest tests/flatpak.nix {};
+   tests.firewall = callTest tests/firewall.nix {};
+   tests.fwupd = callTest tests/fwupd.nix {};
+   #tests.gitlab = callTest tests/gitlab.nix {};
+diff --git a/nixos/tests/flatpak.nix b/nixos/tests/flatpak.nix
 new file mode 100644
-index 000000000000..f884899ecd19
+index 000000000000..d1c7cf843147
 --- /dev/null
-+++ b/pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch
-@@ -0,0 +1,76 @@
-+--- a/src/xdg-desktop-portal.c
-++++ b/src/xdg-desktop-portal.c
-+@@ -177,38 +177,50 @@
-+ static void
-+ load_installed_portals (void)
-+ {
-+-  const char *portal_dir = PKGDATADIR "/portals";
-+-  g_autoptr(GFile) dir = g_file_new_for_path (portal_dir);
-+-  g_autoptr(GFileEnumerator) enumerator = NULL;
++++ b/nixos/tests/flatpak.nix
+@@ -0,0 +1,23 @@
++# run installed tests
++import ./make-test.nix ({ pkgs, ... }:
++
++{
++  name = "flatpak";
++  meta = {
++    maintainers = pkgs.flatpak.meta.maintainers;
++  };
++
++  machine = { config, pkgs, ... }: {
++    imports = [ ./common/x11.nix ];
++    services.xserver.desktopManager.gnome3.enable = true; # TODO: figure out minimal environment where the tests work
++    services.flatpak.enable = true;
++    environment.systemPackages = with pkgs; [ gnupg gnome-desktop-testing ostree python2 ];
++    virtualisation.memorySize = 2047;
++    virtualisation.diskSize = 1024;
++  };
++
++  testScript = ''
++    $machine->waitForX();
++    $machine->succeed("gnome-desktop-testing-runner -d '${pkgs.flatpak.installedTests}/share' --timeout 3600");
++  '';
++})
+diff --git a/pkgs/development/libraries/flatpak/fix-test-paths.patch b/pkgs/development/libraries/flatpak/fix-test-paths.patch
+index e0734009420c..a548f3882864 100644
+--- a/pkgs/development/libraries/flatpak/fix-test-paths.patch
++++ b/pkgs/development/libraries/flatpak/fix-test-paths.patch
+@@ -33,6 +33,81 @@
+      gpg-connect-agent --homedir "${FL_GPG_HOMEDIR}" killagent /bye || true
+      fusermount -u $XDG_RUNTIME_DIR/doc || :
+      if test -n "${TEST_SKIP_CLEANUP:-}"; then
++--- a/tests/make-test-runtime.sh
+++++ b/tests/make-test-runtime.sh
++@@ -21,6 +21,7 @@
++ cat ${DIR}/metadata
 + 
-+-  enumerator = g_file_enumerate_children (dir, "*", G_FILE_QUERY_INFO_NONE, NULL, NULL);
-++  g_auto(GStrv) portal_dir_list;
-++  int i;
-++  const char *portal_dir = g_getenv ("XDG_DESKTOP_PORTAL_PATH");
++ # Add bash and dependencies
+++mkdir -p ${DIR}/nix/store
++ mkdir -p ${DIR}/usr/bin
++ mkdir -p ${DIR}/usr/lib
++ ln -s ../lib ${DIR}/usr/lib64
++@@ -30,47 +31,27 @@
++ else
++     cp `which ldconfig` ${DIR}/usr/bin
++ fi
++-T=`mktemp`
++-for i in $@; do
++-    I=`which $i`
++-    cp $I ${DIR}/usr/bin
++-    ldd $I | sed "s/.* => //"  | awk '{ print $1}' | grep ^/ | grep ^/ >> $T
++-    if test $i == python2; then
++-        mkdir -p ${DIR}/usr/lib/python2.7/lib-dynload
++-        # This is a hardcoded minimal set of modules we need in the current tests.
++-        # Pretty hacky stuff. Add modules as needed.
++-        PYDIR=/usr/lib/python2.7
++-        if test -d /usr/lib64/python2.7; then PYDIR=/usr/lib64/python2.7; fi
++-        for py in site os stat posixpath genericpath warnings \
++-                       linecache types UserDict abc _abcoll \
++-                       _weakrefset copy_reg traceback sysconfig \
++-                       re sre_compile sre_parse sre_constants \
++-                       _sysconfigdata ; do
++-            cp ${PYDIR}/$py.py ${DIR}/usr/lib/python2.7
++-        done
++-        # These might not exist, depending how Python was configured; and the
++-        # part after ${so} might be "module" or ".x86_64-linux-gnu" or
++-        # something else
++-        for so in _locale strop ; do
++-            cp ${PYDIR}/lib-dynload/${so}*.so ${DIR}/usr/lib/python2.7/lib-dynload || :
++-        done
++-        for plat in $( cd ${PYDIR} && echo plat-* ); do
++-            test -e ${PYDIR}/${plat} || continue
++-            mkdir -p ${DIR}/usr/lib/python2.7/${plat}
++-            cp ${PYDIR}/${plat}/*.py ${DIR}/usr/lib/python2.7/${plat}/
++-        done
++-    fi
++-done
++ ln -s bash ${DIR}/usr/bin/sh
++-for i in `sort -u $T`; do
++-    cp "$i" ${DIR}/usr/lib/
+++for i in $@; do
+++    I=$(readlink -f $(which $i))
+++    requisites=$(nix-store --query --requisites "$I")
+++    for r in $requisites; do
+++        # a single store item can be needed by multiple paths, no need to copy it again
+++        if [ ! -e ${DIR}/$r ]; then
+++            cp -r $r ${DIR}/$r
+++        fi
+++    done
+++    ln -s $I ${DIR}/usr/bin/$i
++ done
++ 
++-# We copy the C.UTF8 locale and call it en_US. Its a bit of a lie, but
++-# the real en_US locale is often not available, because its in the
++-# local archive.
+++mv ${DIR}/nix/store ${DIR}/usr/store # files outside /usr are not permitted, we will have to replace /nix/store with /usr/store
+++chmod -R u+w ${DIR} # nix store has read-only directories which would cause problems during clean-up, files need to be writable for sed
+++find ${DIR} -type f -print0 | xargs -0 sed -i 's~/nix/store/~/usr/store/~g' # replace hardcoded paths
+++find ${DIR} -type l | xargs -I '{}' sh -c 'tg="$(readlink "$1")"; newtg="${tg#/nix/store/}"; if [ "$tg" != "$newtg" ]; then ln -fs "/usr/store/$newtg" "$1"; fi' -- '{}' # replace symlink targets
 ++
-++  if (portal_dir == NULL)
-++    portal_dir = PKGDATADIR "/portals";
+++# We copy the whole locale archive because we do not have C.UTF8 locale
++ mkdir -p ${DIR}/usr/lib/locale/
++-cp -r /usr/lib/locale/C.* ${DIR}/usr/lib/locale/en_US
+++cp @glibcLocales@/lib/locale/locale-archive ${DIR}/usr/lib/locale/locale-archive
 + 
-+-  if (enumerator == NULL)
-+-    return;
-++  portal_dir_list = g_strsplit (portal_dir, G_SEARCHPATH_SEPARATOR_S, 0);
++ if [ x$COLLECTION_ID != x ]; then
++     collection_args=--collection-id=${COLLECTION_ID}
+ --- a/tests/testlibrary.c
+ +++ b/tests/testlibrary.c
+ @@ -378,7 +378,7 @@
+@@ -44,3 +119,14 @@
+        g_autofree char *argv_str = g_strjoinv (" ", argv);
+        g_test_message ("Spawning %s", argv_str);
+        g_spawn_sync (NULL, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL, &exit_code, &error);
++--- a/triggers/gtk-icon-cache.trigger
+++++ b/triggers/gtk-icon-cache.trigger
++@@ -1,7 +1,7 @@
++ #!/bin/sh
 + 
-+-  while (TRUE)
-++  for (i = 0; portal_dir_list[i] != NULL; i++)
-+     {
-+-      g_autoptr(GFileInfo) info = g_file_enumerator_next_file (enumerator, NULL, NULL);
-+-      g_autoptr(GFile) child = NULL;
-+-      g_autofree char *path = NULL;
-+-      const char *name;
-+-      g_autoptr(GError) error = NULL;
-++      portal_dir = portal_dir_list[i];
-++      g_autoptr(GFile) dir = g_file_new_for_path (portal_dir);
-++      g_autoptr(GFileEnumerator) enumerator = NULL;
-++      enumerator = g_file_enumerate_children (dir, "*", G_FILE_QUERY_INFO_NONE, NULL, NULL);
-+ 
-+-      if (info == NULL)
-+-        break;
-++      if (enumerator == NULL)
-++        continue;
-+ 
-+-      name = g_file_info_get_name (info);
-++      while (TRUE)
-++        {
-++          g_autoptr(GFileInfo) info = g_file_enumerator_next_file (enumerator, NULL, NULL);
-++          g_autoptr(GFile) child = NULL;
-++          g_autofree char *path = NULL;
-++          const char *name;
-++          g_autoptr(GError) error = NULL;
-+ 
-+-      if (!g_str_has_suffix (name, ".portal"))
-+-        continue;
-++          if (info == NULL)
-++            break;
-+ 
-+-      child = g_file_enumerator_get_child (enumerator, info);
-+-      path = g_file_get_path (child);
-++          name = g_file_info_get_name (info);
-+ 
-+-      if (!register_portal (path, &error))
-+-        {
-+-          g_warning ("Error loading %s: %s", path, error->message);
-+-          continue;
-++          if (!g_str_has_suffix (name, ".portal"))
-++            continue;
-++
-++          child = g_file_enumerator_get_child (enumerator, info);
-++          path = g_file_get_path (child);
-++
-++          if (!register_portal (path, &error))
-++            {
-++              g_warning ("Error loading %s: %s", path, error->message);
-++              continue;
-++            }
-+         }
-+     }
-+ 
++ if test \( -x "$(which gtk-update-icon-cache 2>/dev/null)" \) -a \( -d $1/exports/share/icons/hicolor \); then
++-    cp /usr/share/icons/hicolor/index.theme $1/exports/share/icons/hicolor/
+++    cp @hicolorIconTheme@/share/icons/hicolor/index.theme $1/exports/share/icons/hicolor/
++     for dir in $1/exports/share/icons/*; do
++         if test -f $dir/index.theme; then
++             if ! gtk-update-icon-cache --quiet $dir; then
