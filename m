@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/memcached: make unix sockets usuable
-Date: Wed, 03 Jan 2018 11:35:02 +0000
-Message-ID: <33372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/memcached: make unix sockets usuable
+Date: Wed, 03 Jan 2018 11:35:03 +0000
+Message-ID: <33372.patch.c9c8a2c5b3b7@nixpkgs.nixlore.dev>
+In-Reply-To: <33372@nixpkgs.nixlore.dev>
+References: <33372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33372/commits/c9c8a2c5b3b72668656add5409853db8e15ea99d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,23 +32,129 @@ after:
     existing services (such as php-fpm) opening the local unix socket.
     If we would unconditionally create a user that option would be
     useless.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1803.xml    |  8 +++
+ nixos/modules/misc/ids.nix                    |  4 +-
+ .../modules/services/databases/memcached.nix  | 57 ++++++++++---------
+ 3 files changed, 41 insertions(+), 28 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33372
-base-commit: eb6db32d015397f24bd623a60e7e53e37ffe2258
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index 3dc4c353e257..0ab119232eeb 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -131,6 +131,14 @@ following incompatible changes:</para>
+       Other types dependencies should be unaffected.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      The <literal>memcached</literal> service no longer accept dynamic socket
++      paths via <option>services.memcached.socket</option>. Unix sockets can be
++      still enabled by <option>services.memcached.enableUnixSocket</option> and
++      will be accessible at <literal>/run/memcached/memcached.sock</literal>.
++    </para>
++  </listitem>
+ </itemizedlist>
+ 
+ </section>
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 579a3f6393ce..d0cd32cb9040 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -197,7 +197,7 @@
+       #input = 174; # unused
+       sddm = 175;
+       tss = 176;
+-      memcached = 177;
++      #memcached = 177; removed 2018-01-03
+       ntp = 179;
+       zabbix = 180;
+       redis = 181;
+@@ -475,7 +475,7 @@
+       input = 174;
+       sddm = 175;
+       tss = 176;
+-      #memcached = 177; # unused
++      #memcached = 177; # unused, removed 2018-01-03
+       #ntp = 179; # unused
+       #zabbix = 180; # unused
+       #redis = 181; # unused
+diff --git a/nixos/modules/services/databases/memcached.nix b/nixos/modules/services/databases/memcached.nix
+index c6875af506d3..46bc6fc5c132 100644
+--- a/nixos/modules/services/databases/memcached.nix
++++ b/nixos/modules/services/databases/memcached.nix
+@@ -40,11 +40,7 @@ in
+         description = "The port to bind to";
+       };
+ 
+-      socket = mkOption {
+-        default = "";
+-        description = "Unix socket path to listen on. Setting this will disable network support";
+-        example = "/var/run/memcached";
+-      };
++      enableUnixSocket = mkEnableOption "unix socket at /run/memcached/memcached.sock";
+ 
+       maxMemory = mkOption {
+         default = 64;
+@@ -68,31 +64,40 @@ in
+ 
+   config = mkIf config.services.memcached.enable {
+ 
+-    users.extraUsers.memcached =
+-      { name = cfg.user;
+-        uid = config.ids.uids.memcached;
+-        description = "Memcached server user";
+-      };
++    users.extraUsers = optional (cfg.user == "memcached") {
++      name = "memcached";
++      description = "Memcached server user";
++    };
+ 
+     environment.systemPackages = [ memcached ];
+ 
+-    systemd.services.memcached =
+-      { description = "Memcached server";
+-
+-        wantedBy = [ "multi-user.target" ];
+-        after = [ "network.target" ];
+-
+-        serviceConfig = {
+-          ExecStart =
+-            let
+-              networking = if cfg.socket != ""
+-                then "-s ${cfg.socket}"
+-                else "-l ${cfg.listen} -p ${toString cfg.port}";
+-            in "${memcached}/bin/memcached ${networking} -m ${toString cfg.maxMemory} -c ${toString cfg.maxConnections} ${concatStringsSep " " cfg.extraOptions}";
+-
+-          User = cfg.user;
+-        };
++    systemd.services.memcached = {
++      description = "Memcached server";
++
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      serviceConfig = {
++        PermissionsStartOnly = true;
++        ExecStartPre = optionals cfg.enableUnixSocket [
++          "${pkgs.coreutils}/bin/install -d -o ${cfg.user} /run/memcached/"
++          "${pkgs.coreutils}/bin/chown -R ${cfg.user} /run/memcached/"
++        ];
++        ExecStart =
++        let
++          networking = if cfg.enableUnixSocket
++          then "-s /run/memcached/memcached.sock"
++          else "-l ${cfg.listen} -p ${toString cfg.port}";
++        in "${memcached}/bin/memcached ${networking} -m ${toString cfg.maxMemory} -c ${toString cfg.maxConnections} ${concatStringsSep " " cfg.extraOptions}";
++
++        User = cfg.user;
+       };
++    };
+   };
++  imports = [
++    (mkRemovedOptionModule ["services" "memcached" "socket"] ''
++      This option was replaced by a fixed unix socket path at /run/memcached/memcached.sock enabled using services.memached.enableUnixSocket.
++    '')
++  ];
+ 
+ }
