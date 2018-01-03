@@ -1,15 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build error for llvm_5 on NixOS (unstable)
-Date: Wed, 03 Jan 2018 18:17:42 +0000
-Message-ID: <33369.c355085585@nixpkgs.nixlore.dev>
-In-Reply-To: <33369@nixpkgs.nixlore.dev>
-References: <33369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.lzma: loosen version bounds for test dependencies
+Date: Wed, 03 Jan 2018 18:20:21 +0000
+Message-ID: <33360.rc159492552@nixpkgs.nixlore.dev>
+In-Reply-To: <33360.rc159395980@nixpkgs.nixlore.dev>
+References: <33360@nixpkgs.nixlore.dev> <33360.rc159395980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33369#issuecomment-355085585
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33360#discussion_r159492552
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't want to enable manpages by default because that brings in a bunch of extra dependencies. Perhaps it's better to make a separate drv for that to avoid confusion?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -566,6 +566,9 @@ self: super: {
+>    # https://github.com/alphaHeavy/lzma-enumerator/issues/3
+>    lzma-enumerator = dontCheck super.lzma-enumerator;
+>  
+> +  # Unpin some versions
+> +  lzma = appendPatch super.lzma ./patches/lzma-tests.patch;
+
+Please add that URL into the source code; it should replace the "Unpin some versions" comment.
