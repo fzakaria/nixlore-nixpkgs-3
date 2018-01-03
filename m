@@ -1,36 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Use ncurses6 on all platforms
-Date: Wed, 03 Jan 2018 19:39:54 +0000
-Message-ID: <33392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Use ncurses6 on all platforms
+Date: Wed, 03 Jan 2018 19:39:55 +0000
+Message-ID: <33392.patch.48aca230ce09@nixpkgs.nixlore.dev>
+In-Reply-To: <33392@nixpkgs.nixlore.dev>
+References: <33392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33392/commits/48aca230ce09c744fa61b985c1d0fc3064f92f23
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Consistency, ncurses6 goodness for all.
-Follow-up to #33376.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-(I don't have any Darwin machines to test this with, sorry)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33392
-base-commit: 1531fd7351f6d0767a64816963fd82c31833788d
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb1ed030f79a..60f9f8ba4d84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10189,7 +10189,7 @@ with pkgs;
+ 
+   ncurses5 = callPackage ../development/libraries/ncurses { abiVersion = "5"; };
+   ncurses6 = callPackage ../development/libraries/ncurses { abiVersion = "6"; };
+-  ncurses = if stdenv.isDarwin then ncurses5 else ncurses6;
++  ncurses = ncurses6;
+ 
+   neardal = callPackage ../development/libraries/neardal { };
+ 
