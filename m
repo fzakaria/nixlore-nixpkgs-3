@@ -1,19 +1,15 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reworked Cassandra Module
-Date: Wed, 03 Jan 2018 19:49:40 +0000
-Message-ID: <31410.c355108805@nixpkgs.nixlore.dev>
-In-Reply-To: <31410@nixpkgs.nixlore.dev>
-References: <31410@nixpkgs.nixlore.dev>
+Subject: Re: Tensorflow build fails on master
+Date: Wed, 03 Jan 2018 21:31:55 +0000
+Message-ID: <31492.c355133186@nixpkgs.nixlore.dev>
+In-Reply-To: <31492@nixpkgs.nixlore.dev>
+References: <31492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31410#issuecomment-355108805
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31492#issuecomment-355133186
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey all,
-
-I just added a two-node setup for tests. In the process of this I added the options `listenAddress`, `listenInterface`, `rpcAddress` and `rpcInterface`.
-
-The tests run successfully here. Is there any further missing bit I oversee which would block this module from being merged?
+After some more investigation: the bazel patch is not applied in the tensorflow-new branch nor in master. (In fact it won't apply). But after rebasing it is attempted (but fails). Fixing or disabling the patch yields to a build failure for tensorflow.
