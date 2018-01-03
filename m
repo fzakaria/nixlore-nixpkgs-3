@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fd: 6.1.0 -> 6.2.0
-Date: Wed, 03 Jan 2018 18:20:41 +0000
-Message-ID: <33379.r86450221@nixpkgs.nixlore.dev>
-In-Reply-To: <33379@nixpkgs.nixlore.dev>
-References: <33379@nixpkgs.nixlore.dev>
+Subject: Re: Build error for llvm_5 on NixOS (unstable)
+Date: Wed, 03 Jan 2018 18:20:57 +0000
+Message-ID: <33369.c355086339@nixpkgs.nixlore.dev>
+In-Reply-To: <33369@nixpkgs.nixlore.dev>
+References: <33369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33379#pullrequestreview-86450221
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33369#issuecomment-355086339
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
-
-```
-Package ‘cargo-0.22.0’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/compilers/rust/cargo.nix:63 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+It would be best if that derivation **only** built manpages (cheaply).  Then we would add it to Hydra jobs, and you'd get both from cache.
