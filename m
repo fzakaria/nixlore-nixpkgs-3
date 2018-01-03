@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update LLVM default 4 -> 5
-Date: Wed, 03 Jan 2018 18:42:55 +0000
-Message-ID: <33374.c355092000@nixpkgs.nixlore.dev>
-In-Reply-To: <33374@nixpkgs.nixlore.dev>
-References: <33374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm: differentiate manpage builds, use recurseintoattrs to build and cache contents
+Date: Wed, 03 Jan 2018 18:47:41 +0000
+Message-ID: <33377.c355093176@nixpkgs.nixlore.dev>
+In-Reply-To: <33377@nixpkgs.nixlore.dev>
+References: <33377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33374#issuecomment-355092000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33377#issuecomment-355093176
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 eep, confirmed and just pushed a fix :).
+![BUILD ALL THE LLVM's](https://i.imgflip.com/222nt1.jpg)
