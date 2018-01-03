@@ -1,75 +1,62 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] xdg-desktop-portal: init at 0.11
-Date: Wed, 03 Jan 2018 11:05:59 +0000
-Message-ID: <33371.patch.fe54e14cefbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] xdg-desktop-portal-gtk: init at 0.10
+Date: Wed, 03 Jan 2018 11:06:00 +0000
+Message-ID: <33371.patch.556c40c0e2e6@nixpkgs.nixlore.dev>
 In-Reply-To: <33371@nixpkgs.nixlore.dev>
 References: <33371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371/commits/fe54e14cefbd88c939e07735f61f8dc9fd054a1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371/commits/556c40c0e2e63b5f04a7f9f5d1af88a2fbfbcb3b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/xdg-desktop-portal/default.nix  | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/xdg-desktop-portal/default.nix
+ .../xdg-desktop-portal-gtk/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
 new file mode 100644
-index 000000000000..6721d5f00acb
+index 000000000000..720e394afc70
 --- /dev/null
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libxml2, glib, pipewire, fuse }:
++++ b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libxml2, xdg-desktop-portal, gtk3, glib }:
 +
 +let
 +  version = "0.11";
 +in stdenv.mkDerivation rec {
-+  name = "xdg-desktop-portal-${version}";
-+
-+  outputs = [ "out" "installedTests" ];
++  name = "xdg-desktop-portal-gtk-${version}";
 +
 +  src = fetchFromGitHub {
 +    owner = "flatpak";
-+    repo = "xdg-desktop-portal";
++    repo = "xdg-desktop-portal-gtk";
 +    rev = version;
-+    sha256 = "06gipd51snvlp2jp68v2c8rwbsv36kjzg9xacm81n1w4b2dpz4g0";
++    sha256 = "03ysv29k7fp14hx0gakjigzzlniwicqd81nrhnc6w4pgin0y0zwg";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig libxml2 ];
-+  buildInputs = [ glib pipewire fuse ];
-+
-+  doCheck = true;
-+
-+  configureFlags = [
-+    "--enable-installed-tests"
-+  ];
-+
-+  makeFlags = [
-+    "installed_testdir=$(installedTests)/libexec/installed-tests/xdg-desktop-portal"
-+    "installed_test_metadir=$(installedTests)/share/installed-tests/xdg-desktop-portal"
-+  ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig libxml2 xdg-desktop-portal ];
++  buildInputs = [ glib gtk3 ];
 +
 +  meta = with stdenv.lib; {
 +    description = "Desktop integration portals for sandboxed apps";
-+    license = licenses.lgpl21;
 +    maintainers = with maintainers; [ jtojnar ];
 +    platforms = platforms.linux;
++    license = licenses.lgpl21;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd2f4482922e..272bb1441fd7 100644
+index 272bb1441fd7..51ac42970914 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18718,6 +18718,8 @@ with pkgs;
+@@ -18720,6 +18720,8 @@ with pkgs;
  
-   xdaliclock = callPackage ../tools/misc/xdaliclock {};
+   xdg-desktop-portal = callPackage ../development/libraries/xdg-desktop-portal { };
  
-+  xdg-desktop-portal = callPackage ../development/libraries/xdg-desktop-portal { };
++  xdg-desktop-portal-gtk = callPackage ../development/libraries/xdg-desktop-portal-gtk { };
 +
    xdg-user-dirs = callPackage ../tools/X11/xdg-user-dirs { };
  
