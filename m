@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: init at 0.4.0.1
-Date: Wed, 03 Jan 2018 09:49:35 +0000
-Message-ID: <33364.merged.1514972975@nixpkgs.nixlore.dev>
-In-Reply-To: <33364@nixpkgs.nixlore.dev>
-References: <33364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betaflight: init at 3.2.3
+Date: Wed, 03 Jan 2018 09:50:54 +0000
+Message-ID: <33365.rc159388084@nixpkgs.nixlore.dev>
+In-Reply-To: <33365.patch.144b7d2acc56@nixpkgs.nixlore.dev>
+References: <33365@nixpkgs.nixlore.dev> <33365.patch.144b7d2acc56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33365#discussion_r159388084
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2ca2b535c7da3b66193df6de30f2e0f018b43a2.
+> diff --git a/pkgs/development/stm32/betaflight/default.nix b/pkgs/development/stm32/betaflight/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  "FRSKYF3"
+> +]}:
+> +
+> +let
+> +
+> +  version = "3.2.3";
+> +
+> +in stdenv.mkDerivation rec {
+
+Can you you add meta attributes, such as license, platforms, maintainers and homepage?
