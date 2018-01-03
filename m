@@ -1,37 +1,52 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] deluge: use libtorrentRasterbar instead of libtorrentRasterbar_1_0
-Date: Wed, 03 Jan 2018 23:37:10 +0000
-Message-ID: <33402.patch.97317562057c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libtorrentRasterbar_1_0: removed since the last consumer is gone
+Date: Wed, 03 Jan 2018 23:37:11 +0000
+Message-ID: <33402.patch.cc097d752d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <33402@nixpkgs.nixlore.dev>
 References: <33402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33402/commits/97317562057cd5c94f11567c6c25e8e829a2453b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33402/commits/cc097d752d5c40d7e2d9fadbf7b44126b15045e6
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/deluge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libtorrent-rasterbar/1.0.nix          | 13 -------------
+ pkgs/top-level/all-packages.nix                     |  2 --
+ 2 files changed, 15 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
 
-diff --git a/pkgs/applications/networking/p2p/deluge/default.nix b/pkgs/applications/networking/p2p/deluge/default.nix
-index 7f8594b8bbb1..c6e5d0f3cb31 100644
---- a/pkgs/applications/networking/p2p/deluge/default.nix
-+++ b/pkgs/applications/networking/p2p/deluge/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, intltool, libtorrentRasterbar_1_0, pythonPackages }:
-+{ stdenv, fetchurl, intltool, libtorrentRasterbar, pythonPackages }:
- pythonPackages.buildPythonPackage rec {
-   name = "deluge-${version}";
-   version = "1.3.15";
-@@ -9,7 +9,7 @@ pythonPackages.buildPythonPackage rec {
-   };
+diff --git a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix b/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
+deleted file mode 100644
+index fbd30ac04f76..000000000000
+--- a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
++++ /dev/null
+@@ -1,13 +0,0 @@
+-args@{ callPackage, fetchpatch, ... }:
+-
+-callPackage (import ./generic.nix {
+-  version = "1.0.11";
+-  sha256 = "17p34d3n29q04pvz975gfl1fyj3sg9cl5l6j673xqfq3fpyis58i";
+-  patches = [
+-    # Compatibility with new Boost
+-    (fetchpatch {
+-      url = "https://github.com/arvidn/libtorrent/commit/7eb3cf6bc6dbada3fa7bb7ff4d5981182813a0e2.patch";
+-      sha256 = "07agbrii6i8q4wmgpqbln7ldhhadaf5npcinvi6hnyipsr48jbj5";
+-    })
+-  ];
+-}) args
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 670c4b1e46e1..2341d1567c04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9835,8 +9835,6 @@ with pkgs;
  
-   propagatedBuildInputs = with pythonPackages; [
--    pyGtkGlade libtorrentRasterbar_1_0 twisted Mako chardet pyxdg pyopenssl service-identity
-+    pyGtkGlade libtorrentRasterbar twisted Mako chardet pyxdg pyopenssl service-identity
-   ];
+   libtorrentRasterbar = callPackage ../development/libraries/libtorrent-rasterbar { };
  
-   nativeBuildInputs = [ intltool ];
+-  libtorrentRasterbar_1_0 = callPackage ../development/libraries/libtorrent-rasterbar/1.0.nix { };
+-
+   libtoxcore-new = callPackage ../development/libraries/libtoxcore/new-api.nix { };
+ 
+   libtoxcore = callPackage ../development/libraries/libtoxcore { };
