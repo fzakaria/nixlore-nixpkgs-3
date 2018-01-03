@@ -1,23 +1,28 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.lzma: loosen version bounds for test dependencies
-Date: Wed, 03 Jan 2018 18:20:21 +0000
-Message-ID: <33360.rc159492552@nixpkgs.nixlore.dev>
-In-Reply-To: <33360.rc159395980@nixpkgs.nixlore.dev>
-References: <33360@nixpkgs.nixlore.dev> <33360.rc159395980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 6.1.0 -> 6.2.0
+Date: Wed, 03 Jan 2018 18:20:41 +0000
+Message-ID: <33379.r86450221@nixpkgs.nixlore.dev>
+In-Reply-To: <33379@nixpkgs.nixlore.dev>
+References: <33379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33360#discussion_r159492552
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33379#pullrequestreview-86450221
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -566,6 +566,9 @@ self: super: {
->    # https://github.com/alphaHeavy/lzma-enumerator/issues/3
->    lzma-enumerator = dontCheck super.lzma-enumerator;
->  
-> +  # Unpin some versions
-> +  lzma = appendPatch super.lzma ./patches/lzma-tests.patch;
+Failure for system: aarch64-linux
 
-Please add that URL into the source code; it should replace the "Unpin some versions" comment.
+```
+Package ‘cargo-0.22.0’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/compilers/rust/cargo.nix:63 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
