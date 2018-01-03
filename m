@@ -1,20 +1,24 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ssh client: remove DSA key support
-Date: Wed, 03 Jan 2018 17:49:11 +0000
-Message-ID: <33381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 3.4.1 -> 3.5.0
+Date: Wed, 03 Jan 2018 17:49:24 +0000
+Message-ID: <33367.rc159485703@nixpkgs.nixlore.dev>
+In-Reply-To: <33367.patch.27b5dbb1d0f4@nixpkgs.nixlore.dev>
+References: <33367@nixpkgs.nixlore.dev> <33367.patch.27b5dbb1d0f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33381
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33367#discussion_r159485703
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/arduino/platformio/chrootenv.nix b/pkgs/development/arduino/platformio/chrootenv.nix
+> @@ -30,5 +32,9 @@ buildFHSUserEnv {
+>      platforms = with platforms; linux;
+>    };
+>  
+> +  extraInstallCommands = ''
+> +    ln -s $out/bin/platformio $out/bin/pio
+> +  ''a
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/ssh.nix#L192-L194
-
-ssh-dss was deprecated in 2015. Server support was removed in 17.03. It might be time to remove them client-side, and also from examples.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33381
+typo
