@@ -1,287 +1,189 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] flatpak-builder: init add 0.10.10
-Date: Wed, 03 Jan 2018 11:06:04 +0000
-Message-ID: <33371.patch.843bc0f73a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] nixos/flatpak: allow specifying extra portals
+Date: Wed, 03 Jan 2018 11:06:05 +0000
+Message-ID: <33371.patch.ec80c5e4c48d@nixpkgs.nixlore.dev>
 In-Reply-To: <33371@nixpkgs.nixlore.dev>
 References: <33371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371/commits/843bc0f73a648426b2206cda88c5bf49563c3990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371/commits/ec80c5e4c48df8264e5e230bb81eb55e045382dc
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/flatpak-builder/default.nix         | 103 ++++++++++++++++
- .../tools/flatpak-builder/fix-paths.patch     | 116 ++++++++++++++++++
- .../respect-xml-catalog-files-var.patch       |  13 ++
- pkgs/top-level/all-packages.nix               |   2 +
- 4 files changed, 234 insertions(+)
- create mode 100644 pkgs/development/tools/flatpak-builder/default.nix
- create mode 100644 pkgs/development/tools/flatpak-builder/fix-paths.patch
- create mode 100644 pkgs/development/tools/flatpak-builder/respect-xml-catalog-files-var.patch
+ nixos/modules/services/desktops/flatpak.nix   | 35 +++++++--
+ .../services/x11/desktop-managers/gnome3.nix  |  1 +
+ .../libraries/xdg-desktop-portal/default.nix  |  4 +
+ .../respect-path-env-var.patch                | 76 +++++++++++++++++++
+ 4 files changed, 108 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch
 
-diff --git a/pkgs/development/tools/flatpak-builder/default.nix b/pkgs/development/tools/flatpak-builder/default.nix
-new file mode 100644
-index 000000000000..351ec2c77dba
---- /dev/null
-+++ b/pkgs/development/tools/flatpak-builder/default.nix
-@@ -0,0 +1,103 @@
-+{ stdenv
-+, fetchurl
-+, substituteAll
-+
-+, autoreconfHook
-+, docbook_xml_dtd_412
-+, docbook_xml_dtd_42
-+, docbook_xml_dtd_43
-+, docbook_xsl
-+, gettext
-+, libxml2
-+, libxslt
-+, pkgconfig
-+, xmlto
-+
-+, acl
-+, bazaar
-+, binutils
-+, bzip2
-+, coreutils
-+, cpio
-+, elfutils
-+, flatpak
-+, gitMinimal
-+, glib
-+, gnutar
-+, json_glib
-+, libcap
-+, libdwarf
-+, libsoup
-+, ostree
-+, patch
-+, rpm
-+, unzip
-+}:
-+
+diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
+index d191eeff990f..23480e652675 100644
+--- a/nixos/modules/services/desktops/flatpak.nix
++++ b/nixos/modules/services/desktops/flatpak.nix
+@@ -3,26 +3,45 @@
+ 
+ with lib;
+ 
+-{
 +let
-+  version = "0.10.10";
-+in stdenv.mkDerivation rec {
-+  name = "flatpak-builder-${version}";
++  cfg = config.services.flatpak;
++in {
+   ###### interface
+   options = {
+     services.flatpak = {
+       enable = mkEnableOption "flatpak";
 +
-+  outputs = [ "out" "doc" "man" ];
++      extraPortals = mkOption {
++        type = types.listOf types.package;
++        default = [];
++        description = ''
++          List of additional portals to add to path. Portals allow interaction
++          with system, like choosing files or taking screenshots. At minimum,
++          a desktop portal implementation should be listed. GNOME already
++          adds <package>xdg-desktop-portal-gtk</package>; for KDE, there
++          is <package>xdg-desktop-portal-kde</package>. Other desktop
++          environments will probably want to do the same.
++        '';
++      };
+     };
+   };
+ 
+ 
+   ###### implementation
+-  config = mkIf config.services.flatpak.enable {
++  config = mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.flatpak ];
+ 
+-    services.dbus.packages = [ pkgs.flatpak ];
++    services.dbus.packages = [ pkgs.flatpak pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
 +
-+  src = fetchurl {
-+    url = "https://github.com/flatpak/flatpak-builder/releases/download/${version}/${name}.tar.xz";
-+    sha256 = "0b0c2rmf2vj596600blbhsiv2dg7qwpr33lgdcn0bnqc4ddri6f2";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    docbook_xml_dtd_412
-+    docbook_xml_dtd_42
-+    docbook_xml_dtd_43
-+    docbook_xsl
-+    gettext
-+    libxml2
-+    libxslt
-+    pkgconfig
-+    xmlto
-+  ];
-+
-+  buildInputs = [
-+    acl
-+    bzip2
-+    elfutils
-+    flatpak
-+    glib
-+    json_glib
-+    libcap
-+    libdwarf
-+    libsoup
-+    libxml2
-+    ostree
-+  ];
-+
++    systemd.packages = [ pkgs.flatpak pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
+ 
+-    systemd.packages = [ pkgs.flatpak ];
++    environment.variables = {
++      PATH = [
++        "$HOME/.local/share/flatpak/exports/bin"
++        "/var/lib/flatpak/exports/bin"
++      ];
+ 
+-    environment.variables.PATH = [
+-      "$HOME/.local/share/flatpak/exports/bin"
+-      "/var/lib/flatpak/exports/bin"
+-    ];
++      XDG_DESKTOP_PORTAL_PATH = map (p: "${p}/share/xdg-desktop-portal/portals") cfg.extraPortals;
++    };
+   };
+ }
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 10e8ef0ed381..27b62df7097c 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -120,6 +120,7 @@ in {
+     services.xserver.libinput.enable = mkDefault true; # for controlling touchpad settings via gnome control center
+     services.udev.packages = [ pkgs.gnome3.gnome-settings-daemon ];
+     systemd.packages = [ pkgs.gnome3.vino ];
++    services.flatpak.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+ 
+     # If gnome3 is installed, build vim for gtk3 too.
+     nixpkgs.config.vim.gui = "gtk3";
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 6721d5f00acb..98bd8ba23bb5 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -14,6 +14,10 @@ in stdenv.mkDerivation rec {
+     sha256 = "06gipd51snvlp2jp68v2c8rwbsv36kjzg9xacm81n1w4b2dpz4g0";
+   };
+ 
 +  patches = [
-+    # patch taken from gtk_doc
-+    ./respect-xml-catalog-files-var.patch
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      bzr = "${bazaar}/bin/bzr";
-+      cp = "${coreutils}/bin/cp";
-+      patch = "${patch}/bin/patch";
-+      tar = "${gnutar}/bin/tar";
-+      unzip = "${unzip}/bin/unzip";
-+      rpm2cpio = "${rpm}/bin/rpm2cpio";
-+      cpio = "${cpio}/bin/cpio";
-+      git = "${gitMinimal}/bin/git";
-+      rofilesfuse = "${ostree}/bin/rofiles-fuse";
-+      strip = "${binutils}/bin/strip";
-+      eustrip = "${elfutils}/bin/eu-strip";
-+      euelfcompress = "${elfutils}/bin/eu-elfcompress";
-+    })
++    ./respect-path-env-var.patch
 +  ];
 +
-+  meta = with stdenv.lib; {
-+    description = "Tool to build flatpaks from source";
-+    homepage = https://flatpak.org/;
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ jtojnar ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/development/tools/flatpak-builder/fix-paths.patch b/pkgs/development/tools/flatpak-builder/fix-paths.patch
+   nativeBuildInputs = [ autoreconfHook pkgconfig libxml2 ];
+   buildInputs = [ glib pipewire fuse ];
+ 
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch b/pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch
 new file mode 100644
-index 000000000000..001ddd645683
+index 000000000000..f884899ecd19
 --- /dev/null
-+++ b/pkgs/development/tools/flatpak-builder/fix-paths.patch
-@@ -0,0 +1,116 @@
-+--- a/src/builder-context.c
-++++ b/src/builder-context.c
-+@@ -711,7 +711,7 @@
-+   g_autoptr(GFile) rofiles_base = NULL;
-+   g_autoptr(GFile) rofiles_dir = NULL;
-+   g_autofree char *tmpdir_name = NULL;
-+-  char *argv[] = { "rofiles-fuse",
-++  char *argv[] = { "@rofilesfuse@",
-+                    "-o",
-+                    "kernel_cache,entry_timeout=60,attr_timeout=60,splice_write,splice_move",
-+                    (char *)flatpak_file_get_path_cached (self->app_dir),
-+--- a/src/builder-git.c
-++++ b/src/builder-git.c
-+@@ -44,7 +44,7 @@
-+   va_list ap;
-+ 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (dir, output, flags, error, "git", ap);
-++  res = flatpak_spawn (dir, output, flags, error, "@git@", ap);
-+   va_end (ap);
-+ 
-+   return res;
-+@@ -58,7 +58,7 @@
-+   va_list ap;
-+ 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (NULL, NULL, 0, error, "cp", ap);
-++  res = flatpak_spawn (NULL, NULL, 0, error, "@cp@", ap);
-+   va_end (ap);
-+ 
-+   return res;
-+--- a/src/builder-source-archive.c
-++++ b/src/builder-source-archive.c
-+@@ -401,7 +401,7 @@
-+   va_list ap;
-+ 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (dir, NULL, 0, error, "tar", ap);
-++  res = flatpak_spawn (dir, NULL, 0, error, "@tar@", ap);
-+   va_end (ap);
-+ 
-+   return res;
-+@@ -416,7 +416,7 @@
-+   va_list ap;
-+ 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (dir, NULL, 0, error, "unzip", ap);
-++  res = flatpak_spawn (dir, NULL, 0, error, "@unzip@", ap);
-+   va_end (ap);
-+ 
-+   return res;
-+@@ -428,7 +428,7 @@
-+        GError **error)
++++ b/pkgs/development/libraries/xdg-desktop-portal/respect-path-env-var.patch
+@@ -0,0 +1,76 @@
++--- a/src/xdg-desktop-portal.c
+++++ b/src/xdg-desktop-portal.c
++@@ -177,38 +177,50 @@
++ static void
++ load_installed_portals (void)
 + {
-+   gboolean res;
-+-  const gchar *argv[] = { "sh", "-c", "rpm2cpio \"$1\" | cpio -i -d",
-++  const gchar *argv[] = { "sh", "-c", "@rpm2cpio@ \"$1\" | @cpio@ -i -d",
-+       "sh", /* shell's $0 */
-+       rpm_path, /* shell's $1 */
-+       NULL };
-+--- a/src/builder-source-bzr.c
-++++ b/src/builder-source-bzr.c
-+@@ -124,7 +124,7 @@
-+   va_list ap;
++-  const char *portal_dir = PKGDATADIR "/portals";
++-  g_autoptr(GFile) dir = g_file_new_for_path (portal_dir);
++-  g_autoptr(GFileEnumerator) enumerator = NULL;
 + 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (dir, output, 0, error, "bzr", ap);
-++  res = flatpak_spawn (dir, output, 0, error, "@bzr@", ap);
-+   va_end (ap);
++-  enumerator = g_file_enumerate_children (dir, "*", G_FILE_QUERY_INFO_NONE, NULL, NULL);
+++  g_auto(GStrv) portal_dir_list;
+++  int i;
+++  const char *portal_dir = g_getenv ("XDG_DESKTOP_PORTAL_PATH");
+++
+++  if (portal_dir == NULL)
+++    portal_dir = PKGDATADIR "/portals";
 + 
-+   return res;
-+--- a/src/builder-source-patch.c
-++++ b/src/builder-source-patch.c
-+@@ -204,11 +204,11 @@
++-  if (enumerator == NULL)
++-    return;
+++  portal_dir_list = g_strsplit (portal_dir, G_SEARCHPATH_SEPARATOR_S, 0);
 + 
-+   args = g_ptr_array_new ();
-+   if (use_git) {
-+-    g_ptr_array_add (args, "git");
-++    g_ptr_array_add (args, "@git@");
-+     g_ptr_array_add (args, "apply");
-+     g_ptr_array_add (args, "-v");
-+   } else {
-+-    g_ptr_array_add (args, "patch");
-++    g_ptr_array_add (args, "@patch@");
-+   }
-+   for (i = 0; extra_options != NULL && extra_options[i] != NULL; i++)
-+     g_ptr_array_add (args, (gchar *) extra_options[i]);
-+--- a/src/builder-utils.c
-++++ b/src/builder-utils.c
-+@@ -139,7 +139,7 @@
-+   va_list ap;
++-  while (TRUE)
+++  for (i = 0; portal_dir_list[i] != NULL; i++)
++     {
++-      g_autoptr(GFileInfo) info = g_file_enumerator_next_file (enumerator, NULL, NULL);
++-      g_autoptr(GFile) child = NULL;
++-      g_autofree char *path = NULL;
++-      const char *name;
++-      g_autoptr(GError) error = NULL;
+++      portal_dir = portal_dir_list[i];
+++      g_autoptr(GFile) dir = g_file_new_for_path (portal_dir);
+++      g_autoptr(GFileEnumerator) enumerator = NULL;
+++      enumerator = g_file_enumerate_children (dir, "*", G_FILE_QUERY_INFO_NONE, NULL, NULL);
 + 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (NULL, NULL, 0, error, "strip", ap);
-++  res = flatpak_spawn (NULL, NULL, 0, error, "@strip@", ap);
-+   va_end (ap);
++-      if (info == NULL)
++-        break;
+++      if (enumerator == NULL)
+++        continue;
 + 
-+   return res;
-+@@ -153,7 +153,7 @@
-+   va_list ap;
++-      name = g_file_info_get_name (info);
+++      while (TRUE)
+++        {
+++          g_autoptr(GFileInfo) info = g_file_enumerator_next_file (enumerator, NULL, NULL);
+++          g_autoptr(GFile) child = NULL;
+++          g_autofree char *path = NULL;
+++          const char *name;
+++          g_autoptr(GError) error = NULL;
 + 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (NULL, NULL, 0, error, "eu-strip", ap);
-++  res = flatpak_spawn (NULL, NULL, 0, error, "@eustrip@", ap);
-+   va_end (ap);
++-      if (!g_str_has_suffix (name, ".portal"))
++-        continue;
+++          if (info == NULL)
+++            break;
 + 
-+   return res;
-+@@ -167,7 +167,7 @@
-+   va_list ap;
++-      child = g_file_enumerator_get_child (enumerator, info);
++-      path = g_file_get_path (child);
+++          name = g_file_info_get_name (info);
 + 
-+   va_start (ap, error);
-+-  res = flatpak_spawn (NULL, NULL, 0, error, "eu-elfcompress", ap);
-++  res = flatpak_spawn (NULL, NULL, 0, error, "@euelfcompress@", ap);
-+   va_end (ap);
++-      if (!register_portal (path, &error))
++-        {
++-          g_warning ("Error loading %s: %s", path, error->message);
++-          continue;
+++          if (!g_str_has_suffix (name, ".portal"))
+++            continue;
+++
+++          child = g_file_enumerator_get_child (enumerator, info);
+++          path = g_file_get_path (child);
+++
+++          if (!register_portal (path, &error))
+++            {
+++              g_warning ("Error loading %s: %s", path, error->message);
+++              continue;
+++            }
++         }
++     }
 + 
-+   return res;
-diff --git a/pkgs/development/tools/flatpak-builder/respect-xml-catalog-files-var.patch b/pkgs/development/tools/flatpak-builder/respect-xml-catalog-files-var.patch
-new file mode 100644
-index 000000000000..0e259aebd8a5
---- /dev/null
-+++ b/pkgs/development/tools/flatpak-builder/respect-xml-catalog-files-var.patch
-@@ -0,0 +1,13 @@
-+--- a/acinclude.m4
-++++ b/acinclude.m4
-+@@ -40,8 +40,8 @@
-+ [
-+   AC_REQUIRE([JH_PATH_XML_CATALOG],[JH_PATH_XML_CATALOG(,[:])])dnl
-+   AC_MSG_CHECKING([for ifelse([$2],,[$1],[$2]) in XML catalog])
-+-  if $jh_found_xmlcatalog && \
-+-     AC_RUN_LOG([$XMLCATALOG --noout "$XML_CATALOG_FILE" "$1" >&2]); then
-++  # empty argument forces libxml to use XML_CATALOG_FILES variable
-++  if AC_RUN_LOG([$XMLCATALOG --noout "" "$1" >&2]); then
-+     AC_MSG_RESULT([found])
-+     ifelse([$3],,,[$3
-+ ])dnl
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51ac42970914..6bde66daf964 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2299,6 +2299,8 @@ with pkgs;
- 
-   flatpak = callPackage ../development/libraries/flatpak { };
- 
-+  flatpak-builder = callPackage ../development/tools/flatpak-builder { };
-+
-   figlet = callPackage ../tools/misc/figlet { };
- 
-   file = callPackage ../tools/misc/file { };
