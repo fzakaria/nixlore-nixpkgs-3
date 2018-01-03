@@ -1,17 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.bytestring-progress: 1.0.7 -> 1.0.8
-Date: Wed, 03 Jan 2018 13:46:33 +0000
-Message-ID: <33373.r86372530@nixpkgs.nixlore.dev>
-In-Reply-To: <33373@nixpkgs.nixlore.dev>
-References: <33373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 3.4.1 -> 3.5.0
+Date: Wed, 03 Jan 2018 13:47:03 +0000
+Message-ID: <33367.rc159427997@nixpkgs.nixlore.dev>
+In-Reply-To: <33367.rc159422956@nixpkgs.nixlore.dev>
+References: <33367@nixpkgs.nixlore.dev> <33367.rc159422956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33373#pullrequestreview-86372530
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33367#discussion_r159427997
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/arrow/default.nix b/pkgs/development/python-modules/arrow/default.nix
+> @@ -16,7 +16,7 @@ buildPythonPackage rec {
+>    '';
+>  
+>    checkInputs = [ nose chai simplejson ];
+> -  propagatedBuildInputs = [ dateutil backports_functools_lru_cache ];
+> +  propagatedBuildInputs = [ dateutil backports_functools_lru_cache_121 ];
 
-Don't edit this file. Please read the comment at the very top of it.
+I've patched the `setup.py` in 340cadd97d9.
