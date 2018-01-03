@@ -1,52 +1,52 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libtorrentRasterbar_1_0: removed since the last consumer is gone
-Date: Wed, 03 Jan 2018 23:37:11 +0000
-Message-ID: <33402.patch.cc097d752d5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qbittorrent: 4.0.1 -> 4.0.3
+Date: Wed, 03 Jan 2018 23:37:12 +0000
+Message-ID: <33402.patch.91f15c9c7267@nixpkgs.nixlore.dev>
 In-Reply-To: <33402@nixpkgs.nixlore.dev>
 References: <33402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33402/commits/cc097d752d5c40d7e2d9fadbf7b44126b15045e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33402/commits/91f15c9c7267f11a7bc406bf7a0e02e4aa953bdc
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libtorrent-rasterbar/1.0.nix          | 13 -------------
- pkgs/top-level/all-packages.nix                     |  2 --
- 2 files changed, 15 deletions(-)
- delete mode 100644 pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                          | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix b/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
-deleted file mode 100644
-index fbd30ac04f76..000000000000
---- a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--args@{ callPackage, fetchpatch, ... }:
--
--callPackage (import ./generic.nix {
--  version = "1.0.11";
--  sha256 = "17p34d3n29q04pvz975gfl1fyj3sg9cl5l6j673xqfq3fpyis58i";
--  patches = [
--    # Compatibility with new Boost
--    (fetchpatch {
--      url = "https://github.com/arvidn/libtorrent/commit/7eb3cf6bc6dbada3fa7bb7ff4d5981182813a0e2.patch";
--      sha256 = "07agbrii6i8q4wmgpqbln7ldhhadaf5npcinvi6hnyipsr48jbj5";
--    })
--  ];
--}) args
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index 1cf6db21bedb..a2b72ea99dc0 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -10,11 +10,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "qbittorrent-${version}";
+-  version = "4.0.1";
++  version = "4.0.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
+-    sha256 = "0khy875ahh9rlk8lyfpwsbxjsbp7i1cwqvd1j1s4cqc812szh3z3";
++    sha256 = "1lkbrvpzdfbqwilj09a9vraai7pz6dh999w4vl51mj1adm7bh0ws";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 670c4b1e46e1..2341d1567c04 100644
+index 2341d1567c04..5482392ac269 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9835,8 +9835,6 @@ with pkgs;
+@@ -16539,9 +16539,7 @@ with pkgs;
  
-   libtorrentRasterbar = callPackage ../development/libraries/libtorrent-rasterbar { };
+   pythonmagick = callPackage ../applications/graphics/PythonMagick { };
  
--  libtorrentRasterbar_1_0 = callPackage ../development/libraries/libtorrent-rasterbar/1.0.nix { };
--
-   libtoxcore-new = callPackage ../development/libraries/libtoxcore/new-api.nix { };
+-  qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent {
+-    libtorrentRasterbar = libtorrentRasterbar_1_0;
+-  };
++  qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
  
-   libtoxcore = callPackage ../development/libraries/libtoxcore { };
+   eiskaltdcpp = callPackage ../applications/networking/p2p/eiskaltdcpp {
+     lua5 = lua5_1;
