@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript-0.11.7 fails to compile on unstable (dependencies)
-Date: Wed, 03 Jan 2018 15:19:47 +0000
-Message-ID: <33355.c355037652@nixpkgs.nixlore.dev>
-In-Reply-To: <33355@nixpkgs.nixlore.dev>
-References: <33355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncurses: fix ncurses6 build w/clang
+Date: Wed, 03 Jan 2018 15:21:59 +0000
+Message-ID: <33376.c355038209@nixpkgs.nixlore.dev>
+In-Reply-To: <33376@nixpkgs.nixlore.dev>
+References: <33376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355#issuecomment-355037652
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33376#issuecomment-355038209
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, in nixpkgs, ansi-terminal defaults to version 0.7.1.1. As noted above, purescript currently requires `ansi-terminal >=0.6.2 && <0.7`.
+@dezgeg thanks! Looks like ncurses6 might be in Darwin's future, then! :grin:
