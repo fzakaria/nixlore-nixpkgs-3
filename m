@@ -1,33 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtorrentRasterbar_1_0: use slightly older boost to fix build
-Date: Wed, 03 Jan 2018 21:58:19 +0000
-Message-ID: <33397.patch.2a648c179ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <33397@nixpkgs.nixlore.dev>
-References: <33397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Correct boost configure phase when enablePython is false
+Date: Wed, 03 Jan 2018 21:59:17 +0000
+Message-ID: <33393.c355139510@nixpkgs.nixlore.dev>
+In-Reply-To: <33393@nixpkgs.nixlore.dev>
+References: <33393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33397/commits/2a648c179ae36512c66daf71f73c6b1e2ce9c90d
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33393#issuecomment-355139510
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 254740c34607..bfca6f38e648 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9834,7 +9834,9 @@ with pkgs;
- 
-   libtorrentRasterbar = callPackage ../development/libraries/libtorrent-rasterbar { };
- 
--  libtorrentRasterbar_1_0 = callPackage ../development/libraries/libtorrent-rasterbar/1.0.nix { };
-+  libtorrentRasterbar_1_0 = callPackage ../development/libraries/libtorrent-rasterbar/1.0.nix {
-+    boost = boost165; # Doesn't support 1.66, https://github.com/arvidn/libtorrent/issues/2620
-+  };
- 
-   libtoxcore-new = callPackage ../development/libraries/libtoxcore/new-api.nix { };
- 
+@bnikolic that's because the rebase duplicated a bunch of commits from master that were previously on your branch but not mine. In the future, you can use `git rebase -i <thing>` to remove them, (I just did that now).
