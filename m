@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: remove static uid/gid assignment
-Date: Wed, 03 Jan 2018 11:54:58 +0000
-Message-ID: <33370.c354995148@nixpkgs.nixlore.dev>
-In-Reply-To: <33370@nixpkgs.nixlore.dev>
-References: <33370@nixpkgs.nixlore.dev>
+Subject: Re: steam: game dev tycoon doesn't work
+Date: Wed, 03 Jan 2018 12:05:38 +0000
+Message-ID: <33218.c354996859@nixpkgs.nixlore.dev>
+In-Reply-To: <33218@nixpkgs.nixlore.dev>
+References: <33218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33370#issuecomment-354995148
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33218#issuecomment-354996859
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-General thoughts. How do we know for which services it's OK to do recursive chown on startup? I personally like it, but I think I've seen someone removing such code because on big trees it may cause service startup timeout. (Or otherwise an undesirable long startup delay.)
+@yegortimoshenko Yes. I know that NixOS disables lookup in /usr/lib for libraries. Can we reenable it? Or can steam environment have a special version of glibc that does lookup in /usr/lib?
+
+My reasoning is that the more different our chroot environment is from ubuntu's the more problems we have. Having regular /usr/lib and having glibc searching there is a important step for compatibility. (You see what gamedev tycoon does with libudev. Who the hell knows what other games do.)
