@@ -1,33 +1,23 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brotli: remove darwin cmake fix
-Date: Wed, 03 Jan 2018 17:52:59 +0000
-Message-ID: <33382.patch.dc2ae3aef603@nixpkgs.nixlore.dev>
-In-Reply-To: <33382@nixpkgs.nixlore.dev>
-References: <33382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 3.4.1 -> 3.5.0
+Date: Wed, 03 Jan 2018 17:53:00 +0000
+Message-ID: <33367.rc159486542@nixpkgs.nixlore.dev>
+In-Reply-To: <33367.patch.27b5dbb1d0f4@nixpkgs.nixlore.dev>
+References: <33367@nixpkgs.nixlore.dev> <33367.patch.27b5dbb1d0f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33382/commits/dc2ae3aef603a33f83d6c560c39574df56ba8856
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33367#discussion_r159486542
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/brotli/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/platformio/default.nix b/pkgs/development/python-modules/platformio/default.nix
+> @@ -23,6 +23,13 @@ buildPythonPackage rec {
+>  
+>    patches = [ ./fix-searchpath.patch ];
+>  
+> +  postInstall = ''
 
-diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
-index f4fbb3685354..9a35013e3814 100644
---- a/pkgs/tools/compression/brotli/default.nix
-+++ b/pkgs/tools/compression/brotli/default.nix
-@@ -21,10 +21,6 @@ stdenv.mkDerivation rec {
-   # and the wonderful bazel BUILD file is already there (yay case-insensitivity?)
-   prePatch = "rm BUILD";
- 
--  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
--    cmakeFlagsArray+=("-DCMAKE_INSTALL_NAME_DIR=$lib/lib")
--  '';
--
-   meta = with stdenv.lib; {
-     inherit (src.meta) homepage;
- 
+Why is this needed? `wrapPythonPrograms` already sets `PATH` and injects `PYTHONPATH`.
+Note also that the `postFixup` (or `fixupPhase` in general) is preferred for wrappers.
