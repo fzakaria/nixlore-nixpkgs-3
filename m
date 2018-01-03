@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] platformio: 3.4.1 -> 3.5.0
-Date: Wed, 03 Jan 2018 17:53:00 +0000
-Message-ID: <33367.rc159486542@nixpkgs.nixlore.dev>
-In-Reply-To: <33367.patch.27b5dbb1d0f4@nixpkgs.nixlore.dev>
-References: <33367@nixpkgs.nixlore.dev> <33367.patch.27b5dbb1d0f4@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2018 17:56:57 +0000
+Message-ID: <33367.rc159487386@nixpkgs.nixlore.dev>
+In-Reply-To: <33367.rc159486542@nixpkgs.nixlore.dev>
+References: <33367@nixpkgs.nixlore.dev> <33367.rc159486542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33367#discussion_r159486542
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33367#discussion_r159487386
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  postInstall = ''
 
-Why is this needed? `wrapPythonPrograms` already sets `PATH` and injects `PYTHONPATH`.
-Note also that the `postFixup` (or `fixupPhase` in general) is preferred for wrappers.
+you are right its no longer needed with the other fixes in place. earlier i was not seeing the lru getting linked in properly.
