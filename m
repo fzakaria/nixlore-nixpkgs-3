@@ -1,15 +1,15 @@
-From: "tasmo" <tasmo@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mixxx misses libmp4 for AAC or MP4 support
-Date: Wed, 03 Jan 2018 08:14:43 +0000
-Message-ID: <29472.c354956257@nixpkgs.nixlore.dev>
-In-Reply-To: <29472@nixpkgs.nixlore.dev>
-References: <29472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages: various changes
+Date: Wed, 03 Jan 2018 13:23:44 +0000
+Message-ID: <29440.c355010653@nixpkgs.nixlore.dev>
+In-Reply-To: <29440@nixpkgs.nixlore.dev>
+References: <29440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29472#issuecomment-354956257
-X-GitHub-Login: tasmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29440#issuecomment-355010653
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@willtim That would be great!
+Rebased onto master (the 3rd time). Is there a problem with this? If you feel insecure about this, can't you just merge into staging or something?
