@@ -1,48 +1,32 @@
-From: "kevin-hanselman" <kevin-hanselman@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netdata: All python plugins broken
-Date: Wed, 03 Jan 2018 04:11:48 +0000
-Message-ID: <33366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platformio: 3.4.1 -> 3.5.0
+Date: Wed, 03 Jan 2018 05:09:29 +0000
+Message-ID: <33367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33366
-X-GitHub-Login: kevin-hanselman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33367
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+i wanted to use an esp32 so i needed to update platformio. it needs a specific version of lru_cache because arrow 0.12.0 needs a specific version it seems. also the wrapper function had to be changed as it was not linking to the lru package correctly.
 
-In NixOS, netdata fails to start the python script that runs all of its python plugins. This completely breaks all [40+ python plugins](https://github.com/firehol/netdata/tree/master/python.d) netdata provides.
+###### Things done
 
-See also: #32059 
-
-### Steps to reproduce
-
-* Enable the netdata service and rebuild the NixOS configuration. 
-* Check netdata's log for the failure
-
-    `grep ERROR /var/log/netdata/error.log`
-
-* Notice a line similar to:
-
-    `/nix/store/i0grak2af5vn06x7hmby81n1jjp1mx96-netdata-1.9.0/libexec/netdata/plugins.d/python.d.plugin: line 3: exec: ERROR python IS NOT AVAILABLE IN THIS SYSTEM: not found`
-
-* A visual inspection of the netdata Web UI confirms there are no functioning python plugins.
-
-**Note:** I have already tried adding `python` to the netdata `buildInputs`. This has not seemed to help.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.10, NixOS, 18.03.git.c98eb9e (Impala)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre124007.4fe3297686b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33366
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33367
+base-commit: bbb04db8feb54c99ac1c8d4e9c9352fcd053cd89
