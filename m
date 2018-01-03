@@ -1,17 +1,35 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
-Date: Wed, 03 Jan 2018 13:47:41 +0000
-Message-ID: <33057.c355015502@nixpkgs.nixlore.dev>
-In-Reply-To: <33057@nixpkgs.nixlore.dev>
-References: <33057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update LLVM default 4 -> 5
+Date: Wed, 03 Jan 2018 14:12:15 +0000
+Message-ID: <33374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#issuecomment-355015502
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33374
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's holding it up is that it adds complexity, requires a Nix change and adds a semantically dubious/unclear `meta.evaluates` attribute.
+###### Motivation for this change
 
-BTW, the motivation for this change is "I want to have #32424 reverted by #33006 because of the bug uncovered in the discussion of #33006." Then when I click on #32424 it leads me to "A rebase and a partial rewrite of #14860 which I can't reopen for some reason that implements #9306 (finally!)." It would be better to summarize those issues in the motivation...
+Bit overdue, submitting to get this started and to track testing.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Darwin will certainly want to test this, cc @LnL7 @copumpkin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33374
+base-commit: 335ae386741f74c63cf3bf4b7022a1e5e5f26066
