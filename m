@@ -1,37 +1,43 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: More specific dependencies for arbtt are needed
-Date: Wed, 03 Jan 2018 14:53:38 +0000
-Message-ID: <33375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ncurses: fix ncurses6 build w/clang
+Date: Wed, 03 Jan 2018 14:55:24 +0000
+Message-ID: <33376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33375
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33376
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Currently, the handy time tracker `arbtt` fails to build. This is because it requires that the Haskell package `X11` was built with the `libXScrnSaver` system library, which is an optional dependency of the `X11` package. `arbtt` itself doesn't require `libXScrnSaver`.
+Un-break ncurses6 on clang (it's been broken a long time).
 
-I'll gladly prepare a pull request to solve this issue, however I don't know the correct starting point. I can easily fix the problem locally by adding `libXScrnSaver` to the `compiledWithXScreenSaver` section of the `X11` package in `pkgs/development/haskell-modules/hackage-packages.nix`, but this file is auto-generated and therefore shouldn't be touched. Any pointers to the correct solution will be greatly appreciated and will hopefully result in a pull request solving this issue. :-)
+Recent hydra log demonstrating this on Darwin: https://hydra.nixos.org/build/66447097/nixlog/3
 
-### Steps to reproduce
+Follow-up might want to enable ncurses6 on Darwin instead of using 5, not sure if there are other reasons for using 5 on Darwin but 6 on Linux. (cc @LnL7 @copumpkin).
 
-Try to build `arbtt` using `nix-shell -p haskellPackages.arbtt`. Depending on when you try to reproduce, you might run into a unrelated problem pertaining a dependency problem with `bytestring-progress` and `time`. This unrelated problem is already being fixed (#33373).
+--------
 
-## Technical details
+First commit simplifies and is what I think is "best"; second shows what it would look like to un-break ncurses6 on clang but avoids triggering mass-rebuild... at the cost of being significantly uglier :).
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+I'm good with either being merged, wasn't sure how folks would feel.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.7, NixOS, 18.03pre124015.f59a0f7f1a6 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre124015.f59a0f7f1a6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33375
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33376
+base-commit: ab1fdc784d41252db40484cb51d26a8b5894f424
