@@ -1,15 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arbtt doesn't build on unstable
-Date: Wed, 03 Jan 2018 15:07:42 +0000
-Message-ID: <33363.c355034563@nixpkgs.nixlore.dev>
-In-Reply-To: <33363@nixpkgs.nixlore.dev>
-References: <33363@nixpkgs.nixlore.dev>
+Subject: Re: Purescript-0.11.7 fails to compile on unstable (dependencies)
+Date: Wed, 03 Jan 2018 15:10:15 +0000
+Message-ID: <33355.c355035253@nixpkgs.nixlore.dev>
+In-Reply-To: <33355@nixpkgs.nixlore.dev>
+References: <33355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33363#issuecomment-355034563
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355#issuecomment-355035253
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drat, no. Hm, I thought I got it to build locally after my fix, but perhaps not. Not sure quite what to do about that.
+Do I understand correctly that bumping the version of ansi-terminal [in upstream's package.yaml](https://github.com/purescript/purescript/blob/master/package.yaml#L37) should fix this issue?
