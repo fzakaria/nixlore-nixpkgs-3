@@ -1,15 +1,15 @@
-From: "bnikolic" <bnikolic@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Correct boost configure phase when enablePython is false
-Date: Wed, 03 Jan 2018 21:01:59 +0000
-Message-ID: <33393.c355126166@nixpkgs.nixlore.dev>
-In-Reply-To: <33393@nixpkgs.nixlore.dev>
-References: <33393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fonttools: 3.21.0 -> 3.21.1
+Date: Wed, 03 Jan 2018 21:07:16 +0000
+Message-ID: <33384.c355127398@nixpkgs.nixlore.dev>
+In-Reply-To: <33384@nixpkgs.nixlore.dev>
+References: <33384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33393#issuecomment-355126166
-X-GitHub-Login: bnikolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33384#issuecomment-355127398
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and corrected. PR is still showing against Nixos master, not sure how to switch it to your branch @Ericson2314
+Updated the PR to be a simple version bump (`3.21.0 -> 3.21.1`)
