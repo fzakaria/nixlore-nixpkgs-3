@@ -1,35 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] GHC: Normalize derivations is a few simple-hash preserving ways
-Date: Wed, 03 Jan 2018 22:13:50 +0000
-Message-ID: <33399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/generators: abort on pattern match failure
+Date: Wed, 03 Jan 2018 22:13:51 +0000
+Message-ID: <33398.merged.1515017631@nixpkgs.nixlore.dev>
+In-Reply-To: <33398@nixpkgs.nixlore.dev>
+References: <33398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33399
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33398
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It makes future cross work a lot easier to replicate from GHC to GHC.
-
-###### Things done
-
-No hashes should be changed. I tested the normalized URLs *without* caches to ensure they still worked.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33399
-base-commit: 93d3561b5741ffe3ec197b7f1950a86343d0e7b6
+Merged into master as 319722113e92e2bad3aeb9278f2f9c4d5b7db425.
