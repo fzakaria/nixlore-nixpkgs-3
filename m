@@ -1,33 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transgui: fix crash at startup with file argument
-Date: Thu, 04 Jan 2018 00:13:33 +0000
-Message-ID: <33404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transgui: fix crash at startup with file argument
+Date: Thu, 04 Jan 2018 00:13:34 +0000
+Message-ID: <33404.patch.0ee70af836aa@nixpkgs.nixlore.dev>
+In-Reply-To: <33404@nixpkgs.nixlore.dev>
+References: <33404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33404/commits/0ee70af836aac3f7fecdc0e26cfb9781830ee64a
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I messed up this patch last time.  It would compile, but it's just an infinite recursion.  Transgui would crash when launched with a file argument (e.g. xdg-open).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/p2p/transgui/r988-compile-fix.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33404
-base-commit: a325405c930a60b5cd241fb6fde8eac2eac8d826
+diff --git a/pkgs/applications/networking/p2p/transgui/r988-compile-fix.patch b/pkgs/applications/networking/p2p/transgui/r988-compile-fix.patch
+index fe5a04fee818..4b070d0cbe8a 100644
+--- a/pkgs/applications/networking/p2p/transgui/r988-compile-fix.patch
++++ b/pkgs/applications/networking/p2p/transgui/r988-compile-fix.patch
+@@ -16,7 +16,7 @@ index eb8b828..1ff2440 100644
+  function ParamStrUTF8(Param: Integer): utf8string;
+  begin
+ -  Result:=FileUtil.ParamStrUTF8(Param);
+-+  Result:=ParamStrUTF8(Param);
+++  Result:=LazUtf8.ParamStrUTF8(Param);
+  end;
+  
+  function ParamCount: integer;
