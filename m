@@ -1,15 +1,35 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add the python package 'us' and update 'jellyfish'
-Date: Thu, 04 Jan 2018 10:35:31 +0000
-Message-ID: <33334.closed.1515062131@nixpkgs.nixlore.dev>
-In-Reply-To: <33334@nixpkgs.nixlore.dev>
-References: <33334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Emacs `site-lisp` subdirectory support
+Date: Thu, 04 Jan 2018 10:53:05 +0000
+Message-ID: <33416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33334
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33416
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+This pull request enhances our `site-lisp.el` which is loaded by Emacs on startup. In addition to adding a bit of documentation it now adds subdirectories of the `site-lisp` directory to `load-path`, allowing loading of libraries like `mu4e`.
+
+@mekeor: Could you please try this branch and see if it works for you?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33416
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
