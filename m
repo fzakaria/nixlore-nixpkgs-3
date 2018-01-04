@@ -1,15 +1,33 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fonttools: 3.21.0 -> 3.21.1
-Date: Thu, 04 Jan 2018 02:28:59 +0000
-Message-ID: <33384.merged.1515032939@nixpkgs.nixlore.dev>
-In-Reply-To: <33384@nixpkgs.nixlore.dev>
-References: <33384@nixpkgs.nixlore.dev>
+Subject: Meltdown and Spectre patches for NixOS
+Date: Thu, 04 Jan 2018 02:46:20 +0000
+Message-ID: <33414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33384
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33414
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0009c816c5b7d2b5789757dde775636f7d1dd6f2.
+## Issue description
+A quick skim of the commit log seems to indicate that these patches are not in NixOS 17.09. Can someone confirm/deny?
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.66, NixOS, 17.09.2281.b4a0c011e81 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(vaibhavsagar): `"nixpkgs-unstable-18.03pre121255.45a85eaceb"`
+ - channels(root): `"nixos-17.09.2356.cb751f9b1c3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33414
