@@ -1,169 +1,52 @@
-From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert modification of search path patch
-Date: Thu, 04 Jan 2018 20:00:01 +0000
-Message-ID: <33435.patch.029a8c642aac@nixpkgs.nixlore.dev>
-In-Reply-To: <33435@nixpkgs.nixlore.dev>
-References: <33435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mendeley: misc cleanup/fixes
+Date: Thu, 04 Jan 2018 20:45:14 +0000
+Message-ID: <33396.rc159751034@nixpkgs.nixlore.dev>
+In-Reply-To: <33396.rc159700626@nixpkgs.nixlore.dev>
+References: <33396@nixpkgs.nixlore.dev> <33396.rc159700626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33435/commits/029a8c642aac041dabf3c8cec82aa44ca8568463
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33396#discussion_r159751034
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/cmake/default.nix    |  2 +-
- .../cmake/search-path-3.10.patch              | 60 ------------------
- .../cmake/search-path-3.9.patch               | 62 +++++++++++++++++++
- 3 files changed, 63 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/cmake/search-path-3.10.patch
- create mode 100644 pkgs/development/tools/build-managers/cmake/search-path-3.9.patch
+> diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+> @@ -110,6 +118,7 @@ stdenv.mkDerivation {
+>  
+>      wrapProgram $out/bin/mendeleydesktop \
+>        --add-flags "--unix-distro-build" \
+> +      --set QTWEBENGINE_DISABLE_SANDBOX 1 \
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index c4133d95a7fd..fb009ab58fbd 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # Don't search in non-Nix locations such as /usr, but do search in our libc.
--  patches = [ ./search-path-3.10.patch ]
-+  patches = [ ./search-path-3.9.patch ]
-     ++ optional stdenv.isCygwin ./3.2.2-cygwin.patch;
- 
-   outputs = [ "out" ];
-diff --git a/pkgs/development/tools/build-managers/cmake/search-path-3.10.patch b/pkgs/development/tools/build-managers/cmake/search-path-3.10.patch
-deleted file mode 100644
-index 7ae8f8fa0d76..000000000000
---- a/pkgs/development/tools/build-managers/cmake/search-path-3.10.patch
-+++ /dev/null
-@@ -1,60 +0,0 @@
----- cmake-3.10.0/Modules/Platform/UnixPaths.cmake	2017-11-20 10:19:53.000000000 -0500
--+++ cmake-3.10.0-mod/Modules/Platform/UnixPaths.cmake	2017-12-02 13:05:03.075339901 -0500
--@@ -22,9 +22,6 @@
-- # List common installation prefixes.  These will be used for all
-- # search types.
-- list(APPEND CMAKE_SYSTEM_PREFIX_PATH
---  # Standard
---  /usr/local /usr /
---
--   # CMake install location
--   "${_CMAKE_INSTALL_DIR}"
--   )
--@@ -43,31 +40,26 @@
-- 
-- # Non "standard" but common install prefixes
-- list(APPEND CMAKE_SYSTEM_PREFIX_PATH
---  /usr/X11R6
---  /usr/pkg
---  /opt
--   )
-- 
-- # List common include file locations not under the common prefixes.
-- list(APPEND CMAKE_SYSTEM_INCLUDE_PATH
---  # X11
---  /usr/include/X11
--+  @libc_dev@/include
--   )
-- 
-- list(APPEND CMAKE_SYSTEM_LIBRARY_PATH
---  # X11
---  /usr/lib/X11
--+  @libc_lib@/lib
--   )
-- 
-- list(APPEND CMAKE_PLATFORM_IMPLICIT_LINK_DIRECTORIES
---  /lib /lib32 /lib64 /usr/lib /usr/lib32 /usr/lib64
--+  @libc_lib@/lib
--   )
-- 
-- list(APPEND CMAKE_C_IMPLICIT_INCLUDE_DIRECTORIES
---  /usr/include
--+  @libc_dev@/include
--   )
-- list(APPEND CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES
---  /usr/include
--+  @libc_dev@/include
--   )
-- 
-- # Enable use of lib32 and lib64 search path variants by default.
----- cmake-3.10.0/Modules/Platform/WindowsPaths.cmake	2017-11-20 10:19:53.000000000 -0500
--+++ cmake-3.10.0-mod/Modules/Platform/WindowsPaths.cmake	2017-12-02 13:05:56.605115987 -0500
--@@ -66,7 +66,7 @@
-- 
-- if(CMAKE_CROSSCOMPILING AND NOT CMAKE_HOST_SYSTEM_NAME MATCHES "Windows")
--   # MinGW (useful when cross compiling from linux with CMAKE_FIND_ROOT_PATH set)
---  list(APPEND CMAKE_SYSTEM_PREFIX_PATH /)
--+  # list(APPEND CMAKE_SYSTEM_PREFIX_PATH /)
-- endif()
-- 
-- list(APPEND CMAKE_SYSTEM_INCLUDE_PATH
-diff --git a/pkgs/development/tools/build-managers/cmake/search-path-3.9.patch b/pkgs/development/tools/build-managers/cmake/search-path-3.9.patch
-new file mode 100644
-index 000000000000..6213138402b1
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/cmake/search-path-3.9.patch
-@@ -0,0 +1,62 @@
-+diff -ur cmake-3.9.1/Modules/Platform/UnixPaths.cmake cmake-3.9.1-mod/Modules/Platform/UnixPaths.cmake
-+--- cmake-3.9.1/Modules/Platform/UnixPaths.cmake	2017-08-10 13:36:32.000000000 +0000
-++++ cmake-3.9.1-mod/Modules/Platform/UnixPaths.cmake	2017-09-03 01:24:31.901473539 +0000
-+@@ -22,9 +22,6 @@
-+ # List common installation prefixes.  These will be used for all
-+ # search types.
-+ list(APPEND CMAKE_SYSTEM_PREFIX_PATH
-+-  # Standard
-+-  /usr/local /usr /
-+-
-+   # CMake install location
-+   "${_CMAKE_INSTALL_DIR}"
-+   )
-+@@ -43,31 +40,26 @@
-+ 
-+ # Non "standard" but common install prefixes
-+ list(APPEND CMAKE_SYSTEM_PREFIX_PATH
-+-  /usr/X11R6
-+-  /usr/pkg
-+-  /opt
-+   )
-+ 
-+ # List common include file locations not under the common prefixes.
-+ list(APPEND CMAKE_SYSTEM_INCLUDE_PATH
-+-  # X11
-+-  /usr/include/X11
-++  @libc_dev@/include
-+   )
-+ 
-+ list(APPEND CMAKE_SYSTEM_LIBRARY_PATH
-+-  # X11
-+-  /usr/lib/X11
-++  @libc_lib@/lib
-+   )
-+ 
-+ list(APPEND CMAKE_PLATFORM_IMPLICIT_LINK_DIRECTORIES
-+-  /lib /lib32 /lib64 /usr/lib /usr/lib32 /usr/lib64
-++  @libc_lib@/lib
-+   )
-+ 
-+ list(APPEND CMAKE_C_IMPLICIT_INCLUDE_DIRECTORIES
-+-  /usr/include
-++  @libc_dev@/include
-+   )
-+ list(APPEND CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES
-+-  /usr/include
-++  @libc_dev@/include
-+   )
-+ 
-+ # Enable use of lib32 and lib64 search path variants by default.
-+diff -ur cmake-3.9.1/Modules/Platform/WindowsPaths.cmake cmake-3.9.1-mod/Modules/Platform/WindowsPaths.cmake
-+--- cmake-3.9.1/Modules/Platform/WindowsPaths.cmake	2017-08-10 13:36:32.000000000 +0000
-++++ cmake-3.9.1-mod/Modules/Platform/WindowsPaths.cmake	2017-09-03 01:19:32.808355986 +0000
-+@@ -66,7 +66,7 @@
-+ 
-+ if(CMAKE_CROSSCOMPILING AND NOT CMAKE_HOST_SYSTEM_NAME MATCHES "Windows")
-+   # MinGW (useful when cross compiling from linux with CMAKE_FIND_ROOT_PATH set)
-+-  list(APPEND CMAKE_SYSTEM_PREFIX_PATH /)
-++  # list(APPEND CMAKE_SYSTEM_PREFIX_PATH /)
-+ endif()
-+ 
-+ list(APPEND CMAKE_SYSTEM_INCLUDE_PATH
+@joachifm sorry didn't see your message until now.
+
+Error looks like this:
+```
+/build/qtwebengine-opensource-src-5.6.3/src/3rdparty/chromium/sandbox/linux/seccomp-bpf-helpers/sigsys_handlers.cc:**CRASHING**:seccomp-bpf failure in syscall 0281
+Received signal 11 SEGV_MAPERR 00000e003119
+#0 0x7f55aa29181e <unknown>
+#1 0x7f55aa291bf9 <unknown>
+#2 0x7f55a5cbcdb0 <unknown>
+#3 0x7f55aaac8cff <unknown>
+#4 0x7f55aabddd4a <unknown>
+#5 0x7f55a5cbcdb0 <unknown>
+#6 0x7f55a5108a27 __GI_epoll_pwait
+#7 0x7f55a46cd6e1 epoll_dispatch
+#8 0x7f55a46c36b9 event_base_loop
+#9 0x7f55aa28833e <unknown>
+#10 0x7f55aa2c5344 <unknown>
+#11 0x7f55aa2ae9b5 <unknown>
+#12 0x7f55aa2ddeda <unknown>
+#13 0x7f55aa2da21c <unknown>
+#14 0x7f55a5cb22a5 start_thread
+#15 0x7f55a51088af __GI___clone
+  r8: 0000000000000002  r9: 0000000000000008 r10: 0000000000000000 r11: 0000000000000246
+ r12: 00007f5591c2b3b4 r13: 0000000002244130 r14: 00007f5591c2b3f0 r15: 0000000002210690
+  di: 0000000000000001  si: 00007f55ac497e31  bp: 00007f5591c2b3f0  bx: 0000000000000119
+  dx: 000000000e000000  ax: 000000000e003119  cx: 00007f55a5cbba70  sp: 00007f5591c2b3b0
+  ip: 00007f55aaac8cff efl: 0000000000010202 cgf: 002b000000000033 erf: 0000000000000006
+ trp: 000000000000000e msk: 0000000000000000 cr2: 000000000e003119
+[end of stack trace]
+```
+But I think this part of this PR should be removed in favor of #33434 .
