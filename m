@@ -1,45 +1,33 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linuxPackages.nvidia-x11 fails to compile for kernel 4.9.74
-Date: Thu, 04 Jan 2018 02:12:43 +0000
-Message-ID: <33410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.6.6 -> 1.6.7
+Date: Thu, 04 Jan 2018 02:15:24 +0000
+Message-ID: <33411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33410
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33411
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Log when compiling:
-```
-  CC [M]  /tmp/nix-build-nvidia-x11-384.98-4.9.74.drv-0/kernel/nvidia-uvm/uvm8_va_block.o
-/tmp/nix-build-nvidia-x11-384.98-4.9.74.drv-0/kernel/nvidia-uvm/uvm8_va_block.c:1:36: fatal error: linux/sched/task_stack.h: No such file or directory
- #include <linux/sched/task_stack.h>
-                                    ^
-compilation terminated.
-```
-My guess is that it's related to #33284.
+Bumping the package version to latest upstream release.
 
-### Steps to reproduce
+###### Things done
 
-`nix-build '<nixpkgs>' -A linuxPackages.nvidia_x11`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.68, NixOS, 17.09.2378.af7e47921c4 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(kier): `""`
- - channels(root): `"nixos-17.09.2600.0b30c1dd4c6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-- nixpkgs version: 0b30c1dd4c638e318957fc6a9198cf2429e38cb5
-- `linuxPackages.kernel.version`: 4.9.74
-- `linuxPackages.nvidia_x11.version`: 384.98
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33410
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33411
+base-commit: bf4936d88ffddda66fc11fe05896b50a76dda601
