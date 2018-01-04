@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.12.23 -> 2017.12.31
-Date: Thu, 04 Jan 2018 15:06:54 +0000
-Message-ID: <33413.c355305723@nixpkgs.nixlore.dev>
-In-Reply-To: <33413@nixpkgs.nixlore.dev>
-References: <33413@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages.nvidia-x11 fails to compile for kernel 4.9.74
+Date: Thu, 04 Jan 2018 15:19:36 +0000
+Message-ID: <33410.c355308901@nixpkgs.nixlore.dev>
+In-Reply-To: <33410@nixpkgs.nixlore.dev>
+References: <33410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33413#issuecomment-355305723
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33410#issuecomment-355308901
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Ah, I guess that file was too big for github to search.  That seems like a good idea.  I'll update it later today.
+Working now, thanks!
