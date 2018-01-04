@@ -1,19 +1,24 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc is broken on armv7l-linux
-Date: Thu, 04 Jan 2018 01:08:54 +0000
-Message-ID: <33403.c355172475@nixpkgs.nixlore.dev>
-In-Reply-To: <33403@nixpkgs.nixlore.dev>
-References: <33403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb: fix missing modprobe dependency
+Date: Thu, 04 Jan 2018 01:09:38 +0000
+Message-ID: <33287.c355172611@nixpkgs.nixlore.dev>
+In-Reply-To: <33287@nixpkgs.nixlore.dev>
+References: <33287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33403#issuecomment-355172475
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33287#issuecomment-355172611
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's this commit: 0f5c80463176f7b146e8ef1943a3bbd61d4cbaf0
+`modprobe` is called by the `ckb` package, not the service that manages it, so the change should be made there. In other words, this PR fixes the issue only when `ckb-daemon` is run by `systemd` rather than if it is run by any other means.
 
-I reverted just the gcc-6 bit in my local repo and gcc-6.4 is building fine now.
+There only seems to be one occurrence of `modprobe` in the `ckb` source tree:
 
-/cc @Ericson2314
+```
+$ grep -r modprobe
+src/ckb-daemon/usb_linux.c:    if(system("modprobe uinput") != 0)
+```
+
+It looks like this can be fixed with a simple patch to the source, changing `modprobe` to the absolute pathname of the binary.
