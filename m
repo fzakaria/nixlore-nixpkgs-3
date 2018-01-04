@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.12.23 -> 2017.12.31
-Date: Thu, 04 Jan 2018 23:49:14 +0000
-Message-ID: <33413.c355432587@nixpkgs.nixlore.dev>
-In-Reply-To: <33413@nixpkgs.nixlore.dev>
-References: <33413@nixpkgs.nixlore.dev>
+Subject: Re: Purescript-0.11.7 fails to compile on unstable (dependencies)
+Date: Thu, 04 Jan 2018 23:55:07 +0000
+Message-ID: <33355.c355433571@nixpkgs.nixlore.dev>
+In-Reply-To: <33355@nixpkgs.nixlore.dev>
+References: <33355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33413#issuecomment-355432587
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355#issuecomment-355433571
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Updated.  I made it consistent with the other optional dependencies, rather than using null on the package.
+Either create an attribute for `ansi-terminal-0.6.*` and override that dependency specifically or alternatively, does jailbreaking it work?
+
+Either way, getting it to build without upstream intervention is desirable imo as this is an important executable for non-haskell users.
