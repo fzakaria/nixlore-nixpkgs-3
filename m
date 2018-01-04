@@ -1,33 +1,19 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Meltdown and Spectre patches for NixOS
-Date: Thu, 04 Jan 2018 02:46:20 +0000
-Message-ID: <33414@nixpkgs.nixlore.dev>
+Subject: Re: Meltdown and Spectre patches for NixOS
+Date: Thu, 04 Jan 2018 02:55:57 +0000
+Message-ID: <33414.c355186944@nixpkgs.nixlore.dev>
+In-Reply-To: <33414@nixpkgs.nixlore.dev>
+References: <33414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33414
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33414#issuecomment-355186944
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-A quick skim of the commit log seems to indicate that these patches are not in NixOS 17.09. Can someone confirm/deny?
+The release-17.09 and unstable branches both have the updating the Latest kernel (4.14.11) 1e129a3f9934ae62b77475909f6812f2ac3ab51f / dd396efe68b66be8e0b252a875c64f98f4e312cb which I _believe_ does, include the KPTI / KAISER patches.
 
+The nixos-17.09 channel has been updated to include the patch, but Unstable has not yet updated.
 
-### Steps to reproduce
-
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.66, NixOS, 17.09.2281.b4a0c011e81 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(vaibhavsagar): `"nixpkgs-unstable-18.03pre121255.45a85eaceb"`
- - channels(root): `"nixos-17.09.2356.cb751f9b1c3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33414
+As far as I know, upstream 4.9 and 4.4 do not include these patches yet, and NixOS hasn't applied the patches either. If you'd like to help please do :)
