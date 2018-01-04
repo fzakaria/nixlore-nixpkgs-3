@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] youtube-dl: 2017.12.23 -> 2017.12.31
-Date: Thu, 04 Jan 2018 04:41:22 +0000
-Message-ID: <33413.r86551854@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2018 04:43:55 +0000
+Message-ID: <33413.r86552005@nixpkgs.nixlore.dev>
 In-Reply-To: <33413@nixpkgs.nixlore.dev>
 References: <33413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33413#pullrequestreview-86551854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33413#pullrequestreview-86552005
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: aarch64-linux
 
 ```
-cannot build derivation ‘/nix/store/9nvimqjxsqymi1gx898bwrxfcs3bm1kd-qtsvg-5.9.3.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/6n6gzzkxwgfcf4kqll7xyngmrw81g7i0-qtxmlpatterns-5.9.3.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/hbfmvxg96pf7hrb1a2z3l69l1271nfqj-qtdeclarative-5.9.3.drv’: 4 dependencies couldn't be built
-cannot build derivation ‘/nix/store/wgkdivh2m0znjprm85ms0q4cwylci7qv-qtmultimedia-5.9.3.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/rn4bx2nzn3hi12ypb0mazpgsgcfsyb79-qtsensors-5.9.3.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/8dyyzjd87bzby8mzic68vbk7n3yjdcrb-qtlocation-5.9.3.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/7kxbz7yrzg90rz31mm51gd4wbjp6iwvy-qtwebkit-5.9.1.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/f2hmqlqy4ywypy63naaa2wkrxy3izy9d-phantomjs-2.1.1.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/sdxhc67j6j3rapbvvxs4100cadm0sc1v-youtube-dl-2017.12.31.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/sdxhc67j6j3rapbvvxs4100cadm0sc1v-youtube-dl-2017.12.31.drv’ failed
+/build/youtube-dl
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31
+gzipping man pages under /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/share/man/
+strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/lib  /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/bin
+patching script interpreter paths in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31
+checking for references to /build in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31...
+wrapping `/nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/bin/.youtube-dl-wrapped'...
+/nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31
 ```
