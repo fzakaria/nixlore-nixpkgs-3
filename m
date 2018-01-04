@@ -1,73 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mendeley: Use libsForQt56.callPackage, NFCI
-Date: Thu, 04 Jan 2018 20:51:59 +0000
-Message-ID: <33436.patch.039b9ab8b97d@nixpkgs.nixlore.dev>
-In-Reply-To: <33436@nixpkgs.nixlore.dev>
-References: <33436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: darwin sandbox build
+Date: Thu, 04 Jan 2018 21:05:36 +0000
+Message-ID: <33437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33436/commits/039b9ab8b97dfd2b9303a6a4493b5001cbe6d146
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33437
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/mendeley/default.nix | 22 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  3 +--
- 2 files changed, 15 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
-index 12ad8431cac3..c2b6dc710ba2 100644
---- a/pkgs/applications/office/mendeley/default.nix
-+++ b/pkgs/applications/office/mendeley/default.nix
-@@ -15,7 +15,13 @@
- , orc
- , nss
- , nspr
--, qt5
-+, qtbase
-+, qtsvg
-+, qtdeclarative
-+, qtwebchannel
-+, qtquickcontrols
-+, qtwebkit
-+, qtwebengine
- , sqlite
- , xorg
- , xlibs
-@@ -47,13 +53,13 @@ let
-     else "11z65mj1a2rw6cwfarl8r1vzpcz4ww5mgvd5fyv31l60mbmnqkap";
- 
-   deps = [
--    qt5.qtbase
--    qt5.qtsvg
--    qt5.qtdeclarative
--    qt5.qtwebchannel
--    qt5.qtquickcontrols
--    qt5.qtwebkit
--    qt5.qtwebengine
-+    qtbase
-+    qtsvg
-+    qtdeclarative
-+    qtwebchannel
-+    qtquickcontrols
-+    qtwebkit
-+    qtwebengine
-     alsaLib
-     dbus
-     freetype
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 10a5307a5b8d..ea2a5a906974 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15896,8 +15896,7 @@ with pkgs;
- 
-   mcomix = callPackage ../applications/graphics/mcomix { };
- 
--  mendeley = callPackage ../applications/office/mendeley {
--    qt5 = qt56;
-+  mendeley = libsForQt56.callPackage ../applications/office/mendeley {
-     gconf = pkgs.gnome2.GConf;
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33437
+base-commit: bd43424e2ca48c1864725d77aa2705dcd135f0db
