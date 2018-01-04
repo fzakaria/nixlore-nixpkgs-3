@@ -1,31 +1,37 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ghcWithPackages: Fix comment URL
-Date: Thu, 04 Jan 2018 19:31:29 +0000
-Message-ID: <33433.patch.ec2f121bed21@nixpkgs.nixlore.dev>
-In-Reply-To: <33433@nixpkgs.nixlore.dev>
-References: <33433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.6: backport seccomp patch to fix errors w/new glibc + epoll_pwait
+Date: Thu, 04 Jan 2018 19:45:13 +0000
+Message-ID: <33434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33433/commits/ec2f121bed216c089a066a1fe076d74256b55a49
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33434
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/with-packages-wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Based on:
+https://chromium.googlesource.com/chromium/src/+/4e8083b4ab953ba298aedfc4e79d464be15e4012
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index 09b6683e26ae..3e8fad712bff 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -44,7 +44,7 @@ let
-   paths         = lib.filter (x: x ? isHaskellLibrary) (lib.closePropagation packages);
-   hasLibraries  = lib.any (x: x.isHaskellLibrary) paths;
-   # CLang is needed on Darwin for -fllvm to work:
--  # https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/code-generators.html
-+  # https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/codegens.html#llvm-code-generator-fllvm
-   llvm          = lib.makeBinPath
-                   ([ llvmPackages.llvm ]
-                    ++ lib.optional targetPlatform.isDarwin llvmPackages.clang);
+Fixes mendeley bug mentioned in #33396,
+which links to related issues in other distributions and upstream Qt.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33434
+base-commit: 05204ddfe49c92c4785d3ff4f0582c44e969e6a9
