@@ -1,22 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mendeley: misc cleanup/fixes
-Date: Thu, 04 Jan 2018 16:50:39 +0000
-Message-ID: <33396.rc159700626@nixpkgs.nixlore.dev>
-In-Reply-To: <33396.patch.0ed0840dc7b0@nixpkgs.nixlore.dev>
-References: <33396@nixpkgs.nixlore.dev> <33396.patch.0ed0840dc7b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.notty: 0.1.1a -> 0.2.1
+Date: Thu, 04 Jan 2018 16:52:57 +0000
+Message-ID: <33126.merged.1515084777@nixpkgs.nixlore.dev>
+In-Reply-To: <33126@nixpkgs.nixlore.dev>
+References: <33126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33396#discussion_r159700626
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33126
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
-> @@ -110,6 +118,7 @@ stdenv.mkDerivation {
->  
->      wrapProgram $out/bin/mendeleydesktop \
->        --add-flags "--unix-distro-build" \
-> +      --set QTWEBENGINE_DISABLE_SANDBOX 1 \
-
-why is this required (suddenly)?
+Merged into master as 83110ac0be3eb0d58f1b9f8cd61a3186df5d8151.
