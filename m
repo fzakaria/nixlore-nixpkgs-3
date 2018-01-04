@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.12.23 -> 2017.12.31
-Date: Thu, 04 Jan 2018 04:43:55 +0000
-Message-ID: <33413.r86552005@nixpkgs.nixlore.dev>
-In-Reply-To: <33413@nixpkgs.nixlore.dev>
-References: <33413@nixpkgs.nixlore.dev>
+Subject: Re: universal-ctags can't create tempfile
+Date: Thu, 04 Jan 2018 07:03:53 +0000
+Message-ID: <33124.c355212619@nixpkgs.nixlore.dev>
+In-Reply-To: <33124@nixpkgs.nixlore.dev>
+References: <33124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33413#pullrequestreview-86552005
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33124#issuecomment-355212619
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+If I compile in a nix-shell the code with
+```
+  autoreconfPhase = ''
+    ./autogen.sh --tmpdir=/tmp
+  '';
+```
+and call the binary with $HOME/source/ctags ... , it works fine, but when I tried my PR, it failed with the strace
+```
+29154 open("/nix/store/1mfabh5z210das277bf4vvlx5mawxsjn-universal-ctags-2018-01-04/etc/ctags/preload", O_RDONLY|O_NONBLOCK|O_DIRECTORY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+29154 lstat("ctags", 0x7ffc1d7c8b10)    = -1 ENOENT (No such file or directory)
+29154 getpid()                          = 29154
+29154 openat(AT_FDCWD, "/tmp/nix-build-universal-ctags-2018-01-04.drv-0/tags.6n56zQ", O_RDWR|O_CREAT|O_EXCL, 0600) = -1 ENOENT (No such file or directory)
+29154 write(2, "ctags: ", 7)            = 7
+29154 write(2, "cannot open temporary file", 26) = 26
+29154 write(2, " : No such file or directory", 28) = 28
+29154 write(2, "\n", 1)                 = 1
+```
 
-```
-/build/youtube-dl
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31
-gzipping man pages under /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/share/man/
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/lib  /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/bin
-patching script interpreter paths in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31
-checking for references to /build in /nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31...
-wrapping `/nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31/bin/.youtube-dl-wrapped'...
-/nix/store/zwdzpf52z7i9zlxlajm1gy6q9d4091z3-youtube-dl-2017.12.31
-```
+I tried with `--enable-tmpdir=/tmp` to no avail. I believe the build files might pickup the TMPDIR variable set during the nix-build which might override the cmdline flag ?
