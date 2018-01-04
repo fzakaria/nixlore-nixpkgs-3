@@ -1,20 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leo-editor: 5.5 -> 5.6, add docutils and use pyqt56
-Date: Thu, 04 Jan 2018 12:19:32 +0000
-Message-ID: <30031.rc159639944@nixpkgs.nixlore.dev>
-In-Reply-To: <30031.rc159639679@nixpkgs.nixlore.dev>
-References: <30031@nixpkgs.nixlore.dev> <30031.rc159639679@nixpkgs.nixlore.dev>
+Subject: Re: A GNOME Shell extension breaks GNOME Shell
+Date: Thu, 04 Jan 2018 16:05:06 +0000
+Message-ID: <30022.c355321913@nixpkgs.nixlore.dev>
+In-Reply-To: <30022@nixpkgs.nixlore.dev>
+References: <30022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30031#discussion_r159639944
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-355321913
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
-> @@ -1,20 +1,20 @@
-> -{ stdenv, python3Packages, fetchFromGitHub, makeWrapper, makeDesktopItem }:
-> +{ stdenv, python3Packages, pyqt56, fetchFromGitHub, makeWrapper, makeDesktopItem }:
+FYI, I managed to make this extension works following https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-334570296 by adding this to my configuration.nix file:
+```nix
+services.xserver.desktopManager.gnome3.sessionPath = [
+pkgs.json_glib
+pkgs.glib_networking
+pkgs.libgtop ];
+```
+Not sure if all of this is necessary.
 
-mitmproxy is a good example
+Note that a simple ``nixos-rebuild switch`` is not enough,  you MUST restart the display manager (or reboot) to make this works
