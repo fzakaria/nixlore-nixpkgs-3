@@ -1,33 +1,64 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-protobuf: init at 2018-01-04
-Date: Thu, 04 Jan 2018 17:26:14 +0000
-Message-ID: <33426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-protobuf: init at 2018-01-04
+Date: Thu, 04 Jan 2018 17:26:15 +0000
+Message-ID: <33426.patch.3b646f79e024@nixpkgs.nixlore.dev>
+In-Reply-To: <33426@nixpkgs.nixlore.dev>
+References: <33426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33426/commits/3b646f79e02451e1abf8163de3e2991d7368bd72
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 With the commit 1e59b77b52bf8e4b449a57e6f79f21226d571845
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/tools/go-protobuf/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/go-protobuf/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33426
-base-commit: 0f925943fdeafd7f6813488aac587e9c989e6e91
+diff --git a/pkgs/development/tools/go-protobuf/default.nix b/pkgs/development/tools/go-protobuf/default.nix
+new file mode 100644
+index 000000000000..361fc74c729b
+--- /dev/null
++++ b/pkgs/development/tools/go-protobuf/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "go-protobuf-${version}";
++  version = "2018-01-04";
++  rev = "1e59b77b52bf8e4b449a57e6f79f21226d571845";
++
++  goPackagePath = "github.com/golang/protobuf";
++
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "golang";
++    repo = "protobuf";
++    sha256 = "19bkh81wnp6njg3931wky6hsnnl2d1ig20vfjxpv450sd3k6yys8";
++  };
++
++  meta = with stdenv.lib; {
++    homepage    = "https://github.com/golang/protobuf";
++    description = " Go bindings for protocol buffer";
++    maintainers = with maintainers; [ lewo ];
++    license     = licenses.bsd3;
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 10a5307a5b8d..7aa4b66554fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13111,6 +13111,8 @@ with pkgs;
+ 
+   go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
+ 
++  go-protobuf = callPackage ../development/tools/go-protobuf { };
++
+   gocode = callPackage ../development/tools/gocode { };
+ 
+   goconvey = callPackage ../development/tools/goconvey { };
