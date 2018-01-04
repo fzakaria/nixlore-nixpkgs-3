@@ -1,15 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kevin-hanselman" <kevin-hanselman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Emacs `site-lisp` subdirectory support
-Date: Thu, 04 Jan 2018 22:18:41 +0000
-Message-ID: <33416.c355415223@nixpkgs.nixlore.dev>
-In-Reply-To: <33416@nixpkgs.nixlore.dev>
-References: <33416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netdata: support adding extra packages to service PATH
+Date: Thu, 04 Jan 2018 22:21:28 +0000
+Message-ID: <33439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33416#issuecomment-355415223
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33439
+X-GitHub-Login: kevin-hanselman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny In this commit https://github.com/NixOS/nixpkgs/pull/33416/commits/68e02e74aadb79d3772d7747d1fcd31526006795 why did you remove `format`? What does that do?
+
+###### Motivation for this change
+
+Fixes #33366, although a fair number of python plugins seem to fail
+for subsequent reasons (as triaged by viewing netdata's error.log).
+
+cc @jtojnar @davidak @cransom
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33439
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
