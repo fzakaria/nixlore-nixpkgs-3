@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc is broken on armv7l-linux
-Date: Thu, 04 Jan 2018 19:20:02 +0000
-Message-ID: <33403.c355373441@nixpkgs.nixlore.dev>
-In-Reply-To: <33403@nixpkgs.nixlore.dev>
-References: <33403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update supervise, supervise_api
+Date: Thu, 04 Jan 2018 19:22:46 +0000
+Message-ID: <33144.rc159734351@nixpkgs.nixlore.dev>
+In-Reply-To: <33144.rc159024883@nixpkgs.nixlore.dev>
+References: <33144@nixpkgs.nixlore.dev> <33144.rc159024883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33403#issuecomment-355373441
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33144#discussion_r159734351
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dhess Could you post `config.log` from there or similar? I hope I can just change that triple in `lib/systems/parse.nix` instead of revering the revert.
+> diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
+> @@ -1,22 +1,15 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+>  
+>    name = "supervise-${version}";
+> -  version = "1.0.0";
+> +  version = "1.1.0";
+>  
+> -  src = fetchFromGitHub {
+
+There's no way to fetch the release tarball using fetchFromGithub. Ignore the fact that the release tarball (which is an opaque artifact which is not automatically derivable from the Git repo) is hosted on Github, the release tarball might as well be from anywhere else.
