@@ -1,31 +1,31 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Use self rather than super to make stringbuilder overridable
-Date: Thu, 04 Jan 2018 16:55:41 +0000
-Message-ID: <33425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Use self rather than super to make stringbuilder overridable
+Date: Thu, 04 Jan 2018 16:55:42 +0000
+Message-ID: <33425.patch.d7944aba3ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <33425@nixpkgs.nixlore.dev>
+References: <33425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33425/commits/d7944aba3ea519d0fff5adefbab80a19552bcf27
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33425
-base-commit: 83110ac0be3eb0d58f1b9f8cd61a3186df5d8151
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4253283d3c86..473402e031c8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -48,7 +48,7 @@ self: super: {
+   clock = dontCheck super.clock;
+   Dust-crypto = dontCheck super.Dust-crypto;
+   hasql-postgres = dontCheck super.hasql-postgres;
+-  hspec = super.hspec.override { stringbuilder = dontCheck super.stringbuilder; };
++  hspec = super.hspec.override { stringbuilder = dontCheck self.stringbuilder; };
+   hspec-core = super.hspec-core.override { silently = dontCheck super.silently; temporary = dontCheck super.temporary; };
+   hspec-expectations = dontCheck super.hspec-expectations;
+   HTTP = dontCheck super.HTTP;
