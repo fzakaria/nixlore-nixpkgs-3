@@ -1,19 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meltdown and Spectre patches for NixOS
-Date: Thu, 04 Jan 2018 02:55:57 +0000
-Message-ID: <33414.c355186944@nixpkgs.nixlore.dev>
-In-Reply-To: <33414@nixpkgs.nixlore.dev>
-References: <33414@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages.nvidia-x11 fails to compile for kernel 4.9.74
+Date: Thu, 04 Jan 2018 02:57:06 +0000
+Message-ID: <33410.c355187071@nixpkgs.nixlore.dev>
+In-Reply-To: <33410@nixpkgs.nixlore.dev>
+References: <33410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33414#issuecomment-355186944
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33410#issuecomment-355187071
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release-17.09 and unstable branches both have the updating the Latest kernel (4.14.11) 1e129a3f9934ae62b77475909f6812f2ac3ab51f / dd396efe68b66be8e0b252a875c64f98f4e312cb which I _believe_ does, include the KPTI / KAISER patches.
-
-The nixos-17.09 channel has been updated to include the patch, but Unstable has not yet updated.
-
-As far as I know, upstream 4.9 and 4.4 do not include these patches yet, and NixOS hasn't applied the patches either. If you'd like to help please do :)
+Our NVidia patch has to be ifdef'd, looks like `task_sched.h` has only been recently introduced: https://github.com/torvalds/linux/commits/b24413180f5600bcb3bb70fbed5cf186b60864bd/include/linux/sched/task_stack.h
