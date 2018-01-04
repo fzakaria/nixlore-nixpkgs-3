@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop beta build is broken
-Date: Thu, 04 Jan 2018 22:22:51 +0000
-Message-ID: <33401.c355416082@nixpkgs.nixlore.dev>
-In-Reply-To: <33401@nixpkgs.nixlore.dev>
-References: <33401@nixpkgs.nixlore.dev>
+Subject: Re: Nix installation fails on macOS High Sierra 10.13.2
+Date: Thu, 04 Jan 2018 22:37:09 +0000
+Message-ID: <33308.c355419164@nixpkgs.nixlore.dev>
+In-Reply-To: <33308@nixpkgs.nixlore.dev>
+References: <33308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33401#issuecomment-355416082
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33308#issuecomment-355419164
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @benley, I just needed the fix for myself and therefore figured I could as well push it. Hope you don't mind.
+/cc @copumpkin @LnL7
