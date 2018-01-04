@@ -1,148 +1,75 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hyperv-daemons: init at current linux kernel version
-Date: Thu, 04 Jan 2018 09:47:27 +0000
-Message-ID: <33415.patch.ae20c22531d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hyperv-daemons: add nixos module
+Date: Thu, 04 Jan 2018 09:47:28 +0000
+Message-ID: <33415.patch.85e507ebeaa1@nixpkgs.nixlore.dev>
 In-Reply-To: <33415@nixpkgs.nixlore.dev>
 References: <33415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33415/commits/ae20c22531d802f4acc45ab72b3dccb9b9205a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33415/commits/85e507ebeaa1958d04335c38ded126093a1fb409
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/hyperv-daemons/default.nix          | 109 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 111 insertions(+)
- create mode 100644 pkgs/os-specific/linux/hyperv-daemons/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/virtualisation/hyperv-guest.nix | 37 +++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/hyperv-guest.nix
 
-diff --git a/pkgs/os-specific/linux/hyperv-daemons/default.nix b/pkgs/os-specific/linux/hyperv-daemons/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f32fb50368e3..93ba90bdc5d8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -746,6 +746,7 @@
+   ./virtualisation/lxcfs.nix
+   ./virtualisation/lxd.nix
+   ./virtualisation/amazon-options.nix
++  ./virtualisation/hyperv-guest.nix
+   ./virtualisation/openvswitch.nix
+   ./virtualisation/parallels-guest.nix
+   ./virtualisation/rkt.nix
+diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
 new file mode 100644
-index 000000000000..f89747dc200d
+index 000000000000..ecd2a8117710
 --- /dev/null
-+++ b/pkgs/os-specific/linux/hyperv-daemons/default.nix
-@@ -0,0 +1,109 @@
-+{ stdenv, lib, python, kernel, makeWrapper, writeText }:
++++ b/nixos/modules/virtualisation/hyperv-guest.nix
+@@ -0,0 +1,37 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
 +
 +let
-+  daemons = stdenv.mkDerivation rec {
-+    name = "hyperv-daemons-bin-${version}";
-+    inherit (kernel) src version;
++  cfg = config.virtualisation.hypervGuest;
 +
-+    nativeBuildInputs = [ makeWrapper ];
-+
-+    # as of 4.9 compilation will fail due to -Werror=format-security
-+    hardeningDisable = [ "format" ];
-+
-+    preConfigure = ''
-+      cd tools/hv
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      for f in fcopy kvp vss ; do
-+        install -Dm755 hv_''${f}_daemon -t $out/bin
-+      done
-+
-+      install -Dm755 hv_get_dns_info.sh lsvmbus -t $out/bin
-+
-+      # I don't know why this isn't being handled automatically by fixupPhase
-+      substituteInPlace $out/bin/lsvmbus \
-+        --replace '/usr/bin/env python' ${python.interpreter}
-+
-+      runHook postInstall
-+    '';
-+
-+    postFixup = ''
-+      # kvp needs to be able to find the script(s)
-+      wrapProgram $out/bin/hv_kvp_daemon --prefix PATH : $out/bin
-+    '';
++in {
++  options = {
++    virtualisation.hypervGuest = {
++      enable = mkEnableOption "Hyper-V Guest Support";
++    };
 +  };
 +
-+  service = bin: title: check:
-+    writeText "hv-${bin}.service" ''
-+      [Unit]
-+      Description=Hyper-V ${title} daemon
-+      ConditionVirtualization=microsoft
-+      ${lib.optionalString (check != "") ''
-+        ConditionPathExists=/dev/vmbus/${check}
-+      ''}
-+      [Service]
-+      ExecStart=@out@/hv_${bin}_daemon -n
-+      Restart=on-failure
-+      PrivateTmp=true
-+      Slice=hyperv.slice
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ config.boot.kernelPackages.hyperv-daemons.bin ];
 +
-+      [Install]
-+      WantedBy=hyperv-daemons.target
-+    '';
++    security.rngd.enable = false;
 +
-+in stdenv.mkDerivation rec {
-+  name    = "hyperv-daemons-${version}";
++    # enable hotadding memory
++    services.udev.packages = lib.singleton (pkgs.writeTextFile {
++      name = "hyperv-memory-hotadd-udev-rules";
++      destination = "/etc/udev/rules.d/99-hyperv-memory-hotadd.rules";
++      text = ''
++        ACTION="add", SUBSYSTEM=="memory", ATTR{state}="online"
++      '';
++    });
 +
-+  inherit (kernel) version;
++    systemd = {
++      packages = [ config.boot.kernelPackages.hyperv-daemons.lib ];
 +
-+  # we just stick the bins into out as well as it requires "out"
-+  outputs = [ "bin" "lib" "out" ];
-+
-+  phases = [ "installPhase" ];
-+
-+  buildInputs = [ daemons ];
-+
-+  installPhase = ''
-+    system=$lib/lib/systemd/system
-+
-+    mkdir -p $system
-+
-+    cp ${service "fcopy" "file copy (FCOPY)" "hv_fcopy" } $system/hv-fcopy.service
-+    cp ${service "kvp"   "key-value pair (KVP)"     ""  } $system/hv-kvp.service
-+    cp ${service "vss"   "volume shadow copy (VSS)" ""  } $system/hv-vss.service
-+
-+    cat > $system/hyperv-daemons.target <<EOF
-+    [Unit]
-+    Description=Hyper-V Daemons
-+    Wants=hv-fcopy.service hv-kvp.service hv-vss.service
-+    EOF
-+
-+    for f in $lib/lib/systemd/system/* ; do
-+      substituteInPlace $f --replace @out@ ${daemons}/bin
-+    done
-+
-+    # we need to do both $out and $bin as $out is required
-+    for d in $out/bin $bin/bin ; do
-+      # make user binaries available
-+      mkdir -p $d
-+      ln -s ${daemons}/bin/lsvmbus $d/lsvmbus
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Integration Services for running NixOS under HyperV";
-+    longDescription = ''
-+      This packages contains the daemons that are used by the Hyper-V hypervisor
-+      on the host.
-+
-+      Microsoft calls their guest agents "Integration Services" which is why
-+      we use that name here.
-+    '';
-+    homepage = https://kernel.org;
-+    maintainers = with maintainers; [ peterhoeg ];
-+    platforms = kernel.meta.platforms;
++      targets.hyperv-daemons = {
++        wantedBy = [ "multi-user.target" ];
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c77658244dfc..505a01051884 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12858,6 +12858,8 @@ with pkgs;
- 
-     pktgen = callPackage ../os-specific/linux/pktgen { };
- 
-+    hyperv-daemons = callPackage ../os-specific/linux/hyperv-daemons { };
-+
-     odp-dpdk = callPackage ../os-specific/linux/odp-dpdk { };
- 
-     ofp = callPackage ../os-specific/linux/ofp { };
