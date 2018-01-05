@@ -1,20 +1,33 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell fails on cmake & meson on macOS when using shipped bash
-Date: Fri, 05 Jan 2018 19:48:54 +0000
-Message-ID: <33272.c355648453@nixpkgs.nixlore.dev>
-In-Reply-To: <33272@nixpkgs.nixlore.dev>
-References: <33272@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Low-impact cross fixes, batch 2
+Date: Fri, 05 Jan 2018 19:51:08 +0000
+Message-ID: <33480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33272#issuecomment-355648453
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From #nix-darwin for anyone else running into this:
-```
-            <LnL> nix-env -f '<nixpkgs>' -iA bashInteractive            [14:16]
-            <LnL> I think 1.12 will always use that instead of whatever is in
-                  your PATH                                             [14:17]
-```
+###### Motivation for this change
+
+Next batch in spirit of #33474 (picked from #30882).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33480
+base-commit: 3619a08f58333c83d013c741a04a5e49754d0d06
