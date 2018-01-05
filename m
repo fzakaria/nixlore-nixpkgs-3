@@ -1,15 +1,20 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colm: loosen platform restrictions
-Date: Fri, 05 Jan 2018 19:43:03 +0000
-Message-ID: <33476.merged.1515181383@nixpkgs.nixlore.dev>
-In-Reply-To: <33476@nixpkgs.nixlore.dev>
-References: <33476@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell fails on cmake & meson on macOS when using shipped bash
+Date: Fri, 05 Jan 2018 19:48:54 +0000
+Message-ID: <33272.c355648453@nixpkgs.nixlore.dev>
+In-Reply-To: <33272@nixpkgs.nixlore.dev>
+References: <33272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33476
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33272#issuecomment-355648453
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9708ae00cd637b039dc7c45ac24fbf7962e59168.
+From #nix-darwin for anyone else running into this:
+```
+            <LnL> nix-env -f '<nixpkgs>' -iA bashInteractive            [14:16]
+            <LnL> I think 1.12 will always use that instead of whatever is in
+                  your PATH                                             [14:17]
+```
