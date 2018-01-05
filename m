@@ -1,15 +1,28 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack_capture: 0.9.69 -> 0.9.73
-Date: Fri, 05 Jan 2018 23:07:14 +0000
-Message-ID: <33489.c355689853@nixpkgs.nixlore.dev>
-In-Reply-To: <33489@nixpkgs.nixlore.dev>
-References: <33489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setbfree: 0.8.0 -> 0.8.5
+Date: Fri, 05 Jan 2018 23:07:16 +0000
+Message-ID: <33490.r87047541@nixpkgs.nixlore.dev>
+In-Reply-To: <33490@nixpkgs.nixlore.dev>
+References: <33490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33489#issuecomment-355689853
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33490#pullrequestreview-87047541
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jack_capture
+Failure for system: x86_64-darwin
+
+```
+Package ‘setbfree-0.8.5’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/audio/setbfree/default.nix:27 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
