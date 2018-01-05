@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add pkgs.haskell.devel
-Date: Fri, 05 Jan 2018 15:35:17 +0000
-Message-ID: <33465.r86934500@nixpkgs.nixlore.dev>
-In-Reply-To: <33465@nixpkgs.nixlore.dev>
-References: <33465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb galera: init at 25.3.23
+Date: Fri, 05 Jan 2018 15:41:21 +0000
+Message-ID: <33176.c355585398@nixpkgs.nixlore.dev>
+In-Reply-To: <33176@nixpkgs.nixlore.dev>
+References: <33176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33465#pullrequestreview-86934500
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33176#issuecomment-355585398
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this code should live in a separate repository that comes with instructions how to register an overlay that adds it to the local configuration. I'd rather not integrate this code into Nixpkgs until it's clear that many people are using it.
+This does not apply to source code. For work it is required to add a plug-in libgalera_smm.so in a config -
+ wsrep_provider=${pkgs.mariadb.galera}/lib/galera/libgalera_smm.so
