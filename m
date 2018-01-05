@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ttfautohint: 1.7 -> 1.8.1
-Date: Fri, 05 Jan 2018 09:53:33 +0000
-Message-ID: <33294.r86858865@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2018 09:54:21 +0000
+Message-ID: <33294.r86859028@nixpkgs.nixlore.dev>
 In-Reply-To: <33294@nixpkgs.nixlore.dev>
 References: <33294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33294#pullrequestreview-86858865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33294#pullrequestreview-86859028
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-    linked by target "mariadbclient" in directory /tmp/nix-build-mariadb-connector-c-2.3.4.drv-0/mariadb-connector-c-2.3.4-src/libmariadb
-    linked by target "libmariadb" in directory /tmp/nix-build-mariadb-connector-c-2.3.4.drv-0/mariadb-connector-c-2.3.4-src/libmariadb
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-mariadb-connector-c-2.3.4.drv-0/mariadb-connector-c-2.3.4-src/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-mariadb-connector-c-2.3.4.drv-0/mariadb-connector-c-2.3.4-src/build/CMakeFiles/CMakeError.log".
-builder for ‘/nix/store/91q9srsmgza1x00r6khvj2i9lq2adwlw-mariadb-connector-c-2.3.4.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/39ph34dihy7iyhmzh8j665il5jmvqggs-qtbase-5.9.3.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/78asf7f9z24cn1rdfsjnbjlpci04l50k-ttfautohint-1.8.1.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/78asf7f9z24cn1rdfsjnbjlpci04l50k-ttfautohint-1.8.1.drv’ failed
+shrinking /nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1/bin/ttfautohint
+shrinking /nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1/bin/ttfautohintGUI
+shrinking /nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1/lib/libttfautohint.so.1.0.0
+strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1/lib  /nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1/bin 
+patching script interpreter paths in /nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1
+checking for references to /tmp/nix-build-ttfautohint-1.8.1.drv-0 in /nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1...
+postPatchMkspecs
+postMoveQtStaticLibs
+/nix/store/yzrgknj8fw704l8y9i8cxd1igld5g3s9-ttfautohint-1.8.1
 ```
