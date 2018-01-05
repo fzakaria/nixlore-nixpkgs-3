@@ -1,36 +1,19 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yoshimi: 1.5.5 -> 1.5.6
-Date: Fri, 05 Jan 2018 22:50:21 +0000
-Message-ID: <33492.patch.3fc9b54c6200@nixpkgs.nixlore.dev>
-In-Reply-To: <33492@nixpkgs.nixlore.dev>
-References: <33492@nixpkgs.nixlore.dev>
+Subject: Re: Teensyduino: "processing/app/Base.class" wrong size, unsupported Arduino version. Does not match Arduino 1.8.2
+Date: Fri, 05 Jan 2018 22:56:27 +0000
+Message-ID: <33147.c355688047@nixpkgs.nixlore.dev>
+In-Reply-To: <33147@nixpkgs.nixlore.dev>
+References: <33147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33492/commits/3fc9b54c62001530b886f9b8394cd422a6edba27
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33147#issuecomment-355688047
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/yoshimi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+How do you get `x11vnc` to connect to a display owned by a nixbld user? I couldn't get that to work.
 
-diff --git a/pkgs/applications/audio/yoshimi/default.nix b/pkgs/applications/audio/yoshimi/default.nix
-index 379a3ebbd4aa..27d82942d343 100644
---- a/pkgs/applications/audio/yoshimi/default.nix
-+++ b/pkgs/applications/audio/yoshimi/default.nix
-@@ -6,11 +6,11 @@ assert stdenv ? glibc;
- 
- stdenv.mkDerivation  rec {
-   name = "yoshimi-${version}";
--  version = "1.5.5";
-+  version = "1.5.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/yoshimi/${name}.tar.bz2";
--    sha256 = "0h71x9742bswifwll7bma1fz648fd5xd0yfp7byvsczy6zhjz5pf";
-+    sha256 = "0bjfhfslpa2hjrc9h38m7dlr62953w9n4cvkgvfy495cbym12dak";
-   };
- 
-   buildInputs = [
+But  since I didn't recall seeing this bug when I updated `arduino` to 1.8.2, I git bisected from 758864a040 to today's 17.09 and got this result:
+
+`# first bad commit: [2f273bb123834d590159704331c3d6a864654419] openjdk: 8u144 -> 8u152`
