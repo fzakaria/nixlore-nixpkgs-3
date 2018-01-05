@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_hardened_copperhead: 4.14.11a -> 4.14.12a
-Date: Fri, 05 Jan 2018 23:07:53 +0000
-Message-ID: <33485.r87047644@nixpkgs.nixlore.dev>
-In-Reply-To: <33485@nixpkgs.nixlore.dev>
-References: <33485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd: 2.075.1 -> 2.078.0
+Date: Fri, 05 Jan 2018 23:08:01 +0000
+Message-ID: <33483.c355689983@nixpkgs.nixlore.dev>
+In-Reply-To: <33483@nixpkgs.nixlore.dev>
+References: <33483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33485#pullrequestreview-87047644
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33483#issuecomment-355689983
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
-
-```
-error: attribute ‘linux_hardened_copperhead’ in selection path ‘linuxPackages.linux_hardened_copperhead’ not found
-```
+@GrahamcOfBorg build dmd
