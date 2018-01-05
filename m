@@ -1,19 +1,31 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teensyduino: "processing/app/Base.class" wrong size, unsupported Arduino version. Does not match Arduino 1.8.2
-Date: Fri, 05 Jan 2018 22:56:27 +0000
-Message-ID: <33147.c355688047@nixpkgs.nixlore.dev>
-In-Reply-To: <33147@nixpkgs.nixlore.dev>
-References: <33147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackaudio: 1.9.11-RC1 -> 1.9.12
+Date: Fri, 05 Jan 2018 23:00:39 +0000
+Message-ID: <33493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33147#issuecomment-355688047
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do you get `x11vnc` to connect to a display owned by a nixbld user? I couldn't get that to work.
+###### Motivation for this change
 
-But  since I didn't recall seeing this bug when I updated `arduino` to 1.8.2, I git bisected from 758864a040 to today's 17.09 and got this result:
+###### Things done
 
-`# first bad commit: [2f273bb123834d590159704331c3d6a864654419] openjdk: 8u144 -> 8u152`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33493
+base-commit: 80f13dc31db89a365a38d2dd723f892dd7599591
