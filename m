@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sierra-shared-test: fix build
+Subject: Re: [PATCH 0/1] setbfree: 0.8.0 -> 0.8.5
 Date: Fri, 05 Jan 2018 23:07:00 +0000
-Message-ID: <33487.merged.1515193620@nixpkgs.nixlore.dev>
-In-Reply-To: <33487@nixpkgs.nixlore.dev>
-References: <33487@nixpkgs.nixlore.dev>
+Message-ID: <33490.c355689809@nixpkgs.nixlore.dev>
+In-Reply-To: <33490@nixpkgs.nixlore.dev>
+References: <33490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33487
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33490#issuecomment-355689809
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88c227ff7547c038b36ec84da46530416c93eff3.
+@GrahamcOfBorg build setbfree
