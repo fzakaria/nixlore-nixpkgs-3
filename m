@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: init at 2.10.2
-Date: Fri, 05 Jan 2018 17:34:18 +0000
-Message-ID: <33455.rc159936373@nixpkgs.nixlore.dev>
-In-Reply-To: <33455.rc159863942@nixpkgs.nixlore.dev>
-References: <33455@nixpkgs.nixlore.dev> <33455.rc159863942@nixpkgs.nixlore.dev>
+Subject: Re: Meltdown and Spectre patches for NixOS
+Date: Fri, 05 Jan 2018 17:52:33 +0000
+Message-ID: <33414.c355620216@nixpkgs.nixlore.dev>
+In-Reply-To: <33414@nixpkgs.nixlore.dev>
+References: <33414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33455#discussion_r159936373
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33414#issuecomment-355620216
+X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    substituteInPlace Makefile --replace "|| true" ""
-> +  '';
-> +
-> +  nativeBuildInputs = [ asciidoc docbook_xml_dtd_45 libxslt docbook_xml_xslt ];
-> +
-> +  buildInputs
-> +    = [ stfl sqlite curl gettext pkgconfig libxml2 json_c ncurses ]
-> +      ++ stdenv.lib.optional stdenv.isDarwin makeWrapper;
-
-fixed
+Any hint why `nixos-unstable` is still on commit from the 2nd of January?
