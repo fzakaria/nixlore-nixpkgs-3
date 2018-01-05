@@ -1,31 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yoshimi: 1.5.5 -> 1.5.6
-Date: Fri, 05 Jan 2018 22:50:20 +0000
-Message-ID: <33492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yoshimi: 1.5.5 -> 1.5.6
+Date: Fri, 05 Jan 2018 22:50:21 +0000
+Message-ID: <33492.patch.3fc9b54c6200@nixpkgs.nixlore.dev>
+In-Reply-To: <33492@nixpkgs.nixlore.dev>
+References: <33492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33492/commits/3fc9b54c62001530b886f9b8394cd422a6edba27
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/yoshimi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33492
-base-commit: a8d74859e093507ebf933f52b2405877772c9373
+diff --git a/pkgs/applications/audio/yoshimi/default.nix b/pkgs/applications/audio/yoshimi/default.nix
+index 379a3ebbd4aa..27d82942d343 100644
+--- a/pkgs/applications/audio/yoshimi/default.nix
++++ b/pkgs/applications/audio/yoshimi/default.nix
+@@ -6,11 +6,11 @@ assert stdenv ? glibc;
+ 
+ stdenv.mkDerivation  rec {
+   name = "yoshimi-${version}";
+-  version = "1.5.5";
++  version = "1.5.6";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/yoshimi/${name}.tar.bz2";
+-    sha256 = "0h71x9742bswifwll7bma1fz648fd5xd0yfp7byvsczy6zhjz5pf";
++    sha256 = "0bjfhfslpa2hjrc9h38m7dlr62953w9n4cvkgvfy495cbym12dak";
+   };
+ 
+   buildInputs = [
