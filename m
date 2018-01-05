@@ -1,17 +1,37 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript-0.11.7 fails to compile on unstable (dependencies)
-Date: Thu, 04 Jan 2018 23:55:07 +0000
-Message-ID: <33355.c355433571@nixpkgs.nixlore.dev>
-In-Reply-To: <33355@nixpkgs.nixlore.dev>
-References: <33355@nixpkgs.nixlore.dev>
+Subject: kdeconnect: Mounting phone's filesystem relies on `sshfs`
+Date: Fri, 05 Jan 2018 00:01:31 +0000
+Message-ID: <33442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355#issuecomment-355433571
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33442
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either create an attribute for `ansi-terminal-0.6.*` and override that dependency specifically or alternatively, does jailbreaking it work?
+## Issue description
 
-Either way, getting it to build without upstream intervention is desirable imo as this is an important executable for non-haskell users.
+KDE connect relies on sshfs to mount a device's filesystem for browsing. This isn't a dependency of kde-connect so attempts to use this feature will mysteriously (to the end-user) fail.
+
+Likely resolution is that sshfs should be added as propagated input
+
+### Steps to reproduce
+
+1. Pair a device
+2. Try to browse it's filesystem
+3. Get notification that `sshfs` failed to start
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.73, NixOS, 17.09.2610.d83c8080d1e (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(andrew): `"nixpkgs-18.03pre123609.93829f1b031"`
+ - channels(root): `"nixos-17.09.2610.d83c8080d1e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33442
