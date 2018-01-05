@@ -1,29 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
-Date: Thu, 04 Jan 2018 21:39:30 +0000
-Message-ID: <30882.c355406302@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2018 08:07:20 +0000
+Message-ID: <30882.c355495601@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-355406302
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-355495601
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A brief update: I have not forgotten about that; rather, I'm waiting for @Ericson2314's work to stabilize a bit before rebasing, fixing the remaining issues, and then splitting up the branch for merge.
-
-Ping!
-
-I'm eager to work with the new cross-compilation goodness, and have a number of fixes I'd like  to submit as well.
-
-What's the attack plan for moving forward with this PR? 
-
-If it's blocking on testing or some subtle things perhaps we can break it apart and merge the safer bits first :).
-
-It doesn't trivially rebase onto master (or staging), is work to rebase it underway?
-
-I'm here to help and discuss :).
-
-Thanks for your work!
+@dtzWill if you or somebody else could pull out any commits which aren't a mass rebuild, that would be a good place to start.
