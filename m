@@ -1,33 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Low-impact cross fixes, batch 2
-Date: Fri, 05 Jan 2018 19:51:08 +0000
-Message-ID: <33480@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] perl-modules: Don't run tests when cross-compiling
+Date: Fri, 05 Jan 2018 19:51:09 +0000
+Message-ID: <33480.patch.9f064ccec6b0@nixpkgs.nixlore.dev>
+In-Reply-To: <33480@nixpkgs.nixlore.dev>
+References: <33480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480/commits/9f064ccec6b03a1eb99749f1b075608d1d47649f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Next batch in spirit of #33474 (picked from #30882).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/perl-modules/generic/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33480
-base-commit: 3619a08f58333c83d013c741a04a5e49754d0d06
+diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
+index 9e21a141c728..833f3094011c 100644
+--- a/pkgs/development/perl-modules/generic/default.nix
++++ b/pkgs/development/perl-modules/generic/default.nix
+@@ -2,11 +2,12 @@ perl:
+ 
+ { buildInputs ? [], name, ... } @ attrs:
+ 
+-perl.stdenv.mkDerivation (
++with perl.stdenv;
++mkDerivation (
+   {
+     outputs = [ "out" "devdoc" ];
+ 
+-    doCheck = true;
++    doCheck = hostPlatform == buildPlatform;
+ 
+     checkTarget = "test";
+ 
