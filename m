@@ -1,31 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackaudio: 1.9.11-RC1 -> 1.9.12
-Date: Fri, 05 Jan 2018 23:00:39 +0000
-Message-ID: <33493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackaudio: 1.9.11-RC1 -> 1.9.12
+Date: Fri, 05 Jan 2018 23:00:40 +0000
+Message-ID: <33493.patch.60f62b512df7@nixpkgs.nixlore.dev>
+In-Reply-To: <33493@nixpkgs.nixlore.dev>
+References: <33493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493/commits/60f62b512df7a0b6abae31f7b7fa8960e8dd4ec0
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/jackaudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33493
-base-commit: 80f13dc31db89a365a38d2dd723f892dd7599591
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+index 20da91efede8..a242f0261c77 100644
+--- a/pkgs/misc/jackaudio/default.nix
++++ b/pkgs/misc/jackaudio/default.nix
+@@ -27,13 +27,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "${prefix}jack2-${version}";
+-  version = "1.9.11-RC1";
++  version = "1.9.12";
+ 
+   src = fetchFromGitHub {
+     owner = "jackaudio";
+     repo = "jack2";
+     rev = "v${version}";
+-    sha256 = "0i708ar3ll5p8yj0h7ffg84nrn49ap47l2yy75rxyw30cyywhxp4";
++    sha256 = "0ynpyn0l77m94b50g7ysl795nvam3ra65wx5zb46nxspgbf6wnkh";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig python makeWrapper ];
