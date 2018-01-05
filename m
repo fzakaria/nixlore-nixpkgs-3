@@ -1,27 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee-discord: init at 2017-12-27
-Date: Fri, 05 Jan 2018 20:44:59 +0000
-Message-ID: <33212.rc159975941@nixpkgs.nixlore.dev>
-In-Reply-To: <33212.rc159142410@nixpkgs.nixlore.dev>
-References: <33212@nixpkgs.nixlore.dev> <33212.rc159142410@nixpkgs.nixlore.dev>
+Subject: Re: Opera does not starts
+Date: Fri, 05 Jan 2018 20:55:50 +0000
+Message-ID: <33479.c355663120@nixpkgs.nixlore.dev>
+In-Reply-To: <33479@nixpkgs.nixlore.dev>
+References: <33479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33212#discussion_r159975941
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33479#issuecomment-355663120
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-discord/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  buildInputs = [ bitlbee glib ];
-> +
-> +  preConfigure = ''
-> +    export BITLBEE_PLUGINDIR=$out/lib/bitlbee
-> +    ./autogen.sh
-> +  '';
-> +
-> +  meta = {
+Can you post the output of `nix-info` (it describes your system so we can help)?
 
-done
+As per the issue template ;) the command to run is this `nix-shell -p nix-info --run "nix-info -m"`
+
+I can't reproduce the problem you're having on unstable, master, or release-17.09.  Information would probably help!
