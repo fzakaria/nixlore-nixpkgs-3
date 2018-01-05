@@ -1,20 +1,17 @@
-From: "castilma" <castilma@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bashburn write problem
-Date: Fri, 05 Jan 2018 14:45:33 +0000
-Message-ID: <33464.c355571245@nixpkgs.nixlore.dev>
-In-Reply-To: <33464@nixpkgs.nixlore.dev>
-References: <33464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb galera: init at 25.3.23
+Date: Fri, 05 Jan 2018 14:51:12 +0000
+Message-ID: <33176.c355572642@nixpkgs.nixlore.dev>
+In-Reply-To: <33176@nixpkgs.nixlore.dev>
+References: <33176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33464#issuecomment-355571245
-X-GitHub-Login: castilma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33176#issuecomment-355572642
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works after setting cd-writer to /dev/sr0 and installing cdrkit and pointing the cdburning command from
-`/nix/store/vld9x3hl7qwks5vng62fqa164mgg000h-xorriso-1.4.8/bin/xorriso -as cdrecord` to `/home/mcd/.nix-profile/bin/cdrecord`.
+I'm still unsure how this fits with the sentence on their webpage: https://downloads.mariadb.org/mariadb-galera/
 
-I think this is either a bug in xorriso (not mimicking cdrecord correctly), or bashburn expecting some older parameters, which were removed (from cdrecord and xorriso), to exist.
-
-@nckx Can you check where the problem is?
+>There are no longer separate MariaDB Galera Cluster releases for MariaDB 10.1 and above. Simply download MariaDB (10.1 or above) and configure your cluster as normal.
