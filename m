@@ -1,35 +1,48 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "Andrew R. M" <nixy@nixy.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeconnect: Add `sshfs` as a dependency
-Date: Fri, 05 Jan 2018 16:06:47 +0000
-Message-ID: <33467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeconnect: Add `sshfs` as a dependency
+Date: Fri, 05 Jan 2018 16:06:48 +0000
+Message-ID: <33467.patch.d06ab7d212fb@nixpkgs.nixlore.dev>
+In-Reply-To: <33467@nixpkgs.nixlore.dev>
+References: <33467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33467/commits/d06ab7d212fb944c181736e033e9f215f3e53128
 X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-kdeconnect depends on `sshfs` to mount the filesystem of android devices as discussed in #33442 and #27806
-
-###### Things done
-
-I've built this on a Linux server to test the build works, but haven't yet tested that kdeconnect works. I likely won't be able to finish testing this till Sunday night.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/kdeconnect/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33467
-base-commit: 6960541eb8952d540652601b5c9fdff1c9a5e673
+diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
+index a95dd6adbce6..32683ab701a8 100644
+--- a/pkgs/applications/misc/kdeconnect/default.nix
++++ b/pkgs/applications/misc/kdeconnect/default.nix
+@@ -13,6 +13,8 @@
+ , libfakekey
+ , libXtst
+ , qtx11extras
++, sshfs
++, makeWrapper
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -28,11 +30,15 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libfakekey libXtst
+     ki18n kiconthemes kcmutils kconfigwidgets kdbusaddons knotifications
+-    qca-qt5 qtx11extras
++    qca-qt5 qtx11extras makeWrapper
+   ];
+ 
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+ 
++  postInstall = ''
++    wrapProgram $out/lib/libexec/kdeconnectd --prefix PATH : ${lib.makeBinPath [ sshfs ]}
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
