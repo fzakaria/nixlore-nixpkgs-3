@@ -1,15 +1,20 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: init at 2.10.2
-Date: Fri, 05 Jan 2018 22:02:11 +0000
-Message-ID: <33455.merged.1515189731@nixpkgs.nixlore.dev>
-In-Reply-To: <33455@nixpkgs.nixlore.dev>
-References: <33455@nixpkgs.nixlore.dev>
+Subject: Enhancement: declaratively specify gcroots in NixOS
+Date: Fri, 05 Jan 2018 22:03:56 +0000
+Message-ID: <33486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33455
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33486
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8d74859e093507ebf933f52b2405877772c9373.
+## Issue description
+
+A NixOS option of the form nix.gc.roots = [ ] would be a nice way to give a list of packages / derivations that won't be garbage collected.  The packages listed there would be added to the /nix/var/nix/gcroots directory on each nixos-rebuild.
+
+Workaround until then: symlink /nix/var/nix/gcroots/foo to /etc/gcroots, and then put the things you want to not be garbage collected in /etc/gcroots with environment.etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33486
