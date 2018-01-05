@@ -1,40 +1,32 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] nixos/security-wrapper: Fix cross-compilation
-Date: Fri, 05 Jan 2018 19:51:22 +0000
-Message-ID: <33480.patch.f8665879cbb6@nixpkgs.nixlore.dev>
-In-Reply-To: <33480@nixpkgs.nixlore.dev>
-References: <33480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-httpd: enable brotli support by default
+Date: Fri, 05 Jan 2018 19:56:02 +0000
+Message-ID: <33481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480/commits/f8665879cbb64b52815ae0d2ebad74e55f5e4115
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33481
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/wrappers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Enable [mod_brotli](https://httpd.apache.org/docs/2.4/en/mod/mod_brotli.html) by default. [Brotli]( https://github.com/google/brotli) is modern compression format.
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index 1f64213accd4..77e4b2a616d8 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -17,7 +17,7 @@ let
-     hardeningEnable = [ "pie" ];
-     installPhase = ''
-       mkdir -p $out/bin
--      gcc -Wall -O2 -DWRAPPER_DIR=\"${parentWrapperDir}\" \
-+      $CC -Wall -O2 -DWRAPPER_DIR=\"${parentWrapperDir}\" \
-           -lcap-ng -lcap ${./wrapper.c} -o $out/bin/security-wrapper
-     '';
-   };
-@@ -79,7 +79,7 @@ let
-                  ({ owner = "root";
-                     group = "root";
-                   } // s)
--          else if 
-+          else if
-              (s ? "setuid" && s.setuid) ||
-              (s ? "setgid" && s.setgid) ||
-              (s ? "permissions")
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33481
+base-commit: 9708ae00cd637b039dc7c45ac24fbf7962e59168
