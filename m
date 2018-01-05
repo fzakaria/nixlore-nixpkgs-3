@@ -1,33 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_hardened_copperhead: 4.14.11a -> 4.14.12a
-Date: Fri, 05 Jan 2018 21:35:41 +0000
-Message-ID: <33485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_hardened_copperhead: 4.14.11a -> 4.14.12a
+Date: Fri, 05 Jan 2018 21:35:42 +0000
+Message-ID: <33485.patch.be05d6a9d52e@nixpkgs.nixlore.dev>
+In-Reply-To: <33485@nixpkgs.nixlore.dev>
+References: <33485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33485/commits/be05d6a9d52e76ce97a64e8fa9997e695b5e3248
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update to 4.14.12a.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33485
-base-commit: 9708ae00cd637b039dc7c45ac24fbf7962e59168
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+index f08f2cb17b91..5f4a5d5adb59 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+@@ -3,9 +3,9 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "4.14.11";
++  version = "4.14.12";
+   revision = "a";
+-  sha256 = "05180jqxama1n0bi650sm9ing222gs2ks13cnpwamr415f01ws9c";
++  sha256 = "002a3c177fix472wqc89zrpfzwk60l7dn76l869ivgnd60n6wqb2";
+ 
+   # modVersion needs to be x.y.z, will automatically add .0 if needed
+   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
