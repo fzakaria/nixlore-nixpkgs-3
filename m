@@ -1,17 +1,20 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "castilma" <castilma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeconnect: Mounting phone's filesystem relies on `sshfs`
-Date: Fri, 05 Jan 2018 14:41:38 +0000
-Message-ID: <33442.c355570291@nixpkgs.nixlore.dev>
-In-Reply-To: <33442@nixpkgs.nixlore.dev>
-References: <33442@nixpkgs.nixlore.dev>
+Subject: Re: bashburn write problem
+Date: Fri, 05 Jan 2018 14:45:33 +0000
+Message-ID: <33464.c355571245@nixpkgs.nixlore.dev>
+In-Reply-To: <33464@nixpkgs.nixlore.dev>
+References: <33464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33442#issuecomment-355570291
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33464#issuecomment-355571245
+X-GitHub-Login: castilma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, at least the sshfs dependency would be nice. Maybe we could start another try. 
+It works after setting cd-writer to /dev/sr0 and installing cdrkit and pointing the cdburning command from
+`/nix/store/vld9x3hl7qwks5vng62fqa164mgg000h-xorriso-1.4.8/bin/xorriso -as cdrecord` to `/home/mcd/.nix-profile/bin/cdrecord`.
 
-@FRidh What would you say about a new pr, where `sshfs` is made an optional dependency?
+I think this is either a bug in xorriso (not mimicking cdrecord correctly), or bashburn expecting some older parameters, which were removed (from cdrecord and xorriso), to exist.
+
+@nckx Can you check where the problem is?
