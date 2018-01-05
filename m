@@ -1,32 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colm: loosen platform restrictions
-Date: Fri, 05 Jan 2018 19:12:49 +0000
-Message-ID: <33476.patch.845632557f47@nixpkgs.nixlore.dev>
-In-Reply-To: <33476@nixpkgs.nixlore.dev>
-References: <33476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wireshark: explicitly disable the Qt build when building Gtk
+Date: Fri, 05 Jan 2018 19:13:23 +0000
+Message-ID: <33477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33476/commits/845632557f473a71c15b2d0ca26deb974a4c10e0
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build on aarch64 and i686 Linux.
----
- pkgs/development/compilers/colm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/colm/default.nix b/pkgs/development/compilers/colm/default.nix
-index ee9224b380c8..06c4b62e2946 100644
---- a/pkgs/development/compilers/colm/default.nix
-+++ b/pkgs/development/compilers/colm/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     description = "A programming language for the analysis and transformation of computer languages";
-     homepage = http://www.colm.net/open-source/colm;
-     license = licenses.gpl2;
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ pSub ];
-   };
- }
+In a recent CMAKE(?) or wireshark release the default behavior did
+change. A failing build log can be seen at hydra [1].
+
+[1] https://hydra.nixos.org/build/67179559/nixlog/1
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33477
+base-commit: 901626782d0f51538fa926dcb047079db2ee5d49
