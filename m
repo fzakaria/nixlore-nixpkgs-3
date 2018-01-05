@@ -1,49 +1,33 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability Roundup 31
-Date: Fri, 05 Jan 2018 17:53:48 +0000
-Message-ID: <33470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.21.0 -> 0.21.2
+Date: Fri, 05 Jan 2018 17:54:01 +0000
+Message-ID: <33471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33470
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33471
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scanned nixos/release-combined.nix @ f59a0f7. Filtered out previously reported CVEs. May contain false positives.
+###### Motivation for this change
 
-### exiv2-0.26 ([search](https://search.nix.gsc.io/?q=exiv2&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=exiv2+in%3Apath&type=Code))
- - [ ] [CVE-2017-17669](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-17669) _no upstream patch yet_
+New version available
 
-### gedit-3.22.1 ([search](https://search.nix.gsc.io/?q=gedit&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gedit+in%3Apath&type=Code))
- - [ ] [CVE-2017-14108](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-14108) _low impact_
+###### Things done
 
-### imagemagick-6.9.9-26 ([search](https://search.nix.gsc.io/?q=imagemagick&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=imagemagick+in%3Apath&type=Code))
- - [x] [CVE-2017-17504](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-17504) #33324 
-
-### openjpeg-2.3.0 ([search](https://search.nix.gsc.io/?q=openjpeg&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openjpeg+in%3Apath&type=Code))
- - [ ] [CVE-2017-17479](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-17479) _no upstream patch_
- - [ ] [CVE-2017-17480](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-17480) _no upstream patch_
-
-### openssl-1.1.0g ([search](https://search.nix.gsc.io/?q=openssl&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openssl+in%3Apath&type=Code))
- - [x] [CVE-2017-3738](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-3738)  #33544
-
-### postgresql-9.6.5 ([search](https://search.nix.gsc.io/?q=postgresql&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=postgresql+in%3Apath&type=Code))
- - [x] [CVE-2017-12172](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-12172) #33300 
-
-### rsync-3.1.2 ([search](https://search.nix.gsc.io/?q=rsync&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=rsync+in%3Apath&type=Code))
- - [x] [CVE-2017-17433](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-17433) 5e85657ba
- - [x] [CVE-2017-17434](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-17434) 5e85657ba
-
-### taglib-1.11.1 ([search](https://search.nix.gsc.io/?q=taglib&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=taglib+in%3Apath&type=Code))
- - [x] [CVE-2017-12678](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-12678) 2e00e2b27
-
-### linux-4.9.73 (added manually for Meltdown)
-- [x] [CVE-2017-5753](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-5753) #33414
-
-Cc:  @NixOS/security-notifications, @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7
-
-Contact @ckauhaus for any questions.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33470
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33471
+base-commit: 375f50fa118f27628169222f4e6829d4f00f7abc
