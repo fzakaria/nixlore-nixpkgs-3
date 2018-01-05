@@ -1,33 +1,31 @@
-From: "hamishmack" <hamishmack@users.noreply.github.com>
+From: "Hamish Mackenzie" <Hamish.K.Mackenzie@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glib-networking: Fix glib-networking for macOS
-Date: Fri, 05 Jan 2018 11:38:50 +0000
-Message-ID: <33459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glib-networking: Fix glib-networking for macOS
+Date: Fri, 05 Jan 2018 11:38:51 +0000
+Message-ID: <33459.patch.56e4d8a81ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <33459@nixpkgs.nixlore.dev>
+References: <33459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33459/commits/56e4d8a81ebee7348cbbe745e4674a7dbc211c37
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Replaces #33304
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/glib-networking/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33459
-base-commit: 7c2b2ddd683686f713807d6d0b2f62c71174afac
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index 87f3c78a82e8..363d0ec7484a 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig intltool ];
+   propagatedBuildInputs = [ glib gnutls libproxy gsettings_desktop_schemas ];
+ 
++  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
++
+   doCheck = false; # tests need to access the certificates (among other things)
+ 
+   meta = with stdenv.lib; {
