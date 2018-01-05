@@ -1,31 +1,30 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] libuv: Disable tests when cross-compiling
-Date: Fri, 05 Jan 2018 19:08:08 +0000
-Message-ID: <33474.patch.29e8c667876f@nixpkgs.nixlore.dev>
-In-Reply-To: <33474@nixpkgs.nixlore.dev>
-References: <33474@nixpkgs.nixlore.dev>
+Subject: mount can't find systemd-ask-password
+Date: Fri, 05 Jan 2018 19:10:12 +0000
+Message-ID: <33475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33474/commits/29e8c667876f2b327b0debdf07901cf20bf34c1f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33475
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+When I try to mount a password-protected CIFS drive on my NixOS system, I get the following error message:
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 4075505f8dd8..02708f4f1ebd 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   # These should be turned back on, but see https://github.com/NixOS/nixpkgs/issues/23651
-   # For now the tests are just breaking large swaths of the nixpkgs binary cache for Darwin,
-   # and I'd rather have everything else work at all than have stronger assurance here.
--  doCheck = !stdenv.isDarwin;
-+  doCheck = !stdenv.isDarwin && stdenv.buildPlatform == stdenv.hostPlatform;
- 
-   meta = with lib; {
-     description = "A multi-platform support library with a focus on asynchronous I/O";
+~~~
+# mount /mnt/fritz.nas
+sh: systemd-ask-password: command not found
+~~~
+
+Now, after that error, `mount` proceeds to ask  for a password anyway (probably through some means available as a fallback), but still this doesn't seem right. The requested tool is installed and available in `$PATH`:
+
+~~~
+# type -p systemd-ask-password
+systemd-ask-password is /run/current-system/sw/bin/systemd-ask-password
+~~~
+
+Is it possible that `mount` doesn't have that `$PATH` configured for some reason?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33475
