@@ -1,37 +1,31 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] w3m: Enable cross-compilation
-Date: Fri, 05 Jan 2018 19:51:10 +0000
-Message-ID: <33480.patch.a37a8d9305f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] makeSquashfs: Inputs are nativeBuildInputs
+Date: Fri, 05 Jan 2018 19:51:11 +0000
+Message-ID: <33480.patch.519cfffc7096@nixpkgs.nixlore.dev>
 In-Reply-To: <33480@nixpkgs.nixlore.dev>
 References: <33480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480/commits/a37a8d9305f34253dd40ffc614a20779ac970833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480/commits/519cfffc7096a7c486db3ebf6a993c8879735cde
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/w3m/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ nixos/lib/make-squashfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
-index f65e2fe1851b..626b3b2195de 100644
---- a/pkgs/applications/networking/browsers/w3m/default.nix
-+++ b/pkgs/applications/networking/browsers/w3m/default.nix
-@@ -53,8 +53,12 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
+index e66c0ae8f661..9d47a3222cc2 100644
+--- a/nixos/lib/make-squashfs.nix
++++ b/nixos/lib/make-squashfs.nix
+@@ -8,7 +8,7 @@
+ stdenv.mkDerivation {
+   name = "squashfs.img";
  
-   hardeningDisable = [ "format" ];
+-  buildInputs = [perl squashfsTools];
++  nativeBuildInputs = [perl squashfsTools];
  
--  configureFlags = "--with-ssl=${openssl.dev} --with-gc=${boehmgc.dev}"
--    + optionalString graphicsSupport " --enable-image=${optionalString x11Support "x11,"}fb";
-+  configureFlags =
-+    [ "--with-ssl=${openssl.dev}" "--with-gc=${boehmgc.dev}" ]
-+    ++ optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+      "ac_cv_func_setpgrp_void=yes"
-+    ]
-+    ++ optional graphicsSupport "--enable-image=${optionalString x11Support "x11,"}fb";
- 
-   preConfigure = ''
-     substituteInPlace ./configure --replace "/lib /usr/lib /usr/local/lib /usr/ucblib /usr/ccslib /usr/ccs/lib /lib64 /usr/lib64" /no-such-path
+   # For obtaining the closure of `storeContents'.
+   exportReferencesGraph =
