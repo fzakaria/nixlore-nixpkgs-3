@@ -1,31 +1,49 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Jwasm: init at git-2017-11-22
-Date: Fri, 05 Jan 2018 03:49:43 +0000
-Message-ID: <33446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add watcom-1.0 license
+Date: Fri, 05 Jan 2018 03:49:44 +0000
+Message-ID: <33446.patch.1d28f2ba6980@nixpkgs.nixlore.dev>
+In-Reply-To: <33446@nixpkgs.nixlore.dev>
+References: <33446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33446/commits/1d28f2ba6980971290b8acf9d57383f57bc845a8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/licenses.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33446
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 1fdcc15fd725..29d6abf3648b 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -2,7 +2,7 @@
+ let
+ 
+   spdx = lic: lic // {
+-    url = "http://spdx.org/licenses/${lic.spdxId}";
++    url = "http://spdx.org/licenses/${lic.spdxId}.html";
+   };
+ 
+ in
+@@ -564,6 +564,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+     fullName = "Vovida Software License v1.0";
+   };
+ 
++  watcom = spdx {
++    spdxId = "Watcom-1.0";
++    fullName = "Sybase Open Watcom Public License 1.0";
++  };
++
+   w3c = spdx {
+     spdxId = "W3C";
+     fullName = "W3C Software Notice and License";
+@@ -598,5 +603,4 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+     spdxId = "ZPL-2.1";
+     fullName = "Zope Public License 2.1";
+   };
+-
+ }
