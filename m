@@ -1,19 +1,19 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jackaudio: 1.9.11-RC1 -> 1.9.12
-Date: Fri, 05 Jan 2018 23:11:29 +0000
-Message-ID: <33493.r87048190@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2018 23:11:32 +0000
+Message-ID: <33493.r87048204@nixpkgs.nixlore.dev>
 In-Reply-To: <33493@nixpkgs.nixlore.dev>
 References: <33493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493#pullrequestreview-87048190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493#pullrequestreview-87048204
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Failure for system: x86_64-linux
 
 ```
-error: attribute 'jackaudio' in selection path 'jackaudio' not found
+error: attribute ‘jackaudio’ in selection path ‘jackaudio’ not found
 ```
