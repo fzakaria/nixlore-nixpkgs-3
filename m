@@ -1,35 +1,33 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireshark: en- & disable Gtk/Qt separately
-Date: Fri, 05 Jan 2018 19:13:25 +0000
-Message-ID: <33477.patch.969d61dd429b@nixpkgs.nixlore.dev>
-In-Reply-To: <33477@nixpkgs.nixlore.dev>
-References: <33477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bc: fix for cross
+Date: Fri, 05 Jan 2018 19:16:59 +0000
+Message-ID: <33478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477/commits/969d61dd429b7798c12eeed8ca2d9bbd54aa4b08
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should also fix the wireshark-cli variant
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 7c17fb715a71..f91c0de9c8d7 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -23,7 +23,10 @@ in stdenv.mkDerivation {
-     sha256 = "0bpiby916k3k8bm7q8b1dflva6zs0a4ircskrck0d538dfcrb50q";
-   };
- 
--  cmakeFlags = optional withGtk "-DBUILD_wireshark_gtk=TRUE -DBUILD_wireshark=OFF";
-+  cmakeFlags = [
-+    "-DBUILD_wireshark_gtk=${if withGtk then "ON" else "OFF"}"
-+    "-DBUILD_wireshark=${if withQt then "ON" else "OFF"}"
-+  ];
- 
-   nativeBuildInputs = [
-     bison cmake extra-cmake-modules flex pkgconfig
+Significant rebuild, isolated change from #30882
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33478
+base-commit: a3bff14dbef53bc8ea510eeee62f000e9f73b124
