@@ -1,15 +1,31 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] qtpass: 1.1.6 -> 1.2.1
-Date: Fri, 05 Jan 2018 02:25:14 +0000
-Message-ID: <33445.c355456263@nixpkgs.nixlore.dev>
-In-Reply-To: <33445@nixpkgs.nixlore.dev>
-References: <33445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Jwasm: init at git-2017-11-22
+Date: Fri, 05 Jan 2018 03:49:43 +0000
+Message-ID: <33446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33445#issuecomment-355456263
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33446
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the avoidance of doubt, this is **not** a vulnerability in pass(1), the password manager I maintain, but rather in a random third party GUI that Nix appears to package.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33446
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
