@@ -1,28 +1,28 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setbfree: 0.8.0 -> 0.8.5
-Date: Fri, 05 Jan 2018 23:28:23 +0000
-Message-ID: <33490.c355693195@nixpkgs.nixlore.dev>
-In-Reply-To: <33490@nixpkgs.nixlore.dev>
-References: <33490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tigervnc: fix build, build in parallel
+Date: Fri, 05 Jan 2018 23:30:22 +0000
+Message-ID: <33468.r87050800@nixpkgs.nixlore.dev>
+In-Reply-To: <33468@nixpkgs.nixlore.dev>
+References: <33468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33490#issuecomment-355693195
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33468#pullrequestreview-87050800
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc kind of: according to the upstream author, default optimizations are "-msse -msse2 -mfpmath=sse -ffast-math -fomit-frame-pointer -O3 -fno-finite-math-only"
+Success for system: aarch64-linux
 
-For arm, he suggests: "-mcpu=cortex-a7 -mthumb -mfpu=neon-vfpv4 -mfloat-abi=hard -mvectorize-with-neon-quad -funsafe-loop-optimizations -funsafe-math-optimizations"
-
-He also mentions: "but if this is ARM, I'm pretty sure it won't run x-run free without optimizations, some kind of compile-time vectorization is needed"
-
-Not sure how to proceed.
-
-One option is to do:
 ```
-  makeFlags = ''
-    OPTIMIZATIONS=-O3
-  '';
+shrinking /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419/bin/vncviewer
+shrinking /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419/bin/x0vncserver
+shrinking /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419/bin/vncpasswd
+shrinking /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419/bin/vncconfig
+gzipping man pages under /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419/share/man/
+strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419/lib  /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419/bin
+patching script interpreter paths in /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419
+checking for references to /build in /nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419...
+/nix/store/19lhnlfh2wv08cm87padg3dzxrzd4d2g-tigervnc-1.8.0pre20170419
 ```
