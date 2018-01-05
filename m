@@ -1,48 +1,17 @@
-From: "Andrew R. M" <nixy@nixy.moe>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeconnect: Add `sshfs` as a dependency
-Date: Fri, 05 Jan 2018 16:06:48 +0000
-Message-ID: <33467.patch.d06ab7d212fb@nixpkgs.nixlore.dev>
-In-Reply-To: <33467@nixpkgs.nixlore.dev>
-References: <33467@nixpkgs.nixlore.dev>
+Subject: Re: kdeconnect: Mounting phone's filesystem relies on `sshfs`
+Date: Fri, 05 Jan 2018 16:09:39 +0000
+Message-ID: <33442.c355593234@nixpkgs.nixlore.dev>
+In-Reply-To: <33442@nixpkgs.nixlore.dev>
+References: <33442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33467/commits/d06ab7d212fb944c181736e033e9f215f3e53128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33442#issuecomment-355593234
 X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kdeconnect/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+It provides a notification (at least in plasma) through the notifications systems, but the wording of it is along the lines of `sshfs failed to start` which doesn't imply that sshfs is missing. I think it's confusing enough that adding it as a dependency is reasonable.
 
-diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
-index a95dd6adbce6..32683ab701a8 100644
---- a/pkgs/applications/misc/kdeconnect/default.nix
-+++ b/pkgs/applications/misc/kdeconnect/default.nix
-@@ -13,6 +13,8 @@
- , libfakekey
- , libXtst
- , qtx11extras
-+, sshfs
-+, makeWrapper
- }:
- 
- stdenv.mkDerivation rec {
-@@ -28,11 +30,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libfakekey libXtst
-     ki18n kiconthemes kcmutils kconfigwidgets kdbusaddons knotifications
--    qca-qt5 qtx11extras
-+    qca-qt5 qtx11extras makeWrapper
-   ];
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
- 
-+  postInstall = ''
-+    wrapProgram $out/lib/libexec/kdeconnectd --prefix PATH : ${lib.makeBinPath [ sshfs ]}
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+There are other issues about getting this program to work neatly (the whole firewall thing, but that's a hornet's nest). I'll test the above PR when I get a chance, but if anyone else wants to test it first be my guest.
