@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackaudio: 1.9.11-RC1 -> 1.9.12
-Date: Fri, 05 Jan 2018 23:11:32 +0000
-Message-ID: <33493.r87048204@nixpkgs.nixlore.dev>
-In-Reply-To: <33493@nixpkgs.nixlore.dev>
-References: <33493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setbfree: 0.8.0 -> 0.8.5
+Date: Fri, 05 Jan 2018 23:11:45 +0000
+Message-ID: <33490.c355690587@nixpkgs.nixlore.dev>
+In-Reply-To: <33490@nixpkgs.nixlore.dev>
+References: <33490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493#pullrequestreview-87048204
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33490#issuecomment-355690587
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
-
-```
-error: attribute ‘jackaudio’ in selection path ‘jackaudio’ not found
-```
+@magnetophon is this expected for aarch64?
