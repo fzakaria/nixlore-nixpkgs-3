@@ -1,37 +1,67 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] micro: init at 1.3.4
-Date: Sat, 06 Jan 2018 19:54:06 +0000
-Message-ID: <33533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] micro: init at 1.3.4
+Date: Sat, 06 Jan 2018 19:54:07 +0000
+Message-ID: <33533.patch.a25d31375397@nixpkgs.nixlore.dev>
+In-Reply-To: <33533@nixpkgs.nixlore.dev>
+References: <33533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33533/commits/a25d313753979eeba8aa08bbdfd3cd0f5dc3ae44
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Wanted to try it, wasn't available, so addding it! :)
-
-Don't really plan on using it but seems like a good addition to have around :).
-
-https://repology.org/metapackage/micro/versions <-- can't let all these guys show us up!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/micro/default.nix | 28 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/editors/micro/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33533
-base-commit: 3d8e5fe74c81a34cc09d492ea33f0e347f84ad96
+diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
+new file mode 100644
+index 000000000000..bea1e18e0612
+--- /dev/null
++++ b/pkgs/applications/editors/micro/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage  rec {
++  name = "micro-${version}";
++  version = "1.3.4";
++
++  goPackagePath = "github.com/zyedidia/micro";
++
++  src = fetchFromGitHub {
++    owner = "zyedidia";
++    repo = "micro";
++    rev = "v${version}";
++    sha256 = "1giyp2xk2rb6vdyfnj5wa7qb9fwbcmmwm16wdlnmq7xnp7qamdkw";
++    fetchSubmodules = true;
++  };
++
++  subPackages = [ "cmd/micro" ];
++
++  buildFlagsArray = [ "-ldflags=" "-X main.Version=${version}" ];
++
++  meta = with stdenv.lib; {
++    homepage = https://micro-editor.github.io;
++    description = "Modern and intuitive terminal-based text editor";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dtzWill ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2a6958fca47..a38c2e76f4f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16252,6 +16252,8 @@ with pkgs;
+ 
+   mythtv = callPackage ../applications/video/mythtv { };
+ 
++  micro = callPackage ../applications/editors/micro { };
++
+   nano = callPackage ../applications/editors/nano { };
+ 
+   nanoblogger = callPackage ../applications/misc/nanoblogger { };
