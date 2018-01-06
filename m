@@ -1,15 +1,24 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wireshark: explicitly disable the Qt build when building Gtk
-Date: Sat, 06 Jan 2018 05:26:33 +0000
-Message-ID: <33477.c355724610@nixpkgs.nixlore.dev>
-In-Reply-To: <33477@nixpkgs.nixlore.dev>
-References: <33477@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2018 05:29:40 +0000
+Message-ID: <33477.rc160018224@nixpkgs.nixlore.dev>
+In-Reply-To: <33477.rc160017994@nixpkgs.nixlore.dev>
+References: <33477@nixpkgs.nixlore.dev> <33477.rc160017994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477#issuecomment-355724610
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477#discussion_r160018224
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updates to the variant proposed in https://github.com/NixOS/nixpkgs/pull/33477#discussion_r160018080
+> diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+> @@ -23,7 +23,8 @@ in stdenv.mkDerivation {
+>      sha256 = "0bpiby916k3k8bm7q8b1dflva6zs0a4ircskrck0d538dfcrb50q";
+>    };
+>  
+> -  cmakeFlags = optional withGtk "-DBUILD_wireshark_gtk=TRUE";
+> +  cmakeFlags = (if withGtk then ["-DBUILD_wireshark_gtk=TRUE"] else ["-DBUILD_wireshark_gtk=OFF"]) ++
+> +               (if withQt then ["-DBUILD_wireshark=TRUE"] else ["-DBUILD_wireshark=OFF"]);
+
+I still think [0–1–∞ rule](https://en.wikipedia.org/wiki/Zero_one_infinity_rule) results in more aesthetically pleasing code but this will work too.
