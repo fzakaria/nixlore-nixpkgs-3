@@ -1,12 +1,12 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] weechat: add NixOS module
-Date: Sat, 06 Jan 2018 23:39:35 +0000
-Message-ID: <33523.rc160037489@nixpkgs.nixlore.dev>
-In-Reply-To: <33523.rc160031277@nixpkgs.nixlore.dev>
-References: <33523@nixpkgs.nixlore.dev> <33523.rc160031277@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2018 23:40:30 +0000
+Message-ID: <33523.rc160037496@nixpkgs.nixlore.dev>
+In-Reply-To: <33523.rc160031183@nixpkgs.nixlore.dev>
+References: <33523@nixpkgs.nixlore.dev> <33523.rc160031183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33523#discussion_r160037489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33523#discussion_r160037496
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,69 @@
 > [...]
 > +
-> +    systemd.services.weechat = {
-> +      environment.WEECHAT_HOME = cfg.root;
-> +      serviceConfig = {
-> +        User = "weechat";
-> +        Group = "weechat";
-> +      };
-> +      script = "exec ${pkgs.screen}/bin/screen -D -m ${pkgs.weechat}/bin/weechat";
+> +  config = mkIf cfg.enable {
+> +    users = {
+> +      groups.weechat.gid = config.ids.gids.weechat;
+> +      users.weechat = {
+> +        createHome = true;
+> +        group = "weechat";
+> +	home = cfg.root;
 
-`tmux` doesn't work here. Also, I'm not happy about this workaround, and I don't think that it should be a part of public API.
+I should configure my Emacs to not do that. Thanks.
