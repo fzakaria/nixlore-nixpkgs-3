@@ -1,28 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] percona-xtrabackup: init at 2.4.9
-Date: Sat, 06 Jan 2018 03:22:44 +0000
-Message-ID: <33207.r87065900@nixpkgs.nixlore.dev>
-In-Reply-To: <33207@nixpkgs.nixlore.dev>
-References: <33207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: enable writeback throttling to avoid IO queues filling up
+Date: Sat, 06 Jan 2018 03:24:51 +0000
+Message-ID: <33505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33207#pullrequestreview-87065900
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33505
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+###### Motivation for this change
 
-```
-shrinking /nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9/bin/xbcloud
-shrinking /nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9/bin/xbcrypt
-shrinking /nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9/bin/xbstream
-shrinking /nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9/bin/xtrabackup
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9/bin
-patching script interpreter paths in /nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9
-/nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9/bin/xbcloud_osenv: interpreter directive changed from "/bin/bash" to "/nix/store/b2rfm1s05ria7d00r4p9r7f5lg7llazi-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9...
-/nix/store/lbdyvqdci02smk5j5ya6cdkyi0ym7v27-percona-xtrabackup-2.4.9
-```
+A device doing IO to a slow device (USB HDD as an example) will end up "locking up" for a number of seconds due IO request queues filling up and new IO being relegated to the end of said queues.
+
+WBT, introduced in 4.10 helps fix that.
+
+Reading material:
+ - https://lwn.net/Articles/682582/
+ - https://lwn.net/Articles/704739/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33505
+base-commit: 5661a1d5992f22f9b72859c7b13c59ea7f543b9b
