@@ -1,33 +1,30 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "Alex Brandt" <alunduil@alunduil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] add alunduil as maintainer of network-arbitrary
-Date: Sat, 06 Jan 2018 04:44:22 +0000
-Message-ID: <33508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add alunduil as maintainer of network-arbitrary
+Date: Sat, 06 Jan 2018 04:44:23 +0000
+Message-ID: <33508.patch.b7d216e51c1b@nixpkgs.nixlore.dev>
+In-Reply-To: <33508@nixpkgs.nixlore.dev>
+References: <33508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33508/commits/b7d216e51c1b43aa89697f8d37585fe177ad49dd
 X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've added network-arbitrary to hackage and now am adding myself as the maintainer here to ensure I can stay on top of hydra breakages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33508
-base-commit: 901626782d0f51538fa926dcb047079db2ee5d49
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 71b1d9b93b4f..56e79f86d7fb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2759,6 +2759,7 @@ package-maintainers:
+     - lambdabot
+   alunduil:
+     - collection-json
++    - network-arbitrary
+     - network-uri-json
+     - siren-json
+ 
