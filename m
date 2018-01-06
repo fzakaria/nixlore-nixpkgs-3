@@ -1,17 +1,33 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
-Date: Sat, 06 Jan 2018 13:07:54 +0000
-Message-ID: <33057.c355745956@nixpkgs.nixlore.dev>
-In-Reply-To: <33057@nixpkgs.nixlore.dev>
-References: <33057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: introduce boot.growPartition
+Date: Sat, 06 Jan 2018 13:11:11 +0000
+Message-ID: <33521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#issuecomment-355745956
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33521
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping.
+###### Motivation for this change
 
-I'm running a bunch of machines on top of this for 3 days (or 12 days if you don't count 833f5af7507e46a845f91928f60314ee304ad8dc) without any problems.
+Introduce the first part of #32776. I think that PR is going to take a while.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33521
+base-commit: 51110e2a0fc9c415973b61adf09cd1dae16abff7
