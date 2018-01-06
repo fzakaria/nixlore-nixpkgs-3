@@ -1,32 +1,22 @@
-From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opera does not starts
-Date: Sat, 06 Jan 2018 06:05:42 +0000
-Message-ID: <33479.c355726256@nixpkgs.nixlore.dev>
-In-Reply-To: <33479@nixpkgs.nixlore.dev>
-References: <33479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib-networking: Fix glib-networking for macOS
+Date: Sat, 06 Jan 2018 06:09:08 +0000
+Message-ID: <33459.rc160018830@nixpkgs.nixlore.dev>
+In-Reply-To: <33459.patch.56e4d8a81ebe@nixpkgs.nixlore.dev>
+References: <33459@nixpkgs.nixlore.dev> <33459.patch.56e4d8a81ebe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33479#issuecomment-355726256
-X-GitHub-Login: TerkiKerel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33459#discussion_r160018830
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill I don't have a nix-info command :/
+> diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+> @@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ pkgconfig intltool ];
+>    propagatedBuildInputs = [ glib gnutls libproxy gsettings_desktop_schemas ];
+>  
+> +  NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
 
-BUt I check these:
-nix-env --version: 1.11.16
-opera : 48.0.2685.52
-
-I am using Ubuntu 16.04.
-
-Update:
-nix-shell -p nix-info --run "nix-info -m" command ouput:
-
- system: `"x86_64-linux"`
- - host os: `Linux 4.10.0-42-generic, Ubuntu, 16.04.3 LTS (Xenial Xerus)`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(user2): `"nixpkgs-18.03pre124071.310ad4345bb"`
- - nixpkgs: `/home/user2/.nix-defexpr/channels/nixpkgs`
+You can also use `stdenv.lib.optionalString`.
