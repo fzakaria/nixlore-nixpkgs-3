@@ -1,37 +1,38 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "Victor Calvert" <calvertvl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tomb: 2.4 -> 2.5
-Date: Sat, 06 Jan 2018 03:18:13 +0000
-Message-ID: <33504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomb: 2.4 -> 2.5
+Date: Sat, 06 Jan 2018 03:18:14 +0000
+Message-ID: <33504.patch.14a4749e44af@nixpkgs.nixlore.dev>
+In-Reply-To: <33504@nixpkgs.nixlore.dev>
+References: <33504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33504/commits/14a4749e44af4fbcd92d4b2628e46e9e28365134
 X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-A number of bugfixes and updates.
-
-Since at least August 2017, `mount -l` no longer provides filesystem labels, so `tomb close` would fail (for all versions prior to 2.5). It now works properly.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/tomb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33504
-base-commit: a2a7d86942e1b3205f4b29198280b2b73ec29563
+diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
+index 2ef5d53b0665..a43c53e02bbd 100644
+--- a/pkgs/os-specific/linux/tomb/default.nix
++++ b/pkgs/os-specific/linux/tomb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tomb-${version}";
+-  version = "2.4";
++  version = "2.5";
+ 
+   src = fetchFromGitHub {
+     owner  = "dyne";
+     repo   = "Tomb";
+     rev    = "v${version}";
+-    sha256 = "192jpgn02mvi4d4inbq2q11zl7xw6njymvali7al8wmygkkycrw4";
++    sha256 = "1wk1aanzfln88min29p5av2j8gd8vj5afbs2gvarv7lvx1vi7kh1";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
