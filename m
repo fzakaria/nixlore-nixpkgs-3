@@ -1,28 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib-networking: Fix glib-networking for macOS
-Date: Sat, 06 Jan 2018 11:59:58 +0000
-Message-ID: <33459.r87074107@nixpkgs.nixlore.dev>
-In-Reply-To: <33459@nixpkgs.nixlore.dev>
-References: <33459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.nautilus-sendto: fix gettext setup
+Date: Sat, 06 Jan 2018 12:12:01 +0000
+Message-ID: <33519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33459#pullrequestreview-87074107
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33519
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
+I think this fixes #33458 in accordance with #32626
 
-```
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/akaisi61dvkzb77lkx3sx0cacnmgla50-libproxy-0.4.15/lib  /nix/store/akaisi61dvkzb77lkx3sx0cacnmgla50-libproxy-0.4.15/libexec  /nix/store/akaisi61dvkzb77lkx3sx0cacnmgla50-libproxy-0.4.15/bin 
-patching script interpreter paths in /nix/store/akaisi61dvkzb77lkx3sx0cacnmgla50-libproxy-0.4.15
-checking for references to /tmp/nix-build-libproxy-0.4.15.drv-0 in /nix/store/akaisi61dvkzb77lkx3sx0cacnmgla50-libproxy-0.4.15...
-shrinking RPATHs of ELF executables and libraries in /nix/store/cy1cfksbs9rsz0p0xs7hj618qvjgizpd-libproxy-0.4.15-dev
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cy1cfksbs9rsz0p0xs7hj618qvjgizpd-libproxy-0.4.15-dev/lib 
-patching script interpreter paths in /nix/store/cy1cfksbs9rsz0p0xs7hj618qvjgizpd-libproxy-0.4.15-dev
-checking for references to /tmp/nix-build-libproxy-0.4.15.drv-0 in /nix/store/cy1cfksbs9rsz0p0xs7hj618qvjgizpd-libproxy-0.4.15-dev...
-/nix/store/akaisi61dvkzb77lkx3sx0cacnmgla50-libproxy-0.4.15
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33519
+base-commit: 6474e3bc837dfdd1c13f222559ad3a51198bc01b
