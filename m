@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] RFC: Separate profiles
-Date: Sat, 06 Jan 2018 13:16:05 +0000
-Message-ID: <32776.c355746393@nixpkgs.nixlore.dev>
-In-Reply-To: <32776@nixpkgs.nixlore.dev>
-References: <32776@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.cabal-helper build failed on current master
+Date: Sat, 06 Jan 2018 15:41:04 +0000
+Message-ID: <32969.c355754871@nixpkgs.nixlore.dev>
+In-Reply-To: <32969@nixpkgs.nixlore.dev>
+References: <32969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776#issuecomment-355746393
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32969#issuecomment-355754871
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's going to take a while to do this properly. For example `<nixpkgs/nixos/modules/installer/scan/not-detected.nix>` is in almost all hardware-configuration.nix.
+Yes, that's to be expected. GHC 8.2.2 selects a newer version of the `Cabal` library, without checking whether `cabal-helper` builds with it correctly. I guess this would be resolved if `cabal-helper` updated to version `0.8` on hackage. Otherwise, we'd have to hack the derivation quite a lot to depend on an older `Cabal` library version.
