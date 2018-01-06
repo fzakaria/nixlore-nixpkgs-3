@@ -1,27 +1,37 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: set checkPhase in setup hook
-Date: Sat, 06 Jan 2018 04:39:09 +0000
-Message-ID: <33311.rc160017484@nixpkgs.nixlore.dev>
-In-Reply-To: <33311.patch.edd5be9effd3@nixpkgs.nixlore.dev>
-References: <33311@nixpkgs.nixlore.dev> <33311.patch.edd5be9effd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordgrinder: 0.6 -> 0.7.1
+Date: Sat, 06 Jan 2018 04:39:19 +0000
+Message-ID: <33507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33311#discussion_r160017484
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33507
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-> @@ -25,3 +25,17 @@ if [ -z "$dontUseMesonConfigure" -a -z "$configurePhase" ]; then
-> [...]
-> +    echo "meson check flags: $mesonCheckFlags"
-> +    meson test $mesonCheckFlags
-> +
-> +    runHook postCheck
-> +}
-> +
-> +if [ -z "$dontUseMesonCheck" -a -z "$checkPhase" ]; then
-> +    setOutputFlags=
+###### Motivation for this change
 
-This line does not seem applicable to the check phase.
+Package bump.
+
+Required adding `ninja` for changed build system, but it is all driven by `make`, so the default ninja build phases had to be disabled.
+
+Also, I needed to specify a value for `XFT_PACKAGE` as the auto-detect assumes standard paths for the header.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33507
+base-commit: 901626782d0f51538fa926dcb047079db2ee5d49
