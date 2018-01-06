@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to cross compile pkgs.gcc
-Date: Mon, 01 Jan 2018 23:34:56 +0000
-Message-ID: <25212.closed.1514849696@nixpkgs.nixlore.dev>
-In-Reply-To: <25212@nixpkgs.nixlore.dev>
-References: <25212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] connman-ncurses: init at 2015-07-21
+Date: Sat, 06 Jan 2018 06:41:47 +0000
+Message-ID: <25448.r87069172@nixpkgs.nixlore.dev>
+In-Reply-To: <25448@nixpkgs.nixlore.dev>
+References: <25448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25212
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25448#pullrequestreview-87069172
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
