@@ -1,22 +1,29 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: enable brotli support by default
-Date: Sat, 06 Jan 2018 23:50:33 +0000
-Message-ID: <33481.rc160037586@nixpkgs.nixlore.dev>
-In-Reply-To: <33481.rc160030524@nixpkgs.nixlore.dev>
-References: <33481@nixpkgs.nixlore.dev> <33481.rc160030524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: add NixOS module
+Date: Sat, 06 Jan 2018 23:53:08 +0000
+Message-ID: <33523.rc160037607@nixpkgs.nixlore.dev>
+In-Reply-To: <33523.rc160031252@nixpkgs.nixlore.dev>
+References: <33523@nixpkgs.nixlore.dev> <33523.rc160031252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33481#discussion_r160037586
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33523#discussion_r160037607
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-> @@ -4,13 +4,15 @@
->  , http2Support ? true, nghttp2
->  , ldapSupport ? true, openldap
->  , libxml2Support ? true, libxml2
-> +, brotliSupport ? true, brotli ? null
+> diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      description = "Weechat state directory.";
+> +      type = types.str;
+> +      default = "/var/lib/weechat";
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    users = {
 
-I see. Since nix is lazily-evaluated it's not a problem to always pass brotli. curl is a bit special as it is used during the stdenv bootstrap where these libraries aren't available at all.
+There are quite a few NixOS services that could benefit from running multiple copies. Tor, for example, is one of them, if someone is running an exit node and has multiple IPv4 addresses, it would make sense to run one instance of Tor per IPv4 address.
+
+I think this should be implemented through containers rather than by adding complexity to each service that might benefit from this.
