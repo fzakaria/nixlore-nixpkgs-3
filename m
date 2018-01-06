@@ -1,33 +1,30 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mblaze: init at 0.2
-Date: Sat, 06 Jan 2018 15:20:43 +0000
-Message-ID: <33525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ajgrf
+Date: Sat, 06 Jan 2018 15:20:44 +0000
+Message-ID: <33525.patch.a05e7a56d3b4@nixpkgs.nixlore.dev>
+In-Reply-To: <33525@nixpkgs.nixlore.dev>
+References: <33525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33525/commits/a05e7a56d3b4ab797f1203e55183175ed7c2bce3
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mblaze is a collection of command line utilities for manipulating and working with maildir. Kind of like the MH email utilities but for the maildir format. As far as I know no other package in nixpkgs does the same thing.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33525
-base-commit: cb506e6e2ed9133b43eb0c54699b8df4c9957cdf
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 14c78f919d88..5e20148ec4b0 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -29,6 +29,7 @@
+   aherrmann = "Andreas Herrmann <andreash87@gmx.ch>";
+   ahmedtd = "Taahir Ahmed <ahmed.taahir@gmail.com>";
+   aij = "Ivan Jager <aij+git@mrph.org>";
++  ajgrf = "Alex Griffin <a@ajgrf.com>";
+   ak = "Alexander Kjeldaas <ak@formalprivacy.com>";
+   akaWolf = "Artjom Vejsel <akawolf0@gmail.com>";
+   akc = "Anders Claesson <akc@akc.is>";
