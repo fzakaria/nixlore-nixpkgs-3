@@ -1,19 +1,32 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on ARM platforms
-Date: Sat, 06 Jan 2018 12:14:31 +0000
-Message-ID: <33353.c355743143@nixpkgs.nixlore.dev>
-In-Reply-To: <33353@nixpkgs.nixlore.dev>
-References: <33353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gnome-screenshot: fix gettext setup
+Date: Sat, 06 Jan 2018 12:17:38 +0000
+Message-ID: <33520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33353#issuecomment-355743143
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33520
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually there is an `armv7l-linux` community mirror:
+###### Motivation for this change
+Fixes build in accordance with #32626
 
-http://nixos-arm.dezgeg.me/channel
+###### Things done
 
-See the wiki: https://nixos.wiki/wiki/NixOS_on_ARM
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33520
+base-commit: 6474e3bc837dfdd1c13f222559ad3a51198bc01b
