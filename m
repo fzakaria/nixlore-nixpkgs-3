@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.nautilus-sendto: fix gettext setup
-Date: Sat, 06 Jan 2018 15:09:01 +0000
-Message-ID: <33519.c355752908@nixpkgs.nixlore.dev>
-In-Reply-To: <33519@nixpkgs.nixlore.dev>
-References: <33519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Clamsmtp package and module
+Date: Sat, 06 Jan 2018 15:10:10 +0000
+Message-ID: <33230.c355752981@nixpkgs.nixlore.dev>
+In-Reply-To: <33230@nixpkgs.nixlore.dev>
+References: <33230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33519#issuecomment-355752908
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33230#issuecomment-355752981
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favour of https://github.com/NixOS/nixpkgs/pull/33524
+Resolved conflicts & merged at cb506e6e2ed9133b43eb0c54699b8df4c9957cdf. Thank you
