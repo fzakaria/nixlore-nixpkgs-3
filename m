@@ -1,24 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "kevin-hanselman" <kevin-hanselman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireshark: explicitly disable the Qt build when building Gtk
-Date: Sat, 06 Jan 2018 05:18:14 +0000
-Message-ID: <33477.rc160018080@nixpkgs.nixlore.dev>
-In-Reply-To: <33477.rc160017994@nixpkgs.nixlore.dev>
-References: <33477@nixpkgs.nixlore.dev> <33477.rc160017994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: support adding extra packages to service PATH
+Date: Sat, 06 Jan 2018 05:21:46 +0000
+Message-ID: <33439.c355724367@nixpkgs.nixlore.dev>
+In-Reply-To: <33439@nixpkgs.nixlore.dev>
+References: <33439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477#discussion_r160018080
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33439#issuecomment-355724367
+X-GitHub-Login: kevin-hanselman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-> @@ -23,7 +23,8 @@ in stdenv.mkDerivation {
->      sha256 = "0bpiby916k3k8bm7q8b1dflva6zs0a4ircskrck0d538dfcrb50q";
->    };
->  
-> -  cmakeFlags = optional withGtk "-DBUILD_wireshark_gtk=TRUE";
-> +  cmakeFlags = (if withGtk then ["-DBUILD_wireshark_gtk=TRUE"] else ["-DBUILD_wireshark_gtk=OFF"]) ++
-> +               (if withQt then ["-DBUILD_wireshark=TRUE"] else ["-DBUILD_wireshark=OFF"]);
-
-With only two options inline is also fine, but it can be simplified to `cmakeFlags = [ "-DBUILD_wireshark_gtk=${if withGTK then "ON" else "OFF"}" … ]`.
+@jtojnar How do you envision an end-user modifying the extra plugin packages? I think it should be as frictionless as possible for someone to choose between a basic netdata install and a customized and/or fully-loaded netdata install.
