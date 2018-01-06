@@ -1,10 +1,12 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencv3: fix enableFfmpeg on darwin
-Date: Sat, 06 Jan 2018 01:35:42 +0000
-Message-ID: <33502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv3: fix enableFfmpeg on darwin
+Date: Sat, 06 Jan 2018 01:35:43 +0000
+Message-ID: <33502.patch.8e84172b2d29@nixpkgs.nixlore.dev>
+In-Reply-To: <33502@nixpkgs.nixlore.dev>
+References: <33502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33502/commits/8e84172b2d298055af41ebca903794dce8f575d8
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 The VideoDecodeAcceleration framework and bzip2 library are needed
 when enableFfmpeg is set to true on darwin.
-
-###### Motivation for this change
-I finally tracked down which of my typical overrides was breaking the nixpkgs OpenCV and this seems to be it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/opencv/3.x.nix | 4 +++-
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33502
-base-commit: 1fafe29a6a881c56164f13c07e93fcf1f4a2779d
+diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
+index a9b3c85d3965..bcb3bde5ad7d 100644
+--- a/pkgs/development/libraries/opencv/3.x.nix
++++ b/pkgs/development/libraries/opencv/3.x.nix
+@@ -24,7 +24,7 @@
+ , enableTesseract ? false, tesseract, leptonica
+ , enableDocs      ? false, doxygen, graphviz-nox
+ 
+-, AVFoundation, Cocoa, QTKit
++, AVFoundation, Cocoa, QTKit, VideoDecodeAcceleration, bzip2
+ }:
+ 
+ let
+@@ -168,6 +168,8 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals enableEXR [ openexr ilmbase ]
+     ++ lib.optional enableJPEG2K jasper
+     ++ lib.optional enableFfmpeg ffmpeg
++    ++ lib.optionals (enableFfmpeg && stdenv.isDarwin)
++                     [ VideoDecodeAcceleration bzip2 ]
+     ++ lib.optionals enableGStreamer (with gst_all_1; [ gstreamer gst-plugins-base ])
+     ++ lib.optional enableEigen eigen
+     ++ lib.optional enableOpenblas openblas
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e602c00e26c..a219d00abf26 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10295,7 +10295,7 @@ with pkgs;
+   opencv3 = callPackage ../development/libraries/opencv/3.x.nix {
+     enableCuda = config.cudaSupport or false;
+     cudatoolkit = cudatoolkit8;
+-    inherit (darwin.apple_sdk.frameworks) AVFoundation Cocoa QTKit;
++    inherit (darwin.apple_sdk.frameworks) AVFoundation Cocoa QTKit VideoDecodeAcceleration;
+   };
+ 
+   # this ctl version is needed by openexr_viewers
