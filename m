@@ -1,15 +1,26 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang: wrong asan dlib reference on darwin
-Date: Sat, 06 Jan 2018 13:03:11 +0000
-Message-ID: <29611.c355745697@nixpkgs.nixlore.dev>
-In-Reply-To: <29611@nixpkgs.nixlore.dev>
-References: <29611@nixpkgs.nixlore.dev>
+Subject: Re: A GNOME Shell extension breaks GNOME Shell
+Date: Sat, 06 Jan 2018 15:48:28 +0000
+Message-ID: <30022.c355755309@nixpkgs.nixlore.dev>
+In-Reply-To: <30022@nixpkgs.nixlore.dev>
+References: <30022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29611#issuecomment-355745697
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-355755309
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the install_name of the library correct?
+@mickours, strange, i've added
+```nix
+{ # ...
+  services.xserver.desktopManager.gnome3.sessionPath = [
+    pkgs.glib_networking
+    pkgs.json_glib
+    pkgs.libgtop
+    pkgs.packagekit
+  ];
+}
+```
+but my gnome session still breaks if i enable this extension.
