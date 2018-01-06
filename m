@@ -1,22 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] supercollider: added alsaLib as dependency, req. for MIDI on Linux
-Date: Sat, 06 Jan 2018 04:43:32 +0000
-Message-ID: <33262.rc160017558@nixpkgs.nixlore.dev>
-In-Reply-To: <33262.patch.b1aeaaa9a549@nixpkgs.nixlore.dev>
-References: <33262@nixpkgs.nixlore.dev> <33262.patch.b1aeaaa9a549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add alunduil as maintainer of network-arbitrary
+Date: Sat, 06 Jan 2018 04:44:22 +0000
+Message-ID: <33508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33262#discussion_r160017558
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33508
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-> @@ -1,6 +1,8 @@
->  { stdenv, fetchurl, cmake, pkgconfig
->  , libjack2, libsndfile, fftw, curl, gcc
->  , libXt, qtbase, qttools, qtwebkit, readline
-> +, withAlsa ? !stdenv.isDarwin, alsaLib             # ALSA is required for MIDI to work in SC
+###### Motivation for this change
 
-There is no need for `withAlsa`: enable it for Linux unconditionally.
+I've added network-arbitrary to hackage and now am adding myself as the maintainer here to ensure I can stay on top of hydra breakages.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33508
+base-commit: 901626782d0f51538fa926dcb047079db2ee5d49
