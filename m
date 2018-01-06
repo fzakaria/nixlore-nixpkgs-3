@@ -1,15 +1,23 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wireshark: explicitly disable the Qt build when building Gtk
-Date: Sat, 06 Jan 2018 01:47:52 +0000
-Message-ID: <33477.c355713866@nixpkgs.nixlore.dev>
-In-Reply-To: <33477@nixpkgs.nixlore.dev>
-References: <33477@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2018 01:49:07 +0000
+Message-ID: <33477.rc160013537@nixpkgs.nixlore.dev>
+In-Reply-To: <33477.patch.969d61dd429b@nixpkgs.nixlore.dev>
+References: <33477@nixpkgs.nixlore.dev> <33477.patch.969d61dd429b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477#issuecomment-355713866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477#discussion_r160013537
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was updated https://github.com/NixOS/nixpkgs/commit/cd7ce7ca70ba67948f9fa84567de614cfeb1e515, probably caused by https://github.com/wireshark/wireshark/commit/09ba63e5da386a47a17455eb7cf708302454f908.
+> diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+> @@ -23,7 +23,7 @@ in stdenv.mkDerivation {
+>      sha256 = "0bpiby916k3k8bm7q8b1dflva6zs0a4ircskrck0d538dfcrb50q";
+>    };
+>  
+> -  cmakeFlags = optional withGtk "-DBUILD_wireshark_gtk=TRUE";
+> +  cmakeFlags = optional withGtk "-DBUILD_wireshark_gtk=TRUE -DBUILD_wireshark=OFF";
+
+You can have both `withGtk` and `withQt` enabled. It would be better to turn them on/off separately.
