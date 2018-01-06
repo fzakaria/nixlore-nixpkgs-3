@@ -1,24 +1,22 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: fix darwin build
-Date: Sat, 06 Jan 2018 11:46:25 +0000
-Message-ID: <33517.rc160023954@nixpkgs.nixlore.dev>
-In-Reply-To: <33517.rc160023401@nixpkgs.nixlore.dev>
-References: <33517@nixpkgs.nixlore.dev> <33517.rc160023401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib-networking: Fix glib-networking for macOS
+Date: Sat, 06 Jan 2018 11:46:46 +0000
+Message-ID: <33459.c355741780@nixpkgs.nixlore.dev>
+In-Reply-To: <33459@nixpkgs.nixlore.dev>
+References: <33459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33517#discussion_r160023954
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33459#issuecomment-355741780
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-> @@ -121,7 +122,8 @@ everything = stdenv.mkDerivation (common // {
->    buildInputs = common.buildInputs ++ [
->      xz lzo lz4 bzip2 snappy
->      libxml2 boost judy libevent cracklib
-> -  ] ++ optionals (stdenv.isLinux && !stdenv.isArm) [ numactl ];
-> +  ] ++ optional (stdenv.isLinux && !stdenv.isArm) numactl
-> +    ++ optional stdenv.isDarwin libiconv;
+Pushed.  I am also trying out a local build with
 
-That also worked, just did the minimal stuff to get it working.
+```
+     darwin.apple_sdk.frameworks.SystemConfiguration
+     darwin.apple_sdk.frameworks.JavaScriptCore
+```
+
+in the `buildInputs` this seems to build `libproxy` ok (including the pacrunner-webkit module).  I am checking to see if `webkitgtk` fails with duplicate symbols or something.
