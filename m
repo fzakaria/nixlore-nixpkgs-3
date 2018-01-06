@@ -1,36 +1,24 @@
-From: "Magnap" <Magnap@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MACVLAN test fails since 0e7358002679ad7f35d2bd99977b9f0e403d4de2
-Date: Sat, 06 Jan 2018 16:30:22 +0000
-Message-ID: <33527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: fix darwin build
+Date: Sat, 06 Jan 2018 16:32:39 +0000
+Message-ID: <33517.rc160029379@nixpkgs.nixlore.dev>
+In-Reply-To: <33517.rc160023401@nixpkgs.nixlore.dev>
+References: <33517@nixpkgs.nixlore.dev> <33517.rc160023401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33527
-X-GitHub-Login: Magnap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33517#discussion_r160029379
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+> @@ -121,7 +122,8 @@ everything = stdenv.mkDerivation (common // {
+>    buildInputs = common.buildInputs ++ [
+>      xz lzo lz4 bzip2 snappy
+>      libxml2 boost judy libevent cracklib
+> -  ] ++ optionals (stdenv.isLinux && !stdenv.isArm) [ numactl ];
+> +  ] ++ optional (stdenv.isLinux && !stdenv.isArm) numactl
+> +    ++ optional stdenv.isDarwin libiconv;
 
-The `nixos.tests.networking.scripted.macvlan` test fails on Hydra and since it's part of `nixos:trunk-combined:tested `, it's holding back `nixos-unstable`.
-I bisected through the changes in [the earliest build where it started failing](https://hydra.nixos.org/build/67073527) and it appears that [the above-mentioned commit](https://github.com/NixOS/nixpkgs/commit/0e7358002679ad7f35d2bd99977b9f0e403d4de2) is to blame, as it's the first bad commit.
-For completeness, I checked [the commit immediately prior](0ea0e3cf719e2a238ecd5e9918cc30e2b642cce4) and the test succeeds there.
-
-### Steps to reproduce
-
-    git checkout 0e7358002679ad7f35d2bd99977b9f0e403d4de2
-    nix-build -A nixos.tests.networking.scripted.macvlan nixos/release-combined.nix
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.11, NixOS, 18.03pre124015.f59a0f7f1a6 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-stable-17.09.2631.0653b73bf61, nixos-18.03pre124015.f59a0f7f1a6"`
- - channels(magnap): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33527
+It was not sufficient because `mariadb.client` was left broken. I have fixed it in 306eefaa95aa4be433e126aa1c3f9e04ea5b8430 .
