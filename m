@@ -1,67 +1,58 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "jeroendehaas" <jeroendehaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micro: init at 1.3.4
-Date: Sat, 06 Jan 2018 19:54:07 +0000
-Message-ID: <33533.patch.a25d31375397@nixpkgs.nixlore.dev>
-In-Reply-To: <33533@nixpkgs.nixlore.dev>
-References: <33533@nixpkgs.nixlore.dev>
+Subject: libsigc++ pkg-config file forces -std=c++11
+Date: Sat, 06 Jan 2018 19:57:37 +0000
+Message-ID: <33534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33533/commits/a25d313753979eeba8aa08bbdfd3cd0f5dc3ae44
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33534
+X-GitHub-Login: jeroendehaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/micro/default.nix | 28 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/editors/micro/default.nix
+## Issue description
+Currently, the derivation for libsigc++ includes a patch that appends `-std=c++11` to `sigc++-2.0.pc`. As a result a C++ project that uses libsigc++-2.0 may be interpreted according to a different standard than expected.
 
-diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
-new file mode 100644
-index 000000000000..bea1e18e0612
---- /dev/null
-+++ b/pkgs/applications/editors/micro/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage  rec {
-+  name = "micro-${version}";
-+  version = "1.3.4";
-+
-+  goPackagePath = "github.com/zyedidia/micro";
-+
-+  src = fetchFromGitHub {
-+    owner = "zyedidia";
-+    repo = "micro";
-+    rev = "v${version}";
-+    sha256 = "1giyp2xk2rb6vdyfnj5wa7qb9fwbcmmwm16wdlnmq7xnp7qamdkw";
-+    fetchSubmodules = true;
-+  };
-+
-+  subPackages = [ "cmd/micro" ];
-+
-+  buildFlagsArray = [ "-ldflags=" "-X main.Version=${version}" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://micro-editor.github.io;
-+    description = "Modern and intuitive terminal-based text editor";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dtzWill ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2a6958fca47..a38c2e76f4f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16252,6 +16252,8 @@ with pkgs;
- 
-   mythtv = callPackage ../applications/video/mythtv { };
- 
-+  micro = callPackage ../applications/editors/micro { };
-+
-   nano = callPackage ../applications/editors/nano { };
- 
-   nanoblogger = callPackage ../applications/misc/nanoblogger { };
+For instance, [GCC 6.1 and higher by default interprets C++ code according to the C++14 standard](https://gcc.gnu.org/projects/cxx-status.html) and using libsigc++ via pkg-config effectively downgrades this to C++11.
+
+The patch responsible seems to originate from the Debian project [where it was introduced in 2015 when GCC 5 was their default compiler and removed in 2016 when they switched to GCC 6](https://anonscm.debian.org/cgit/collab-maint/libsigc++-2.0.git/log/debian/patches).
+
+As a side note, I feel pkg-config files are not the place to force a certain c++ standard.
+
+### Steps to reproduce
+1. Create a c++ file that conforms to C++14 and higher (but not lower)
+```cpp
+decltype(auto) cxx14() {
+    return 0;
+}
+int main() {
+    return cxx14();
+}
+```
+2. Create a nix expression, e.g. `default.nix` that lists gcc, pkgconfig and libsigcxx as buildInputs
+```nix
+with import <nixpkgs> {} ;
+stdenv.mkDerivation rec {
+    src = ./.;
+    name = "repr";
+    buildInputs = [ gcc pkgconfig libsigcxx];
+}
+```3. Enter `nix-shell`
+3. Run the following command
+```bash
+gcc `pkg-config --cflags --libs sigc++-2.0` file.cpp
+```
+## Technical details
+```
+% nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.12, NixOS, 17.09.2631.0653b73bf61 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.2631.0653b73bf61"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33534
