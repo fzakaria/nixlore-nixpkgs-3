@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bc: fix for cross
-Date: Sat, 06 Jan 2018 17:10:54 +0000
-Message-ID: <33478.c355760816@nixpkgs.nixlore.dev>
-In-Reply-To: <33478@nixpkgs.nixlore.dev>
-References: <33478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/availableKernelModules: add logitech hid
+Date: Sat, 06 Jan 2018 17:15:03 +0000
+Message-ID: <33529.merged.1515258903@nixpkgs.nixlore.dev>
+In-Reply-To: <33529@nixpkgs.nixlore.dev>
+References: <33529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#issuecomment-355760816
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33529
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please base this on staging :)
+Merged into master as d7d3f359ae65dbd12459c69e2a40196d005ea9c3.
