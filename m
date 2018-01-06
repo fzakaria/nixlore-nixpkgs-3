@@ -1,22 +1,15 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DNSCrypt project is closed.
-Date: Sat, 06 Jan 2018 20:51:40 +0000
-Message-ID: <33540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldc: 1.5.0 -> 1.7.0
+Date: Sat, 06 Jan 2018 20:57:15 +0000
+Message-ID: <33532.c355776063@nixpkgs.nixlore.dev>
+In-Reply-To: <33532@nixpkgs.nixlore.dev>
+References: <33532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33540
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33532#issuecomment-355776063
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://twitter.com/jedisct1/status/928942292202860544
-> dnscrypt-proxy is also looking for a new maintainer (along with the website), as I dont use it any more. I will archive it next week.
-
-https://github.com/NixOS/nixpkgs/blob/0653b73bf61f3a23d28c38ab7e9c69a318d433de/pkgs/tools/networking/dnscrypt-proxy/default.nix#L10
-
-Will not working anymore.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33540
+@GrahamcOfBorg build ldc
