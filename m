@@ -1,37 +1,33 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] PHP Updates
-Date: Sat, 06 Jan 2018 09:49:50 +0000
-Message-ID: <33515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] php56: 5.6.32 -> 5.6.33
+Date: Sat, 06 Jan 2018 09:49:51 +0000
+Message-ID: <33515.patch.eaf661e15fdf@nixpkgs.nixlore.dev>
+In-Reply-To: <33515@nixpkgs.nixlore.dev>
+References: <33515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33515/commits/eaf661e15fdf826a7362ba7ca121c61871d3e67a
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-PHP Released a bunch of patch releases with various security and bug fixes.
-
-https://secure.php.net/ChangeLog-7.php#7.2.1
-https://secure.php.net/ChangeLog-7.php#7.1.13
-https://secure.php.net/ChangeLog-7.php#7.0.27
-https://secure.php.net/ChangeLog-5.php#5.6.33
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33515
-base-commit: 5e85657ba5763b496388b9820519ec99a238f613
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 40c01b15e5a0..76db873edc0c 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -338,8 +338,8 @@ let
+ 
+ in {
+   php56 = generic {
+-    version = "5.6.32";
+-    sha256 = "0lfbmdkvijkm6xc4p9sykv66y8xwhws0vsmka8v5cax4bxx4xr1y";
++    version = "5.6.33";
++    sha256 = "1k1ip1slk89hkp57qiqp8k2m5yrg9lx5rja542g87k8xfslrdxh7";
+   };
+ 
+   php70 = generic {
