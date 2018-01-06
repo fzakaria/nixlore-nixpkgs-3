@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jackaudio: 1.9.11-RC1 -> 1.9.12
-Date: Sat, 06 Jan 2018 01:56:41 +0000
-Message-ID: <33493.r87063350@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2018 01:57:51 +0000
+Message-ID: <33493.r87063410@nixpkgs.nixlore.dev>
 In-Reply-To: <33493@nixpkgs.nixlore.dev>
 References: <33493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493#pullrequestreview-87063350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33493#pullrequestreview-87063410
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: aarch64-linux
 
 ```
-Package ‘ffado-2.3.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/ffado/default.nix:91 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12/bin/jack_connect
+shrinking /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12/bin/jack_server_control
+shrinking /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12/bin/jackdbus
+gzipping man pages under /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12/share/man/
+strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12/lib  /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12/bin
+patching script interpreter paths in /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12
+/nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12/bin/.jack_control-wrapped: interpreter directive changed from "/usr/bin/env python" to "/nix/store/m7b50lpkgb5jgdxrzgqay9z5jc61mgvb-python-2.7.14/bin/python"
+checking for references to /build in /nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12...
+/nix/store/jpw1x49zsf7q4hc29fpsl2cgkp3bk0zg-jack2-1.9.12
 ```
