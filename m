@@ -1,28 +1,24 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: 10.2.11 -> 10.2.12
-Date: Sat, 06 Jan 2018 17:15:14 +0000
-Message-ID: <33513.r87080068@nixpkgs.nixlore.dev>
-In-Reply-To: <33513@nixpkgs.nixlore.dev>
-References: <33513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_hardened_copperhead: 4.14.11a -> 4.14.12a
+Date: Sat, 06 Jan 2018 17:15:18 +0000
+Message-ID: <33485.r87080069@nixpkgs.nixlore.dev>
+In-Reply-To: <33485@nixpkgs.nixlore.dev>
+References: <33485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33513#pullrequestreview-87080068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33485#pullrequestreview-87080069
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+Failure for system: x86_64-darwin
 
 ```
-[ 77%] Built target myisammrg_embedded
-[ 77%] Building CXX object storage/oqgraph/CMakeFiles/oqgraph.dir/graphcore-graph.cc.o
-[ 77%] Building CXX object storage/oqgraph/CMakeFiles/oqgraph.dir/oqgraph_shim.cc.o
-[ 77%] Building CXX object storage/oqgraph/CMakeFiles/oqgraph.dir/oqgraph_thunk.cc.o
-[ 77%] Building CXX object storage/oqgraph/CMakeFiles/oqgraph.dir/oqgraph_judy.cc.o
-Scanning dependencies of target perfschema_embedded
-[ 77%] Building CXX object storage/perfschema/CMakeFiles/perfschema_embedded.dir/cursor_by_account.cc.o
-[ 77%] Building CXX object storage/perfschema/CMakeFiles/perfschema_embedded.dir/cursor_by_host.cc.o
-building of ‘/nix/store/n0xcbxxr1vmvjxj5l498kagp74nrfqdh-mariadb-10.2.12.drv’ timed out after 1800 seconds
-error: build of ‘/nix/store/n0xcbxxr1vmvjxj5l498kagp74nrfqdh-mariadb-10.2.12.drv’ failed
+error: while evaluating the attribute ‘linux_hardened_copperhead’ at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/top-level/all-packages.nix:12707:3:
+while evaluating ‘callPackageWith’ at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:113:35, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/top-level/all-packages.nix:12707:31:
+while evaluating ‘makeOverridable’ at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:72:24, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:117:8:
+while evaluating anonymous function at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix:1:1, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:74:12:
+while evaluating anonymous function at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix:18:1:
+assertion failed at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/generic.nix:32:1
 ```
