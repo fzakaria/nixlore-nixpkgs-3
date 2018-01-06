@@ -1,30 +1,17 @@
-From: "Alex Brandt" <alunduil@alunduil.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add alunduil as maintainer of network-arbitrary
-Date: Sat, 06 Jan 2018 04:44:23 +0000
-Message-ID: <33508.patch.b7d216e51c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <33508@nixpkgs.nixlore.dev>
-References: <33508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib-networking: Fix glib-networking for macOS
+Date: Sat, 06 Jan 2018 04:45:27 +0000
+Message-ID: <33459.c355722964@nixpkgs.nixlore.dev>
+In-Reply-To: <33459@nixpkgs.nixlore.dev>
+References: <33459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33508/commits/b7d216e51c1b43aa89697f8d37585fe177ad49dd
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33459#issuecomment-355722964
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
- 1 file changed, 1 insertion(+)
+> This is better, though ideally we would also build libproxy on Darwin.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 71b1d9b93b4f..56e79f86d7fb 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2759,6 +2759,7 @@ package-maintainers:
-     - lambdabot
-   alunduil:
-     - collection-json
-+    - network-arbitrary
-     - network-uri-json
-     - siren-json
- 
+I got libproxy to build too using those macports patches and have updated this PR and the webkitgtk one (#33307).
