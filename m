@@ -1,31 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: fix cross compile eval
-Date: Sat, 06 Jan 2018 00:36:34 +0000
-Message-ID: <33498.patch.22e0a3c1b816@nixpkgs.nixlore.dev>
-In-Reply-To: <33498@nixpkgs.nixlore.dev>
-References: <33498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-small: remove dead attribute aterm25, removed early 2016
+Date: Sat, 06 Jan 2018 00:43:00 +0000
+Message-ID: <33499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33498/commits/22e0a3c1b8163dc499791ec669b2f9f3d8d97110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33499
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+(Removed in 393977d800b5a1be040e111fd6da3d52b007ee0d)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index e8eab4827e62..906a15c419d6 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -175,7 +175,7 @@ stdenv.mkDerivation rec {
-     configureFlags = configureFlags ++ [
-       "--cross-prefix=${stdenv.cc.targetPrefix}"
-       "--enable-cross-compile"
--      "--target_os=${hostPlatform.parsed.kernel}"
-+      "--target_os=${hostPlatform.parsed.kernel.name}"
-       "--arch=${hostPlatform.arch}"
-     ];
-   };
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33499
+base-commit: 1fafe29a6a881c56164f13c07e93fcf1f4a2779d
