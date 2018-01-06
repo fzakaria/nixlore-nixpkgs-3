@@ -1,58 +1,36 @@
-From: "jeroendehaas" <jeroendehaas@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsigc++ pkg-config file forces -std=c++11
-Date: Sat, 06 Jan 2018 19:57:37 +0000
-Message-ID: <33534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arduino: 1.8.2 -> 1.8.5
+Date: Sat, 06 Jan 2018 20:10:41 +0000
+Message-ID: <33535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33534
-X-GitHub-Login: jeroendehaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33535
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Currently, the derivation for libsigc++ includes a patch that appends `-std=c++11` to `sigc++-2.0.pc`. As a result a C++ project that uses libsigc++-2.0 may be interpreted according to a different standard than expected.
+###### Motivation for this change
+Update to latest version.
 
-For instance, [GCC 6.1 and higher by default interprets C++ code according to the C++14 standard](https://gcc.gnu.org/projects/cxx-status.html) and using libsigc++ via pkg-config effectively downgrades this to C++11.
+###### Things done
 
-The patch responsible seems to originate from the Debian project [where it was introduced in 2015 when GCC 5 was their default compiler and removed in 2016 when they switched to GCC 6](https://anonscm.debian.org/cgit/collab-maint/libsigc++-2.0.git/log/debian/patches).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As a side note, I feel pkg-config files are not the place to force a certain c++ standard.
+###### Notes
+`teensyduino` fails to build but that is due to #33147 which is about `openjdk` versions. I was able to build an updated `teensyduino` using this patch and `openjdk` version `8u144`.
 
-### Steps to reproduce
-1. Create a c++ file that conforms to C++14 and higher (but not lower)
-```cpp
-decltype(auto) cxx14() {
-    return 0;
-}
-int main() {
-    return cxx14();
-}
-```
-2. Create a nix expression, e.g. `default.nix` that lists gcc, pkgconfig and libsigcxx as buildInputs
-```nix
-with import <nixpkgs> {} ;
-stdenv.mkDerivation rec {
-    src = ./.;
-    name = "repr";
-    buildInputs = [ gcc pkgconfig libsigcxx];
-}
-```3. Enter `nix-shell`
-3. Run the following command
-```bash
-gcc `pkg-config --cflags --libs sigc++-2.0` file.cpp
-```
-## Technical details
-```
-% nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.12, NixOS, 17.09.2631.0653b73bf61 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2631.0653b73bf61"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+CC @antono @auntie @robberer @bjornfor
+---
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33534
+GitHub: https://github.com/NixOS/nixpkgs/pull/33535
+base-commit: 45f6d97e6e486602cb26a09d13c63619aafbd1b7
