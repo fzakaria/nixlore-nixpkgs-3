@@ -1,15 +1,15 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teensyduino: "processing/app/Base.class" wrong size, unsupported Arduino version. Does not match Arduino 1.8.2
-Date: Sat, 06 Jan 2018 20:17:03 +0000
-Message-ID: <33147.c355773030@nixpkgs.nixlore.dev>
-In-Reply-To: <33147@nixpkgs.nixlore.dev>
-References: <33147@nixpkgs.nixlore.dev>
+Subject: Re: GHC on ARM platforms
+Date: Sat, 06 Jan 2018 20:19:22 +0000
+Message-ID: <33353.c355773198@nixpkgs.nixlore.dev>
+In-Reply-To: <33353@nixpkgs.nixlore.dev>
+References: <33353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33147#issuecomment-355773030
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33353#issuecomment-355773198
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just submitted #33535 to update `arduino` to 1.8.5 and `teensyduino` to 1.4.0. `teensyduino` still fails to build with `8u152`, and works with `8u144`.
+Yes, I am using @Dezgeg's binary cache for `armv7l-linux`. However, it is not used by the nixos.org Hydra, which is what I meant here by "Hydra."
