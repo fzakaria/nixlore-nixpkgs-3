@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: enable brotli support by default
-Date: Sat, 06 Jan 2018 17:28:45 +0000
-Message-ID: <33481.r87080312@nixpkgs.nixlore.dev>
-In-Reply-To: <33481@nixpkgs.nixlore.dev>
-References: <33481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_hardened_copperhead: 4.14.11a -> 4.14.12a
+Date: Sat, 06 Jan 2018 17:33:28 +0000
+Message-ID: <33485.r87080397@nixpkgs.nixlore.dev>
+In-Reply-To: <33485@nixpkgs.nixlore.dev>
+References: <33485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33481#pullrequestreview-87080312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33485#pullrequestreview-87080397
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Failure for system: x86_64-linux
 
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/88m6lvyrxqwmbjf5x3icgk2fzn0jm1m2-apache-httpd-2.4.29-man
-gzipping man pages under /nix/store/88m6lvyrxqwmbjf5x3icgk2fzn0jm1m2-apache-httpd-2.4.29-man/share/man/
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/88m6lvyrxqwmbjf5x3icgk2fzn0jm1m2-apache-httpd-2.4.29-man
-checking for references to /build in /nix/store/88m6lvyrxqwmbjf5x3icgk2fzn0jm1m2-apache-httpd-2.4.29-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/7g54dv4rwwh87va92zgr03q6v59p5mdm-apache-httpd-2.4.29-doc
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/7g54dv4rwwh87va92zgr03q6v59p5mdm-apache-httpd-2.4.29-doc
-checking for references to /build in /nix/store/7g54dv4rwwh87va92zgr03q6v59p5mdm-apache-httpd-2.4.29-doc...
-/nix/store/syf96c6y5gqa618i3l12g1527i5laiy4-apache-httpd-2.4.29
+  CC [M]  drivers/net/wireless/realtek/rtlwifi/rc.o
+  CC [M]  drivers/scsi/libfc/fc_lport.o
+  CC [M]  drivers/net/wireless/realtek/rtlwifi/regd.o
+  CC [M]  drivers/scsi/libfc/fc_rport.o
+  CC [M]  drivers/net/wireless/realtek/rtlwifi/stats.o
+  CC [M]  drivers/net/wireless/realtek/rtlwifi/pci.o
+  CC [M]  drivers/scsi/libfc/fc_fcp.o
+  CC [M]  drivers/net/wireless/realtek/rtlwifi/usb.o
+building of ‘/nix/store/av3ah3knpbibiwpq7ry6m7wgrvsix46f-linux-4.14.12-a.drv’ timed out after 1800 seconds
+error: build of ‘/nix/store/av3ah3knpbibiwpq7ry6m7wgrvsix46f-linux-4.14.12-a.drv’ failed
 ```
