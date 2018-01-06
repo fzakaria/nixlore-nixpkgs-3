@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: enable writeback throttling to avoid IO queues filling up
-Date: Sat, 06 Jan 2018 04:52:15 +0000
-Message-ID: <33505.r87067463@nixpkgs.nixlore.dev>
-In-Reply-To: <33505@nixpkgs.nixlore.dev>
-References: <33505@nixpkgs.nixlore.dev>
+Subject: Re: universal-ctags can't create tempfile
+Date: Sat, 06 Jan 2018 05:05:54 +0000
+Message-ID: <33124.c355723736@nixpkgs.nixlore.dev>
+In-Reply-To: <33124@nixpkgs.nixlore.dev>
+References: <33124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33505#pullrequestreview-87067463
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33124#issuecomment-355723736
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+closed since PR merged & problem solved
