@@ -1,36 +1,31 @@
-From: "Shaun Sharples" <shaun.sharples@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi: 5.6.22 -> 5.6.29
-Date: Sat, 06 Jan 2018 10:05:52 +0000
-Message-ID: <33516.patch.9202bef08598@nixpkgs.nixlore.dev>
-In-Reply-To: <33516@nixpkgs.nixlore.dev>
-References: <33516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: fix darwin build
+Date: Sat, 06 Jan 2018 10:19:22 +0000
+Message-ID: <33517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33516/commits/9202bef08598c811e3f0ca56bd076c8bd2856559
-X-GitHub-Login: bflyblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33517
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/unifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index 71bc0de6d910..d4a0145e9b99 100644
---- a/pkgs/servers/unifi/default.nix
-+++ b/pkgs/servers/unifi/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifi-controller-${version}";
--  version = "5.6.22";
-+  version = "5.6.29";
- 
-   src = fetchurl {
-     url = "https://dl.ubnt.com/unifi/${version}/unifi_sysvinit_all.deb";
--    sha256 = "1ffphdi4df3jhlcl68amb90f5pj7cwyrql4qwbswynh9d623880l";
-+    sha256 = "05na94mrd1dy95vnwd1ycqx4i38wf0lg67sjg263ilq5l1prdmz8";
-   };
- 
-   buildInputs = [ dpkg ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33517
+base-commit: 5e85657ba5763b496388b9820519ec99a238f613
