@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wireshark: explicitly disable the Qt build when building Gtk
-Date: Sat, 06 Jan 2018 05:15:10 +0000
-Message-ID: <33477.rc160018040@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2018 05:18:14 +0000
+Message-ID: <33477.rc160018080@nixpkgs.nixlore.dev>
 In-Reply-To: <33477.rc160017994@nixpkgs.nixlore.dev>
 References: <33477@nixpkgs.nixlore.dev> <33477.rc160017994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477#discussion_r160018040
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33477#discussion_r160018080
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  cmakeFlags = (if withGtk then ["-DBUILD_wireshark_gtk=TRUE"] else ["-DBUILD_wireshark_gtk=OFF"]) ++
 > +               (if withQt then ["-DBUILD_wireshark=TRUE"] else ["-DBUILD_wireshark=OFF"]);
 
-Including the use of `ON`/`OFF` instead of `TRUE`/`OFF`.
+With only two options inline is also fine, but it can be simplified to `cmakeFlags = [ "-DBUILD_wireshark_gtk=${if withGTK then "ON" else "OFF"}" … ]`.
