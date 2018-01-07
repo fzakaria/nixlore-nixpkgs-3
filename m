@@ -1,63 +1,69 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.asn1-combinators: 0.1.3 -> 0.2.0
-Date: Sun, 07 Jan 2018 11:48:35 +0000
-Message-ID: <33566.patch.c5f66bba11ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ocamlPackages.x509: 0.5.3 -> 0.6.0
+Date: Sun, 07 Jan 2018 11:48:36 +0000
+Message-ID: <33566.patch.b190eabd6ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <33566@nixpkgs.nixlore.dev>
 References: <33566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33566/commits/c5f66bba11ffc9ef6732fb604fb58117b21a010c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33566/commits/b190eabd6ff0360084a39ac31f8d78baae10e8aa
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../asn1-combinators/default.nix              | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ .../ocaml-modules/x509/default.nix            | 35 +++++++++----------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
-index 65a310c9cf04..78102b9c673b 100644
---- a/pkgs/development/ocaml-modules/asn1-combinators/default.nix
-+++ b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
-@@ -1,8 +1,22 @@
--{ stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib, cstruct, zarith, ounit, result, topkg }:
-+{ stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib
-+, cstruct, zarith, ounit, result, topkg, ptime
-+}:
-+
-+let param =
-+  if stdenv.lib.versionAtLeast ocaml.version "4.02" then {
-+    version = "0.2.0";
-+    sha256 = "0yfq4hnyzx6hy05m60007cfpq88wxwa8wqzib19lnk2qrgy772mx";
-+    propagatedBuildInputs = [ ptime ];
-+  } else {
-+    version = "0.1.3";
-+    sha256 = "0hpn049i46sdnv2i6m7r6m6ch0jz8argybh71wykbvcqdby08zxj";
-+  propagatedBuildInputs = [ ];
-+  };
-+in
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+index 316035b40543..a75b6e5d332c 100644
+--- a/pkgs/development/ocaml-modules/x509/default.nix
++++ b/pkgs/development/ocaml-modules/x509/default.nix
+@@ -1,29 +1,28 @@
+-{ stdenv, buildOcaml, fetchFromGitHub, ocaml, findlib, asn1-combinators, nocrypto
+-, ounit, ocaml_oasis, ppx_sexp_conv, cstruct-unix
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg
++, asn1-combinators, astring, nocrypto, ppx_sexp_conv
++, ounit, cstruct-unix
+ }:
  
- buildOcaml rec {
-   name = "asn1-combinators";
--  version = "0.1.3";
-+  inherit (param) version;
+-buildOcaml rec {
+-  name = "x509";
+-  version = "0.5.3";
++stdenv.mkDerivation rec {
++  name = "ocaml${ocaml.version}-x509-${version}";
++  version = "0.6.0";
  
-   minimumSupportedOcamlVersion = "4.01";
- 
-@@ -10,13 +24,11 @@ buildOcaml rec {
-     owner  = "mirleft";
-     repo   = "ocaml-asn1-combinators";
-     rev    = "v${version}";
--    sha256 = "0hpn049i46sdnv2i6m7r6m6ch0jz8argybh71wykbvcqdby08zxj";
-+    inherit (param) sha256;
+-  mininimumSupportedOcamlVersion = "4.02";
+-
+-  src = fetchFromGitHub {
+-    owner  = "mirleft";
+-    repo   = "ocaml-x509";
+-    rev    = "${version}";
+-    sha256 = "07cc3z6h87460z3f4vz8nlczw5jkc4vjhix413z9x6nral876rn7";
++  src = fetchurl {
++    url = "https://github.com/mirleft/ocaml-x509/releases/download/${version}/x509-${version}.tbz";
++    sha256 = "0pmi3s4179bpy4076fmrhwv500wp9x1nrglsj9kk0xc8s8vadc7x";
    };
  
-   buildInputs = [ ocaml findlib ounit topkg ];
--  propagatedBuildInputs = [ result cstruct zarith ];
--
+-  buildInputs = [ ocaml ocaml_oasis findlib ounit ppx_sexp_conv cstruct-unix ];
+-  propagatedBuildInputs = [ asn1-combinators nocrypto ];
++  unpackCmd = "tar -xjf $curSrc";
++
++  buildInputs = [ ocaml findlib ocamlbuild topkg ppx_sexp_conv ounit cstruct-unix ];
++  propagatedBuildInputs = [ asn1-combinators astring nocrypto ];
+ 
+-  configureFlags = "--enable-tests";
+-  configurePhase = "./configure --prefix $out $configureFlags";
++  buildPhase = "${topkg.run} build --tests true";
+ 
+   doCheck = true;
+-  checkTarget = "test";
 -  createFindlibDestdir = true;
-+  propagatedBuildInputs = [ result cstruct zarith ] ++ param.propagatedBuildInputs;
++  checkPhase = "${topkg.run} test";
++
++  inherit (topkg) installPhase;
  
-   buildPhase = "${topkg.run} build --tests true";
- 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/mirleft/ocaml-x509;
