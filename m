@@ -1,46 +1,35 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot boot with LVM + LUKS
-Date: Sun, 07 Jan 2018 11:44:49 +0000
-Message-ID: <33565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] ocamlPackages.asn1-combinators: 0.1.3 -> 0.2.0
+Date: Sun, 07 Jan 2018 11:48:34 +0000
+Message-ID: <33566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33565
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33566
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I have a few disks on my computer and one of them has an LVM partition with one volume group containing one logical volume. This logical volume is LUKS encrypted containing ext4 file system. My other disks/partitions are LUKS (except /boot is not encrypted).
+Support for OCaml 4.06
 
-When I'm booting, I can enter passphrases to all my other LUKS partitions but the one inside LVM doesn't work
+Also update some related packages and adds a minor fix to `jackline` to accommodate for updated `ocaml-tls`.
 
-Here is a photo of the boot failure (note: labels are a bit different than in my below example):
-https://matrix.org/_matrix/media/v1/download/matrix.org/JxNhHxGnRZenwUTWsTSqMovI
+###### Things done
 
-### Steps to reproduce
-
-Maybe I should create steps for some virtual machine? Not sure how to do it. I'll provide rough sketch what I did:
-
-- Create LVM partition in `fdisk`. Let's assume the created partition is `/dev/sda1`.
-- Create physical volume: `pvcreate /dev/sda1`
-- Create volume group: `vgcreate vg-nixos /dev/sda1`
-- Create logical volume: `lvcreate -L 100%FREE -n lv-nixos vg-nixos`
-- Create LUKS: `cryptsetup -y -v luksFormat /dev/vg-nixos/lv-nixos`
-- Open LUKS: `cryptsetup open /dev/vg-nixos/lv-nixos luks-nixos`
-- Create file system: `mkfs.ext4 -L nixos /dev/mapper/luks-nixos`
-
-Then I mounted all file systems to correct locations, ran automatic hardware configuration and installed NixOS. When booting to my system, I got the error: `/dev/vg-nixos/lv-nixos doesn't exist or access denied`. It just times out.
-
-Any ideas what is wrong?
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-I'm not currently able to boot to my system. I can provide this information somehow if necessary.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33565
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33566
+base-commit: 29e129af6fb3277b5e4627d1a76f461fdcbbbf54
