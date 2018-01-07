@@ -1,68 +1,57 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] python: jupyter_client: 5.2.0 -> 5.2.1
-Date: Sun, 07 Jan 2018 08:16:27 +0000
-Message-ID: <33557.patch.881d6a9e646e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] python: Pillow: 4.3.0 -> 5.0.0
+Date: Sun, 07 Jan 2018 08:16:28 +0000
+Message-ID: <33557.patch.56b429c25242@nixpkgs.nixlore.dev>
 In-Reply-To: <33557@nixpkgs.nixlore.dev>
 References: <33557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/881d6a9e646e41adc1d7a8a72b39afa53bdaeb3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/56b429c252429c42c20fb6c01cf05679f01aed86
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter_client/default.nix       |  8 ++------
- .../jupyter_client/wheel_workaround.patch           | 13 -------------
- 2 files changed, 2 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/development/python-modules/jupyter_client/wheel_workaround.patch
+ .../python-modules/pillow/default.nix           | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
-index e88b7f937a55..42d7752eda3b 100644
---- a/pkgs/development/python-modules/jupyter_client/default.nix
-+++ b/pkgs/development/python-modules/jupyter_client/default.nix
-@@ -15,11 +15,11 @@
- 
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 4be9c911f71a..034748255277 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -1,14 +1,17 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPyPy,
+-  nose, olefile,
+-  freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11}:
++{ stdenv, buildPythonPackage, fetchPypi, isPyPy
++, olefile
++, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
++, pytestrunner
++, pytest
++}:
  buildPythonPackage rec {
-   pname = "jupyter_client";
--  version = "5.2.0";
-+  version = "5.2.1";
+   pname = "Pillow";
+-  version = "4.3.0";
++  version = "5.0.0";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ca30cf1786047925ebacd6f6faa3a993efaa004b584f7d83bc8b807f7cd3f6bb";
-+    sha256 = "462790d46b244f0a631ea5e3cd5cdbad6874d5d24cc0ff512deb7c16cdf8653d";
+-    sha256 = "a97c715d44efd5b4aa8d739b8fad88b93ed79f1b33fc2822d5802043f3b1b527";
++    sha256 = "12f29d6c23424f704c66b5b68c02fe0b571504459605cfe36ab8158359b0e1bb";
    };
  
-   checkInputs = [ ipykernel ipython mock pytest ];
-@@ -29,10 +29,6 @@ buildPythonPackage rec {
-     py.test
-   '';
+   doCheck = !stdenv.isDarwin && !isPyPy;
+@@ -21,8 +24,10 @@ buildPythonPackage rec {
  
--  patches = [
--    ./wheel_workaround.patch
--  ];
--
-   # Circular dependency with ipykernel
-   doCheck = false;
+   propagatedBuildInputs = [ olefile ];
  
-diff --git a/pkgs/development/python-modules/jupyter_client/wheel_workaround.patch b/pkgs/development/python-modules/jupyter_client/wheel_workaround.patch
-deleted file mode 100644
-index 926fcb26448b..000000000000
---- a/pkgs/development/python-modules/jupyter_client/wheel_workaround.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/setup.py b/setup.py
--index 95d4774..ee72cbc 100644
----- a/setup.py
--+++ b/setup.py
--@@ -86,7 +86,7 @@ setup_args = dict(
--     extras_require   = {
--         'test': ['ipykernel', 'ipython', 'mock'],
--         'test:python_version == "3.3"': ['pytest<3.3.0'],
---        'test:python_version >= "3.4" or python_version == "2.7"': ['pytest'],
--+        'test:(python_version >= "3.4" or python_version == "2.7")': ['pytest'],
--     },
--     cmdclass         = {
--         'bdist_egg': bdist_egg if 'bdist_egg' in sys.argv else bdist_egg_disabled,
++  checkInputs = [ pytest pytestrunner ];
++
+   buildInputs = [
+-    freetype libjpeg zlib libtiff libwebp tcl nose lcms2 ]
++    freetype libjpeg zlib libtiff libwebp tcl lcms2 ]
+     ++ stdenv.lib.optionals (isPyPy) [ tk libX11 ];
+ 
+   # NOTE: we use LCMS_ROOT as WEBP root since there is not other setting for webp.
