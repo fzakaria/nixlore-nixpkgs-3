@@ -1,21 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Debian ucode update for CVE-2017-5715 (Spectre)
-Date: Sun, 07 Jan 2018 13:49:15 +0000
-Message-ID: <33563.r87099847@nixpkgs.nixlore.dev>
-In-Reply-To: <33563@nixpkgs.nixlore.dev>
-References: <33563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "gnome3.nautilus-sendto: fix build"
+Date: Sun, 07 Jan 2018 14:22:36 +0000
+Message-ID: <33572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563#pullrequestreview-87099847
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33572
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This reverts commit d3ad52a58eb3e4513f962eb059918579d6813a39.
 
-Thanks! I've also refactored the microcode modules so that microcode updates can also applied at runstime instead of reboots with our only method via initrd. Integrating the patched files from Red Hat proved more difficult than anticipated so this approach makes more sense.
+###### Motivation for this change
 
-I'll merge after integrating with my changes and a few tests.
+In order to see if https://github.com/NixOS/nixpkgs/pull/33524 is
+sufficient
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33572
+base-commit: 49a45fb51fda58c605d99e2aa5aed071c3cb8086
