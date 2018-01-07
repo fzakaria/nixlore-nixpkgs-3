@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: omit '-drive ...' entirely instead of using /dev/null
-Date: Sun, 07 Jan 2018 15:50:45 +0000
-Message-ID: <33385.merged.1515340245@nixpkgs.nixlore.dev>
-In-Reply-To: <33385@nixpkgs.nixlore.dev>
-References: <33385@nixpkgs.nixlore.dev>
+Subject: Re: arbtt doesn't build on unstable
+Date: Sun, 07 Jan 2018 16:00:26 +0000
+Message-ID: <33363.c355832483@nixpkgs.nixlore.dev>
+In-Reply-To: <33363@nixpkgs.nixlore.dev>
+References: <33363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33385
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33363#issuecomment-355832483
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21f7b2b3f25ed87b038538ac88cfb84bbaf8c58a.
+@iblech I would add an override for now because there a few steps before the fix will appear in nixos-unstable -- 1. PR merged, 2.the regular update with hackage2nix, 3. channel update.
