@@ -1,27 +1,31 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: syncthing old & insecure relases
-Date: Sun, 07 Jan 2018 12:28:29 +0000
-Message-ID: <33568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miller: 5.2.2 -> 5.3.0
+Date: Sun, 07 Jan 2018 13:09:29 +0000
+Message-ID: <33569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33568
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33569
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Currently we provide packages for the syncthing versions 0.14, 0.12 and 0.13.
+###### Motivation for this change
 
-The versions 0.12 and 0.13 are known to be an security issue (CVE-2017-1000420) but not marked as such. 
+###### Things done
 
-Is there still a need for them or can we 
-a) mark them as insecure, or
-b) remove them?
-
-In any way I would at least vote for having them marked as insecure.
-
-CC current syncthing maintainers: @pshendry @joko @peterhoeg
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33568
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33569
+base-commit: fb2e3e9d5ef5068b1c90e4d24f81fe1701f27ef9
