@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radiotray-ng: 0.1.7 -> 0.2.0
-Date: Sun, 07 Jan 2018 01:40:22 +0000
-Message-ID: <33545.merged.1515289222@nixpkgs.nixlore.dev>
-In-Reply-To: <33545@nixpkgs.nixlore.dev>
-References: <33545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: Don't use envHooks anymore
+Date: Sun, 07 Jan 2018 01:53:54 +0000
+Message-ID: <33524.merged.1515290034@nixpkgs.nixlore.dev>
+In-Reply-To: <33524@nixpkgs.nixlore.dev>
+References: <33524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33545
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33524
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c81e29c35365f17f165af4783a7af77ee50d46.
+Merged into staging as 175d8903964d5ba3f51481a55a52386662d1af36.
