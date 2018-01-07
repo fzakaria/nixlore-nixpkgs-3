@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bc: fix for cross
-Date: Sun, 07 Jan 2018 17:40:57 +0000
-Message-ID: <33478.r87105371@nixpkgs.nixlore.dev>
-In-Reply-To: <33478@nixpkgs.nixlore.dev>
-References: <33478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
+Date: Sun, 07 Jan 2018 17:43:16 +0000
+Message-ID: <33057.c355839138@nixpkgs.nixlore.dev>
+In-Reply-To: <33057@nixpkgs.nixlore.dev>
+References: <33057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#pullrequestreview-87105371
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#issuecomment-355839138
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm ideally we submit this patch somehow, and then pull it from bug tracker or whatever with `fetchpatch`.
+I'm sorry for my lack of time/energy.  In the current PR states, I fail to see a difference in behavior from #22277, except for the addition of `meta.name` (a small change).  Am I missing something?  If not, the other PR seems much simpler (we could pick `meta.name`).  _I also have some WIP on performance, but that would apply to either PR, perhaps with some modifications._
