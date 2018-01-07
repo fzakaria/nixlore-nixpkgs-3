@@ -1,32 +1,47 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libbladeRF: 1.4.0 -> 1.9.0
-Date: Sun, 07 Jan 2018 03:58:32 +0000
-Message-ID: <33551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libbladeRF: 1.4.0 -> 1.9.0
+Date: Sun, 07 Jan 2018 03:58:33 +0000
+Message-ID: <33551.patch.e41dc5629520@nixpkgs.nixlore.dev>
+In-Reply-To: <33551@nixpkgs.nixlore.dev>
+References: <33551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33551/commits/e41dc5629520cb214bc25406295c8b4b799eb4c1
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update libbladeRF from its 2015 release (1.4.0) which fails to build on master.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libbladeRF/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33551
-base-commit: 546fa2e118a927b07cc32844a5ceec56f7524cf3
+diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
+index 8948a74ad630..0bb4361301b1 100644
+--- a/pkgs/development/libraries/libbladeRF/default.nix
++++ b/pkgs/development/libraries/libbladeRF/default.nix
+@@ -2,14 +2,14 @@
+ , libusb1, udev }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.4.0";
++  version = "1.9.0";
+   name = "libbladeRF-v${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "Nuand";
+     repo = "bladeRF";
+     rev = "libbladeRF_v${version}";
+-    sha256 = "1y00hqsmqaix4dql8mb75zx87zvn8b483yxv53x9qyjspksbs60c";
++    sha256 = "0frvphp4xxdxwzmi94b0asl7b891sd3fk8iw9kfk8h6f3cdhj8xa";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
+     description = "Supporting library of the BladeRF SDR opensource hardware";
+     license = licenses.lgpl21;
+     maintainers = with maintainers; [ funfunctor ];
+-    platforms = platforms.linux;
++    platforms = with platforms; linux ++ darwin;
+   };
+ }
