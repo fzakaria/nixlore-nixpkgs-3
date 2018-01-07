@@ -1,38 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] python: pwntools: 3.10.0 -> 3.11.0
-Date: Sun, 07 Jan 2018 08:16:30 +0000
-Message-ID: <33557.patch.b6ea6d51c25c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] python: pytest: 3.3.1 -> 3.3.2
+Date: Sun, 07 Jan 2018 08:16:31 +0000
+Message-ID: <33557.patch.13c5dc200a56@nixpkgs.nixlore.dev>
 In-Reply-To: <33557@nixpkgs.nixlore.dev>
 References: <33557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/b6ea6d51c25cd076d1ad611d8b8e5b27ff3f00c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/13c5dc200a56858b01fc39febe358871bfa57928
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pwntools/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index a186c3995488..b98930dfe594 100644
---- a/pkgs/development/python-modules/pwntools/default.nix
-+++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -5,13 +5,13 @@
- , requests, tox, pandoc, unicorn, intervaltree }:
- 
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index d45fe7deb124..91e22baa4ad1 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -2,7 +2,7 @@
+ , setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k
+ }:
  buildPythonPackage rec {
--  version = "3.10.0";
-+  version = "3.11.0";
-   pname = "pwntools";
-   name = pname + "-" + version;
+-  version = "3.3.1";
++  version = "3.3.2";
+   pname = "pytest";
+ 
+   preCheck = ''
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1l8hb30mwxqd1y7r5ihd7kzmjm2mz6m5aiphd3hwzmxkmxbxj8zk";
-+    sha256 = "609b3f0ba47c975f4dbedd3da2af4c5ca1b3a2aa13fb99240531b6a68edb87be";
+-    sha256 = "cf8436dc59d8695346fcd3ab296de46425ecab00d64096cebe79fb51ecb2eb93";
++    sha256 = "53548280ede7818f4dc2ad96608b9f08ae2cc2ca3874f2ceb6f97e3583f25bc4";
    };
  
-   propagatedBuildInputs = [ Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pypandoc pyserial dateutil requests tox pandoc unicorn intervaltree ];
+   checkInputs = [ hypothesis ];
