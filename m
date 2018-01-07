@@ -1,47 +1,67 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raiblocks: init at 9.0 [WIP]
-Date: Sun, 07 Jan 2018 15:58:28 +0000
-Message-ID: <33574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raiblocks: init at 9.0
+Date: Sun, 07 Jan 2018 15:58:29 +0000
+Message-ID: <33574.patch.5e7d4b226872@nixpkgs.nixlore.dev>
+In-Reply-To: <33574@nixpkgs.nixlore.dev>
+References: <33574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33574/commits/5e7d4b2268724b969677127ede6ee5e265e12976
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**NOTE: This is work in progress, not working yet. Hoping to get some help here..**
-
-###### Motivation for this change
-
-Add raiblocks wallet:
-- https://raiblocks.net/
-- https://github.com/clemahieu/raiblocks
-
-Build instructions: https://github.com/clemahieu/raiblocks/wiki/Build-Instructions#build-raiblocks
-
-I get the following error in cofiguration phase:
-```
--- The following REQUIRED packages have not been found:
- * Boost (required version >= 1.57.0)
--- Configuring incomplete, errors occurred!
-```
-Any ideas how to make CMake find Boost? Or maybe I'm doing this totally wrong altogether.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../altcoins/raiblocks/default.nix            | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/altcoins/raiblocks/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33574
-base-commit: a769ffc85c5f824fcb089974948291af655621ae
+diff --git a/pkgs/applications/altcoins/raiblocks/default.nix b/pkgs/applications/altcoins/raiblocks/default.nix
+new file mode 100644
+index 000000000000..5c4f4dbaf2f2
+--- /dev/null
++++ b/pkgs/applications/altcoins/raiblocks/default.nix
+@@ -0,0 +1,28 @@
++{lib, pkgs, stdenv, fetchFromGitHub, cmake, pkgconfig, boost, python, ...}:
++
++stdenv.mkDerivation rec {
++
++  name = "${pname}-${version}";
++  pname = "raiblocks";
++  version = "9.0";
++
++  src = fetchFromGitHub {
++    owner = "clemahieu";
++    repo = pname;
++    rev = "V${version}";
++    sha256 = "1b41hn9hb60m4lwpqrqlk3idc29cdhgx6i8ww3lki1mh78cfpypa";
++    fetchSubmodules = true;
++  };
++
++  RAIBLOCKS_GUI = "ON";
++
++  BOOST_ROOT = "${boost}";
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ boost python ];
++
++  buildPhase = ''
++    make rai_wallet
++  '';
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9bbbbf396c5..fbe838965182 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4526,6 +4526,8 @@ with pkgs;
+ 
+   radvd = callPackage ../tools/networking/radvd { };
+ 
++  raiblocks = callPackage ../applications/altcoins/raiblocks { };
++
+   rainbowstream = pythonPackages.rainbowstream;
+ 
+   rambox = callPackage ../applications/networking/instant-messengers/rambox { };
