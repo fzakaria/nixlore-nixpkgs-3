@@ -1,23 +1,32 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot with LVM + LUKS
-Date: Sun, 07 Jan 2018 13:10:04 +0000
-Message-ID: <33565.c355821839@nixpkgs.nixlore.dev>
-In-Reply-To: <33565@nixpkgs.nixlore.dev>
-References: <33565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiled: 1.0.3 -> 1.1.1
+Date: Sun, 07 Jan 2018 13:19:31 +0000
+Message-ID: <33570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33565#issuecomment-355821839
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33570
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yey, setting `preLVM = false` to that LUKS device fixed the issue!
+http://www.mapeditor.org/2018/01/03/tiled-1-1-0-released.html
+http://www.mapeditor.org/2018/01/06/tiled-1-1-1-released.html
 
-https://github.com/NixOS/nixpkgs/blob/fb2e3e9d5ef5068b1c90e4d24f81fe1701f27ef9/nixos/modules/system/boot/luksroot.nix#L315
+###### Things done
 
-However,
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- Could this be detected automatically when running the hardware configuration?
-- I'm worried about the comment `# FIXME: get rid of this option.`. Indeed, I needed this option so I hope it won't be removed.
-- I don't think the current boot system supports LVMs and LUKSes nested recursively, that is, LVM inside LUKS inside LVM inside LUKS inside LVM etc. Not sure why anyone would make such construction though, but some kind of nesting might be useful in some cases? Maybe not worth supporting but if it was possible to write the init script so that arbitrary nesting is supported, it'd be great.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33570
+base-commit: fb2e3e9d5ef5068b1c90e4d24f81fe1701f27ef9
