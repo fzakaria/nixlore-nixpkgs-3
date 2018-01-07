@@ -1,27 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: add NixOS module
-Date: Sun, 07 Jan 2018 00:58:15 +0000
-Message-ID: <33523.rc160038411@nixpkgs.nixlore.dev>
-In-Reply-To: <33523.rc160031252@nixpkgs.nixlore.dev>
-References: <33523@nixpkgs.nixlore.dev> <33523.rc160031252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver: mention `$user` argument in the NixOS manual and the Impala release notes
+Date: Sun, 07 Jan 2018 01:33:17 +0000
+Message-ID: <33418.c355792123@nixpkgs.nixlore.dev>
+In-Reply-To: <33418@nixpkgs.nixlore.dev>
+References: <33418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33523#discussion_r160038411
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33418#issuecomment-355792123
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      description = "Weechat state directory.";
-> +      type = types.str;
-> +      default = "/var/lib/weechat";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    users = {
-
-Good point. Probably a sensible thing to do then 👍
+Thanks!
