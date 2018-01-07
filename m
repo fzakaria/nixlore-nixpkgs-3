@@ -1,33 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Minor cross fixes, 2
-Date: Sun, 07 Jan 2018 19:12:32 +0000
-Message-ID: <33577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] makeSquashfs: Inputs are nativeBuildInputs
+Date: Sun, 07 Jan 2018 19:12:33 +0000
+Message-ID: <33577.patch.d680678d0a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <33577@nixpkgs.nixlore.dev>
+References: <33577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33577/commits/d680678d0a9d851bf0707fe20260e3eb9ab5c816
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-More evaluation and nativeBuildInputs fixes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/lib/make-squashfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33577
-base-commit: 0c16a11c9aee51fd2f1603d7f7bc2c5a6c8bfaaa
+diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
+index e66c0ae8f661..9d47a3222cc2 100644
+--- a/nixos/lib/make-squashfs.nix
++++ b/nixos/lib/make-squashfs.nix
+@@ -8,7 +8,7 @@
+ stdenv.mkDerivation {
+   name = "squashfs.img";
+ 
+-  buildInputs = [perl squashfsTools];
++  nativeBuildInputs = [perl squashfsTools];
+ 
+   # For obtaining the closure of `storeContents'.
+   exportReferencesGraph =
