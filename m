@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dtools: 2.075.1 -> 2.078.0
-Date: Sun, 07 Jan 2018 21:15:22 +0000
-Message-ID: <33543.r87110364@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2018 21:15:28 +0000
+Message-ID: <33543.r87110366@nixpkgs.nixlore.dev>
 In-Reply-To: <33543@nixpkgs.nixlore.dev>
 References: <33543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33543#pullrequestreview-87110364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33543#pullrequestreview-87110366
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Failure for system: x86_64-darwin
 
 ```
-Package ‘dmdBuild-2.078.0’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/compilers/dmd/default.nix:230 is not supported on ‘aarch64-linux’, refusing to evaluate.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+ 0:00:
+01 --:
+--:--
+ 0:00:
+01 3354
+8
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+cannot build derivation ‘/nix/store/78wc9c6w1g8351jp26a4s6dpn2zlkd0m-dtools-2.078.0.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/78wc9c6w1g8351jp26a4s6dpn2zlkd0m-dtools-2.078.0.drv’ failed
 ```
