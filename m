@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: add manpage
-Date: Sun, 07 Jan 2018 11:59:06 +0000
-Message-ID: <31344.c355817758@nixpkgs.nixlore.dev>
-In-Reply-To: <31344@nixpkgs.nixlore.dev>
-References: <31344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: 2.9.3 -> 3.0.2
+Date: Sun, 07 Jan 2018 12:48:33 +0000
+Message-ID: <31470.c355820635@nixpkgs.nixlore.dev>
+In-Reply-To: <31470@nixpkgs.nixlore.dev>
+References: <31470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31344#issuecomment-355817758
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470#issuecomment-355820635
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, there are a number of cases where we want to reduce build dependencies compared to interactive use. Even tho clang/cmake are not part of the stdenv on linux those still cause a verly large amount of rebuilds.
+Meanwhile, electrum 3.x has been backported to fix a security issue.
