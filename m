@@ -1,19 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Low-impact cross fixes, batch 2
-Date: Sun, 07 Jan 2018 18:07:54 +0000
-Message-ID: <33480.c355840797@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2018 18:33:35 +0000
+Message-ID: <33480.c355842418@nixpkgs.nixlore.dev>
 In-Reply-To: <33480@nixpkgs.nixlore.dev>
 References: <33480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480#issuecomment-355840797
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480#issuecomment-355842418
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 nope, no Hydra access.
+@dtzWill mmm. then let's just land without any configure test overrides, and assume will need to more later. The idea is these PRs will land the changes we're *sure* we need, and then later we will land anything else we end up needing.
 
-Testing is difficult--many of these packages can't be built even after these changes since they depend on packages that required mass-rebuilds to fix.  Hmm.
-
-Do you know if you two were testing on the same set of cross configurations?
+Sorry landing these things is so complicated!
