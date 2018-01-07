@@ -1,60 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] python.pkgs.datashape: 0.5.2 -> 0.5.4
-Date: Sun, 07 Jan 2018 08:16:43 +0000
-Message-ID: <33557.patch.c8aead477f46@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] python.pkgs.cytoolz: fix build
+Date: Sun, 07 Jan 2018 08:16:44 +0000
+Message-ID: <33557.patch.dceec247054b@nixpkgs.nixlore.dev>
 In-Reply-To: <33557@nixpkgs.nixlore.dev>
 References: <33557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/c8aead477f46572a7e7d39109a28026aa12c0f7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/dceec247054bc565c66354f2a332142fdee186e8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datashape/default.nix      | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/cytoolz/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/datashape/default.nix b/pkgs/development/python-modules/datashape/default.nix
-index 81ead8431695..9177e9f0ff48 100644
---- a/pkgs/development/python-modules/datashape/default.nix
-+++ b/pkgs/development/python-modules/datashape/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pytest
- , mock
- , numpy
-@@ -8,14 +8,24 @@
- , dateutil
- }:
+diff --git a/pkgs/development/python-modules/cytoolz/default.nix b/pkgs/development/python-modules/cytoolz/default.nix
+index 83b1c893719d..9c5a2b2110ce 100644
+--- a/pkgs/development/python-modules/cytoolz/default.nix
++++ b/pkgs/development/python-modules/cytoolz/default.nix
+@@ -23,6 +23,12 @@ buildPythonPackage rec {
+   checkInputs = [ nose ];
+   propagatedBuildInputs = [ toolz ];
  
--buildPythonPackage rec {
-+let
-+  # Fetcher function looks similar to fetchPypi.
-+  # Allows for easier overriding, without having to know
-+  # how the source is actually fetched.
-+  fetcher = {pname, version, sha256}: fetchFromGitHub {
-+    owner = "blaze";
-+    repo = pname;
-+    rev = version;
-+    inherit sha256;
-+  };
++  # File as accidentally included in release
++  # See https://github.com/pytoolz/cytoolz/issues/116#issuecomment-355770073
++  postPatch = ''
++    rm cytoolz/tests/test_curried_doctests.py
++  '';
 +
-+in buildPythonPackage rec {
-   pname = "datashape";
--  version = "0.5.2";
--  name = "${pname}-${version}";
-+  version = "0.5.4";
- 
--  src = fetchPypi {
-+  src = fetcher {
-     inherit pname version;
--    sha256 = "2356ea690c3cf003c1468a243a9063144235de45b080b3652de4f3d44e57d783";
-+    sha256 = "0rhlj2kjj1vx5m73wnc5518rd6cs1zsbgpsvzk893n516k69shcf";
-   };
- 
-   checkInputs = [ pytest mock ];
+   # Disable failing test https://github.com/pytoolz/cytoolz/issues/97
+   checkPhase = ''
+     NOSE_EXCLUDE=test_curried_exceptions nosetests -v $out/${python.sitePackages}
