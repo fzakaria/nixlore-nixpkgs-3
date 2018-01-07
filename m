@@ -1,15 +1,15 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Package hmatrix-gsl does not build on OSX
-Date: Sun, 07 Jan 2018 12:25:06 +0000
-Message-ID: <33432.c355819330@nixpkgs.nixlore.dev>
-In-Reply-To: <33432@nixpkgs.nixlore.dev>
-References: <33432@nixpkgs.nixlore.dev>
+Subject: Re: DNSCrypt project is closed.
+Date: Sun, 07 Jan 2018 12:27:42 +0000
+Message-ID: <33540.c355819481@nixpkgs.nixlore.dev>
+In-Reply-To: <33540@nixpkgs.nixlore.dev>
+References: <33540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33432#issuecomment-355819330
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33540#issuecomment-355819481
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building the package on nixos and it builds fine fwiw.
+*Sigh*, okay I'll be removing the service & related stuff shortly.
