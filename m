@@ -1,27 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bc: fix for cross
-Date: Sun, 07 Jan 2018 17:36:31 +0000
-Message-ID: <33478.rc160055474@nixpkgs.nixlore.dev>
-In-Reply-To: <33478.rc160052441@nixpkgs.nixlore.dev>
-References: <33478@nixpkgs.nixlore.dev> <33478.rc160052441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Low-impact cross fixes, batch 2
+Date: Sun, 07 Jan 2018 17:36:36 +0000
+Message-ID: <33480.rc160055477@nixpkgs.nixlore.dev>
+In-Reply-To: <33480.patch.f8e1635e6d9f@nixpkgs.nixlore.dev>
+References: <33480@nixpkgs.nixlore.dev> <33480.patch.f8e1635e6d9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#discussion_r160055474
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480#discussion_r160055477
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bc/default.nix b/pkgs/tools/misc/bc/default.nix
-> @@ -7,11 +7,22 @@ stdenv.mkDerivation rec {
->      sha256 = "62adfca89b0a1c0164c2cdca59ca210c1d44c3ffc46daf9931cf4942664cb02a";
->    };
+> diff --git a/pkgs/os-specific/linux/cpupower/default.nix b/pkgs/os-specific/linux/cpupower/default.nix
+> @@ -5,6 +5,7 @@ stdenv.mkDerivation {
 >  
-> -  configureFlags = [ "--with-readline" ];
-> +  configureFlags = [
-> +    "--with-readline"
-> +    "CC_FOR_BUILD=${buildPackages.stdenv.cc.targetPrefix}gcc"
+>    src = kernel.src;
+>  
+> +  nativeBuildInputs = [ gettext ];
+>    buildInputs = [ coreutils pciutils gettext ];
 
-Agreed, although actually I think we can omit this for now unless someone has a config where buildPackages' targetPrefix is not empty?
-
-(pushed variant that drops this for now)
+Gettext need not be build input, I'd think?
