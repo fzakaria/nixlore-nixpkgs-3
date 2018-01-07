@@ -1,38 +1,40 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ms-sys: Fix cross-compilation
-Date: Sun, 07 Jan 2018 19:12:37 +0000
-Message-ID: <33577.patch.6f8cb301a99a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/security-wrapper: Fix cross-compilation
+Date: Sun, 07 Jan 2018 19:12:38 +0000
+Message-ID: <33577.patch.b2cbffae6468@nixpkgs.nixlore.dev>
 In-Reply-To: <33577@nixpkgs.nixlore.dev>
 References: <33577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33577/commits/6f8cb301a99a309276de0d7dad0b35806c6ad939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33577/commits/b2cbffae6468c34f3c315bc40aa6df4483309f00
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ms-sys/default.nix | 4 ++--
+ nixos/modules/security/wrappers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ms-sys/default.nix b/pkgs/tools/misc/ms-sys/default.nix
-index 744e5d99ef5e..3b7f3019998c 100644
---- a/pkgs/tools/misc/ms-sys/default.nix
-+++ b/pkgs/tools/misc/ms-sys/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "ms-sys-${version}";
-   version = "2.5.3";
-- 
-+
-   src = fetchurl {
-     url = "mirror://sourceforge/ms-sys/${name}.tar.gz";
-     sha256 = "0mijf82cbji4laip6hiy3l5ka5mzq5sivjvyv7wxnc2fd3v7hgp0";
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index 1f64213accd4..77e4b2a616d8 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -17,7 +17,7 @@ let
+     hardeningEnable = [ "pie" ];
+     installPhase = ''
+       mkdir -p $out/bin
+-      gcc -Wall -O2 -DWRAPPER_DIR=\"${parentWrapperDir}\" \
++      $CC -Wall -O2 -DWRAPPER_DIR=\"${parentWrapperDir}\" \
+           -lcap-ng -lcap ${./wrapper.c} -o $out/bin/security-wrapper
+     '';
    };
- 
--  buildInputs = [ gettext ];
-+  nativeBuildInputs = [ gettext ];
- 
-   enableParallelBuilding = true;
- 
+@@ -79,7 +79,7 @@ let
+                  ({ owner = "root";
+                     group = "root";
+                   } // s)
+-          else if 
++          else if
+              (s ? "setuid" && s.setuid) ||
+              (s ? "setgid" && s.setgid) ||
+              (s ? "permissions")
