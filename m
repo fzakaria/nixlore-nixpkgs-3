@@ -1,29 +1,27 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: use perl-cross to enable cross-compilation (native build unchanged)
-Date: Sun, 07 Jan 2018 20:25:24 +0000
-Message-ID: <33578.rc160059282@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2018 20:26:40 +0000
+Message-ID: <33578.rc160059311@nixpkgs.nixlore.dev>
 In-Reply-To: <33578@nixpkgs.nixlore.dev>
 References: <33578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33578#discussion_r160059282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33578#discussion_r160059311
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl-cross/default.nix b/pkgs/development/interpreters/perl-cross/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6762,7 +6762,11 @@ with pkgs;
 > [...]
-> +
-> +    enableParallelBuilding = false;
-> +
-> +    passthru.libPrefix = "lib/perl5/site_perl";
-> +
-> +    meta = {
-> +      homepage = https://arsv.github.io/perl-cross;
-> +      description = "Cross-compilation standard implementation of the Perl 5 programmming language";
+>    ocropus = callPackage ../applications/misc/ocropus { };
+>  
+> -  inherit (callPackages ../development/interpreters/perl {}) perl perl522 perl524 perl526;
+> +  inherit (
+> +    if stdenv.buildPlatform == stdenv.hostPlatform
+> +    then (callPackages ../development/interpreters/perl {})
+> +    else (callPackages ../development/interpreters/perl-cross {})
+> +  ) perl perl522 perl524 perl526;
 
-This makes it sound like a separate implementation of Perl. But it's only a configure script + Makefiles to be used with standard Perl.
-
-How about this, taken from the their github page: "Configure and build perl with a cross-compiling toolchain".
+Is it too bold to make the perl-cross build system overlay the default build environment for native too? (In any case, it can wait, I'm just curious.)
