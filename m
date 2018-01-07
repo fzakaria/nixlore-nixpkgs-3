@@ -1,31 +1,46 @@
-From: "Matthew Pickering" <matthewtpickering@gmail.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add ansi-terminal < 0.7 to hackage2nix.yaml config
-Date: Sun, 07 Jan 2018 11:24:05 +0000
-Message-ID: <33564.patch.80913e747119@nixpkgs.nixlore.dev>
-In-Reply-To: <33564@nixpkgs.nixlore.dev>
-References: <33564@nixpkgs.nixlore.dev>
+Subject: Cannot boot with LVM + LUKS
+Date: Sun, 07 Jan 2018 11:44:49 +0000
+Message-ID: <33565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33564/commits/80913e7471190de61d027f4a0b60515f5c836368
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33565
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required in order to resolve #33355
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
- 1 file changed, 1 insertion(+)
+## Issue description
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index b49beaf4569e..b0e5f7a2f413 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2666,6 +2666,7 @@ default-package-overrides:
- extra-packages:
-   - aeson < 0.8                         # newer versions don't work with GHC 7.6.x or earlier
-   - aeson-pretty < 0.8                  # required by elm compiler
-+  - ansi-terminal < 0.7                 # required by purescript compiler
-   - apply-refact < 0.4                  # newer versions don't work with GHC 8.0.x
-   - binary > 0.7 && < 0.8               # keep a 7.x major release around for older compilers
-   - binary > 0.8 && < 0.9               # keep a 8.x major release around for older compilers
+I have a few disks on my computer and one of them has an LVM partition with one volume group containing one logical volume. This logical volume is LUKS encrypted containing ext4 file system. My other disks/partitions are LUKS (except /boot is not encrypted).
+
+When I'm booting, I can enter passphrases to all my other LUKS partitions but the one inside LVM doesn't work
+
+Here is a photo of the boot failure (note: labels are a bit different than in my below example):
+https://matrix.org/_matrix/media/v1/download/matrix.org/JxNhHxGnRZenwUTWsTSqMovI
+
+### Steps to reproduce
+
+Maybe I should create steps for some virtual machine? Not sure how to do it. I'll provide rough sketch what I did:
+
+- Create LVM partition in `fdisk`. Let's assume the created partition is `/dev/sda1`.
+- Create physical volume: `pvcreate /dev/sda1`
+- Create volume group: `vgcreate vg-nixos /dev/sda1`
+- Create logical volume: `lvcreate -L 100%FREE -n lv-nixos vg-nixos`
+- Create LUKS: `cryptsetup -y -v luksFormat /dev/vg-nixos/lv-nixos`
+- Open LUKS: `cryptsetup open /dev/vg-nixos/lv-nixos luks-nixos`
+- Create file system: `mkfs.ext4 -L nixos /dev/mapper/luks-nixos`
+
+Then I mounted all file systems to correct locations, ran automatic hardware configuration and installed NixOS. When booting to my system, I got the error: `/dev/vg-nixos/lv-nixos doesn't exist or access denied`. It just times out.
+
+Any ideas what is wrong?
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+I'm not currently able to boot to my system. I can provide this information somehow if necessary.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33565
