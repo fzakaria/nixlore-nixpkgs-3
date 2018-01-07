@@ -1,19 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Low-impact cross fixes
-Date: Sun, 07 Jan 2018 06:38:59 +0000
-Message-ID: <33474.r87091478@nixpkgs.nixlore.dev>
-In-Reply-To: <33474@nixpkgs.nixlore.dev>
-References: <33474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supercollider: added alsaLib as dependency, req. for MIDI on Linux
+Date: Sun, 07 Jan 2018 06:39:23 +0000
+Message-ID: <33262.rc160041882@nixpkgs.nixlore.dev>
+In-Reply-To: <33262.rc160017558@nixpkgs.nixlore.dev>
+References: <33262@nixpkgs.nixlore.dev> <33262.rc160017558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33474#pullrequestreview-87091478
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33262#discussion_r160041882
+X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+> @@ -1,6 +1,8 @@
+>  { stdenv, fetchurl, cmake, pkgconfig
+>  , libjack2, libsndfile, fftw, curl, gcc
+>  , libXt, qtbase, qttools, qtwebkit, readline
+> +, withAlsa ? !stdenv.isDarwin, alsaLib             # ALSA is required for MIDI to work in SC
 
-Good after those few things. Thanks!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+I put in ALSA to be optional since it's indicated as optional in supercollider readme.
