@@ -1,35 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] python.pkgs.cytoolz: fix build
-Date: Sun, 07 Jan 2018 08:16:44 +0000
-Message-ID: <33557.patch.dceec247054b@nixpkgs.nixlore.dev>
-In-Reply-To: <33557@nixpkgs.nixlore.dev>
-References: <33557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttwatch: 2017-10-31 -> 2017-12-31
+Date: Sun, 07 Jan 2018 08:28:51 +0000
+Message-ID: <33558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/dceec247054bc565c66354f2a332142fdee186e8
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33558
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cytoolz/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cytoolz/default.nix b/pkgs/development/python-modules/cytoolz/default.nix
-index 83b1c893719d..9c5a2b2110ce 100644
---- a/pkgs/development/python-modules/cytoolz/default.nix
-+++ b/pkgs/development/python-modules/cytoolz/default.nix
-@@ -23,6 +23,12 @@ buildPythonPackage rec {
-   checkInputs = [ nose ];
-   propagatedBuildInputs = [ toolz ];
- 
-+  # File as accidentally included in release
-+  # See https://github.com/pytoolz/cytoolz/issues/116#issuecomment-355770073
-+  postPatch = ''
-+    rm cytoolz/tests/test_curried_doctests.py
-+  '';
-+
-   # Disable failing test https://github.com/pytoolz/cytoolz/issues/97
-   checkPhase = ''
-     NOSE_EXCLUDE=test_curried_exceptions nosetests -v $out/${python.sitePackages}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33558
+base-commit: 8154fe90fe9eecedc09b689b810aaf8acfd112c2
