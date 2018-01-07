@@ -1,36 +1,75 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Minor cross fixes, 1
-Date: Sun, 07 Jan 2018 18:54:06 +0000
-Message-ID: <33575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] at: cross-compilation fixes
+Date: Sun, 07 Jan 2018 18:54:07 +0000
+Message-ID: <33575.patch.a23be78ef278@nixpkgs.nixlore.dev>
+In-Reply-To: <33575@nixpkgs.nixlore.dev>
+References: <33575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33575/commits/a23be78ef2788798429e939a97defdbba945bc53
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Number of straightforward-ish fixes for cross-compilation.
-
-configure test overrides for `pkgconfig` and `libkrb5` are needed for at least `raspberryPi`
-as can be seen if one reverts them (or looks at Hydra, probably).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* move bison/flex to nativeBuildInputs
+* add patch to avoid use of undocumented glibc macro
+* fix use of 'install -s' to avoid invoking 'strip' directly
 ---
+ pkgs/tools/system/at/default.nix   | 15 +++++++++++----
+ pkgs/tools/system/at/install.patch |  4 ++--
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33575
-base-commit: f607771d0f5e4fa905afff1c772febd9f3103e1a
+diff --git a/pkgs/tools/system/at/default.nix b/pkgs/tools/system/at/default.nix
+index cc4ccdd40f09..eda2197b9f61 100644
+--- a/pkgs/tools/system/at/default.nix
++++ b/pkgs/tools/system/at/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, bison, flex, pam
++{ stdenv, fetchurl, fetchpatch, bison, flex, pam
+ , sendmailPath ? "/run/wrappers/bin/sendmail"
+ , atWrapperPath ? "/run/wrappers/bin/at"
+ }:
+@@ -13,10 +13,17 @@ stdenv.mkDerivation rec {
+     sha256 = "1fgsrqpx0r6qcjxmlsqnwilydhfxn976c870mjc0n1bkmcy94w88";
+   };
+ 
+-  patches = [ ./install.patch ];
++  patches = [
++    ./install.patch
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/riscv/riscv-poky/master/meta/recipes-extended/at/at/0001-remove-glibc-assumption.patch";
++      sha256 = "1rk4hskp0c1jqkanzdxf873i6jgki3xhrm609fsam8an8sl1njnm";
++    })
++  ];
+ 
+-  buildInputs =
+-    [ bison flex pam ];
++  nativeBuildInputs = [ bison flex ];
++
++  buildInputs = [ pam ];
+ 
+   preConfigure =
+     ''
+diff --git a/pkgs/tools/system/at/install.patch b/pkgs/tools/system/at/install.patch
+index 35be4af875a3..41a35a789538 100644
+--- a/pkgs/tools/system/at/install.patch
++++ b/pkgs/tools/system/at/install.patch
+@@ -20,7 +20,7 @@
+ +	$(INSTALL) -m 755 -d $(IROOT)$(sbindir)
+ +	$(INSTALL) -m 755 -d $(IROOT)$(docdir)
+ +	$(INSTALL) -m 755 -d $(IROOT)$(atdocdir)
+-+	$(INSTALL) -m 0755 -s at $(IROOT)$(bindir)
+++	$(INSTALL) -m 0755 at $(IROOT)$(bindir)
+  	$(LN_S) -f at $(IROOT)$(bindir)/atq
+  	$(LN_S) -f at $(IROOT)$(bindir)/atrm
+ -	$(INSTALL) -g root -o root -m 755 batch $(IROOT)$(bindir)
+@@ -34,7 +34,7 @@
+ +	$(INSTALL) -d -m 755 $(IROOT)$(man1dir)
+ +	$(INSTALL) -d -m 755 $(IROOT)$(man5dir)
+ +	$(INSTALL) -d -m 755 $(IROOT)$(man8dir)
+-+	$(INSTALL) -m 755 -s atd $(IROOT)$(sbindir)
+++	$(INSTALL) -m 755 atd $(IROOT)$(sbindir)
+ +	$(INSTALL) -m 755 atrun $(IROOT)$(sbindir)
+ +	$(INSTALL) -m 644 at.1 $(IROOT)$(man1dir)/
+  	cd $(IROOT)$(man1dir) && $(LN_S) -f at.1 atq.1 && $(LN_S) -f at.1 batch.1 && $(LN_S) -f at.1 atrm.1
