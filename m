@@ -1,44 +1,24 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uhd: apply upstream patch to fix build w/boost 1.66
-Date: Sun, 07 Jan 2018 04:17:35 +0000
-Message-ID: <33552.patch.c2d17dd6facb@nixpkgs.nixlore.dev>
-In-Reply-To: <33552@nixpkgs.nixlore.dev>
-References: <33552@nixpkgs.nixlore.dev>
+Subject: binfmt_misc support for cross compiling
+Date: Sun, 07 Jan 2018 04:32:44 +0000
+Message-ID: <33553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33552/commits/c2d17dd6facba76ddac713e029eaf13239abe2b6
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33553
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #33549.
----
- pkgs/development/tools/misc/uhd/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/misc/uhd/default.nix b/pkgs/development/tools/misc/uhd/default.nix
-index 8212eccc6d13..a3048a0ecd1b 100644
---- a/pkgs/development/tools/misc/uhd/default.nix
-+++ b/pkgs/development/tools/misc/uhd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig
-+{ stdenv, fetchurl, fetchFromGitHub, fetchpatch, cmake, pkgconfig
- , python, pythonPackages, orc, libusb1, boost }:
- 
- # You need these udev rules to not have to run as root (copied from
-@@ -28,6 +28,14 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig ];
-   buildInputs = [ python pythonPackages.pyramid_mako orc libusb1 boost ];
- 
-+  patches = [
-+    # Boost 1.66 compat
-+    (fetchpatch {
-+      url = "https://github.com/EttusResearch/uhd/commit/d9d9d0a8a2e61b1b82e9799585cb7376f581f276.patch";
-+      sha256 = "0bb7xyq85q591wsjipf1f3rm06zz4pl87xrcmm08xl21hw9avnb5";
-+    })
-+  ];
-+
-   # Build only the host software
-   preConfigure = "cd host";
- 
+I have been reading through the recent work on improving cross compiling, and one of the problems I have seen mentioned (and I have run into myself) is that many packages try to run binaries built for the host system, particularly while running tests. This means that most packages written in compiled languages need to have their tests disabled when cross compiling.
+
+One possible solution to this is to use binfmt_misc and qemu to run binaries built for the host system. This would allow many tests to be run while cross compiling, and would require less work from package maintainers.
+
+In NixOS, one can create a file in `/etc/binfmt.d` which will cause systemd to register a binfmt handler. This allowed my to build and test a few packages for aarch64, but it fails when sandboxing is enabled (because Nix does not add qemu to the sandbox). For this setup to be feasible, stdenv would have to include qemu while cross compiling, and there would have to be an automatic way of configuring binfmt.
+
+I have not seen this solution discussed anywhere (though I may have missed it), so I wanted to know what others thought of this idea.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33553
