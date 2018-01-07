@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tigervnc doesn't build on unstable
-Date: Sun, 07 Jan 2018 14:45:41 +0000
-Message-ID: <33463.c355827456@nixpkgs.nixlore.dev>
-In-Reply-To: <33463@nixpkgs.nixlore.dev>
-References: <33463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: 1.8.2 -> 1.8.5
+Date: Sun, 07 Jan 2018 14:50:33 +0000
+Message-ID: <33535.c355827792@nixpkgs.nixlore.dev>
+In-Reply-To: <33535@nixpkgs.nixlore.dev>
+References: <33535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33463#issuecomment-355827456
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33535#issuecomment-355827792
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. They don't disable it either, not sure.  I suspect it is enabled by default when asking for glx since it's apparently required.  They do include 'compositeproto' as a build dep, not sure if we do as well.
+Applied to master (8d86d2d7ef006c58578ad08d67c43988d3ebfe9e). Thanks!
