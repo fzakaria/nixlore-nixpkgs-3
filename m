@@ -1,43 +1,32 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: 1.0.3 -> 1.1.1
-Date: Sun, 07 Jan 2018 13:19:32 +0000
-Message-ID: <33570.patch.888f33f87aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <33570@nixpkgs.nixlore.dev>
-References: <33570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Debian ucode update for CVE-2017-5715 (Spectre)
+Date: Sun, 07 Jan 2018 13:29:09 +0000
+Message-ID: <33563.rc160049476@nixpkgs.nixlore.dev>
+In-Reply-To: <33563.patch.bf0aa386deab@nixpkgs.nixlore.dev>
+References: <33563@nixpkgs.nixlore.dev> <33563.patch.bf0aa386deab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33570/commits/888f33f87aa42f7c79a6764498ae4a6ac19069db
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563#discussion_r160049476
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/hardware/cpu/intel-microcode.nix b/nixos/modules/hardware/cpu/intel-microcode.nix
+> @@ -7,23 +7,30 @@ with lib;
+> [...]
+> +        default = false;
+> +        type = types.bool;
+> +        description = ''
+> +          Update the CPU microcode for Intel processors.
+> +        '';
+> +      };
+> +      microcodePackage = mkOption {
+> +        default = pkgs.micrcodeIntel;
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index d1c0ab274f06..0dde8fbe7297 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -1,17 +1,15 @@
- { stdenv, fetchFromGitHub, pkgconfig, qmake
- , python, qtbase, qttools, zlib }:
- 
--let
--#  qtEnv = with qt5; env "qt-${qtbase.version}" [ qtbase qttools ];
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "tiled-${version}";
--  version = "1.0.3";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "bjorn";
-     repo = "tiled";
-     rev = "v${version}";
--    sha256 = "1j8307h7xkxqwr8rpr9fn1svm5h10k61w6zxr4sgph1hiv8x33aa";
-+    sha256 = "1c6n5xshadxv5qwv8kfrj1kbfnkvx6nyxc9p4mpzkjrkxw1b1qf1";
-   };
- 
-   nativeBuildInputs = [ pkgconfig qmake ];
+typo:
+
+```diff
+-        default = pkgs.micrcodeIntel; 
++        default = pkgs.microcodeIntel; 
+```
