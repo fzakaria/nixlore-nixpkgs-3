@@ -1,36 +1,69 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.x509: 0.6.0 -> 0.6.1
-Date: Sun, 07 Jan 2018 11:48:37 +0000
-Message-ID: <33566.patch.9adbbc43d1d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.tls: 0.7.1 -> 0.9.0
+Date: Sun, 07 Jan 2018 11:48:38 +0000
+Message-ID: <33566.patch.2b2b4e3ed5be@nixpkgs.nixlore.dev>
 In-Reply-To: <33566@nixpkgs.nixlore.dev>
 References: <33566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33566/commits/9adbbc43d1d0f96a383316c261808ee02cdcd2b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33566/commits/2b2b4e3ed5beb2ea84f0b47fbadc8be9f912ffb3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/x509/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/ocaml-modules/tls/default.nix | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
-index a75b6e5d332c..44a25865c1a7 100644
---- a/pkgs/development/ocaml-modules/x509/default.nix
-+++ b/pkgs/development/ocaml-modules/x509/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+index 8c146102ad1b..39f82772ffce 100644
+--- a/pkgs/development/ocaml-modules/tls/default.nix
++++ b/pkgs/development/ocaml-modules/tls/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildOcaml, fetchFromGitHub, findlib, ocamlbuild, ocaml_oasis
++{ stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, topkg
+ , ppx_tools, ppx_sexp_conv, result, x509, nocrypto, cstruct, ppx_cstruct, cstruct-unix, ounit
+ , lwt     ? null}:
  
- stdenv.mkDerivation rec {
-   name = "ocaml${ocaml.version}-x509-${version}";
--  version = "0.6.0";
-+  version = "0.6.1";
+@@ -6,31 +6,27 @@ with stdenv.lib;
  
-   src = fetchurl {
-     url = "https://github.com/mirleft/ocaml-x509/releases/download/${version}/x509-${version}.tbz";
--    sha256 = "0pmi3s4179bpy4076fmrhwv500wp9x1nrglsj9kk0xc8s8vadc7x";
-+    sha256 = "1c62mw9rnzq0rs3ihbhfs18nv4mdzwag7893hlqgji3wmaai70pk";
+ let withLwt = lwt != null; in
+ 
+-buildOcaml rec {
+-  version = "0.7.1";
+-  name = "tls";
+-
+-  minimunSupportedOcamlVersion = "4.02";
++stdenv.mkDerivation rec {
++  version = "0.9.0";
++  name = "ocaml${ocaml.version}-tls-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "mirleft";
+     repo   = "ocaml-tls";
+     rev    = "${version}";
+-    sha256 = "19q2hzxiasz9pzczgb63kikg0mc9mw98dfvch5falf2rincycj24";
++    sha256 = "0qgw8lq8pk9hss7b5i6fr08pi711i0zqx7yyjgcil47ipjig6c31";
    };
  
-   unpackCmd = "tar -xjf $curSrc";
+-  buildInputs = [ ocamlbuild findlib ocaml_oasis ppx_sexp_conv ounit ppx_cstruct cstruct-unix ];
++  buildInputs = [ ocaml ocamlbuild findlib topkg ppx_sexp_conv ounit ppx_cstruct cstruct-unix ];
+   propagatedBuildInputs = [ cstruct nocrypto result x509 ] ++
+                           optional withLwt lwt;
+ 
+-  configureFlags = [ "--disable-mirage" "--enable-tests" ] ++
+-                   optional withLwt ["--enable-lwt"];
+-
+-  configurePhase = "./configure --prefix $out $configureFlags";
++  buildPhase = "${topkg.run} build --tests true --with-mirage false --with-lwt ${if withLwt then "true" else "false"}";
+ 
+   doCheck = true;
+-  checkTarget = "test";
+-  createFindlibDestdir = true;
++  checkPhase = "${topkg.run} test";
++
++  inherit (topkg) installPhase;
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/mirleft/ocaml-tls;
