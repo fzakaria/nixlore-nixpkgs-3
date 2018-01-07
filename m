@@ -1,31 +1,39 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miller: 5.2.2 -> 5.3.0
-Date: Sun, 07 Jan 2018 13:09:29 +0000
-Message-ID: <33569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miller: 5.2.2 -> 5.3.0
+Date: Sun, 07 Jan 2018 13:09:30 +0000
+Message-ID: <33569.patch.a6ebc9057a31@nixpkgs.nixlore.dev>
+In-Reply-To: <33569@nixpkgs.nixlore.dev>
+References: <33569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33569/commits/a6ebc9057a316ff487d169c8f05a107a746f0284
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/miller/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33569
-base-commit: fb2e3e9d5ef5068b1c90e4d24f81fe1701f27ef9
+diff --git a/pkgs/tools/text/miller/default.nix b/pkgs/tools/text/miller/default.nix
+index 7e0d2b4a14c2..a17c348c4cc1 100644
+--- a/pkgs/tools/text/miller/default.nix
++++ b/pkgs/tools/text/miller/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "miller-${version}";
+ 
+-  version = "5.2.2";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "johnkerl";
+     repo = "miller";
+-    rev = "v${version}";
+-    sha256 = "1i5lyknsf4vif601l070xh5sz8jy2h359jrb0kc0s0pl8lypxs4i";
++    rev = "${version}";
++    sha256 = "0abw2n6mi4wbgwihcv3y2xccqx4sj0gdgwvdrg2jkcgraa78sw8v";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook flex libtool ];
