@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] python: argon2_cffi: 16.3.0 -> 18.1.0
-Date: Sun, 07 Jan 2018 08:16:20 +0000
-Message-ID: <33557.patch.c15e8f09e93e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] python: backports.lzma: 0.0.8 -> 0.0.9
+Date: Sun, 07 Jan 2018 08:16:21 +0000
+Message-ID: <33557.patch.9f6387de4cf9@nixpkgs.nixlore.dev>
 In-Reply-To: <33557@nixpkgs.nixlore.dev>
 References: <33557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/c15e8f09e93e10d7fb8eb9ec8d7feeb55b962793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33557/commits/9f6387de4cf960c74cb635893449b96377d8f856
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/argon2_cffi/default.nix | 4 ++--
+ pkgs/development/python-modules/backports_lzma/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/argon2_cffi/default.nix b/pkgs/development/python-modules/argon2_cffi/default.nix
-index 80985f868c7a..f46efd9f496e 100644
---- a/pkgs/development/python-modules/argon2_cffi/default.nix
-+++ b/pkgs/development/python-modules/argon2_cffi/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/backports_lzma/default.nix b/pkgs/development/python-modules/backports_lzma/default.nix
+index 9b622eb6b065..6f7a45a4fe88 100644
+--- a/pkgs/development/python-modules/backports_lzma/default.nix
++++ b/pkgs/development/python-modules/backports_lzma/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "argon2_cffi";
--  version = "16.3.0";
-+  version = "18.1.0";
-   name    = "${pname}-${version}";
+   pname = "backports.lzma";
+-  version = "0.0.8";
++  version = "0.0.9";
+ 
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1ap3il3j1pjyprrhpfyhc21izpmhzhfb5s69vlzc65zvd1nj99cr";
-+    sha256 = "7e4b75611b73f53012117ad21cdde7a17b32d1e99ff6799f22d827eb83a2a59b";
+-    sha256 = "200584ad5079d8ca6b1bfe14890c7be58666ab0128d8ca26cfb2669b476085f3";
++    sha256 = "9ba5d94214a79900ee297a594b8e154cd8e4a54d26eb06243c0e2f3ad5286539";
    };
  
-   propagatedBuildInputs = [ cffi six ];
+   buildInputs = [ lzma ];
