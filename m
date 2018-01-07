@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.0.3 -> 1.1.1
-Date: Sun, 07 Jan 2018 15:11:28 +0000
-Message-ID: <33570.r87101777@nixpkgs.nixlore.dev>
-In-Reply-To: <33570@nixpkgs.nixlore.dev>
-References: <33570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miller: 5.2.2 -> 5.3.0
+Date: Sun, 07 Jan 2018 15:12:22 +0000
+Message-ID: <33569.r87101805@nixpkgs.nixlore.dev>
+In-Reply-To: <33569@nixpkgs.nixlore.dev>
+References: <33569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33570#pullrequestreview-87101777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33569#pullrequestreview-87101805
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-Package ‘tiled-1.1.1’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/editors/tiled/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+make[1]: Leaving directory '/tmp/nix-build-miller-5.3.0.drv-0/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/g3v99ngy5mpxqcgmhckvshnzz3v3sznl-miller-5.3.0
+shrinking /nix/store/g3v99ngy5mpxqcgmhckvshnzz3v3sznl-miller-5.3.0/bin/mlr
+gzipping man pages under /nix/store/g3v99ngy5mpxqcgmhckvshnzz3v3sznl-miller-5.3.0/share/man/
+strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/g3v99ngy5mpxqcgmhckvshnzz3v3sznl-miller-5.3.0/bin 
+patching script interpreter paths in /nix/store/g3v99ngy5mpxqcgmhckvshnzz3v3sznl-miller-5.3.0
+checking for references to /tmp/nix-build-miller-5.3.0.drv-0 in /nix/store/g3v99ngy5mpxqcgmhckvshnzz3v3sznl-miller-5.3.0...
+/nix/store/g3v99ngy5mpxqcgmhckvshnzz3v3sznl-miller-5.3.0
 ```
