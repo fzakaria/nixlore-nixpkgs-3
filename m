@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libbladeRF: 1.4.0 -> 1.9.0
-Date: Sun, 07 Jan 2018 09:34:14 +0000
-Message-ID: <33551.r87094377@nixpkgs.nixlore.dev>
-In-Reply-To: <33551@nixpkgs.nixlore.dev>
-References: <33551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use ncurses6 on all platforms
+Date: Sun, 07 Jan 2018 09:54:52 +0000
+Message-ID: <33392.merged.1515318892@nixpkgs.nixlore.dev>
+In-Reply-To: <33392@nixpkgs.nixlore.dev>
+References: <33392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33551#pullrequestreview-87094377
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33392
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0
-shrinking /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0/bin/bladeRF-cli
-shrinking /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0/bin/bladeRF-fsk
-shrinking /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0/lib/libbladeRF.so.1
-gzipping man pages under /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0/share/man/
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0/lib  /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0/bin 
-patching script interpreter paths in /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0
-checking for references to /tmp/nix-build-libbladeRF-v1.9.0.drv-0 in /nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0...
-/nix/store/hpzaw3ljx8i388rmwwxi5fdmjgrv3vrz-libbladeRF-v1.9.0
-```
+Merged into staging as 4b20be5096e8d731b2c1d07b78143e88dc12fca2.
