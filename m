@@ -1,32 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Debian ucode update for CVE-2017-5715 (Spectre)
-Date: Sun, 07 Jan 2018 13:29:09 +0000
-Message-ID: <33563.rc160049476@nixpkgs.nixlore.dev>
-In-Reply-To: <33563.patch.bf0aa386deab@nixpkgs.nixlore.dev>
-References: <33563@nixpkgs.nixlore.dev> <33563.patch.bf0aa386deab@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Gitlab runner 10.3.0
+Date: Sun, 07 Jan 2018 13:31:30 +0000
+Message-ID: <33571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563#discussion_r160049476
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33571
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/cpu/intel-microcode.nix b/nixos/modules/hardware/cpu/intel-microcode.nix
-> @@ -7,23 +7,30 @@ with lib;
-> [...]
-> +        default = false;
-> +        type = types.bool;
-> +        description = ''
-> +          Update the CPU microcode for Intel processors.
-> +        '';
-> +      };
-> +      microcodePackage = mkOption {
-> +        default = pkgs.micrcodeIntel;
+###### Motivation for this change
 
-typo:
+Update to latest version.
 
-```diff
--        default = pkgs.micrcodeIntel; 
-+        default = pkgs.microcodeIntel; 
-```
+The remarshall update is required as 0.6.0 does not build anymore which breaks the gitlab-runner module.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33571
+base-commit: dc84ce085f4edc53f6f7a5f8c22dd6ed11a5c133
