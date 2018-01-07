@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrain-editors: 2017.3 -> 2017.3.2
-Date: Sun, 07 Jan 2018 10:46:06 +0000
-Message-ID: <33536.r87095798@nixpkgs.nixlore.dev>
-In-Reply-To: <33536@nixpkgs.nixlore.dev>
-References: <33536@nixpkgs.nixlore.dev>
+Subject: Re: gcj fails to build pdftk
+Date: Sun, 07 Jan 2018 10:53:41 +0000
+Message-ID: <33509.closed.1515322421@nixpkgs.nixlore.dev>
+In-Reply-To: <33509@nixpkgs.nixlore.dev>
+References: <33509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33536#pullrequestreview-87095798
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33509
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+Closed.
