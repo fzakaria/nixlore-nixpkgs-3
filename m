@@ -1,23 +1,23 @@
 From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Low-impact cross fixes
-Date: Sun, 07 Jan 2018 15:30:45 +0000
-Message-ID: <33474.rc160052500@nixpkgs.nixlore.dev>
-In-Reply-To: <33474.patch.4dcb11c641cb@nixpkgs.nixlore.dev>
-References: <33474@nixpkgs.nixlore.dev> <33474.patch.4dcb11c641cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Low-impact cross fixes, batch 2
+Date: Sun, 07 Jan 2018 15:32:56 +0000
+Message-ID: <33480.rc160052565@nixpkgs.nixlore.dev>
+In-Reply-To: <33480.patch.df7d697dd3e8@nixpkgs.nixlore.dev>
+References: <33480@nixpkgs.nixlore.dev> <33480.patch.df7d697dd3e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33474#discussion_r160052500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33480#discussion_r160052565
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-> @@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/pixman/default.nix b/pkgs/development/libraries/pixman/default.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
 >  
->    outputs = [ "bin" "dev" "out" "man" "doc" ];
+>    configureFlags = stdenv.lib.optional stdenv.isArm "--disable-arm-iwmmxt";
 >  
 > -  doCheck = true;
 > +  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
 
-Ditto.
+Again stdenv should be changed to cope with this.
