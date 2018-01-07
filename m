@@ -1,36 +1,33 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readline: Don't attempt to check for broken wcwidth
-Date: Sun, 07 Jan 2018 18:58:15 +0000
-Message-ID: <33576.patch.dc8bd43249e0@nixpkgs.nixlore.dev>
-In-Reply-To: <33576@nixpkgs.nixlore.dev>
-References: <33576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Minor cross fixes, 2
+Date: Sun, 07 Jan 2018 19:12:32 +0000
+Message-ID: <33577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33576/commits/dc8bd43249e0bb13f5d5db8af4337fd716db25da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33577
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test requires running code on the target.
----
- pkgs/development/libraries/readline/6.3.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
-index 1183f46b8db7..75c25e12d667 100644
---- a/pkgs/development/libraries/readline/6.3.nix
-+++ b/pkgs/development/libraries/readline/6.3.nix
-@@ -16,6 +16,12 @@ stdenv.mkDerivation rec {
- 
-   patchFlags = "-p0";
- 
-+  configureFlags =
-+    stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-+    [ # This test requires running host code
-+      "bash_cv_wcwidth_broken=no"
-+    ];
-+
-   patches =
-     [ ./link-against-ncurses.patch
-       ./no-arch_only-6.3.patch
+More evaluation and nativeBuildInputs fixes.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33577
+base-commit: 0c16a11c9aee51fd2f1603d7f7bc2c5a6c8bfaaa
