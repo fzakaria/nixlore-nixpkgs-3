@@ -1,15 +1,19 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrain-editors: 2017.3 -> 2017.3.2
-Date: Sun, 07 Jan 2018 08:39:43 +0000
-Message-ID: <33536.c355807993@nixpkgs.nixlore.dev>
-In-Reply-To: <33536@nixpkgs.nixlore.dev>
-References: <33536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use ncurses6 on all platforms
+Date: Sun, 07 Jan 2018 08:40:31 +0000
+Message-ID: <33392.r87093346@nixpkgs.nixlore.dev>
+In-Reply-To: <33392@nixpkgs.nixlore.dev>
+References: <33392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33536#issuecomment-355807993
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33392#pullrequestreview-87093346
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir here you go, thanks for the script hint :-)
+Approved.
+
+This looks good, now that the ncurses6 darwin fix is in staging. 😄
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
