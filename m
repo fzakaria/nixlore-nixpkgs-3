@@ -1,28 +1,47 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.0.3 -> 1.1.1
-Date: Sun, 07 Jan 2018 15:19:53 +0000
-Message-ID: <33570.r87101987@nixpkgs.nixlore.dev>
-In-Reply-To: <33570@nixpkgs.nixlore.dev>
-References: <33570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raiblocks: init at 9.0 [WIP]
+Date: Sun, 07 Jan 2018 15:58:28 +0000
+Message-ID: <33574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33570#pullrequestreview-87101987
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33574
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+**NOTE: This is work in progress, not working yet. Hoping to get some help here..**
 
+###### Motivation for this change
+
+Add raiblocks wallet:
+- https://raiblocks.net/
+- https://github.com/clemahieu/raiblocks
+
+Build instructions: https://github.com/clemahieu/raiblocks/wiki/Build-Instructions#build-raiblocks
+
+I get the following error in cofiguration phase:
 ```
-gzipping man pages under /nix/store/5mznkmq3ci5f72v4v5pwll2wq0pwbjcv-tiled-1.1.1/share/man/
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5mznkmq3ci5f72v4v5pwll2wq0pwbjcv-tiled-1.1.1/lib  /nix/store/5mznkmq3ci5f72v4v5pwll2wq0pwbjcv-tiled-1.1.1/bin
-patching script interpreter paths in /nix/store/5mznkmq3ci5f72v4v5pwll2wq0pwbjcv-tiled-1.1.1
-checking for references to /build in /nix/store/5mznkmq3ci5f72v4v5pwll2wq0pwbjcv-tiled-1.1.1...
-postPatchMkspecs
-postMoveQtStaticLibs
-postPatchMkspecs
-postMoveQtStaticLibs
-/nix/store/5mznkmq3ci5f72v4v5pwll2wq0pwbjcv-tiled-1.1.1
+-- The following REQUIRED packages have not been found:
+ * Boost (required version >= 1.57.0)
+-- Configuring incomplete, errors occurred!
 ```
+Any ideas how to make CMake find Boost? Or maybe I'm doing this totally wrong altogether.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33574
+base-commit: a769ffc85c5f824fcb089974948291af655621ae
