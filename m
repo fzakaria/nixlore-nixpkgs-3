@@ -1,18 +1,17 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang: wrong asan dlib reference on darwin
-Date: Sat, 06 Jan 2018 19:37:11 +0000
-Message-ID: <29611.c355770299@nixpkgs.nixlore.dev>
-In-Reply-To: <29611@nixpkgs.nixlore.dev>
-References: <29611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 5.5 -> 5.6, add docutils and use pyqt56
+Date: Sun, 07 Jan 2018 23:27:02 +0000
+Message-ID: <30031.c355861779@nixpkgs.nixlore.dev>
+In-Reply-To: <30031@nixpkgs.nixlore.dev>
+References: <30031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29611#issuecomment-355770299
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30031#issuecomment-355861779
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce the asan problem anymore with the newest version of ldc.
-I only have quite a similar error message with another dynamic lib but it is ldc specific and has nothing to do with asan AFAIK.
+Sorry for the delay--pushed new commit, quite a bit simpler!
 
-Sorry for the noise.
+Turns out there's already a `pyqt56` in the python package set, so just using that instead.
