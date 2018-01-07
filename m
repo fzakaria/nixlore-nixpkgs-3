@@ -1,68 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_jackline:_fix_build_with_ocaml-tls_=E2=89=A5_0.9.0?=
-Date: Sun, 07 Jan 2018 11:48:39 +0000
-Message-ID: <33566.patch.a7e3bb83b434@nixpkgs.nixlore.dev>
-In-Reply-To: <33566@nixpkgs.nixlore.dev>
-References: <33566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: Remove deprecated sshd option: default is true
+Date: Sun, 07 Jan 2018 11:51:01 +0000
+Message-ID: <33567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33566/commits/a7e3bb83b43476d140f5d9f2adcc642625934f95
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33567
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/jackline/default.nix   |  2 ++
- .../jackline/tls-0.9.0.patch                  | 29 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch
+###### Motivation for this change
+Logs complain about it being deprecated - [release notes](https://www.openssh.com/txt/release-7.5) indicate that it has been default true for some time.
 
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-index 32e7c877614a..9f85c940c1bc 100644
---- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
-     sha256 = "05z9kvd7gwr59ic7hnmbayhwyyqd41xxz01cvdlcgplk3z7zlwg5";
-   };
- 
-+  patches = [ ./tls-0.9.0.patch ];
-+
-   buildInputs = with ocamlPackages; [
-                   ocaml ocamlbuild findlib topkg ppx_sexp_conv
-                   erm_xmpp_0_3 tls nocrypto x509 ocaml_lwt otr astring
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch b/pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch
-new file mode 100644
-index 000000000000..38f38a03a802
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch
-@@ -0,0 +1,29 @@
-+diff --git a/cli/cli_config.ml b/cli/cli_config.ml
-+index 991ee77..59a0edb 100644
-+--- a/cli/cli_config.ml
-++++ b/cli/cli_config.ml
-+@@ -207,7 +207,9 @@ let configure term () =
-+     ask above "CA file: " (fun x -> x) (fun x -> if Sys.file_exists x then `Ok x else `Invalid) term >>= fun trust_anchor ->
-+     Lwt_unix.access trust_anchor [ Unix.F_OK ; Unix.R_OK ] >>= fun () ->
-+     X509_lwt.certs_of_pem trust_anchor >>= fun tas ->
-+-    (match X509.Validation.valid_cas ~time:(Unix.time ()) tas with
-++    let time = match Ptime.of_float_s (Unix.time ())
-++      with Some time -> time | None -> assert false in
-++    (match X509.Validation.valid_cas ~time tas with
-+      | [] -> Lwt.fail (Invalid_argument "trust anchor file is empty!")
-+      | _ -> Lwt.return (`Trust_anchor trust_anchor))
-+   | Some fp -> Lwt.return (`Fingerprint fp) ) >>= fun authenticator ->
-+diff --git a/cli/cli_state.ml b/cli/cli_state.ml
-+index d5db502..91540c9 100644
-+--- a/cli/cli_state.ml
-++++ b/cli/cli_state.ml
-+@@ -262,7 +262,8 @@ module Connect = struct
-+           (match config.Xconfig.authenticator with
-+            | `Trust_anchor x -> X509_lwt.authenticator (`Ca_file x)
-+            | `Fingerprint fp ->
-+-             let time = Unix.gettimeofday () in
-++             let time = match Ptime.of_float_s (Unix.gettimeofday ())
-++               with Some time -> time | None -> assert false in
-+              let fp =
-+                Nocrypto.Uncommon.Cs.of_hex
-+                  (String.map (function ':' -> ' ' | x -> x) fp)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33567
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
