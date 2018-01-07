@@ -1,50 +1,35 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "Make udev optional to allow for building on darwin."
-Date: Sun, 07 Jan 2018 03:58:36 +0000
-Message-ID: <33551.patch.f47a05945268@nixpkgs.nixlore.dev>
-In-Reply-To: <33551@nixpkgs.nixlore.dev>
-References: <33551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uhd: apply upstream patch to fix build w/boost 1.66
+Date: Sun, 07 Jan 2018 04:17:34 +0000
+Message-ID: <33552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33551/commits/f47a05945268cc0e828eb6d2e4ad86174946b2cc
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33552
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 853317dda3f96ad0debadb853a57292ab48f62c6.
----
- pkgs/development/libraries/libbladeRF/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Fixes #33549.
 
-diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
-index 6faefa23d3de..3f4f48775c1b 100644
---- a/pkgs/development/libraries/libbladeRF/default.nix
-+++ b/pkgs/development/libraries/libbladeRF/default.nix
-@@ -13,8 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = with stdenv; [ cmake git doxygen help2man tecla libusb1 ]
--    ++ lib.optional isLinux udev;
-+  buildInputs = [ cmake git doxygen help2man tecla libusb1 udev ];
- 
-   # Fixup shebang
-   prePatch = "patchShebangs host/utilities/bladeRF-cli/src/cmd/doc/generate.bash";
-@@ -27,7 +26,7 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DCMAKE_BUILD_TYPE=Debug"
-     "-DUDEV_RULES_PATH=etc/udev/rules.d"
--    "-DINSTALL_UDEV_RULES=${if stdenv.isLinux then "ON" else "OFF"}"
-+    "-DINSTALL_UDEV_RULES=ON"
-     "-DBUILD_DOCUMENTATION=ON"
-   ];
- 
-@@ -36,6 +35,6 @@ stdenv.mkDerivation rec {
-     description = "Supporting library of the BladeRF SDR opensource hardware";
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ funfunctor ];
--    platforms = with platforms; linux ++ darwin;
-+    platforms = with platforms; linux;
-   };
- }
+###### Motivation for this change
+
+Grab upstream patch for fixing compat with boost 1.66.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33552
+base-commit: e606bb252b05bc739844c3c15a1f5b00be729deb
