@@ -1,15 +1,28 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snowman: 2017-08-13 -> 2017-11-19
-Date: Sun, 07 Jan 2018 04:35:41 +0000
-Message-ID: <33546.c355798902@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2018 04:36:21 +0000
+Message-ID: <33546.r87090265@nixpkgs.nixlore.dev>
 In-Reply-To: <33546@nixpkgs.nixlore.dev>
 References: <33546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33546#issuecomment-355798902
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33546#pullrequestreview-87090265
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build snowman
+Failure for system: x86_64-darwin
+
+```
+copying path '/nix/store/52r0mff639kms2ln984f196w1yc77yws-rhash-1.3.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/x9fd7sbrffyg6s53kj3jszkhmnqdjwj7-sqlite-3.21.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/mfia7rh8zd630c1487dpsmg5ly924r8w-cairo-1.14.10' from 'https://cache.nixos.org'...
+copying path '/nix/store/isi49h5mqwyrrbkw6l8jp08sbvxwarr2-cmake-3.9.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/fpyvaj4bip5zqz5kc1rv1kc72sxc3lpi-xz-5.2.3-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/as3v06d3r713y5pz8j9j8a9rbvrxq4by-sqlite-3.21.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/7czcq8h0skwd16s84y1fmxn5jzy26ran-harfbuzz-1.7.1-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/w0dbzwd4dzpkxah6id70d3rps57d2v3l-libtiff-4.0.8-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/5h98lak9y9qk4fvh976darkklnh6kg3z-harfbuzz-icu-1.7.1-dev' from 'https://cache.nixos.org'...
+error: all build users are currently in use; consider creating additional users and adding them to the 'nixbld' group
+```
