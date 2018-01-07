@@ -1,17 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binfmt_misc support for cross compiling
-Date: Sun, 07 Jan 2018 19:43:41 +0000
-Message-ID: <33553.c355847024@nixpkgs.nixlore.dev>
-In-Reply-To: <33553@nixpkgs.nixlore.dev>
-References: <33553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libbladeRF: 1.4.0 -> 1.9.0
+Date: Sun, 07 Jan 2018 19:49:34 +0000
+Message-ID: <33551.rc160058437@nixpkgs.nixlore.dev>
+In-Reply-To: <33551.rc160046595@nixpkgs.nixlore.dev>
+References: <33551@nixpkgs.nixlore.dev> <33551.rc160046595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33553#issuecomment-355847024
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33551#discussion_r160058437
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does user mode emulation work well? I remember Rob Landley calling QEMU user mode emulation "brittle", compared to system mode. But I have no first hand experience.
+> diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
+> @@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
+>      description = "Supporting library of the BladeRF SDR opensource hardware";
+>      license = licenses.lgpl21;
+>      maintainers = with maintainers; [ funfunctor ];
+> -    platforms = platforms.linux;
+> +    platforms = with platforms; linux;
 
-Another idea could be to use QEMU system mode emulation + Nix distributed builds mechanism, if made transparent to the user. ("Oh, there is no aarch64-linux system available, let's build one and run it in QEMU.")
+According to their web page this package should support Darwin but I have no to possibility to test it.
+I'll give it a try and make udev optional.
