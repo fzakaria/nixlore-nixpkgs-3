@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdf-tools doesn't build epdfinfo binary
-Date: Sun, 07 Jan 2018 13:43:42 +0000
-Message-ID: <33296.c355823714@nixpkgs.nixlore.dev>
-In-Reply-To: <33296@nixpkgs.nixlore.dev>
-References: <33296@nixpkgs.nixlore.dev>
+Subject: Re: DNSCrypt project is closed.
+Date: Sun, 07 Jan 2018 13:43:43 +0000
+Message-ID: <33540.c355823715@nixpkgs.nixlore.dev>
+In-Reply-To: <33540@nixpkgs.nixlore.dev>
+References: <33540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33296#issuecomment-355823714
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33540#issuecomment-355823715
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you're the original author. Do you perhaps have any insight?
-
-I'm really not sure. I would start by comparing the output of `nix-build -A emacsPackagesNg.pdf-tools` and `nix-build -A emacsPackagesNg.melpaStablePackages.pdf-tools`.
+That's sad. dnscrypt-wrapper is not affected but without the proxy is pretty much useless.
