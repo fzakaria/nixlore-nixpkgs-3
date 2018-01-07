@@ -1,32 +1,32 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Remove deprecated sshd option: default is true
-Date: Sun, 07 Jan 2018 11:51:01 +0000
-Message-ID: <33567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Remove deprecated sshd option: default is true
+Date: Sun, 07 Jan 2018 11:51:02 +0000
+Message-ID: <33567.patch.c94aa7579dea@nixpkgs.nixlore.dev>
+In-Reply-To: <33567@nixpkgs.nixlore.dev>
+References: <33567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33567/commits/c94aa7579dea96d126ce9d9eba54642cd3fe13c7
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Logs complain about it being deprecated - [release notes](https://www.openssh.com/txt/release-7.5) indicate that it has been default true for some time.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/ssh/sshd.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33567
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index aa9c0fa1c09f..1685c7fde7ba 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -367,9 +367,6 @@ in
+         # LogLevel VERBOSE logs user's key fingerprint on login.
+         # Needed to have a clear audit track of which key was used to log in.
+         LogLevel VERBOSE
+-
+-        # Use kernel sandbox mechanisms where possible in unprivileged processes.
+-        UsePrivilegeSeparation sandbox
+       '';
+ 
+     assertions = [{ assertion = if cfg.forwardX11 then cfgc.setXAuthLocation else true;
