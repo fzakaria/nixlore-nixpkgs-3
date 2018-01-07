@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libbladeRF: 1.4.0 -> 1.9.0
-Date: Sun, 07 Jan 2018 21:28:21 +0000
-Message-ID: <33551.c355854128@nixpkgs.nixlore.dev>
-In-Reply-To: <33551@nixpkgs.nixlore.dev>
-References: <33551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtools: 2.075.1 -> 2.078.0
+Date: Sun, 07 Jan 2018 21:38:17 +0000
+Message-ID: <33543.c355854829@nixpkgs.nixlore.dev>
+In-Reply-To: <33543@nixpkgs.nixlore.dev>
+References: <33543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33551#issuecomment-355854128
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33543#issuecomment-355854829
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems hard to fix and test without a mac. I suggest reverting the last commit and go with linux platform only. The old version was linux only too.
+And again the bot build isn't working on Mac OSX. See also https://github.com/NixOS/nixpkgs/pull/33532#issuecomment-355838143
