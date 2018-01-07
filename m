@@ -1,33 +1,51 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-cash: 3.0.0 -> 3.1.1
-Date: Sun, 07 Jan 2018 20:41:25 +0000
-Message-ID: <33582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-cash: 3.0.0 -> 3.1.1
+Date: Sun, 07 Jan 2018 20:41:26 +0000
+Message-ID: <33582.patch.89888d1df279@nixpkgs.nixlore.dev>
+In-Reply-To: <33582@nixpkgs.nixlore.dev>
+References: <33582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33582/commits/89888d1df27995c84bffdb20cd778aacb9121082
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This update addresses the same vulnerability in #33548
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (none)
-- [x] Tested execution of all binary files (works fine)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/electron-cash/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-cc @Lassulus
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33582
-base-commit: 9dcb4b40b01ea25f1fcefeb45da922c5a2a60698
+diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
+index 7ba665f339c9..9eb08283bbcb 100644
+--- a/pkgs/applications/misc/electron-cash/default.nix
++++ b/pkgs/applications/misc/electron-cash/default.nix
+@@ -7,14 +7,14 @@ let
+ in
+ 
+ python3Packages.buildPythonApplication rec {
+-  version = "3.0";
++  version = "3.1.1";
+   name = "electron-cash-${version}";
+ 
+   src = fetchurl {
+     url = "https://electroncash.org/downloads/${version}/win-linux/ElectronCash-${version}.tar.gz";
+     # Verified using official SHA-1 and signature from
+     # https://github.com/fyookball/keys-n-hashes
+-    sha256 = "f0e2bf5c6d29da714eddd50b45761fea9fc905a0172c7b92df8fca7427439f1a";
++    sha256 = "cd42a0a0075787125f195508834d8c34d651896c0986d0b2066763add59bad2b";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -36,6 +36,11 @@ python3Packages.buildPythonApplication rec {
+     trezor
+   ];
+ 
++  postPatch = ''
++    # Remove pyqt5 check
++    sed -i '/pyqt5/d' setup.py
++  '';
++
+   preBuild = ''
+     sed -i 's,usr_share = .*,usr_share = "'$out'/share",g' setup.py
+     pyrcc5 icons.qrc -o gui/qt/icons_rc.py
