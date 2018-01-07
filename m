@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icdiff: 1.9.0 -> 1.9.1
-Date: Sun, 07 Jan 2018 21:55:52 +0000
-Message-ID: <33583.r87111469@nixpkgs.nixlore.dev>
-In-Reply-To: <33583@nixpkgs.nixlore.dev>
-References: <33583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] busybox: 1.27.2 -> 1.28.0
+Date: Sun, 07 Jan 2018 21:56:09 +0000
+Message-ID: <33584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33583#pullrequestreview-87111469
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33584
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-reading manifest file 'icdiff.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'icdiff.egg-info/SOURCES.txt'
-running build_ext
+###### Things done
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-/nix/store/rpwbg5cpyc9rrkqhv42kwg6qyk7aq3mn-icdiff-1.9.1
-```
+---
+
+cc maintainer @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33584
+base-commit: b5b6656c87b53180523ef9b39d0edb3461841374
