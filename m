@@ -1,12 +1,12 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miller: 5.2.2 -> 5.3.0
-Date: Sun, 07 Jan 2018 15:11:21 +0000
-Message-ID: <33569.r87101770@nixpkgs.nixlore.dev>
-In-Reply-To: <33569@nixpkgs.nixlore.dev>
-References: <33569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiled: 1.0.3 -> 1.1.1
+Date: Sun, 07 Jan 2018 15:11:28 +0000
+Message-ID: <33570.r87101777@nixpkgs.nixlore.dev>
+In-Reply-To: <33570@nixpkgs.nixlore.dev>
+References: <33570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33569#pullrequestreview-87101770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33570#pullrequestreview-87101777
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 Failure for system: x86_64-darwin
 
 ```
-these derivations will be built:
-  /nix/store/2bxj602434zivdppy1kkj53yp5196whd-source.drv
-  /nix/store/q9fb2hpycrybslhnnwbl5gn5hjkghjxs-miller-5.3.0.drv
-building path(s) ‘/nix/store/1d6lhg3gmws7r2lg5nfcmj2dkpvjy68q-source’
-/nix/store/zsn4rc9p48hsq6a53357fmk314b0ahg4-stdenv-darwin/setup: fork: Operation not permitted
-/nix/store/zsn4rc9p48hsq6a53357fmk314b0ahg4-stdenv-darwin/setup: fork: Operation not permitted
-builder for ‘/nix/store/2bxj602434zivdppy1kkj53yp5196whd-source.drv’ failed with exit code 254
-cannot build derivation ‘/nix/store/q9fb2hpycrybslhnnwbl5gn5hjkghjxs-miller-5.3.0.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/q9fb2hpycrybslhnnwbl5gn5hjkghjxs-miller-5.3.0.drv’ failed
+Package ‘tiled-1.1.1’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/editors/tiled/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
