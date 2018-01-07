@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNSCrypt project is closed.
-Date: Sun, 07 Jan 2018 13:12:24 +0000
-Message-ID: <33540.c355821967@nixpkgs.nixlore.dev>
-In-Reply-To: <33540@nixpkgs.nixlore.dev>
-References: <33540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-wrapper: fix rotate script failing to restart the service
+Date: Sun, 07 Jan 2018 13:13:12 +0000
+Message-ID: <33444.c355822009@nixpkgs.nixlore.dev>
+In-Reply-To: <33444@nixpkgs.nixlore.dev>
+References: <33444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33540#issuecomment-355821967
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33444#issuecomment-355822009
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat sounds good :)
+I'm not sure about the possibilities in Unbound; Knot-resolver has a few ways of validating, but this thread isn't a good place and it's not released at _this_ moment yet.
