@@ -1,67 +1,65 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] iucode_tool: init at 2.2
-Date: Sun, 07 Jan 2018 11:07:36 +0000
-Message-ID: <33563.patch.fcd1220214d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] microcodeIntelDebian: init at 3.20171215.1
+Date: Sun, 07 Jan 2018 11:07:37 +0000
+Message-ID: <33563.patch.7392c35baa88@nixpkgs.nixlore.dev>
 In-Reply-To: <33563@nixpkgs.nixlore.dev>
 References: <33563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563/commits/fcd1220214d16c7725636feea107fcefb1230f98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563/commits/7392c35baa884bca115bb89f1d8906e19dc65ef3
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package provides the intel microcode updates from debian.
 ---
- .../os-specific/linux/iucode_tool/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/os-specific/linux/iucode_tool/default.nix
+ .../linux/microcode/intel_debian.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/microcode/intel_debian.nix
 
-diff --git a/pkgs/os-specific/linux/iucode_tool/default.nix b/pkgs/os-specific/linux/iucode_tool/default.nix
+diff --git a/pkgs/os-specific/linux/microcode/intel_debian.nix b/pkgs/os-specific/linux/microcode/intel_debian.nix
 new file mode 100644
-index 000000000000..e2f6c0540dd9
+index 000000000000..769c465b86c3
 --- /dev/null
-+++ b/pkgs/os-specific/linux/iucode_tool/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitLab, autoreconfHook }:
++++ b/pkgs/os-specific/linux/microcode/intel_debian.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, iucode_tool }:
 +let
-+  version = "v2.2";
++  version = "3.20171215.1";
 +in
-+stdenv.mkDerivation{
-+  name = "iucode_tool-${version}";
++stdenv.mkDerivation {
++  name = "micorcode-intel-debian-${version}";
 +
-+  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ iucode_tool ];
 +
-+  src = fetchFromGitLab {
-+    owner = "iucode-tool";
-+    repo = "iucode-tool";
-+    rev = version;
-+    sha256 = "0ndh33rj3l9gp7xkx7m167p2svp4m3fzmzblc6xpz4ldmwsjnrnc";
++  src = fetchurl {
++    url = "http://http.debian.net/debian/pool/non-free/i/intel-microcode/intel-microcode_${version}.tar.xz";
++    sha256 = "0kgs3wk1xlcmpav106jwz9wi0z2p57i7fi104f3nlifwlv0fza7c";
 +  };
 +
++  installPhase = ''
++    mkdir -p $out
++    ${iucode_tool}/bin/iucode_tool -l --write-earlyfw="$out/intel-ucode.img" intel-microcode.bin intel-microcode.bin intel-microcode-64.bin
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = ''
-+      iucode_tool is a program to manipulate microcode update
-+      collections for Intel:registered: i686 and X86-64 system processors, and
-+      prepare them for use by the Linux kernel. Please refer to the project wiki
-+      for documentation and more details.
-+    '';
-+    homepage = https://gitlab.com/iucode-tool/iucode-tool;
++    homepage = http://www.intel.com/;
++    description = "Microcode for Intel processors (with debian supplementary files)";
++    license = licenses.unfreeRedistributableFirmware;
 +    platforms = platforms.linux;
-+    license = licenses.gpl2;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2a6958fca47..abd9badb8f95 100644
+index abd9badb8f95..c805991f67c8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12611,6 +12611,8 @@ with pkgs;
+@@ -12402,6 +12402,7 @@ with pkgs;
+   microcodeAmd = callPackage ../os-specific/linux/microcode/amd.nix { };
  
-   intel-ocl = callPackage ../os-specific/linux/intel-ocl { };
+   microcodeIntel = callPackage ../os-specific/linux/microcode/intel.nix { };
++  microcodeIntelDebian = callPackage ../os-specific/linux/microcode/intel_debian.nix { };
  
-+  iucode_tool = callPackage ../os-specific/linux/iucode_tool { };
-+
-   iomelt = callPackage ../os-specific/linux/iomelt { };
- 
-   iotop = callPackage ../os-specific/linux/iotop { };
+   inherit (callPackages ../os-specific/linux/apparmor { pythonPackages = python27Packages; swig = swig2; })
+     libapparmor apparmor-pam apparmor-parser apparmor-profiles apparmor-utils;
