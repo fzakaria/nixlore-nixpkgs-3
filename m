@@ -1,34 +1,39 @@
-From: "Andrey Golovizin" <ag@sologoc.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kresd: fix systemd dependency cycle
-Date: Mon, 08 Jan 2018 14:59:56 +0000
-Message-ID: <33614.patch.f19d959ef1cf@nixpkgs.nixlore.dev>
-In-Reply-To: <33614@nixpkgs.nixlore.dev>
-References: <33614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python-modules: fix httpbin by adding all the deps
+Date: Mon, 08 Jan 2018 15:36:53 +0000
+Message-ID: <33615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33614/commits/f19d959ef1cfe9c4064f7e54d9aca7f3457767f4
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33615
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unnecessary dependency of sockets.target on kresd.service causes a
-dependency cycle preventing kresd.service from starting at boot:
 
-sockets.target -> kresd.service -> basic.target -> sockets.target
+###### Motivation for this change
+
+Fixes #33604 .
+
+Fixes httpbin build failure.
+Introduces number of new packages that are required by httpbin as of 0.6.2.
+
+httpbin should not have [been updated](https://github.com/NixOS/nixpkgs/commit/0a447a6a3da3087b9ca6ebf3ce1eb277d41cdebd) without testing that it builds....
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/kresd.nix | 1 -
- 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-index 18e2ab9aebf1..b0b3a8480d1f 100644
---- a/nixos/modules/services/networking/kresd.nix
-+++ b/nixos/modules/services/networking/kresd.nix
-@@ -113,7 +113,6 @@ in
- 
-       after = [ "kresd-cachedir.service" ];
-       requires = [ "kresd.socket" "kresd-cachedir.service" ];
--      wantedBy = [ "sockets.target" ];
-     };
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33615
+base-commit: 5708396f470d748548f246880b6dbcd66ed569d6
