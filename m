@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNSCrypt project is closed.
-Date: Mon, 08 Jan 2018 18:44:31 +0000
-Message-ID: <33540.c356056438@nixpkgs.nixlore.dev>
-In-Reply-To: <33540@nixpkgs.nixlore.dev>
-References: <33540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: don't propagate frameworks
+Date: Mon, 08 Jan 2018 18:58:49 +0000
+Message-ID: <33153.c356060544@nixpkgs.nixlore.dev>
+In-Reply-To: <33153@nixpkgs.nixlore.dev>
+References: <33153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33540#issuecomment-356056438
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33153#issuecomment-356060544
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There’s a [Git repo](https://github.com/dyne/dnscrypt-proxy).
+No, this only changes `$out/nix-support/propagated-build-inputs`.
