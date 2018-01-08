@@ -1,17 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MACVLAN test fails since 0e7358002679ad7f35d2bd99977b9f0e403d4de2
-Date: Mon, 08 Jan 2018 12:40:50 +0000
-Message-ID: <33527.c355956288@nixpkgs.nixlore.dev>
-In-Reply-To: <33527@nixpkgs.nixlore.dev>
-References: <33527@nixpkgs.nixlore.dev>
+Subject: Re: Purescript-0.11.7 fails to compile on unstable (dependencies)
+Date: Mon, 08 Jan 2018 12:54:26 +0000
+Message-ID: <33355.c355958913@nixpkgs.nixlore.dev>
+In-Reply-To: <33355@nixpkgs.nixlore.dev>
+References: <33355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33527#issuecomment-355956288
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355#issuecomment-355958913
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Magnap Thanks for reporting and for your investigative work this. I'll look into it.
+See #33607
 
-In the future, please also mention the author of the commit. I only found this issue by chance.
+I made a mistake originally and thought the build failed with the latest version of `ansi-terminal` but it turns out jailbreaking is sufficient. 
+
+I don't know what `psc-package` is sorry.
