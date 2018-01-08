@@ -1,39 +1,121 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: Force `doCheck` to be false when we are cross compiling
-Date: Mon, 08 Jan 2018 06:37:52 +0000
-Message-ID: <33603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: Force `doCheck` and `doInstallCheck` to be false when we are cross compiling
+Date: Mon, 08 Jan 2018 06:37:53 +0000
+Message-ID: <33603.patch.4e907dbca19d@nixpkgs.nixlore.dev>
+In-Reply-To: <33603@nixpkgs.nixlore.dev>
+References: <33603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33603/commits/4e907dbca19d4b1ab6b110c7e68f88a539df7c97
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This restores in effect what the old `gcc-cross-wrapper` did.
-
-I hope this will be a temporary measure. If there is consensus around issue #33599, then we can follow an explicit `dontCheck`, but default to not checking during cross builds when none is given.
-
-In anticipation of what I outline in #33599, I only simplify exactly those  `doCheck`s which are equal to `hostPlatform != buildPlatform`. I also stick a comment next to them so I can grep for them later.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I hope this will be a temporary measure. If there is consensus around
+issue #33599, then we can follow an explicit `dontCheck`, but default to
+not checking during cross builds when none is given.
 ---
+ doc/stdenv.xml                          | 29 ++++++++++++++-----------
+ pkgs/stdenv/generic/make-derivation.nix | 19 ++++++++++++++--
+ 2 files changed, 33 insertions(+), 15 deletions(-)
 
-CC @dezgeg @bgamari @dtzWill
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33603
-base-commit: eec050f3955d803dbee1ea66706f0bca7aa7ff88
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 7154a576def9..3a7b23baaa7e 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -995,13 +995,14 @@ but only if the <varname>doCheck</varname> variable is enabled.</para>
+ 
+   <varlistentry>
+     <term><varname>doCheck</varname></term>
+-    <listitem><para>If set to a non-empty string, the check phase is
+-    executed, otherwise it is skipped (default).  Thus you should set
+-
+-    <programlisting>
+-doCheck = true;</programlisting>
+-
+-    in the derivation to enable checks.</para></listitem>
++    <listitem><para>
++      Controls whether the check phase is executed.
++      By default it is skipped, but if <varname>doCheck</varname> is set to true, the check phase is usually executed.
++      Thus you should set <programlisting>doCheck = true;</programlisting> in the derivation to enable checks.
++      The exception is cross compilation.
++      Cross compiled builds never run tests, no matter how <varname>doCheck</varname> is set,
++      as the newly-built program won't run on the platform used to build it.
++    </para></listitem>
+   </varlistentry>
+ 
+   <varlistentry>
+@@ -1280,12 +1281,14 @@ installcheck</command>.</para>
+ 
+   <varlistentry>
+     <term><varname>doInstallCheck</varname></term>
+-    <listitem><para>If set to a non-empty string, the installCheck phase is
+-    executed, otherwise it is skipped (default).  Thus you should set
+-
+-    <programlisting>doInstallCheck = true;</programlisting>
+-
+-    in the derivation to enable install checks.</para></listitem>
++    <listitem><para>
++      Controls whether the installCheck phase is executed.
++      By default it is skipped, but if <varname>doInstallCheck</varname> is set to true, the installCheck phase is usually executed.
++      Thus you should set <programlisting>doInstallCheck = true;</programlisting> in the derivation to enable install checks.
++      The exception is cross compilation.
++      Cross compiled builds never run tests, no matter how <varname>doInstallCheck</varname> is set,
++      as the newly-built program won't run on the platform used to build it.
++    </para></listitem>
+   </varlistentry>
+ 
+   <varlistentry>
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 2d702ab389e6..3ffa7cfe35fc 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -36,6 +36,7 @@ rec {
+     , depsTargetTarget            ? [] #  1 ->  1
+     , depsTargetTargetPropagated  ? [] #  1 ->  1
+ 
++    # Configure Phase
+     , configureFlags ? []
+     , # Target is not included by default because most programs don't care.
+       # Including it then would cause needless mass rebuilds.
+@@ -44,6 +45,13 @@ rec {
+       configurePlatforms ? lib.optionals
+         (stdenv.hostPlatform != stdenv.buildPlatform)
+         [ "build" "host" ]
++
++    # Check phase
++    , doCheck ? false
++
++    # InstallCheck phase
++    , doInstallCheck ? false
++
+     , crossConfig ? null
+     , meta ? {}
+     , passthru ? {}
+@@ -60,6 +68,7 @@ rec {
+ 
+     , hardeningEnable ? []
+     , hardeningDisable ? []
++
+     , ... } @ attrs:
+ 
+     # TODO(@Ericson2314): Make this more modular, and not O(n^2).
+@@ -178,9 +187,15 @@ rec {
+             "/bin/sh"
+           ];
+           __propagatedImpureHostDeps = computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps;
+-        } // (if outputs' != [ "out" ] then {
++        } // lib.optionalAttrs (outputs' != [ "out" ]) {
+           outputs = outputs';
+-        } else { }));
++        } // lib.optionalAttrs (attrs ? doCheck) {
++          # TODO(@Ericson2314): Make unconditional / resolve #33599
++          doCheck = doCheck && (stdenv.hostPlatform == stdenv.targetPlatform);
++        } // lib.optionalAttrs (attrs ? doInstallCheck) {
++          # TODO(@Ericson2314): Make unconditional / resolve #33599
++          doInstallCheck = doInstallCheck && (stdenv.hostPlatform == stdenv.targetPlatform);
++        });
+ 
+       # The meta attribute is passed in the resulting attribute set,
+       # but it's not part of the actual derivation, i.e., it's not
