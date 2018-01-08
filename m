@@ -1,17 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] stdenv: perform checks only when evaluating .drv and .out
-Date: Mon, 08 Jan 2018 08:44:17 +0000
-Message-ID: <33057.c355909151@nixpkgs.nixlore.dev>
-In-Reply-To: <33057@nixpkgs.nixlore.dev>
-References: <33057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: enable writeback throttling to avoid IO queues filling up
+Date: Mon, 08 Jan 2018 10:23:02 +0000
+Message-ID: <33505.merged.1515406982@nixpkgs.nixlore.dev>
+In-Reply-To: <33505@nixpkgs.nixlore.dev>
+References: <33505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33057#issuecomment-355909151
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33505
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to gradually migrate expressions to setting only version-less `.pname` (or called differently) and separate `.version` &ndash; stdenv would generate `.name` in some way for `derivation`.
-
-Sounds awesome to me.
+Merged into master as 424aa1a6814017eaa4dcafc97a42af6a476582c8.
