@@ -1,27 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Force `doCheck` to be false when we are cross compiling
-Date: Mon, 08 Jan 2018 12:41:49 +0000
-Message-ID: <33603.c355956473@nixpkgs.nixlore.dev>
-In-Reply-To: <33603@nixpkgs.nixlore.dev>
-References: <33603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Jailbreak purescript package
+Date: Mon, 08 Jan 2018 12:53:27 +0000
+Message-ID: <33607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33603#issuecomment-355956473
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33607
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Generally LGTM!
+See
 
-Few notes:
+https://github.com/NixOS/nixpkgs/issues/33355
+https://github.com/purescript/purescript/issues/3189
 
-Could you add a note documenting this behavior? Especially important since the behavior won't be what one expects from looking at the expression.
+###### Motivation for this change
 
-Actually, on that:
-Is there a good way to inject a single line warning about this (in the build log, not an evaluation message)? Something like replacing checkPhase with "echo skipping tests in cross-build"? This way it's always clear something intercepted so that no one is left wondering why tests aren't running.
-Will require rebuild for impacted cross derivations but that seems a small cost for long-term sanity.
+###### Things done
 
-Also: probably should extend this to cover the installcheck phase (doInstallCheck) as well?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Finally, we don't need it yet AFAIK but while brainstorming on it it may make sense to add a doCrossCheck or dontDisableCheckOnCross to override.  Don't see any reason to add it until it's needed, though.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33607
+base-commit: 83a5765b1fea2472ec9cf9d179d3efd18b45c77e
