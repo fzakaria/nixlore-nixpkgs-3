@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] make-derivation: Don't add host-suffix to fixed-output derivations names
-Date: Mon, 08 Jan 2018 07:07:11 +0000
-Message-ID: <33589.rc160082800@nixpkgs.nixlore.dev>
-In-Reply-To: <33589.patch.218d4dc154fa@nixpkgs.nixlore.dev>
-References: <33589@nixpkgs.nixlore.dev> <33589.patch.218d4dc154fa@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jan 2018 07:10:48 +0000
+Message-ID: <33589.rc160083022@nixpkgs.nixlore.dev>
+In-Reply-To: <33589.rc160082800@nixpkgs.nixlore.dev>
+References: <33589@nixpkgs.nixlore.dev> <33589.rc160082800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33589#discussion_r160082800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33589#discussion_r160083022
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,16 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                stdenv.hostPlatform != stdenv.buildPlatform &&
 > +                (builtins.length buildInputs != 0 ||
 
-Ah so this part isn't actually true. Say we are building `compiler-rt`; it run-time depends on nothing, but cares about the host platform as much as any other platform.
+Technically, even that isn't always *necessarily* true. Yes, any of those deps mean we now need host- or target-platform-specific hashes, but for pre-built stuff (bootstrapping, proprietary, etc) we do just that. So I suppose pre-built stuff could have such deps. But unless all transitive deps were also fixed-output, it would be a total pain to keep the hash correct.
 
-In that thread, I instead meant that separately we should do a check like:
-```nix
-let
-  fixedOutputDrv = args ? outputHash;
-  noNonNativeDeps = builtins.length (depsBuildTarget ++ depsBuildTargetPropagated
-                                  ++ depsHostHost ++ depsHostHostPropagated
-                                  ++ buildInputs ++ propagatedBuildInputs
-                                  ++ depsTargetTarget ++ depsTargetTargetPropagated) == 0;
-in
-assert fixedOutputDrv -> noNonNativeDeps;
-```
+In practice, for the platform-specific deps we do use, run-time deps are hooked up in a downstream deriving, e.g. with `substituteAll` or `makeWrapper`, so I don't there's a practical reason not to have that assertion. But it would be fine to leave it for a separate PR if you like, as it might require fixing miscategorized deps / is a separate issue from this one.
