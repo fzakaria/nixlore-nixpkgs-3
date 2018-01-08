@@ -1,39 +1,15 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing: 4.15-rc4 -> 4.15-rc7
-Date: Mon, 08 Jan 2018 14:14:21 +0000
-Message-ID: <33613.patch.c864b07d09ef@nixpkgs.nixlore.dev>
-In-Reply-To: <33613@nixpkgs.nixlore.dev>
-References: <33613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mark syncthing012 and syncthing013 as insecure
+Date: Mon, 08 Jan 2018 14:29:58 +0000
+Message-ID: <33610.merged.1515421798@nixpkgs.nixlore.dev>
+In-Reply-To: <33610@nixpkgs.nixlore.dev>
+References: <33610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33613/commits/c864b07d09ef7d9ee2f76eb9eda67d5b76960dbc
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33610
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index e4dac2932bce..6143f03dc8c4 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -1,13 +1,13 @@
- { stdenv, hostPlatform, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "4.15-rc4";
--  modDirVersion = "4.15.0-rc4";
-+  version = "4.15-rc7";
-+  modDirVersion = "4.15.0-rc7";
-   extraMeta.branch = "4.15";
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "13mz21pdqk17hrwga9246cj9bkcz3xmmg0cb4mrbsrb1nv4niv0k";
-+    sha256 = "1ph3asz5cc82mj7vb5cd5n80wnf66cm9jrlpa66da8kz8za0cdkh";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+Merged into master as f84e7fe12d74fcaf76f4bc08a24b67d24cec8bb5.
