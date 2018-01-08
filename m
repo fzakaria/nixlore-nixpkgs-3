@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: On Darwin, Haskell packages that use hsc2hs cannot be built with GHCJS due to missing libiconv
-Date: Sun, 31 Dec 2017 07:46:40 +0000
-Message-ID: <25665.c354590247@nixpkgs.nixlore.dev>
-In-Reply-To: <25665@nixpkgs.nixlore.dev>
-References: <25665@nixpkgs.nixlore.dev>
+Subject: Re: [Albert help request]: open file with nautilus instead of chrome
+Date: Mon, 08 Jan 2018 21:38:37 +0000
+Message-ID: <25556.c356104737@nixpkgs.nixlore.dev>
+In-Reply-To: <25556@nixpkgs.nixlore.dev>
+References: <25556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25665#issuecomment-354590247
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25556#issuecomment-356104737
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that https://github.com/NixOS/nixpkgs/pull/26805 is in I intend to do some general cleanup of haskell related things. I recall this problem not existing on our branch, so I hope it would go away upstream with those changes too.
+@ericsagnes sorry for the late reply.
+
+```
+→ xdg-mime query default inode/directory
+org.gnome.Nautilus.desktop
+```
+Still any file or directory would be opened by `Chrome` when using `Albert` or `xdg-open`.
