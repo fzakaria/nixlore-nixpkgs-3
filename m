@@ -1,49 +1,30 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] speedometer: cleanup
-Date: Mon, 08 Jan 2018 19:47:07 +0000
-Message-ID: <33627.patch.da88c872c9ee@nixpkgs.nixlore.dev>
-In-Reply-To: <33627@nixpkgs.nixlore.dev>
-References: <33627@nixpkgs.nixlore.dev>
+Subject: superfluous dependency on zfs-util of grub
+Date: Mon, 08 Jan 2018 19:54:01 +0000
+Message-ID: <33628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33627/commits/da88c872c9eedb79224cdf4de2693fcc02b19943
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33628
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/speedometer/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+At the moment grub2 has unconditional dependency on zfs. See file pkgs/tools/misc/grub/2.0x.nix:
+```
+ , zfsSupport ? true
+```
 
-diff --git a/pkgs/os-specific/linux/speedometer/default.nix b/pkgs/os-specific/linux/speedometer/default.nix
-index 2192d69e1529..f9c971502921 100644
---- a/pkgs/os-specific/linux/speedometer/default.nix
-+++ b/pkgs/os-specific/linux/speedometer/default.nix
-@@ -3,15 +3,23 @@
- pythonPackages.buildPythonApplication rec {
-   name = "speedometer-${version}";
-   version = "2.8";
-+
-   src = fetchurl {
--    url = "https://excess.org/speedometer/speedometer-${version}.tar.gz";
-+    url = "http://excess.org/speedometer/speedometer-${version}.tar.gz";
-     sha256 = "060bikv3gwr203jbdmvawsfhc0yq0bg1m42dk8czx1nqvwvgv6fm";
-   };
-+
-   propagatedBuildInputs = [ pythonPackages.urwid ];
-+
-+  postPatch = ''
-+    sed -i "/'entry_points': {/d" setup.py
-+    sed -i "/'console_scripts': \['speedometer = speedometer:console'\],},/d" setup.py
-+  '';
-+
-   meta = with lib; {
-     description = "Measure and display the rate of data across a network connection or data being stored in a file";
--    homepage = https://excess.org/speedometer/;
--    license = licenses.gpl2;
-+    homepage = http://excess.org/speedometer/;
-+    license = licenses.lgpl21Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ Baughn ];
-   };
+I believe this is wrong, because there is a configuration option:
+
+boot.loader.grub.zfsSupport
+Whether GRUB should be built against libzfs. ZFS support is only available for GRUB v2. This option is ignored for GRUB v1.
+Type: boolean
+Default: false
+
+Even when the option is false, grub depends on zfs-util.
+
+I believe grub configuration should respect configuration option.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33628
