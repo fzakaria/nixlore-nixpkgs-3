@@ -1,25 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] librepcb-unstable: init at 2017-12-29
-Date: Mon, 08 Jan 2018 22:46:54 +0000
-Message-ID: <33630.rc160276804@nixpkgs.nixlore.dev>
-In-Reply-To: <33630.patch.900e9713c42a@nixpkgs.nixlore.dev>
-References: <33630@nixpkgs.nixlore.dev> <33630.patch.900e9713c42a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tomcat{7,8,85,9} fixes for CVE-201712617 & tomcat9 stable bump
+Date: Mon, 08 Jan 2018 22:50:02 +0000
+Message-ID: <33631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33630#discussion_r160276804
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33631
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, fetchgit, qtbase, qttools, qmake, mesa, openssl, zlib }:
-> +
-> +stdenv.mkDerivation rec {
-> +	name = "librepcb-unstable";
-> +	version = "2017-12-29";
-> +	src = fetchgit {
-> +		url = "git://github.com/LibrePCB/LibrePCB";
+###### Motivation for this change
 
-Using https for cloning is the preferred way. I switched this to `fetchFromGitHub`, which does this.
+Randomly browsed the package repo, found open RCE issues. Also updated (& renamed) tomcatUnstable to the released tomcat 9 version.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33631
+base-commit: d273f02cd194ad3f12cedf9aa89f51d4c4a36f46
