@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micro: init at 1.3.4
-Date: Mon, 08 Jan 2018 16:00:18 +0000
-Message-ID: <33533.c356008002@nixpkgs.nixlore.dev>
-In-Reply-To: <33533@nixpkgs.nixlore.dev>
-References: <33533@nixpkgs.nixlore.dev>
+Subject: Re: MACVLAN test fails since 0e7358002679ad7f35d2bd99977b9f0e403d4de2
+Date: Mon, 08 Jan 2018 16:00:51 +0000
+Message-ID: <33527.c356008208@nixpkgs.nixlore.dev>
+In-Reply-To: <33527@nixpkgs.nixlore.dev>
+References: <33527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33533#issuecomment-356008002
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33527#issuecomment-356008208
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although it doesn't have a nix syntax file yet.. worthless! :stuck_out_tongue:
+Reverted for now.
