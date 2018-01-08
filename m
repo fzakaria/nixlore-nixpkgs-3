@@ -1,15 +1,20 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: don't propagate frameworks
-Date: Mon, 08 Jan 2018 19:54:00 +0000
-Message-ID: <33153.c356077229@nixpkgs.nixlore.dev>
-In-Reply-To: <33153@nixpkgs.nixlore.dev>
-References: <33153@nixpkgs.nixlore.dev>
+Subject: Re: DNSCrypt project is closed.
+Date: Mon, 08 Jan 2018 20:22:29 +0000
+Message-ID: <33540.c356084715@nixpkgs.nixlore.dev>
+In-Reply-To: <33540@nixpkgs.nixlore.dev>
+References: <33540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33153#issuecomment-356077229
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33540#issuecomment-356084715
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem. 😃
+@Profpatsch I added `autoreconfHook` and the head commit builds but the test (nixos/dnscrypt-proxy.nix) is failing with
+```
+error while loading shared libraries: libltdl.so.7:
+```
+
+Do you know the commit of the latest release?
