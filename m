@@ -1,19 +1,22 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript-0.11.7 fails to compile on unstable (dependencies)
-Date: Mon, 08 Jan 2018 12:54:26 +0000
-Message-ID: <33355.c355958913@nixpkgs.nixlore.dev>
-In-Reply-To: <33355@nixpkgs.nixlore.dev>
-References: <33355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd: enable brotli support by default
+Date: Mon, 08 Jan 2018 13:02:56 +0000
+Message-ID: <33481.rc160138377@nixpkgs.nixlore.dev>
+In-Reply-To: <33481.rc160030524@nixpkgs.nixlore.dev>
+References: <33481@nixpkgs.nixlore.dev> <33481.rc160030524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355#issuecomment-355958913
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33481#discussion_r160138377
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #33607
+> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+> @@ -4,13 +4,15 @@
+>  , http2Support ? true, nghttp2
+>  , ldapSupport ? true, openldap
+>  , libxml2Support ? true, libxml2
+> +, brotliSupport ? true, brotli ? null
 
-I made a mistake originally and thought the build failed with the latest version of `ansi-terminal` but it turns out jailbreaking is sufficient. 
-
-I don't know what `psc-package` is sorry.
+ah, thanks for the explanation. I'll PR to keep the style consistent.
