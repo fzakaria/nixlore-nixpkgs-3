@@ -1,20 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Run check phase by default
-Date: Mon, 08 Jan 2018 04:38:49 +0000
-Message-ID: <33599@nixpkgs.nixlore.dev>
+Subject: Re: syncthing old & insecure relases
+Date: Mon, 08 Jan 2018 04:45:27 +0000
+Message-ID: <33568.c355883705@nixpkgs.nixlore.dev>
+In-Reply-To: <33568@nixpkgs.nixlore.dev>
+References: <33568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33599
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33568#issuecomment-355883705
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what other distributions do, but skipping check phases by default seems to me to be slightly unseemly to me. I rather be assuming upstream tests are valid/useful than not.
+The reason for keeping multiple versions around is due to the fairly rapid pace of development where new versions are not backwards compatible.
 
-Also, this makes a better solution for #30437. We can make the default `doCheck ? hostPlatform == buildPlatform` so that one someone rights `doCheck = true;` they indeed test in all cases as requested, but when they leave out `doCheck` altogether, only native builds get their tests run. 
-
-CC @grahamc @vcunat @globin @fpletz @dezgeg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33599
+We should *definitely* at least mark them as insecure. Feel like a PR?
