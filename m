@@ -1,33 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tomcat{7,8,85,9} fixes for CVE-201712617 & tomcat9 stable bump
-Date: Mon, 08 Jan 2018 22:50:02 +0000
-Message-ID: <33631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tomcat85: 8.5.20 -> 8.5.23 (fixes CVE-2017-12617)
+Date: Mon, 08 Jan 2018 22:50:03 +0000
+Message-ID: <33631.patch.f14a0c527a19@nixpkgs.nixlore.dev>
+In-Reply-To: <33631@nixpkgs.nixlore.dev>
+References: <33631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33631/commits/f14a0c527a1957c638837ed0a9163c72081d9abf
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+For details see [1].
 
-Randomly browsed the package repo, found open RCE issues. Also updated (& renamed) tomcatUnstable to the released tomcat 9 version.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1] http://tomcat.apache.org/security-8.html#Fixed_in_Apache_Tomcat_8.5.23
 ---
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33631
-base-commit: d273f02cd194ad3f12cedf9aa89f51d4c4a36f46
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index 6a29ecaad569..c4c098aa4cf8 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -44,8 +44,8 @@ in {
+ 
+   tomcat85 = common {
+     versionMajor = "8";
+-    versionMinor = "5.20";
+-    sha256 = "1l5cgxzaassjnfbr4rbr3wzz45idcqa8aqhphhvlx1xl8xqv6p8a";
++    versionMinor = "5.23";
++    sha256 = "1qnww70x75c0qf2wn8mkpz5lszggjnh78dpb4chyw2fnbm3wxain";
+   };
+ 
+   tomcatUnstable = common {
