@@ -1,30 +1,15 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: superfluous dependency on zfs-util of grub
-Date: Mon, 08 Jan 2018 19:54:01 +0000
-Message-ID: <33628@nixpkgs.nixlore.dev>
+Subject: Re: Double quoting in program wrappers
+Date: Mon, 08 Jan 2018 19:55:01 +0000
+Message-ID: <33625.c356077535@nixpkgs.nixlore.dev>
+In-Reply-To: <33625@nixpkgs.nixlore.dev>
+References: <33625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33628
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33625#issuecomment-356077535
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment grub2 has unconditional dependency on zfs. See file pkgs/tools/misc/grub/2.0x.nix:
-```
- , zfsSupport ? true
-```
-
-I believe this is wrong, because there is a configuration option:
-
-boot.loader.grub.zfsSupport
-Whether GRUB should be built against libzfs. ZFS support is only available for GRUB v2. This option is ignored for GRUB v1.
-Type: boolean
-Default: false
-
-Even when the option is false, grub depends on zfs-util.
-
-I believe grub configuration should respect configuration option.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33628
+Hmm, we added quoting to `makeWrapper` not long ago, and these must be some forgotten call sites... which we should fix now.
