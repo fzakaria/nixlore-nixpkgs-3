@@ -1,47 +1,49 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] httpbin: patch to fix test failures when used as dependency
-Date: Mon, 08 Jan 2018 15:36:55 +0000
-Message-ID: <33615.patch.87e3d8d214b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pytest-httpbin: 0.2.3 -> 0.3.0
+Date: Mon, 08 Jan 2018 15:36:56 +0000
+Message-ID: <33615.patch.21f007b62f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <33615@nixpkgs.nixlore.dev>
 References: <33615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33615/commits/87e3d8d214b4954b372c2e02e77e39055dba656d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33615/commits/21f007b62f6e055e8135f4dc1b858a26d11905be
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Test no longer needs to be avoided, see:
+https://github.com/kevin1024/pytest-httpbin/pull/44
 ---
- pkgs/development/python-modules/httpbin/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/pytest-httpbin/default.nix          | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpbin/default.nix b/pkgs/development/python-modules/httpbin/default.nix
-index 85874ca63a85..9d13f315432b 100644
---- a/pkgs/development/python-modules/httpbin/default.nix
-+++ b/pkgs/development/python-modules/httpbin/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , flask
- , flask_common
- , flask_limiter
-@@ -22,6 +23,16 @@ buildPythonPackage rec {
-     sha256 = "0afa0486a76305cac441b5cc80d5d4ccd82b20875da7c5119ecfe616cefef45f";
+diff --git a/pkgs/development/python-modules/pytest-httpbin/default.nix b/pkgs/development/python-modules/pytest-httpbin/default.nix
+index 6f6f79109d9b..9be7d422e74d 100644
+--- a/pkgs/development/python-modules/pytest-httpbin/default.nix
++++ b/pkgs/development/python-modules/pytest-httpbin/default.nix
+@@ -12,20 +12,18 @@
+ buildPythonPackage rec {
+   pname = "pytest-httpbin";
+   name = "${pname}-${version}";
+-  version = "0.2.3";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kevin1024";
+     repo = "pytest-httpbin";
+     rev = "v${version}";
+-    sha256 = "0j3n12jjy8cm0va8859wqra6abfyajrgh2qj8bhcngf3a72zl9ks";
++    sha256 = "0p86ljx775gxxicscs1dydmmx92r1g9bs00vdvxrsl3qdll1ksfm";
    };
  
-+  patches = [
-+    # https://github.com/kennethreitz/httpbin/issues/403
-+    # https://github.com/kennethreitz/flask-common/issues/7
-+    # https://github.com/evansd/whitenoise/issues/166
-+    (fetchpatch {
-+      url = "https://github.com/javabrett/httpbin/commit/5735c888e1e51b369fcec41b91670a90535e661e.patch";
-+      sha256 = "167h8mscdjagml33dyqk8nziiz3dqbggnkl6agsirk5270nl5f7q";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ brotlipy flask flask_common flask_limiter markupsafe decorator itsdangerous raven six ];
+-  checkPhase = ''
+-    py.test -k "not test_chunked_encoding"
+-  '';
++  checkInputs = [ pytest ];
++  checkPhase = "py.test";
  
-   # No tests
+-  buildInputs = [ pytest ];
+   propagatedBuildInputs = [ flask decorator httpbin six requests ];
+ 
+   meta = {
