@@ -1,22 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: enable brotli support by default
-Date: Mon, 08 Jan 2018 13:17:16 +0000
-Message-ID: <33481.rc160140903@nixpkgs.nixlore.dev>
-In-Reply-To: <33481.rc160030524@nixpkgs.nixlore.dev>
-References: <33481@nixpkgs.nixlore.dev> <33481.rc160030524@nixpkgs.nixlore.dev>
+Subject: Re: DNSCrypt project is closed.
+Date: Mon, 08 Jan 2018 14:00:07 +0000
+Message-ID: <33540.c355973602@nixpkgs.nixlore.dev>
+In-Reply-To: <33540@nixpkgs.nixlore.dev>
+References: <33540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33481#discussion_r160140903
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33540#issuecomment-355973602
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-> @@ -4,13 +4,15 @@
->  , http2Support ? true, nghttp2
->  , ldapSupport ? true, openldap
->  , libxml2Support ? true, libxml2
-> +, brotliSupport ? true, brotli ? null
-
-Or not. Thanks @orivej !
+Dyne.org has taken over the [project](https://github.com/dyne/dnscrypt-proxy)!
