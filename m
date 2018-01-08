@@ -1,44 +1,34 @@
-From: "erosennin" <erosennin@users.noreply.github.com>
+From: "Andrey Golovizin" <ag@sologoc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kresd: fix systemd dependency cycle
-Date: Mon, 08 Jan 2018 14:59:55 +0000
-Message-ID: <33614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kresd: fix systemd dependency cycle
+Date: Mon, 08 Jan 2018 14:59:56 +0000
+Message-ID: <33614.patch.f19d959ef1cf@nixpkgs.nixlore.dev>
+In-Reply-To: <33614@nixpkgs.nixlore.dev>
+References: <33614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33614/commits/f19d959ef1cfe9c4064f7e54d9aca7f3457767f4
 X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The unnecessary dependency of sockets.target on kresd.service causes a
+dependency cycle preventing kresd.service from starting at boot:
 
-`kresd.service` makes `sockets.target` depend on itself causing a dependency cycle:
-```
-$ systemd-analyze verify default.target
-sockets.target: Found ordering cycle on sockets.target/start
-sockets.target: Found dependency on kresd.service/start
-sockets.target: Found dependency on kresd-cachedir.service/start
-sockets.target: Found dependency on basic.target/start
-sockets.target: Found dependency on sockets.target/start
-sockets.target: Breaking ordering cycle by deleting job kresd.service/start
-kresd.service: Job kresd.service/start deleted to break ordering cycle starting with sockets.target/start
-```
-As a result, `kresd.service` won't start on system boot. This PR fixes that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+sockets.target -> kresd.service -> basic.target -> sockets.target
 ---
+ nixos/modules/services/networking/kresd.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33614
-base-commit: 85b84527f636c60bd8c0f0567bb471d491fb5a89
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+index 18e2ab9aebf1..b0b3a8480d1f 100644
+--- a/nixos/modules/services/networking/kresd.nix
++++ b/nixos/modules/services/networking/kresd.nix
+@@ -113,7 +113,6 @@ in
+ 
+       after = [ "kresd-cachedir.service" ];
+       requires = [ "kresd.socket" "kresd-cachedir.service" ];
+-      wantedBy = [ "sockets.target" ];
+     };
+   };
+ }
