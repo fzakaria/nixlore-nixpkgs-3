@@ -1,17 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "linc01n" <linc01n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leo-editor: 5.5 -> 5.6, add docutils and use pyqt56
-Date: Sun, 07 Jan 2018 23:27:02 +0000
-Message-ID: <30031.c355861779@nixpkgs.nixlore.dev>
-In-Reply-To: <30031@nixpkgs.nixlore.dev>
-References: <30031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [RDY] fcitx: fix keyboard not found
+Date: Mon, 08 Jan 2018 06:22:24 +0000
+Message-ID: <29558.c355890996@nixpkgs.nixlore.dev>
+In-Reply-To: <29558@nixpkgs.nixlore.dev>
+References: <29558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30031#issuecomment-355861779
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29558#issuecomment-355890996
+X-GitHub-Login: linc01n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay--pushed new commit, quite a bit simpler!
+Hi @teto 
+I got an error on the sha256?
 
-Turns out there's already a `pyqt56` in the python package set, so just using that instead.
+I need to update the hash to this
+
+```diff
+modified   pkgs/tools/inputmethods/fcitx/unwrapped.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     owner = "fcitx";
+     repo = "fcitx";
+     rev = version;
+-    sha256 = "1j5wqj1zcihf171p3zc8g6sn4xy5jpcxg3wmiqn32cc6226n19kb";
++    sha256 = "0rv69bacdvblka85dakz4ldpznrgwj59nqcccp5mkkn1rab4zh1r";
+   };
+```
+
+After updating the hash it works perfectly on my machine
