@@ -1,24 +1,31 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dovecot antispam [deprecated].
-Date: Mon, 08 Jan 2018 05:43:28 +0000
-Message-ID: <33601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsharp: corrected spelling mistake
+Date: Mon, 08 Jan 2018 05:45:45 +0000
+Message-ID: <33602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33601
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33602
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://github.com/NixOS/nixpkgs/blob/0653b73bf61f3a23d28c38ab7e9c69a318d433de/pkgs/servers/mail/dovecot/plugins/antispam/default.nix#L7
+###### Motivation for this change
 
-https://hg.dovecot.org/
+corrected spelling mistake
 
-> Dovecot HG repository is no longer available
-> Please use https://github.com/dovecot for accessing our open source code.
-> Dovecot antispam plugin (deprecated)
-> Dovecot metadata plugin (deprecated)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33601
+GitHub: https://github.com/NixOS/nixpkgs/pull/33602
+base-commit: 67d93902e48ff1406e73dd2f785108546e394d5f
