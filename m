@@ -1,27 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: support custom ld
-Date: Mon, 08 Jan 2018 13:30:25 +0000
-Message-ID: <33580.c355966510@nixpkgs.nixlore.dev>
-In-Reply-To: <33580@nixpkgs.nixlore.dev>
-References: <33580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Postman: init at 5.5.0
+Date: Mon, 08 Jan 2018 13:37:44 +0000
+Message-ID: <33608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33580#issuecomment-355966510
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33608
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, perhaps this isn't the best way to do this:
+###### Motivation for this change
 
-* `bintools` seems a more natural place to select the linker, and implementing this there leaves open future options such as `lld`.
+###### Things done
 
-* `config` seems wrong place for this?  This describes how things are built less than the contents of what is built (`config` seems mostly for expressing things like overrides, enabling/disabling optional features, selecting between implementations like openssl vs libressl).  Selecting linker is more akin to selecting compiler (gcc/clang/...) which is already partially done by selecting platform as part of `localSystem`/`crossSystem` (for Darwin).  Also `config` is an annoying place for settings one might want to control as part of a Hydra job :).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
------
-Future settings that are a bit distinct from linker/CC:
-* libgcc vs compiler-rt
-* libstdc++ vs libc++
-* glibc vs musl vs uclibc
+---
 
-(`libc` selection is already somewhat supported as part of `localSystem`/`crossSystem`)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33608
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
