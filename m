@@ -1,17 +1,17 @@
-From: "juselius" <juselius@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript-0.11.7 fails to compile on unstable (dependencies)
-Date: Mon, 08 Jan 2018 11:51:29 +0000
-Message-ID: <33355.c355946820@nixpkgs.nixlore.dev>
-In-Reply-To: <33355@nixpkgs.nixlore.dev>
-References: <33355@nixpkgs.nixlore.dev>
+Subject: Re: pdf-tools doesn't build epdfinfo binary
+Date: Mon, 08 Jan 2018 11:58:47 +0000
+Message-ID: <33296.c355948161@nixpkgs.nixlore.dev>
+In-Reply-To: <33296@nixpkgs.nixlore.dev>
+References: <33296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33355#issuecomment-355946820
-X-GitHub-Login: juselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33296#issuecomment-355948161
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, but how do I install the working purescript compiler? I have pulled the latest nixpkgs containing the fix, but ``nix-env -f . -iA purescirpt`` still fails with the same error.
+> I don't think this is easily fixable in the generator. I would just override `melpaPackages.pdf-tools` with a part of the expression from `emacs-packages.nix`.
 
-Btw. psc-package chokes on the turtle (==1.3.*) dependency.
+Yep, that's what the overrides are for. I don't want the generator to worry much about anything besides fetching packages and identifying dependencies.
