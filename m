@@ -1,65 +1,33 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symlinks: 1.4 -> 1.4.3
-Date: Mon, 08 Jan 2018 14:08:32 +0000
-Message-ID: <33611.patch.880c9a22b930@nixpkgs.nixlore.dev>
-In-Reply-To: <33611@nixpkgs.nixlore.dev>
-References: <33611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update gambit and gerbil
+Date: Mon, 08 Jan 2018 14:10:07 +0000
+Message-ID: <33612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33611/commits/880c9a22b9300899c063462eecf3197017e26546
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33612
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version updated by J. Brandt Buckley <brandt@runlevel1.com>
-features macOS support and has a proper license.
----
- pkgs/tools/system/symlinks/default.nix | 27 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/symlinks/default.nix b/pkgs/tools/system/symlinks/default.nix
-index ec2f90876b32..240ad9de19d1 100644
---- a/pkgs/tools/system/symlinks/default.nix
-+++ b/pkgs/tools/system/symlinks/default.nix
-@@ -2,27 +2,26 @@
- 
- stdenv.mkDerivation rec {
-   name = "symlinks-${version}";
--  version = "1.4";
-+  version = "1.4.3";
- 
-   src = fetchurl {
--    url = "http://www.ibiblio.org/pub/Linux/utils/file/${name}.tar.gz";
--    sha256 = "1683psyi8jwq6anhnkwwyaf7pfksf19v04fignd6vi52s2fnifxh";
-+    url = "https://github.com/brandt/symlinks/archive/v${version}.tar.gz";
-+    sha256 = "1cihrd3dap52z1msdhhgda7b7wy1l5ysfvyba8yxb3zjk0l5n417";
-   };
- 
-+  buildFlags = [ "CC=${stdenv.cc}/bin/cc" ];
-+
-   installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/share/man
--    cp symlinks $out/bin/
--    cp symlinks.8 $out/share/man/
-+    mkdir -p $out/bin $out/share/man/man8
-+    cp symlinks $out/bin
-+    cp symlinks.8 $out/share/man/man8
-   '';
- 
--  # No license is mentioned in the code but
--  # http://www.ibiblio.org/pub/Linux/utils/file/symlinks.lsm
--  # and other package managers list it as
--  # "(c) Mark Lord, freely distributable"
-   meta = with stdenv.lib; {
--    description = "A symbolic link maintenance utility";
--    maintainers = [ maintainers.goibhniu ];
--    platforms = platforms.linux;
-+    description = "Find and remedy problematic symbolic links on a system";
-+    homepage = "https://github.com/brandt/symlinks";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ goibhniu ckauhaus ];
-+    platforms = platforms.unix;
-   };
- }
+Significant changes in both Gambit and Gerbil since last month.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33612
+base-commit: 26ddcd55f3f95182d547f440c4ab64b6a133bd87
