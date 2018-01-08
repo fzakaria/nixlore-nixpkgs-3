@@ -1,33 +1,39 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing: 4.15-rc4 -> 4.15-rc7
-Date: Mon, 08 Jan 2018 14:14:20 +0000
-Message-ID: <33613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing: 4.15-rc4 -> 4.15-rc7
+Date: Mon, 08 Jan 2018 14:14:21 +0000
+Message-ID: <33613.patch.c864b07d09ef@nixpkgs.nixlore.dev>
+In-Reply-To: <33613@nixpkgs.nixlore.dev>
+References: <33613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33613/commits/c864b07d09ef7d9ee2f76eb9eda67d5b76960dbc
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updated the linux_testing package in order to provide a kernel version that contains the lfence &
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33613
-base-commit: d2cf59dbed73146d8b5b1e0521d1d211746170c0
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index e4dac2932bce..6143f03dc8c4 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, hostPlatform, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
+ 
+ import ./generic.nix (args // rec {
+-  version = "4.15-rc4";
+-  modDirVersion = "4.15.0-rc4";
++  version = "4.15-rc7";
++  modDirVersion = "4.15.0-rc7";
+   extraMeta.branch = "4.15";
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "13mz21pdqk17hrwga9246cj9bkcz3xmmg0cb4mrbsrb1nv4niv0k";
++    sha256 = "1ph3asz5cc82mj7vb5cd5n80wnf66cm9jrlpa66da8kz8za0cdkh";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
