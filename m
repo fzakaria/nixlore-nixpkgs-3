@@ -1,15 +1,19 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speedometer: init at 2.8
-Date: Mon, 08 Jan 2018 20:18:02 +0000
-Message-ID: <33627.c356083635@nixpkgs.nixlore.dev>
-In-Reply-To: <33627@nixpkgs.nixlore.dev>
-References: <33627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigcxx: removed patch that forced -std=c++11 in pkg-config file
+Date: Mon, 08 Jan 2018 20:25:10 +0000
+Message-ID: <33623.r87328811@nixpkgs.nixlore.dev>
+In-Reply-To: <33623@nixpkgs.nixlore.dev>
+References: <33623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33627#issuecomment-356083635
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33623#pullrequestreview-87328811
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...wait a second, that's not bash. Why is Python attempting to execute a bash script?
+Approved.
+
+Reverse dependencies build OK.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
