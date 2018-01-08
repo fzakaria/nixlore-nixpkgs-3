@@ -1,76 +1,70 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-derivation: Don't add host-suffix to fixed-output derivations names
-Date: Mon, 08 Jan 2018 00:55:31 +0000
-Message-ID: <33589.patch.218d4dc154fa@nixpkgs.nixlore.dev>
-In-Reply-To: <33589@nixpkgs.nixlore.dev>
-References: <33589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: support custom ld
+Date: Mon, 08 Jan 2018 01:18:42 +0000
+Message-ID: <33580.c355869049@nixpkgs.nixlore.dev>
+In-Reply-To: <33580@nixpkgs.nixlore.dev>
+References: <33580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33589/commits/218d4dc154faca85c5e0024c6ab7bf2d1ddac0a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33580#issuecomment-355869049
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not only does the suffix unnecessarily reduce sharing, but it also breaks
-unpacker setup hooks (e.g. that of `unzip`) which identify interesting tarballs
-using the file extension.
+`release-small` using gold has only 4 additional failures! :grin:
 
-This also means we can get rid of the splicing hacks for fetchers.
----
- pkgs/stdenv/generic/make-derivation.nix | 13 +++++++++++--
- pkgs/top-level/splice.nix               |  9 ++-------
- 2 files changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index dce715a6a53e..778f107f71e1 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -77,8 +77,13 @@ rec {
- 
-     , ... } @ attrs:
- 
--    # TODO(@Ericson2314): Make this more modular, and not O(n^2).
-     let
-+      fixedOutputDrv = attrs ? outputHash;
-+      noNonNativeDeps = builtins.length (depsBuildTarget ++ depsBuildTargetPropagated
-+                                      ++ depsHostHost ++ depsHostHostPropagated
-+                                      ++ buildInputs ++ propagatedBuildInputs
-+                                      ++ depsTargetTarget ++ depsTargetTargetPropagated) == 0;
-+      runtimeSensativeIfFixedOutput = fixedOutputDrv -> !noNonNativeDeps;
-       supportedHardeningFlags = [ "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro" "bindnow" ];
-       defaultHardeningFlags = lib.remove "pie" supportedHardeningFlags;
-       enabledHardeningOptions =
-@@ -168,7 +173,11 @@ rec {
-           # A hack to make `nix-env -qa` and `nix search` ignore broken packages.
-           # TODO(@oxij): remove this assert when something like NixOS/nix#1771 gets merged into nix.
-           name = assert validity.handled; name + lib.optionalString
--            (stdenv.hostPlatform != stdenv.buildPlatform)
-+            # Fixed-output derivations like source tarballs shouldn't get a host
-+            # suffix. But we have some weird ones with run-time deps that are
-+            # just used for their side-affects. Those might as well since the
-+            # hash can't be the same. See #32986.
-+            (stdenv.hostPlatform != stdenv.buildPlatform && runtimeSensativeIfFixedOutput)
-             ("-" + stdenv.hostPlatform.config);
- 
-           builder = attrs.realBuilder or stdenv.shell;
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index 1fde08d1d48b..078075323dd0 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -31,13 +31,8 @@ let
-     then defaultBuildHostScope
-     else assert pkgs.hostPlatform == pkgs.buildPlatform; defaultHostTargetScope;
-   defaultHostHostScope = {}; # unimplemented
--  # TODO(@Ericson2314): we shouldn't preclude run-time fetching by removing
--  # these attributes. We should have a more general solution for selecting
--  # whether `nativeDrv` or `crossDrv` is the default in `defaultScope`.
--  pkgsWithoutFetchers = lib.filterAttrs (n: _: !lib.hasPrefix "fetch" n) pkgs;
--  targetPkgsWithoutFetchers = lib.filterAttrs (n: _: !lib.hasPrefix "fetch" n) pkgs.targetPackages;
--  defaultHostTargetScope = pkgsWithoutFetchers // pkgs.xorg;
--  defaultTargetTargetScope = targetPkgsWithoutFetchers // targetPkgsWithoutFetchers.xorg or {};
-+  defaultHostTargetScope = pkgs // pkgs.xorg;
-+  defaultTargetTargetScope = pkgs.targetPackages // pkgs.targetPackages.xorg or {};
- 
-   splicer = pkgsBuildBuild: pkgsBuildHost: pkgsBuildTarget:
-             pkgsHostHost: pkgsHostTarget:
+* mono (via libgdiplus)
+```
+libtool: link: gcc -g -O2 -pthread -o .libs/testgdi testgdi.o  ../src/.libs/libgdiplus.so -lpthread /nix/store/86k0fajpxc4jzg0lzsif0xzc0s7fi6cs-fontconfig-2.12.1-lib/lib/libfontconfig.so -pthread -Wl,-rpath -Wl,/nix/store/63nyakkv0m4r1fw85wdqy7mv52yjywgf-libgdiplus-2.10.9/lib -Wl,-rpath -Wl,/nix/store/86k0fajpxc4jzg0lzsif0xzc0s7fi6cs-fontconfig-2.12.1-lib/lib
+testgdi.c:46: error: undefined reference to 'XClearWindow'
+testgdi.c:72: error: undefined reference to 'g_utf8_to_utf16'
+testgdi.c:77: error: undefined reference to 'g_free'
+testgdi.c:83: error: undefined reference to 'g_utf8_to_utf16'
+testgdi.c:88: error: undefined reference to 'g_free'
+testgdi.c:94: error: undefined reference to 'g_utf8_to_utf16'
+testgdi.c:99: error: undefined reference to 'g_free'
+testgdi.c:105: error: undefined reference to 'g_utf8_to_utf16'
+testgdi.c:110: error: undefined reference to 'g_free'
+testgdi.c:120: error: undefined reference to 'g_print'
+testgdi.c:118: error: undefined reference to 'g_print'
+testgdi.c:109: error: undefined reference to 'g_print'
+testgdi.c:107: error: undefined reference to 'g_print'
+testgdi.c:134: error: undefined reference to 'XOpenDisplay'
+testgdi.c:165: error: undefined reference to 'XCreateSimpleWindow'
+testgdi.c:169: error: undefined reference to 'XStringToKeysym'
+testgdi.c:169: error: undefined reference to 'XKeysymToKeycode'
+testgdi.c:171: error: undefined reference to 'XSelectInput'
+testgdi.c:176: error: undefined reference to 'XMapWindow'
+testgdi.c:191: error: undefined reference to 'XNextEvent'
+testgdi.c:182: error: undefined reference to 'XDestroyWindow'
+testgdi.c:149: error: undefined reference to 'XCloseDisplay'
+collect2: error: ld returned 1 exit status
+make[2]: *** [Makefile:310: testgdi] Error 1
+make[2]: Leaving directory '/build/libgdiplus-2.10.9/tests'
+make[1]: *** [Makefile:374: all-recursive] Error 1
+make[1]: Leaving directory '/build/libgdiplus-2.10.9'
+make: *** [Makefile:279: all] Error 2
+builder for '/nix/store/lxnxgvk35byg82mb6myg027xvk2a394z-libgdiplus-2.10.9.drv' failed with exit code 2
+```
+* grub:
+```
+checking if C symbols get an underscore after compilation... no
+checking whether objcopy works for absolute addresses... configure: error: gcc cannot link at address 7C00
+builder for '/nix/store/54v24qaxipwwin07av5aqpaws17gsn11-grub-0.97-patch-1.12.drv' failed with exit code 1
+```
+* mysql
+```
+/nix/store/p33cbv59w9sxyj8a7q0gg7ikaprbbcyq-binutils-2.28.1/bin/ld: error: mariadbclient.def:1:9: invalid use of VERSION in input file
+/nix/store/p33cbv59w9sxyj8a7q0gg7ikaprbbcyq-binutils-2.28.1/bin/ld: error: mariadbclient.def:254:9: invalid use of VERSION in input file
+collect2: error: ld returned 1 exit status
+make[2]: *** [libmariadb/libmariadb/CMakeFiles/libmariadb.dir/build.make:138: libmariadb/libmariadb/libmariadb.so.3] Error 1
+make[1]: *** [CMakeFiles/Makefile2:1614: libmariadb/libmariadb/CMakeFiles/libmariadb.dir/all] Error 2
+```
+* ssmtp
+```
+gcc -o ssmtp ssmtp.o arpadate.o base64.o xgethostname.o -lnsl  -lssl -DSTDC_HEADERS=1 -DHAVE_LIMITS_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYSLOG_H=1 -DHAVE_UNISTD_H=1 -DHAVE_LIBNSL=1 -DRETSIGTYPE=void -DHAVE_VPRINTF=1 -DHAVE_GETHOSTNAME=1 -DHAVE_SOCKET=1 -DHAVE_STRDUP=1 -DHAVE_STRSTR=1 -DREWRITE_DOMAIN=1 -DHAVE_SSL=1  -DSSMTPCONFDIR=\"/etc/ssmtp\" -DCONFIGURATION_FILE=\"/etc/ssmtp/ssmtp.conf\" -DREVALIASES_FILE=\"/etc/ssmtp/revaliases\"  -g -O2 -Wall
+ssmtp.c:1284: error: undefined reference to 'X509_free'
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:81: ssmtp] Error 1
+```
