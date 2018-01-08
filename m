@@ -1,28 +1,39 @@
-From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corrected spelling mistake
-Date: Mon, 08 Jan 2018 05:45:46 +0000
-Message-ID: <33602.patch.0056411afc54@nixpkgs.nixlore.dev>
-In-Reply-To: <33602@nixpkgs.nixlore.dev>
-References: <33602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stdenv: Force `doCheck` to be false when we are cross compiling
+Date: Mon, 08 Jan 2018 06:37:52 +0000
+Message-ID: <33603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33602/commits/0056411afc5424759a593aa41c3190b816603f36
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33603
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fsharp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/fsharp/default.nix b/pkgs/development/compilers/fsharp/default.nix
-index af33039d341a..5c1f931da9a2 100644
---- a/pkgs/development/compilers/fsharp/default.nix
-+++ b/pkgs/development/compilers/fsharp/default.nix
-@@ -1,4 +1,4 @@
--# Temporaririly avoid dependency on dotnetbuildhelpers to avoid rebuilding many times while working on it
-+# Temporarily avoid dependency on dotnetbuildhelpers to avoid rebuilding many times while working on it
- 
- { stdenv, fetchurl, mono, pkgconfig, dotnetbuildhelpers, autoconf, automake, which }:
- 
+This restores in effect what the old `gcc-cross-wrapper` did.
+
+I hope this will be a temporary measure. If there is consensus around issue #33599, then we can follow an explicit `dontCheck`, but default to not checking during cross builds when none is given.
+
+In anticipation of what I outline in #33599, I only simplify exactly those  `doCheck`s which are equal to `hostPlatform != buildPlatform`. I also stick a comment next to them so I can grep for them later.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @dezgeg @bgamari @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33603
+base-commit: eec050f3955d803dbee1ea66706f0bca7aa7ff88
