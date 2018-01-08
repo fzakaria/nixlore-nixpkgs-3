@@ -1,33 +1,40 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: set sysconfdir to /run/opengl-driver/etc
-Date: Mon, 08 Jan 2018 01:35:25 +0000
-Message-ID: <33590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: set sysconfdir to /run/opengl-driver/etc
+Date: Mon, 08 Jan 2018 01:35:26 +0000
+Message-ID: <33590.patch.af32623d043a@nixpkgs.nixlore.dev>
+In-Reply-To: <33590@nixpkgs.nixlore.dev>
+References: <33590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33590/commits/af32623d043a635fba54dafa67349ec1796d23b3
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows drirc to be found.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33590
-base-commit: bfb1db7a751879c83eabe823b767a71924a45bc5
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index e1fe061a9651..d343bd1112d0 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -98,7 +98,7 @@ stdenv.mkDerivation {
+ 
+   # TODO: Figure out how to enable opencl without having a runtime dependency on clang
+   configureFlags = [
+-    "--sysconfdir=/etc"
++    "--sysconfdir=${driverLink}/etc"
+     "--localstatedir=/var"
+     "--with-dri-driverdir=$(drivers)/lib/dri"
+     "--with-dri-searchpath=${driverLink}/lib/dri"
+@@ -197,7 +197,6 @@ stdenv.mkDerivation {
+   '';
+ 
+   # TODO:
+-  #  @vcunat isn't sure if drirc will be found when in $out/etc/;
+   #  check $out doesn't depend on llvm: builder failures are ignored
+   #  for some reason grep -qv '${llvmPackages.llvm}' -R "$out";
+   postFixup = ''
