@@ -1,17 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro no longer works on unstable
-Date: Mon, 08 Jan 2018 21:07:24 +0000
-Message-ID: <33619.c356096598@nixpkgs.nixlore.dev>
-In-Reply-To: <33619@nixpkgs.nixlore.dev>
-References: <33619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] librepcb-unstable: init at 2017-12-29
+Date: Mon, 08 Jan 2018 22:26:31 +0000
+Message-ID: <33630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-356096598
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33630
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndrewMorsillo Do you have the nixpkgs commits for your broken config and the last working one?
+###### Motivation for this change
 
-Are you able to use mesa?  I've kind of given up on updating amdgpu-pro due to mesa having improved a lot, and the fact that it depends on non-LTS kernels.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33630
+base-commit: 9297a84a856b18d0823b76fa38e42853e8ff3e96
