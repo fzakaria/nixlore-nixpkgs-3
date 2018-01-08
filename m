@@ -1,47 +1,33 @@
-From: "Francois-Rene Rideau" <fare@tunes.org>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gerbil: 0.12-DEV-836-gcde6802 -> 0.12-DEV-1030-gbbed3bc
-Date: Mon, 08 Jan 2018 14:10:09 +0000
-Message-ID: <33612.patch.699c8cc832fa@nixpkgs.nixlore.dev>
-In-Reply-To: <33612@nixpkgs.nixlore.dev>
-References: <33612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_testing: 4.15-rc4 -> 4.15-rc7
+Date: Mon, 08 Jan 2018 14:14:20 +0000
+Message-ID: <33613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33612/commits/699c8cc832fa55c52bcd0e62739e6fd4949c840f
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33613
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gerbil/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/gerbil/default.nix b/pkgs/development/compilers/gerbil/default.nix
-index 622107c75345..caa8acfb313b 100644
---- a/pkgs/development/compilers/gerbil/default.nix
-+++ b/pkgs/development/compilers/gerbil/default.nix
-@@ -7,11 +7,11 @@
- stdenv.mkDerivation rec {
-   name    = "gerbil-${version}";
- 
--  version = "0.12-DEV-836-gcde6802";
-+  version = "0.12-DEV-1030-gbbed3bc";
-   src = fetchgit {
-     url = "https://github.com/vyzo/gerbil.git";
--    rev = "2904b0014fac344409d0ae2ba5835d0e67ac83b5";
--    sha256 = "1nnirqdd11n6pkvidnf8pb39m45jjnpmwj2qy62di024r7ha3y18";
-+    rev = "bbed3bc4cf7bcaa64eaabdf097192bfcc2bfc928";
-+    sha256 = "1dc0j143j860yq72lfjp71fin7hpsy1426azz7rl1szxvjfb7h4r";
-   };
- 
-   buildInputs = [
-@@ -36,6 +36,9 @@ stdenv.mkDerivation rec {
-     # Enable all optional libraries
-     substituteInPlace "src/std/build-features.ss" --replace '#f' '#t'
- 
-+    # gxprof testing uses $HOME/.cache/gerbil/gxc
-+    export HOME=$$PWD
-+
-     # Build, replacing make by build.sh
-     ( cd src && sh build.sh )
- 
+Updated the linux_testing package in order to provide a kernel version that contains the lfence &
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33613
+base-commit: d2cf59dbed73146d8b5b1e0521d1d211746170c0
