@@ -1,39 +1,47 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gambit: 4.8.8-415-g29ed48bb -> 4.8.8-427-g37b111a5
-Date: Mon, 08 Jan 2018 14:10:08 +0000
-Message-ID: <33612.patch.aa87655318d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gerbil: 0.12-DEV-836-gcde6802 -> 0.12-DEV-1030-gbbed3bc
+Date: Mon, 08 Jan 2018 14:10:09 +0000
+Message-ID: <33612.patch.699c8cc832fa@nixpkgs.nixlore.dev>
 In-Reply-To: <33612@nixpkgs.nixlore.dev>
 References: <33612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33612/commits/aa87655318d0a95b65bc25ced879341b9a83339f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33612/commits/699c8cc832fa55c52bcd0e62739e6fd4949c840f
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gambit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/gerbil/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
-index b70d3649bb9a..01463f091c29 100644
---- a/pkgs/development/compilers/gambit/default.nix
-+++ b/pkgs/development/compilers/gambit/default.nix
-@@ -4,13 +4,13 @@
- 
+diff --git a/pkgs/development/compilers/gerbil/default.nix b/pkgs/development/compilers/gerbil/default.nix
+index 622107c75345..caa8acfb313b 100644
+--- a/pkgs/development/compilers/gerbil/default.nix
++++ b/pkgs/development/compilers/gerbil/default.nix
+@@ -7,11 +7,11 @@
  stdenv.mkDerivation rec {
-   name    = "gambit-${version}";
--  version = "4.8.8-415-g29ed48bb";
-+  version = "4.8.8-427-g37b111a5";
-   bootstrap = import ./bootstrap.nix ( pkgs );
+   name    = "gerbil-${version}";
  
+-  version = "0.12-DEV-836-gcde6802";
++  version = "0.12-DEV-1030-gbbed3bc";
    src = fetchgit {
-     url = "https://github.com/feeley/gambit.git";
--    rev = "29ed48bb688e8302d2430b5d24a2fc7c2039aeec";
--    sha256 = "1h3kmczvjir0pi6cmqa2bsc09n68jhw0bxq7m6w4b1f0xvgvn3fr";
-+    rev = "37b111a5ca3aeff9dc6cb8be470277a8c1e80f24";
-+    sha256 = "14l7jql9nh7bjs6c822a17rcp9583l6bb5kiq95allgyf229vy50";
+     url = "https://github.com/vyzo/gerbil.git";
+-    rev = "2904b0014fac344409d0ae2ba5835d0e67ac83b5";
+-    sha256 = "1nnirqdd11n6pkvidnf8pb39m45jjnpmwj2qy62di024r7ha3y18";
++    rev = "bbed3bc4cf7bcaa64eaabdf097192bfcc2bfc928";
++    sha256 = "1dc0j143j860yq72lfjp71fin7hpsy1426azz7rl1szxvjfb7h4r";
    };
  
-   buildInputs = [ openssl git autoconf bootstrap ];
+   buildInputs = [
+@@ -36,6 +36,9 @@ stdenv.mkDerivation rec {
+     # Enable all optional libraries
+     substituteInPlace "src/std/build-features.ss" --replace '#f' '#t'
+ 
++    # gxprof testing uses $HOME/.cache/gerbil/gxc
++    export HOME=$$PWD
++
+     # Build, replacing make by build.sh
+     ( cd src && sh build.sh )
+ 
