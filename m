@@ -1,54 +1,33 @@
-From: "melsigl" <melsigl@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pepper Flash Download Error for Chromium
-Date: Tue, 09 Jan 2018 13:17:40 +0000
-Message-ID: <33648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] schedulingPriority should be an int, fix check-meta type and in-tree use
+Date: Tue, 09 Jan 2018 13:26:53 +0000
+Message-ID: <33649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33648
-X-GitHub-Login: melsigl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33649
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Enabling `enablePepperFlash` for Chromium in nixos' configuration file leads to 404 error due to wrong URL. Seems like either version or URL changed. 
+https://github.com/NixOS/nix/pull/1786
 
-Could be a reocurring problem as this has been reported with issue #30308.
+###### Things done
 
-### Steps to reproduce
-in `/etc/nixos/configuration.nix`:
-```
-nixpkgs.config.chromium = {
-  enablePepperFlash = true;
-};
-```
-leads to the following error while running `nixos-rebuild switch`
-```
-trying https://fpdownload.adobe.com/pub/flashplayer/pdc/28.0.0.126/flash_player_ppapi_linux.x86_64.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download flash_player_ppapi_linux.x86_64.tar.gz from any mirror
-builder for ‘/nix/store/f62srdklkll7vxicqpziv20cmzih4sd6-flash_player_ppapi_linux.x86_64.tar.gz.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/8pc18f626h9fxa5yg2hxnkvzpsgl0s8m-flashplayer-ppapi-28.0.0.126.drv’: 1 dependencies couldn't be built
-building path(s) ‘/nix/store/ldnwi6nnhfxqm1vsnlgm7yff71l760hc-gdm-password.pam’
-cannot build derivation ‘/nix/store/nqhaaiy8r6qfbz4w96n6nvrc0nc7yk8p-chromium-63.0.3239.108.drv’: 1 dependencies couldn't be built
-```
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.75, NixOS, 17.09.2631.0653b73bf61 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2652.3ff874c06af"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-
-can anyone look into it? thanks
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33648
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33649
+base-commit: a18da9b6895fa48039fbdca88ada1c3be123e7e2
