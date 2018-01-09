@@ -1,64 +1,66 @@
-From: "Felix Breidenstein" <mail@felixbreidenstein.de>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] vincenty: init at 0.1.4
-Date: Tue, 09 Jan 2018 22:31:19 +0000
-Message-ID: <33675.patch.a474a711be78@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] astral: init at 1.4
+Date: Tue, 09 Jan 2018 22:31:20 +0000
+Message-ID: <33675.patch.f9a7fc5faf8d@nixpkgs.nixlore.dev>
 In-Reply-To: <33675@nixpkgs.nixlore.dev>
 References: <33675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675/commits/a474a711be78a6af1bd0ef00e0dbfe0fadd77b5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675/commits/f9a7fc5faf8d0a15627f4b6537873a15a5e8ae0d
 X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vincenty/default.nix       | 25 +++++++++++++++++++
+ .../python-modules/astral/default.nix         | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/vincenty/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/astral/default.nix
 
-diff --git a/pkgs/development/python-modules/vincenty/default.nix b/pkgs/development/python-modules/vincenty/default.nix
+diff --git a/pkgs/development/python-modules/astral/default.nix b/pkgs/development/python-modules/astral/default.nix
 new file mode 100644
-index 000000000000..0d10dbb97735
+index 000000000000..4b9aec5e9aae
 --- /dev/null
-+++ b/pkgs/development/python-modules/vincenty/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchPypi, buildPythonApplication }:
++++ b/pkgs/development/python-modules/astral/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytz, pytest }:
 +
-+buildPythonApplication rec {
-+  name = "${pname}-${version}";
-+  version = "0.1.4";
-+  pname = "vincenty";
++buildPythonPackage rec {
++  pname = "astral";
++  version = "1.4";
++  name  = "${pname}-${version}";
 +
 +  src = fetchPypi {
-+    inherit version pname;
-+    sha256 = "0nkqhbhrqar4jab7rvxfyjh2sh8d9v6ir861f6yrqdjzhggg58pa";
++    inherit pname version;
++    extension = "zip";
++    sha256 = "1zm1ypc6w279gh7lbgsfbzfxk2x4gihlq3rfh59hj70hmhjwiwp7";
 +  };
 +
-+  # Project does not have any tests
-+  doCheck = false;
++  propagatedBuildInputs = [ pytz ];
++
++  checkInputs = [ pytest ];
++  checkPhase = ''
++    py.test -k "not test_GoogleLocator"
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/maurycyp/vincenty/;
-+    description = " Calculate the geographical distance between 2 points with extreme accuracy";
-+    license = licenses.unlicense;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ f-breidenstein ];
++    description = "Calculations for the position of the sun and the moon";
++    homepage = https://github.com/sffjunkie/astral/;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ flokli ];
 +  };
 +}
-+
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47563ac163b3..957a0bb006a3 100644
+index 957a0bb006a3..9433edc3c856 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22591,6 +22591,8 @@ EOF
+@@ -165,6 +165,8 @@ in {
  
-   vine = callPackage ../development/python-modules/vine { };
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
  
-+  vincenty = callPackage ../development/python-modules/vincenty { };
++  astral = callPackage ../development/python-modules/astral { };
 +
-   wp_export_parser = buildPythonPackage rec {
-     name = "${pname}-${version}";
-     pname = "wp_export_parser";
+   astropy = callPackage ../development/python-modules/astropy {  };
+ 
+   augeas = callPackage ../development/python-modules/augeas {
