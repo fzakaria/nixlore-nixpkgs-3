@@ -1,15 +1,32 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mumble-1.2.19 doesn't compile
-Date: Tue, 09 Jan 2018 19:39:39 +0000
-Message-ID: <33655.c356391421@nixpkgs.nixlore.dev>
-In-Reply-To: <33655@nixpkgs.nixlore.dev>
-References: <33655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-iris: 3.8.2 -> 3.11.0
+Date: Tue, 09 Jan 2018 19:51:00 +0000
+Message-ID: <33667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33655#issuecomment-356391421
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33667
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be related to recent boost update to 1.66 in nixpkgs. Upstream issue - https://github.com/mumble-voip/mumble/issues/3281.
+###### Motivation for this change
+Upstream update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33667
+base-commit: 17bdefd1425dc91f77b4645e858992d944917bb2
