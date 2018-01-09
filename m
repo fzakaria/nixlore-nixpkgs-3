@@ -1,15 +1,15 @@
-From: "jaens" <jaens@users.noreply.github.com>
+From: "Taeradan" <Taeradan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The OVMF's version is too old for using Q35 chipset with QEMU/KVM and OVMF.
-Date: Tue, 09 Jan 2018 05:18:45 +0000
-Message-ID: <27568.c356183008@nixpkgs.nixlore.dev>
-In-Reply-To: <27568@nixpkgs.nixlore.dev>
-References: <27568@nixpkgs.nixlore.dev>
+Subject: Re: Subsonic has gone closed-source. We should replace it with a maintained, free fork
+Date: Tue, 09 Jan 2018 14:52:11 +0000
+Message-ID: <28014.c356305792@nixpkgs.nixlore.dev>
+In-Reply-To: <28014@nixpkgs.nixlore.dev>
+References: <28014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27568#issuecomment-356183008
-X-GitHub-Login: jaens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28014#issuecomment-356305792
+X-GitHub-Login: Taeradan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `OVMF`/`edk2` packages have been updated to `edk2-2017-12-05` so it should probably work now?
+I have been using airsonic on nixos-unstable for about a week now and it works without trouble. Shouldn't we close the issue ?
