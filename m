@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "evelant" <evelant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system: socket unit restart logic
-Date: Tue, 09 Jan 2018 20:23:50 +0000
-Message-ID: <33661.c356403306@nixpkgs.nixlore.dev>
-In-Reply-To: <33661@nixpkgs.nixlore.dev>
-References: <33661@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro no longer works on unstable
+Date: Tue, 09 Jan 2018 20:30:37 +0000
+Message-ID: <33619.c356404992@nixpkgs.nixlore.dev>
+In-Reply-To: <33619@nixpkgs.nixlore.dev>
+References: <33619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33661#issuecomment-356403306
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-356404992
+X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not familiar enough to review this properly, but just a thought: is there a simple way to test/reproduce this behavior? Asking both for myself but also because it'd be nice to have it as a nixos test to avoid regressing.  Thanks for tackling this!
+@corngood There is a PR to bring amdgpu-pro up to 17.40 (I think latest is 17.50) https://github.com/NixOS/nixpkgs/pull/31644
+
+That might be a good place to start trying to get the latest version working. I gave it a shot but I don't have the expertise to solve the compilation issues.
