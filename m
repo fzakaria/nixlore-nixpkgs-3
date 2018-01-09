@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Make GHC work on armv7l-linux
-Date: Tue, 09 Jan 2018 18:58:53 +0000
-Message-ID: <33405.r87622259@nixpkgs.nixlore.dev>
-In-Reply-To: <33405@nixpkgs.nixlore.dev>
-References: <33405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb: fix missing modprobe dependency
+Date: Tue, 09 Jan 2018 19:01:51 +0000
+Message-ID: <33287.c356381222@nixpkgs.nixlore.dev>
+In-Reply-To: <33287@nixpkgs.nixlore.dev>
+References: <33287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33405#pullrequestreview-87622259
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33287#issuecomment-356381222
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dhess might you have any time to change these accordingly?
+You're right. I patched the package instead.
