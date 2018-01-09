@@ -1,17 +1,17 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Wayland Support
-Date: Sat, 23 Dec 2017 19:57:39 +0000
-Message-ID: <5071.c353745044@nixpkgs.nixlore.dev>
-In-Reply-To: <5071@nixpkgs.nixlore.dev>
-References: <5071@nixpkgs.nixlore.dev>
+Subject: Re: mysql.initialScript appears to be broken
+Date: Tue, 09 Jan 2018 03:54:51 +0000
+Message-ID: <5227.c356172877@nixpkgs.nixlore.dev>
+In-Reply-To: <5227@nixpkgs.nixlore.dev>
+References: <5227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-353745044
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5227#issuecomment-356172877
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow me to retract my previous comment. After some hair-pulling, and a lot of debugging, it turned out to be a kernel issue -- to wit, the GPU driver was subtly broken on 4.9 in a way that let X fall back to pure 2D output. Wayland, of course, depends on OpenGL being available.
+This was an issue for me, but @lethalman's comment sorted it. If I disable `services.mysql`, then `sudo rm -r /var/db/mysql`, then re-enable `services.mysql`. It runs `initialScript` again.
 
-Some of it may still be applicable, but I'll sort that out by way of PRs instead.
+Separately, I've discovered some issues with quoting. I think the SQL commands involving `initialDatabases` should surround `${database.name}` with backticks. I tried setting a `name` to e.g. `` "`some-db`" ``, but then the script tried to `! test -e "${cfg.dataDir}/${database.name}"`, which won't work with backticks..
