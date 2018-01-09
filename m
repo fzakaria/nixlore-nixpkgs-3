@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] mate-desktop: some fixes, improvements, and new packages
-Date: Mon, 08 Jan 2018 22:42:05 +0000
-Message-ID: <33039.rc160275838@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2018 00:39:39 +0000
+Message-ID: <33039.rc160294393@nixpkgs.nixlore.dev>
 In-Reply-To: <33039.rc160269597@nixpkgs.nixlore.dev>
 References: <33039@nixpkgs.nixlore.dev> <33039.rc160269597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039#discussion_r160275838
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33039#discussion_r160294393
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  configureFlags = [ "--with-cajadir=$$out/lib/caja/extensions-2.0" ];
 
-Searching for `'$$'` in nix files shows several other cases of using `'$$'` in `configureFlags`.
+Ok, fair enough. But it really is a bad pattern to do, it's a completely unpredictable whether it's going to work or not, or even fail silently.
+
+For example before commit 3d59a8e1a8341d09689d4ace8765ae134c264fe7 ncurses appeared to build fine, but the pkgconfig file was wrong, containing unexpanded `$(out)` / `$$out` etc.
