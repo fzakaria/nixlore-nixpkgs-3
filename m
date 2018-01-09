@@ -1,33 +1,45 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] schedulingPriority should be an int, fix check-meta type and in-tree use
-Date: Tue, 09 Jan 2018 13:26:53 +0000
-Message-ID: <33649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] schedulingPriority should be an int, fix check-meta type and in-tree use
+Date: Tue, 09 Jan 2018 13:26:54 +0000
+Message-ID: <33649.patch.9721ed22e803@nixpkgs.nixlore.dev>
+In-Reply-To: <33649@nixpkgs.nixlore.dev>
+References: <33649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33649/commits/9721ed22e80356c3f604324ec4ebcf720438df1c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nix/pull/1786
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/release/source-tarball.nix | 2 +-
+ pkgs/stdenv/generic/check-meta.nix            | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33649
-base-commit: a18da9b6895fa48039fbdca88ada1c3be123e7e2
+diff --git a/pkgs/build-support/release/source-tarball.nix b/pkgs/build-support/release/source-tarball.nix
+index 5e1785446441..c7129ae83f92 100644
+--- a/pkgs/build-support/release/source-tarball.nix
++++ b/pkgs/build-support/release/source-tarball.nix
+@@ -123,7 +123,7 @@ stdenv.mkDerivation (
+ 
+       # Tarball builds are generally important, so give them a high
+       # default priority.
+-      schedulingPriority = "200";
++      schedulingPriority = 200;
+     };
+   }
+ 
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index cd20c4a3cefc..6ae6e646e989 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -162,7 +162,7 @@ let
+     position = str;
+     repositories = attrsOf str;
+     isBuildPythonPackage = platforms;
+-    schedulingPriority = str;
++    schedulingPriority = int;
+     downloadURLRegexp = str;
+     isFcitxEngine = bool;
+     isIbusEngine = bool;
