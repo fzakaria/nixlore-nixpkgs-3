@@ -1,66 +1,81 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Felix Breidenstein" <mail@felixbreidenstein.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] astral: init at 1.4
-Date: Tue, 09 Jan 2018 22:31:20 +0000
-Message-ID: <33675.patch.f9a7fc5faf8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] home-assistant: init at 0.60.1
+Date: Tue, 09 Jan 2018 22:31:21 +0000
+Message-ID: <33675.patch.be48259c1070@nixpkgs.nixlore.dev>
 In-Reply-To: <33675@nixpkgs.nixlore.dev>
 References: <33675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675/commits/f9a7fc5faf8d0a15627f4b6537873a15a5e8ae0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675/commits/be48259c1070bbb565314cc206ccc4b68b36ffb5
 X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests are currently disabled due to many errors. There are also pending
+commits on the 'dev' branch which fixes some tests.
+Also home-assistant installs more dependencies dynamically on every start
+via pip. This still needs to be fixed.
 ---
- .../python-modules/astral/default.nix         | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/astral/default.nix
+ pkgs/servers/home-assistant/default.nix | 38 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/default.nix
 
-diff --git a/pkgs/development/python-modules/astral/default.nix b/pkgs/development/python-modules/astral/default.nix
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
 new file mode 100644
-index 000000000000..4b9aec5e9aae
+index 000000000000..8687696a3797
 --- /dev/null
-+++ b/pkgs/development/python-modules/astral/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytz, pytest }:
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub, fetchurl, python3Packages, git, nmap }:
 +
-+buildPythonPackage rec {
-+  pname = "astral";
-+  version = "1.4";
-+  name  = "${pname}-${version}";
++python3Packages.buildPythonApplication rec {
++  name = "${pname}-${version}";
++  version = "0.60.1";
++  pname = "homeassistant";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "1zm1ypc6w279gh7lbgsfbzfxk2x4gihlq3rfh59hj70hmhjwiwp7";
++  src = fetchFromGitHub {
++    owner = "home-assistant";
++    repo = "home-assistant";
++    rev = version;
++    sha256 = "164a87dh4zxw1a5nmlgwjc1nls0d4jjhdy5pzz43pgnwhhflbph3";
 +  };
 +
-+  propagatedBuildInputs = [ pytz ];
-+
-+  checkInputs = [ pytest ];
-+  checkPhase = ''
-+    py.test -k "not test_GoogleLocator"
++  patchPhase = ''
++	sed -i 's/yarl==/yarl>=/' setup.py
++	sed -i 's/aiohttp==/aiohttp>=/' setup.py
 +  '';
 +
++  propagatedBuildInputs = with python3Packages; [ astral certifi netifaces pip vincenty webcolors pyyaml yarl
++                                                  aiohttp-cors voluptuous async-timeout requests aiohttp jinja2
++                                                  pytz chardet setuptools_scm typing git nmap ];
++
++
++ #checkInputs = [ python3Packages.pytest python3Packages.sqlalchemy ];
++ # Disable tests for now due to many failing checks caused by network and fs access
++ doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Calculations for the position of the sun and the moon";
-+    homepage = https://github.com/sffjunkie/astral/;
++    homepage = https://home-assistant.io/;
++    description = "An open-source home automation platform running on Python 3";
 +    license = licenses.asl20;
-+    maintainers = with maintainers; [ flokli ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ f-breidenstein ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 957a0bb006a3..9433edc3c856 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -165,6 +165,8 @@ in {
- 
-   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
- 
-+  astral = callPackage ../development/python-modules/astral { };
 +
-   astropy = callPackage ../development/python-modules/astropy {  };
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a25521ce5375..a0fbb8d8ce40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11851,6 +11851,8 @@ with pkgs;
  
-   augeas = callPackage ../development/python-modules/augeas {
+   hbase = callPackage ../servers/hbase {};
+ 
++  home-assistant = callPackage ../servers/home-assistant { };
++
+   hiawatha = callPackage ../servers/http/hiawatha {};
+ 
+   ircdHybrid = callPackage ../servers/irc/ircd-hybrid { };
