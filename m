@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reworked Cassandra Module
-Date: Mon, 08 Jan 2018 08:29:49 +0000
-Message-ID: <31410.c355906756@nixpkgs.nixlore.dev>
-In-Reply-To: <31410@nixpkgs.nixlore.dev>
-References: <31410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [wip] kernel: attempt to rerun unpackPhase if sthg fishy (e.g. buildRoot unset)
+Date: Tue, 09 Jan 2018 05:04:14 +0000
+Message-ID: <31463.c356181179@nixpkgs.nixlore.dev>
+In-Reply-To: <31463@nixpkgs.nixlore.dev>
+References: <31463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31410#issuecomment-355906756
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463#issuecomment-356181179
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, you asked what else could be done ;). Separate PRs may help to get some of the work merged more quickly. It also fits the contributing guidelines a bit better, although that is up for interpretation.
+Closing this, there are so many ways kernel building could be improved, this deserves a more comprehensive approach.
