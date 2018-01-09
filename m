@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyslurm: bump to unbreak
-Date: Tue, 09 Jan 2018 15:48:16 +0000
-Message-ID: <33640.c356323184@nixpkgs.nixlore.dev>
-In-Reply-To: <33640@nixpkgs.nixlore.dev>
-References: <33640@nixpkgs.nixlore.dev>
+Subject: Re: (all?) rust projects need hashes updated, broken by recent change
+Date: Tue, 09 Jan 2018 15:49:19 +0000
+Message-ID: <33647.c356323524@nixpkgs.nixlore.dev>
+In-Reply-To: <33647@nixpkgs.nixlore.dev>
+References: <33647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33640#issuecomment-356323184
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33647#issuecomment-356323524
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Are you able to get the package tests working? It seems like you have to add `nose` to `checkInputs` and define `checkPhase = "cd ..; nose pyslurm-${src.rev}-src/tests"`but then the tests fail. I haven't used `pyslurm` or `slurm` before so maybe you have an idea.
-
-We will also need this patch or a bump (of both packges) on master.
+Looks like this has been reverted on master (https://github.com/NixOS/nixpkgs/commit/7c5430c27c910e35805530d563352911690c7c57), closing!
