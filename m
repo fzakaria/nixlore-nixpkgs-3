@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages attempt to run `make check` while cross compiling
-Date: Mon, 08 Jan 2018 17:02:04 +0000
-Message-ID: <30437.c356027489@nixpkgs.nixlore.dev>
-In-Reply-To: <30437@nixpkgs.nixlore.dev>
-References: <30437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust build support: Find Cargo.lock file upwards in tree
+Date: Tue, 09 Jan 2018 10:18:27 +0000
+Message-ID: <30412.c356241539@nixpkgs.nixlore.dev>
+In-Reply-To: <30412@nixpkgs.nixlore.dev>
+References: <30412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30437#issuecomment-356027489
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30412#issuecomment-356241539
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed.
+I am not sure whether #30088 (especially 5f8cf0048ea089fa73d17512fc4f9f0f0644e225) solved this issue as well.
+
+@Mic92 , @zimbatm and @kevincox can you state whether this is solved?
