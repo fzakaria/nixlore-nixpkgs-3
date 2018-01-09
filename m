@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kresd: fix systemd dependency cycle
-Date: Tue, 09 Jan 2018 15:10:52 +0000
-Message-ID: <33614.c356311542@nixpkgs.nixlore.dev>
-In-Reply-To: <33614@nixpkgs.nixlore.dev>
-References: <33614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speedometer: init at 2.8
+Date: Tue, 09 Jan 2018 15:13:23 +0000
+Message-ID: <33627.c356312333@nixpkgs.nixlore.dev>
+In-Reply-To: <33627@nixpkgs.nixlore.dev>
+References: <33627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33614#issuecomment-356311542
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33627#issuecomment-356312333
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I get the warning but the service always starts anyway.
+Ah, I see. I'll report it upstream. :)
