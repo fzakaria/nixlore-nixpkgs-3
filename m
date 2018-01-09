@@ -1,15 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Add papis: 0.5.0
-Date: Tue, 09 Jan 2018 10:08:03 +0000
-Message-ID: <32760.c356238849@nixpkgs.nixlore.dev>
-In-Reply-To: <32760@nixpkgs.nixlore.dev>
-References: <32760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update vdirsyncer
+Date: Tue, 09 Jan 2018 11:53:42 +0000
+Message-ID: <33052.rc160386828@nixpkgs.nixlore.dev>
+In-Reply-To: <33052.patch.c94265c4edcf@nixpkgs.nixlore.dev>
+References: <33052@nixpkgs.nixlore.dev> <33052.patch.c94265c4edcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32760#issuecomment-356238849
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33052#discussion_r160386828
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still fails because of `builder for ‘/nix/store/gs64w0j7yfyw80zb1q8hvyn1b775p9am-python2.7-pylibgen-1.3.0.drv’ failed with exit code 1`.
+> diff --git a/pkgs/development/python-modules/milksnake/default.nix b/pkgs/development/python-modules/milksnake/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, buildPythonPackage, fetchurl, cffi }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "milksnake";
+> +  version = "0.1.1";
+> +
+> +  src = fetchurl {
+
+fetchPypi with `extension = "zip";`
