@@ -1,30 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sambaMaster: init at 4.8_2017-12-25
-Date: Tue, 09 Jan 2018 22:49:46 +0000
-Message-ID: <33256.r87684329@nixpkgs.nixlore.dev>
-In-Reply-To: <33256@nixpkgs.nixlore.dev>
-References: <33256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update LLVM default 4 -> 5
+Date: Tue, 09 Jan 2018 22:53:56 +0000
+Message-ID: <33374.r87685214@nixpkgs.nixlore.dev>
+In-Reply-To: <33374@nixpkgs.nixlore.dev>
+References: <33374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33256#pullrequestreview-87684329
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33374#pullrequestreview-87685214
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+Looks like this pulls in a bunch of extra stuff that shouldn't be in the darwin stdenv.
 
 ```
-
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 27092  100 27092    0     0  27092      0  0:00:01 --:--:--  0:00:01 45304
-
-fetching path ‘/nix/store/lcz15kqnmm40pwjlnlclr8m2b6gncxag-nixos-test-driver’...
-fetching path ‘/nix/store/5hx1kiwg3zp3is41pfyrq67bdrpym0bw-zstd-1.3.3’...
-building path(s) ‘/nix/store/xv9xbqmlzxb0b3aai73m13iy0v36r8yg-append-initrd-secrets’
-killing process 53947
-killing process 53945
-killing process 53946
-error: a ‘aarch64-linux’ is required to build ‘/nix/store/5kvcmpvrm9bd27a8rniymiq0qir035c5-append-initrd-secrets.drv’, but I am a ‘x86_64-linux’
+output '/nix/store/30md77sa06dyz4xck99fzfj8v9rwc6i2-stdenv-darwin' is not allowed to refer to the following paths:
+	/nix/store/4q1c84f1ynfvsd85a932375sg0jc89v8-bootstrap-tools
+	/nix/store/54dlyn7qxp4lpjk55a8fr4s8bcslyqvc-coreutils-8.29
+	/nix/store/5jp8k3v9yi342wk1d34d9qqc8qycprh4-sqlite-3.21.0
+	/nix/store/9b2kv6px747r7q3x33vd0msbsr747bms-gdbm-1.13
+	/nix/store/d5wdi9cjqaq8052qdw4xi1vqk90630mc-python-2.7.14
+	/nix/store/gy7qv8z26ig3dbg1g9g970ys01hnbvyq-readline-6.3p08
+	/nix/store/m212ikxbnvhiycw54110v2bslclam2gs-gmp-6.1.2
+	/nix/store/sa86zrsrn1m4ihm0r4159vxr029w8mh9-bzip2-1.0.6.0.1
+	/nix/store/xy0jx6gkv4bjs8xyi52vwn0kn8anx3in-ncurses-5.9
 ```
