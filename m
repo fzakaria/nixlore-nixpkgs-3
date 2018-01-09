@@ -1,27 +1,35 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver: inits at 4.3.2
-Date: Tue, 09 Jan 2018 07:11:46 +0000
-Message-ID: <33633.rc160331709@nixpkgs.nixlore.dev>
-In-Reply-To: <33633.patch.a4d529d36f43@nixpkgs.nixlore.dev>
-References: <33633@nixpkgs.nixlore.dev> <33633.patch.a4d529d36f43@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyslurm: bump to unbreak
+Date: Tue, 09 Jan 2018 07:13:40 +0000
+Message-ID: <33640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33633#discussion_r160331709
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33640
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +    mkdir -p $out/share/pixmaps
-> +    ln -s $out/dbeaver/icon.xpm $out/share/pixmaps/dbeaver.xpm
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://dbeaver.jkiss.org;
-> +    description = "Universal SQL Client for developers, SQL programmers, database administrators and analysts. Supports all popular databases: MySQL, PostgreSQL, MariaDB, SQLite, etc";
+Fixes: bd9512f217 ('slurm: 17.02.6 -> 17.02.9 for CVE-2017-15566')
 
-personal taste: I prefer to wrap those long lines.
+###### Motivation for this change
+
+Update is needed to make pyslurm work with never slurm.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33640
+base-commit: 9cb6216fba76288e703248c651bc37c115673a9d
