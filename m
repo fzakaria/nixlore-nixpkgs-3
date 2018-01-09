@@ -1,17 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-cash: 3.1.1 -> 3.1.2
-Date: Tue, 09 Jan 2018 19:36:02 +0000
-Message-ID: <33663.c356390477@nixpkgs.nixlore.dev>
-In-Reply-To: <33663@nixpkgs.nixlore.dev>
-References: <33663@nixpkgs.nixlore.dev>
+Subject: Re: mumble-1.2.19 doesn't compile
+Date: Tue, 09 Jan 2018 19:39:39 +0000
+Message-ID: <33655.c356391421@nixpkgs.nixlore.dev>
+In-Reply-To: <33655@nixpkgs.nixlore.dev>
+References: <33655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33663#issuecomment-356390477
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33655#issuecomment-356391421
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-Backported as 58ad92635b5d6daffc13326d7cc711e0b71a92e7
+Seems to be related to recent boost update to 1.66 in nixpkgs. Upstream issue - https://github.com/mumble-voip/mumble/issues/3281.
