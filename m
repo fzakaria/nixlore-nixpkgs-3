@@ -1,15 +1,28 @@
-From: "rfhayashi" <rfhayashi@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightworks: init at 14.0.0
-Date: Sun, 07 Jan 2018 13:30:38 +0000
-Message-ID: <25552.c355822969@nixpkgs.nixlore.dev>
-In-Reply-To: <25552@nixpkgs.nixlore.dev>
-References: <25552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: check if multiple versions of a package in a closure
+Date: Tue, 09 Jan 2018 22:38:40 +0000
+Message-ID: <25506.rc160544928@nixpkgs.nixlore.dev>
+In-Reply-To: <25506.rc115339676@nixpkgs.nixlore.dev>
+References: <25506@nixpkgs.nixlore.dev> <25506.rc115339676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25552#issuecomment-355822969
-X-GitHub-Login: rfhayashi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25506#discussion_r160544928
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@antonxy, I'm getting `/nix/store/z68sscqishcgpag75y8l0n0bi8ghcfk9-lightworks-14.0.0/lib/lightworks/ntcardvt: /nix/store/fapd1dnr70w57sd7lp5zzmzml6km9037-openssl-1.0.2n/lib/libcrypto.so.1.0.0: no version information available (required by /nix/store/z68sscqishcgpag75y8l0n0bi8ghcfk9-lightworks-14.0.0/lib/lightworks/libOSPrivate.so)` when running lightworks using this package. Do you know how to fix it? Let me know if I should report that somewhere else.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -88,6 +123,9 @@ in {
+>  
+>    vowpalwabbit = callPackage ../development/python-modules/vowpalwabbit { pythonPackages = self; };
+>  
+> +#   unique = assertUniqueNames [ self.django_1_6.name self.django_1_8.name self.numpy.name ];
+> +  unique = assertUniquePythonPackages [ self.django_1_6 self.django_1_8 self.numpy ];
+> +
+
+@FRidh 👍 looks like a good start
+
+I suppose this should be done automatically by buildPythonPackage
+
+and sorry for the delay .. i'm slowly getting back to online life 😄
