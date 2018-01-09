@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [RDY] fcitx: fix keyboard not found
-Date: Mon, 08 Jan 2018 07:24:00 +0000
-Message-ID: <29558.c355897204@nixpkgs.nixlore.dev>
-In-Reply-To: <29558@nixpkgs.nixlore.dev>
-References: <29558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: add nss to allow for building pdfsig
+Date: Tue, 09 Jan 2018 02:10:20 +0000
+Message-ID: <30037.c356157675@nixpkgs.nixlore.dev>
+In-Reply-To: <30037@nixpkgs.nixlore.dev>
+References: <30037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29558#issuecomment-355897204
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30037#issuecomment-356157675
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange that it passed the CI and my local compile. anyway seems like you were right, I rebased and fixed the hash. Thanks for testing !
+@GrahamcOfBorg eval
