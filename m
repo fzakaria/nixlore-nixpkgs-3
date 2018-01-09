@@ -1,15 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Restore dnscrypt-proxy
-Date: Tue, 09 Jan 2018 21:34:19 +0000
-Message-ID: <33629.c356421350@nixpkgs.nixlore.dev>
-In-Reply-To: <33629@nixpkgs.nixlore.dev>
-References: <33629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oracle-instantclient: 12.1.0.2.0 -> 12.2.0.1.0
+Date: Tue, 09 Jan 2018 21:34:34 +0000
+Message-ID: <33674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33629#issuecomment-356421350
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33674
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+###### Motivation for this change
+
+This bumps Oracle Instant Client to version 12.2, removes some hardcoded version numbers and correctly specifies the supported platform.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33674
+base-commit: a6912f589edb0f144c9bfb00e0bb6e6822656da1
