@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pepper Flash Download Error for Chromium
-Date: Tue, 09 Jan 2018 14:57:55 +0000
-Message-ID: <33648.c356307651@nixpkgs.nixlore.dev>
-In-Reply-To: <33648@nixpkgs.nixlore.dev>
-References: <33648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kresd: fix systemd dependency cycle
+Date: Tue, 09 Jan 2018 15:10:52 +0000
+Message-ID: <33614.c356311542@nixpkgs.nixlore.dev>
+In-Reply-To: <33614@nixpkgs.nixlore.dev>
+References: <33614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33648#issuecomment-356307651
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33614#issuecomment-356311542
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there's already a PR for this. #33645
+Hmm, I get the warning but the service always starts anyway.
