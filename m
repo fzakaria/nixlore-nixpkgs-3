@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add "dm-snapshot" to kernelModules?
-Date: Tue, 09 Jan 2018 17:24:06 +0000
-Message-ID: <33646.c356353851@nixpkgs.nixlore.dev>
-In-Reply-To: <33646@nixpkgs.nixlore.dev>
-References: <33646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyslurm: bump to unbreak (master)
+Date: Tue, 09 Jan 2018 17:24:24 +0000
+Message-ID: <33656.merged.1515518664@nixpkgs.nixlore.dev>
+In-Reply-To: <33656@nixpkgs.nixlore.dev>
+References: <33656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33646#issuecomment-356353851
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33656
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps ```boot.initrd.kernelModules = [ "dm-snapshot" ]```? (UPDATE: Yes, that's it.)
+Merged into master as 613383206cb8c83053f083419eb00af84e31ea21.
