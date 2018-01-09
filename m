@@ -1,35 +1,40 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: =?utf-8?q?Teo_Klestrup_R=C3=B6ijezon?= <teo@nullable.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Added JDK dependency to libguestfs
-Date: Tue, 09 Jan 2018 10:41:56 +0000
-Message-ID: <33642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libguestfs: Added JDK dependency
+Date: Tue, 09 Jan 2018 10:41:57 +0000
+Message-ID: <33642.patch.e74f61f30d5b@nixpkgs.nixlore.dev>
+In-Reply-To: <33642@nixpkgs.nixlore.dev>
+References: <33642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33642/commits/e74f61f30d5b5c72b6bce01051e4aa77c8d73ec8
 X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current libguestfs package doesn't build, unless you patch it to either include the JDK dependency, or to disable the Java bindings.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is required with the current set of configure flags
 ---
+ pkgs/development/libraries/libguestfs/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Ideally the language bindings should probably be managed by flags, so that they can be enabled/disabled per language, but at least this gets the package buildable.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33642
-base-commit: 86a45e03087a15cbb09874f937b9152cf046439a
+diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
+index bfdd0cf8fd74..deb3dc9d06a7 100644
+--- a/pkgs/development/libraries/libguestfs/default.nix
++++ b/pkgs/development/libraries/libguestfs/default.nix
+@@ -2,7 +2,7 @@
+ , ncurses, cpio, gperf, perl, cdrkit, flex, bison, qemu, pcre, augeas, libxml2
+ , acl, libcap, libcap_ng, libconfig, systemd, fuse, yajl, libvirt, hivex
+ , gmp, readline, file, libintlperl, GetoptLong, SysVirt, numactl, xen, libapparmor
+-, getopt, perlPackages, ocamlPackages }:
++, getopt, perlPackages, ocamlPackages, jdk }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libguestfs-${version}";
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+     cdrkit flex bison qemu pcre augeas libxml2 acl libcap libcap_ng libconfig
+     systemd fuse yajl libvirt gmp readline file hivex libintlperl GetoptLong
+     SysVirt numactl xen libapparmor getopt perlPackages.ModuleBuild
++    jdk
+   ] ++ (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml_libvirt ocaml_gettext ounit ]);
+ 
+   prePatch = ''
