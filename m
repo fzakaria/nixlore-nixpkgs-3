@@ -1,17 +1,17 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mopidy is broken
-Date: Mon, 08 Jan 2018 14:57:10 +0000
-Message-ID: <32234.c355988666@nixpkgs.nixlore.dev>
-In-Reply-To: <32234@nixpkgs.nixlore.dev>
-References: <32234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] ed: fix cross build
+Date: Tue, 09 Jan 2018 20:58:08 +0000
+Message-ID: <32489.c356411906@nixpkgs.nixlore.dev>
+In-Reply-To: <32489@nixpkgs.nixlore.dev>
+References: <32489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32234#issuecomment-355988666
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32489#issuecomment-356411906
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Indeed, now `mopidy` properly starts and I can also access the (web) plugins.
-~I still can not play music though:~ nevermind, that was my setup problem.
-Awesome!
+Changing this to be "CC=$CC" works, since the variable is set now.  Can you update your commit to do that instead? Once that's done, this is ready to go! :+1:
+
+(Ping! ed` blocks a lot of things, and the way this is implemented won't cause non-cross rebuilds... )
