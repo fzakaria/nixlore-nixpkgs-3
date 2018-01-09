@@ -1,17 +1,33 @@
-From: "ubruhin" <ubruhin@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] librepcb-unstable: init at 2017-12-29
-Date: Tue, 09 Jan 2018 17:58:54 +0000
-Message-ID: <33630.c356363758@nixpkgs.nixlore.dev>
-In-Reply-To: <33630@nixpkgs.nixlore.dev>
-References: <33630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvorbis: Fix CVE-2017-14160, CVE-2017-14632 & CVE-2017-14633
+Date: Tue, 09 Jan 2018 18:06:21 +0000
+Message-ID: <33662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33630#issuecomment-356363758
-X-GitHub-Login: ubruhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33662
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we provide git to extract the current treeish/tag to be displayed during runtime?
+###### Motivation for this change
 
-It's not that important, but yes, if it's easy to provide the `git` command at build time, it would be useful because the revision information is displayed at runtime :+1:
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested a few applications using libvorbis and ogg works fine in all the tested ones.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33662
+base-commit: eec050f3955d803dbee1ea66706f0bca7aa7ff88
