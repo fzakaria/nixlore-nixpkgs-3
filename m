@@ -1,15 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "TravisWhitehead" <TravisWhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyslurm: bump to unbreak
-Date: Tue, 09 Jan 2018 17:25:03 +0000
-Message-ID: <33640.c356354126@nixpkgs.nixlore.dev>
-In-Reply-To: <33640@nixpkgs.nixlore.dev>
-References: <33640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.3 -> 0.0.4
+Date: Tue, 09 Jan 2018 17:26:40 +0000
+Message-ID: <33660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33640#issuecomment-356354126
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33660
+X-GitHub-Login: TravisWhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir Thanks!
+###### Motivation for this change
+Update Discord to version 0.0.4.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+@MP2E  😃
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33660
+base-commit: 613383206cb8c83053f083419eb00af84e31ea21
