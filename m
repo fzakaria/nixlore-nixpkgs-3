@@ -1,38 +1,30 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "Felix Breidenstein" <mail@felixbreidenstein.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [WIP] Home Assistant
-Date: Tue, 09 Jan 2018 22:31:17 +0000
-Message-ID: <33675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Add f-breidenstein as maintainer
+Date: Tue, 09 Jan 2018 22:31:18 +0000
+Message-ID: <33675.patch.4f68f59a434e@nixpkgs.nixlore.dev>
+In-Reply-To: <33675@nixpkgs.nixlore.dev>
+References: <33675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675/commits/4f68f59a434e17462160cf0476634242b0bc01b0
 X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds [Home Assistant](http://home-assistant.io/) to NixOS.
-
-Left to do:
-- [ ] NixOS module
-- [ ] NixOS tests
-- [ ] Handling dynamic pip installs
-- [ ] Build HA with tests enabled
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33675
-base-commit: 98b3db2eefc0d1e12973e7d11be6ab7366b1063b
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 7f8b61318763..bd36d3d75a71 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -228,6 +228,7 @@
+   fadenb = "Tristan Helmich <tristan.helmich+nixos@gmail.com>";
+   falsifian = "James Cook <james.cook@utoronto.ca>";
+   fare = "Francois-Rene Rideau <fahree@gmail.com>";
++  f-breidenstein = "Felix Breidenstein <mail@felixbreidenstein.de>";
+   fgaz = "Francesco Gazzetta <francygazz@gmail.com>";
+   FireyFly = "Jonas Höglund <nix@firefly.nu>";
+   flokli = "Florian Klink <flokli@flokli.de>";
