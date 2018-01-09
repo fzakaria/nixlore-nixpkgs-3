@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinks: 1.4 -> 1.4.3
-Date: Tue, 09 Jan 2018 11:01:34 +0000
-Message-ID: <33611.c356252229@nixpkgs.nixlore.dev>
-In-Reply-To: <33611@nixpkgs.nixlore.dev>
-References: <33611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added JDK dependency to libguestfs
+Date: Tue, 09 Jan 2018 11:02:55 +0000
+Message-ID: <33642.c356252550@nixpkgs.nixlore.dev>
+In-Reply-To: <33642@nixpkgs.nixlore.dev>
+References: <33642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33611#issuecomment-356252229
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33642#issuecomment-356252550
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-)
+Fair enough. I'll add an option to disable Java bindings later tonight.
