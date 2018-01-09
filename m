@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.3 -> 0.0.4
-Date: Tue, 09 Jan 2018 20:20:25 +0000
-Message-ID: <33660.c356402453@nixpkgs.nixlore.dev>
-In-Reply-To: <33660@nixpkgs.nixlore.dev>
-References: <33660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system: socket unit restart logic
+Date: Tue, 09 Jan 2018 20:23:50 +0000
+Message-ID: <33661.c356403306@nixpkgs.nixlore.dev>
+In-Reply-To: <33661@nixpkgs.nixlore.dev>
+References: <33661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33660#issuecomment-356402453
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33661#issuecomment-356403306
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this backported to 17.06 as well? Because if i's not, that package is broken because Discord make all clients that are out of date prompt the user that they need to update the client.
+I'm not familiar enough to review this properly, but just a thought: is there a simple way to test/reproduce this behavior? Asking both for myself but also because it'd be nice to have it as a nixos test to avoid regressing.  Thanks for tackling this!
