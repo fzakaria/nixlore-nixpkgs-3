@@ -1,34 +1,88 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pytest-rerunfailures: 2.0.1 -> 4.0
-Date: Tue, 09 Jan 2018 17:15:34 +0000
-Message-ID: <33659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pytest-rerunfailures: 2.0.1 -> 4.0
+Date: Tue, 09 Jan 2018 17:15:35 +0000
+Message-ID: <33659.patch.c7eadc3ce9f4@nixpkgs.nixlore.dev>
+In-Reply-To: <33659@nixpkgs.nixlore.dev>
+References: <33659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33659/commits/c7eadc3ce9f4c6251c6bb6af9a162cf2fbba3206
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When nixos-unstable moved forward today I've noticed that tmuxp stopped building because `pytest-rerunfailures` don't build. Then I've found out that they have done a bunch of releases since it was updated the last time.
-
-So, before the update. It doesn't build. But it does after.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../pytest-rerunfailures/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +-----------------
+ 2 files changed, 27 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest-rerunfailures/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33659
-base-commit: eec050f3955d803dbee1ea66706f0bca7aa7ff88
+diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+new file mode 100644
+index 000000000000..f07b0c5fc560
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytest, mock }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "pytest-rerunfailures";
++  version = "4.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "18lpy6d9b4ck8j3jwh4vmxj54is0fwanpmpg70qg4y0fycdqzwks";
++  };
++
++  buildInputs = [ pytest mock ];
++
++  checkPhase = ''
++    py.test
++  '';
++
++  meta = with stdenv.lib; {
++    description = "pytest plugin to re-run tests to eliminate flaky failures.";
++    homepage = https://github.com/pytest-dev/pytest-rerunfailures;
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ jgeerds ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 47563ac163b3..0ca0f7a766e7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3391,30 +3391,7 @@ in {
+ 
+   pytest-forked = callPackage ../development/python-modules/pytest-forked { };
+ 
+-  pytest-rerunfailures = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "pytest-rerunfailures";
+-    version = "2.0.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
+-      sha256 = "1zzxlswbny8dp3c1sbhpyms1xkknxb6qfji3y3azc7gc95324xsv";
+-    };
+-
+-    buildInputs = with self; [ pytest ];
+-
+-    checkPhase = ''
+-      py.test
+-    '';
+-
+-    meta = {
+-      description = "pytest plugin to re-run tests to eliminate flaky failures.";
+-      homepage = https://github.com/pytest-dev/pytest-rerunfailures;
+-      license = licenses.mpl20;
+-      maintainers = with maintainers; [ jgeerds ];
+-      platforms = platforms.all;
+-    };
+-  };
++  pytest-rerunfailures = callPackage ../development/python-modules/pytest-rerunfailures { };
+ 
+   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
+ 
