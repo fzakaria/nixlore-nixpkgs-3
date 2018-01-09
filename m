@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gcc, binutils: Get rid of 32-bit ARM configure flag exception"
-Date: Tue, 09 Jan 2018 10:06:49 +0000
-Message-ID: <33641.r87465421@nixpkgs.nixlore.dev>
-In-Reply-To: <33641@nixpkgs.nixlore.dev>
-References: <33641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Kill off ensureDir
+Date: Tue, 09 Jan 2018 10:28:29 +0000
+Message-ID: <33637.merged.1515493709@nixpkgs.nixlore.dev>
+In-Reply-To: <33637@nixpkgs.nixlore.dev>
+References: <33637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33641#pullrequestreview-87465421
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33637
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+Merged into staging as 718a9ada637dbcd84edfca957314644ec6d4f57f.
