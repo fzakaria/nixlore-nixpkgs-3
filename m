@@ -1,15 +1,23 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nix-build_fails_when_"src"_contains_Unicode_characters,_i.e?= =?utf-8?q?._"src_=3D_/tmp/cr=C3=A9at=C3=BAr"?=
-Date: Sat, 23 Dec 2017 14:39:17 +0000
-Message-ID: <8123.closed.1514039957@nixpkgs.nixlore.dev>
-In-Reply-To: <8123@nixpkgs.nixlore.dev>
-References: <8123@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig ignoring fonts installed with nix-env
+Date: Tue, 09 Jan 2018 16:01:31 +0000
+Message-ID: <8318.c356327657@nixpkgs.nixlore.dev>
+In-Reply-To: <8318@nixpkgs.nixlore.dev>
+References: <8318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8123
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318#issuecomment-356327657
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm non-root on a non-NixOS system trying to view pdfs that stem from Microsoft office.
+I could finally properly view the pdfs via:
+```
+nix-env -iA nixpkgs.corefonts
+```
+ and symlinking the fonts to `~/.local/share/fonts` via:
+ ```
+ln -sf ~/.nix-profile/share/fonts/ ~/.local/share/fonts/nix-fonts
+```
