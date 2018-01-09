@@ -1,17 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qt5: 5.9.3 -> 5.10.0
-Date: Tue, 09 Jan 2018 15:55:25 +0000
-Message-ID: <33297.c356325578@nixpkgs.nixlore.dev>
-In-Reply-To: <33297@nixpkgs.nixlore.dev>
-References: <33297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fileshelter: init at 3.0.0
+Date: Tue, 09 Jan 2018 16:41:51 +0000
+Message-ID: <33438.c356340972@nixpkgs.nixlore.dev>
+In-Reply-To: <33438@nixpkgs.nixlore.dev>
+References: <33438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33297#issuecomment-356325578
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33438#issuecomment-356340972
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. 
-
-@ttuegel do you have any Mac OS?
+@GrahamcOfBorg build fileshelter
