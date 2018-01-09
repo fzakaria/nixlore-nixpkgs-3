@@ -1,39 +1,166 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "gcc, binutils: Get rid of 32-bit ARM configure flag exception"
-Date: Tue, 09 Jan 2018 09:46:22 +0000
-Message-ID: <33641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "gcc, binutils: Get rid of 32-bit ARM configure flag exception"
+Date: Tue, 09 Jan 2018 09:46:23 +0000
+Message-ID: <33641.patch.3ed545ab3114@nixpkgs.nixlore.dev>
+In-Reply-To: <33641@nixpkgs.nixlore.dev>
+References: <33641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33641/commits/3ed545ab31146e607c57649936c75869d6aa9ba2
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0f5c80463176f7b146e8ef1943a3bbd61d4cbaf0 broke native `armv7l-linux` builds. @Ericson2314 understandably has his hands full, so in the meantime, I would like to un-wedge `armv7l-linux` until he has a chance to revisit this. It is currently not possible to build practically anything for that platform on `master` or on any of the `unstable` channels.
+This commit breaks native armv7l-linux builds. Revert it until it can
+be root-caused. This reversion does not affect other platforms or
+cross-compiling.
 
-This reversion does not affect behavior on other platforms or for `armv7l-linux` cross-compiling, as far as I can tell.
-
-I tested this on `master` by successfully building a Linux kernel and its dependencies.
-
-###### Motivation for this change
-
-Fixes #33403
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 0f5c80463176f7b146e8ef1943a3bbd61d4cbaf0.
 ---
+ pkgs/development/compilers/gcc/4.5/default.nix      | 6 +++++-
+ pkgs/development/compilers/gcc/4.8/default.nix      | 6 +++++-
+ pkgs/development/compilers/gcc/4.9/default.nix      | 6 +++++-
+ pkgs/development/compilers/gcc/5/default.nix        | 6 +++++-
+ pkgs/development/compilers/gcc/6/default.nix        | 6 +++++-
+ pkgs/development/compilers/gcc/7/default.nix        | 6 +++++-
+ pkgs/development/compilers/gcc/snapshot/default.nix | 6 +++++-
+ pkgs/development/tools/misc/binutils/default.nix    | 6 +++++-
+ 8 files changed, 40 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33641
-base-commit: 3ffb4137d9223db922c3ecc5e2aa0e2095db9f5f
+diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
+index 8f29d5f2cb14..5c7abe129238 100644
+--- a/pkgs/development/compilers/gcc/4.5/default.nix
++++ b/pkgs/development/compilers/gcc/4.5/default.nix
+@@ -256,7 +256,11 @@ stdenv.mkDerivation ({
+     ;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index a28ad871ead2..e2e01895c26a 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -298,7 +298,11 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index 844e0a7bebf4..0a7bd4e0f8c1 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -307,7 +307,11 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
+index 148409bee9bf..3128bc3b6735 100644
+--- a/pkgs/development/compilers/gcc/5/default.nix
++++ b/pkgs/development/compilers/gcc/5/default.nix
+@@ -316,7 +316,11 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index c6114b7e6395..96d88d3085bc 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -319,7 +319,11 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index c20546b59e8e..74ec6ee26a1e 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -312,7 +312,11 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
+index c571487361b2..0e126be553e0 100644
+--- a/pkgs/development/compilers/gcc/snapshot/default.nix
++++ b/pkgs/development/compilers/gcc/snapshot/default.nix
+@@ -299,7 +299,11 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 31c86c785c2d..9cf0e1236e0c 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -91,7 +91,11 @@ stdenv.mkDerivation rec {
+     else "-static-libgcc";
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always targetPrefix.
+-  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags = [
+     "--enable-targets=all" "--enable-64-bit-bfd"
