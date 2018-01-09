@@ -1,28 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fileshelter: init at 3.0.0
-Date: Tue, 09 Jan 2018 16:43:49 +0000
-Message-ID: <33438.r87581906@nixpkgs.nixlore.dev>
-In-Reply-To: <33438@nixpkgs.nixlore.dev>
-References: <33438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordgrinder: Fix darwin build
+Date: Tue, 09 Jan 2018 17:22:35 +0000
+Message-ID: <33512.c356353439@nixpkgs.nixlore.dev>
+In-Reply-To: <33512@nixpkgs.nixlore.dev>
+References: <33512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33438#pullrequestreview-87581906
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33512#issuecomment-356353439
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+The failure comes from trying to wrap the non-existent `xwordgrinder` binary:
 
 ```
-make[3]: Leaving directory '/build/Firebird-2.5.7.27050-0/gen'
-make[2]: *** [Makefile:233: gpre_boot] Error 2
-make[2]: Leaving directory '/build/Firebird-2.5.7.27050-0/gen'
-make[1]: *** [Makefile:227: ../gen/firebird/bin/gpre_static] Error 2
-make[1]: Leaving directory '/build/Firebird-2.5.7.27050-0/gen'
-make: *** [Makefile:6: firebird] Error 2
-builder for '/nix/store/fm5vbp26kkrf4kw1skk50bh8z4bbv5bb-firebird-2.5.7.27050-0.drv' failed with exit code 2
-cannot build derivation '/nix/store/an65r16gnal4r3w0pkn14b9prrkakgc4-wt-3.3.9.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/zj7lxdj421hxb532miq4rjs776ikl0fk-fileshelter.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/zj7lxdj421hxb532miq4rjs776ikl0fk-fileshelter.drv' failed
+installing
+install flags: install SHELL=/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash PREFIX=\$\(out\) LUA_INCLUDE=/nix/store/wmi94jfnhwg02w9rpp2jkmm5a7rwam8d-lua-5.2.3/include LUA_LIB=/nix/store/wmi94jfnhwg02w9rpp2jkmm5a7rwam8d-lua-5.2.3/lib/liblua.so
+[1/3] install -m 644 bin/wordgrinder.1 /nix/store/00a6lcc6hxhvb4xxn73y62iyrd4kj4g5-wordgrinder-0.7.1/share/man/man1/wordgrinder.1
+[2/3] install -m 644 README.wg /nix/store/00a6lcc6hxhvb4xxn73y62iyrd4kj4g5-wordgrinder-0.7.1/share/doc/wordgrinder/README.wg
+[3/3] install -m 755 bin/wordgrinder-builtin-curses-release-stripped /nix/store/00a6lcc6hxhvb4xxn73y62iyrd4kj4g5-wordgrinder-0.7.1/bin/wordgrinder
+
+Builder called die: Cannot wrap '/nix/store/00a6lcc6hxhvb4xxn73y62iyrd4kj4g5-wordgrinder-0.7.1/bin/xwordgrinder' because it is not an executable file
 ```
