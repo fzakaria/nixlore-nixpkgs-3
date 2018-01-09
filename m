@@ -1,19 +1,34 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro no longer works on unstable
-Date: Tue, 09 Jan 2018 02:59:05 +0000
-Message-ID: <33619.c356165332@nixpkgs.nixlore.dev>
-In-Reply-To: <33619@nixpkgs.nixlore.dev>
-References: <33619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: Kill off ensureDir
+Date: Tue, 09 Jan 2018 03:18:38 +0000
+Message-ID: <33637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-356165332
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33637
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that should work with amdgpu out of the box, try `videoDrivers = [ "amdgpu" ];`
+###### Motivation for this change
+Spotted this old relic and decided to kill it off
 
-Also, which kernel are you on?  If it's 4.9, you can try `boot.kernelPackages = pkgs.linuxPackages_latest;`, which should get you 4.14, or `boot.kernelPackages = pkgs.linuxPackages_testing;` which should get you 4.15 (older release candidate).
+Ran a `nox-review wip` before removing the lines from `pkgs/stdenv/generic/setup.sh` and it succeded.
 
-I'm just testing 4.15-rc7, which was released yesterday.  If none of the above works, I'll give you the config for that, and if that still doesn't work, I'll try to take a look at amdgpu-pro.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33637
+base-commit: 03dca870abdffa3bf827a98f40e7baaa34dbcb43
