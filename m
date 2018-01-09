@@ -1,37 +1,17 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-iris: 3.8.2 -> 3.11.0
-Date: Tue, 09 Jan 2018 19:51:01 +0000
-Message-ID: <33667.patch.0f59776699af@nixpkgs.nixlore.dev>
-In-Reply-To: <33667@nixpkgs.nixlore.dev>
-References: <33667@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro no longer works on unstable
+Date: Tue, 09 Jan 2018 19:54:14 +0000
+Message-ID: <33619.c356395381@nixpkgs.nixlore.dev>
+In-Reply-To: <33619@nixpkgs.nixlore.dev>
+References: <33619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33667/commits/0f59776699afea211e94c268d6e6c9e55126dd52
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-356395381
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy-iris/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@AndrewMorsillo @Mounium I'm honestly not sure what shape the mesa implementation of OpenCL is in.  It's definitely a work in progress, so that probably just leaves ROCm and amdgpu-pro.
 
-diff --git a/pkgs/applications/audio/mopidy-iris/default.nix b/pkgs/applications/audio/mopidy-iris/default.nix
-index c486ff3de605..1f309c4503bf 100644
---- a/pkgs/applications/audio/mopidy-iris/default.nix
-+++ b/pkgs/applications/audio/mopidy-iris/default.nix
-@@ -2,12 +2,12 @@
- 
- pythonPackages.buildPythonApplication rec {
-   name = "mopidy-iris-${version}";
--  version = "3.8.2";
-+  version = "3.11.0";
- 
-   src = pythonPackages.fetchPypi {
-     inherit version;
-     pname = "Mopidy-Iris";
--    sha256 = "051bzs8p2zz960mi9cmv51q1fmmm15nnb9apph9icicr0p8g7lif";
-+    sha256 = "1a9pn35vv1b9v0s30ajjg7gjjvcfjwgfyp7z61m567nv6cr37vhq";
-   };
- 
-   propagatedBuildInputs = [
+I'll try to find out what broke the current version of amdgpu-pro.  Hopefully it's nothing major.
