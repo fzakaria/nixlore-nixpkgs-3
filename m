@@ -1,33 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-{delegate,deploy,diff}: add top-level attributes, static
-Date: Tue, 09 Jan 2018 21:30:35 +0000
-Message-ID: <33672.patch.45ade8df3731@nixpkgs.nixlore.dev>
-In-Reply-To: <33672@nixpkgs.nixlore.dev>
-References: <33672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/jupyter: init service
+Date: Tue, 09 Jan 2018 21:32:29 +0000
+Message-ID: <33673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33672/commits/45ade8df3731138fa5a57b1a3e36da23af4bb3b4
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+I believe that having a configurable service for jupyter with a template to write new kernels is a wanted feature.
+cfr
+https://www.reddit.com/r/NixOS/comments/7oujo4/getting_all_the_jupyter_kernels/
+https://github.com/NixOS/nixpkgs/issues/10713
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d20d1bcba8c..100cc5697ada 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19635,6 +19635,10 @@ with pkgs;
- 
-   nix-bundle = callPackage ../tools/package-management/nix-bundle { nix = nixUnstable; };
- 
-+  nix-delegate = haskell.lib.justStaticExecutables haskellPackages.nix-delegate;
-+  nix-deploy = haskell.lib.justStaticExecutables haskellPackages.nix-deploy;
-+  nix-diff = haskell.lib.justStaticExecutables haskellPackages.nix-diff;
-+
-   nix-info = callPackage ../tools/nix/info { };
-   nix-info-tested = callPackage ../tools/nix/info { doCheck = true; };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This pull requests brings a jupyter service to nixos.
+It contains a default bare python3 kernel and a literal example on how to define multiple kernels.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33673
+base-commit: 72b27f2519ff8fcd5c7b45c00580049c618a1eb5
