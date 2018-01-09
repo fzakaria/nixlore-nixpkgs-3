@@ -1,34 +1,31 @@
-From: "AmineChikhaoui" <amine.chikhaoui91@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] add myself to the new maintainers list
-Date: Tue, 09 Jan 2018 11:07:43 +0000
-Message-ID: <33643.patch.492b50d6867b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] add unstable to name
+Date: Tue, 09 Jan 2018 11:07:44 +0000
+Message-ID: <33643.patch.98d689f4abaf@nixpkgs.nixlore.dev>
 In-Reply-To: <33643@nixpkgs.nixlore.dev>
 References: <33643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33643/commits/492b50d6867b3503c3a0c83989d6204d7a96c3eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33643/commits/98d689f4abaf33682dd4e20704da9ecb038787c0
 X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/system/pcstat/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 74b9f23af792..bdad15e3d359 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -319,6 +319,11 @@
-     github = "amiloradovsky";
-     name = "Andrew Miloradovsky";
-   };
-+  aminechikhaoui = {
-+    email = "amine.chikhaoui91@gmail.com";
-+    github = "AmineChikhaoui";
-+    name = "Amine Chikhaoui";
-+  };
-   amorsillo = {
-     email = "andrew.morsillo@gmail.com";
-     github = "AndrewMorsillo";
+diff --git a/pkgs/tools/system/pcstat/default.nix b/pkgs/tools/system/pcstat/default.nix
+index 14bfb9cc5ffa..cd3c815934f3 100644
+--- a/pkgs/tools/system/pcstat/default.nix
++++ b/pkgs/tools/system/pcstat/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, buildGoPackage, fetchFromGitHub }:
+ 
+ buildGoPackage rec {
+-  name = "pcstat-${version}";
++  name = "pcstat-unstable-${version}";
+   version = "2017-05-28";
+ 
+   goPackagePath = "github.com/tobert/pcstat";
