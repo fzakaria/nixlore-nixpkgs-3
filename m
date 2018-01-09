@@ -1,45 +1,52 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "tv" <tv@krebsco.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exim: add optional LDAP support
-Date: Tue, 09 Jan 2018 19:30:40 +0000
-Message-ID: <33665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exim: add optional LDAP support
+Date: Tue, 09 Jan 2018 19:30:41 +0000
+Message-ID: <33665.patch.07eb3a2c9f28@nixpkgs.nixlore.dev>
+In-Reply-To: <33665@nixpkgs.nixlore.dev>
+References: <33665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33665/commits/07eb3a2c9f287230f37520a7359466e0387cfd17
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow users to enable LDAP support if they require it.
-
-This PR has been tested by running a minimal LDAP server with
-```
-slapd --h  ldap://127.0.0.1:12345/ -f /some/empty/file
-```
-and then querying that LDAP server with
-```
-echo '${lookup ldap{ldap://localhost:12345/}}' | exim -be
-```
- which yielded `objectClass="top,OpenLDAProotDSE"`. Guess that's enough to ensure it works properly. :)
-
-cc @Criena
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/exim/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33665
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+index 45ac738c5bb9..818e6ee8638d 100644
+--- a/pkgs/servers/mail/exim/default.nix
++++ b/pkgs/servers/mail/exim/default.nix
+@@ -1,4 +1,6 @@
+-{ coreutils, fetchurl, db, openssl, pcre, perl, pkgconfig, stdenv }:
++{ coreutils, db, fetchurl, openldap, openssl, pcre, perl, pkgconfig, stdenv
++, enableLDAP ? false
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "exim-4.90";
+@@ -9,7 +11,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ coreutils db openssl pcre perl ];
++  buildInputs = [ coreutils db openssl pcre perl ]
++    ++ stdenv.lib.optional enableLDAP openldap;
+ 
+   preBuild = ''
+     sed '
+@@ -33,6 +36,11 @@ stdenv.mkDerivation rec {
+       s:^# \(RM_COMMAND\)=.*:\1=${coreutils}/bin/rm:
+       s:^# \(TOUCH_COMMAND\)=.*:\1=${coreutils}/bin/touch:
+       s:^# \(PERL_COMMAND\)=.*:\1=${perl}/bin/perl:
++      ${stdenv.lib.optionalString enableLDAP ''
++        s:^# \(LDAP_LIB_TYPE=OPENLDAP2\)$:\1:
++        s:^# \(LOOKUP_LDAP=yes\)$:\1:
++        s:^# \(LOOKUP_LIBS\)=.*:\1=-lldap:
++      ''}
+       #/^\s*#.*/d
+       #/^\s*$/d
+     ' < src/EDITME > Local/Makefile
