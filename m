@@ -1,32 +1,28 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.13.6 -> 1.13.8
-Date: Tue, 09 Jan 2018 17:00:50 +0000
-Message-ID: <33657.patch.0bbcfb0d6dce@nixpkgs.nixlore.dev>
-In-Reply-To: <33657@nixpkgs.nixlore.dev>
-References: <33657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyslurm: bump to unbreak (master)
+Date: Tue, 09 Jan 2018 17:02:01 +0000
+Message-ID: <33656.r87588048@nixpkgs.nixlore.dev>
+In-Reply-To: <33656@nixpkgs.nixlore.dev>
+References: <33656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33657/commits/0bbcfb0d6dce933f0ad4a8075cff2f0ca765c588
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33656#pullrequestreview-87588048
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://nginx.org/en/CHANGES
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success for system: x86_64-linux
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 0eb8979c3ac4..3ec493d67da2 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix (args // {
--  version = "1.13.6";
--  sha256 = "1y7qcdpjskjc1iwwrjqsbgm74jpnf873pwv17clsy83ak1pzq4l5";
-+  version = "1.13.8";
-+  sha256 = "1ib4hkngj9z7pl73lnn96d85m7v2wwb56nkypwx7d6pm3z1vc444";
- })
+```
+gcc -pthread -shared build/temp.linux-x86_64-3.6/pyslurm/pyslurm.o -L -L/slurm -L/nix/store/4wqa1whb42khic67rv9jgip30nxmaii8-python3-3.6.4/lib -Wl,--enable-new-dtags,-R/ -Wl,--enable-new-dtags,-R/slurm -lslurmdb -lslurm -lpython3.6m -o /tmp/nix-build-python3.6-pyslurm-20171102.drv-0/source/pyslurm/pyslurm.cpython-36m-x86_64-linux-gnu.so
+/nix/store/a7g1z3cbip7gsd8qwnd3w8qmng9jh43x-python3.6-bootstrapped-pip-9.0.1/lib/python3.6/site-packages/setuptools/dist.py:349: UserWarning: Normalizing '17.02.0' to '17.2.0'
+  normalized_version,
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/nma4m8d1i127hqlkb9fp17fy20ds8jcs-python3.6-pyslurm-20171102
+/nix/store/ixnl04qipfgkb1nmpniaapffyabmp8h2-python2.7-pyslurm-20171102
+```
