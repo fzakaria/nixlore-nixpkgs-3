@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell package set configuration clean-up
-Date: Tue, 09 Jan 2018 19:35:36 +0000
-Message-ID: <33588.closed.1515526536@nixpkgs.nixlore.dev>
-In-Reply-To: <33588@nixpkgs.nixlore.dev>
-References: <33588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: 3.1.1 -> 3.1.2
+Date: Tue, 09 Jan 2018 19:36:02 +0000
+Message-ID: <33663.c356390477@nixpkgs.nixlore.dev>
+In-Reply-To: <33663@nixpkgs.nixlore.dev>
+References: <33663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33588
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33663#issuecomment-356390477
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks!
+
+Backported as 58ad92635b5d6daffc13326d7cc711e0b71a92e7
