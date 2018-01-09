@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Minor cross fixes, 2
-Date: Tue, 09 Jan 2018 17:38:59 +0000
-Message-ID: <33577.c356358137@nixpkgs.nixlore.dev>
-In-Reply-To: <33577@nixpkgs.nixlore.dev>
-References: <33577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Restore dnscrypt-proxy
+Date: Tue, 09 Jan 2018 17:54:07 +0000
+Message-ID: <33629.c356362412@nixpkgs.nixlore.dev>
+In-Reply-To: <33629@nixpkgs.nixlore.dev>
+References: <33629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33577#issuecomment-356358137
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33629#issuecomment-356362412
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YAAAAAAAAY!! :tada: :+1:
+Should be ready.
