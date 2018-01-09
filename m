@@ -1,35 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxMainline: 1.13.6 -> 1.13.8
-Date: Tue, 09 Jan 2018 17:00:49 +0000
-Message-ID: <33657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxMainline: 1.13.6 -> 1.13.8
+Date: Tue, 09 Jan 2018 17:00:50 +0000
+Message-ID: <33657.patch.0bbcfb0d6dce@nixpkgs.nixlore.dev>
+In-Reply-To: <33657@nixpkgs.nixlore.dev>
+References: <33657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33657/commits/0bbcfb0d6dce933f0ad4a8075cff2f0ca765c588
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See http://nginx.org/en/CHANGES
-
-###### Motivation for this change
-
-Bug fixes, bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33657
-base-commit: d6bf8eb71b4e9cbf0aa995449ceb55396e1f6d38
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 0eb8979c3ac4..3ec493d67da2 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "1.13.6";
+-  sha256 = "1y7qcdpjskjc1iwwrjqsbgm74jpnf873pwv17clsy83ak1pzq4l5";
++  version = "1.13.8";
++  sha256 = "1ib4hkngj9z7pl73lnn96d85m7v2wwb56nkypwx7d6pm3z1vc444";
+ })
