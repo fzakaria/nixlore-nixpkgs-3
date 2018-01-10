@@ -1,30 +1,26 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Phase out/deprecate polipo caching proxy from nixpkgs and nixos
-Date: Wed, 10 Jan 2018 17:24:27 +0000
-Message-ID: <33709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rx: init at 1.6.0
+Date: Wed, 10 Jan 2018 17:30:03 +0000
+Message-ID: <33626.rc160746176@nixpkgs.nixlore.dev>
+In-Reply-To: <33626.rc160744198@nixpkgs.nixlore.dev>
+References: <33626@nixpkgs.nixlore.dev> <33626.rc160744198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33709
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33626#discussion_r160746176
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/rxpy/default.nix b/pkgs/development/python-modules/rxpy/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchFromGitHub, buildPythonPackage, nose }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "rxpy";
+> +  name = "${pname}-${version}";
+> +  version = "1.6.0";
+> +
+> +  src = fetchFromGitHub {
 
-The [polipo caching proxy](https://www.irif.fr/~jch//software/polipo/) has been declared as unmaintained by its author in November 2016 [1].
-
-As such, anyone using it may be exposed to security vulnerabilities.
-
-Would it be possible to deprecate and then phase it out from both nixos[2] and nixpkgs[3]? I'd be happy to help if someone can give me some guidance.
-
-Cc: @phreedom, @ehmry (polipo package maintainers) and @edolstra (polipo nixos config author)
-
-References:
-
-[1] https://github.com/jech/polipo/commit/4d42ca1b5849518762d110f34b6ce2e03d6df9ec
-[2] https://github.com/NixOS/nixpkgs/blob/release-17.09/nixos/modules/services/networking/polipo.nix
-[3] https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/servers/polipo/default.nix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33709
+Yes, Though for future is there some preferred order of sources?
