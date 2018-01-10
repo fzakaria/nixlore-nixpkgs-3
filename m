@@ -1,15 +1,21 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-{delegate,deploy,diff}: add top-level attributes, static
-Date: Wed, 10 Jan 2018 00:37:04 +0000
-Message-ID: <33672.c356460736@nixpkgs.nixlore.dev>
-In-Reply-To: <33672@nixpkgs.nixlore.dev>
-References: <33672@nixpkgs.nixlore.dev>
+Subject: Hydra: build but don't cache unfree packages
+Date: Wed, 10 Jan 2018 00:41:39 +0000
+Message-ID: <33678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33672#issuecomment-356460736
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33678
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan not too niche IMO, sounds good to me! Thanks for mentioning it! *updates*
+## Issue description
+Hydra currently only builds "free" packages (not marked with unfree). It may be helpful to also build unfree packages to identify build failures (albeit with low priority as the outputs should not be cached).
+
+Not sure what configuration changes would be required, but it would be helpful.
+
+ https://github.com/NixOS/nixpkgs/issues/15162#issuecomment-217628057
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33678
