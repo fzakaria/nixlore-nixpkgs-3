@@ -1,26 +1,47 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Sitwon" <Sitwon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.rx: init at 1.6.0
-Date: Wed, 10 Jan 2018 17:30:03 +0000
-Message-ID: <33626.rc160746176@nixpkgs.nixlore.dev>
-In-Reply-To: <33626.rc160744198@nixpkgs.nixlore.dev>
-References: <33626@nixpkgs.nixlore.dev> <33626.rc160744198@nixpkgs.nixlore.dev>
+Subject: darktable-2.4.0 is missing lua support
+Date: Wed, 10 Jan 2018 17:42:18 +0000
+Message-ID: <33710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33626#discussion_r160746176
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33710
+X-GitHub-Login: Sitwon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rxpy/default.nix b/pkgs/development/python-modules/rxpy/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, fetchFromGitHub, buildPythonPackage, nose }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "rxpy";
-> +  name = "${pname}-${version}";
-> +  version = "1.6.0";
-> +
-> +  src = fetchFromGitHub {
+## Issue description
+The darktable-2.4.0 package has Lua support disabled. It was enabled in darktable-2.2.5. This does not appear to be intentional, since https://github.com/NixOS/nixpkgs/commit/9c621d7773a033cbec03e58a4c793fcc6a422a17 shows no changes other than version number and maintainers.
 
-Yes, Though for future is there some preferred order of sources?
+### Steps to reproduce
+Install Darktable.
+```$ nix-env -i darktable-2.4.0```
+Check for Lua support.
+```$ darktable --version
+this is darktable 2.4.0
+copyright (c) 2009-2017 johannes hanika
+darktable-dev@lists.darktable.org
+
+compile options:
+  ...
+  Lua support disabled
+  ...
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+584 bmendis@galleon:~ 0 $ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.4.0-104-generic, Ubuntu, 16.04.3 LTS (Xenial Xerus)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(bmendis): `"nixpkgs-18.03pre125021.73a01aa028c"`
+ - nixpkgs: `/home/bmendis/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33710
