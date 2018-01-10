@@ -1,19 +1,19 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qt5: 5.9.3 -> 5.10.0
-Date: Wed, 10 Jan 2018 00:00:01 +0000
-Message-ID: <33297.r87697520@nixpkgs.nixlore.dev>
-In-Reply-To: <33297@nixpkgs.nixlore.dev>
-References: <33297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sambaMaster: init at 4.8_2017-12-25
+Date: Wed, 10 Jan 2018 00:02:20 +0000
+Message-ID: <33256.c356454474@nixpkgs.nixlore.dev>
+In-Reply-To: <33256@nixpkgs.nixlore.dev>
+References: <33256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33297#pullrequestreview-87697520
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33256#issuecomment-356454474
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@garbas 
+[Samba tests work](https://gist.github.com/lukeadams/1889668b271bf8a9c1fde0aedfcea26a)!  The tests check `samba` not `sambaMaster` by default (although the patch and service commits affect both). 
+Also ran tests with sambaMaster and they passed as well.
 
-Darwin builds are ok now, sandboxing doesn't work yet but I don't really want to go down that rabbit hole.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+I'm currently running this on my NAS without issue.
