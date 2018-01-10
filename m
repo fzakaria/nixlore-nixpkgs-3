@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] opencv: 3.3.1 -> 3.4.0
-Date: Wed, 10 Jan 2018 08:31:13 +0000
-Message-ID: <33225.c356534397@nixpkgs.nixlore.dev>
-In-Reply-To: <33225@nixpkgs.nixlore.dev>
-References: <33225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_1_0: Fix CVE-2017-3738
+Date: Wed, 10 Jan 2018 10:37:22 +0000
+Message-ID: <33544.c356563817@nixpkgs.nixlore.dev>
+In-Reply-To: <33544@nixpkgs.nixlore.dev>
+References: <33544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33225#issuecomment-356534397
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33544#issuecomment-356563817
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that `nix-shell -p nox --run "nox-review pr 33225"` now returns successfully.
+Picked to 17.09 as 53719621e35.  (Was there a reason not to do it at once?)
