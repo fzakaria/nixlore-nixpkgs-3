@@ -1,33 +1,30 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-modules: disable hashable tests on armv7l-linux.
-Date: Wed, 10 Jan 2018 02:08:58 +0000
-Message-ID: <33683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-modules: disable hashable tests on armv7l-linux.
+Date: Wed, 10 Jan 2018 02:08:59 +0000
+Message-ID: <33683.patch.c05378b730bd@nixpkgs.nixlore.dev>
+In-Reply-To: <33683@nixpkgs.nixlore.dev>
+References: <33683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33683/commits/c05378b730bdac2c163777c4f50a2bde07f786bb
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`hashable` does not check on `armv7l-linux` (and some other platforms; see https://github.com/tibbe/hashable/issues/95)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33683
-base-commit: ad0e0f27e3bb253ef7d84e0fed4c0d780a1bea23
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 191a1f9570fa..55fc2968a931 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -928,6 +928,7 @@ self: super: {
+ 
+   # armv7l fixes.
+   happy = if pkgs.stdenv.isArm then dontCheck super.happy else super.happy; # Similar to https://ghc.haskell.org/trac/ghc/ticket/13062
++  hashable = if pkgs.stdenv.isArm then dontCheck super.hashable else super.hashable; # https://github.com/tibbe/hashable/issues/95
+ 
+   # Tries to read a file it is not allowed to in the test suite
+   load-env = dontCheck super.load-env;
