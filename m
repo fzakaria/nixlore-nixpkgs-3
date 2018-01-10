@@ -1,95 +1,40 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.salmon-mail: rename from salmon
-Date: Wed, 10 Jan 2018 22:28:00 +0000
-Message-ID: <33727.patch.1f2e24741664@nixpkgs.nixlore.dev>
-In-Reply-To: <33727@nixpkgs.nixlore.dev>
-References: <33727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/keymap: Workaround xterm not in focus
+Date: Wed, 10 Jan 2018 22:36:30 +0000
+Message-ID: <33719.c356760761@nixpkgs.nixlore.dev>
+In-Reply-To: <33719@nixpkgs.nixlore.dev>
+References: <33719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33727/commits/1f2e24741664da7d129dfd2e1ecdb0efd901abdc
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33719#issuecomment-356760761
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/salmon-mail/default.nix    | 23 +++++++++++++++++
- .../python-modules/salmon/default.nix         | 25 -------------------
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 24 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/salmon-mail/default.nix
- delete mode 100644 pkgs/development/python-modules/salmon/default.nix
-
-diff --git a/pkgs/development/python-modules/salmon-mail/default.nix b/pkgs/development/python-modules/salmon-mail/default.nix
-new file mode 100644
-index 000000000000..37c7b157ea58
---- /dev/null
-+++ b/pkgs/development/python-modules/salmon-mail/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, nose, dnspython
-+,  chardet, lmtpd, pythondaemon, six, jinja2, mock }:
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "salmon-mail";
-+  version = "3.0.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1smggsnkwiqy8zjq604dkm5g0np27pdnj3szsbn8v4ja84nncq18";
-+  };
-+
-+  checkInputs = [ nose jinja2 mock ];
-+  propagatedBuildInputs = [ chardet dnspython lmtpd pythondaemon six ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://salmon-mail.readthedocs.org/;
-+    description = "Pythonic mail application server";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/salmon/default.nix b/pkgs/development/python-modules/salmon/default.nix
-deleted file mode 100644
-index 916fc29d2074..000000000000
---- a/pkgs/development/python-modules/salmon/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder, nose, dnspython
--,  chardet, lmtpd, pythondaemon, six, jinja2, mock }:
--
--buildPythonPackage rec {
--  pname = "salmon";
--  version = "3.0.0";
--  name = "${pname}-${version}";
--
--  src = fetchFromGitHub {
--    owner = "moggers87";
--    repo = "salmon";
--    rev = version;
--    sha256 = "0ffnvvms9w5b2hkwq0ss018vadg5n7xwhc51dlrfynddhrf9p3m3";
--  };
--
--  checkInputs = [ nose jinja2 mock ];
--  propagatedBuildInputs = [ chardet dnspython lmtpd pythondaemon six ];
--
--  meta = with stdenv.lib; {
--    homepage = http://salmon-mail.readthedocs.org/;
--    description = "Pythonic mail application server";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ jluttine ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c1cc710c13a..a601058b7c11 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -354,7 +354,7 @@ in {
- 
-   rhpl = disabledIf isPy3k (callPackage ../development/python-modules/rhpl {});
- 
--  salmon = callPackage ../development/python-modules/salmon { };
-+  salmon-mail = callPackage ../development/python-modules/salmon-mail { };
- 
-   simpleeval = callPackage ../development/python-modules/simpleeval { };
- 
+```
+subtest: Xorg keymap
+machine: must succeed: DISPLAY=:0 xterm -class testterm -fullscreen -e /nix/store/mz5w2zvd6wr0hffxd490kwsgfhf24knx-test-input-reader 'homerow' 'a' 'a' 'homerow' 's' 'r' 'homerow' 'd' 's' 'homerow' 'f' 't' 'homerow' 'j' 'n' 'homerow' 'k' 'e' 'homerow' 'l' 'i' 'homerow' 'semicolon' 'o' &
+machine: exit status 0
+machine: must succeed: for i in $(seq 600); do if [ -e '/tmp/reader.ready' ]; then cat '/tmp/reader.ready' && rm -f '/tmp/reader.ready' && exit 0; fi; sleep 0.1; done; echo timed out after 60 seconds >&2; exit 1
+machine# [   21.098118] homerow[1037]: Waiting for 'a' to be typed
+machine: exit status 0
+machine: must succeed: /nix/store/80n0ywl2wak1hy2jp0hxnd7zk6i47086-xdotool-3.20160805.1/bin/xdotool search --class testterm windowactivate --sync
+machine# XGetWindowProperty[_NET_WM_DESKTOP] failed (code=1)
+machine# XGetWindowProperty[_NET_ACTIVE_WINDOW] failed (code=1)
+machine: exit status 0
+machine: sending monitor command: sendkey a
+machine: must succeed: for i in $(seq 600); do if [ -e '/tmp/reader.ready' ]; then cat '/tmp/reader.ready' && rm -f '/tmp/reader.ready' && exit 0; fi; sleep 0.1; done; echo timed out after 60 seconds >&2; exit 1
+machine# timed out after 60 seconds
+machine: exit status 1
+machine: output: 
+error: command `for i in $(seq 600); do if [ -e '/tmp/reader.ready' ]; then cat '/tmp/reader.ready' && rm -f '/tmp/reader.ready' && exit 0; fi; sleep 0.1; done; echo timed out after 60 seconds >&2; exit 1' did not succeed (exit code 1)
+collecting coverage data
+machine: running command: test -e /sys/kernel/debug/gcov
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+1 out of 2 tests succeeded
+```
+I'm honestly not sure but perhaps we would need to `sleep` for a moment after the test xterm is launched before trying to bring it into focus? Or just disable xterm desktop manager for these tests so there aren't two of them to begin with 😆
