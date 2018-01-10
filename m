@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fixed output deps
-Date: Wed, 10 Jan 2018 19:28:11 +0000
-Message-ID: <33681.merged.1515612491@nixpkgs.nixlore.dev>
-In-Reply-To: <33681@nixpkgs.nixlore.dev>
-References: <33681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbeaver: inits at 4.3.2
+Date: Wed, 10 Jan 2018 19:30:39 +0000
+Message-ID: <33633.merged.1515612639@nixpkgs.nixlore.dev>
+In-Reply-To: <33633@nixpkgs.nixlore.dev>
+References: <33633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33681
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33633
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e017a027d54f17b43701e9e84291287ba595949d.
+Merged into master as 32f6c9a73da5f7422642e20adf59c39ca439ccc1.
