@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: add nss to allow for building pdfsig
-Date: Tue, 09 Jan 2018 02:10:20 +0000
-Message-ID: <30037.c356157675@nixpkgs.nixlore.dev>
-In-Reply-To: <30037@nixpkgs.nixlore.dev>
-References: <30037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: amdgpu-pro update
+Date: Wed, 10 Jan 2018 02:45:18 +0000
+Message-ID: <29698.closed.1515552318@nixpkgs.nixlore.dev>
+In-Reply-To: <29698@nixpkgs.nixlore.dev>
+References: <29698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30037#issuecomment-356157675
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29698
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Closed without merging.
