@@ -1,17 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1_0: Fix CVE-2017-3738
-Date: Wed, 10 Jan 2018 11:39:49 +0000
-Message-ID: <33544.c356578137@nixpkgs.nixlore.dev>
-In-Reply-To: <33544@nixpkgs.nixlore.dev>
-References: <33544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
+Date: Wed, 10 Jan 2018 12:39:56 +0000
+Message-ID: <33132.c356590875@nixpkgs.nixlore.dev>
+In-Reply-To: <33132@nixpkgs.nixlore.dev>
+References: <33132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33544#issuecomment-356578137
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#issuecomment-356590875
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Thanks 👍 
-
-I just forgot to do it after the merge.
+According to IRC - "plugin manager disabled now for 3rd parties :/"
