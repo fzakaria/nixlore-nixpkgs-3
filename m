@@ -1,30 +1,45 @@
-From: "Drew Hess" <src@drewhess.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-modules: disable hashable tests on armv7l-linux.
-Date: Wed, 10 Jan 2018 02:08:59 +0000
-Message-ID: <33683.patch.c05378b730bd@nixpkgs.nixlore.dev>
-In-Reply-To: <33683@nixpkgs.nixlore.dev>
-References: <33683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Debian ucode update for CVE-2017-5715 (Spectre)
+Date: Wed, 10 Jan 2018 02:09:19 +0000
+Message-ID: <33563.c356477894@nixpkgs.nixlore.dev>
+In-Reply-To: <33563@nixpkgs.nixlore.dev>
+References: <33563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33683/commits/c05378b730bdac2c163777c4f50a2bde07f786bb
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563#issuecomment-356477894
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thank you @pbogdan! 
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 191a1f9570fa..55fc2968a931 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -928,6 +928,7 @@ self: super: {
- 
-   # armv7l fixes.
-   happy = if pkgs.stdenv.isArm then dontCheck super.happy else super.happy; # Similar to https://ghc.haskell.org/trac/ghc/ticket/13062
-+  hashable = if pkgs.stdenv.isArm then dontCheck super.hashable else super.hashable; # https://github.com/tibbe/hashable/issues/95
- 
-   # Tries to read a file it is not allowed to in the test suite
-   load-env = dontCheck super.load-env;
+The changelog with in the released tarball. In this specific release they have included the changelog from the previous version. In the mentioned release the changelog looks like this:
+
+```
+Intel Processor Microcode Package for Linux
+20180108 Release
+
+-- Updates upon 20171117 release --
+IVT C0          (06-3e-04:ed) 428->42a
+SKL-U/Y D0      (06-4e-03:c0) ba->c2
+BDW-U/Y E/F     (06-3d-04:c0) 25->28
+HSW-ULT Cx/Dx   (06-45-01:72) 20->21
+Crystalwell Cx  (06-46-01:32) 17->18
+BDW-H E/G       (06-47-01:22) 17->1b
+HSX-EX E0       (06-3f-04:80) 0f->10
+SKL-H/S R0      (06-5e-03:36) ba->c2
+HSW Cx/Dx       (06-3c-03:32) 22->23
+HSX C0          (06-3f-02:6f) 3a->3b
+BDX-DE V0/V1    (06-56-02:10) 0f->14
+BDX-DE V2       (06-56-03:10) 700000d->7000011
+KBL-U/Y H0      (06-8e-09:c0) 62->80
+KBL Y0 / CFL D0 (06-8e-0a:c0) 70->80
+KBL-H/S B0      (06-9e-09:2a) 5e->80
+CFL U0          (06-9e-0a:22) 70->80
+CFL B0          (06-9e-0b:02) 72->80
+SKX H0          (06-55-04:b7) 2000035->200003c
+GLK B0          (06-7a-01:01) 1e->22
+```
+
+I'll provide an updated PR. We can close this PR.
