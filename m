@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: Remove dynamiccompile tests for Darwin too
-Date: Wed, 10 Jan 2018 23:07:26 +0000
-Message-ID: <33723.r88011064@nixpkgs.nixlore.dev>
-In-Reply-To: <33723@nixpkgs.nixlore.dev>
-References: <33723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notbit: init at 2018-01-09
+Date: Wed, 10 Jan 2018 23:10:30 +0000
+Message-ID: <33682.rc160825180@nixpkgs.nixlore.dev>
+In-Reply-To: <33682.patch.d25a65b0f07d@nixpkgs.nixlore.dev>
+References: <33682@nixpkgs.nixlore.dev> <33682.patch.d25a65b0f07d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33723#pullrequestreview-88011064
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33682#discussion_r160825180
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/pkgs/applications/networking/mailreaders/notbit/default.nix b/pkgs/applications/networking/mailreaders/notbit/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    repo   = "notbit";
+> +    rev    = "8b5d3d2da8ce54abae2536b4d97641d2c798cff3";
+> +    sha256 = "1623n0lvx42mamvb2vwin5i38hh0nxpxzmkr5188ss2x7m20lmii";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+> +
+> +  buildInputs = [ makeWrapper openssl gettext ];
 
-```
-Total Test time (real) =  25.92 sec
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0yj3pxlsmf9k45xmd0qkpcmg577k9cwz-ldcUnittests-1.7.0
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/0yj3pxlsmf9k45xmd0qkpcmg577k9cwz-ldcUnittests-1.7.0
-checking for references to /tmp/nix-build-ldcUnittests-1.7.0.drv-0 in /nix/store/0yj3pxlsmf9k45xmd0qkpcmg577k9cwz-ldcUnittests-1.7.0...
-building path(s) ‘/nix/store/y50gnwqk03n3ycpja1z01l8wiyxw4nfn-ldc-1.7.0’
-installing
-/nix/store/y50gnwqk03n3ycpja1z01l8wiyxw4nfn-ldc-1.7.0
-```
+Is `makeWrapper` invoked via a hook or something? Otherwise, it seems unused (and should probably be treated as native if it is used).
