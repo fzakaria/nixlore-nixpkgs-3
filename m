@@ -1,31 +1,35 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] notmuch: add myself as maintainer
-Date: Wed, 10 Jan 2018 01:12:36 +0000
-Message-ID: <33680.patch.32d33177ea5b@nixpkgs.nixlore.dev>
-In-Reply-To: <33680@nixpkgs.nixlore.dev>
-References: <33680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fixed output deps
+Date: Wed, 10 Jan 2018 01:16:22 +0000
+Message-ID: <33681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33680/commits/32d33177ea5b9791b7ec2c1264327aacfd0f0a4f
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33681
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/notmuch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 7c074ffbbf9b..0c0f55e63370 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-     description = "Mail indexer";
-     homepage    = https://notmuchmail.org/;
-     license     = licenses.gpl3;
--    maintainers = with maintainers; [ chaoflow garbas the-kenny ];
-+    maintainers = with maintainers; [ chaoflow flokli garbas the-kenny ];
-     platforms   = platforms.unix;
-   };
- }
+Fixed output derivations should (almost) never have run-time dependencies.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33681
+base-commit: 0dec14ba8ceedc6f620bce9e6c4ac6985ad82977
