@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl_1_1_0: Fix CVE-2017-3738
-Date: Wed, 10 Jan 2018 10:37:22 +0000
-Message-ID: <33544.c356563817@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2018 11:39:49 +0000
+Message-ID: <33544.c356578137@nixpkgs.nixlore.dev>
 In-Reply-To: <33544@nixpkgs.nixlore.dev>
 References: <33544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33544#issuecomment-356563817
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33544#issuecomment-356578137
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked to 17.09 as 53719621e35.  (Was there a reason not to do it at once?)
+@vcunat Thanks 👍 
+
+I just forgot to do it after the merge.
