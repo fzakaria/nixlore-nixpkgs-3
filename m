@@ -1,47 +1,36 @@
-From: "Sitwon" <Sitwon@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darktable-2.4.0 is missing lua support
-Date: Wed, 10 Jan 2018 17:42:18 +0000
-Message-ID: <33710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giac: fix build
+Date: Wed, 10 Jan 2018 17:45:44 +0000
+Message-ID: <33711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33710
-X-GitHub-Login: Sitwon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33711
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The darktable-2.4.0 package has Lua support disabled. It was enabled in darktable-2.2.5. This does not appear to be intentional, since https://github.com/NixOS/nixpkgs/commit/9c621d7773a033cbec03e58a4c793fcc6a422a17 shows no changes other than version number and maintainers.
+giac was broken somewhere between 310ad4 and b33b4a, see
+https://hydra.nixos.org/build/67137469
+libgfortran.so.3 was not found
 
-### Steps to reproduce
-Install Darktable.
-```$ nix-env -i darktable-2.4.0```
-Check for Lua support.
-```$ darktable --version
-this is darktable 2.4.0
-copyright (c) 2009-2017 johannes hanika
-darktable-dev@lists.darktable.org
+###### Motivation for this change
+fix build
 
-compile options:
-  ...
-  Lua support disabled
-  ...
-```
+###### Things done
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
-584 bmendis@galleon:~ 0 $ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.4.0-104-generic, Ubuntu, 16.04.3 LTS (Xenial Xerus)`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(bmendis): `"nixpkgs-18.03pre125021.73a01aa028c"`
- - nixpkgs: `/home/bmendis/.nix-defexpr/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33710
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33711
+base-commit: 80cb0c39de929f7e8e65d587cb22af777db98bea
