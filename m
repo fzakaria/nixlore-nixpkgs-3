@@ -1,12 +1,12 @@
 From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Sync all-cabal-hashes with a38a3e2
-Date: Wed, 10 Jan 2018 09:47:29 +0000
-Message-ID: <32096.rc160630242@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2018 09:49:38 +0000
+Message-ID: <32096.rc160630757@nixpkgs.nixlore.dev>
 In-Reply-To: <32096.rc160624666@nixpkgs.nixlore.dev>
 References: <32096@nixpkgs.nixlore.dev> <32096.rc160624666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096#discussion_r160630242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096#discussion_r160630757
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  hackage2nix = name: version: let component = all-cabal-hashes-component name version; in self.haskellSrc2nix {
 
-Otherwise `pkgs/development/haskell-modules/make-package-set.nix` is the only file that references `all-cabal-hashes` and they were updated in parallel.
+Also this has been backported to `release-17.03` https://github.com/NixOS/nixpkgs/pull/32772
