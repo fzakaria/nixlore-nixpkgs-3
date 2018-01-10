@@ -1,33 +1,68 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notbit: init at 2018-01-09
-Date: Wed, 10 Jan 2018 02:07:38 +0000
-Message-ID: <33682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notbit: init at 2018-01-09
+Date: Wed, 10 Jan 2018 02:07:39 +0000
+Message-ID: <33682.patch.d25a65b0f07d@nixpkgs.nixlore.dev>
+In-Reply-To: <33682@nixpkgs.nixlore.dev>
+References: <33682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33682/commits/d25a65b0f07d89e96f876baea3d90b851fad8a1c
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to use the notbit client.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/mailreaders/notbit/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/networking/mailreaders/notbit/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33682
-base-commit: d2c9261d56bb3a1e34e50fb730e36ffe2e33cb06
+diff --git a/pkgs/applications/networking/mailreaders/notbit/default.nix b/pkgs/applications/networking/mailreaders/notbit/default.nix
+new file mode 100644
+index 000000000000..3e235400498f
+--- /dev/null
++++ b/pkgs/applications/networking/mailreaders/notbit/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig,
++  gettext, openssl
++}:
++
++with stdenv.lib;
++
++stdenv.mkDerivation rec {
++  name = "notbit-${version}";
++  version = "2018-01-09";
++
++  src = fetchFromGitHub {
++    owner  = "bpeel";
++    repo   = "notbit";
++    rev    = "8b5d3d2da8ce54abae2536b4d97641d2c798cff3";
++    sha256 = "1623n0lvx42mamvb2vwin5i38hh0nxpxzmkr5188ss2x7m20lmii";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++
++  buildInputs = [ openssl gettext ];
++
++  meta = {
++    description = "A minimal Bitmessage client";
++    homepage = https://github.com/bpeel/notbit;
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ mog ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0d310984ffe..d1cc6d3a4a71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16287,6 +16287,8 @@ with pkgs;
+ 
+   notepadqq = libsForQt56.callPackage ../applications/editors/notepadqq { };
+ 
++  notbit = callPackage ../applications/networking/mailreaders/notbit { };
++
+   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
+     gmime = gmime3;
+   };
