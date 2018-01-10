@@ -1,21 +1,40 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Reworked Cassandra Module
-Date: Tue, 09 Jan 2018 10:19:55 +0000
-Message-ID: <31410.c356241979@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2018 00:34:10 +0000
+Message-ID: <31410.c356460255@nixpkgs.nixlore.dev>
 In-Reply-To: <31410@nixpkgs.nixlore.dev>
 References: <31410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31410#issuecomment-356241979
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31410#issuecomment-356460255
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I tried to separate concerns and bump the versions of all cassandra packages currently in nixpkgs in a separate branch. As I didn't want to go through testing them manually I reconfigured the tests of this pull request. They all fail except for 3.1!
+With [a few changes](https://github.com/roberth/nixpkgs/commits/fix-cassandra) the tests will work for all four versions (had to update 2_1 though for cqlsh to work). Feel free to incorporate them in this PR. The 2.x versions require an oracle jre though, so they won't work out of the box.
 
-So how should we deal with this? Drop all packages except 3.1? Note that 2.1, 2.2 and 3.0 are still receiving bug fixes upstream.
+To test with an oracle jdk locally, make this temporary change:
 
-Should the module be changed so it can only be used with Cassandra 3.1?
-
-I don't have the time and energy to make the service-module cross-version compatible!
+```diff
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -1,4 +1,4 @@
+-{ system, minimal ? false, config ? {} }:
++{ system, minimal ? false, config ? { allowUnfree = true; } }:
+ 
+ with import ./build-vms.nix { inherit system minimal config; };
+ with pkgs;
+diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
+index f7c09a9f74c..6ccc9d89e55 100644
+--- a/nixos/tests/cassandra.nix
++++ b/nixos/tests/cassandra.nix
+@@ -2,6 +2,7 @@ import ./make-test.nix ({ pkgs, ...}:
+ let
+   cassandraCfg = 
+     { enable = true;
++      package = pkgs.cassandra_2_2.override { jre = pkgs.oraclejdk8 + "/jre"; };
+       listenAddress = null;
+       listenInterface = "eth1";
+       rpcAddress = null;
+```
