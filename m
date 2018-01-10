@@ -1,43 +1,24 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] notmuch: 0.25.3 -> 0.26
-Date: Wed, 10 Jan 2018 12:55:06 +0000
-Message-ID: <33680.c356594300@nixpkgs.nixlore.dev>
-In-Reply-To: <33680@nixpkgs.nixlore.dev>
-References: <33680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Linux 4.14.13, 4.4.111, 4.9.76
+Date: Wed, 10 Jan 2018 13:01:43 +0000
+Message-ID: <33696.r87826112@nixpkgs.nixlore.dev>
+In-Reply-To: <33696@nixpkgs.nixlore.dev>
+References: <33696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33680#issuecomment-356594300
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33696#pullrequestreview-87826112
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the issue is due to purity problems on Darwin.
+Failure for system: x86_64-darwin
 
-I tried:
-
-```diff
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 0c0f55e6337..f21e4a3f51b 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -7,6 +7,7 @@
- , emacs
- , ruby
- , which, dtach, openssl, bash, gdb, man
-+, darwin
- }:
- 
- with stdenv.lib;
-@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
-     ruby  # (optional) ruby bindings
-     which dtach openssl bash  # test dependencies
-   ]
--  ++ optional stdenv.isDarwin fixDarwinDylibNames
-+  ++ optionals stdenv.isDarwin [ fixDarwinDylibNames darwin.apple_sdk.frameworks.CoreFoundation ]
-   ++ optionals (!stdenv.isDarwin) [ gdb man ]; # test dependencies
- 
-   postPatch = ''
 ```
-
-but didn't seem to help. I think we can merge as-is.
+error: while evaluating the attribute 'linux_4_14' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/top-level/all-packages.nix:12792:3:
+while evaluating 'callPackageWith' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:113:35, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/top-level/all-packages.nix:12792:16:
+while evaluating 'makeOverridable' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:72:24, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:117:8:
+while evaluating anonymous function at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/linux-4.14.nix:1:1, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:74:12:
+while evaluating anonymous function at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/linux-4.14.nix:5:1:
+assertion failed at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/generic.nix:32:1
+```
