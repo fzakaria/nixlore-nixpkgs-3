@@ -1,37 +1,77 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] minio: 2017-09-29T19-16-56Z -> 2018-01-02T23-07-00Z
-Date: Wed, 10 Jan 2018 21:52:02 +0000
-Message-ID: <33724.patch.d2b5313a63ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] minio: use buildGoPackage
+Date: Wed, 10 Jan 2018 21:52:03 +0000
+Message-ID: <33724.patch.a31a603e9d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <33724@nixpkgs.nixlore.dev>
 References: <33724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33724/commits/d2b5313a63acbef735b059bbd6e7672580095ad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33724/commits/a31a603e9d0c5cfa5c47fe0ae2636799b29807b5
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contains security fixes (see: https://blog.minio.io/minio-release-jan-2nd-2018-security-advisory-ef0342a4ddba)
+Otherwise we will have the go build toolchain in our runtime closure.
 ---
- pkgs/servers/minio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/minio/default.nix | 40 +++++++++++++---------------------
+ 1 file changed, 15 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index c9dfe9136df5..ab395223e847 100644
+index ab395223e847..a1ea5edaa6d9 100644
 --- a/pkgs/servers/minio/default.nix
 +++ b/pkgs/servers/minio/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
+@@ -1,38 +1,28 @@
+-{ lib, stdenv, fetchurl, go }:
++{ stdenv, buildGoPackage, fetchFromGitHub }:
+ 
+-stdenv.mkDerivation rec {
++buildGoPackage rec {
    name = "minio-${version}";
  
--  version = "2017-09-29T19-16-56Z";
-+  version = "2018-01-02T23-07-00Z";
+   version = "2018-01-02T23-07-00Z";
  
-   src = fetchurl {
-     url = "https://github.com/minio/minio/archive/RELEASE.${version}.tar.gz";
--    sha256 = "1h028gyfvyh5x6k4fsj4s64sgzqy7jgln6kvs27bnxzigj6dp2wx";
-+    sha256 = "1a4x14pn5dp6cclpkfd72wbn3xzp3dmxxbjgkcgn3s5w83qmsvv9";
+-  src = fetchurl {
+-    url = "https://github.com/minio/minio/archive/RELEASE.${version}.tar.gz";
+-    sha256 = "1a4x14pn5dp6cclpkfd72wbn3xzp3dmxxbjgkcgn3s5w83qmsvv9";
++  src = fetchFromGitHub {
++    owner = "minio";
++    repo = "minio";
++    rev = "RELEASE.${version}";
++    sha256 = "1bpiy6q9782mxs5f5lzw6c7zx83s2i68rf5f65xa9z7cyl19si74";
    };
  
-   buildInputs = [ go ];
+-  buildInputs = [ go ];
++  goPackagePath = "github.com/minio/minio";
+ 
+-  unpackPhase = ''
+-    d=$TMPDIR/src/github.com/minio/minio
+-    mkdir -p $d
+-    tar xf $src -C $d --strip-component 1
+-    export GOPATH=$TMPDIR
+-    cd $d
+-  '';
++  buildFlagsArray = [''-ldflags=
++    -X github.com/minio/minio/cmd.Version=${version}
++  ''];
+ 
+-  buildPhase = ''
+-    mkdir -p $out/bin
+-    go build -o $out/bin/minio \
+-      --ldflags "-X github.com/minio/minio/cmd.Version=${version}"
+-  '';
+-
+-  installPhase = "true";
+-
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://www.minio.io/;
+     description = "An S3-compatible object storage server";
+-    maintainers = with lib.maintainers; [ eelco bachp ];
+-    platforms = lib.platforms.x86_64;
+-    license = lib.licenses.asl20;
++    maintainers = with maintainers; [ eelco bachp ];
++    platforms = platforms.x86_64 ++ ["aarch64-linux"];
++    license = licenses.asl20;
+   };
+ }
