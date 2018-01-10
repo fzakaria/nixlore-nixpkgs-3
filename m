@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python: can not use imperatively installed packages as libraries
-Date: Thu, 28 Dec 2017 12:50:47 +0000
-Message-ID: <10597.c354283693@nixpkgs.nixlore.dev>
-In-Reply-To: <10597@nixpkgs.nixlore.dev>
-References: <10597@nixpkgs.nixlore.dev>
+Subject: Re: Standardize all-packages.nix arguments and stdenv attributes
+Date: Wed, 10 Jan 2018 08:09:41 +0000
+Message-ID: <10874.c356529757@nixpkgs.nixlore.dev>
+In-Reply-To: <10874@nixpkgs.nixlore.dev>
+References: <10874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10597#issuecomment-354283693
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10874#issuecomment-356529757
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, _I_ want a global switch :-) If you don't then you don't have to enable it.
+@Ericson2314 is this still an issue?
