@@ -1,23 +1,33 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "dzabraev" <dzabraev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.rx: init at 1.6.0
-Date: Wed, 10 Jan 2018 18:34:20 +0000
-Message-ID: <33626.rc160762053@nixpkgs.nixlore.dev>
-In-Reply-To: <33626.rc160761596@nixpkgs.nixlore.dev>
-References: <33626@nixpkgs.nixlore.dev> <33626.rc160761596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] diff_cover: init at 1.0.2
+Date: Wed, 10 Jan 2018 19:04:42 +0000
+Message-ID: <33715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33626#discussion_r160762053
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33715
+X-GitHub-Login: dzabraev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rx/default.nix b/pkgs/development/python-modules/rx/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, fetchFromGitHub, buildPythonPackage, nose }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "rx";
-> +  name = "${pname}-${version}";
+###### Motivation for this change
+new packages for `diff_cover`, `pydocstyle`, `jinja2_pluralize`
 
-Removed name.
+diff_cover depends on `pydocstyle`, `jinja2_pluralize`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33715
+base-commit: 3d2948e00968feceb35688be268402709fc466ea
