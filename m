@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: support custom ld
-Date: Wed, 10 Jan 2018 02:57:22 +0000
-Message-ID: <33580.c356485128@nixpkgs.nixlore.dev>
-In-Reply-To: <33580@nixpkgs.nixlore.dev>
-References: <33580@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro no longer works on unstable
+Date: Wed, 10 Jan 2018 02:57:39 +0000
+Message-ID: <33619.c356485175@nixpkgs.nixlore.dev>
+In-Reply-To: <33619@nixpkgs.nixlore.dev>
+References: <33619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33580#issuecomment-356485128
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-356485175
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, the original motivation of this I believe was https://sourceware.org/bugzilla/show_bug.cgi?id=16177; we can just solve directly with @bgamari's rebase of the patch: https://sourceware.org/bugzilla/attachment.cgi?id=10727
+I updated my 17.30 PR to 17.40 in #33685.
+
+Xorg doesn't start for me, but it looks like it might be gpu dependent, so if you can give it a try, let me know.
