@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callCabal2nix: Use cleanSourceWith for composable filtering
-Date: Wed, 10 Jan 2018 19:31:26 +0000
-Message-ID: <33712.r87953651@nixpkgs.nixlore.dev>
-In-Reply-To: <33712@nixpkgs.nixlore.dev>
-References: <33712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/jupyter: init service
+Date: Wed, 10 Jan 2018 19:33:02 +0000
+Message-ID: <33673.rc160776996@nixpkgs.nixlore.dev>
+In-Reply-To: <33673.rc160672940@nixpkgs.nixlore.dev>
+References: <33673@nixpkgs.nixlore.dev> <33673.rc160672940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33712#pullrequestreview-87953651
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#discussion_r160776996
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. Once someone has actually tested those changes, I'm in favor of merging.
+> diff --git a/nixos/modules/services/development/jupyter.nix b/nixos/modules/services/development/jupyter.nix
+> @@ -0,0 +1,236 @@
+> [...]
+> +      description = ''
+> +        Name of the group used to run the jupyter service.
+> +        Use this if you want to create a group of users that are able to view the notebook directory's content.
+> +      '';
+> +      example = "users";
+> +    };
+> +
+> +    password = mkOption {
+
+I made a compromise on that, that I think should be agreeable to all.
