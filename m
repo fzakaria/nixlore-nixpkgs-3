@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: Remove dynamiccompile tests for Darwin too
-Date: Wed, 10 Jan 2018 21:56:13 +0000
-Message-ID: <33723.r87993660@nixpkgs.nixlore.dev>
-In-Reply-To: <33723@nixpkgs.nixlore.dev>
-References: <33723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages: enforce python-modules path
+Date: Wed, 10 Jan 2018 22:01:14 +0000
+Message-ID: <33725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33723#pullrequestreview-87993660
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33725
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+###### Motivation for this change
 
-```
-  CMakeLists.txt:2 (project)
+@FRidh wants to only load packages from pkgs/development/python-modules in pkgs/top-level/python-packages.nix.
 
+What do you think of this solution? I guess the other option is, why don't we put this inventory file under pkgs/development/python-modules/default.nix ? Then it would be fairly obvious that it's acting as an inventory.
 
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-ldcBuild-1.7.0.drv-0/ldc-1.7.0-src/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-ldcBuild-1.7.0.drv-0/ldc-1.7.0-src/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/zs77inzs55rf68fvz0x0w0ckw5ic6g1f-ldcBuild-1.7.0.drv' failed with exit code 1
-cannot build derivation '/nix/store/s1m7fsn4z25lrkqnr0gd0fnhzg3z1svd-ldcUnittests-1.7.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/k9vmma4bvb8kr3pjk12r8iryjwnm7v1q-ldc-1.7.0.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/k9vmma4bvb8kr3pjk12r8iryjwnm7v1q-ldc-1.7.0.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33725
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
