@@ -1,38 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clipster: 1.4.1 -> 1.5.0
-Date: Wed, 10 Jan 2018 20:10:37 +0000
-Message-ID: <33718.patch.8f4a7f366d60@nixpkgs.nixlore.dev>
-In-Reply-To: <33718@nixpkgs.nixlore.dev>
-References: <33718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/keymap: Workaround xterm not in focus
+Date: Wed, 10 Jan 2018 20:21:46 +0000
+Message-ID: <33719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33718/commits/8f4a7f366d60ffd679dda8af78d0fb6ce70c28ab
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33719
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/clipster/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Attempt to alleviate the failing keymap tests discussed in #32020
 
-diff --git a/pkgs/tools/misc/clipster/default.nix b/pkgs/tools/misc/clipster/default.nix
-index 26983924847d..2181e1cb916f 100644
---- a/pkgs/tools/misc/clipster/default.nix
-+++ b/pkgs/tools/misc/clipster/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation  rec {
-   name = "clipster-${version}";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "mrichar1";
-     repo = "clipster";
-     rev = "${version}";
--    sha256 = "16gdrm985qwbrsmsqjfyh33glcmx678abl2jpq49djk2qrbhm49k";
-+    sha256 = "0bj7fk19z3c29vxm3mcp3s7vggkigmz3hrn4pcsqgfh96i5i5203";
-   };
- 
-   pythonEnv = python3.withPackages(ps: with ps; [ pygobject3 ]);
+###### Things done
+xdotool now brings the xterm into focus before sending keys. Tested by starting xterm with -iconic, which works.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33719
+base-commit: 4d4340805b301c083c5a49b77eb2a1a391b36548
