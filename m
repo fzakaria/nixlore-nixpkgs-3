@@ -1,21 +1,20 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Debian ucode update for CVE-2017-5715 (Spectre)
-Date: Wed, 10 Jan 2018 02:09:19 +0000
-Message-ID: <33563.c356477894@nixpkgs.nixlore.dev>
-In-Reply-To: <33563@nixpkgs.nixlore.dev>
-References: <33563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microcodeIntel: 20171117 -> 20170108 (should fix CVE-2017-5715 (Spectre))
+Date: Wed, 10 Jan 2018 02:13:35 +0000
+Message-ID: <33684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563#issuecomment-356477894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33684
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @pbogdan! 
+###### Motivation for this change
 
-The changelog with in the released tarball. In this specific release they have included the changelog from the previous version. In the mentioned release the changelog looks like this:
+This is a followup of #33563. Since there are now official microcode updates we do no longer need the other PR.
 
+This PR should address CVE-2017-5715 (Spectre)  but the changelog is as vauge as always with these:
 ```
 Intel Processor Microcode Package for Linux
 20180108 Release
@@ -40,6 +39,22 @@ CFL U0          (06-9e-0a:22) 70->80
 CFL B0          (06-9e-0b:02) 72->80
 SKX H0          (06-55-04:b7) 2000035->200003c
 GLK B0          (06-7a-01:01) 1e->22
-```
 
-I'll provide an updated PR. We can close this PR.
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33684
+base-commit: ad0e0f27e3bb253ef7d84e0fed4c0d780a1bea23
