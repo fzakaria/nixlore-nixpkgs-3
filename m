@@ -1,27 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "velovix" <velovix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update vdirsyncer
-Date: Tue, 09 Jan 2018 13:12:53 +0000
-Message-ID: <33052.rc160402540@nixpkgs.nixlore.dev>
-In-Reply-To: <33052.rc160387005@nixpkgs.nixlore.dev>
-References: <33052@nixpkgs.nixlore.dev> <33052.rc160387005@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Google's Xi-editor
+Date: Wed, 10 Jan 2018 04:50:23 +0000
+Message-ID: <32713.c356499102@nixpkgs.nixlore.dev>
+In-Reply-To: <32713@nixpkgs.nixlore.dev>
+References: <32713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33052#discussion_r160402540
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32713#issuecomment-356499102
+X-GitHub-Login: velovix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-> @@ -1,17 +1,17 @@
-> [...]
->  # Packaging documentation at:
->  # https://github.com/untitaker/vdirsyncer/blob/master/docs/packaging.rst
->  let
->    pythonPackages = python3Packages;
->  in
->  pythonPackages.buildPythonApplication rec {
-> -  version = "0.16.3";
-> +  version = "0.17.0a1";
+I did some experimentation for this. I'll post my findings here if anyone wants to pick up where I left off.
 
-Feel free to leave this unmerged (even after the remaining issues with this PR are solved) until I can bump to a new stable release (if there is any).
+From what I can tell, xi-editor should be build-able with `rustPlatform.buildRustPackage`. The only catch is that the Rust code is in the rust/ directory instead of in the root of the repository. I haven't found a way yet to tell `buildRustPackage` that the source is in that directory, so it complains about the lack of a `Cargo.lock` file.
+
+It should also be noted that the repository contains only the core of the editor. A front-end is required to actually use it. If we're providing this package, we'll probably also want to provide at least one front-end package to go with it.
