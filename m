@@ -1,49 +1,35 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] notmuch: 0.25.3 -> 0.26
-Date: Wed, 10 Jan 2018 01:12:34 +0000
-Message-ID: <33680.patch.41723ef29052@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] notmuch: stop trying to patch gpg paths in emacs/notmuch-crypto.el
+Date: Wed, 10 Jan 2018 01:12:35 +0000
+Message-ID: <33680.patch.bb319eded6b3@nixpkgs.nixlore.dev>
 In-Reply-To: <33680@nixpkgs.nixlore.dev>
 References: <33680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33680/commits/41723ef2905210e5e2d7960f3f3393e6c26655da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33680/commits/bb319eded6b3632f322317a1740fdd62fd96d708
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was fixed upstream in f0d06c8ca3fce15c9e264445485bd93a6de8d25e, by
+using epg-gpg-program instead of `(call-process epg-gpg-program …)` as
+before.
 ---
- .../applications/networking/mailreaders/notmuch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 079e1b7927ca..2e394c4eb4f9 100644
+index 2e394c4eb4f9..7c074ffbbf9b 100644
 --- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
 +++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -12,7 +12,7 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.25.3";
-+  version = "0.26";
-   name = "notmuch-${version}";
- 
-   passthru = {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://notmuchmail.org/releases/${name}.tar.gz";
--    sha256 = "1fyx20rjpwbf2j1v5fpa5s0rjnwhcgvijzh2qyinp8rlbh1qxmab";
-+    sha256 = "1pvn1n7giv8n3xlazi3wpscdqhd2yak0fgv68aj23myr5bnr9s6k";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-         "{}" ";"
+@@ -47,8 +47,7 @@ stdenv.mkDerivation rec {
  
      for src in \
--      crypto.c \
-+      util/crypto.c \
-       notmuch-config.c \
-       emacs/notmuch-crypto.el
+       util/crypto.c \
+-      notmuch-config.c \
+-      emacs/notmuch-crypto.el
++      notmuch-config.c
      do
+       substituteInPlace "$src" \
+         --replace \"gpg\" \"${gnupg}/bin/gpg\"
