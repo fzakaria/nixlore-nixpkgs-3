@@ -1,18 +1,15 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meltdown and Spectre patches for NixOS
-Date: Wed, 10 Jan 2018 14:24:49 +0000
-Message-ID: <33414.c356616858@nixpkgs.nixlore.dev>
-In-Reply-To: <33414@nixpkgs.nixlore.dev>
-References: <33414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fileshelter: init at 3.0.0
+Date: Wed, 10 Jan 2018 15:19:28 +0000
+Message-ID: <33438.merged.1515597568@nixpkgs.nixlore.dev>
+In-Reply-To: <33438@nixpkgs.nixlore.dev>
+References: <33438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33414#issuecomment-356616858
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33438
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the microcode update got cherry picked to nixos-17.09 too (ea1cf952861bbf03b3a4c29c4050a943dd73ffbc), but there is still nothing on 
-nix-security-announce.
-
-What's the expected timeline for security announcements?
+Merged into master as efcbc5b21bc2fcf60a7ba956e93f8dd987f6c12b.
