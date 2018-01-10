@@ -1,28 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 9.3.0 -> 9.4.0
-Date: Wed, 10 Jan 2018 18:17:21 +0000
-Message-ID: <33707.r87930992@nixpkgs.nixlore.dev>
-In-Reply-To: <33707@nixpkgs.nixlore.dev>
-References: <33707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rx: init at 1.6.0
+Date: Wed, 10 Jan 2018 18:30:38 +0000
+Message-ID: <33626.rc160761142@nixpkgs.nixlore.dev>
+In-Reply-To: <33626.rc160744198@nixpkgs.nixlore.dev>
+References: <33626@nixpkgs.nixlore.dev> <33626.rc160744198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33707#pullrequestreview-87930992
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33626#discussion_r160761142
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/pkgs/development/python-modules/rxpy/default.nix b/pkgs/development/python-modules/rxpy/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchFromGitHub, buildPythonPackage, nose }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "rxpy";
+> +  name = "${pname}-${version}";
+> +  version = "1.6.0";
+> +
+> +  src = fetchFromGitHub {
 
-```
-└───────────────────────────────────────────────────────────────┘
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0
-shrinking /nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0/bin/node
-gzipping man pages under /nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0/share/man/
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0/lib  /nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0/bin 
-patching script interpreter paths in /nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0
-checking for references to /tmp/nix-build-nodejs-9.4.0.drv-0 in /nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0...
-/nix/store/9ppjg6cpz51mf84p8mzmrqdqim5h95pi-nodejs-9.4.0
-```
+Just changed it to pypi. There are no tests with that source.
