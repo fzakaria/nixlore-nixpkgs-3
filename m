@@ -1,16 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "lambdafu" <lambdafu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen flicker on boot with Nvidia proprietary graphics
-Date: Wed, 10 Jan 2018 13:32:34 +0000
-Message-ID: <30788.c356602980@nixpkgs.nixlore.dev>
-In-Reply-To: <30788@nixpkgs.nixlore.dev>
-References: <30788@nixpkgs.nixlore.dev>
+Subject: Re: Clang can't find C++ header files
+Date: Wed, 10 Jan 2018 22:09:11 +0000
+Message-ID: <30670.c356753656@nixpkgs.nixlore.dev>
+In-Reply-To: <30670@nixpkgs.nixlore.dev>
+References: <30670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30788#issuecomment-356602980
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30670#issuecomment-356753656
+X-GitHub-Login: lambdafu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@currymj I am using a laptop,no ports here
-And that configuration is exactly the one which gives me problems,independently of my bumblebee configuration
+With `clang_4.cc` it works for me, but I have no idea what I am doing. It's the third time my compiler broke in NixOS in the last half a year or so. :crying_cat_face:
