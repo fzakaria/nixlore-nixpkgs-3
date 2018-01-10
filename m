@@ -1,30 +1,15 @@
-From: "Allen Nelson" <anelson@narrativescience.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datadiff: don't restrict to python2
-Date: Wed, 10 Jan 2018 20:57:54 +0000
-Message-ID: <33721.patch.9ad529e5c420@nixpkgs.nixlore.dev>
-In-Reply-To: <33721@nixpkgs.nixlore.dev>
-References: <33721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate-polkit: add gobjectIntrospection dependence
+Date: Wed, 10 Jan 2018 21:06:51 +0000
+Message-ID: <33695.merged.1515618411@nixpkgs.nixlore.dev>
+In-Reply-To: <33695@nixpkgs.nixlore.dev>
+References: <33695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33721/commits/9ad529e5c4208235a336033216476d5b5982ce5e
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33695
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47563ac163b3..65011cb24c39 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20782,7 +20782,6 @@ EOF
- 
-   datadiff = buildPythonPackage rec {
-     name = "datadiff-1.1.6";
--    disabled = ! isPy27;
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/d/datadiff/datadiff-1.1.6.zip";
+Merged into master as 44d89388ee94bc601cdfc8b53be98eec956aefa0.
