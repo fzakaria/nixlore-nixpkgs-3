@@ -1,16 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-derivation: Don't add host-suffix to fixed-output derivations names
-Date: Wed, 10 Jan 2018 00:46:41 +0000
-Message-ID: <33589.c356462414@nixpkgs.nixlore.dev>
-In-Reply-To: <33589@nixpkgs.nixlore.dev>
-References: <33589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Deluge: use mkEnableOption, add test
+Date: Wed, 10 Jan 2018 00:53:40 +0000
+Message-ID: <33679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33589#issuecomment-356462414
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33679
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill well I disabled fixed output derivations with run-time dependencies across the board. But those test drvs' deps shouldn't be `nativeBuildInputs` because they're run-time dependencies....of the thing which isn't actually being built because we just run the tests and through everything away. 
-They're fixed output derivations which are more or less just being used for their side affects.
+###### Motivation for this change
+This updates the deluge module to use `mkEnableOption` and adds a nixos test.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33679
+base-commit: d503d493ab8d44bdc559585ac42f75904b3176a1
