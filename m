@@ -1,27 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Sync all-cabal-hashes with a38a3e2
-Date: Wed, 10 Jan 2018 09:23:22 +0000
-Message-ID: <32096.rc160624666@nixpkgs.nixlore.dev>
-In-Reply-To: <32096.patch.e5a50ecc9061@nixpkgs.nixlore.dev>
-References: <32096@nixpkgs.nixlore.dev> <32096.patch.e5a50ecc9061@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2018 09:24:19 +0000
+Message-ID: <32096.r87773073@nixpkgs.nixlore.dev>
+In-Reply-To: <32096@nixpkgs.nixlore.dev>
+References: <32096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096#discussion_r160624666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096#pullrequestreview-87773073
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -118,10 +118,16 @@ let
-> [...]
-> -  hackage2nix = name: version: self.haskellSrc2nix {
-> +  all-cabal-hashes-component = name: version: pkgs.runCommand "all-cabal-hashes-component-${name}-${version}" {} ''
-> +    tar --wildcards -xzvf ${all-cabal-hashes} \*/${name}/${version}/${name}.{json,cabal}
-> +    mkdir -p $out
-> +    mv */${name}/${version}/${name}.{json,cabal} $out
-> +  '';
-> +
-> +  hackage2nix = name: version: let component = all-cabal-hashes-component name version; in self.haskellSrc2nix {
-
-Did you test whether those changes actually work in the `release-17.09` branch?
+This PR does more then just updating the all-cabal-hashes repo. Did you test those changes?
