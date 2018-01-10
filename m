@@ -1,19 +1,35 @@
-From: "matklad" <matklad@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrainsjdk: 1036.1 ~> 1136.20 (based on build #181.4203)
-Date: Wed, 10 Jan 2018 06:54:02 +0000
-Message-ID: <33688.c356516017@nixpkgs.nixlore.dev>
-In-Reply-To: <33688@nixpkgs.nixlore.dev>
-References: <33688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport: teamviewer: 12.0.76279 -> 12.0.85001
+Date: Wed, 10 Jan 2018 06:54:03 +0000
+Message-ID: <33690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33688#issuecomment-356516017
-X-GitHub-Login: matklad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33690
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer work at JetBrains, but here's the useful bit of information:
+Backport #32232
+(cherry picked from commit 1ba448252d2a8091a20c2a9adf1e46d4c3a4e243)
 
-The version of jdk actually used by IDEs is specified in here: https://github.com/JetBrains/intellij-community/blob/b98a9ccc6b9e5ae05b71ed855a5c91dd9f6c6587/build/dependencies/gradle.properties#L4. In general, development builds of JDK are also published to bintray, so just blindly picking the latest version from bin tray is risky. Accidentally, this is exactly what I've done initially, so, for a while, NixOS users used JDK which was more bleeding edge than anything bundled with IDEs :)
+###### Motivation for this change
+Teamviewer download broken on 17.09
 
-So, I think the better approach to updating here is to go to the https://www.jetbrains.com/idea/download/#section=linux, note the build number (`173.4127` currently), find the corresponding branch: https://github.com/JetBrains/intellij-community/blob/173.4127/build/dependencies/gradle.properties and use the version from there `jdkBuild=u152b1024.8`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33690
+base-commit: 360089b3521af0c69a5167870c80851dedf19d76
