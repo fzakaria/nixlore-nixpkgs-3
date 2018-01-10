@@ -1,27 +1,27 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] haskell infra: Fix cross compilation to work with new system
-Date: Wed, 10 Jan 2018 03:38:16 +0000
-Message-ID: <26799.rc160583473@nixpkgs.nixlore.dev>
-In-Reply-To: <26799.rc123865955@nixpkgs.nixlore.dev>
-References: <26799@nixpkgs.nixlore.dev> <26799.rc123865955@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2018 03:39:20 +0000
+Message-ID: <26799.rc160583562@nixpkgs.nixlore.dev>
+In-Reply-To: <26799.rc123866018@nixpkgs.nixlore.dev>
+References: <26799@nixpkgs.nixlore.dev> <26799.rc123866018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799#discussion_r160583473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799#discussion_r160583562
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/ghc/8.2.1.nix b/pkgs/development/compilers/ghc/8.2.1.nix
-> @@ -1,29 +1,58 @@
+> @@ -32,33 +61,111 @@ in stdenv.mkDerivation (rec {
 > [...]
->    # library instead of the faster but GPLed integer-gmp library.
-> -, enableIntegerSimple ? false, gmp
-> +  enableIntegerSimple ? targetPlatform != hostPlatform
+> +    "--with-gmp-includes=${__targetPackages.gmp.dev}/include"
+> +    "--with-gmp-libraries=${__targetPackages.gmp.out}/lib"
+> +  ] ++ stdenv.lib.optionals (targetPlatform == hostPlatform && targetPlatform.isDarwin) [
+> +    "--with-iconv-includes=${__targetPackages.libiconv}/include"
+> +    "--with-iconv-libraries=${__targetPackages.libiconv}/lib"
+> +  ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
 > +
-> +, # If enabled, use -fPIC when compiling static libs.
-> +  enableRelocatedStaticLibs ? targetPlatform != hostPlatform
-> +
-> +, # TODO: Make false by default
+> +    # TODO: next rebuild make these unconditional
 
-Not sure what this is anymore, but there's no more TODO 😁
+Done.
