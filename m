@@ -1,43 +1,95 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.salmon: bec795cd -> 3.0.0
-Date: Wed, 10 Jan 2018 22:27:59 +0000
-Message-ID: <33727.patch.7140c4bbf979@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.salmon-mail: rename from salmon
+Date: Wed, 10 Jan 2018 22:28:00 +0000
+Message-ID: <33727.patch.1f2e24741664@nixpkgs.nixlore.dev>
 In-Reply-To: <33727@nixpkgs.nixlore.dev>
 References: <33727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33727/commits/7140c4bbf9797f8be27dab9cfe5bad640ca108db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33727/commits/1f2e24741664da7d129dfd2e1ecdb0efd901abdc
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/salmon/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../python-modules/salmon-mail/default.nix    | 23 +++++++++++++++++
+ .../python-modules/salmon/default.nix         | 25 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 24 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/salmon-mail/default.nix
+ delete mode 100644 pkgs/development/python-modules/salmon/default.nix
 
-diff --git a/pkgs/development/python-modules/salmon/default.nix b/pkgs/development/python-modules/salmon/default.nix
-index f9d7f79164ac..916fc29d2074 100644
---- a/pkgs/development/python-modules/salmon/default.nix
-+++ b/pkgs/development/python-modules/salmon/default.nix
-@@ -3,18 +3,14 @@
- 
- buildPythonPackage rec {
-   pname = "salmon";
--  # NOTE: The latest release version 2 is over 3 years old. So let's use some
--  # recent commit from master. There will be a new release at some point, then
--  # one can change this to use PyPI. See:
--  # https://github.com/moggers87/salmon/issues/52
--  version = "bec795cdab744be4f103d8e35584dfee622ddab2";
+diff --git a/pkgs/development/python-modules/salmon-mail/default.nix b/pkgs/development/python-modules/salmon-mail/default.nix
+new file mode 100644
+index 000000000000..37c7b157ea58
+--- /dev/null
++++ b/pkgs/development/python-modules/salmon-mail/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, nose, dnspython
++,  chardet, lmtpd, pythondaemon, six, jinja2, mock }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "salmon-mail";
 +  version = "3.0.0";
-   name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1smggsnkwiqy8zjq604dkm5g0np27pdnj3szsbn8v4ja84nncq18";
++  };
++
++  checkInputs = [ nose jinja2 mock ];
++  propagatedBuildInputs = [ chardet dnspython lmtpd pythondaemon six ];
++
++  meta = with stdenv.lib; {
++    homepage = http://salmon-mail.readthedocs.org/;
++    description = "Pythonic mail application server";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ jluttine ];
++  };
++}
+diff --git a/pkgs/development/python-modules/salmon/default.nix b/pkgs/development/python-modules/salmon/default.nix
+deleted file mode 100644
+index 916fc29d2074..000000000000
+--- a/pkgs/development/python-modules/salmon/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder, nose, dnspython
+-,  chardet, lmtpd, pythondaemon, six, jinja2, mock }:
+-
+-buildPythonPackage rec {
+-  pname = "salmon";
+-  version = "3.0.0";
+-  name = "${pname}-${version}";
+-
+-  src = fetchFromGitHub {
+-    owner = "moggers87";
+-    repo = "salmon";
+-    rev = version;
+-    sha256 = "0ffnvvms9w5b2hkwq0ss018vadg5n7xwhc51dlrfynddhrf9p3m3";
+-  };
+-
+-  checkInputs = [ nose jinja2 mock ];
+-  propagatedBuildInputs = [ chardet dnspython lmtpd pythondaemon six ];
+-
+-  meta = with stdenv.lib; {
+-    homepage = http://salmon-mail.readthedocs.org/;
+-    description = "Pythonic mail application server";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ jluttine ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c1cc710c13a..a601058b7c11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -354,7 +354,7 @@ in {
  
-   src = fetchFromGitHub {
-     owner = "moggers87";
-     repo = "salmon";
-     rev = version;
--    sha256 = "0nx8pyxy7n42nsqqvhd85ycm1i5wlacsi7lwb4rrs9d416bpd300";
-+    sha256 = "0ffnvvms9w5b2hkwq0ss018vadg5n7xwhc51dlrfynddhrf9p3m3";
-   };
+   rhpl = disabledIf isPy3k (callPackage ../development/python-modules/rhpl {});
  
-   checkInputs = [ nose jinja2 mock ];
+-  salmon = callPackage ../development/python-modules/salmon { };
++  salmon-mail = callPackage ../development/python-modules/salmon-mail { };
+ 
+   simpleeval = callPackage ../development/python-modules/simpleeval { };
+ 
