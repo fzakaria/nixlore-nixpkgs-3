@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lumo: init
-Date: Wed, 10 Jan 2018 23:06:50 +0000
-Message-ID: <33691.r88010939@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2018 23:07:07 +0000
+Message-ID: <33691.r88011001@nixpkgs.nixlore.dev>
 In-Reply-To: <33691@nixpkgs.nixlore.dev>
 References: <33691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33691#pullrequestreview-88010939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33691#pullrequestreview-88011001
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Failure for system: x86_64-darwin
 
 ```
+  inflating: lumo
+patching sources
+configuring
+no configure script, doing nothing
+building
 no Makefile, doing nothing
 installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/34vm9hgqs6icsqjh2rfxs2z7fyvrkm0f-lumo-1.8.0-beta
-shrinking /nix/store/34vm9hgqs6icsqjh2rfxs2z7fyvrkm0f-lumo-1.8.0-beta/bin/lumo
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/34vm9hgqs6icsqjh2rfxs2z7fyvrkm0f-lumo-1.8.0-beta/bin
-patching script interpreter paths in /nix/store/34vm9hgqs6icsqjh2rfxs2z7fyvrkm0f-lumo-1.8.0-beta
-checking for references to /build in /nix/store/34vm9hgqs6icsqjh2rfxs2z7fyvrkm0f-lumo-1.8.0-beta...
-/nix/store/34vm9hgqs6icsqjh2rfxs2z7fyvrkm0f-lumo-1.8.0-beta
+/nix/store/zsn4rc9p48hsq6a53357fmk314b0ahg4-stdenv-darwin/setup: line 1239: patchelf: command not found
+builder for '/nix/store/nkjgijz1i5wsvs2gg22gg87ydfa67ndx-lumo-1.8.0-beta.drv' failed with exit code 127
+error: build of '/nix/store/nkjgijz1i5wsvs2gg22gg87ydfa67ndx-lumo-1.8.0-beta.drv' failed
 ```
