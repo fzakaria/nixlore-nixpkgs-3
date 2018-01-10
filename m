@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "tasmo" <tasmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Mixxx misses libmp4 for AAC or MP4 support
-Date: Tue, 09 Jan 2018 01:48:11 +0000
-Message-ID: <29472.closed.1515462491@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2018 12:48:09 +0000
+Message-ID: <29472.c356592651@nixpkgs.nixlore.dev>
 In-Reply-To: <29472@nixpkgs.nixlore.dev>
 References: <29472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29472
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29472#issuecomment-356592651
+X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there a way to get support for the ALACodec which is wrapped in a MP4 container?
