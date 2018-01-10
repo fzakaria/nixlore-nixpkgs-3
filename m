@@ -1,27 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate-polkit: add gobjectIntrospection dependence
-Date: Wed, 10 Jan 2018 11:41:44 +0000
-Message-ID: <33695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate-polkit: add gobjectIntrospection dependence
+Date: Wed, 10 Jan 2018 11:41:45 +0000
+Message-ID: <33695.patch.ea595a0fbfee@nixpkgs.nixlore.dev>
+In-Reply-To: <33695@nixpkgs.nixlore.dev>
+References: <33695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33695/commits/ea595a0fbfeef0585f4f44ab5173e88018bf0d10
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/33695
-base-commit: 53d688a3bfc0796f90968a4700ba67698297f347
+ pkgs/desktops/mate/mate-polkit/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/mate/mate-polkit/default.nix b/pkgs/desktops/mate/mate-polkit/default.nix
+index b0405043815e..94fb5ef43e8a 100644
+--- a/pkgs/desktops/mate/mate-polkit/default.nix
++++ b/pkgs/desktops/mate/mate-polkit/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, gtk3, libappindicator-gtk3, libindicator-gtk3, polkit }:
++{ stdenv, fetchurl, pkgconfig, intltool, gtk3, gobjectIntrospection, libappindicator-gtk3, libindicator-gtk3, polkit }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-polkit-${version}";
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     gtk3
++    gobjectIntrospection
+     libappindicator-gtk3
+     libindicator-gtk3
+     polkit
