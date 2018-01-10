@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize all-packages.nix arguments and stdenv attributes
-Date: Wed, 10 Jan 2018 08:52:34 +0000
-Message-ID: <10874.c356539431@nixpkgs.nixlore.dev>
-In-Reply-To: <10874@nixpkgs.nixlore.dev>
-References: <10874@nixpkgs.nixlore.dev>
+Subject: Re: Jupyter Notebook service
+Date: Wed, 10 Jan 2018 13:18:28 +0000
+Message-ID: <10713.c356599648@nixpkgs.nixlore.dev>
+In-Reply-To: <10713@nixpkgs.nixlore.dev>
+References: <10713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10874#issuecomment-356539431
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10713#issuecomment-356599648
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're getting close! But yeah there's bits of this that are still not done. if somebody wants to edit the OP to add a giant checklist of other issues for each of @mathnerd314's excellent points, that would be great.
+PR in https://github.com/NixOS/nixpkgs/pull/33673
