@@ -1,18 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clipster: 1.4.1 -> 1.5.0
-Date: Wed, 10 Jan 2018 20:10:35 +0000
-Message-ID: <33718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clipster: fixup
+Date: Wed, 10 Jan 2018 20:10:36 +0000
+Message-ID: <33718.patch.66589e4dc7fe@nixpkgs.nixlore.dev>
+In-Reply-To: <33718@nixpkgs.nixlore.dev>
+References: <33718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33718/commits/66589e4dc7fe746f79e264f2addf5e33517b67c1
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 the previous version is broken, when you run the daemon, it says:
+
 ```
 Traceback (most recent call last):
   File "/nix/store/bzxnrc2lzcd8d8zbfx65vxypijjkhya6-clipster-1.4.1/bin/.clipster-wrapped", line 21, in <module>
@@ -21,20 +22,35 @@ Traceback (most recent call last):
     raise ValueError('Namespace %s not available' % namespace)
 ValueError: Namespace Gtk not available
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/clipster/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33718
-base-commit: 4d4340805b301c083c5a49b77eb2a1a391b36548
+diff --git a/pkgs/tools/misc/clipster/default.nix b/pkgs/tools/misc/clipster/default.nix
+index df638f2b5565..26983924847d 100644
+--- a/pkgs/tools/misc/clipster/default.nix
++++ b/pkgs/tools/misc/clipster/default.nix
+@@ -1,4 +1,5 @@
+-{fetchFromGitHub , stdenv, makeWrapper, python3, gtk3, libwnck3 }:
++{fetchFromGitHub , stdenv, python3, gtk3, libwnck3,
++ gobjectIntrospection, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation  rec {
+   name = "clipster-${version}";
+@@ -13,15 +14,12 @@ stdenv.mkDerivation  rec {
+ 
+   pythonEnv = python3.withPackages(ps: with ps; [ pygobject3 ]);
+ 
+-  buildInputs =  [ pythonEnv gtk3 libwnck3 ];
+-  nativeBuildInputs = [ makeWrapper ];
++  buildInputs =  [ pythonEnv gtk3 libwnck3 gobjectIntrospection wrapGAppsHook ];
+ 
+   installPhase = ''
+     sed -i 's/python/python3/g' clipster
+     mkdir -p $out/bin/
+     cp clipster $out/bin/
+-    wrapProgram "$out/bin/clipster" \
+-      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
+   '';
+ 
+   meta = with stdenv.lib; {
