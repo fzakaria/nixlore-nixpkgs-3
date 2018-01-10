@@ -1,27 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wsjtx: init at 1.8.0
-Date: Wed, 10 Jan 2018 17:25:45 +0000
-Message-ID: <33247.rc160745128@nixpkgs.nixlore.dev>
-In-Reply-To: <33247.patch.a39b41b7f160@nixpkgs.nixlore.dev>
-References: <33247@nixpkgs.nixlore.dev> <33247.patch.a39b41b7f160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update supervise, supervise_api
+Date: Wed, 10 Jan 2018 17:55:29 +0000
+Message-ID: <33144.rc160752564@nixpkgs.nixlore.dev>
+In-Reply-To: <33144.rc159024883@nixpkgs.nixlore.dev>
+References: <33144@nixpkgs.nixlore.dev> <33144.rc159024883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33247#discussion_r160745128
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33144#discussion_r160752564
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/wsjtx/default.nix b/pkgs/applications/misc/wsjtx/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
+> @@ -1,22 +1,15 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    asciidoc asciidoctor autoconf automake cmake docbook_xsl gfortran libtool
-> +    texinfo
-> +  ];
-> +  buildInputs = [ fftw fftwFloat libusb1 qtbase qtmultimedia qtserialport ];
-> +
-> +  # Composite build has its own patch step after it extracts the inner archives
-> +  patchPhase = "cp ${./wsjtx.patch} wsjtx.patch";
+>  
+>  stdenv.mkDerivation rec {
+>  
+>    name = "supervise-${version}";
+> -  version = "1.0.0";
+> +  version = "1.1.0";
+>  
+> -  src = fetchFromGitHub {
 
-using `postPatch` instead still allows one to pass in `patches`
+@peterhoeg Ping? I really don't think this is a big issue, this is just something that fetchFromGithub is not supposed to do.
+
+If you want I can host the release tarball on my own website so it doesn't say "github" in the URL :)
