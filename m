@@ -1,29 +1,16 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update supervise, supervise_api
-Date: Wed, 10 Jan 2018 17:55:29 +0000
-Message-ID: <33144.rc160752564@nixpkgs.nixlore.dev>
-In-Reply-To: <33144.rc159024883@nixpkgs.nixlore.dev>
-References: <33144@nixpkgs.nixlore.dev> <33144.rc159024883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldc: 1.5.0 -> 1.7.0
+Date: Wed, 10 Jan 2018 19:20:31 +0000
+Message-ID: <33532.c356707905@nixpkgs.nixlore.dev>
+In-Reply-To: <33532@nixpkgs.nixlore.dev>
+References: <33532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33144#discussion_r160752564
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33532#issuecomment-356707905
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
-> @@ -1,22 +1,15 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
->  
->    name = "supervise-${version}";
-> -  version = "1.0.0";
-> +  version = "1.1.0";
->  
-> -  src = fetchFromGitHub {
-
-@peterhoeg Ping? I really don't think this is a big issue, this is just something that fetchFromGithub is not supposed to do.
-
-If you want I can host the release tarball on my own website so it doesn't say "github" in the URL :)
+I did the sandbox testing on NixOS now and fixed the problem.
+Darwin bot build might not be successful again but since dtools and dmd also had the same problem and building fine on Hydra this is not an issue.
