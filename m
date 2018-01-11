@@ -1,28 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dzabraev" <dzabraev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grammalecte: 0.5.18 -> 0.6.1
-Date: Thu, 11 Jan 2018 09:53:09 +0000
-Message-ID: <33714.r88106562@nixpkgs.nixlore.dev>
-In-Reply-To: <33714@nixpkgs.nixlore.dev>
-References: <33714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diff_cover: init at 1.0.2
+Date: Thu, 11 Jan 2018 09:54:46 +0000
+Message-ID: <33715.rc160907547@nixpkgs.nixlore.dev>
+In-Reply-To: <33715.rc160889512@nixpkgs.nixlore.dev>
+References: <33715@nixpkgs.nixlore.dev> <33715.rc160889512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33714#pullrequestreview-88106562
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33715#discussion_r160907547
+X-GitHub-Login: dzabraev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/pkgs/development/python-modules/diff_cover/default.nix b/pkgs/development/python-modules/diff_cover/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "diff_cover";
+> +  version = "1.0.2";
+> +
+> +  LC_ALL = "en_US.UTF-8";
+> +
+> +  src = fetchFromGitHub {
 
-```
-test_lookup_failed (grammalecte.fr.tests.TestDictionary) ... ok
-test_parse (grammalecte.fr.tests.TestGrammarChecking) ... ok
-test_getplural (grammalecte.fr.tests.TestMasFemSingPlur) ... ok
-test_getsimil (grammalecte.fr.tests.TestPhonet) ... ok
+Package from PyPi fails tests when build is doing in sandbox. I told about that to author of diff-cover. He fixed that bug.
 
-----------------------------------------------------------------------
-Ran 10 tests in 105.435s
-
-OK
-/nix/store/8lwdp3i1wahpdlghgp3sadhic9p6gia5-python3.6-grammalecte-0.6.1
-```
+Here this conversation about this bug.
+https://github.com/Bachmann1234/diff-cover/issues/72
