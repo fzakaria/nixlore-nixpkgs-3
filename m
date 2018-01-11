@@ -1,15 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Apache Spark address CVE-2017-12612
-Date: Thu, 11 Jan 2018 13:03:00 +0000
-Message-ID: <33739.c356927835@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2018 13:03:19 +0000
+Message-ID: <33739.r88158740@nixpkgs.nixlore.dev>
 In-Reply-To: <33739@nixpkgs.nixlore.dev>
 References: <33739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33739#issuecomment-356927835
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33739#pullrequestreview-88158740
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build spark
+Failure for system: aarch64-linux
+
+```
+error: while evaluating the attribute 'buildInputs' of the derivation 'spark-2.2.1' at /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix:143:11:
+while evaluating the attribute 'buildInputs' of the derivation 'openjdk-8u152b16' at /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix:143:11:
+while evaluating the attribute 'buildCommand' of the derivation 'openjdk-bootstrap' at /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix:143:11:
+No bootstrap for system
+```
