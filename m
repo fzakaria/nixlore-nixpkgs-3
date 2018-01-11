@@ -1,31 +1,42 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: 2017-09-29T19-16-56Z -> 2018-01-02T23-07-00Z
-Date: Thu, 11 Jan 2018 20:43:11 +0000
-Message-ID: <33724.r88299929@nixpkgs.nixlore.dev>
-In-Reply-To: <33724@nixpkgs.nixlore.dev>
-References: <33724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pngpp: darwin support
+Date: Thu, 11 Jan 2018 20:50:44 +0000
+Message-ID: <33756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33724#pullrequestreview-88299929
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33756
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+1) Building with clang is addressed by navigating a minor #if in some
+of the code.
 
-Success for x86_64-darwin without sandboxing
+2) I noticed that even when things were building correctly, passing
+`${out}` as a variable assignment to `make` was actually not working:
+there were compiler warnings about missing include directories whose
+bogus paths involved the literal string `out`. I ended up fixing this
+by performing the assignment to the make variable `PREFIX` in the
+`Makefile` itself.
 
-```
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/cloud.google.com/go/internal/version/update_version.sh: interpreter directive changed from "/bin/bash" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash"
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/github.com/streadway/amqp/certs.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/sh"
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/github.com/streadway/amqp/gen.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/sh"
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash"
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash"
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/google.golang.org/appengine/internal/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash -e"
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/google.golang.org/grpc/codegen.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash"
-/nix/store/rapb2hfcjxw4j6rbhhdhai9d4hf5d34s-minio-2018-01-02T23-07-00Z/share/go/src/github.com/minio/minio/vendor/google.golang.org/grpc/coverage.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hgsbnqhg7zr5vbjazb250ac4wnj3cfhy-bash-4.4-p12/bin/bash"
-/nix/store/b8j3c4fswn53x3n878dyhfq4swfp6skv-minio-2018-01-02T23-07-00Z-bin
-```
+###### Motivation for this change
+Make pngpp build on darwin.
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33756
+base-commit: 1566b47c21bf89128c6324c39fab1970072ca8fe
