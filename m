@@ -1,27 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] diff_cover: init at 1.0.2
-Date: Thu, 11 Jan 2018 10:12:01 +0000
-Message-ID: <33715.rc160911732@nixpkgs.nixlore.dev>
-In-Reply-To: <33715.rc160889572@nixpkgs.nixlore.dev>
-References: <33715@nixpkgs.nixlore.dev> <33715.rc160889572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gzip: 1.8 -> 1.9
+Date: Thu, 11 Jan 2018 10:19:35 +0000
+Message-ID: <33737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33715#discussion_r160911732
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33737
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diff_cover/default.nix b/pkgs/development/python-modules/diff_cover/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "1.0.2";
-> +
-> +  LC_ALL = "en_US.UTF-8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Bachmann1234";
-> +    repo = "diff-cover";
-> +    rev = "85c30959c8ed2aa3848f400095a2418f15bb7777";
+See http://lists.gnu.org/archive/html/info-gnu/2018-01/msg00004.html
+for release informations.
 
-https://github.com/NixOS/nixpkgs/pull/33715#discussion_r160911681
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33737
+base-commit: 28a7865e05ac6e20f094757f484aa122cd9455db
