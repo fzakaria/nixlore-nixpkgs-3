@@ -1,10 +1,12 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pngpp: darwin support
-Date: Thu, 11 Jan 2018 20:50:44 +0000
-Message-ID: <33756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pngpp: darwin support
+Date: Thu, 11 Jan 2018 20:50:45 +0000
+Message-ID: <33756.patch.ed559bf5d31e@nixpkgs.nixlore.dev>
+In-Reply-To: <33756@nixpkgs.nixlore.dev>
+References: <33756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33756/commits/ed559bf5d31e5c0d69f44a91e1dc34ba2d14d31a
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,24 +21,42 @@ there were compiler warnings about missing include directories whose
 bogus paths involved the literal string `out`. I ended up fixing this
 by performing the assignment to the make variable `PREFIX` in the
 `Makefile` itself.
-
-###### Motivation for this change
-Make pngpp build on darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/png++/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33756
-base-commit: 1566b47c21bf89128c6324c39fab1970072ca8fe
+diff --git a/pkgs/development/libraries/png++/default.nix b/pkgs/development/libraries/png++/default.nix
+index 6ca4734a4f7d..ef4b3ea7e010 100644
+--- a/pkgs/development/libraries/png++/default.nix
++++ b/pkgs/development/libraries/png++/default.nix
+@@ -21,13 +21,17 @@ stdenv.mkDerivation rec {
+ 
+   postCheck = "cat test/test.log";
+ 
+-  buildInputs = [ ]
+-    ++ stdenv.lib.optional docSupport doxygen;
++  buildInputs = stdenv.lib.optional docSupport doxygen;
+ 
+   propagatedBuildInputs = [ libpng ];
+ 
+-  makeFlags = [ "PREFIX=\${out}" ]
+-    ++ stdenv.lib.optional docSupport "docs";
++  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace error.hpp --replace "#if (_POSIX_C_SOURCE >= 200112L || _XOPEN_SOURCE >= 600) && !_GNU_SOURCE" "#if (__clang__ || _POSIX_C_SOURCE >= 200112L || _XOPEN_SOURCE >= 600) && !_GNU_SOURCE"
++  '' + ''
++    sed "s|\(PNGPP := .\)|PREFIX := ''${out}\n\\1|" -i Makefile
++  '';
++
++  makeFlags = stdenv.lib.optional docSupport "docs";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -35,7 +39,7 @@ stdenv.mkDerivation rec {
+     homepage = http://www.nongnu.org/pngpp/;
+     description = "C++ wrapper for libpng library";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = [ maintainers.ramkromberg ];
+   };
+ }
