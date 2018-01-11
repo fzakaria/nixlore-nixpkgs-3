@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: 2017-09-29T19-16-56Z -> 2018-01-02T23-07-00Z
-Date: Thu, 11 Jan 2018 09:22:58 +0000
-Message-ID: <33724.r88098189@nixpkgs.nixlore.dev>
-In-Reply-To: <33724@nixpkgs.nixlore.dev>
-References: <33724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update gambit and gerbil
+Date: Thu, 11 Jan 2018 09:31:25 +0000
+Message-ID: <33612.c356877303@nixpkgs.nixlore.dev>
+In-Reply-To: <33612@nixpkgs.nixlore.dev>
+References: <33612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33724#pullrequestreview-88098189
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33612#issuecomment-356877303
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
-```
-building
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w5f2lcwf7d44qr531yqi16nkhqsk5fvd-minio-2018-01-02T23-07-00Z
-shrinking /nix/store/w5f2lcwf7d44qr531yqi16nkhqsk5fvd-minio-2018-01-02T23-07-00Z/bin/minio
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w5f2lcwf7d44qr531yqi16nkhqsk5fvd-minio-2018-01-02T23-07-00Z/bin 
-patching script interpreter paths in /nix/store/w5f2lcwf7d44qr531yqi16nkhqsk5fvd-minio-2018-01-02T23-07-00Z
-checking for references to /tmp/nix-build-minio-2018-01-02T23-07-00Z.drv-0 in /nix/store/w5f2lcwf7d44qr531yqi16nkhqsk5fvd-minio-2018-01-02T23-07-00Z...
-/nix/store/w5f2lcwf7d44qr531yqi16nkhqsk5fvd-minio-2018-01-02T23-07-00Z
-```
+NB: I'll keep rebasing the version forward until this gets merged.
