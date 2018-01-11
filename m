@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tifffile: init at v0.13.0
-Date: Thu, 11 Jan 2018 16:51:48 +0000
-Message-ID: <33750.rc161011036@nixpkgs.nixlore.dev>
-In-Reply-To: <33750.patch.f190a734adaa@nixpkgs.nixlore.dev>
-References: <33750@nixpkgs.nixlore.dev> <33750.patch.f190a734adaa@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2018 16:52:11 +0000
+Message-ID: <33750.r88230268@nixpkgs.nixlore.dev>
+In-Reply-To: <33750@nixpkgs.nixlore.dev>
+References: <33750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33750#discussion_r161011036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33750#pullrequestreview-88230268
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    sha256 = "0adm1zf3b4gf8yjriidjnl9abcycqiy5bzannwyb8rcbh3jwdbzv";
-> +  };
-> +
-> +  buildInputs = [ nose ];
-> +    
-> +  propagatedBuildInputs = [ numpy ] ++ lib.optional isPy27 futures ++ lib.optional (pythonOlder "3.0") enum34;
-> +
-> +  meta = {
-
-license?
+Changes requested.
