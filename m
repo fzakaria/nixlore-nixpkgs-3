@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update gambit and gerbil
-Date: Thu, 11 Jan 2018 09:38:08 +0000
-Message-ID: <33612.merged.1515663488@nixpkgs.nixlore.dev>
-In-Reply-To: <33612@nixpkgs.nixlore.dev>
-References: <33612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 3.12.3 -> 3.12.4
+Date: Thu, 11 Jan 2018 09:49:46 +0000
+Message-ID: <33726.c356882141@nixpkgs.nixlore.dev>
+In-Reply-To: <33726@nixpkgs.nixlore.dev>
+References: <33726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33612
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33726#issuecomment-356882141
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ca43f3393d8df0d330b8bb8a75e7b18e24f076.
+@GrahamcOfBorg build glusterfs
