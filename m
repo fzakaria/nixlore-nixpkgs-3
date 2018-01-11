@@ -1,54 +1,84 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/release.nix: Move forAllSystems to release-lib
-Date: Thu, 11 Jan 2018 15:38:16 +0000
-Message-ID: <33749.patch.b3c50ec1e9a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/release.nix: Use forTheseSystems from release-lib
+Date: Thu, 11 Jan 2018 15:38:17 +0000
+Message-ID: <33749.patch.4ccf308d665f@nixpkgs.nixlore.dev>
 In-Reply-To: <33749@nixpkgs.nixlore.dev>
 References: <33749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33749/commits/b3c50ec1e9a3e2a4f356c4eaed46450b73f52dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33749/commits/4ccf308d665fd2cd60c57d2fe17d5c597570e978
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's already a similar forTheseSystems in release-lib, so be more
-consistent.
+Currently, even if you pass `supportedSystems = [ "aarch64-linux" ]` you
+end up with e.g. `nixos.iso_graphical.x86_64-linux` job. Using
+forTheseSystems from release-lib avoids that.
+
+This shouldn't affect the usual x86 trunk-combined jobset.
 ---
- nixos/release.nix              | 3 +--
- pkgs/top-level/release-lib.nix | 1 +
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/release.nix | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
 diff --git a/nixos/release.nix b/nixos/release.nix
-index 33916243e97b..9a25b9a1919a 100644
+index 9a25b9a1919a..39c550b62774 100644
 --- a/nixos/release.nix
 +++ b/nixos/release.nix
-@@ -3,6 +3,7 @@
- , supportedSystems ? [ "x86_64-linux" "aarch64-linux" ]
- }:
+@@ -123,22 +123,13 @@ in rec {
+   # Build the initial ramdisk so Hydra can keep track of its size over time.
+   initialRamdisk = buildFromConfig ({ pkgs, ... }: { }) (config: config.system.build.initialRamdisk);
  
-+with import ../pkgs/top-level/release-lib.nix { inherit supportedSystems; };
- with import ../lib;
+-  netboot = {
+-    x86_64-linux = makeNetboot {
+-      system = "x86_64-linux";
+-      modules = [
+-        ./modules/installer/netboot/netboot-minimal.nix
+-        versionModule
+-      ];
+-    };
+-  } // (optionalAttrs (elem "aarch64-linux" supportedSystems) {
+-    aarch64-linux = makeNetboot {
+-      system = "aarch64-linux";
+-      modules = [
+-        ./modules/installer/netboot/netboot-minimal.nix
+-        versionModule
+-      ];
+-    };});
++  netboot = forTheseSystems [ "x86_64-linux" "aarch64-linux" ] (system: makeNetboot {
++    inherit system;
++    modules = [
++      ./modules/installer/netboot/netboot-minimal.nix
++      versionModule
++    ];
++  });
  
- let
-@@ -11,8 +12,6 @@ let
-   versionSuffix =
-     (if stableBranch then "." else "pre") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
- 
--  forAllSystems = genAttrs supportedSystems;
--
-   importTest = fn: args: system: import fn ({
+   iso_minimal = forAllSystems (system: makeIso {
+     module = ./modules/installer/cd-dvd/installation-cd-minimal.nix;
+@@ -146,7 +137,7 @@ in rec {
      inherit system;
-   } // args);
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index a56df53d27ef..87fb00a9682d 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -58,6 +58,7 @@ rec {
-      interested in the result of cross building a package. */
-   crossMaintainers = [ maintainers.viric ];
+   });
  
-+  forAllSystems = genAttrs supportedSystems;
-   forTheseSystems = systems: f:
-     genAttrs (filter (x: elem x supportedSystems) systems) f;
+-  iso_graphical = genAttrs [ "x86_64-linux" ] (system: makeIso {
++  iso_graphical = forTheseSystems [ "x86_64-linux" ] (system: makeIso {
+     module = ./modules/installer/cd-dvd/installation-cd-graphical-kde.nix;
+     type = "graphical";
+     inherit system;
+@@ -154,7 +145,7 @@ in rec {
+ 
+   # A variant with a more recent (but possibly less stable) kernel
+   # that might support more hardware.
+-  iso_minimal_new_kernel = genAttrs [ "x86_64-linux" ] (system: makeIso {
++  iso_minimal_new_kernel = forTheseSystems [ "x86_64-linux" ] (system: makeIso {
+     module = ./modules/installer/cd-dvd/installation-cd-minimal-new-kernel.nix;
+     type = "minimal-new-kernel";
+     inherit system;
+@@ -162,7 +153,7 @@ in rec {
+ 
+ 
+   # A bootable VirtualBox virtual appliance as an OVA file (i.e. packaged OVF).
+-  ova = genAttrs [ "x86_64-linux" ] (system:
++  ova = forTheseSystems [ "x86_64-linux" ] (system:
+ 
+     with import nixpkgs { inherit system; };
  
