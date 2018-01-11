@@ -1,19 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Predictable interface names are gone on unstable
-Date: Thu, 11 Jan 2018 10:44:07 +0000
-Message-ID: <33738.c356896512@nixpkgs.nixlore.dev>
-In-Reply-To: <33738@nixpkgs.nixlore.dev>
-References: <33738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: fix boost dependency
+Date: Thu, 11 Jan 2018 10:44:14 +0000
+Message-ID: <33635.r88121412@nixpkgs.nixlore.dev>
+In-Reply-To: <33635@nixpkgs.nixlore.dev>
+References: <33635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33738#issuecomment-356896512
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33635#pullrequestreview-88121412
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also affected, but with linux 4.9.75.
-```
-$ nix-info
-system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 1.11.16, channels(root): "nixos-18.03pre125026.f607771d0f5", nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs
-```
+Approved.
+
+LGTM but why assign this to me? I've never touched bitcoin.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
