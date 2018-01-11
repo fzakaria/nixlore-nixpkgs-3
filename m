@@ -1,40 +1,36 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.phpfpm.phpOptions is ignored
-Date: Thu, 11 Jan 2018 13:24:47 +0000
-Message-ID: <33741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdbm: 1.13 -> 1.14
+Date: Thu, 11 Jan 2018 13:26:48 +0000
+Message-ID: <33742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33741
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33742
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+See http://lists.gnu.org/archive/html/info-gnu/2018-01/msg00000.html
+for release information
 
-Parameter services.phpfpm.phpOptions is ignored. According to documentation it supposed to append configuration options to php.ini file.
+###### Motivation for this change
 
-### Steps to reproduce
+This is a bugfix release, and it should probably be ported to stable (see release information):  @fpletz
 
-Add
-`services.phpfpm.phpOptions = ''`
-`  cgi.fix_pathinfo = 0;`
-` '';`
+###### Things done
 
-
-to .nix file and build. Look for generated php.ini file - option is not set. Also this command
-`$ php-fpm -i | grep pathinfo` outputs
->  cgi.fix_pathinfo => 1 => 1
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.75, NixOS, 17.09.2630.81373e421e8 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(aleksejs): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33741
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33742
+base-commit: 28a7865e05ac6e20f094757f484aa122cd9455db
