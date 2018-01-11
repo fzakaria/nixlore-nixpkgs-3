@@ -1,35 +1,67 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "Moritz Heidkamp" <moritz@twoticketsplease.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stumpwm: Work around dependency load errors during build
-Date: Thu, 11 Jan 2018 08:27:44 +0000
-Message-ID: <33734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stumpwm: Work around dependency load errors during build
+Date: Thu, 11 Jan 2018 08:27:45 +0000
+Message-ID: <33734.patch.156c5323cc91@nixpkgs.nixlore.dev>
+In-Reply-To: <33734@nixpkgs.nixlore.dev>
+References: <33734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33734/commits/156c5323cc916c2fd9095d4ce73a040a645048ff
 X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The stumpwm package has been broken since late 2017. My guess is that this was caused by https://github.com/NixOS/nixpkgs/pull/28810 but it's a bit hard to pinpoint exactly.
-
-Note that this patch is merely a work-around. Something seems to be wrong with how the stumpwm system's dependency are loaded. As you can see, I worked around this by loading them explicitly before the build. @bradleyjensen since you recently overhauled the quicklisp-to-nix / lisp-packages code, maybe you have an idea of how to properly address this?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../window-managers/stumpwm/default.nix           | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33734
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/window-managers/stumpwm/default.nix b/pkgs/applications/window-managers/stumpwm/default.nix
+index 215b8c38ece4..4291e0c2f00f 100644
+--- a/pkgs/applications/window-managers/stumpwm/default.nix
++++ b/pkgs/applications/window-managers/stumpwm/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, pkgs, fetchgit, autoconf, sbcl, lispPackages, xdpyinfo, texinfo4
+-, makeWrapper , rlwrap, gnused, gnugrep, coreutils, xprop
++, makeWrapper , rlwrap, gnused, gnugrep, coreutils, xprop, writeScript
+ , extraModulePaths ? []
+ , version }:
+ 
+@@ -29,6 +29,15 @@ let
+         patches = [];
+     };
+   }.${version};
++  sbclWrapper = writeScript "sbcl.sh" ''
++    #!/bin/sh
++    ${lispPackages.clwrapper}/bin/cl-wrapper.sh ${sbcl}/bin/sbcl \
++      --eval "(require 'asdf)" \
++      --eval "(asdf:oos 'asdf:load-op 'cl-ppcre)" \
++      --eval "(asdf:oos 'asdf:load-op 'clx)" \
++      --eval "(asdf:oos 'asdf:load-op 'alexandria)" \
++      "$@"
++  '';
+ in
+ stdenv.mkDerivation rec {
+   name = "stumpwm-${versionSpec.name}";
+@@ -46,19 +55,19 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     texinfo4 makeWrapper autoconf
+     sbcl
++    lispPackages.clwrapper
+     lispPackages.clx
+     lispPackages.cl-ppcre
+     lispPackages.alexandria
+     xdpyinfo
+   ];
+ 
+-
+   # Stripping destroys the generated SBCL image
+   dontStrip = true;
+ 
+   configurePhase = ''
+     ./autogen.sh
+-    ./configure --prefix=$out --with-module-dir=$out/share/stumpwm/modules
++    ./configure --prefix=$out --with-module-dir=$out/share/stumpwm/modules --with-sbcl=${sbclWrapper}
+   '';
+ 
+   preBuild = ''
