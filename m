@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: browserpass does not taltk to firefox 57
-Date: Thu, 11 Jan 2018 16:45:21 +0000
-Message-ID: <33748.c356987516@nixpkgs.nixlore.dev>
-In-Reply-To: <33748@nixpkgs.nixlore.dev>
-References: <33748@nixpkgs.nixlore.dev>
+Subject: Re: Grub on nix-17.09 and nix-unstable doesn't respect efiSupport
+Date: Thu, 11 Jan 2018 16:50:01 +0000
+Message-ID: <33593.c356989055@nixpkgs.nixlore.dev>
+In-Reply-To: <33593@nixpkgs.nixlore.dev>
+References: <33593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33748#issuecomment-356987516
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33593#issuecomment-356989055
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed in #31743 by a Nixpkgs option. Maybe `programs.browserpass.enable` should set the correct Nixpkgs option by default{
+Use `boot.loader.grub.device = "nodev";` and check the relevant option at https://nixos.org/nixos/options.html#boot.loader.grub.device
+
+`/dev/sdc` implies a BIOS installation, not an EFI one.
