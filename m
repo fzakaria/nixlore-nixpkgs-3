@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-derivation: Don't add host-suffix to fixed-output derivations names
-Date: Thu, 11 Jan 2018 17:25:08 +0000
-Message-ID: <33589.c356999871@nixpkgs.nixlore.dev>
-In-Reply-To: <33589@nixpkgs.nixlore.dev>
-References: <33589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/release.nix: Refactoring for better multi-system support
+Date: Thu, 11 Jan 2018 17:34:09 +0000
+Message-ID: <33749.rc161023551@nixpkgs.nixlore.dev>
+In-Reply-To: <33749.rc161020203@nixpkgs.nixlore.dev>
+References: <33749@nixpkgs.nixlore.dev> <33749.rc161020203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33589#issuecomment-356999871
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33749#discussion_r161023551
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat what do you think now? Switched back to keeping hash with run-time deps, and just making a warning.
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -13,6 +13,8 @@ let
+>  
+>    forAllSystems = genAttrs supportedSystems;
+>  
+> +  forSubsetOfSystems = systems: genAttrs (intersectLists supportedSystems systems);
+
+Uff... There's apparently already an equivalent called `forAllSupportedSystems` in release-lib.nix, but nixos/release.nix is not importing release-lib.nix
