@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] librepcb-unstable: init at 2017-12-29
-Date: Thu, 11 Jan 2018 01:53:55 +0000
-Message-ID: <33630.r88037897@nixpkgs.nixlore.dev>
-In-Reply-To: <33630@nixpkgs.nixlore.dev>
-References: <33630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.salmon: bec795cd -> 3.0.0
+Date: Thu, 11 Jan 2018 01:54:22 +0000
+Message-ID: <33727.c356799120@nixpkgs.nixlore.dev>
+In-Reply-To: <33727@nixpkgs.nixlore.dev>
+References: <33727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33630#pullrequestreview-88037897
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33727#issuecomment-356799120
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
-```
-shrinking /nix/store/cgkskzqk1ffmdr0g97y8cnlq73dk9fqc-librepcb-20171229/bin/librepcb
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cgkskzqk1ffmdr0g97y8cnlq73dk9fqc-librepcb-20171229/bin 
-patching script interpreter paths in /nix/store/cgkskzqk1ffmdr0g97y8cnlq73dk9fqc-librepcb-20171229
-checking for references to /tmp/nix-build-librepcb-20171229.drv-0 in /nix/store/cgkskzqk1ffmdr0g97y8cnlq73dk9fqc-librepcb-20171229...
-postPatchMkspecs
-postMoveQtStaticLibs
-postPatchMkspecs
-postMoveQtStaticLibs
-/nix/store/cgkskzqk1ffmdr0g97y8cnlq73dk9fqc-librepcb-20171229
-```
+Thanks 👍
