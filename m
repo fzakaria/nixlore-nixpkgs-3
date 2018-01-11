@@ -1,28 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesseract: 3.05.00 -> 3.05.01
-Date: Thu, 11 Jan 2018 16:56:05 +0000
-Message-ID: <33705.r88232060@nixpkgs.nixlore.dev>
-In-Reply-To: <33705@nixpkgs.nixlore.dev>
-References: <33705@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro no longer works on unstable
+Date: Thu, 11 Jan 2018 16:58:57 +0000
+Message-ID: <33619.c356991967@nixpkgs.nixlore.dev>
+In-Reply-To: <33619@nixpkgs.nixlore.dev>
+References: <33619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33705#pullrequestreview-88232060
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-356991967
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+@rnhmjoj Ah, yeah, my bad, I was looking at the default in mesa/default.nix.
 
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01
-shrinking /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01/bin/tesseract
-shrinking /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01/lib/libtesseract.so.3.0.5
-gzipping man pages under /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01/share/man/
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01/lib  /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01/bin
-patching script interpreter paths in /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01
-checking for references to /build in /nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01...
-/nix/store/w85vnagdh6m3ix347xmk66nhzw1xyk16-tesseract-3.05.01
-```
+I do still have `hardware.opengl.s3tcSupport` enabled, but I'm not totally sure what the implications are of using s2tc.  I would suggest enabling it if you're not worried about patents.
+
+As for the actual problem here, I am still getting an undefined `xreallocarray` in the xorg drivers.  It seems to have been broken (if you ignore the underlying brokenness of having binary blob xorg drivers) by the glibc upgrade in 9bb67d5c1e546968fa3d195f0bcad82414243566.  This is when `Xorg` stopped exporting `xreallocarray`.
+
+I will try to track down exactly why that changed, but rather than trying to reintroduce it to xorg, the best solution is probably to compile our own .so and add it as a dependency in these amd libraries, similar to [this beauty](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/unity3d/default.nix#L56).  That is assuming `xreallocarray` is trivial, but it should be.
