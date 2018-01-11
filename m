@@ -1,35 +1,31 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-modules: swagger2 still needs dontHaddock on armv7l-linux.
-Date: Thu, 11 Jan 2018 09:04:47 +0000
-Message-ID: <33735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-modules: swagger2 still needs dontHaddock on armv7l-linux.
+Date: Thu, 11 Jan 2018 09:04:48 +0000
+Message-ID: <33735.patch.84e4caacc582@nixpkgs.nixlore.dev>
+In-Reply-To: <33735@nixpkgs.nixlore.dev>
+References: <33735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33735/commits/84e4caacc5821a851c84e6aec11aec8d99ecf9a3
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Sometime while I was fixing these `armv7l-linux` modules, `configuration-common.nix` was re-organized and the author dropped the `dontHaddock` that used to be there on `swagger2`. I didn't notice until after the `armv7l-linux` `dontCheck` for `swagger2` was applied.
-
-Anyway, `dontHaddock` is still needed for that package on `armv7l-linux`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33735
-base-commit: 2f6b88551ba76eaf7ec1f0cf9dec02c3ffb284f7
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0b302c3d0c06..c7c42c1add7e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -931,7 +931,7 @@ self: super: {
+   hashable = if pkgs.stdenv.isArm then dontCheck super.hashable else super.hashable; # https://github.com/tibbe/hashable/issues/95
+   servant-docs = if pkgs.stdenv.isArm then dontCheck super.servant-docs else super.servant-docs;
+   servant-swagger = if pkgs.stdenv.isArm then dontCheck super.servant-swagger else super.servant-swagger;
+-  swagger2 = if pkgs.stdenv.isArm then dontCheck super.swagger2 else super.swagger2;
++  swagger2 = if pkgs.stdenv.isArm then dontHaddock (dontCheck super.swagger2) else super.swagger2;
+ 
+   # Tries to read a file it is not allowed to in the test suite
+   load-env = dontCheck super.load-env;
