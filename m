@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzip: 1.8 -> 1.9
-Date: Thu, 11 Jan 2018 10:19:35 +0000
-Message-ID: <33737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzip: 1.8 -> 1.9
+Date: Thu, 11 Jan 2018 10:19:36 +0000
+Message-ID: <33737.patch.31eedb3084fa@nixpkgs.nixlore.dev>
+In-Reply-To: <33737@nixpkgs.nixlore.dev>
+References: <33737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33737/commits/31eedb3084fa1f73fb2262222edfd8a6e157a33e
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See http://lists.gnu.org/archive/html/info-gnu/2018-01/msg00004.html
 for release informations.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/gzip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33737
-base-commit: 28a7865e05ac6e20f094757f484aa122cd9455db
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index bb9555fa600c..49d1b614f3b0 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gzip-${version}";
+-  version = "1.8";
++  version = "1.9";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gzip/${name}.tar.xz";
+-    sha256 = "1lxv3p4iyx7833mlihkn5wfwmz4cys5nybwpz3dfawag8kn6f5zz";
++    sha256 = "16h8g4acy7fgfxcjacr3wijjsnixwsfd2jhz3zwdi2qrzi262l5f";
+   };
+ 
+   patches = stdenv.lib.optional hostPlatform.isDarwin stdenv.secure-format-patch;
