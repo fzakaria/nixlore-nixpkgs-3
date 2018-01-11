@@ -1,31 +1,47 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.weboob: 1.1 -> 1.3
-Date: Thu, 11 Jan 2018 22:36:34 +0000
-Message-ID: <33757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.weboob: 1.1 -> 1.3
+Date: Thu, 11 Jan 2018 22:36:35 +0000
+Message-ID: <33757.patch.518985e77e59@nixpkgs.nixlore.dev>
+In-Reply-To: <33757@nixpkgs.nixlore.dev>
+References: <33757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33757/commits/518985e77e592eb91aa6050bf36c9498c5357620
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33757
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 47563ac163b3..2d828510c5ec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20760,17 +20760,20 @@ EOF
+   };
+ 
+   weboob = buildPythonPackage rec {
+-    name = "weboob-1.1";
++    name = "weboob-1.3";
+     disabled = ! isPy27;
+ 
+     src = pkgs.fetchurl {
+-      url = "https://symlink.me/attachments/download/324/${name}.tar.gz";
+-      sha256 = "0736c5wsck2abxlwvx8i4496kafk9xchkkzhg4dcfbj0isldih6b";
++      url = "https://symlink.me/attachments/download/356/weboob-1.3.tar.gz";
++      sha256 = "0m5yh49lplvb57dfilczh65ky35fshp3g7ni31pwfxwqi1f7i4f9";
+     };
+ 
+     setupPyBuildFlags = ["--qt" "--xdg"];
+ 
+-    propagatedBuildInputs = with self; [ pillow prettytable pyyaml dateutil gdata requests mechanize feedparser lxml pkgs.gnupg pyqt4 pkgs.libyaml simplejson cssselect futures pdfminer termcolor ];
++    propagatedBuildInputs = with self; [ pillow prettytable pyyaml dateutil
++      gdata requests mechanize feedparser lxml pkgs.gnupg pyqt5 pkgs.libyaml
++      simplejson cssselect futures pdfminer termcolor google_api_python_client
++      html2text ];
+ 
+     meta = {
+       homepage = http://weboob.org;
