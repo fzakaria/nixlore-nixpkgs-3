@@ -1,66 +1,15 @@
-From: "yegle" <yegle@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tdesktop failed to run
-Date: Thu, 11 Jan 2018 00:02:06 +0000
-Message-ID: <33729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notbit: init at 2018-01-09
+Date: Thu, 11 Jan 2018 00:05:24 +0000
+Message-ID: <33682.c356779964@nixpkgs.nixlore.dev>
+In-Reply-To: <33682@nixpkgs.nixlore.dev>
+References: <33682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33729
-X-GitHub-Login: yegle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33682#issuecomment-356779964
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-
-
-### Steps to reproduce
-
-```
-$ nix-shell -p tdesktop --pure
-
-[nix-shell:/tmp]$ QT_DEBUG_PLUGINS=1 telegram-desktop
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/hyvx7snw08jphdq86wxxzxm78w3g2bz1-patchelf-0.9/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/hgc3ff3alqp5k2nz0hg6h1v0sl6bc0bw-paxctl-0.9/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/i9kmd5fpay17n2dfxzy3nx4pz98qb00a-gcc-wrapper-6.4.0/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/yhbp3fy8bmkqziawl78srgzjwqyy91s1-gcc-6.4.0/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/292g14vvf1p8h3nkdx4vvq7b1bh3p1ww-glibc-2.26-115-bin/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/9mq51i06492rn8ihavf0ff9j38pldg68-coreutils-8.29/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/2cws7lpkv8pfw3jma5g4jh4qf3hnfsyh-binutils-wrapper-2.28.1/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/h4ysh8a7wrpq4kx7fdnw17sqpblgjg6q-telegram-desktop-1.1.23/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/dhmqrk1mj2kmkq81i67qjpwjd4jdaxp2-findutils-4.6.0/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/j09g3fxz2v9gpchalmlv31xfkdrnh0rg-diffutils-3.6/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/fr8lipk5cnba99ikprxr2q0fbnxsp2r8-gnused-4.4/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/a96ckwqkcjpibqvfgwqi4v0pjlizba8j-gnugrep-3.1/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/p8z0qyjhc61r0r60l9ahf6nrk2bpj7v6-gawk-4.2.0/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/yph5q0shcy0x524c2088dpqbprdfbzjz-gnutar-1.30/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/06h0afi1n99l8266nzp7617sq9kf7mv0-gzip-1.8/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/c8pvzfxkd8s0s6xz41mpr5cwcjp65lpr-bzip2-1.0.6.0.1-bin/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/jkc61h5hhs34h224609p9yl71r0yl7ki-gnumake-4.2.1/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/7bjniqqh9vsy8f431r20p4w0hy045ynv-patch-2.7.5/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/yv526h125418vajj51ip2d7rxjjhiac0-xz-5.2.3-bin/lib/qt-5.9/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/h4ysh8a7wrpq4kx7fdnw17sqpblgjg6q-telegram-desktop-1.1.23/bin/platforms" ...
-This application failed to start because it could not find or load the Qt platform plugin "xcb"
-in "".
-
-Reinstalling the application may fix this problem.
-Aborted
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.0-5-amd64, Debian GNU/Linux, noversion`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(ych): `"nixpkgs-18.03pre125021.73a01aa028c"`
- - nixpkgs: `/REDACTED/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33729
+You were right. I thought mkewapper was needed to run the make command for the drv. but its removed now and worked without it
