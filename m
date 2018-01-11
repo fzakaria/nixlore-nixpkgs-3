@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meltdown and Spectre patches for NixOS
-Date: Thu, 11 Jan 2018 04:17:25 +0000
-Message-ID: <33414.c356820148@nixpkgs.nixlore.dev>
-In-Reply-To: <33414@nixpkgs.nixlore.dev>
-References: <33414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Make GHC work on armv7l-linux
+Date: Thu, 11 Jan 2018 06:17:13 +0000
+Message-ID: <33405.c356837466@nixpkgs.nixlore.dev>
+In-Reply-To: <33405@nixpkgs.nixlore.dev>
+References: <33405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33414#issuecomment-356820148
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33405#issuecomment-356837466
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gnidorah do those tunables work on NixOS as well?
+@Ericson2314 PR made, see #33733. Please review and make sure I didn't miss something.
