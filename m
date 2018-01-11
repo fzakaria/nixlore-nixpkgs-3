@@ -1,39 +1,33 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "Ruben Maher" <ruben@maher.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnome3: use ibus from i18n.inputMethod
-Date: Thu, 11 Jan 2018 02:13:12 +0000
-Message-ID: <33731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-3: remove ibus from corePackages
+Date: Thu, 11 Jan 2018 02:13:13 +0000
+Message-ID: <33731.patch.8b073814df59@nixpkgs.nixlore.dev>
+In-Reply-To: <33731@nixpkgs.nixlore.dev>
+References: <33731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33731/commits/8b073814df59a701f7db7daf7259134d92688039
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since 3.6, GNOME 3 uses `ibus` by default: https://help.gnome.org/misc/release-notes/3.6/i18n-ibus.html.en
-
-Before this change, vanilla `ibus` would end up in `environment.systemPackages` and clobber `ibus-with-plugins` as defined by `i18n.inputMethod.ibus.engines`.
-
-Ref: https://github.com/NixOS/nixpkgs/pull/17532#issuecomment-237956139
-
-I'm using these on top of unstable right now and it makes Anthy work at least.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Before this change, vanilla `ibus` would end up in `environment.systemPackages`
+and clobber `ibus-with-plugins` as defined by `i18n.inputMethod.ibus.engines`.
 ---
+ pkgs/desktops/gnome-3/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33731
-base-commit: cbef2f6fbf50d03f5f7e599f1144e46a825ae10a
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index 80e9058bfb1c..b79b04565fee 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -23,7 +23,7 @@ let
+   maintainers = with pkgs.lib.maintainers; [ lethalman jtojnar ];
+ 
+   corePackages = with gnome3; [
+-    pkgs.desktop-file-utils pkgs.ibus
++    pkgs.desktop-file-utils
+     pkgs.shared-mime-info # for update-mime-database
+     glib # for gsettings
+     gtk3.out # for gtk-update-icon-cache
