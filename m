@@ -1,28 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "evelant" <evelant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-edge: 17.12.0 -> 18.01.0
-Date: Thu, 11 Jan 2018 15:01:55 +0000
-Message-ID: <33746.r88195821@nixpkgs.nixlore.dev>
-In-Reply-To: <33746@nixpkgs.nixlore.dev>
-References: <33746@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro no longer works on unstable
+Date: Thu, 11 Jan 2018 15:04:12 +0000
+Message-ID: <33619.c356960702@nixpkgs.nixlore.dev>
+In-Reply-To: <33619@nixpkgs.nixlore.dev>
+References: <33619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33746#pullrequestreview-88195821
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-356960702
+X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+@corngood I applied your patches over the latest nixos-unstable commit, but it fails to build
 
 ```
-building path(s) ‘/nix/store/bc62r1lsp0nnrsq59qhsmbn91gp7b093-system-units’
-building path(s) ‘/nix/store/3wjsyxizr241w3crh3163vxyh1vpf2pq-xscreensaver.pam’
-cannot build derivation ‘/nix/store/xpcr30fh4661c9rsak169fj0q30dhfnf-etc.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/xrcw0snza4vclp6sw2n5azdvfbdkcyr6-nixos-system-docker-18.03.git.68980fa.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/j9n7gif6fkcbd09pj37dwvmiiy8sc0k8-closure-info.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/c7knr7m12ygzn2zvsswrwqm08ah4kada-run-nixos-vm.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/inp4lfyrgyrb1pzvwa6vzsf796hybw5g-nixos-vm.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/m2d3w8i3xkngl9dnbmpliksrf3ih5dh5-nixos-test-driver-docker.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/20m00fr6jx57znjb4fm5lapq9qs1jbhb-vm-test-run-docker.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/20m00fr6jx57znjb4fm5lapq9qs1jbhb-vm-test-run-docker.drv’ failed
+no configure script, doing nothing
+building
+/tmp/nix-build-amdgpu-pro-17.40-4.15-rc7.drv-0/amdgpu-pro-17.40-492261/root/usr/src/amdgpu-17.40-492261 /tmp/nix-build-amdgpu-pro-17.40-4.15-rc7.drv-0/amdgpu-pro-17.40-492261/root
+patching script interpreter paths in pre-build.sh
+pre-build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/bash"
+/tmp/nix-build-amdgpu-pro-17.40-4.15-rc7.drv-0/amdgpu-pro-17.40-492261/root
+build flags: -j1 -l1 SHELL=/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/bash -C /nix/store/zs9cpshl17imss1qyd5kgx5v6lnd8xq5-linux-4.15-rc7-dev/lib/modules/4.15.0-rc7/build modules M=/tmp/nix-build-amdgpu-pro-17.40-4.15-rc7.drv-0/amdgpu-pro-17.40-492261/root/usr/src/amdgpu-17.40-492261
+make: Entering directory '/nix/store/zs9cpshl17imss1qyd5kgx5v6lnd8xq5-linux-4.15-rc7-dev/lib/modules/4.15.0-rc7/build'
+/nix/store/zs9cpshl17imss1qyd5kgx5v6lnd8xq5-linux-4.15-rc7-dev/lib/modules/4.15.0-rc7/source/Makefile:929: *** "Cannot generate ORC metadata for CONFIG_UNWINDER_ORC=y, please install libelf-dev, libelf-devel or elfutils-libelf-devel".  Stop.
+make[1]: *** [Makefile:146: sub-make] Error 2
+make: *** [Makefile:24: __sub-make] Error 2
+make: Leaving directory '/nix/store/zs9cpshl17imss1qyd5kgx5v6lnd8xq5-linux-4.15-rc7-dev/lib/modules/4.15.0-rc7/build'
+builder for '/nix/store/2c6kpc03qllp1rfszh9zw2z2cr6mcslk-amdgpu-pro-17.40-4.15-rc7.drv' failed with exit code 2
+cannot build derivation '/nix/store/cfm8rgwhn6cg1dapgc48hajl37c30rd9-nixos-system-nixos-18.03.git.f607771.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/cfm8rgwhn6cg1dapgc48hajl37c30rd9-nixos-system-nixos-18.03.git.f607771.drv' failed
+
 ```
