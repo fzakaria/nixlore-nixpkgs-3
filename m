@@ -1,15 +1,31 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update gambit and gerbil
-Date: Thu, 11 Jan 2018 09:31:25 +0000
-Message-ID: <33612.c356877303@nixpkgs.nixlore.dev>
-In-Reply-To: <33612@nixpkgs.nixlore.dev>
-References: <33612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] materia-theme: 20171213 -> 20180110
+Date: Thu, 11 Jan 2018 09:36:01 +0000
+Message-ID: <33736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33612#issuecomment-356877303
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33736
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NB: I'll keep rebasing the version forward until this gets merged.
+###### Motivation for this change
+
+Update to version [20180110](https://github.com/nana-4/materia-theme/releases/tag/v20180110)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33736
+base-commit: d4917695b57dc7c60b9501b960169862e92c264e
