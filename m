@@ -1,15 +1,33 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadiff: don't restrict to python2
-Date: Thu, 11 Jan 2018 02:47:21 +0000
-Message-ID: <33721.merged.1515638841@nixpkgs.nixlore.dev>
-In-Reply-To: <33721@nixpkgs.nixlore.dev>
-References: <33721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: FIX $CC undefined, using gcc as the linker
+Date: Thu, 11 Jan 2018 03:01:54 +0000
+Message-ID: <33732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33721
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33732
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a6aa3cccb40cd5dcd491f67adf690fede7f0280.
+###### Motivation for this change
+
+https://github.com/ponylang/ponyc/issues/2482
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33732
+base-commit: 9a6aa3cccb40cd5dcd491f67adf690fede7f0280
