@@ -1,32 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python: remove unneeded name attributes, remove rec, make afew an application
-Date: Thu, 11 Jan 2018 23:30:43 +0000
-Message-ID: <33758@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] bpython: don't set name attribute anymore
+Date: Thu, 11 Jan 2018 23:30:44 +0000
+Message-ID: <33758.patch.8c6b8d6e8f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <33758@nixpkgs.nixlore.dev>
+References: <33758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33758/commits/8c6b8d6e8f9afc4a7f791a14a3227dc04ea1b81d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As I found out, it's not necessary to specify the `name` for python packages if we set `pname` and `version`. Additionally, get rid of the `rec`, and change the `afew` package to be a python application (what it is, it's not a library).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/bpython/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33758
-base-commit: 620ae7be2bc71c2ff5f904660d9841f577c67a84
+diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
+index 515494b5f931..8fa99ade9c2f 100644
+--- a/pkgs/development/python-modules/bpython/default.nix
++++ b/pkgs/development/python-modules/bpython/default.nix
+@@ -3,8 +3,6 @@
+ buildPythonPackage rec {
+   pname = "bpython";
+   version = "0.17";
+-  name  = "${pname}-${version}";
+-
+   # 0.17 is still missing on PyPI, https://github.com/bpython/bpython/issues/706
+   src = fetchurl {
+     url = "https://bpython-interpreter.org/releases/${pname}-${version}.tar.gz";
