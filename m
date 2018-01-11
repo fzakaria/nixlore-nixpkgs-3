@@ -1,28 +1,29 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "antonxy" <antonxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: check if multiple versions of a package in a closure
-Date: Tue, 09 Jan 2018 22:38:40 +0000
-Message-ID: <25506.rc160544928@nixpkgs.nixlore.dev>
-In-Reply-To: <25506.rc115339676@nixpkgs.nixlore.dev>
-References: <25506@nixpkgs.nixlore.dev> <25506.rc115339676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightworks: init at 14.0.0
+Date: Thu, 11 Jan 2018 13:56:54 +0000
+Message-ID: <25552.c356940886@nixpkgs.nixlore.dev>
+In-Reply-To: <25552@nixpkgs.nixlore.dev>
+References: <25552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25506#discussion_r160544928
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25552#issuecomment-356940886
+X-GitHub-Login: antonxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -88,6 +123,9 @@ in {
->  
->    vowpalwabbit = callPackage ../development/python-modules/vowpalwabbit { pythonPackages = self; };
->  
-> +#   unique = assertUniqueNames [ self.django_1_6.name self.django_1_8.name self.numpy.name ];
-> +  unique = assertUniquePythonPackages [ self.django_1_6 self.django_1_8 self.numpy ];
-> +
+Hm, I can reproduce the crash. It does not crash on the last commit before the merge, but crashes on the commit of the merge. But the "no version information available" message also appears on the working build so that does not seem to be the issue.
 
-@FRidh 👍 looks like a good start
+`strace -f -s 900 lightworks` outputs somwhere near the crash
+```
+write(2, "/nix/store/gbdjahb5rwbl45a18xpqrq6z83c4zhgh-lightworks-14.0.0/lib/lightworks/ntcardvt: symbol lookup error: /nix/store/gbdjahb5rwbl45a18xpqrq6z83c4zhgh-lightworks-14.0.0/lib/lightworks/PortAudio.lwd: undefined symbol: _ZN9portaudio6System14DeviceIteratorneERKS1_\n", 263) = 263
+```
+so it seems there has been some change in portaudio causing this.
 
-I suppose this should be done automatically by buildPythonPackage
+Indeed if I override portaudio with the version from the working commit lightworks starts again.
 
-and sorry for the delay .. i'm slowly getting back to online life 😄
+The reason seems to be that `System::DeviceIterator::operator!= ( System::DeviceIterator const& rhs )` was made `const`.
+
+https://abi-laboratory.pro/tracker/compat_report/portaudio/19_20140130/190600_20161030/b4bea/abi_compat_report.html
+
+The best solution I can think of would be to create a new package of portaudio for the old version and use that until a newer version of lightworks is released which will hopefully use the new version of portaudio. I will prepare a pull request for that.
