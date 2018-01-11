@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AArch64 for 18.03
-Date: Thu, 11 Jan 2018 16:06:48 +0000
-Message-ID: <33745.c356974673@nixpkgs.nixlore.dev>
-In-Reply-To: <33745@nixpkgs.nixlore.dev>
-References: <33745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update Elixir 1.6 RC
+Date: Thu, 11 Jan 2018 16:06:56 +0000
+Message-ID: <33751.c356974725@nixpkgs.nixlore.dev>
+In-Reply-To: <33751@nixpkgs.nixlore.dev>
+References: <33751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33745#issuecomment-356974673
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33751#issuecomment-356974725
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/33749 is the first part of the 'refactor x86-isms from release.nix`
+@GrahamcOfBorg build elixir_1_6_rc
