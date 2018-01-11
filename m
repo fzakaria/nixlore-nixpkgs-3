@@ -1,22 +1,16 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "noobpurple" <noobpurple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/release.nix: Refactoring for better multi-system support
-Date: Thu, 11 Jan 2018 17:34:09 +0000
-Message-ID: <33749.rc161023551@nixpkgs.nixlore.dev>
-In-Reply-To: <33749.rc161020203@nixpkgs.nixlore.dev>
-References: <33749@nixpkgs.nixlore.dev> <33749.rc161020203@nixpkgs.nixlore.dev>
+Subject: Re: Grub on nix-17.09 and nix-unstable doesn't respect efiSupport
+Date: Thu, 11 Jan 2018 17:45:33 +0000
+Message-ID: <33593.c357005765@nixpkgs.nixlore.dev>
+In-Reply-To: <33593@nixpkgs.nixlore.dev>
+References: <33593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33749#discussion_r161023551
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33593#issuecomment-357005765
+X-GitHub-Login: noobpurple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release.nix b/nixos/release.nix
-> @@ -13,6 +13,8 @@ let
->  
->    forAllSystems = genAttrs supportedSystems;
->  
-> +  forSubsetOfSystems = systems: genAttrs (intersectLists supportedSystems systems);
-
-Uff... There's apparently already an equivalent called `forAllSupportedSystems` in release-lib.nix, but nixos/release.nix is not importing release-lib.nix
+Well, specifying "nodev" allowed it to install properly with the x86_64-efi target. I'm not sure why that worked, though. The option description says that "nodev" just means that the menu is generated but Grub isn't actually installed. Am I missing some documentation somewhere about UEFI and Grub?
+Anyway, that solved my issue, so thanks!
