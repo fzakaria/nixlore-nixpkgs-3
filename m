@@ -1,17 +1,25 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub on nix-17.09 and nix-unstable doesn't respect efiSupport
-Date: Thu, 11 Jan 2018 16:50:01 +0000
-Message-ID: <33593.c356989055@nixpkgs.nixlore.dev>
-In-Reply-To: <33593@nixpkgs.nixlore.dev>
-References: <33593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tifffile: init at v0.13.0
+Date: Thu, 11 Jan 2018 16:51:17 +0000
+Message-ID: <33750.rc161010885@nixpkgs.nixlore.dev>
+In-Reply-To: <33750.patch.f190a734adaa@nixpkgs.nixlore.dev>
+References: <33750@nixpkgs.nixlore.dev> <33750.patch.f190a734adaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33593#issuecomment-356989055
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33750#discussion_r161010885
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `boot.loader.grub.device = "nodev";` and check the relevant option at https://nixos.org/nixos/options.html#boot.loader.grub.device
+> diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+> @@ -0,0 +1,25 @@
+> +{lib, stdenv, fetchFromGitHub, python, buildPythonPackage, isPyPy, isPy27, numpy, nose,
+> + enum34, pythonOlder, futures}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "tifffile";
+> +  rev = "v0.13.0";
+> +  name = "${pname}-${rev}";
 
-`/dev/sdc` implies a BIOS installation, not an EFI one.
+no name
