@@ -1,15 +1,23 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: Remove dynamiccompile tests for Darwin too
-Date: Thu, 11 Jan 2018 21:32:09 +0000
-Message-ID: <33723.c357067894@nixpkgs.nixlore.dev>
-In-Reply-To: <33723@nixpkgs.nixlore.dev>
-References: <33723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rx: init at 1.6.0
+Date: Thu, 11 Jan 2018 21:32:29 +0000
+Message-ID: <33626.rc161081344@nixpkgs.nixlore.dev>
+In-Reply-To: <33626.rc160744173@nixpkgs.nixlore.dev>
+References: <33626@nixpkgs.nixlore.dev> <33626.rc160744173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33723#issuecomment-357067894
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33626#discussion_r161081344
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/ldc-developers/ldc/issues/2493 the problem is that the test shouldn't be run.
+> diff --git a/pkgs/development/python-modules/rxpy/default.nix b/pkgs/development/python-modules/rxpy/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchFromGitHub, buildPythonPackage, nose }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "rxpy";
+> +  name = "${pname}-${version}";
+
+name has been removed
