@@ -1,13 +1,13 @@
-From: "dzabraev" <dzabraev@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] diff_cover: init at 1.0.2
-Date: Thu, 11 Jan 2018 10:05:43 +0000
-Message-ID: <33715.rc160910094@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2018 10:10:49 +0000
+Message-ID: <33715.rc160911435@nixpkgs.nixlore.dev>
 In-Reply-To: <33715.rc160889450@nixpkgs.nixlore.dev>
 References: <33715@nixpkgs.nixlore.dev> <33715.rc160889450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33715#discussion_r160910094
-X-GitHub-Login: dzabraev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33715#discussion_r160911435
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  LC_ALL = "en_US.UTF-8";
 
-Yes it is. Without setting this variable tests will fail. Where should I put this variable definition?
-
-Without this variable tests fail, if this variable will be visible only during tests execution,
-runtime execution may fail too without LC_ALL.
+The env var can be set in the `preCheck` hook. This env var won't be set during runtime anyway.
