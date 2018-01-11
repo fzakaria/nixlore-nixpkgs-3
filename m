@@ -1,15 +1,33 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callCabal2nix: Use cleanSourceWith for composable filtering
-Date: Thu, 11 Jan 2018 14:23:55 +0000
-Message-ID: <33712.merged.1515680635@nixpkgs.nixlore.dev>
-In-Reply-To: <33712@nixpkgs.nixlore.dev>
-References: <33712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5: reduce evaluation memory use
+Date: Thu, 11 Jan 2018 14:26:35 +0000
+Message-ID: <33747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33712
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33747
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb2b6ac373a5faf560f1a5daf085df35ced5205e.
+### Motivation
+
+Memory use prohibits adding new Qt package sets. Removing `recurseIntoAttrs` from `libsForQt5` reduces memory use by ~60 MB per platform.
+
+### Testing
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- [ ] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
+- [ ] ~Tested execution of all binary files (usually in `./result/bin/`)~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33747
+base-commit: fb069b77ee742140b1607ebe6e9fa8cafd20e224
