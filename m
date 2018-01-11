@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvorbis: Fix CVE-2017-14160, CVE-2017-14632 & CVE-2017-14633
-Date: Thu, 11 Jan 2018 04:11:44 +0000
-Message-ID: <33662.r88053542@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2018 04:14:30 +0000
+Message-ID: <33662.c356819804@nixpkgs.nixlore.dev>
 In-Reply-To: <33662@nixpkgs.nixlore.dev>
 References: <33662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33662#pullrequestreview-88053542
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33662#issuecomment-356819804
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
-
-```
-Package ‘faac-1.29.9.2’ in /var/lib/gc-of-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/globin-server/pkgs/development/libraries/faac/default.nix:32 has an unfree license (‘unfreeRedistributable’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+@GrahamcOfBorg build libvorbis icecast
