@@ -1,56 +1,41 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spark_22: 2.2.0 -> 2.2.1
+Subject: [PATCH 0/3] [17.09] Apache Spark address CVE-2017-12612
 Date: Thu, 11 Jan 2018 12:23:18 +0000
-Message-ID: <33739.patch.3e2015c239bb@nixpkgs.nixlore.dev>
-In-Reply-To: <33739@nixpkgs.nixlore.dev>
-References: <33739@nixpkgs.nixlore.dev>
+Message-ID: <33740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33739/commits/3e2015c239bba4732a576cc89a538173a944ef36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33740
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/spark/default.nix | 5 ++---
- pkgs/top-level/all-packages.nix                        | 2 +-
- 2 files changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
-index ac3399445b40..99b7566fc713 100644
---- a/pkgs/applications/networking/cluster/spark/default.nix
-+++ b/pkgs/applications/networking/cluster/spark/default.nix
-@@ -6,9 +6,9 @@
- 
- let
-   versionMap = {
--    "2.2.0" = {
-+    "2.2.1" = {
-                 hadoopVersion = "hadoop2.7";
--                sparkSha256 = "0wjjn2pgalrcji8avhj5d48kl1mf7rhrdxhzf29dbiszq4fkx0s6";
-+                sparkSha256 = "10nxsf9a6hj1263sxv0cbdqxdb8mb4cl6iqq32ljq9ydvk32s99c";
-               };
-   };
- in
-@@ -63,7 +63,6 @@ stdenv.mkDerivation rec {
-     license          = stdenv.lib.licenses.asl20;
-     platforms        = stdenv.lib.platforms.all;
-     maintainers      = with maintainers; [ thoughtpolice offline ];
--    knownVulnerabilities = optional (!((versionAtLeast version "2.2.0") || (versionOlder version "2.2.0" && versionAtLeast version "2.1.2"))) "CVE-2017-12612";
-     repositories.git = git://git.apache.org/spark.git;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30ebbe03a10e..bc1708f9c91d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6964,7 +6964,7 @@ with pkgs;
-   self = callPackage_i686 ../development/interpreters/self { };
- 
-   spark = spark_22;
--  spark_22 = callPackage ../applications/networking/cluster/spark { version = "2.2.0"; };
-+  spark_22 = callPackage ../applications/networking/cluster/spark { version = "2.2.1"; };
- 
-   spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix { };
-   spidermonkey_17 = callPackage ../development/interpreters/spidermonkey/17.nix { };
+During a routine check I found that our current Apache Spark version is affected by CVE-2017-12612.
+
+This PR marks the ancient Apache Spark version form the 1.6 branch as insecure. It doesn't receive any updates anymore.
+
+The minor version bump for the 2.1 branch should fix the mentioned CVE among some upstream fixes [1].
+
+CC maintainers and contributors:  @thoughtpolice @offlinehacker @cko @mboes @samuelrivas
+
+[1] https://issues.apache.org/jira/secure/ReleaseNote.jspa?projectId=12315420&version=12340295
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33740
+base-commit: 3007961d3de89280c4384c54d00a52fa70242fde
