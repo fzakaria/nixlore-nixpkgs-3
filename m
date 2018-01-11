@@ -1,17 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lebastr" <lebastr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc, haskell-modules: ARM cross build fixes.
-Date: Thu, 11 Jan 2018 15:46:43 +0000
-Message-ID: <33733.r88204361@nixpkgs.nixlore.dev>
-In-Reply-To: <33733@nixpkgs.nixlore.dev>
-References: <33733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tifffile: init at v0.13.0
+Date: Thu, 11 Jan 2018 15:50:56 +0000
+Message-ID: <33750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33733#pullrequestreview-88204361
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33750
+X-GitHub-Login: lebastr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+I needed to read a 16bit tiff files with python. Tifffile reads tiff into numpy array.
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33750
+base-commit: 4e78aeb441075872c07e6d6dc45f2045a3d87e41
