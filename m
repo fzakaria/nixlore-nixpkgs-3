@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tifffile: init at v0.13.0
-Date: Thu, 11 Jan 2018 16:51:27 +0000
-Message-ID: <33750.rc161010931@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2018 16:51:33 +0000
+Message-ID: <33750.rc161010960@nixpkgs.nixlore.dev>
 In-Reply-To: <33750.patch.f190a734adaa@nixpkgs.nixlore.dev>
 References: <33750@nixpkgs.nixlore.dev> <33750.patch.f190a734adaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33750#discussion_r161010931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33750#discussion_r161010960
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
 > @@ -0,0 +1,25 @@
 > [...]
-> + enum34, pythonOlder, futures}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "tifffile";
-> +  rev = "v0.13.0";
-> +  name = "${pname}-${rev}";
-> +
 > +  src = fetchFromGitHub {
+> +    owner = "blink1073";
+> +    repo = "tifffile";
+> +    inherit rev;
+> +    sha256 = "0adm1zf3b4gf8yjriidjnl9abcycqiy5bzannwyb8rcbh3jwdbzv";
+> +  };
+> +
+> +  buildInputs = [ nose ];
 
-is fetching from PyPI not possible?
+checkInputs
