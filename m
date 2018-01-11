@@ -1,15 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Apache Spark address CVE-2017-12612
-Date: Thu, 11 Jan 2018 18:13:49 +0000
-Message-ID: <33739.merged.1515694429@nixpkgs.nixlore.dev>
-In-Reply-To: <33739@nixpkgs.nixlore.dev>
-References: <33739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avidemux: support alsa
+Date: Thu, 11 Jan 2018 18:32:05 +0000
+Message-ID: <33753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33739
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33753
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 856d9c2b49b983e0735f3ca3a455a9da13ae55d9.
+###### Motivation for this change
+
+Avidemux currently doesn't support bare Alsa output, only PulseAudio. Fix that.
+cc maintainers @viric @abbradar
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33753
+base-commit: dddcd10ecce21237f8b7f8abf6acd0938bff095e
