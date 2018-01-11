@@ -1,38 +1,15 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gzip: 1.8 -> 1.9
-Date: Thu, 11 Jan 2018 10:19:36 +0000
-Message-ID: <33737.patch.31eedb3084fa@nixpkgs.nixlore.dev>
-In-Reply-To: <33737@nixpkgs.nixlore.dev>
-References: <33737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minio: 2017-09-29T19-16-56Z -> 2018-01-02T23-07-00Z
+Date: Thu, 11 Jan 2018 10:30:06 +0000
+Message-ID: <33724.c356892979@nixpkgs.nixlore.dev>
+In-Reply-To: <33724@nixpkgs.nixlore.dev>
+References: <33724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33737/commits/31eedb3084fa1f73fb2262222edfd8a6e157a33e
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33724#issuecomment-356892979
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.gnu.org/archive/html/info-gnu/2018-01/msg00004.html
-for release informations.
----
- pkgs/tools/compression/gzip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index bb9555fa600c..49d1b614f3b0 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gzip-${version}";
--  version = "1.8";
-+  version = "1.9";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gzip/${name}.tar.xz";
--    sha256 = "1lxv3p4iyx7833mlihkn5wfwmz4cys5nybwpz3dfawag8kn6f5zz";
-+    sha256 = "16h8g4acy7fgfxcjacr3wijjsnixwsfd2jhz3zwdi2qrzi262l5f";
-   };
- 
-   patches = stdenv.lib.optional hostPlatform.isDarwin stdenv.secure-format-patch;
+@GrahamcOfBorg build minio
