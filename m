@@ -1,72 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plano-theme: init at 3.24-3
-Date: Fri, 12 Jan 2018 14:53:23 +0000
-Message-ID: <33786.patch.ae34ecdde71f@nixpkgs.nixlore.dev>
-In-Reply-To: <33786@nixpkgs.nixlore.dev>
-References: <33786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] digitalbitbox: init at 2.2.2
+Date: Fri, 12 Jan 2018 15:04:46 +0000
+Message-ID: <33787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33786/commits/ae34ecdde71f1c3c5dbd3c87a059ca331e1b303b
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33787
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/plano/default.nix | 33 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/misc/themes/plano/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/misc/themes/plano/default.nix b/pkgs/misc/themes/plano/default.nix
-new file mode 100644
-index 000000000000..64d4e807e425
---- /dev/null
-+++ b/pkgs/misc/themes/plano/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, gdk_pixbuf, gtk_engines, gtk-engine-murrine }:
-+
-+stdenv.mkDerivation rec {
-+  name = "plano-theme-${version}";
-+  version = "3.24-3";
-+
-+  src = fetchFromGitHub {
-+    owner = "lassekongo83";
-+    repo = "plano-theme";
-+    rev = "v${version}";
-+    sha256 = "079gj3kgsim01r7yb9dcxvrci3my1y0zkn86igdlspxcnjzmxkq0";
-+  };
-+
-+  buildInputs = [ gdk_pixbuf gtk_engines ];
-+
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    install -dm 755 $out/share/themes/Plano
-+    cp -a * $out/share/themes/Plano/
-+    rm $out/share/themes/Plano/{LICENSE,README.md}
-+  '';
-+
-+  meta = {
-+    description = "Flat theme for GNOME & Xfce4";
-+    homepage = https://github.com/lassekongo83/plano-theme;
-+    license = stdenv.lib.licenses.gpl3;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d927ae22accb..37bd7f042d28 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19736,6 +19736,8 @@ with pkgs;
- 
-   pjsip = callPackage ../applications/networking/pjsip { };
- 
-+  plano-theme = callPackage ../misc/themes/plano { };
-+
-   ppsspp = libsForQt5.callPackage ../misc/emulators/ppsspp { };
- 
-   pt = callPackage ../applications/misc/pt { };
+I just got a [digitalbitbox](https://digitalbitbox.com/) to play around with and couldn't find the apps (searched for `dbb` or `digitalbitbox`) in the nixpkgs index (or any PR or issue for that matter) so here goes...
+
+For context's sake: Squashed it from [this branch on top of the latest master](https://github.com/vidbina/nixpkgs/tree/add/digitalbitbox-pre-rebase) which followed from [this branch based on my `nixos-version --revision`](https://github.com/vidbina/nixpkgs/tree/wip/digitalbitbox). Maybe that helps clarify some decisions made; however messy.
+
+![2018-01-12-160210_3200x1800_scrot](https://user-images.githubusercontent.com/335406/34880853-0a5e3236-f7b2-11e7-9a35-cf85d79bdbec.png)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33787
+base-commit: e21057ae4fd7f210047066d0474c194b072b49a0
