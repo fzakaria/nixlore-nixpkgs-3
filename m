@@ -1,103 +1,41 @@
-From: "Gregory Pfeil" <greg@technomadic.org>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Move flootty from python-modules.
-Date: Fri, 12 Jan 2018 17:33:39 +0000
-Message-ID: <33793.patch.d40d41ef51cb@nixpkgs.nixlore.dev>
-In-Reply-To: <33793@nixpkgs.nixlore.dev>
-References: <33793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] config.hardware.onlykey configuration option
+Date: Fri, 12 Jan 2018 18:28:06 +0000
+Message-ID: <33794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33793/commits/d40d41ef51cbe82bf98e4d309374706002f50385
-X-GitHub-Login: sellout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33794
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flootty/default.nix        | 19 ---------------
- pkgs/development/tools/flootty/default.nix    | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python-packages.nix            |  2 --
- 4 files changed, 24 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/development/python-modules/flootty/default.nix
- create mode 100644 pkgs/development/tools/flootty/default.nix
+By default, OnlyKey device (https://crp.to/p/) won't work on Linux (and,
+therefore, NixOS). This is unintuitive and requires one to search for a
+solution in the documentation.
 
-diff --git a/pkgs/development/python-modules/flootty/default.nix b/pkgs/development/python-modules/flootty/default.nix
-deleted file mode 100644
-index 92ce520fd194..000000000000
---- a/pkgs/development/python-modules/flootty/default.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ stdenv, buildPythonPackage, fetchPypi }:
--
--buildPythonPackage rec {
--  pname = "Flootty";
--  version = "3.2.1";
--  name = "${pname}-${version}";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0vjwl6g1bwm6jwp9wjla663cm831zf0rc9361mvpn4imdsfz7hxs";
--  };
--
--  meta = with stdenv.lib; {
--    description = "A collaborative terminal. In practice, it's similar to a shared screen or tmux session";
--    homepage = "https://floobits.com/help/flootty";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ sellout ];
--  };
--}
-diff --git a/pkgs/development/tools/flootty/default.nix b/pkgs/development/tools/flootty/default.nix
-new file mode 100644
-index 000000000000..9535ba86dd06
---- /dev/null
-+++ b/pkgs/development/tools/flootty/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, python }:
-+
-+let
-+  inherit (python.pkgs) buildPythonApplication fetchPypi;
-+in
-+
-+buildPythonApplication rec {
-+  pname = "Flootty";
-+  version = "3.2.1";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0vjwl6g1bwm6jwp9wjla663cm831zf0rc9361mvpn4imdsfz7hxs";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "A collaborative terminal. In practice, it's similar to a shared screen or tmux session";
-+    homepage = "https://floobits.com/help/flootty";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ sellout ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 843849319744..4d31c9bcfdf5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7444,7 +7444,7 @@ with pkgs;
- 
-   findbugs = callPackage ../development/tools/analysis/findbugs { };
- 
--  flootty = pythonPackages.flootty;
-+  flootty = callPackage ../development/tools/flootty { };
- 
-   flow = callPackage ../development/tools/analysis/flow {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eede88535740..fec2e3fd4932 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -225,8 +225,6 @@ in {
- 
-   diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
- 
--  flootty = callPackage ../development/python-modules/flootty { };
--
-   gssapi = callPackage ../development/python-modules/gssapi { };
- 
-   h5py = callPackage ../development/python-modules/h5py {
+This change allows one to enable OnlyKey device support directly from
+their NixOS configuration.
+
+###### Motivation for this change
+
+Adding straightforward support for OnlyKey to NixOS.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Tested in a VM
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33794
+base-commit: 453a60ed9556f4cbbd1d3868419abd0a6c35992b
