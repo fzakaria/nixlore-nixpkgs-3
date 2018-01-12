@@ -1,15 +1,31 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix copy in runInLinuxVM is very slow
-Date: Fri, 12 Jan 2018 12:21:48 +0000
-Message-ID: <33779.c357224982@nixpkgs.nixlore.dev>
-In-Reply-To: <33779@nixpkgs.nixlore.dev>
-References: <33779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qlipper: 5.0.0 -> 5.1.1
+Date: Fri, 12 Jan 2018 12:26:48 +0000
+Message-ID: <33781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33779#issuecomment-357224982
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33781
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should mention that the copy destination is to a raw disk image specified with diskImage.
+###### Motivation for this change
+
+Update to version [5.1.1](https://github.com/pvanek/qlipper/blob/master/CHANGELOG)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33781
+base-commit: 1334e8415c7276d6672386bb2def21769607ed62
