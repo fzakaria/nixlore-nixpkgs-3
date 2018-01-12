@@ -1,15 +1,35 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Sonarr & radarr vulnerabilities
-Date: Fri, 12 Jan 2018 03:17:21 +0000
-Message-ID: <33766.merged.1515727041@nixpkgs.nixlore.dev>
-In-Reply-To: <33766@nixpkgs.nixlore.dev>
-References: <33766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: disable phantomjs support on darwin by default
+Date: Fri, 12 Jan 2018 03:17:56 +0000
+Message-ID: <33767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33766
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33767
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2bca2935aed496b32869ae2860679731098d780.
+###### Motivation for this change
+
+@jwiegley pointed out that phantomjs2 is broken on darwin.
+
+Could someone test this on macos, or trigger a robot build?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33767
+base-commit: f2bca2935aed496b32869ae2860679731098d780
