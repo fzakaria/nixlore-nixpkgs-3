@@ -1,35 +1,36 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Sonarr & radarr vulnerabilities
-Date: Fri, 12 Jan 2018 03:12:38 +0000
-Message-ID: <33766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radarr: 0.2.0.846 -> 0.2.0.910
+Date: Fri, 12 Jan 2018 03:12:39 +0000
+Message-ID: <33766.patch.2377d7bcb294@nixpkgs.nixlore.dev>
+In-Reply-To: <33766@nixpkgs.nixlore.dev>
+References: <33766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33766/commits/2377d7bcb294b14d2fa8ba5bf92c37d322e8351f
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Security vulnerabilities found
-
-Fixes https://github.com/NixOS/nixpkgs/issues/33764
-Fixes https://github.com/NixOS/nixpkgs/issues/33763
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/radarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33766
-base-commit: b3b3de67fa5e803f6bdf06f518bcbcd9b2f8a9b5
+diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
+index 3b86cf1758c0..3eba04f44fba 100644
+--- a/pkgs/servers/radarr/default.nix
++++ b/pkgs/servers/radarr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "radarr-${version}";
+-  version = "0.2.0.846";
++  version = "0.2.0.910";
+ 
+   src = fetchurl {
+     url = "https://github.com/Radarr/Radarr/releases/download/v${version}/Radarr.develop.${version}.linux.tar.gz";
+-    sha256 = "1lpr05aaf6a9p2msmsh0j8krxk83sf5d3avrh5qpyjap5j3phvky";
++    sha256 = "0c4msk6hvlqyy81xkjhsvsy4igpc01s4a00zwhqnds2gj4y9yplk";
+   };
+ 
+   buildInputs = [ makeWrapper ];
