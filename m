@@ -1,38 +1,35 @@
-From: "Alex Griffin" <a@ajgrf.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mblaze: 0.2 -> 0.3
-Date: Fri, 12 Jan 2018 20:17:20 +0000
-Message-ID: <33802.patch.a3832c0388d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mblaze: fix darwin build
+Date: Fri, 12 Jan 2018 20:17:21 +0000
+Message-ID: <33802.patch.a35a8d603396@nixpkgs.nixlore.dev>
 In-Reply-To: <33802@nixpkgs.nixlore.dev>
 References: <33802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33802/commits/a3832c0388d00bdeace6c34442cc42f950a880bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33802/commits/a35a8d603396b93e7091a93063c14797c9e36045
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/mblaze/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/mailreaders/mblaze/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/mblaze/default.nix b/pkgs/applications/networking/mailreaders/mblaze/default.nix
-index 0d73f161249d..30c392b55e48 100644
+index 30c392b55e48..6cfac41676cc 100644
 --- a/pkgs/applications/networking/mailreaders/mblaze/default.nix
 +++ b/pkgs/applications/networking/mailreaders/mblaze/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,9 +1,11 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, libiconv }:
  
  stdenv.mkDerivation rec {
    name = "mblaze-${version}";
--  version = "0.2";
-+  version = "0.3";
+   version = "0.3";
  
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv ];
++
    src = fetchFromGitHub {
      owner = "chneukirchen";
      repo = "mblaze";
-     rev = "v${version}";
--    sha256 = "0p97zfl35ilrnrx9ynj82igsb698m9klikfaicw5jhjpf6qp2n3y";
-+    sha256 = "1jrn81rvw6qanlfppc12dkvpbmidzrq1lx3rfhvcsna55k3gjyw9";
-   };
- 
-   makeFlags = "PREFIX=$(out)";
