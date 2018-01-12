@@ -1,44 +1,30 @@
-From: "Alexander Oloo" <alekcz@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] keep i686 but add osx
-Date: Fri, 12 Jan 2018 05:25:18 +0000
-Message-ID: <33771.patch.b59129845947@nixpkgs.nixlore.dev>
-In-Reply-To: <33771@nixpkgs.nixlore.dev>
-References: <33771@nixpkgs.nixlore.dev>
+Subject: stage-1-init.sh: bcachefs and fsck
+Date: Fri, 12 Jan 2018 06:28:29 +0000
+Message-ID: <33772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33771/commits/b59129845947b2b09a5edc4e3a06c684b4fad2e8
-X-GitHub-Login: alekcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33772
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/pixie/default.nix | 2 +-
- pkgs/development/interpreters/pixie/dust.nix    | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+Bcachefs fsck is working fine when run from the terminal. `$ bcachefs fsck /dev/sda1`
+I assume bcachefs is not implemented in the fsck program itself, so perhaps having a special-case scenario for bcachefs in stage-1-init.sh until fsck implements it would be ideal, since the bcachefs program does implement a filesystem check?
 
-diff --git a/pkgs/development/interpreters/pixie/default.nix b/pkgs/development/interpreters/pixie/default.nix
-index ffb0ab3999a7..9915b012d2a8 100644
---- a/pkgs/development/interpreters/pixie/default.nix
-+++ b/pkgs/development/interpreters/pixie/default.nix
-@@ -79,7 +79,7 @@ let
-       description = "A clojure-like lisp, built with the pypy vm toolkit";
-       homepage = https://github.com/pixie-lang/pixie;
-       license = stdenv.lib.licenses.lgpl3;
--      platforms = ["x86_64-linux" "x86_64-darwin"];
-+      platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
-     };
-   };
- in build (builtins.getAttr variant variants)
-diff --git a/pkgs/development/interpreters/pixie/dust.nix b/pkgs/development/interpreters/pixie/dust.nix
-index c4995ac4d6d1..4a7f3423defd 100644
---- a/pkgs/development/interpreters/pixie/dust.nix
-+++ b/pkgs/development/interpreters/pixie/dust.nix
-@@ -30,6 +30,6 @@ stdenv.mkDerivation rec {
-     description = "Provides tooling around pixie, e.g. a nicer repl, running tests and fetching dependencies";
-     homepage = src.meta.homepage;
-     license = stdenv.lib.licenses.lgpl3;
--    platforms = ["x86_64-linux" "x86_64-darwin"];
-+    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-   };
- }
+### Steps to reproduce
+Boot with bcachefs filesystem.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.11.0, NixOS, 18.03pre125026.f607771d0f5 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre125026.f607771d0f5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33772
