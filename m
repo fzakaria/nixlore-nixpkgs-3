@@ -1,23 +1,32 @@
-From: "dzabraev" <dzabraev@users.noreply.github.com>
+From: "pallavagarwal07" <pallavagarwal07@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] diff_cover: init at 1.0.2
-Date: Fri, 12 Jan 2018 12:42:28 +0000
-Message-ID: <33715.rc161212464@nixpkgs.nixlore.dev>
-In-Reply-To: <33715.rc160889695@nixpkgs.nixlore.dev>
-References: <33715@nixpkgs.nixlore.dev> <33715.rc160889695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] auquantoolbox: init at 2.0.8
+Date: Fri, 12 Jan 2018 13:21:48 +0000
+Message-ID: <33782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33715#discussion_r161212464
-X-GitHub-Login: dzabraev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33782
+X-GitHub-Login: pallavagarwal07
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diff_cover/default.nix b/pkgs/development/python-modules/diff_cover/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, buildPythonPackage, fetchFromGitHub, jinja2, jinja2_pluralize, pygments,
-> +  six, inflect, mock, nose, coverage, pycodestyle, flake8, pyflakes, git,
-> +  pylint, pydocstyle }:
-> +
-> +buildPythonPackage rec {
+###### Motivation for this change
+I need this package for development.
 
-This tool doesn't need access to environment where it is used in.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33782
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
