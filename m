@@ -1,37 +1,33 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.python-utils: Fix build
-Date: Fri, 12 Jan 2018 19:52:51 +0000
-Message-ID: <33799.patch.907b143dc41d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.pyqt56: Drop unused package
+Date: Fri, 12 Jan 2018 19:52:52 +0000
+Message-ID: <33799.patch.964da1b91a11@nixpkgs.nixlore.dev>
 In-Reply-To: <33799@nixpkgs.nixlore.dev>
 References: <33799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33799/commits/907b143dc41d13c2f47659f26b7d286bfac65dc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33799/commits/964da1b91a115c7a3e4dee64420d8b7dd894b408
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-utils/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/python-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
-index 37c15c07537e..a7826758af05 100644
---- a/pkgs/development/python-modules/python-utils/default.nix
-+++ b/pkgs/development/python-modules/python-utils/default.nix
-@@ -14,6 +14,14 @@ buildPythonPackage rec {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f5349747869a..59f04e04fb66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -320,10 +320,6 @@ in {
+     pythonPackages = self;
+   };
  
-   checkInputs = [ pytest pytestrunner pytestcov pytestflakes pytestpep8 sphinx ];
- 
-+  postPatch = ''
-+    # pytest-runner is only actually required in checkPhase
-+    substituteInPlace setup.py --replace "setup_requires=['pytest-runner']," ""
-+  '';
-+
-+  # Tests failing
-+  doCheck = false;
-+
-   checkPhase = ''
-     rm nix_run_setup.py
-     py.test
+-  pyqt56 = pkgs.libsForQt56.callPackage ../development/python-modules/pyqt/5.x.nix {
+-    pythonPackages = self;
+-  };
+-
+   pyqt5 = pkgs.libsForQt5.callPackage ../development/python-modules/pyqt/5.x.nix {
+     pythonPackages = self;
+   };
