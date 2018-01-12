@@ -1,31 +1,36 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-lint: fix
-Date: Fri, 12 Jan 2018 23:21:24 +0000
-Message-ID: <33809.patch.bc4cd1e9ba20@nixpkgs.nixlore.dev>
-In-Reply-To: <33809@nixpkgs.nixlore.dev>
-References: <33809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boehm-gc, libatomic_ops: 7.6.0 -> 7.6.2
+Date: Fri, 12 Jan 2018 23:22:20 +0000
+Message-ID: <33810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33809/commits/bc4cd1e9ba201d3502bee339ecaac5f0b0cb1e9e
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33810
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/nixpkgs-lint.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/maintainers/scripts/nixpkgs-lint.pl b/maintainers/scripts/nixpkgs-lint.pl
-index 7e9ff91ebe06..79e6b7a1b873 100755
---- a/maintainers/scripts/nixpkgs-lint.pl
-+++ b/maintainers/scripts/nixpkgs-lint.pl
-@@ -34,7 +34,7 @@ GetOptions("package|p=s" => \$filter,
-     ) or exit 1;
- 
- # Evaluate Nixpkgs into an XML representation.
--my $xml = `nix-env -f '$path' -qa '$filter' --xml --meta --drv-path`;
-+my $xml = `nix-env -f '$path' -qA '$filter' --xml --meta --drv-path`;
- die "$0: evaluation of ‘$path’ failed\n" if $? != 0;
- 
- my $info = XMLin($xml, KeyAttr => { 'item' => '+attrPath', 'meta' => 'name' }, ForceArray => 1, SuppressEmpty => '' ) or die "cannot parse XML output";
+boehm-gc: https://github.com/ivmai/bdwgc/releases/tag/v7.6.2
+libatomic_ops: https://github.com/ivmai/libatomic_ops/releases/tag/v7.6.2
+
+Large number of fixes and (apparently) 7.6.0 was only a "pre-release".
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33810
+base-commit: efc17cbd2189b24163e89a28b8cd24f7bbd31045
