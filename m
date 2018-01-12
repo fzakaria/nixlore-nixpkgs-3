@@ -1,33 +1,90 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Elasticsearch curator 5.4.1 cleanup
-Date: Fri, 12 Jan 2018 09:21:23 +0000
-Message-ID: <33774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.elasticsearch: move derivation to python-modules
+Date: Fri, 12 Jan 2018 09:21:24 +0000
+Message-ID: <33774.patch.c02a8831693e@nixpkgs.nixlore.dev>
+In-Reply-To: <33774@nixpkgs.nixlore.dev>
+References: <33774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33774/commits/c02a8831693e91275bb4612f052d7eea51debf7d
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@FRidh these are the changes you requested in: https://github.com/NixOS/nixpkgs/pull/33760#pullrequestreview-88400114. Please merge so that I can cherry-pick them in PR #33760.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/elasticsearch/default.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 30 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/elasticsearch/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33774
-base-commit: 459e6ba9fbcc4d756b25d6aab10d556b3e8aecb5
+diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
+new file mode 100644
+index 000000000000..9b90b09c5f5f
+--- /dev/null
++++ b/pkgs/development/python-modules/elasticsearch/default.nix
+@@ -0,0 +1,29 @@
++{ buildPythonPackage
++, fetchPypi
++, urllib3, requests
++, nosexcover, mock
++, stdenv
++}:
++
++buildPythonPackage (rec {
++  pname = "elasticsearch";
++  version = "6.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "029q603g95fzkh87xkbxxmjfq5s9xkr9y27nfik6d4prsl0zxmlz";
++  };
++
++  # Check is disabled because running them destroy the content of the local cluster!
++  # https://github.com/elasticsearch/elasticsearch-py/tree/master/test_elasticsearch
++  doCheck = false;
++  propagatedBuildInputs = [ urllib3 requests ];
++  buildInputs = [ nosexcover mock ];
++
++  meta = with stdenv.lib; {
++    description = "Official low-level client for Elasticsearch";
++    homepage = https://github.com/elasticsearch/elasticsearch-py;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ desiderius ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 855b340071a4..ee6996e55b02 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4431,29 +4431,7 @@ in {
+ 
+   edward = callPackage ../development/python-modules/edward { };
+ 
+-  elasticsearch = buildPythonPackage (rec {
+-    pname = "elasticsearch";
+-    version = "6.0.0";
+-    name = "${pname}-${version}";
+-
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "029q603g95fzkh87xkbxxmjfq5s9xkr9y27nfik6d4prsl0zxmlz";
+-    };
+-
+-    # Check is disabled because running them destroy the content of the local cluster!
+-    # https://github.com/elasticsearch/elasticsearch-py/tree/master/test_elasticsearch
+-    doCheck = false;
+-    propagatedBuildInputs = with self; [ urllib3 requests ];
+-    buildInputs = with self; [ nosexcover mock ];
+-
+-    meta = {
+-      description = "Official low-level client for Elasticsearch";
+-      homepage = https://github.com/elasticsearch/elasticsearch-py;
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ desiderius ];
+-    };
+-  });
++  elasticsearch = callPackage ../development/python-modules/elasticsearch { };
+ 
+   elasticsearchdsl = buildPythonPackage (rec {
+     name = "elasticsearch-dsl-0.0.9";
