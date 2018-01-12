@@ -1,38 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jgmenu: 0.7.6 -> 0.8
-Date: Fri, 12 Jan 2018 15:19:02 +0000
-Message-ID: <33789.patch.e094e782f802@nixpkgs.nixlore.dev>
-In-Reply-To: <33789@nixpkgs.nixlore.dev>
-References: <33789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pmenu: 2017-04-10 -> 2018-01-01
+Date: Fri, 12 Jan 2018 15:30:46 +0000
+Message-ID: <33790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33789/commits/e094e782f802698077e5cb1021b10ad60cf733d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33790
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/jgmenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/misc/jgmenu/default.nix b/pkgs/applications/misc/jgmenu/default.nix
-index 39f555794765..b7b09816abd4 100644
---- a/pkgs/applications/misc/jgmenu/default.nix
-+++ b/pkgs/applications/misc/jgmenu/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "jgmenu-${version}";
--  version = "0.7.6";
-+  version = "0.8";
- 
-   src = fetchFromGitHub {
-     owner = "johanmalm";
-     repo = "jgmenu";
-     rev = "v${version}";
--    sha256 = "13bmvg9kqjng8jqc3xiif587l05ygk5b3k9xn2lq8yxcwxi9p30v";
-+    sha256 = "042nvix85a37aalc2rwg4yc2g3wyy6lym3c2ljj2xkl6c1b0c1r7";
-   };
- 
-   nativeBuildInputs = [
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33790
+base-commit: e30ecaa916f1ce02b97a34ef3fa3d4674529143c
