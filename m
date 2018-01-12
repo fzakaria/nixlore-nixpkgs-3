@@ -1,34 +1,30 @@
-From: "paraseba" <paraseba@users.noreply.github.com>
+From: "Sebastian Galkin" <paraseba@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] scid-vs-pc: init at version 4.18.1
-Date: Fri, 12 Jan 2018 16:52:45 +0000
-Message-ID: <33792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add paraseba as maintainer
+Date: Fri, 12 Jan 2018 16:52:46 +0000
+Message-ID: <33792.patch.6b6e95ae1f8a@nixpkgs.nixlore.dev>
+In-Reply-To: <33792@nixpkgs.nixlore.dev>
+References: <33792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33792/commits/6b6e95ae1f8a80aa042e8cac8481a7ed5404ca90
 X-GitHub-Login: paraseba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-scid vs. PC is a chess program forked from scid and more maintained than the original. scid was packaged already
-
-cc: @aszlig (packager of scid)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33792
-base-commit: e30ecaa916f1ce02b97a34ef3fa3d4674529143c
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index b7b5232c170b..2249ed822b13 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -506,6 +506,7 @@
+   pakhfn = "Fedor Pakhomov <pakhfn@gmail.com>";
+   panaeon = "Vitalii Voloshyn <vitalii.voloshyn@gmail.com";
+   paperdigits = "Mica Semrick <mica@silentumbrella.com>";
++  paraseba = "Sebastian Galkin <paraseba@gmail.com>";
+   pashev = "Igor Pashev <pashev.igor@gmail.com>";
+   patternspandemic = "Brad Christensen <patternspandemic@live.com>";
+   pawelpacana = "Paweł Pacana <pawel.pacana@gmail.com>";
