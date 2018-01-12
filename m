@@ -1,31 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.aenum: glibcLocales are only during check required
-Date: Fri, 12 Jan 2018 20:39:40 +0000
-Message-ID: <33805.patch.d78a0884b4fe@nixpkgs.nixlore.dev>
-In-Reply-To: <33805@nixpkgs.nixlore.dev>
-References: <33805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdupes: 1.8 -> 1.9
+Date: Fri, 12 Jan 2018 20:39:59 +0000
+Message-ID: <33806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33805/commits/d78a0884b4fed169bc912c4d59dc01b45dbc88a3
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33806
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aenum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
-index b3300486a588..466c20e19ca5 100644
---- a/pkgs/development/python-modules/aenum/default.nix
-+++ b/pkgs/development/python-modules/aenum/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
- 
-   # For Python 3, locale has to be set to en_US.UTF-8 for
-   # tests to pass
--  buildInputs = if isPy3k then [ glibcLocales ] else [];
-+  checkInputs = if isPy3k then [ glibcLocales ] else [];
- 
-   checkPhase = ''
-   runHook preCheck
+Update to version [1.9](https://github.com/jbruchon/jdupes/releases/tag/v1.9)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33806
+base-commit: 5f232de6cda58185c4a0a4f3d4a73b9e9f2856be
