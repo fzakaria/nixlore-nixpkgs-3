@@ -1,31 +1,27 @@
-From: "adisbladis" <adis@blad.is>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] notepadqq: Build with qt59
-Date: Fri, 12 Jan 2018 20:28:27 +0000
-Message-ID: <33803.patch.f40a9695eac3@nixpkgs.nixlore.dev>
-In-Reply-To: <33803@nixpkgs.nixlore.dev>
-References: <33803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roboto: 2.136 -> 2.138
+Date: Fri, 12 Jan 2018 20:33:21 +0000
+Message-ID: <33804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33803/commits/f40a9695eac38085f8db429dc4569f356b09cb8b
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33804
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf10c58df296..60e874a265f0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16305,7 +16305,7 @@ with pkgs;
- 
-   nomacs = libsForQt5.callPackage ../applications/graphics/nomacs { };
- 
--  notepadqq = libsForQt56.callPackage ../applications/editors/notepadqq { };
-+  notepadqq = libsForQt5.callPackage ../applications/editors/notepadqq { };
- 
-   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
-     gmime = gmime3;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33804
+base-commit: 5f232de6cda58185c4a0a4f3d4a73b9e9f2856be
