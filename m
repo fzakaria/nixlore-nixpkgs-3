@@ -1,33 +1,61 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] elasticsearch-curator-5.4.1 on release-17.09
-Date: Fri, 12 Jan 2018 00:05:08 +0000
-Message-ID: <33760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python.pkgs.voluptuous: init at 0.10.5
+Date: Fri, 12 Jan 2018 00:05:09 +0000
+Message-ID: <33760.patch.268b58ea9233@nixpkgs.nixlore.dev>
+In-Reply-To: <33760@nixpkgs.nixlore.dev>
+References: <33760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33760/commits/268b58ea9233c523d4ef308c2bb158b6f020b03c
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Needed by elasticsearch-curator.
 
-@orivej I would like to use `elasticsearch-curator` on 17.09 so I cherry picked the commits from https://github.com/NixOS/nixpkgs/pull/32905 on `release-17.09`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b513fc742038b50f348f30d6f833011630d20c04)
 ---
+ .../python-modules/voluptuous/default.nix     | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/voluptuous/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33760
-base-commit: 3007961d3de89280c4384c54d00a52fa70242fde
+diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
+new file mode 100644
+index 000000000000..250a0951d96c
+--- /dev/null
++++ b/pkgs/development/python-modules/voluptuous/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi, nose }:
++
++buildPythonPackage rec {
++  pname = "voluptuous";
++  version = "0.10.5";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "15i3gaap8ilhpbah1ffc6q415wkvliqxilc6s69a4rinvkw6cx3s";
++  };
++
++  checkInputs = [ nose ];
++
++  meta = with stdenv.lib; {
++    description = "Voluptuous is a Python data validation library";
++    homepage = http://alecthomas.github.io/voluptuous/;
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 29f2905dc930..7d5eb4f673f3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -27001,6 +27001,7 @@ EOF
+ 
+   parse-type = callPackage ../development/python-modules/parse-type { };
+ 
++  voluptuous = callPackage ../development/python-modules/voluptuous { };
+ });
+ 
+ in fix' (extends overrides packages)
