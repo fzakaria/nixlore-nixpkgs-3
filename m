@@ -1,22 +1,22 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] Home Assistant
-Date: Fri, 12 Jan 2018 14:46:07 +0000
-Message-ID: <33675.c357256723@nixpkgs.nixlore.dev>
-In-Reply-To: <33675@nixpkgs.nixlore.dev>
-References: <33675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/release.nix: Refactoring for better multi-system support
+Date: Fri, 12 Jan 2018 14:46:36 +0000
+Message-ID: <33749.rc161239370@nixpkgs.nixlore.dev>
+In-Reply-To: <33749.rc161020203@nixpkgs.nixlore.dev>
+References: <33749@nixpkgs.nixlore.dev> <33749.rc161020203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675#issuecomment-357256723
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33749#discussion_r161239370
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Thanks for the link to the old PR. I will have a look at it. 
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -13,6 +13,8 @@ let
+>  
+>    forAllSystems = genAttrs supportedSystems;
+>  
+> +  forSubsetOfSystems = systems: genAttrs (intersectLists supportedSystems systems);
 
-Re. "--skip-pip":
-This way HA won't install anything on demand afaik. Every time a user would add a new component to her HA configuration, she would need to read the sourcecode of the activated component to get the list of needed python requirements and write them to the module configuration of her nixos home-assistant package. Not sure if this is very user friendly
-
-@flokli told me about a feature were you can give the application some sort of "virtual environment" so home-assistant would be able to install it's dependencies with pip. Maybe this is better than listing all the requirements per hand?
-
-(I start to think that HA was not the best choice for a first package when you want to learn packaging under NixOS *cough*)
+I have no problem with you renaming them. Maybe something like `forAllSystems` and `forTheseSystems`?
