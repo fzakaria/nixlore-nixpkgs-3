@@ -1,10 +1,12 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aenum: make tests pass
-Date: Fri, 12 Jan 2018 20:39:38 +0000
-Message-ID: <33805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aenum: make tests pass
+Date: Fri, 12 Jan 2018 20:39:39 +0000
+Message-ID: <33805.patch.07bc478842f8@nixpkgs.nixlore.dev>
+In-Reply-To: <33805@nixpkgs.nixlore.dev>
+References: <33805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33805/commits/07bc478842f8fe240162b24ebaac5705e3ca346e
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,29 +20,41 @@ Invoking it directly solved the issue.
 For Python 3, aenum tests were disabled, however, they did't have to
 fail. Configuring UTF8 locale resolved the failure that was happening
 after the above fix for Python 2 was applied.
-
-###### Motivation for this change
-
-Couldn't build another derivation that had to depend on aenum, even on Python 2, as the tests were failing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aenum/default.nix          | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-I tried to use `nox-review wip`, however, I got a failure on the `dbf` derivation, however, at least for me, building `dbf` fails for Python 2.7 on master nixpkgs anyway (because `aenum`'s tests fail). Any advice on this will be highly appreciated.
-
-cc @vrthra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33805
-base-commit: 5f232de6cda58185c4a0a4f3d4a73b9e9f2856be
+diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
+index 45e7f8915acf..b3300486a588 100644
+--- a/pkgs/development/python-modules/aenum/default.nix
++++ b/pkgs/development/python-modules/aenum/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchPypi, buildPythonPackage, isPy3k }:
++{ stdenv, fetchPypi, buildPythonPackage, python, isPy3k, glibcLocales }:
+ 
+ buildPythonPackage rec {
+   pname = "aenum";
+@@ -10,12 +10,17 @@ buildPythonPackage rec {
+     sha256 = "d98bc55136d696fcf323760c3db0de489da9e41fd51283fa6f90205deb85bf6a";
+   };
+ 
+-  doCheck = !isPy3k;
+-  # The following tests fail (only in python3
+-  # test_convert (aenum.test.TestIntEnumConvert)
+-  # test_convert_value_lookup_priority (aenum.test.TestIntEnumConvert)
+-  # test_convert (aenum.test.TestIntEnumConvert)
+-  # test_convert_value_lookup_priority (aenum.test.TestIntEnumConvert)
++  # For Python 3, locale has to be set to en_US.UTF-8 for
++  # tests to pass
++  buildInputs = if isPy3k then [ glibcLocales ] else [];
++
++  checkPhase = ''
++  runHook preCheck
++  ${if isPy3k then "export LC_ALL=en_US.UTF-8" else ""}
++  PYTHONPATH=`pwd` ${python.interpreter} aenum/test.py
++  runHook postCheck
++  '';
++
+ 
+   meta = {
+     description = "Advanced Enumerations (compatible with Python's stdlib Enum), NamedTuples, and NamedConstants";
