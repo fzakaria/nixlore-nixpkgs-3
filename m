@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee-discord: init at 2017-12-27
-Date: Fri, 12 Jan 2018 11:23:39 +0000
-Message-ID: <33212.merged.1515756219@nixpkgs.nixlore.dev>
-In-Reply-To: <33212@nixpkgs.nixlore.dev>
-References: <33212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.lzma: loosen version bounds for test dependencies
+Date: Fri, 12 Jan 2018 15:09:13 +0000
+Message-ID: <33360.merged.1515769753@nixpkgs.nixlore.dev>
+In-Reply-To: <33360@nixpkgs.nixlore.dev>
+References: <33360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33212
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33360
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 970318819b13197858f3e656d8aa403b58a9126d.
+Merged into master as e277be1943900b31ca142e1cce5ed406a7f9e109.
