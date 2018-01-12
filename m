@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-applications: 17.12.0 -> 17.12.1
-Date: Fri, 12 Jan 2018 08:21:55 +0000
-Message-ID: <33769.c357172719@nixpkgs.nixlore.dev>
-In-Reply-To: <33769@nixpkgs.nixlore.dev>
-References: <33769@nixpkgs.nixlore.dev>
+Subject: Re: browserpass does not taltk to firefox 57
+Date: Fri, 12 Jan 2018 08:46:40 +0000
+Message-ID: <33748.c357177828@nixpkgs.nixlore.dev>
+In-Reply-To: <33748@nixpkgs.nixlore.dev>
+References: <33748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33769#issuecomment-357172719
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33748#issuecomment-357177828
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg It is. I was waiting for the `nox-review` to finish before ticking off boxes.
+So this is fixable, the fix was not straightforward but it is going to be fixed in 18.03?
