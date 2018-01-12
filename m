@@ -1,20 +1,33 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: browserpass does not taltk to firefox 57
-Date: Fri, 12 Jan 2018 09:14:22 +0000
-Message-ID: <33748.c357184211@nixpkgs.nixlore.dev>
-In-Reply-To: <33748@nixpkgs.nixlore.dev>
-References: <33748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Elasticsearch curator 5.4.1 cleanup
+Date: Fri, 12 Jan 2018 09:21:23 +0000
+Message-ID: <33774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33748#issuecomment-357184211
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33774
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, disregard my comment above (nixpkgs patch around the firefox issue).
+###### Motivation for this change
 
-If I understand correctly you want to do something like this in `configuration.nix` to make browserpass work now:
-```nix
- nixpkgs.config.firefox.enableBrowserPass = true;
-```
+@FRidh these are the changes you requested in: https://github.com/NixOS/nixpkgs/pull/33760#pullrequestreview-88400114. Please merge so that I can cherry-pick them in PR #33760.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33774
+base-commit: 459e6ba9fbcc4d756b25d6aab10d556b3e8aecb5
