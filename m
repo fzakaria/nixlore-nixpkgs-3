@@ -1,28 +1,35 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] notary: init at 0.5.1
-Date: Fri, 12 Jan 2018 13:36:38 +0000
-Message-ID: <32712.r88477953@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2018 13:37:57 +0000
+Message-ID: <32712.r88478288@nixpkgs.nixlore.dev>
 In-Reply-To: <32712@nixpkgs.nixlore.dev>
 References: <32712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32712#pullrequestreview-88477953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32712#pullrequestreview-88478288
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Failure for system: x86_64-linux
 
 ```
-remote: Compressing objects: 100% (1835/1835), done.
-remote: Total 2219 (delta 240), reused 1715 (delta 202), pack-reused 0
-Receiving objects: 100% (2219/2219), 5.95 MiB | 12.11 MiB/s, done.
-Resolving deltas: 100% (240/240), done.
-From https://github.com/theupdateframework/notary
- * tag               v0.4.3     -> FETCH_HEAD
-Switched to a new branch 'fetchgit'
-output path '/nix/store/g0x3f272dhwns82v2ygaa3w72y2gbhkp-notary' has r:sha256 hash '1j75973a6vciwcrqxbzvk6smr5s502dsa43723g3k9f33nz8lyhz' when '1max6rgangmw892l8zpijhx5bj9zllqim457k1dq7vf1mzybihr6' was expected
-cannot build derivation '/nix/store/ns172gx6y2104328xhl5yqp4i7d6bs0z-notary-0.4.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/ns172gx6y2104328xhl5yqp4i7d6bs0z-notary-0.4.3.drv' failed
+fetching path ‘/nix/store/fr0mp90ax2nw17wrx5bx27kpw3py3s8a-go-1.9.2’...
+
+*** Downloading ‘https://cache.nixos.community/nar/06na4a9nd3hg7x2w7xsgih0fzvkyh3fxghq2avy640kzpnk6jz7g.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/fr0mp90ax2nw17wrx5bx27kpw3py3s8a-go-1.9.2’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   117  100   117    0     0    117      0  0:00:01 --:--:--  0:00:01  3250
+
+ 19 44.9M   19 9151k    0     0  9151k      0  0:00:05  0:00:01  0:00:04 9151k
+ 42 44.9M   42 19.0M    0     0  9775k      0  0:00:04  0:00:02  0:00:02  9.9M
+ 62 44.9M   62 27.9M    0     0  9546k      0  0:00:04  0:00:03  0:00:01 9768k
+ 81 44.9M   81 36.8M    0     0  9431k      0  0:00:04  0:00:04 --:--:-- 9525k
+100 44.9M  100 44.9M    0     0  11.2M      0  0:00:04  0:00:04 --:--:-- 9407k
+
+cannot build derivation ‘/nix/store/xmkz213nrw61b65j759v6v6phq94650k-notary-0.4.3.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/xmkz213nrw61b65j759v6v6phq94650k-notary-0.4.3.drv’ failed
 ```
