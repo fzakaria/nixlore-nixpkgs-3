@@ -1,31 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdupes: 1.8 -> 1.9
-Date: Fri, 12 Jan 2018 20:39:59 +0000
-Message-ID: <33806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdupes: 1.8 -> 1.9
+Date: Fri, 12 Jan 2018 20:40:00 +0000
+Message-ID: <33806.patch.4ba77b098b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <33806@nixpkgs.nixlore.dev>
+References: <33806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33806/commits/4ba77b098b5eade26f4739e3a6d6ff70f94d61d6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.9](https://github.com/jbruchon/jdupes/releases/tag/v1.9)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/33806
-base-commit: 5f232de6cda58185c4a0a4f3d4a73b9e9f2856be
+ pkgs/tools/misc/jdupes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
+index 35d93a3d57cb..4410d1e3cd4e 100644
+--- a/pkgs/tools/misc/jdupes/default.nix
++++ b/pkgs/tools/misc/jdupes/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jdupes-${version}";
+-  version = "1.8";
++  version = "1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "jbruchon";
+     repo  = "jdupes";
+     rev   = "v${version}";
+-    sha256 = "17cgh3j6z4rl8ay06s8387a2c49awfv1w3b2a11z4hidwry37aiq";
++    sha256 = "0z6hb4jva0pnk5fb1p59qwyglgrpxgpnz4djq3g00y5yxv3sj9z9";
+     # Unicode file names lead to different checksums on HFS+ vs. other
+     # filesystems because of unicode normalisation. The testdir
+     # directories have such files and will be removed.
