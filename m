@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox syncserver fails to build
-Date: Wed, 10 Jan 2018 15:46:47 +0000
-Message-ID: <29058.closed.1515599207@nixpkgs.nixlore.dev>
-In-Reply-To: <29058@nixpkgs.nixlore.dev>
-References: <29058@nixpkgs.nixlore.dev>
+Subject: Re: Nautilus/pcmanfm without DE can't use GVFS
+Date: Sat, 13 Jan 2018 20:50:43 +0000
+Message-ID: <29137.c357466324@nixpkgs.nixlore.dev>
+In-Reply-To: <29137@nixpkgs.nixlore.dev>
+References: <29137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29058
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29137#issuecomment-357466324
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I suppose we should set `GIO_EXTRA_MODULES` by default for pcmanfm in a wrapper.
