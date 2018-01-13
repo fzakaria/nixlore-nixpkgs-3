@@ -1,33 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: disable phantomjs support on darwin by default
-Date: Sat, 13 Jan 2018 14:25:36 +0000
-Message-ID: <33767.r88658577@nixpkgs.nixlore.dev>
-In-Reply-To: <33767@nixpkgs.nixlore.dev>
-References: <33767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixie: refactor to allow macOS build
+Date: Sat, 13 Jan 2018 14:29:02 +0000
+Message-ID: <33771.r88658651@nixpkgs.nixlore.dev>
+In-Reply-To: <33771@nixpkgs.nixlore.dev>
+References: <33771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33767#pullrequestreview-88658577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33771#pullrequestreview-88658651
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
+Success for system: x86_64-darwin
 ```
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100  385k  100  385k    0     0   385k      0  0:00:01 --:--:--  0:00:01 3039k
-
-fetching path ‘/nix/store/ldscaphsgw4vnx5lbs6dz9dg6gkv233x-youtube-dl-2017.12.31’...
-
-*** Downloading ‘https://nix-cache.s3.amazonaws.com/nar/18ygclb4h0d4jpykp13qarfqryral1pjzjdkgx62jw40kak8n3vi.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/ldscaphsgw4vnx5lbs6dz9dg6gkv233x-youtube-dl-2017.12.31’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
- 81 1696k   81 1375k    0     0  1375k      0  0:00:01 --:--:--  0:00:01 6368k
-100 1696k  100 1696k    0     0  1696k      0  0:00:01 --:--:--  0:00:01 6785k
-
-/nix/store/ldscaphsgw4vnx5lbs6dz9dg6gkv233x-youtube-dl-2017.12.31
+Warning: write already refers to <inst pixie.stdlib.Var>
+Warning: ISeekableStream already refers to <inst pixie.stdlib.Var>
+Warning: write-byte already refers to <inst pixie.stdlib.Var>
+Compiling  pixie/string.pxi
+installing
+post-installation fixup
+strip is /nix/store/bhfkh37smh9lc5bngdha6zx98k6w6cgd-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j2cvsmygajbi1xinxk444bbnxzjfpikf-pixie-0-r1356-jit/bin
+patching script interpreter paths in /nix/store/j2cvsmygajbi1xinxk444bbnxzjfpikf-pixie-0-r1356-jit
+/nix/store/j2cvsmygajbi1xinxk444bbnxzjfpikf-pixie-0-r1356-jit
 ```
