@@ -1,34 +1,32 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: myEnvFun incorrectly munges setup.sh
-Date: Sat, 13 Jan 2018 22:59:20 +0000
-Message-ID: <33843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kernel: fix cross compilation
+Date: Sat, 13 Jan 2018 23:28:07 +0000
+Message-ID: <33813.rc161383777@nixpkgs.nixlore.dev>
+In-Reply-To: <33813.patch.7bb3a044be38@nixpkgs.nixlore.dev>
+References: <33813@nixpkgs.nixlore.dev> <33813.patch.7bb3a044be38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33843
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813#discussion_r161383777
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At https://github.com/nixos/nixpkgs-channels/blob/nixpkgs-unstable/pkgs/misc/my-env/default.nix#L82 we see the following `sed` statement:
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -58,37 +58,29 @@ let
+> [...]
+> +    kernelBaseConfig = hostPlatform.platform.kernelBaseConfig;
+> +    kernelTarget = hostPlatform.platform.kernelTarget;
+> +    autoModules = hostPlatform.platform.kernelAutoModules;
+> +    preferBuiltin = hostPlatform.platform.kernelPreferBuiltin or false;
+> +    arch = hostPlatform.platform.kernelArch;
+> +
+> +    # TODO(@Ericson2314): No null next hash break
+> +    ignoreConfigErrors = if stdenv.hostPlatform == stdenv.buildPlatform then null else true;
 
+What does "No null next hash break" mean?
+
+Also, I just discovered this breaks builds with config errors, because `ignoreConfigErrors` does not get defined when not cross compiling and the scripts assume it is defined.
 ```
-    sed -e 's@set -e@@' \
-        -e 's@assertEnvExists\s\+NIX_STORE@:@' \
-        -e 's@trap.*@@' \
-        -e '1i initialPath="${toString initialPath}"' \
-        "$setupNew" > "$s"
+Use of uninitialized value $ENV{"ignoreConfigErrors"} in string ne at /nix/store/2dajr95g51fajq0jgi3jr4xmacjp3pj0-generate-config.pl line 141.
 ```
-
-However, the `setup.sh` source file doesn't begin with `set -e`, but `set -eu`, resulting in a final output that looks like this:
-
-```
-initialPath="... lots of stuff ..."
-u
-set -o pipefail
-```
-
-I only noticed this when I created a local shell script named `u`, which was then getting invoked with every environment load.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33843
