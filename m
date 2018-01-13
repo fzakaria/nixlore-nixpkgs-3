@@ -1,15 +1,22 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt5.6 deprecation tracking issue
-Date: Sat, 13 Jan 2018 15:12:15 +0000
-Message-ID: <33798.c357442358@nixpkgs.nixlore.dev>
-In-Reply-To: <33798@nixpkgs.nixlore.dev>
-References: <33798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flootty: init at 3.2.1
+Date: Sat, 13 Jan 2018 15:27:16 +0000
+Message-ID: <33793.rc161374434@nixpkgs.nixlore.dev>
+In-Reply-To: <33793.rc161370999@nixpkgs.nixlore.dev>
+References: <33793@nixpkgs.nixlore.dev> <33793.rc161370999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33798#issuecomment-357442358
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33793#discussion_r161374434
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because Qt guarantees ABI compatibility, we should be able to re-link unfree packages against Qt 5.9 with patchelf. However, unfree packages should really provide their own Qt; we can run them from a chroot if necessary.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -225,6 +225,8 @@ in {
+>  
+>    diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
+>  
+> +  flootty = callPackage ../development/python-modules/flootty { };
+
+Should I also move the derivation? If so, what do you think is the right place? development/tools? applications/networking? Somewhere else?
