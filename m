@@ -1,33 +1,51 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] kernel: Fix cross-compilation
-Date: Sat, 13 Jan 2018 01:30:37 +0000
-Message-ID: <33813.patch.b4b04dd29fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] kernel: don't force ignoreConfigErrors when cross compiling, only set the default
+Date: Sat, 13 Jan 2018 01:30:38 +0000
+Message-ID: <33813.patch.a09709bf2a65@nixpkgs.nixlore.dev>
 In-Reply-To: <33813@nixpkgs.nixlore.dev>
 References: <33813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813/commits/b4b04dd29fe25ea8d690e87218c25ee222007c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813/commits/a09709bf2a6571838aac2a05d7bd123e7a1d4fa9
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/generic.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 89fa3c8fa23d..1defd4099a61 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -236,8 +236,8 @@ stdenv.mkDerivation ((drvAttrs config hostPlatform.platform kernelPatches config
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index d1733f96c536..8ff92ac1a0aa 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -23,7 +23,8 @@
+   # symbolic name and `patch' is the actual patch.  The patch may
+   # optionally be compressed with gzip or bzip2.
+   kernelPatches ? []
+-, ignoreConfigErrors ? hostPlatform.platform.name != "pc"
++, ignoreConfigErrors ? hostPlatform.platform.name != "pc" ||
++                       hostPlatform != stdenv.buildPlatform
+ , extraMeta ? {}
+ , hostPlatform
+ , ...
+@@ -58,7 +59,7 @@ let
+     in lib.concatStringsSep "\n" ([baseConfig] ++ configFromPatches);
  
-   enableParallelBuilding = true;
+   configfile = stdenv.mkDerivation {
+-    #inherit ignoreConfigErrors;
++    inherit ignoreConfigErrors;
+     name = "linux-config-${version}";
  
--  nativeBuildInputs = [ perl bc nettools openssl gmp libmpc mpfr ]
--      ++ optional (stdenv.platform.kernelTarget == "uImage") ubootTools
-+  nativeBuildInputs = [ perl bc nettools openssl gmp libmpc mpfr buildPackages.stdenv.cc ]
-+      ++ optional (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
-       ++ optional (stdenv.lib.versionAtLeast version "4.14") libelf
-       ++ optional (stdenv.lib.versionAtLeast version "4.15") utillinux
-       ;
+     generateConfig = ./generate-config.pl;
+@@ -74,9 +75,6 @@ let
+     preferBuiltin = hostPlatform.platform.kernelPreferBuiltin or false;
+     arch = hostPlatform.platform.kernelArch;
+ 
+-    # TODO(@Ericson2314): No null next hash break
+-    ignoreConfigErrors = if stdenv.hostPlatform == stdenv.buildPlatform then null else true;
+-
+     crossAttrs = let
+         cp = hostPlatform.platform;
+       in {
