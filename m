@@ -1,36 +1,33 @@
-From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cytoscape: 3.5.1 -> 3.6.0
-Date: Sat, 13 Jan 2018 22:24:04 +0000
-Message-ID: <33840.patch.eb21bf3d99e9@nixpkgs.nixlore.dev>
-In-Reply-To: <33840@nixpkgs.nixlore.dev>
-References: <33840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 8.11.0.4 -> 8.13.0.2
+Date: Sat, 13 Jan 2018 22:25:12 +0000
+Message-ID: <33841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33840/commits/eb21bf3d99e99301962455ca3c4f88a27ecbff18
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33841
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/cytoscape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/misc/cytoscape/default.nix b/pkgs/applications/science/misc/cytoscape/default.nix
-index d5ffe9cd9ba8..0194ee0b83c0 100644
---- a/pkgs/applications/science/misc/cytoscape/default.nix
-+++ b/pkgs/applications/science/misc/cytoscape/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "cytoscape-${version}";
--  version = "3.5.1";
-+  version = "3.6.0";
- 
-   src = fetchurl {
-     url = "http://chianti.ucsd.edu/${name}/${name}.tar.gz";
--    sha256 = "1dvv0f7sc7q7lwmpd7xkcx86dd8lxh2il3wiwkij44gh7ni1qkfm";
-+    sha256 = "13q8caksbzi6j7xy8v5f0pi6766yfawys6jcm50ng78mnhrv2v97";
-   };
- 
-   buildInputs = [jre makeWrapper];
+New skypeforlinux release
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33841
+base-commit: 5c73ee1a9375d225a66a4fd469fc82e59a2d7414
