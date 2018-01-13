@@ -1,27 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mblaze: 0.2 -> 0.3
-Date: Sat, 13 Jan 2018 04:58:43 +0000
-Message-ID: <33802.r88649164@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2018 04:58:57 +0000
+Message-ID: <33802.r88649169@nixpkgs.nixlore.dev>
 In-Reply-To: <33802@nixpkgs.nixlore.dev>
 References: <33802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33802#pullrequestreview-88649164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33802#pullrequestreview-88649169
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
+
 ```
-1 warning generated.
-clang -Wall -Wno-switch -Wextra -g -O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2   -c -o slurp.o slurp.c
-clang -Wall -Wno-switch -Wextra -g -O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2   -c -o rfc2047.o rfc2047.c
-rfc2047.c:2:10: fatal error: 'iconv.h' file not found
-#include <iconv.h>
-         ^~~~~~~~~
-1 error generated.
-make: *** [<builtin>: rfc2047.o] Error 1
-builder for '/nix/store/hgcsxbxn2z55jpm85w9yd24s7plgk8l3-mblaze-0.3.drv' failed with exit code 2
-error: build of '/nix/store/hgcsxbxn2z55jpm85w9yd24s7plgk8l3-mblaze-0.3.drv' failed
+stripping (with command strip and flags -S) in /nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3/bin 
+patching script interpreter paths in /nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3
+/nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3/bin/mcolor: interpreter directive changed from "/usr/bin/awk -f" to "/nix/store/p8z0qyjhc61r0r60l9ahf6nrk2bpj7v6-gawk-4.2.0/bin/awk -f"
+/nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3/bin/mmkdir: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
+/nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3/bin/museragent: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
+/nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3/bin/mquote: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
+/nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3/bin/mless: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
+/nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3/bin/mcom: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-mblaze-0.3.drv-0 in /nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3...
+/nix/store/chsiipgb5693kmpdg68y7vc7mrc9adlh-mblaze-0.3
 ```
