@@ -1,15 +1,23 @@
-From: "rihardsk" <rihardsk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: setupCompilerEnvironmentPhase doesn't recognize internal libraries
-Date: Sat, 13 Jan 2018 12:39:07 +0000
-Message-ID: <33149.c357432273@nixpkgs.nixlore.dev>
-In-Reply-To: <33149@nixpkgs.nixlore.dev>
-References: <33149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchShebangs: preserve times, resolves #33084
+Date: Sat, 13 Jan 2018 18:48:47 +0000
+Message-ID: <33281.rc161378980@nixpkgs.nixlore.dev>
+In-Reply-To: <33281.rc159278719@nixpkgs.nixlore.dev>
+References: <33281@nixpkgs.nixlore.dev> <33281.rc159278719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33149#issuecomment-357432273
-X-GitHub-Login: rihardsk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33281#discussion_r161378980
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#33333 doesn't solve the original issue on Arch Linux. I still get the same error output as in the original post, when I run `nix-build -A haskellPackages.haddock-api` on `master` at c11b87b5733. @peti I think this should be reopened.
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -54,7 +54,11 @@ patchShebangs() {
+>                  echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
+>                  # escape the escape chars so that sed doesn't interpret them
+>                  escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
+> +                # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33084
+> +                cp -p "$f" "$f.tmp"
+
+right.
