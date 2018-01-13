@@ -1,15 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DisplayLink segfaults
-Date: Fri, 12 Jan 2018 20:18:56 +0000
-Message-ID: <32623.c357343486@nixpkgs.nixlore.dev>
-In-Reply-To: <32623@nixpkgs.nixlore.dev>
-References: <32623@nixpkgs.nixlore.dev>
+Subject: Re: please update nikola
+Date: Sat, 13 Jan 2018 06:18:10 +0000
+Message-ID: <32797.closed.1515824290@nixpkgs.nixlore.dev>
+In-Reply-To: <32797@nixpkgs.nixlore.dev>
+References: <32797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32623#issuecomment-357343486
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32797
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I haven't used this module since abbradar first got it working, because the performance was awful.
+Closed.
