@@ -1,28 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] youtube-dl: disable phantomjs support on darwin by default
-Date: Sat, 13 Jan 2018 14:25:30 +0000
-Message-ID: <33767.r88658571@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2018 14:25:36 +0000
+Message-ID: <33767.r88658577@nixpkgs.nixlore.dev>
 In-Reply-To: <33767@nixpkgs.nixlore.dev>
 References: <33767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33767#pullrequestreview-88658571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33767#pullrequestreview-88658577
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Success for system: x86_64-linux
 
 ```
-copying path '/nix/store/4la692abkpshf0q6y917mzbsljmpizwn-qtsensors-5.9.3-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/298wk4ja3m5vvp04ybnb7dxr66h6p1j0-qtmultimedia-5.9.3-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/1x2y4lzl1wrlccs2kn26wywqsg43nk93-qtlocation-5.9.3-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/z16j01mczdxid67aw16knkvw11jl1w8m-qtmultimedia-5.9.3-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/crmx2pjbp8p1a553gwfcn7v4nqkcn942-qtlocation-5.9.3-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/7w6n9xcm3rc0yx54dzig40ij8l1fbq7i-qtwebkit-5.9.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/2rcxxgd9v22liz8d83fmvya3y81nksv2-qtwebkit-5.9.1-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/kmijwf2swz4mncr43vkj177y1a1xf9lq-phantomjs-2.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/ksxvsdnb7h7wf3zfz30k51r0l614l5fv-youtube-dl-2017.12.31' from 'https://cache.nixos.org'...
-/nix/store/ksxvsdnb7h7wf3zfz30k51r0l614l5fv-youtube-dl-2017.12.31
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  385k  100  385k    0     0   385k      0  0:00:01 --:--:--  0:00:01 3039k
+
+fetching path ‘/nix/store/ldscaphsgw4vnx5lbs6dz9dg6gkv233x-youtube-dl-2017.12.31’...
+
+*** Downloading ‘https://nix-cache.s3.amazonaws.com/nar/18ygclb4h0d4jpykp13qarfqryral1pjzjdkgx62jw40kak8n3vi.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/ldscaphsgw4vnx5lbs6dz9dg6gkv233x-youtube-dl-2017.12.31’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 81 1696k   81 1375k    0     0  1375k      0  0:00:01 --:--:--  0:00:01 6368k
+100 1696k  100 1696k    0     0  1696k      0  0:00:01 --:--:--  0:00:01 6785k
+
+/nix/store/ldscaphsgw4vnx5lbs6dz9dg6gkv233x-youtube-dl-2017.12.31
 ```
