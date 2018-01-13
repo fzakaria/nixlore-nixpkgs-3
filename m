@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: palemoon: .desktop not executable, doesn't include icon in file.
-Date: Sat, 13 Jan 2018 11:28:01 +0000
-Message-ID: <33770.c357427871@nixpkgs.nixlore.dev>
-In-Reply-To: <33770@nixpkgs.nixlore.dev>
-References: <33770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Change package builds to use Qt 5.9
+Date: Sat, 13 Jan 2018 11:46:08 +0000
+Message-ID: <33803.merged.1515843968@nixpkgs.nixlore.dev>
+In-Reply-To: <33803@nixpkgs.nixlore.dev>
+References: <33803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33770#issuecomment-357427871
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33803
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I figured it out.
+Merged into master as 0323fc27003ab6b83ac78f732dfc39899411c11d.
