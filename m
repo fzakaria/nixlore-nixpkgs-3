@@ -1,53 +1,31 @@
-From: "bradparker" <bradparker@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haddock API (as dep of GHCJS) fails to build on unstable channel
-Date: Sat, 13 Jan 2018 02:47:39 +0000
-Message-ID: <33815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btfs: 2.17 -> 2.18
+Date: Sat, 13 Jan 2018 02:55:24 +0000
+Message-ID: <33816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33815
-X-GitHub-Login: bradparker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33816
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Version bump
 
-Haddock API, (as dep of GHCJS) fails to build on unstable channel with linker error. Can't find `tinfo`.
-
-Succeeds on the `nixos-17.09` channel.
-
-Relevant log lines:
-
-```
-Preprocessing test suite 'spec' for haddock-api-2.18.1..
-Building test suite 'spec' for haddock-api-2.18.1..
-Linking dist/build/spec/spec ...
-/nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/ld.gold: error: cannot find -ltinfo
-collect2: error: ld returned 1 exit status
-`gcc' failed in phase `Linker'. (Exit code: 1)
-builder for ‘/nix/store/ki40120vd11bxbz192ya5340yymiqff3-haddock-api-2.18.1.drv’ failed with exit code 1
-```
-
-### Steps to reproduce
-
-```
-$ nix-channel --add nixpkgs https://nixos.org/channels/nixos-unstable
-$ nix-channel --update
-$ nix-shell -p "haskell.packages.ghcjs.ghc"
-```
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.0-1-amd64, PureOS GNU/Linux, noversion`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
-# This channel is the now working version, was "unstable" previously
- - channels(brad): `"nixpkgs-17.09.2683.360089b3521"`
- - nixpkgs: `/home/brad/.nix-defexpr/channels/nixpkgs`
-```
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33815
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33816
+base-commit: 6887a0fc9a802331a2d77b499f9692548899c84c
