@@ -1,96 +1,115 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] physfs: 2.0.3 -> 3.0.1
-Date: Sat, 13 Jan 2018 06:10:57 +0000
-Message-ID: <33824.patch.7177c9e336af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lincity_ng: cleanups and compile against older physfs
+Date: Sat, 13 Jan 2018 06:10:58 +0000
+Message-ID: <33824.patch.883957c0e6a1@nixpkgs.nixlore.dev>
 In-Reply-To: <33824@nixpkgs.nixlore.dev>
 References: <33824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33824/commits/7177c9e336af715f08c0b1fa0571ba702120f4a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33824/commits/883957c0e6a1241108ed5c1eea5461ba1d18a27e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/physfs/default.nix | 50 +++++++++++++------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 37 insertions(+), 17 deletions(-)
+ pkgs/games/lincity/ng.nix       | 54 +++++++++++++++++++++------------
+ pkgs/top-level/all-packages.nix |  5 ++-
+ 2 files changed, 38 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/libraries/physfs/default.nix b/pkgs/development/libraries/physfs/default.nix
-index 43bcef0f2d3c..e29af17f35df 100644
---- a/pkgs/development/libraries/physfs/default.nix
-+++ b/pkgs/development/libraries/physfs/default.nix
-@@ -1,23 +1,41 @@
--{stdenv, fetchurl, cmake}:
-+{ stdenv, fetchurl, cmake, doxygen
-+, zlib }:
- 
--stdenv.mkDerivation rec {
--  name = "physfs-2.0.3";
-+let
-+  generic = version: sha256:
-+  stdenv.mkDerivation rec {
-+    name = "physfs-${version}";
- 
--  src = fetchurl {
--    url = "${meta.homepage}/downloads/${name}.tar.bz2";
--    sha256 = "0sbbyqzqhyf0g68fcvvv20n3928j0x6ik1njmhn1yigvq2bj11na";
--  };
-+    src = fetchurl {
-+      url = "${meta.homepage}/downloads/${name}.tar.bz2";
-+      inherit sha256;
-+    };
+diff --git a/pkgs/games/lincity/ng.nix b/pkgs/games/lincity/ng.nix
+index 28fd6fe6e501..8004aa9931de 100644
+--- a/pkgs/games/lincity/ng.nix
++++ b/pkgs/games/lincity/ng.nix
+@@ -1,41 +1,55 @@
+-{stdenv, fetchgit
+-, zlib, jam, pkgconfig, gettext, libxml2, libxslt, xproto, libX11, mesa, SDL
+-, SDL_mixer, SDL_image, SDL_ttf, SDL_gfx, physfs, autoconf, automake, libtool
++{ stdenv, fetchFromGitHub, autoreconfHook, jam, pkgconfig
++, zlib, libxml2, libxslt, xproto, libX11, mesa, SDL
++, SDL_mixer, SDL_image, SDL_ttf, SDL_gfx, physfs
+ }:
 +
-+    nativeBuildInputs = [ cmake doxygen ];
+ stdenv.mkDerivation rec {
+   name = "lincity-ng-${version}";
+   version = "2.9beta.20170715";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/lincity-ng/lincity-ng";
+-    rev = "0c19714b811225238f310633e59f428934185e6b";
++  src = fetchFromGitHub {
++    owner  = "lincity-ng";
++    repo   = "lincity-ng";
++    rev    = "0c19714b811225238f310633e59f428934185e6b";
+     sha256 = "1gaj9fq97zmb0jsdw4rzrw34pimkmkwbfqps0glpqij4w3srz5f3";
+   };
+ 
+   hardeningDisable = [ "format" ];
+ 
+   nativeBuildInputs = [
+-    jam autoconf automake libtool pkgconfig
++    autoreconfHook jam pkgconfig
+   ];
+ 
+   buildInputs = [
+-    zlib gettext libxml2 libxslt xproto libX11 mesa SDL SDL_mixer SDL_image
++    zlib libxml2 libxslt xproto libX11 mesa SDL SDL_mixer SDL_image
+     SDL_ttf SDL_gfx physfs
+   ];
+ 
+-   preConfigure = ''
+-     ./autogen.sh
+-   '';
++  autoreconfPhase = ''
++    ./autogen.sh
++  '';
 +
-+    buildInputs = [ zlib ];
++  buildPhase = ''
++    runHook preBuild
++
++    AR='ar r' jam -j $NIX_BUILD_CORES
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    touch CREDITS
++    AR='ar r' jam install
  
--  nativeBuildInputs = [ cmake ];
-+    enableParallelBuilding = true;
- 
--  patchPhase = ''
--    sed s,-Werror,, -i CMakeLists.txt
--  '';
-+    patchPhase = ''
-+      sed s,-Werror,, -i CMakeLists.txt
-+    '';
+-   installPhase = ''
+-     touch CREDITS
+-     AR='ar r' jam install
+-   '';
++    runHook postInstall
++  '';
  
 -  meta = {
--    homepage = http://icculus.org/physfs/;
--    description = "Library to provide abstract access to various archives";
--    license = stdenv.lib.licenses.free;
+-    description = ''City building game'';
+-    license = stdenv.lib.licenses.gpl2;
 -    platforms = stdenv.lib.platforms.linux;
-+    doInstallCheck = true;
-+
-+    installCheckPhase = ''
-+      ./test_physfs --version
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      homepage = http://icculus.org/physfs/;
-+      description = "Library to provide abstract access to various archives";
-+      license = licenses.free;
-+      platforms = platforms.linux;
-+    };
+-    maintainers = [stdenv.lib.maintainers.raskin];
++  meta = with stdenv.lib; {
++    description = "City building game";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.linux;
    };
-+
-+in {
-+  physfs_2 = generic "2.0.3" "0sbbyqzqhyf0g68fcvvv20n3928j0x6ik1njmhn1yigvq2bj11na";
-+  physfs   = generic "3.0.1" "1wgj2zqpnfbnyyi1i7bq5pshcc9n5cvwlpzp8im67nb8662ryyxp";
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0d310984ffe..62af469d59b4 100644
+index 62af469d59b4..509e2d4bf81b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10443,7 +10443,9 @@ with pkgs;
+@@ -18231,7 +18231,10 @@ with pkgs;
  
-   phonon-backend-vlc = callPackage ../development/libraries/phonon/backends/vlc.nix {};
+   lincity = callPackage ../games/lincity {};
  
--  physfs = callPackage ../development/libraries/physfs { };
-+  inherit (callPackage ../development/libraries/physfs { })
-+    physfs_2
-+    physfs;
+-  lincity_ng = callPackage ../games/lincity/ng.nix {};
++  lincity_ng = callPackage ../games/lincity/ng.nix {
++    # https://github.com/lincity-ng/lincity-ng/issues/25
++    physfs = physfs_2;
++  };
  
-   pipelight = callPackage ../tools/misc/pipelight {
-     stdenv = stdenv_32bit;
+   liquidwar = callPackage ../games/liquidwar {
+     guile = guile_1_8;
