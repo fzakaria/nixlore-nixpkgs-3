@@ -1,31 +1,34 @@
-From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resilio-sync: fixed typo knownHosts -> entry.knownHosts
-Date: Sat, 13 Jan 2018 22:48:39 +0000
-Message-ID: <33842.patch.22341c42e7c1@nixpkgs.nixlore.dev>
-In-Reply-To: <33842@nixpkgs.nixlore.dev>
-References: <33842@nixpkgs.nixlore.dev>
+Subject: myEnvFun incorrectly munges setup.sh
+Date: Sat, 13 Jan 2018 22:59:20 +0000
+Message-ID: <33843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33842/commits/22341c42e7c1c5ee94b600767a01015703d049ba
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33843
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/resilio.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+At https://github.com/nixos/nixpkgs-channels/blob/nixpkgs-unstable/pkgs/misc/my-env/default.nix#L82 we see the following `sed` statement:
 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index 6d2b7bdbca1b..d1c4101f80bd 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -17,7 +17,7 @@ let
- 
-     search_lan = entry.searchLAN;
-     use_sync_trash = entry.useSyncTrash;
--    known_hosts = knownHosts;
-+    known_hosts = entry.knownHosts;
-   }) cfg.sharedFolders;
- 
-   configFile = pkgs.writeText "config.json" (builtins.toJSON ({
+```
+    sed -e 's@set -e@@' \
+        -e 's@assertEnvExists\s\+NIX_STORE@:@' \
+        -e 's@trap.*@@' \
+        -e '1i initialPath="${toString initialPath}"' \
+        "$setupNew" > "$s"
+```
+
+However, the `setup.sh` source file doesn't begin with `set -e`, but `set -eu`, resulting in a final output that looks like this:
+
+```
+initialPath="... lots of stuff ..."
+u
+set -o pipefail
+```
+
+I only noticed this when I created a local shell script named `u`, which was then getting invoked with every environment load.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33843
