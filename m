@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imagemagick: updates for 6, 7
-Date: Sat, 13 Jan 2018 17:39:17 +0000
-Message-ID: <33831.c357452555@nixpkgs.nixlore.dev>
-In-Reply-To: <33831@nixpkgs.nixlore.dev>
-References: <33831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avidemux: support alsa
+Date: Sat, 13 Jan 2018 17:42:24 +0000
+Message-ID: <33753.merged.1515865344@nixpkgs.nixlore.dev>
+In-Reply-To: <33753@nixpkgs.nixlore.dev>
+References: <33753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33831#issuecomment-357452555
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33753
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build imagemagick7 imagemagick
+Merged into master as 4acd2f1a90a75967141255de2107eff3cfb3963c.
