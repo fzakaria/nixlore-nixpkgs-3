@@ -1,15 +1,17 @@
-From: "michaelmesser" <michaelmesser@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libidn2 does not build on Darwin
-Date: Mon, 08 Jan 2018 20:37:10 +0000
-Message-ID: <22595.c356088643@nixpkgs.nixlore.dev>
-In-Reply-To: <22595@nixpkgs.nixlore.dev>
-References: <22595@nixpkgs.nixlore.dev>
+Subject: Re: Python: get rid of `--prefix PYTHONPATH`
+Date: Sat, 13 Jan 2018 00:09:02 +0000
+Message-ID: <22688.c357389053@nixpkgs.nixlore.dev>
+In-Reply-To: <22688@nixpkgs.nixlore.dev>
+References: <22688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22595#issuecomment-356088643
-X-GitHub-Login: michaelmesser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22688#issuecomment-357389053
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this error. How do I fix it?
+I added `--prefix PYTHONPATH` to mpv a while back to load vapoursynth.
+I don't think `python.withPackages` can be used here because it's not a python package.
+What's the difference between `--set` and `--prefix`?
