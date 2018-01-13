@@ -1,42 +1,33 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] perf: inherit makeFlags from kernel
-Date: Sat, 13 Jan 2018 01:30:40 +0000
-Message-ID: <33813.patch.92083c3f4046@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] kernel: revert seemingly incorrect change to extraMeta merging
+Date: Sat, 13 Jan 2018 01:30:41 +0000
+Message-ID: <33813.patch.80f6b8e2ba35@nixpkgs.nixlore.dev>
 In-Reply-To: <33813@nixpkgs.nixlore.dev>
 References: <33813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813/commits/92083c3f404620b1e0260946f3330848fdbc1e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813/commits/80f6b8e2ba354f85b48622acf56dde86db0c4e29
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/perf.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
-index fd21464a2198..5f79e1b2cac6 100644
---- a/pkgs/os-specific/linux/kernel/perf.nix
-+++ b/pkgs/os-specific/linux/kernel/perf.nix
-@@ -11,7 +11,7 @@ assert versionAtLeast kernel.version "3.12";
- stdenv.mkDerivation {
-   name = "perf-linux-${kernel.version}";
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 1defd4099a61..6c598e50a0aa 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -225,8 +225,8 @@ let
+           maintainers.thoughtpolice
+         ];
+         platforms = platforms.linux;
+-      };
+-    } // extraMeta;
++      } // extraMeta;
++    };
+ in
  
--  inherit (kernel) src;
-+  inherit (kernel) src makeFlags;
- 
-   preConfigure = ''
-     cd tools/perf
-@@ -40,10 +40,6 @@ stdenv.mkDerivation {
-       "-Wno-error=unused-const-variable" "-Wno-error=misleading-indentation"
-     ];
- 
--  makeFlags = if stdenv.hostPlatform == stdenv.buildPlatform
--    then null
--    else "CROSS_COMPILE=${stdenv.cc.prefix}";
--
-   installFlags = "install install-man ASCIIDOC8=1";
- 
-   preFixup = ''
+ assert stdenv.lib.versionAtLeast version "4.14" -> libelf != null;
