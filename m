@@ -1,38 +1,34 @@
-From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gephi: 0.9.1 -> 0.9.2
-Date: Sat, 13 Jan 2018 22:20:53 +0000
-Message-ID: <33839.patch.111d4dbc06c6@nixpkgs.nixlore.dev>
-In-Reply-To: <33839@nixpkgs.nixlore.dev>
-References: <33839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cytoscape: 3.5.1 -> 3.6.0
+Date: Sat, 13 Jan 2018 22:24:03 +0000
+Message-ID: <33840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33839/commits/111d4dbc06c6f29e9ce01bcc5e2e2c001679fb9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33840
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/gephi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/misc/gephi/default.nix b/pkgs/applications/science/misc/gephi/default.nix
-index 6736ce758973..82b95132d880 100644
---- a/pkgs/applications/science/misc/gephi/default.nix
-+++ b/pkgs/applications/science/misc/gephi/default.nix
-@@ -2,13 +2,13 @@
- 
- with stdenv.lib;
- 
--let version = "0.9.1"; in
-+let version = "0.9.2"; in
- stdenv.mkDerivation {
-   name = "gephi-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/gephi/gephi/releases/download/v${version}/gephi-${version}-linux.tar.gz";
--    sha256 = "f1d54157302df05a53b94e1518880c949c43ba4ab21e52d57f3edcbdaa06c7ee";
-+    sha256 = "1wr3rka8j2y10nnwbg27iaxkbrp4d7d07ccs9n94yqv6wqawj5z8";
-   };
- 
-   meta = {
+Update cytoscape to the last version
+http://www.cytoscape.org/release_notes_3_6_0.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33840
+base-commit: 5c73ee1a9375d225a66a4fd469fc82e59a2d7414
