@@ -1,25 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tifffile: init at v0.13.0
+Subject: Re: [PATCH 0/3] flootty: init at 3.2.1
 Date: Sat, 13 Jan 2018 17:47:14 +0000
-Message-ID: <33750.rc161377636@nixpkgs.nixlore.dev>
-In-Reply-To: <33750.rc161010885@nixpkgs.nixlore.dev>
-References: <33750@nixpkgs.nixlore.dev> <33750.rc161010885@nixpkgs.nixlore.dev>
+Message-ID: <33793.r88662985@nixpkgs.nixlore.dev>
+In-Reply-To: <33793@nixpkgs.nixlore.dev>
+References: <33793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33750#discussion_r161377636
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33793#pullrequestreview-88662985
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
-> @@ -0,0 +1,25 @@
-> +{lib, stdenv, fetchFromGitHub, python, buildPythonPackage, isPyPy, isPy27, numpy, nose,
-> + enum34, pythonOlder, futures}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "tifffile";
-> +  rev = "v0.13.0";
-> +  name = "${pname}-${rev}";
+Success for system: aarch64-linux
 
-...no name attribute needed
+```
+writing entry points to Flootty.egg-info/entry_points.txt
+reading manifest file 'Flootty.egg-info/SOURCES.txt'
+writing manifest file 'Flootty.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/kbzwq9k63hcqcbnz8pdh5csfl4qqsl43-Flootty-3.2.1
+```
