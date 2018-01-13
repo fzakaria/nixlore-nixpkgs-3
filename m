@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2psf 1.170 -> 1.175
-Date: Sat, 13 Jan 2018 04:44:44 +0000
-Message-ID: <33819.r88648899@nixpkgs.nixlore.dev>
-In-Reply-To: <33819@nixpkgs.nixlore.dev>
-References: <33819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btfs: 2.17 -> 2.18
+Date: Sat, 13 Jan 2018 04:44:49 +0000
+Message-ID: <33816.r88648901@nixpkgs.nixlore.dev>
+In-Reply-To: <33816@nixpkgs.nixlore.dev>
+References: <33816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33819#pullrequestreview-88648899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33816#pullrequestreview-88648901
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Failure for system: x86_64-darwin
 
 ```
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pnckcb7dmjmhngnysrv4z1cv3pl4mv90-bdf2psf-1.175
-strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pnckcb7dmjmhngnysrv4z1cv3pl4mv90-bdf2psf-1.175/bin
-patching script interpreter paths in /nix/store/pnckcb7dmjmhngnysrv4z1cv3pl4mv90-bdf2psf-1.175
-checking for references to /build in /nix/store/pnckcb7dmjmhngnysrv4z1cv3pl4mv90-bdf2psf-1.175...
-/nix/store/pnckcb7dmjmhngnysrv4z1cv3pl4mv90-bdf2psf-1.175
+Package ‘btfs-2.18’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/btfs/default.nix:27 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
