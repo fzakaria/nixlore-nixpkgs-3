@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehm-gc, libatomic_ops: 7.6.0 -> 7.6.2
-Date: Sat, 13 Jan 2018 15:39:22 +0000
-Message-ID: <33810.c357444246@nixpkgs.nixlore.dev>
-In-Reply-To: <33810@nixpkgs.nixlore.dev>
-References: <33810@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerabilty Roundup 32
+Date: Sat, 13 Jan 2018 15:40:28 +0000
+Message-ID: <33826.c357444319@nixpkgs.nixlore.dev>
+In-Reply-To: <33826@nixpkgs.nixlore.dev>
+References: <33826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33810#issuecomment-357444246
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33826#issuecomment-357444319
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7.6.2 also fixes out-of-the-box support with musl :grin:
+@adisbladis sorry for the noise with the old stuff - I'm currently working to fix the broken whitelisting code so we can keep track of this kind of information.
