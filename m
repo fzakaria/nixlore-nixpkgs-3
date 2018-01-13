@@ -1,25 +1,34 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernel: fix cross compilation
-Date: Sat, 13 Jan 2018 01:39:19 +0000
-Message-ID: <33813.rc161359217@nixpkgs.nixlore.dev>
-In-Reply-To: <33813.patch.7bb3a044be38@nixpkgs.nixlore.dev>
-References: <33813@nixpkgs.nixlore.dev> <33813.patch.7bb3a044be38@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update Vapoursynth machinery
+Date: Sat, 13 Jan 2018 02:45:10 +0000
+Message-ID: <33814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813#discussion_r161359217
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33814
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
-> @@ -23,8 +23,8 @@ stdenv.mkDerivation {
->    # perf refers both to newt and slang
->    # binutils is required for libbfd.
->    nativeBuildInputs = [ asciidoc xmlto docbook_xsl docbook_xml_dtd_45 libxslt
-> -      flex bison libiberty libaudit makeWrapper pkgconfig ];
-> -  buildInputs = [ elfutils python perl newt slang libunwind binutils zlib ] ++
-> +      flex bison libiberty libaudit makeWrapper pkgconfig python perl ];
-> +  buildInputs = [ elfutils newt slang libunwind binutils zlib ] ++
+###### Motivation for this change
+Besides the version bump this fixes an issue that appeared recently (I couldn't find exactly what caused it): for some reason now `toPythonPath` returns the path for the wrong python version (2.7 instead of 3.6).
 
-I'm not sure if these dependencies are all correct.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33814
+base-commit: 6887a0fc9a802331a2d77b499f9692548899c84c
