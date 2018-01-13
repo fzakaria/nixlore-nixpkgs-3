@@ -1,35 +1,37 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldc: Disable cdvecfill test to fix build on older processors
-Date: Sat, 13 Jan 2018 12:31:11 +0000
-Message-ID: <33830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldc: Disable cdvecfill test to fix build on older processors
+Date: Sat, 13 Jan 2018 12:31:12 +0000
+Message-ID: <33830.patch.5f0c823a6185@nixpkgs.nixlore.dev>
+In-Reply-To: <33830@nixpkgs.nixlore.dev>
+References: <33830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33830/commits/5f0c823a61850b42a74372336fefa2afe2649b4f
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Continuation of https://github.com/NixOS/nixpkgs/pull/33723 to fix build of ldc on hydra/Linux and other machines with older processors.
-
-cc @joachifm
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/pull/33830
 ---
+ pkgs/development/compilers/ldc/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33830
-base-commit: 1e2b7d314698c4f7f4542bd173050dad6b355668
+diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
+index 5fc8c7837a4a..bdb74680b134 100644
+--- a/pkgs/development/compilers/ldc/default.nix
++++ b/pkgs/development/compilers/ldc/default.nix
+@@ -110,6 +110,13 @@ let
+         substituteInPlace dmd2/root/port.c --replace __inline_isnanl __inline_isnan
+     ''
+ 
++    + stdenv.lib.optionalString (!bootstrapVersion) ''
++        # TODO Can be removed with the next ldc version > 1.7.0
++        # https://github.com/ldc-developers/ldc/issues/2493
++        substituteInPlace tests/d2/dmd-testsuite/Makefile \
++            --replace "# disable tests based on arch" "DISABLED_TESTS += test_cdvecfill"
++    ''
++
+     + stdenv.lib.optionalString (bootstrapVersion) ''
+         substituteInPlace runtime/${datetimePath} \
+             --replace "import std.traits;" "import std.traits;import std.path;"
