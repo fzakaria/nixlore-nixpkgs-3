@@ -1,35 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cutegram: Build with qt59
-Date: Sat, 13 Jan 2018 04:35:49 +0000
-Message-ID: <33823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cutegram: Build with qt59
+Date: Sat, 13 Jan 2018 04:35:50 +0000
+Message-ID: <33823.patch.6bb9ce81e2fc@nixpkgs.nixlore.dev>
+In-Reply-To: <33823@nixpkgs.nixlore.dev>
+References: <33823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33823/commits/6bb9ce81e2fc28d8871c5a170581e83168c4c002
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/issues/33798
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-Builds and starts fine
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-cc @Profpatsch @AndersonTorres
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33823
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 71668f56bc46..878f181746d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14448,7 +14448,7 @@ with pkgs;
+   cutecom = libsForQt5.callPackage ../tools/misc/cutecom { };
+ 
+   cutegram =
+-    let callpkg = libsForQt56.callPackage;
++    let callpkg = libsForQt5.callPackage;
+     in callpkg ../applications/networking/instant-messengers/telegram/cutegram rec {
+       libqtelegram-aseman-edition = callpkg ../applications/networking/instant-messengers/telegram/libqtelegram-aseman-edition { };
+       telegram-qml = callpkg ../applications/networking/instant-messengers/telegram/telegram-qml {
