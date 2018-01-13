@@ -1,31 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rewritefs: remove needless quotation
-Date: Sat, 13 Jan 2018 03:15:06 +0000
-Message-ID: <33818.patch.b863f23df136@nixpkgs.nixlore.dev>
-In-Reply-To: <33818@nixpkgs.nixlore.dev>
-References: <33818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bdf2psf 1.170 -> 1.175
+Date: Sat, 13 Jan 2018 03:27:19 +0000
+Message-ID: <33819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33818/commits/b863f23df13619cb6af02453ac0dc32f775c1a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33819
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rewritefs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Version bump
 
-diff --git a/pkgs/os-specific/linux/rewritefs/default.nix b/pkgs/os-specific/linux/rewritefs/default.nix
-index 5b16799a89c7..8c7b75a881f4 100644
---- a/pkgs/os-specific/linux/rewritefs/default.nix
-+++ b/pkgs/os-specific/linux/rewritefs/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = ''A FUSE filesystem intended to be used
-       like Apache mod_rewrite'';
--    homepage    = "https://github.com/sloonz/rewritefs";
-+    homepage    = https://github.com/sloonz/rewritefs;
-     license     = licenses.gpl2;
-     maintainers = with maintainers; [ rnhmjoj ];
-     platforms   = platforms.linux;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using (gohufont)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33819
+base-commit: 6887a0fc9a802331a2d77b499f9692548899c84c
