@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deja-dup:add dconf dependency
-Date: Sat, 13 Jan 2018 11:15:44 +0000
-Message-ID: <30271.c357427004@nixpkgs.nixlore.dev>
-In-Reply-To: <30271@nixpkgs.nixlore.dev>
-References: <30271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Firefox: do not crash on print dialog.
+Date: Sat, 13 Jan 2018 12:15:10 +0000
+Message-ID: <30242.c357430576@nixpkgs.nixlore.dev>
+In-Reply-To: <30242@nixpkgs.nixlore.dev>
+References: <30242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30271#issuecomment-357427004
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30242#issuecomment-357430576
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still not convinced this is the correct solution.
+@joachifm I updated to only include the space change in optionals. This PR now boils down to a minor nitpick because no one ever had an issue with this, so I guess no one ever disables ffmpegSpport.
