@@ -1,15 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-lint: fix
-Date: Fri, 12 Jan 2018 23:42:05 +0000
-Message-ID: <33809.c357384779@nixpkgs.nixlore.dev>
-In-Reply-To: <33809@nixpkgs.nixlore.dev>
-References: <33809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-small: Don't attempt to access "dbus.libs", etc., don't exist
+Date: Sat, 13 Jan 2018 00:10:47 +0000
+Message-ID: <33811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33809#issuecomment-357384779
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33811
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `-a` means to query available packages (with a regex), it's not supposed to mean `-A` which would mean to query an attribute.
+dbus_libs and others do, but they're deprecated.
+
+Just build 'dbus', these are now its various outputs.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33811
+base-commit: 6887a0fc9a802331a2d77b499f9692548899c84c
