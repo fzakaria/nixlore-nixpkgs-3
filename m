@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: libagent: 0.9.2 -> 0.9.5
-Date: Sun, 14 Jan 2018 00:01:31 +0000
-Message-ID: <33844.patch.f89377d9e9f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: libtmux: 0.7.4 -> 0.7.7
+Date: Sun, 14 Jan 2018 00:01:32 +0000
+Message-ID: <33844.patch.136fc23c6278@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/f89377d9e9f9a814c0ddc901274201d0db26de30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/136fc23c6278388b4ee11131a1c046ca1c727f89
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libagent/default.nix | 4 ++--
+ pkgs/development/python-modules/libtmux/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
-index e26a0ed6e44c..482d20676bab 100644
---- a/pkgs/development/python-modules/libagent/default.nix
-+++ b/pkgs/development/python-modules/libagent/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
+index 2f041f0da4a2..57f8d2c8114e 100644
+--- a/pkgs/development/python-modules/libtmux/default.nix
++++ b/pkgs/development/python-modules/libtmux/default.nix
+@@ -3,11 +3,11 @@
  buildPythonPackage rec {
    name = "${pname}-${version}";
-   pname = "libagent";
--  version = "0.9.2";
-+  version = "0.9.5";
+   pname = "libtmux";
+-  version = "0.7.4";
++  version = "0.7.7";
  
-   src = fetchPypi{
+   src = fetchPypi {
      inherit pname version;
--    sha256 = "d6c6dccc0a7693fc966f5962604a69a800e044ac5add3dd030c34cfd4d64311f";
-+    sha256 = "982b81c19dc9ee1158dc32fedbe1c36aff2b6872fa0dd42173b639b965ccfb2e";
+-    sha256 = "c7407aa4103d40f50f99432bf4dffe0b4591f976956b2dd7ee7bbf53ad138bd9";
++    sha256 = "5670c8da8d0192d932ac1e34f010e0eeb098cdb2af6daad0307b5418e7a37733";
    };
  
-   buildInputs = [
+   buildInputs = [ pytest_29 ];
