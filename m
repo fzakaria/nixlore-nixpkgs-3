@@ -1,15 +1,15 @@
-From: "bryaan" <bryaan@users.noreply.github.com>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3-3.6.4 could not download from any binary cache
-Date: Sun, 14 Jan 2018 09:57:09 +0000
-Message-ID: <33852.c357500257@nixpkgs.nixlore.dev>
-In-Reply-To: <33852@nixpkgs.nixlore.dev>
-References: <33852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digitalbitbox: init at 2.2.2
+Date: Sun, 14 Jan 2018 10:19:16 +0000
+Message-ID: <33787.c357501649@nixpkgs.nixlore.dev>
+In-Reply-To: <33787@nixpkgs.nixlore.dev>
+References: <33787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-357500257
-X-GitHub-Login: bryaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33787#issuecomment-357501649
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Doesn't seem to be working with nixos-install nor does `--option fallback true`
+I recently learned about `nixpkgs-lint`, so ~~I'm pushing~~ I force-pushed a few changes (squashed from a [WIP branch](https://github.com/vidbina/nixpkgs/tree/wip/digitalbitbox-nixpkgs-lint)) to make this package nixpkgs-lint-compliant :wink:.
