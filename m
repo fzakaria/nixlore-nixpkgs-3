@@ -1,38 +1,35 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python: discord.py: 0.16.11 -> 0.16.12
+Subject: [PATCH 0/1] libxml2: 2.9.5 -> 2.9.7 (fixes CVE-2017-15412)
 Date: Sun, 14 Jan 2018 00:01:16 +0000
-Message-ID: <33844.patch.e8b455946b03@nixpkgs.nixlore.dev>
-In-Reply-To: <33844@nixpkgs.nixlore.dev>
-References: <33844@nixpkgs.nixlore.dev>
+Message-ID: <33845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/e8b455946b03058862a6e5f70c7bafa7fa5633a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33845
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/discordpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For details see [1].
 
-diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
-index c9ae73b1661d..e11ee54f1a6f 100644
---- a/pkgs/development/python-modules/discordpy/default.nix
-+++ b/pkgs/development/python-modules/discordpy/default.nix
-@@ -11,13 +11,13 @@
- 
- let
-   pname = "discord.py";
--  version = "0.16.11";
-+  version = "0.16.12";
- in buildPythonPackage rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${name}.tar.gz";
--    sha256 = "eb3c6faa7d4570cce05533d0742bbcb768629e2b3ba9e1cc79c05833db91ac4d";
-+    sha256 = "17fb8814100fbaf7a79468baa432184db6cef3bbea4ad194fe297c7407d50108";
-   };
- 
-   propagatedBuildInputs = [ asyncio aiohttp websockets pynacl ];
+[1] https://git.gnome.org/browse/libxml2/commit/?id=0f3b843b3534784ef57a4f9b874238aa1fda5a73
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33845
+base-commit: f81b927ed9dc48f40d22b6e4148715796676491a
