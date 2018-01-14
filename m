@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bc: fix for cross
-Date: Sun, 14 Jan 2018 02:18:36 +0000
-Message-ID: <33478.r88671768@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 04:45:56 +0000
+Message-ID: <33478.c357488506@nixpkgs.nixlore.dev>
 In-Reply-To: <33478@nixpkgs.nixlore.dev>
 References: <33478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#pullrequestreview-88671768
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#issuecomment-357488506
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks! Just a few things
+Eep, that lasted commit isn't looking so good in testing. One sec.
