@@ -1,35 +1,37 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxml2: 2.9.5 -> 2.9.7 (fixes CVE-2017-15412)
-Date: Sun, 14 Jan 2018 00:01:16 +0000
-Message-ID: <33845@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python: django-tagging: 0.4.5 -> 0.4.6
+Date: Sun, 14 Jan 2018 00:01:17 +0000
+Message-ID: <33844.patch.98ceb7bb322b@nixpkgs.nixlore.dev>
+In-Reply-To: <33844@nixpkgs.nixlore.dev>
+References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/98ceb7bb322b42765066738c3680fc84daa85e0c
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For details see [1].
-
-[1] https://git.gnome.org/browse/libxml2/commit/?id=0f3b843b3534784ef57a4f9b874238aa1fda5a73
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/django_tagging/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33845
-base-commit: f81b927ed9dc48f40d22b6e4148715796676491a
+diff --git a/pkgs/development/python-modules/django_tagging/default.nix b/pkgs/development/python-modules/django_tagging/default.nix
+index 6207408e0123..b6fcddd528f2 100644
+--- a/pkgs/development/python-modules/django_tagging/default.nix
++++ b/pkgs/development/python-modules/django_tagging/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-tagging";
+-  version = "0.4.5";
++  version = "0.4.6";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "00ki1g6pb2lnaj4lh0s865mmlf4kdwx7a6n38iy5qz9qv4xrvz4q";
++    sha256 = "210b32af8372b8f68f261fdb7394075669222608d1e6a3bbf2031d59c826eb68";
+   };
+ 
+   # error: invalid command 'test'
