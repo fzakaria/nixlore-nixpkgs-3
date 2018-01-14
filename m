@@ -1,34 +1,42 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] linuxPackages.rtlwifi_new: fix missing libelf
-Date: Sun, 14 Jan 2018 00:00:43 +0000
-Message-ID: <33844.patch.22a9e3add7c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nvidia-x11: add libelf to buildInputs
+Date: Sun, 14 Jan 2018 00:00:44 +0000
+Message-ID: <33844.patch.e07d6b944507@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/22a9e3add7c920e0d2475f281ae6c67ff31e0323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/e07d6b9445077bdb4aa5e03c54e41f58b2951586
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc #33166.  Fixes #33102.
-
-(cherry picked from commit 5997b4f3db89b738c498bb7786f2e95b3b9b5dcd)
+Signed-off-by: Christoph Hrdinka <c.github@hrdinka.at>
+(cherry picked from commit d1bfa7ee08075fd5630f7076d7db6b234f657df5)
 ---
- pkgs/os-specific/linux/rtlwifi_new/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/rtlwifi_new/default.nix b/pkgs/os-specific/linux/rtlwifi_new/default.nix
-index 25548e0f962d..4bf3ef82978e 100644
---- a/pkgs/os-specific/linux/rtlwifi_new/default.nix
-+++ b/pkgs/os-specific/linux/rtlwifi_new/default.nix
-@@ -17,6 +17,8 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index 0d19079fe662..74936a02ce7d 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -12,7 +12,7 @@
+ }:
  
-   hardeningDisable = [ "pic" "format" ];
+ { stdenv, callPackage, callPackage_i686, fetchurl, fetchpatch
+-, kernel ? null, xorg, zlib, perl, nukeReferences
++, kernel ? null, libelf, xorg, zlib, perl, nukeReferences
+ , # Whether to build the libraries only (i.e. not the kernel module or
+   # nvidia-settings).  Used to support 32-bit binaries on 64-bit
+   # Linux.
+@@ -64,6 +64,8 @@ let
  
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
+     nativeBuildInputs = [ perl nukeReferences ];
+ 
++    buildInputs = [ libelf ];
 +
-   makeFlags = "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+     disallowedReferences = optional (!libsOnly) [ kernel.dev ];
  
-   enableParallelBuilding = true;
+     passthru = {
