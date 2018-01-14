@@ -1,37 +1,39 @@
-From: "andir" <andir@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] libxml2: 2.9.5 -> 2.9.7 (fixes CVE-2017-15412)
-Date: Sun, 14 Jan 2018 00:00:31 +0000
-Message-ID: <33844@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux: 4.9.71 -> 4.9.72 (security)
+Date: Sun, 14 Jan 2018 00:00:32 +0000
+Message-ID: <33844.patch.aa11415cbd21@nixpkgs.nixlore.dev>
+In-Reply-To: <33844@nixpkgs.nixlore.dev>
+References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/aa11415cbd21cb704cbc4b3afdb8dd780edea81b
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes CVE-2017-16996, just as the preceding 4.14 update.
 
-libxml2: 2.9.5 -> 2.9.7 (fixes CVE-2017-15412)
-
-For details see [1].
-
-[1] https://git.gnome.org/browse/libxml2/commit/?id=0f3b843b3534784ef57a4f9b874238aa1fda5a73
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b0047e77820c7dbfdba935bf77f0889142bd41a4)
 ---
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33844
-base-commit: 5c73ee1a9375d225a66a4fd469fc82e59a2d7414
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index ef3265c7c303..f45841d0284c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,11 +1,11 @@
+ { stdenv, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
+ 
+ import ./generic.nix (args // rec {
+-  version = "4.9.71";
++  version = "4.9.72";
+   extraMeta.branch = "4.9";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "173nvdshckhdlisn08pf6cal9bhlj8ra569y26013hsfzd09gzgi";
++    sha256 = "0fxqfqcqn6rk6rxzmy8r3vgzvy9xlnb3hvg2rniykbcyxgqh3wk9";
+   };
+ } // (args.argsOverride or {}))
