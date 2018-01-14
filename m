@@ -1,83 +1,95 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Fix some instances of #33166 correctly
-Date: Sun, 14 Jan 2018 00:00:46 +0000
-Message-ID: <33844.patch.708b151c9d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] linuxPackages.spl: simplify expression
+Date: Sun, 14 Jan 2018 00:00:47 +0000
+Message-ID: <33844.patch.b403f09ed43b@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/708b151c9d5ebd6572457cb182b1a33551e579a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/b403f09ed43b6a0d321ef6190dfa0ada87fe2619
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1fb0d3d158c193af1ee7fa6b0f9744df9f5a1484)
----
- pkgs/os-specific/linux/bbswitch/default.nix   | 4 ++--
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 6 ++----
- pkgs/os-specific/linux/wireguard/default.nix  | 4 ++--
- 3 files changed, 6 insertions(+), 8 deletions(-)
+This package only contains a kernel module.
 
-diff --git a/pkgs/os-specific/linux/bbswitch/default.nix b/pkgs/os-specific/linux/bbswitch/default.nix
-index eacddc715efa..ade9b8f750f2 100644
---- a/pkgs/os-specific/linux/bbswitch/default.nix
-+++ b/pkgs/os-specific/linux/bbswitch/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, kernel, libelf }:
-+{ stdenv, fetchurl, fetchpatch, kernel }:
+(cherry picked from commit 84d8ef6e2fc869b5405a9a2590d848283a48a10b)
+---
+ pkgs/os-specific/linux/spl/default.nix | 15 +++++----------
+ pkgs/top-level/all-packages.nix        |  6 ++----
+ 2 files changed, 7 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
+index 059bd4284066..e73735c152de 100644
+--- a/pkgs/os-specific/linux/spl/default.nix
++++ b/pkgs/os-specific/linux/spl/default.nix
+@@ -1,20 +1,17 @@
+ { fetchFromGitHub, stdenv, autoreconfHook, coreutils, gawk
+-, configFile ? "all"
  
- let
-   baseName = "bbswitch";
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
-     sha256 = "1lbr6pyyby4k9rn2ry5qc38kc738d0442jhhq57vmdjb6hxjya7m";
-   }) ];
- 
--  buildInputs = [ libelf ];
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   hardeningDisable = [ "pic" ];
- 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 74936a02ce7d..3b1b6f9863f8 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -12,7 +12,7 @@
+ # Kernel dependencies
+-, kernel ? null
++, kernel
  }:
  
- { stdenv, callPackage, callPackage_i686, fetchurl, fetchpatch
--, kernel ? null, libelf, xorg, zlib, perl, nukeReferences
-+, kernel ? null, xorg, zlib, perl, nukeReferences
- , # Whether to build the libraries only (i.e. not the kernel module or
-   # nvidia-settings).  Used to support 32-bit binaries on 64-bit
-   # Linux.
-@@ -62,9 +62,7 @@ let
+ with stdenv.lib;
  
-     libPath = makeLibraryPath [ xorg.libXext xorg.libX11 xorg.libXv xorg.libXrandr zlib stdenv.cc.cc ];
+ let
+-  buildKernel = any (n: n == configFile) [ "kernel" "all" ];
+-  buildUser = any (n: n == configFile) [ "user" "all" ];
+   common = { version
+     , sha256
+     , rev ? "spl-${version}"
+     } @ args : stdenv.mkDerivation rec {
+-      name = "spl-${configFile}-${version}${optionalString buildKernel "-${kernel.version}"}";
++      name = "spl-${version}-${kernel.version}";
  
--    nativeBuildInputs = [ perl nukeReferences ];
--
--    buildInputs = [ libelf ];
-+    nativeBuildInputs = [ perl nukeReferences ] ++ kernel.moduleBuildDependencies;
+       src = fetchFromGitHub {
+         owner = "zfsonlinux";
+@@ -24,7 +21,7 @@ let
  
-     disallowedReferences = optional (!libsOnly) [ kernel.dev ];
+       patches = [ ./const.patch ./install_prefix.patch ];
  
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index 509f8a948188..70811347be52 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libmnl, libelf, kernel ? null }:
-+{ stdenv, fetchurl, libmnl, kernel ? null }:
+-      nativeBuildInputs = [ autoreconfHook ] ++ optional (kernel != null) kernel.moduleBuildDependencies;
++      nativeBuildInputs = [ autoreconfHook ] ++ kernel.moduleBuildDependencies;
  
- # module requires Linux >= 3.10 https://www.wireguard.io/install/#kernel-requirements
- assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
-@@ -37,7 +37,7 @@ let
+       hardeningDisable = [ "pic" ];
  
-     NIX_CFLAGS = ["-Wno-error=cpp"];
+@@ -36,8 +33,7 @@ let
+       '';
  
--    buildInputs = [ libelf ];
-+    nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-     buildPhase = "make module";
+       configureFlags = [
+-        "--with-config=${configFile}"
+-      ] ++ optionals buildKernel [
++        "--with-config=kernel"
+         "--with-linux=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source"
+         "--with-linux-obj=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+       ];
+@@ -59,8 +55,7 @@ let
+       };
    };
+ in
+-  assert any (n: n == configFile) [ "kernel" "user" "all" ];
+-  assert buildKernel -> kernel != null;
++  assert kernel != null;
+ {
+     splStable = common {
+       version = "0.7.4";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee69f73f3f7c..e3bee1cd6a05 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12494,10 +12494,8 @@ with pkgs;
+ 
+     sch_cake = callPackage ../os-specific/linux/sch_cake { };
+ 
+-    inherit (callPackage ../os-specific/linux/spl {
+-      configFile = "kernel";
+-      inherit kernel;
+-    }) splStable splUnstable;
++    inherit (callPackage ../os-specific/linux/spl { })
++      splStable splUnstable;
+ 
+     spl = splStable;
+ 
