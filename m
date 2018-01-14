@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scid-vs-pc: init at version 4.18.1
-Date: Sun, 14 Jan 2018 01:54:36 +0000
-Message-ID: <33792.r88671580@nixpkgs.nixlore.dev>
-In-Reply-To: <33792@nixpkgs.nixlore.dev>
-References: <33792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Idris: fix "addEnvHooks: command not found" (#33820)
+Date: Sun, 14 Jan 2018 02:08:44 +0000
+Message-ID: <33838.c357483012@nixpkgs.nixlore.dev>
+In-Reply-To: <33838@nixpkgs.nixlore.dev>
+References: <33838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33792#pullrequestreview-88671580
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33838#issuecomment-357483012
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+Sorry about that. I'll eventually do a mass rebuild hosting up the definition so it's in scope of the prehook.
 
-```
-shrinking /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1/bin/tkscid
-shrinking /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1/bin/tcscid
-shrinking /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1/bin/scidlet
-shrinking /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1/bin/phalanx
-shrinking /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1/bin/fruit
-shrinking /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1/bin/scidt
-strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1/bin 
-checking for references to /tmp/nix-build-scid-vs-pc-4.18.1.drv-0 in /nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1...
-/nix/store/m1zl9ykyc4fx8f8yvwv5j5asyf2cis10-scid-vs-pc-4.18.1
-```
+For now though, this workaround isn't quite right. Make the script a nativeBuildInput instead of a setup hook. The former will have it just affect the current build, as the preHook did, while the latter makes it *not* affect the current build and just downstream builds.
