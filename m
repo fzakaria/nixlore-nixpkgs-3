@@ -1,27 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectre-meltdown-checker: init at 0.29
-Date: Sun, 14 Jan 2018 15:09:35 +0000
-Message-ID: <33858.rc161400638@nixpkgs.nixlore.dev>
-In-Reply-To: <33858.rc161400622@nixpkgs.nixlore.dev>
-References: <33858@nixpkgs.nixlore.dev> <33858.rc161400622@nixpkgs.nixlore.dev>
+Subject: Re: Predictable interface names are gone on unstable
+Date: Sun, 14 Jan 2018 15:11:21 +0000
+Message-ID: <33738.c357518212@nixpkgs.nixlore.dev>
+In-Reply-To: <33738@nixpkgs.nixlore.dev>
+References: <33738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33858#discussion_r161400638
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33738#issuecomment-357518212
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/spectre-meltdown-checker/default.nix b/pkgs/tools/security/spectre-meltdown-checker/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    repo = "spectre-meltdown-checker";
-> +    rev = "v${version}";
-> +    sha256 = "14i9gx1ngs3ixjirlx4qd87pmac916rvv9y61a5f7nl0dig4awl4";
-> +  };
-> +
-> +  prePatch = ''
-> +    substituteInPlace spectre-meltdown-checker.sh \
-> +      --replace /bin/echo echo \
-
-Done
+Same here, on `nixpkgs-unstable` from a few days ago. The `80-net-setup-link.rules` is present as expected, but I still have `eth0` and the like. If it helps anyone, here are the contents of that file for me:
+```
+SUBSYSTEM!="net", GOTO="net_setup_link_end"
+IMPORT{builtin}="path_id"
+ACTION!="add", GOTO="net_setup_link_end"
+IMPORT{builtin}="net_setup_link"
+NAME=="", ENV{ID_NET_NAME}!="", NAME="$env{ID_NET_NAME}"
+LABEL="net_setup_link_end"
+```
