@@ -1,46 +1,35 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] webkitgtk: 2.18.3 -> 2.18.4
-Date: Sun, 14 Jan 2018 00:00:51 +0000
-Message-ID: <33844.patch.a9ffb7b0b5a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] linux-copperhead: 4.14.9.b -> 4.14.10.a
+Date: Sun, 14 Jan 2018 00:00:52 +0000
+Message-ID: <33844.patch.d345718bc00a@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/a9ffb7b0b5a444be28f0e72366ca3d3046fed70f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/d345718bc00af526573b83182a5ea728577bb814
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2017-7156
-CVE-2017-13856
-CVE-2017-13866
-CVE-2017-13870
-
-(cherry picked from commit 8e0a8d2bd82a871bd07e58950071b2505815b7d2)
+(cherry picked from commit 92800cfd4798ca7c4f27e08c3a335262d64c91ee)
 ---
- pkgs/development/libraries/webkitgtk/2.18.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.18.nix b/pkgs/development/libraries/webkitgtk/2.18.nix
-index 0a1efc436a5f..69737a381f31 100644
---- a/pkgs/development/libraries/webkitgtk/2.18.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.18.nix
-@@ -12,7 +12,7 @@ assert enableGeoLocation -> geoclue2 != null;
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+index d1476c566220..f7bedc311fce 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+@@ -3,9 +3,9 @@
  with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "webkitgtk-${version}";
--  version = "2.18.3";
-+  version = "2.18.4";
  
-   meta = {
-     description = "Web content rendering engine, GTK+ port";
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+ let
+-  version = "4.14.9";
++  version = "4.14.10";
+   revision = "a";
+-  sha256 = "1pqlk381ryspp2b1c4kwqw7a68jma8d6x4xvafh0x5k9mcn2i9i0";
++  sha256 = "1dz1kgg8jvw2xzbv1r867r1c29gpiyhgac7pwpaps609v563a154";
  
-   src = fetchurl {
-     url = "http://webkitgtk.org/releases/${name}.tar.xz";
--    sha256 = "17lgn7qwrwqxl1lgmq5icvzmna6aymx4c7al47rp0vvac7hj0m71";
-+    sha256 = "1f1j0r996l20cgkvbwpizn7d4yp58cy334b1pvn4kfb5c2dbpdl7";
-   };
- 
-   # see if we can clean this up....
+   # modVersion needs to be x.y.z, will automatically add .0 if needed
+   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
