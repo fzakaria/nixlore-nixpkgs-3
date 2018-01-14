@@ -1,31 +1,36 @@
-From: "adisbladis" <adis@blad.is>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamspeak_client: Re-link with qt 5.9
-Date: Sun, 14 Jan 2018 17:59:58 +0000
-Message-ID: <33863.patch.b1003e0d0032@nixpkgs.nixlore.dev>
-In-Reply-To: <33863@nixpkgs.nixlore.dev>
-References: <33863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mendeley: Re-link with qt 5.9
+Date: Sun, 14 Jan 2018 18:06:35 +0000
+Message-ID: <33864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33863/commits/b1003e0d003232fc9e81e6b354e464236c3db3aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33864
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/issues/33798
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b5ad168f96a..85bd5c1290cd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17151,7 +17151,7 @@ with pkgs;
-     gconf = gnome2.GConf;
-   };
- 
--  teamspeak_client = libsForQt56.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
-+  teamspeak_client = libsForQt5.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
-   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
- 
-   taskjuggler = callPackage ../applications/misc/taskjuggler { ruby = ruby_2_0; };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+As the application requires registration I have only tried to start it and it works.
+
+cc @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33864
+base-commit: 3538492f3308952b74570ddd63e1bc1999f9c641
