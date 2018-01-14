@@ -1,39 +1,38 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2: 2.9.5 -> 2.9.7 (fixes CVE-2017-15412)
-Date: Sun, 14 Jan 2018 00:01:17 +0000
-Message-ID: <33845.patch.7880caca48ca@nixpkgs.nixlore.dev>
-In-Reply-To: <33845@nixpkgs.nixlore.dev>
-References: <33845@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python: dulwich: 0.18.2 -> 0.18.6
+Date: Sun, 14 Jan 2018 00:01:18 +0000
+Message-ID: <33844.patch.b2d03a63b8b2@nixpkgs.nixlore.dev>
+In-Reply-To: <33844@nixpkgs.nixlore.dev>
+References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33845/commits/7880caca48ca3b0f7f3157b8d9be79a52b457240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/b2d03a63b8b297ac067197b914fc48c9b7b0bfb6
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For details see [1].
-
-[1] https://git.gnome.org/browse/libxml2/commit/?id=0f3b843b3534784ef57a4f9b874238aa1fda5a73
 ---
- pkgs/development/libraries/libxml2/default.nix | 4 ++--
+ pkgs/development/python-modules/dulwich.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 28b6faa436aa..4ea063eb4e9b 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -10,11 +10,11 @@ let
+diff --git a/pkgs/development/python-modules/dulwich.nix b/pkgs/development/python-modules/dulwich.nix
+index bbf43ce615c4..13bcb6471869 100644
+--- a/pkgs/development/python-modules/dulwich.nix
++++ b/pkgs/development/python-modules/dulwich.nix
+@@ -3,13 +3,13 @@
+ , git, glibcLocales }:
  
- in stdenv.mkDerivation rec {
-   name = "libxml2-${version}";
--  version = "2.9.5";
-+  version = "2.9.7";
+ buildPythonPackage rec {
+-  version = "0.18.2";
++  version = "0.18.6";
+   pname = "dulwich";
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "http://xmlsoft.org/sources/${name}.tar.gz";
--    sha256 = "0f6d5nkvcfx8yqis2dwrnv6qaj0nhiifz49y657vmrwwxvnc2ca0";
-+    sha256 = "034hylzspvkm0p4bczqbf8q05a7r2disr8dz725x4bin61ymwg7n";
+     url = "mirror://pypi/d/dulwich/${name}.tar.gz";
+-    sha256 = "284d0000b21ac12f94bcd5eb3d7dcc42da51e5506b9a53a11c615b46da906d9b";
++    sha256 = "38a04406bc68315794c3bab37c7d4ed137fb8a839482d8894e72b0d9b3eb41a9";
    };
  
-   outputs = [ "bin" "dev" "out" "man" "doc" ]
+   LC_ALL = "en_US.UTF-8";
