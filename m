@@ -1,23 +1,28 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Idris: fix "addEnvHooks: command not found" (#33820)
-Date: Sun, 14 Jan 2018 23:31:21 +0000
-Message-ID: <33838.rc161414067@nixpkgs.nixlore.dev>
-In-Reply-To: <33838.rc161403828@nixpkgs.nixlore.dev>
-References: <33838@nixpkgs.nixlore.dev> <33838.rc161403828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: fix RCE via dns rebinding attach
+Date: Sun, 14 Jan 2018 23:35:22 +0000
+Message-ID: <33874.r88698683@nixpkgs.nixlore.dev>
+In-Reply-To: <33874@nixpkgs.nixlore.dev>
+References: <33874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33838#discussion_r161414067
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33874#pullrequestreview-88698683
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
-> @@ -2,26 +2,27 @@
->  #
->  # args: Additional arguments to pass to mkDerivation. Generally should include at least
->  #       name and src.
-> -{ stdenv, idris, gmp }: args: stdenv.mkDerivation ({
-> -  preHook = ''
+Failure for system: x86_64-linux
 
-Oh, you're right, you can ignore the comment then 😄. The [env hooks](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L591) run before that so we need to either move that down or define addEnvHooks earlier.
+```
+killing client2 (pid 144)
+killing tracker (pid 155)
+killing client1 (pid 165)
+killing router (pid 177)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-bittorrent.drv-0/vde1.ctl': Directory not empty
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-bittorrent.drv-0/vde2.ctl': Directory not empty
+builder for ‘/nix/store/f3bv7k4advq51x4zpi168gx53za13mw2-vm-test-run-bittorrent.drv’ failed with exit code 4
+error: build of ‘/nix/store/f3bv7k4advq51x4zpi168gx53za13mw2-vm-test-run-bittorrent.drv’ failed
+```
