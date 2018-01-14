@@ -1,34 +1,44 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm-5: add extra 'python' output for opt-viewer tool
-Date: Sun, 14 Jan 2018 22:50:16 +0000
-Message-ID: <33871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm-5: add extra 'python' output for opt-viewer tool
+Date: Sun, 14 Jan 2018 22:50:17 +0000
+Message-ID: <33871.patch.64e4c98a7f3a@nixpkgs.nixlore.dev>
+In-Reply-To: <33871@nixpkgs.nixlore.dev>
+References: <33871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33871/commits/64e4c98a7f3a04d9d52a9d477dafc9fe2cc9798c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/33374#pullrequestreview-87685214
-
-We don't really support the opt-viewer tool anyway,
-but keep it around in case someone wants to play with it.
-
-Don't pull python into the closure just for that reason, though.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/5/llvm.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33871
-base-commit: 2fb4606f38deefa76da5d853645739f2faa315de
+diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
+index 1f55e6c54e7d..1067fa886bcb 100644
+--- a/pkgs/development/compilers/llvm/5/llvm.nix
++++ b/pkgs/development/compilers/llvm/5/llvm.nix
+@@ -36,7 +36,7 @@ in stdenv.mkDerivation (rec {
+     mv compiler-rt-* $sourceRoot/projects/compiler-rt
+   '';
+ 
+-  outputs = [ "out" ]
++  outputs = [ "out" "python" ]
+     ++ stdenv.lib.optional enableSharedLibraries "lib";
+ 
+   nativeBuildInputs = [ cmake python ]
+@@ -120,7 +120,11 @@ in stdenv.mkDerivation (rec {
+     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib
+   '';
+ 
+-  postInstall = stdenv.lib.optionalString enableSharedLibraries ''
++  postInstall = ''
++    mkdir -p $python/share
++    mv $out/share/opt-viewer $python/share/opt-viewer
++  ''
++  + stdenv.lib.optionalString enableSharedLibraries ''
+     moveToOutput "lib/libLLVM-*" "$lib"
+     moveToOutput "lib/libLLVM${stdenv.hostPlatform.extensions.sharedLibrary}" "$lib"
+     substituteInPlace "$out/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
