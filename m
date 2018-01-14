@@ -1,15 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spectre-meltdown-checker: init at 0.29
-Date: Sun, 14 Jan 2018 15:01:58 +0000
-Message-ID: <33858.r88685337@nixpkgs.nixlore.dev>
-In-Reply-To: <33858@nixpkgs.nixlore.dev>
-References: <33858@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 15:08:30 +0000
+Message-ID: <33858.rc161400618@nixpkgs.nixlore.dev>
+In-Reply-To: <33858.rc161400444@nixpkgs.nixlore.dev>
+References: <33858@nixpkgs.nixlore.dev> <33858.rc161400444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33858#pullrequestreview-88685337
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33858#discussion_r161400618
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/spectre-meltdown-checker/default.nix b/pkgs/tools/security/spectre-meltdown-checker/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, fetchFromGitHub, makeWrapper, binutils }:
+
+Thanks a lot!
