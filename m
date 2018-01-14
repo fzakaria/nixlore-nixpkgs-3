@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] elasticsearch-curator-5.4.1 on release-17.09
-Date: Sun, 14 Jan 2018 15:29:56 +0000
-Message-ID: <33760.c357519424@nixpkgs.nixlore.dev>
-In-Reply-To: <33760@nixpkgs.nixlore.dev>
-References: <33760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectre-meltdown-checker: init at 0.29
+Date: Sun, 14 Jan 2018 15:36:47 +0000
+Message-ID: <33858.c357519908@nixpkgs.nixlore.dev>
+In-Reply-To: <33858@nixpkgs.nixlore.dev>
+References: <33858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33760#issuecomment-357519424
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33858#issuecomment-357519908
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Woops we pushed eb2e3be at the same time causing it to occur twice in `release-17.09`. But that doesn't really matter. Thanks for help and merge!
+@GrahamcOfBorg build spectre-meltdown-checker
