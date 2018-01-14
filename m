@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python: odfpy: 1.3.5 -> 1.3.6
-Date: Sun, 14 Jan 2018 00:01:42 +0000
-Message-ID: <33844.patch.d127cce8e1c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python: openpyxl: 2.4.8 -> 2.4.9
+Date: Sun, 14 Jan 2018 00:01:43 +0000
+Message-ID: <33844.patch.77d6ae14a811@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/d127cce8e1c38cf1f9443824dbc9a6c734f68fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/77d6ae14a811b59b8daad441fcbdcfdf49a1d7ac
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/odfpy/default.nix | 4 ++--
+ pkgs/development/python-modules/openpyxl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/odfpy/default.nix b/pkgs/development/python-modules/odfpy/default.nix
-index a80cd827c6d1..449c5a7a92fe 100644
---- a/pkgs/development/python-modules/odfpy/default.nix
-+++ b/pkgs/development/python-modules/odfpy/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/openpyxl/default.nix b/pkgs/development/python-modules/openpyxl/default.nix
+index a214af5eab7f..9a94848000ce 100644
+--- a/pkgs/development/python-modules/openpyxl/default.nix
++++ b/pkgs/development/python-modules/openpyxl/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "odfpy";
--  version = "1.3.5";
-+  version = "1.3.6";
+   pname = "openpyxl";
+-  version = "2.4.8";
++  version = "2.4.9";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6f8163f8464868cff9421a058f25566e41d73c8f7e849c021b86630941b44366";
-+    sha256 = "6bcaf3b23aa9e49ed8c8c177266539b211add4e02402748a994451482a10cb1b";
+-    sha256 = "ee7551efb70648fa8ee569c2b6a6dbbeff390cc94b321da5d508a573b90a4f17";
++    sha256 = "95e007f4d121f4fd73f39a6d74a883c75e9fa9d96de91d43c1641c103c3a9b18";
    };
  
-   checkPhase = ''
+   checkInputs = [ pytest ];
