@@ -1,13 +1,13 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] woof: init at 2012-05-31
-Date: Sun, 14 Jan 2018 17:46:26 +0000
-Message-ID: <33861.rc161404895@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 17:52:11 +0000
+Message-ID: <33861.rc161405014@nixpkgs.nixlore.dev>
 In-Reply-To: <33861.rc161404555@nixpkgs.nixlore.dev>
 References: <33861@nixpkgs.nixlore.dev> <33861.rc161404555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33861#discussion_r161404895
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33861#discussion_r161405014
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ python ];
 > +  runtimeDeps = [ python ];
 
-Okay, I have to admit I still don't fully understand how `buildInputs` and `runtimeDeps` work. Would you mind pointing me in the right direction here? Of course I will remove it immediately.
+Actually, I've never seen `runtimeDeps` before. But when I tested, it worked without.
+The manual has a nice overview: https://nixos.org/nixpkgs/manual/#ssec-stdenv-attributes
+Essentially, `buildInputs` are for run-time dependencies whereas `nativeBuildInputs` are for build-time dependencies.
