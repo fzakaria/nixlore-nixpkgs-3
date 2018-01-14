@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3-3.6.4 could not download from any binary cache
-Date: Sun, 14 Jan 2018 10:37:39 +0000
-Message-ID: <33852.c357502542@nixpkgs.nixlore.dev>
-In-Reply-To: <33852@nixpkgs.nixlore.dev>
-References: <33852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdbm: 1.13 -> 1.14
+Date: Sun, 14 Jan 2018 10:47:05 +0000
+Message-ID: <33742.merged.1515926825@nixpkgs.nixlore.dev>
+In-Reply-To: <33742@nixpkgs.nixlore.dev>
+References: <33742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-357502542
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33742
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't think of that.  It _should_ work with `nix-*` commands and `nixos-rebuild`.
+Merged into staging as c08042ba4b507cc0d494b1b9ca0895cc25db83d4.
