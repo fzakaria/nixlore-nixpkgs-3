@@ -1,39 +1,19 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yajl: small clean up
-Date: Sun, 14 Jan 2018 23:11:17 +0000
-Message-ID: <33872.patch.4340ee75fecf@nixpkgs.nixlore.dev>
-In-Reply-To: <33872@nixpkgs.nixlore.dev>
-References: <33872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitscope: refactored to expose to nixpkgs-lint
+Date: Sun, 14 Jan 2018 23:17:49 +0000
+Message-ID: <33834.c357551292@nixpkgs.nixlore.dev>
+In-Reply-To: <33834@nixpkgs.nixlore.dev>
+References: <33834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33872/commits/4340ee75fecf54fba0a6facffffd53eff1fa6e8b
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33834#issuecomment-357551292
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ruby dependency is no longer needed
-- cmake belongs in nativeBuildInputs
----
- pkgs/development/libraries/yajl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh shoot. In the `buildFHSUserEnv` call I set the name attribute to `toolName` which probably explains the pathname. After the derivation is produced, I override the name to include the version. I did this to ensure the produced bin for the FHS user env was equal to toolName. I couldn't find anything on producing a FHS  env through `buildFHSUserEnv` where I could specify the name and the destination as is possible with `writeTextFile`.
 
-diff --git a/pkgs/development/libraries/yajl/default.nix b/pkgs/development/libraries/yajl/default.nix
-index c6ab03df10a1..02e1e96cabd1 100644
---- a/pkgs/development/libraries/yajl/default.nix
-+++ b/pkgs/development/libraries/yajl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, ruby }:
-+{ stdenv, fetchurl, cmake }:
- 
- stdenv.mkDerivation rec {
-   name = "yajl-2.1.0";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0f6yrjc05aa26wfi7lqn2gslm19m6rm81b30ksllpkappvh162ji";
-   };
- 
--  buildInputs = [ cmake ruby ];
-+  nativeBuildInputs = [ cmake ];
- 
-   meta = {
-     description = "Yet Another JSON Library";
+I though about using a `writeTextFile` call to set the name and destination of the binary to whatever I want and then, inside that script, fire up the FHS env, but felt that was jumping through too many hoops for something that should be simple.
+
+How would you have tackled this?
