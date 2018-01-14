@@ -1,39 +1,70 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Leon Schuermann" <leon.git@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] woof: init at 2012-05-31
-Date: Sun, 14 Jan 2018 16:52:55 +0000
-Message-ID: <33861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] woof: init at 2012-05-31
+Date: Sun, 14 Jan 2018 16:52:56 +0000
+Message-ID: <33861.patch.20408525c9b7@nixpkgs.nixlore.dev>
+In-Reply-To: <33861@nixpkgs.nixlore.dev>
+References: <33861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33861/commits/20408525c9b7802137c4600d618d4ced9adffa6c
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`woof` (Web Offer One File) is a small and simple command line utility written in Python that makes file sharing in a local network easy.
-The most basic usecase is to just start it with a file as an argument, which it then serves via an HTTP web-server. Additionally, it is able to compress and serve a folder, provide an upload form, or even offer itself using command line switches.
-
-This is a very useful utility I would not like to miss on any portable computers.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/woof/default.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/woof/default.nix
 
-Note that when `woof` is used with the `-s` option (serving itself), because of how the package gets built, it offers the Python file with the path to the Python interpreter hardcoded inside the Nix-store. I'd accept that as a compromise, as I think that fixing this would either require changing the `woof` source itself or the way Nix packages get built. Also, people wanting to get `woof` should use the awesome Nix package-manager anyway. ;)
-
-Is it possible for me to become a maintainer for this package? If so, what steps should I follow? I sadly can't remember all of the awesomeness that was shown to me by the NixOS assembly at 34C3.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33861
-base-commit: 620ae7be2bc71c2ff5f904660d9841f577c67a84
+diff --git a/pkgs/tools/misc/woof/default.nix b/pkgs/tools/misc/woof/default.nix
+new file mode 100644
+index 000000000000..6c8b775eda16
+--- /dev/null
++++ b/pkgs/tools/misc/woof/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, python }:
++
++stdenv.mkDerivation rec {
++  version = "2012-05-31";
++  name = "woof-${version}";
++  
++  src = fetchurl {
++    url = "http://www.home.unix-ag.org/simon/woof-${version}.py";
++    sha256 = "d84353d07f768321a1921a67193510bf292cf0213295e8c7689176f32e945572";
++  };
++
++  buildInputs = [ python ];
++  runtimeDeps = [ python ];
++
++  unpackPhase = "true";
++
++  installPhase =
++    ''
++      mkdir -p $out/bin
++      cp $src $out/bin/woof
++      chmod +x $out/bin/woof
++    '';
++
++  meta = {
++    homepage = http://www.home.unix-ag.org/simon/woof.html;
++    description = "Web Offer One File - Command-line utility to easily exchange files over a local network";
++    license = stdenv.lib.licenses.gpl2Plus;
++    platforms = stdenv.lib.platforms.unix;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6063ac59d2e..2844b23b0014 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5099,6 +5099,8 @@ with pkgs;
+ 
+   woff2 = callPackage ../development/web/woff2 { };
+ 
++  woof = callPackage ../tools/misc/woof { };
++
+   wsmancli = callPackage ../tools/system/wsmancli {};
+ 
+   wolfebin = callPackage ../tools/networking/wolfebin {
