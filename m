@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport: init at v2.4.0
-Date: Sun, 14 Jan 2018 23:00:32 +0000
-Message-ID: <33853.c357550181@nixpkgs.nixlore.dev>
-In-Reply-To: <33853@nixpkgs.nixlore.dev>
-References: <33853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm-5: add extra 'python' output for opt-viewer tool
+Date: Sun, 14 Jan 2018 23:02:02 +0000
+Message-ID: <33871.c357550265@nixpkgs.nixlore.dev>
+In-Reply-To: <33871@nixpkgs.nixlore.dev>
+References: <33871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33853#issuecomment-357550181
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33871#issuecomment-357550265
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I was not aware of the V2. This application does have a few quirks to build/install. I’ll push an update if the end result is cleaner.
+Sounds OK to me.
