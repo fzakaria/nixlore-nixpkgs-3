@@ -1,31 +1,17 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytorch-0.3 with cuda and cudnn
-Date: Sun, 14 Jan 2018 19:04:05 +0000
-Message-ID: <32438.rc161406815@nixpkgs.nixlore.dev>
-In-Reply-To: <32438.rc161405206@nixpkgs.nixlore.dev>
-References: <32438@nixpkgs.nixlore.dev> <32438.rc161405206@nixpkgs.nixlore.dev>
+Subject: Re: Add Intel Parallel Studio stdenv
+Date: Sun, 14 Jan 2018 19:11:23 +0000
+Message-ID: <32434.c357534123@nixpkgs.nixlore.dev>
+In-Reply-To: <32434@nixpkgs.nixlore.dev>
+References: <32434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32438#discussion_r161406815
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-357534123
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -1,38 +1,47 @@
-> [...]
->  
-> -  preConfigure = ''
-> -    export NO_CUDA=1
-> +  checkPhase = ''
-> +    ${stdenv.shell} test/run_test.sh
->    '';
->  
-> +  doCheck = !cudaSupport; # for some unknown reason doesn't detect cuda if run from builder user
+buildFHSUserEnv doesn't appear to be the right tool for this job. I looked at it closer, and it appears to be geared towards wrapping a user-invoked program in a chroot, rather than setting up an FHS environment for a Nix build.
 
-Well, I'm not sure. Users working with Cuda on my machine don't belong to video group. DISPLAY variable doesn't make any difference too.
-Permissions for nvidia device are as follows:
-
-> % ls /dev/nvidia0 -l                                                                                                                                 
-> crw-rw-rw- 1 root root 195, 0 jan 14 18:35 /dev/nvidia0
+So, new plan is to steal all the logic from buildFHSUserEnv and shove it into runInLinuxVM to make a "runInFHSEnv", which I will use to run the installer.
