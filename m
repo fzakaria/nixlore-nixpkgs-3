@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to install and use run-clang-tidy.py?
-Date: Sun, 14 Jan 2018 14:06:58 +0000
-Message-ID: <33386.closed.1515938818@nixpkgs.nixlore.dev>
-In-Reply-To: <33386@nixpkgs.nixlore.dev>
-References: <33386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.zsh.ohMyZsh: add `cacheDir` option
+Date: Sun, 14 Jan 2018 17:08:42 +0000
+Message-ID: <33150.c357526226@nixpkgs.nixlore.dev>
+In-Reply-To: <33150@nixpkgs.nixlore.dev>
+References: <33150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33386
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33150#issuecomment-357526226
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+is there anything else missing here?
