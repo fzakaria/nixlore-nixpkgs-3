@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebuild-amount.sh: add --print option
-Date: Sun, 14 Jan 2018 20:15:08 +0000
-Message-ID: <33693.merged.1515960908@nixpkgs.nixlore.dev>
-In-Reply-To: <33693@nixpkgs.nixlore.dev>
-References: <33693@nixpkgs.nixlore.dev>
+Subject: Re: Can't get rid of `eurosign`
+Date: Sun, 14 Jan 2018 20:18:28 +0000
+Message-ID: <33847.c357539037@nixpkgs.nixlore.dev>
+In-Reply-To: <33847@nixpkgs.nixlore.dev>
+References: <33847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33693
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33847#issuecomment-357539037
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4de01b67238829a1cb089f98447ee0057ef4a782.
+What is the output of
+
+    nix-shell -p gnome3.dconf --run "dconf read /org/gnome/desktop/input-sources/xkb-options"
