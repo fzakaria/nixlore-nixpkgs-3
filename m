@@ -1,25 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Idris: fix "addEnvHooks: command not found" (#33820)
-Date: Sun, 14 Jan 2018 21:55:06 +0000
-Message-ID: <33838.rc161411368@nixpkgs.nixlore.dev>
-In-Reply-To: <33838.rc161403828@nixpkgs.nixlore.dev>
-References: <33838@nixpkgs.nixlore.dev> <33838.rc161403828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spectre-meltdown-checker: 0.29 -> 0.31
+Date: Sun, 14 Jan 2018 21:57:11 +0000
+Message-ID: <33869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33838#discussion_r161411368
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33869
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
-> @@ -2,26 +2,27 @@
->  #
->  # args: Additional arguments to pass to mkDerivation. Generally should include at least
->  #       name and src.
-> -{ stdenv, idris, gmp }: args: stdenv.mkDerivation ({
-> -  preHook = ''
+###### Motivation for this change
+The patch to find NixOS kernel is now merged upstream.
 
-I only looked through this very briefly so I might be missing something.
+Since the author explicitly specified `/bin/echo`, I did him a favour and use coreutils' `echo` as well :smile:
 
-The preHook runs at the very start of `$stdenv/setup` only a few things like helpers and PATH are defined at this point. On the other had the postHook will run at the very end of `$stdenv/setup` when all of the phases, etc. are defined. This is still before all of the phases run but at this point `addEnvHooks` will be available, I think that will work without having to use a setup hook.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33869
+base-commit: 67e8392383d29c8dd4a7392bef33e0c16ac2297f
