@@ -1,15 +1,17 @@
-From: "paraseba" <paraseba@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] scid-vs-pc: init at version 4.18.1
-Date: Sun, 14 Jan 2018 01:44:48 +0000
-Message-ID: <33792.c357482072@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 01:53:19 +0000
+Message-ID: <33792.c357482381@nixpkgs.nixlore.dev>
 In-Reply-To: <33792@nixpkgs.nixlore.dev>
 References: <33792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33792#issuecomment-357482072
-X-GitHub-Login: paraseba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33792#issuecomment-357482381
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 @GrahamcOfBorg build scid-vs-pc
+
+(only certain people can call it)
