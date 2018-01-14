@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mstruct: 1.3.3 -> 1.4.0
-Date: Sun, 14 Jan 2018 05:28:14 +0000
-Message-ID: <33542.merged.1515907694@nixpkgs.nixlore.dev>
-In-Reply-To: <33542@nixpkgs.nixlore.dev>
-References: <33542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bc: fix for cross
+Date: Sun, 14 Jan 2018 05:29:39 +0000
+Message-ID: <33478.c357489811@nixpkgs.nixlore.dev>
+In-Reply-To: <33478@nixpkgs.nixlore.dev>
+References: <33478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33542
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#issuecomment-357489811
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08492b31d128501927862844b370b9facca17273.
+Weird, thanks for changing though! I'll take a look tomorrow or Monday. My only guess off hand is that turning the makeFlags into env var exports in preConfigure might help.
