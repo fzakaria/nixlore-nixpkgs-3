@@ -1,33 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuradio-osmosdr: 0.1.4->0.1.5-git
-Date: Sun, 14 Jan 2018 06:13:01 +0000
-Message-ID: <33850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradio-osmosdr: 0.1.4->0.1.5-git
+Date: Sun, 14 Jan 2018 06:13:02 +0000
+Message-ID: <33850.patch.59eaacf34af7@nixpkgs.nixlore.dev>
+In-Reply-To: <33850@nixpkgs.nixlore.dev>
+References: <33850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33850/commits/59eaacf34af70afcb8534f9d4406c5863424119d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The latest release is from 0.1.4 is from Nov. 2014. This version supports soapysdr as a backend (PR in preparation). Note that this PR needs an updated rtl-sdr version (see PR https://github.com/NixOS/nixpkgs/pull/33849)
-
-###### Things done
- Tested with RTL-SDR and airspy devices.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gnuradio-osmosdr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33850
-base-commit: 08492b31d128501927862844b370b9facca17273
+diff --git a/pkgs/applications/misc/gnuradio-osmosdr/default.nix b/pkgs/applications/misc/gnuradio-osmosdr/default.nix
+index 355ca0e95449..b6e7bf89302f 100644
+--- a/pkgs/applications/misc/gnuradio-osmosdr/default.nix
++++ b/pkgs/applications/misc/gnuradio-osmosdr/default.nix
+@@ -7,12 +7,12 @@ assert pythonSupport -> python != null && swig != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "gnuradio-osmosdr-${version}";
+-  version = "0.1.4";
++  version = "0.1.5-git";
+ 
+   src = fetchgit {
+     url = "git://git.osmocom.org/gr-osmosdr";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "0vyzr4fhkblf2v3d7m0ch5hws4c493jw3ydl4y6b2dfbfzchhsz8";
++    rev = "c653754dde5e2cf682965e939cc016fbddbd45e4";
++    sha256 = "05na9bbcv3sd533p5q57x40jq5ypknrzr89y8kxrjq7w3xlyk6qd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
