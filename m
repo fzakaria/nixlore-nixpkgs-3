@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document usage and purpose of (propagated)nativeBuildInputs in nixpkgs manual
-Date: Wed, 08 Nov 2017 20:26:37 +0000
-Message-ID: <1915.c342948485@nixpkgs.nixlore.dev>
-In-Reply-To: <1915@nixpkgs.nixlore.dev>
-References: <1915@nixpkgs.nixlore.dev>
+Subject: Re: Define a standard way/location for non-standard(eg. html) package documentation
+Date: Sun, 14 Jan 2018 19:32:42 +0000
+Message-ID: <1684.c357535578@nixpkgs.nixlore.dev>
+In-Reply-To: <1684@nixpkgs.nixlore.dev>
+References: <1684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1915#issuecomment-342948485
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1684#issuecomment-357535578
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, I was leaving this open because in my yet-to-be merged PR the documentation is *much* improved, but oh well!
+*bump* can this be closed?
