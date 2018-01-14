@@ -1,36 +1,51 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] linux-copperhead: 4.14.8.b -> 4.14.9.a
-Date: Sun, 14 Jan 2018 00:00:34 +0000
-Message-ID: <33844.patch.69422ff3611b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] buildkite: allow configuration and actual use of agent-specific hooks
+Date: Sun, 14 Jan 2018 00:00:35 +0000
+Message-ID: <33844.patch.775e49439fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/69422ff3611b5488d1bc8b29c2165d3fb9de39e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/775e49439fe25a4cdc2a93e31dfb3968b9b02311
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5128f43b283da1214ad5004092b1e0d9f34a7ec8)
 ---
- pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../continuous-integration/buildkite-agent.nix       | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
-index eb3d43a8cce5..d1476c566220 100644
---- a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
-@@ -3,9 +3,9 @@
- with stdenv.lib;
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+index 36d321e59d83..161ed7801a39 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+@@ -31,6 +31,14 @@ in
+         '';
+       };
  
- let
--  version = "4.14.8";
--  revision = "b";
--  sha256 = "02wf94bg2kbn63ivnnd3qqflhjq49902s80l3hpr96v9kfdk4p4x";
-+  version = "4.14.9";
-+  revision = "a";
-+  sha256 = "1pqlk381ryspp2b1c4kwqw7a68jma8d6x4xvafh0x5k9mcn2i9i0";
++      hooks-path = mkOption {
++        type = types.str;
++        default = "${pkgs.buildkite-agent}/share/hooks";
++        description = ''
++          Path to the directory storing the hooks.
++        '';
++      };
++
+       meta-data = mkOption {
+         type = types.str;
+         default = "";
+@@ -98,10 +106,12 @@ in
+             token="${catOrLiteral cfg.token}"
+             name="${cfg.name}"
+             meta-data="${cfg.meta-data}"
+-            hooks-path="${pkgs.buildkite-agent}/share/hooks"
++            hooks-path="${cfg.hooks-path}"
+             build-path="/var/lib/buildkite-agent/builds"
+             bootstrap-script="${pkgs.buildkite-agent}/share/bootstrap.sh"
+             EOF
++
++            chmod +x ${cfg.hooks-path}/* 2>/dev/null || true # Guard against read-only paths.
+           '';
  
-   # modVersion needs to be x.y.z, will automatically add .0 if needed
-   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
+         serviceConfig =
