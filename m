@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bc: fix for cross
-Date: Sun, 14 Jan 2018 02:15:07 +0000
-Message-ID: <33478.rc161385901@nixpkgs.nixlore.dev>
-In-Reply-To: <33478.patch.8b21391127ca@nixpkgs.nixlore.dev>
-References: <33478@nixpkgs.nixlore.dev> <33478.patch.8b21391127ca@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 02:18:12 +0000
+Message-ID: <33478.rc161385919@nixpkgs.nixlore.dev>
+In-Reply-To: <33478.rc161385901@nixpkgs.nixlore.dev>
+References: <33478@nixpkgs.nixlore.dev> <33478.rc161385901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#discussion_r161385901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33478#discussion_r161385919
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform)
 > +    [buildPackages.stdenv.cc buildPackages.readline.out buildPackages.ncurses.out];
 
-BuildPackages.stdenv.cc should be a depsBuildBuild, can be unconditional too.
+The other two can be made unconditional too, based on the env vars below. Maybe add a comment saying for cross too since people might be confused without the conditional and remove it.
