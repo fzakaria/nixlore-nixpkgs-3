@@ -1,46 +1,30 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [RFC][Fun] Prototype Nix 1.12 fetchFromGitHubWithUpdater
-Date: Sun, 14 Jan 2018 03:32:35 +0000
-Message-ID: <33848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: use perl-cross to enable cross-compilation (native build unchanged)
+Date: Sun, 14 Jan 2018 05:12:20 +0000
+Message-ID: <33578.rc161387636@nixpkgs.nixlore.dev>
+In-Reply-To: <33578.rc161386084@nixpkgs.nixlore.dev>
+References: <33578@nixpkgs.nixlore.dev> <33578.rc161386084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33578#discussion_r161387636
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+> diff --git a/pkgs/development/interpreters/perl-cross/default.nix b/pkgs/development/interpreters/perl-cross/default.nix
+> @@ -36,19 +36,21 @@ let common = {perlVersion, perlSha256}:
+> [...]
+> -    perlVersion = "5.24.2";
+> -    perlSha256 = "1x4yj814a79lcarwb3ab6bbcb36hvb5n4ph4zg3yb0nabsjfi6v0";
+> -  };
+> -
+>    perl522 = common {
+> -    perlVersion = "5.22.2";
+> +    perlVersion = "5.22.4";
+>      perlSha256 = "1yk1xn4wmnrf2ph02j28khqarpyr24qwysjzkjnjv7vh5dygb7ms";
 
-We needed another of these, right?
+Good catch!
 
-I was exploring using the `update.nix` approach for helping automate checking for github releases,
-and here's what I came up with.  It can certainly be improved but I like it so thought I'd share :).
-
-So there are a number of quirks:
-* Requires 1.12
-* (Ab)uses 1.12 goodness to pull github release information into a nix expression,
-filters and sorts it, and outputs the latest release.
-* Uses unauthenticated github API so can trigger rate-limiting per-IP if used too much
-* The "update script" generated is a constant, but will be changed once the cached github response expires (or you run with `--option tarball-ttl 0`)
-* The implementation needs to go somewhere else, but wasn't clear where it belonged so it's in an obviously bad place for now :).
-
-It seems to work surprisingly well considering I'm mostly just pointing Nix at GitHub's API :grin:.
-
-cc https://github.com/NixOS/nixpkgs/pull/21734
-
-## Let me see!
-
-* [Here's the implementation](https://github.com/dtzWill/nixpkgs/blob/41f3db8a19daf97be60300663c15a9ef6b1a0eb8/pkgs/applications/audio/radiotray-ng/update.nix)
-*  [branch using it for a few of my projects](https://github.com/dtzWill/nixpkgs/tree/experimental/updater).
-
-
-### V2
-
-Updates when script is executed, still mostly nix
-
-* [Implementation glue](https://github.com/dtzWill/nixpkgs/blob/3f1853c0d9a1033fd69631ffbd38ffff5b946358/pkgs/applications/audio/radiotray-ng/update.nix)
-* [Actual update checking](https://github.com/dtzWill/nixpkgs/blob/3f1853c0d9a1033fd69631ffbd38ffff5b946358/pkgs/applications/audio/radiotray-ng/update-check.nix)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33848
+After investigating, the answer is actually "no"--it's just that the original hash from the earlier commit
+was from 5.22.4 not 5.22.2.  This hash matches the one we're using for this version in the 'normal' perl expression.
