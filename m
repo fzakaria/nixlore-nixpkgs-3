@@ -1,21 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] Home Assistant
-Date: Sun, 14 Jan 2018 19:50:28 +0000
-Message-ID: <33675.c357537058@nixpkgs.nixlore.dev>
-In-Reply-To: <33675@nixpkgs.nixlore.dev>
-References: <33675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uget: 2.0.10 -> 2.2.0
+Date: Sun, 14 Jan 2018 19:50:34 +0000
+Message-ID: <33865.r88692522@nixpkgs.nixlore.dev>
+In-Reply-To: <33865@nixpkgs.nixlore.dev>
+References: <33865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675#issuecomment-357537058
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33865#pullrequestreview-88692522
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think calling home-assistant using `--skip-pip` from its module in combination with a module configuration to specify extra Packages is a good idea.
+Success for system: x86_64-linux
 
-If the list of packages grows too much, we might do some plugins to packages translation in there, but as a start, this might be enough.
-
-Good to already see some of those packages landing in nixpkgs :-)
-
-It would maybe make sense to put `home-assistant-frontend` behind a `frontendSupport` argument of the package itself (defaulting to true), as it's pretty much the first thing home-assistant wants to start ;-)
+```
+Wrapping program /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0/bin/uget-gtk-1to2
+Wrapping program /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0/bin/uget-gtk
+shrinking RPATHs of ELF executables and libraries in /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0
+shrinking /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0/bin/.uget-gtk-wrapped
+shrinking /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0/bin/.uget-gtk-1to2-wrapped
+strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0/bin 
+patching script interpreter paths in /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0
+checking for references to /tmp/nix-build-uget-2.2.0.drv-0 in /nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0...
+/nix/store/bc6klm6lq6fk6b9qcxv9mqf069qs4r1i-uget-2.2.0
+```
