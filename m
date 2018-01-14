@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python: hidapi: 0.7.99.post20 -> 0.7.99.post21
-Date: Sun, 14 Jan 2018 00:01:25 +0000
-Message-ID: <33844.patch.79c17ccb21aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python: htmlmin: 0.1.10 -> 0.1.12
+Date: Sun, 14 Jan 2018 00:01:26 +0000
+Message-ID: <33844.patch.0bb509f7628b@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/79c17ccb21aac6680cc3e7b333f3a0dfe8a610f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/0bb509f7628b5fec2d2b3f8f0372d4ee91127019
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hidapi/default.nix | 4 ++--
+ pkgs/development/python-modules/htmlmin.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
-index 697bc1cd0e3d..212fd5c957df 100644
---- a/pkgs/development/python-modules/hidapi/default.nix
-+++ b/pkgs/development/python-modules/hidapi/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/htmlmin.nix b/pkgs/development/python-modules/htmlmin.nix
+index 35f86479a4e3..8df4b3813c41 100644
+--- a/pkgs/development/python-modules/htmlmin.nix
++++ b/pkgs/development/python-modules/htmlmin.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPythonPackage, fetchPypi }:
  buildPythonPackage rec {
+   pname = "htmlmin";
+-  version = "0.1.10";
++  version = "0.1.12";
    name = "${pname}-${version}";
-   pname = "hidapi";
--  version = "0.7.99.post20";
-+  version = "0.7.99.post21";
- 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1k7z5m7xsqy8j4qkjy4pfxdx4hm36ha68vi65z6smvnyg4zgv22z";
-+    sha256 = "e0be1aa6566979266a8fc845ab0e18613f4918cf2c977fe67050f5dc7e2a9a97";
+-    sha256 = "ca5c5dfbb0fa58562e5cbc8dc026047f6cb431d4333504b11853853be448aa63";
++    sha256 = "50c1ef4630374a5d723900096a961cff426dff46b48f34d194a81bbe14eca178";
    };
  
-   propagatedBuildInputs = [ libusb1 udev cython ];
+   # Tests run fine in a normal source checkout, but not when being built by nix.
