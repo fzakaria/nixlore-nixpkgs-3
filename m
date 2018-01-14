@@ -1,21 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Idris: fix "addEnvHooks: command not found" (#33820)
-Date: Sun, 14 Jan 2018 02:12:33 +0000
-Message-ID: <33838.rc161385878@nixpkgs.nixlore.dev>
-In-Reply-To: <33838.patch.f87aab887563@nixpkgs.nixlore.dev>
-References: <33838@nixpkgs.nixlore.dev> <33838.patch.f87aab887563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scid-vs-pc: init at version 4.18.1
+Date: Sun, 14 Jan 2018 02:16:20 +0000
+Message-ID: <33792.merged.1515896180@nixpkgs.nixlore.dev>
+In-Reply-To: <33792@nixpkgs.nixlore.dev>
+References: <33792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33838#discussion_r161385878
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33792
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
-> @@ -35,6 +36,7 @@
->    '';
->  
->    installPhase = ''
-
-Likewise you won't need this.
+Merged into master as 34b4d41a844a769a1d34524d9df2241ffc725595.
