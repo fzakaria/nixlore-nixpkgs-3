@@ -1,23 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] Home Assistant
-Date: Sun, 14 Jan 2018 21:39:10 +0000
-Message-ID: <33675.c357544700@nixpkgs.nixlore.dev>
-In-Reply-To: <33675@nixpkgs.nixlore.dev>
-References: <33675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Idris: fix "addEnvHooks: command not found" (#33820)
+Date: Sun, 14 Jan 2018 21:55:06 +0000
+Message-ID: <33838.rc161411368@nixpkgs.nixlore.dev>
+In-Reply-To: <33838.rc161403828@nixpkgs.nixlore.dev>
+References: <33838@nixpkgs.nixlore.dev> <33838.rc161403828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675#issuecomment-357544700
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33838#discussion_r161411368
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have created a new version of the derivation for home-assistant, which you can find here: https://github.com/NixOS/nixpkgs/compare/master...dotlambda:home-assistant.
-This uses `--skip-pip` and my proposed `extraBuildnputs`.
-I added all dependencies listed in `setup.py` as well as those that were not found when running `hass --open-ui`. To avoid depending on `pip`, the appropriate import was removed.
-I didn't make the frontend optional as @flokli proposed since `hass_frontend` is imported as soon as `hass` is run, regardless of the arguments.
-The main thing that still has to be done is writing a NixOS module.
+> diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
+> @@ -2,26 +2,27 @@
+>  #
+>  # args: Additional arguments to pass to mkDerivation. Generally should include at least
+>  #       name and src.
+> -{ stdenv, idris, gmp }: args: stdenv.mkDerivation ({
+> -  preHook = ''
 
-I hope you don't mind that I kept you as a maintainer, @f-breidenstein.
+I only looked through this very briefly so I might be missing something.
 
-What do you think, @FRidh?
+The preHook runs at the very start of `$stdenv/setup` only a few things like helpers and PATH are defined at this point. On the other had the postHook will run at the very end of `$stdenv/setup` when all of the phases, etc. are defined. This is still before all of the phases run but at this point `addEnvHooks` will be available, I think that will work without having to use a setup hook.
