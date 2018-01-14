@@ -1,44 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm-5: add extra 'python' output for opt-viewer tool
-Date: Sun, 14 Jan 2018 22:50:17 +0000
-Message-ID: <33871.patch.64e4c98a7f3a@nixpkgs.nixlore.dev>
-In-Reply-To: <33871@nixpkgs.nixlore.dev>
-References: <33871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Idris: fix "addEnvHooks: command not found" (#33820)
+Date: Sun, 14 Jan 2018 22:59:52 +0000
+Message-ID: <33838.rc161413194@nixpkgs.nixlore.dev>
+In-Reply-To: <33838.rc161403828@nixpkgs.nixlore.dev>
+References: <33838@nixpkgs.nixlore.dev> <33838.rc161403828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33871/commits/64e4c98a7f3a04d9d52a9d477dafc9fe2cc9798c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33838#discussion_r161413194
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/5/llvm.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
+> @@ -2,26 +2,27 @@
+>  #
+>  # args: Additional arguments to pass to mkDerivation. Generally should include at least
+>  #       name and src.
+> -{ stdenv, idris, gmp }: args: stdenv.mkDerivation ({
+> -  preHook = ''
 
-diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
-index 1f55e6c54e7d..1067fa886bcb 100644
---- a/pkgs/development/compilers/llvm/5/llvm.nix
-+++ b/pkgs/development/compilers/llvm/5/llvm.nix
-@@ -36,7 +36,7 @@ in stdenv.mkDerivation (rec {
-     mv compiler-rt-* $sourceRoot/projects/compiler-rt
-   '';
- 
--  outputs = [ "out" ]
-+  outputs = [ "out" "python" ]
-     ++ stdenv.lib.optional enableSharedLibraries "lib";
- 
-   nativeBuildInputs = [ cmake python ]
-@@ -120,7 +120,11 @@ in stdenv.mkDerivation (rec {
-     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib
-   '';
- 
--  postInstall = stdenv.lib.optionalString enableSharedLibraries ''
-+  postInstall = ''
-+    mkdir -p $python/share
-+    mv $out/share/opt-viewer $python/share/opt-viewer
-+  ''
-+  + stdenv.lib.optionalString enableSharedLibraries ''
-     moveToOutput "lib/libLLVM-*" "$lib"
-     moveToOutput "lib/libLLVM${stdenv.hostPlatform.extensions.sharedLibrary}" "$lib"
-     substituteInPlace "$out/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
+@LnL7 thank you! It seems to me that `addEnvHooks` would be available in `postHook` but at the point `postHook` adds hooks via  `addEnvHooks` said hooks would have been executed already?
+
+What I'm trying to say is that adding a hook via `addEnvHooks` in `postHook` seems to be too late for it to execute.
+
+(apologies for derailing the discussion, I will shut up now 😆)
