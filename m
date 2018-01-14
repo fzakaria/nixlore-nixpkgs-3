@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python: Keras: 2.0.8 -> 2.0.9
-Date: Sun, 14 Jan 2018 00:01:28 +0000
-Message-ID: <33844.patch.84cb8530bc21@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python: python-ldap: 2.4.41 -> 2.4.45
+Date: Sun, 14 Jan 2018 00:01:29 +0000
+Message-ID: <33844.patch.bffd74bee202@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/84cb8530bc21332a09e5bb4a4585d4d22b7f435b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/bffd74bee2022478b56f0669bd63e4e1b9a4b8f1
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keras/default.nix | 4 ++--
+ pkgs/development/python-modules/ldap.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index 1379d93c6dd5..67115d0121ca 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/ldap.nix b/pkgs/development/python-modules/ldap.nix
+index c67fdcd548f6..635308f37607 100644
+--- a/pkgs/development/python-modules/ldap.nix
++++ b/pkgs/development/python-modules/ldap.nix
+@@ -3,13 +3,13 @@
  
  buildPythonPackage rec {
-   pname = "Keras";
--  version = "2.0.8";
-+  version = "2.0.9";
+   pname = "python-ldap";
+-  version = "2.4.41";
++  version = "2.4.45";
    name = "${pname}-${version}";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "899dc6aaed366f20100b9f80cf1093ea5b43eecc74afd1dc63a4e48dfa776ab9";
-+    sha256 = "6b8572cf1b4a22fd0120b7c23382ba4fa04a6f0397e02af1249be9a7309d1767";
+-    sha256 = "6d430ecf040f2fc704ee316d3390cb1f5419c191371e1e131baef54a0e42cef0";
++    sha256 = "824fde180a53772e23edc031c4dd64ac1af4a3eade78f00d9d510937d562f64e";
    };
  
-   checkInputs = [
+   buildInputs = [ pytest ];
