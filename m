@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: fix RCE via dns rebinding attach
-Date: Sun, 14 Jan 2018 23:45:31 +0000
-Message-ID: <33873.r88699077@nixpkgs.nixlore.dev>
-In-Reply-To: <33873@nixpkgs.nixlore.dev>
-References: <33873@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 23:45:38 +0000
+Message-ID: <33874.r88699078@nixpkgs.nixlore.dev>
+In-Reply-To: <33874@nixpkgs.nixlore.dev>
+References: <33874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33873#pullrequestreview-88699077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33874#pullrequestreview-88699078
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+Success for system: x86_64-linux
 
 ```
-killing client2 (pid 594)
-killing router (pid 604)
-killing client1 (pid 616)
-killing tracker (pid 626)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-bittorrent.drv-0/vde1.ctl': Directory not empty
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-bittorrent.drv-0/vde2.ctl': Directory not empty
-builder for ‘/nix/store/ynms0fwcpq7c0b3grky7x1pcxmcmls8z-vm-test-run-bittorrent.drv’ failed with exit code 255
-error: build of ‘/nix/store/ynms0fwcpq7c0b3grky7x1pcxmcmls8z-vm-test-run-bittorrent.drv’ failed
+shrinking /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92/bin/transmission-show
+shrinking /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92/bin/transmission-daemon
+shrinking /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92/bin/transmission-edit
+shrinking /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92/bin/transmission-create
+shrinking /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92/bin/transmission-cli
+gzipping man pages under /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92/share/man/
+stripping (with flags -S) in /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92/bin 
+patching script interpreter paths in /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92
+checking for references to /tmp/nix-build-transmission-2.92.drv-0 in /nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92...
+/nix/store/wwr3c44vxhsyrkddjdrx5r0cqhia3fgk-transmission-2.92
 ```
