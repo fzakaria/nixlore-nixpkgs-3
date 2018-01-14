@@ -1,32 +1,37 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernel: fix cross compilation
-Date: Sat, 13 Jan 2018 23:28:07 +0000
-Message-ID: <33813.rc161383777@nixpkgs.nixlore.dev>
-In-Reply-To: <33813.patch.7bb3a044be38@nixpkgs.nixlore.dev>
-References: <33813@nixpkgs.nixlore.dev> <33813.patch.7bb3a044be38@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] libxml2: 2.9.5 -> 2.9.7 (fixes CVE-2017-15412)
+Date: Sun, 14 Jan 2018 00:00:31 +0000
+Message-ID: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813#discussion_r161383777
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -58,37 +58,29 @@ let
-> [...]
-> +    kernelBaseConfig = hostPlatform.platform.kernelBaseConfig;
-> +    kernelTarget = hostPlatform.platform.kernelTarget;
-> +    autoModules = hostPlatform.platform.kernelAutoModules;
-> +    preferBuiltin = hostPlatform.platform.kernelPreferBuiltin or false;
-> +    arch = hostPlatform.platform.kernelArch;
-> +
-> +    # TODO(@Ericson2314): No null next hash break
-> +    ignoreConfigErrors = if stdenv.hostPlatform == stdenv.buildPlatform then null else true;
+###### Motivation for this change
 
-What does "No null next hash break" mean?
+libxml2: 2.9.5 -> 2.9.7 (fixes CVE-2017-15412)
 
-Also, I just discovered this breaks builds with config errors, because `ignoreConfigErrors` does not get defined when not cross compiling and the scripts assume it is defined.
-```
-Use of uninitialized value $ENV{"ignoreConfigErrors"} in string ne at /nix/store/2dajr95g51fajq0jgi3jr4xmacjp3pj0-generate-config.pl line 141.
-```
+For details see [1].
+
+[1] https://git.gnome.org/browse/libxml2/commit/?id=0f3b843b3534784ef57a4f9b874238aa1fda5a73
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33844
+base-commit: 5c73ee1a9375d225a66a4fd469fc82e59a2d7414
