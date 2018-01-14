@@ -1,15 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-manager: add gobjectIntrospection to nativeBuildInputs
-Date: Sun, 14 Jan 2018 12:35:10 +0000
-Message-ID: <33754.merged.1515933310@nixpkgs.nixlore.dev>
-In-Reply-To: <33754@nixpkgs.nixlore.dev>
-References: <33754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.user-agents: init at 1.1.0
+Date: Sun, 14 Jan 2018 13:11:04 +0000
+Message-ID: <33855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33754
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33855
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb0ddcfc41fb88b8570919b90ed8851700238a2.
+###### Motivation for this change
+Necessary for #33675.
+
+It would be nice if someone could trigger a build on Darwin since I have no way to test.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33855
+base-commit: 3eb0ddcfc41fb88b8570919b90ed8851700238a2
