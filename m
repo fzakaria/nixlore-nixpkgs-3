@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: fix RCE via dns rebinding attach
-Date: Sun, 14 Jan 2018 23:45:15 +0000
-Message-ID: <33874.r88699065@nixpkgs.nixlore.dev>
-In-Reply-To: <33874@nixpkgs.nixlore.dev>
-References: <33874@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 23:45:31 +0000
+Message-ID: <33873.r88699077@nixpkgs.nixlore.dev>
+In-Reply-To: <33873@nixpkgs.nixlore.dev>
+References: <33873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33874#pullrequestreview-88699065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33873#pullrequestreview-88699077
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Failure for system: x86_64-linux
 
 ```
-make[2]: Entering directory '/private/tmp/nix-build-transmission-2.92.drv-0/transmission-2.92'
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-transmission-2.92.drv-0/transmission-2.92'
-make[1]: Leaving directory '/private/tmp/nix-build-transmission-2.92.drv-0/transmission-2.92'
-post-installation fixup
-gzipping man pages under /nix/store/v5apahijqm42raxiinhgbh8133f8vxnf-transmission-2.92/share/man/
-stripping (with flags -S) in /nix/store/v5apahijqm42raxiinhgbh8133f8vxnf-transmission-2.92/bin
-patching script interpreter paths in /nix/store/v5apahijqm42raxiinhgbh8133f8vxnf-transmission-2.92
-/nix/store/v5apahijqm42raxiinhgbh8133f8vxnf-transmission-2.92
+killing client2 (pid 594)
+killing router (pid 604)
+killing client1 (pid 616)
+killing tracker (pid 626)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-bittorrent.drv-0/vde1.ctl': Directory not empty
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-bittorrent.drv-0/vde2.ctl': Directory not empty
+builder for ‘/nix/store/ynms0fwcpq7c0b3grky7x1pcxmcmls8z-vm-test-run-bittorrent.drv’ failed with exit code 255
+error: build of ‘/nix/store/ynms0fwcpq7c0b3grky7x1pcxmcmls8z-vm-test-run-bittorrent.drv’ failed
 ```
