@@ -1,67 +1,46 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't get rid of `eurosign`
-Date: Sun, 14 Jan 2018 02:41:16 +0000
-Message-ID: <33847@nixpkgs.nixlore.dev>
+Subject: [RFC][Fun] Prototype Nix 1.12 fetchFromGitHubWithUpdater
+Date: Sun, 14 Jan 2018 03:32:35 +0000
+Message-ID: <33848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33847
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33848
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description
 
-I've installed NixOs, and no matter what I do, I always get `eurosign:e` in my `setxkbmap` options which breaks polish letter `ę` on the polish keyboard layout. I really enjoy that letter, and I'm missing it a lot, while euro symbol is useless to me, and if you ask me it was a bad idea to create euro currency in the first place.
+We needed another of these, right?
 
-```
-dpc@spinlock ~> setxkbmap -query 
-rules:      evdev
-model:      pc104
-layout:     pl,us
-variant:    ,
-options:    eurosign:e
-```
+I was exploring using the `update.nix` approach for helping automate checking for github releases,
+and here's what I came up with.  It can certainly be improved but I like it so thought I'd share :).
 
-I can do `setxkbmap -option ''` which is the only way to get rid of that option at runtime, it seems. But it will come back after logout/reboot.
+So there are a number of quirks:
+* Requires 1.12
+* (Ab)uses 1.12 goodness to pull github release information into a nix expression,
+filters and sorts it, and outputs the latest release.
+* Uses unauthenticated github API so can trigger rate-limiting per-IP if used too much
+* The "update script" generated is a constant, but will be changed once the cached github response expires (or you run with `--option tarball-ttl 0`)
+* The implementation needs to go somewhere else, but wasn't clear where it belonged so it's in an obviously bad place for now :).
 
-I've tried
+It seems to work surprisingly well considering I'm mostly just pointing Nix at GitHub's API :grin:.
 
-```
-  services.xserver.enable = true;
-  services.xserver.layout = "pl";
-  services.xserver.xkbOptions = "";
-```
+cc https://github.com/NixOS/nixpkgs/pull/21734
 
-and it doesn't seem to do anything.
+## Let me see!
 
-Adding more options, just adds them to `eurosign:e`.
+* [Here's the implementation](https://github.com/dtzWill/nixpkgs/blob/41f3db8a19daf97be60300663c15a9ef6b1a0eb8/pkgs/applications/audio/radiotray-ng/update.nix)
+*  [branch using it for a few of my projects](https://github.com/dtzWill/nixpkgs/tree/experimental/updater).
 
-I also tried:
 
-```
-  # https://github.com/NixOS/nixpkgs/issues/14318#issuecomment-332214410
-  services.xserver.desktopManager.gnome3.extraGSettingsOverrides = ''
-    [org.gnome.desktop.input-sources]
-    sources=[('xkb', 'cz+qwerty')]
-    xkb-options=['']
-  '';
-```
+### V2
 
-but it doesn't help. `xkb-options=['']` generates compile time error, which I don't understand (but I'm a Nix noob, so there's that).
+Updates when script is executed, still mostly nix
 
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.75, NixOS, 18.03pre125026.f607771d0f5 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(dpc): `""`
- - channels(root): `"nixos-18.03pre125026.f607771d0f5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+* [Implementation glue](https://github.com/dtzWill/nixpkgs/blob/3f1853c0d9a1033fd69631ffbd38ffff5b946358/pkgs/applications/audio/radiotray-ng/update.nix)
+* [Actual update checking](https://github.com/dtzWill/nixpkgs/blob/3f1853c0d9a1033fd69631ffbd38ffff5b946358/pkgs/applications/audio/radiotray-ng/update-check.nix)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33847
+GitHub: https://github.com/NixOS/nixpkgs/issues/33848
