@@ -1,38 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python: asgi_ipc: 1.4.1 -> 1.4.2
-Date: Sun, 14 Jan 2018 00:01:05 +0000
-Message-ID: <33844.patch.53b17647dfba@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: astropy: 2.0.1 -> 2.0.3
+Date: Sun, 14 Jan 2018 00:01:06 +0000
+Message-ID: <33844.patch.9569a98b0f35@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/53b17647dfba09c79d30c6249f9baf37a7363f24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/9569a98b0f3573472816dfcd7eb3960b25a7e7e9
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asgi_ipc/default.nix | 4 ++--
+ pkgs/development/python-modules/astropy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asgi_ipc/default.nix b/pkgs/development/python-modules/asgi_ipc/default.nix
-index 41de61dbccae..a60109b6e8c7 100644
---- a/pkgs/development/python-modules/asgi_ipc/default.nix
-+++ b/pkgs/development/python-modules/asgi_ipc/default.nix
-@@ -2,13 +2,13 @@
-   asgiref, msgpack, posix_ipc
- }:
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index ba73c232c89a..514762b7a37d 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -7,13 +7,13 @@
  buildPythonPackage rec {
--  version = "1.4.1";
-+  version = "1.4.2";
-   pname = "asgi_ipc";
-   name = "${pname}-${version}";
+   
+   pname = "astropy";
+-  version = "2.0.1";
++  version = "2.0.3";
  
-   src = fetchurl {
-     url = "mirror://pypi/a/asgi_ipc/${name}.tar.gz";
--    sha256 = "87cc9dda476d28f335261b73f0f3070f28847718de2e64da9a80492638203e43";
-+    sha256 = "2403f41184405791b05e7aee570bd6ccd47e2d91845d78fe17adcf58ef48c037";
+   name = "${pname}-${version}";
+   doCheck = false; #Some tests are failing. More importantly setup.py hangs on completion. Needs fixing with a proper shellhook.
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "25e0881a392a2e03b4a705cf9592f01894d23f64797323b21387efa8ea9ec03e";
++    sha256 = "fdfc0248f6250798ed6d1327be609cb901db89ae01fc768cfbc9e263bdf56f4f";
    };
  
-   propagatedBuildInputs = [ asgiref msgpack posix_ipc ];
+   propagatedBuildInputs = [ pytest numpy ]; # yes it really has pytest in install_requires
