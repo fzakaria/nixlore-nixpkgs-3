@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3-3.6.4 could not download from any binary cache
-Date: Sun, 14 Jan 2018 08:55:19 +0000
-Message-ID: <33852.c357497435@nixpkgs.nixlore.dev>
-In-Reply-To: <33852@nixpkgs.nixlore.dev>
-References: <33852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl-sdr: 0.5.3 -> 0.5.3-git
+Date: Sun, 14 Jan 2018 09:01:53 +0000
+Message-ID: <33849.c357497734@nixpkgs.nixlore.dev>
+In-Reply-To: <33849@nixpkgs.nixlore.dev>
+References: <33849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-357497435
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33849#issuecomment-357497734
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any way to specify nixos to build from source when it can't download from binary caches?
-
-`--fallback`
+IMHO, the proper fix is to ask upstream to make a release, not for nixpkgs (or other downstreams) to bypass their QA.
