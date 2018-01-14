@@ -1,36 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python: pytest-xdist: 1.20.0 -> 1.20.1
-Date: Sun, 14 Jan 2018 00:01:59 +0000
-Message-ID: <33844.patch.661835471bee@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python: relatorio: 0.7.0 -> 0.7.1
+Date: Sun, 14 Jan 2018 00:02:00 +0000
+Message-ID: <33844.patch.a7be67d8c583@nixpkgs.nixlore.dev>
 In-Reply-To: <33844@nixpkgs.nixlore.dev>
 References: <33844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/661835471bee4392878225560913045c158c2340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33844/commits/a7be67d8c583ffeb19c914579cffbd549f9518e9
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-xdist/default.nix | 4 ++--
+ pkgs/development/python-modules/relatorio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index dc1a31a89225..e993a67c49f1 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/relatorio/default.nix b/pkgs/development/python-modules/relatorio/default.nix
+index 1010766cf2da..5e1ea8b46424 100644
+--- a/pkgs/development/python-modules/relatorio/default.nix
++++ b/pkgs/development/python-modules/relatorio/default.nix
+@@ -3,10 +3,10 @@
  buildPythonPackage rec {
+   pname = "relatorio";
    name = "${pname}-${version}";
-   pname = "pytest-xdist";
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7924d45c2430191fe3679a58116c74ceea13307d7822c169d65fd59a24b3a4fe";
-+    sha256 = "433e82f9b34986a4e4b2be38c60e82cca3ac64b7e1b38f4d8e3e118292939712";
+-  version = "0.7.0";
++  version = "0.7.1";
+   src = fetchurl {
+     url = "mirror://pypi/r/relatorio/${name}.tar.gz";
+-    sha256 = "efd68d96573b15c59c24a8f420ed14210ce51de535a8470d14381f2bed69d845";
++    sha256 = "744f1e39313f037a0ab52a154338ece151d83e5442a9278db1f8ce450ce6c2cd";
    };
- 
-   buildInputs = [ pytest setuptools_scm pytest-forked];
+   propagatedBuildInputs = [
+     genshi
