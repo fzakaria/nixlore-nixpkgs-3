@@ -1,71 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.netdisco: init at 1.2.3
-Date: Sun, 14 Jan 2018 15:56:41 +0000
-Message-ID: <33859.patch.f2c08d3e9e65@nixpkgs.nixlore.dev>
-In-Reply-To: <33859@nixpkgs.nixlore.dev>
-References: <33859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] release-17.09: ELK: 5.6.1 -> 5.6.5 & add ELK 6.1.0
+Date: Sun, 14 Jan 2018 16:09:17 +0000
+Message-ID: <33860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33859/commits/f2c08d3e9e65cf944c18aefddae7a79964fc745a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33860
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/netdisco/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/netdisco/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/netdisco/default.nix b/pkgs/development/python-modules/netdisco/default.nix
-new file mode 100644
-index 000000000000..280c110e11d5
---- /dev/null
-+++ b/pkgs/development/python-modules/netdisco/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, buildPythonPackage, isPy3k, fetchFromGitHub, requests, zeroconf, netifaces, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "netdisco";
-+  version = "1.2.3";
-+
-+  disabled = !isPy3k;
-+
-+  # PyPI is missing tests/ directory
-+  src = fetchFromGitHub {
-+    owner = "home-assistant";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "137p7qlv85mva96v6kav8xxca7i09k4giayag4cglrgjd7q3lk1r";
-+  };
-+
-+  propagatedBuildInputs = [ requests zeroconf netifaces ];
-+
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Python library to scan local network for services and devices";
-+    homepage = https://github.com/home-assistant/netdisco/;
-+    license = licenses.asl20;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e635ef40539d..74d08255cb17 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5954,6 +5954,8 @@ in {
- 
-   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
- 
-+  netdisco = callPackage ../development/python-modules/netdisco { };
-+
-   Nikola = callPackage ../development/python-modules/Nikola { };
- 
-   nxt-python = buildPythonPackage rec {
+This is a cherry-pick of https://github.com/NixOS/nixpkgs/pull/32822 on `release-17.09` which upgrades ELK-5 and adds ELK-6.
+
+The test suite is extended to test both ELK-5 and ELK-6.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Ping @srhb.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33860
+base-commit: 1c104f986cc5b7a8b1c17a96fbe58887061d18a4
