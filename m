@@ -1,17 +1,28 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport: init at v2.4.0
-Date: Sun, 14 Jan 2018 19:49:54 +0000
-Message-ID: <33853.r88692374@nixpkgs.nixlore.dev>
-In-Reply-To: <33853@nixpkgs.nixlore.dev>
-References: <33853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uget: 2.0.10 -> 2.2.0
+Date: Sun, 14 Jan 2018 19:50:05 +0000
+Message-ID: <33865.r88692506@nixpkgs.nixlore.dev>
+In-Reply-To: <33865@nixpkgs.nixlore.dev>
+References: <33865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33853#pullrequestreview-88692374
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33865#pullrequestreview-88692506
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Failure for system: x86_64-darwin
 
-I didn't really reviewed your PR yet since I think you should try to use go2nix V2 branch. This version of go2nix uses Gopkg.lock file which is available in teleport, so you should be able to generate `deps.nix` file.
+```
+Package ‘libappindicator-gtk3-12.10.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/development/libraries/libappindicator/default.nix:70 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
