@@ -1,15 +1,28 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spectre-meltdown-checker: init at 0.29
-Date: Sun, 14 Jan 2018 15:36:47 +0000
-Message-ID: <33858.c357519908@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2018 15:36:58 +0000
+Message-ID: <33858.r88686317@nixpkgs.nixlore.dev>
 In-Reply-To: <33858@nixpkgs.nixlore.dev>
 References: <33858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33858#issuecomment-357519908
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33858#pullrequestreview-88686317
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build spectre-meltdown-checker
+Failure for system: x86_64-darwin
+
+```
+Package ‘spectre-meltdown-checker-0.29’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/tools/security/spectre-meltdown-checker/default.nix:33 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
