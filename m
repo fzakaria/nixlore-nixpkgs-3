@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bryaan" <bryaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerabilty Roundup 32
-Date: Sun, 14 Jan 2018 08:28:00 +0000
-Message-ID: <33826.c357496236@nixpkgs.nixlore.dev>
-In-Reply-To: <33826@nixpkgs.nixlore.dev>
-References: <33826@nixpkgs.nixlore.dev>
+Subject: Python3-3.6.4 could not download from any binary cache
+Date: Sun, 14 Jan 2018 08:34:57 +0000
+Message-ID: <33852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33826#issuecomment-357496236
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852
+X-GitHub-Login: bryaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if it's better to scan `release-17.09` (in future) &ndash; I would think it's more security-centered and likely to contain more unfixed CVEs than unstable/master.  (Though there certainly *can* be issues not present in 17.09 and present in unstable/master; maybe best scan _both_ at once.)
+## Issue description
+
+Version 17 and 18 tested and affected.  Initial system build/install, build with Gnome enabled.
+
+https://cache.nixos.org/0cwxmyjyh1cr3xss6dqsrpmhcmwk89p4zkr59jpds1171z52k8p8.nar.xz
+failed downloading from any binary cache.
+
+Install fails.  :(
+![screen shot 2018-01-14 at 3 18 15 am](https://user-images.githubusercontent.com/2250179/34914202-ae08d236-f8db-11e7-8de5-d34c4fc18859.png)
+
+
+Is there any way to specify nixos to build from source when it can't download from binary caches?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33852
