@@ -1,127 +1,90 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] lib: implement `compare`, `splitByAndCompare`, and `compareLists`
-Date: Mon, 15 Jan 2018 12:06:08 +0000
-Message-ID: <33898.patch.ee3220440da5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/doc: push all the `enable*' and `package*` options to the top of their option group
+Date: Mon, 15 Jan 2018 12:06:09 +0000
+Message-ID: <33898.patch.a7d75ab6489d@nixpkgs.nixlore.dev>
 In-Reply-To: <33898@nixpkgs.nixlore.dev>
 References: <33898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33898/commits/ee3220440da59e39154b520353a3d03a1abf3405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33898/commits/a7d75ab6489dc5834e8402db374b4d0f1e774d53
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/default.nix |  7 ++++---
- lib/lists.nix   | 24 ++++++++++++++++++++++++
- lib/trivial.nix | 36 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 64 insertions(+), 3 deletions(-)
+Why? Because this way configuration.nix(5) can be read linearly.
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 97d7c10192a7..77cfa712557c 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -56,7 +56,8 @@ let
-       replaceStrings seq stringLength sub substring tail;
-     inherit (trivial) id const concat or and boolToString mergeAttrs
-       flip mapNullable inNixShell min max importJSON warn info
--      nixpkgsVersion mod functionArgs setFunctionArgs isFunction;
-+      nixpkgsVersion mod compare splitByAndCompare
-+      functionArgs setFunctionArgs isFunction;
+Before:
+
+> virtualisation.xen.bootParams
+> ...
+> virtualisation.xen.enable
+> ...
+> virtualisation.xen.package
+> ...
+
+After:
+
+> virtualisation.xen.enable
+> virtualisation.xen.package
+> virtualisation.xen.bootParams
+> ...
+---
+ nixos/doc/manual/default.nix | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 8079a2feb29f..9ee70ba59b79 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -6,7 +6,7 @@ let
+   lib = pkgs.lib;
  
-     inherit (fixedPoints) fix fix' extends composeExtensions
-       makeExtensible makeExtensibleWithCustomName;
-@@ -71,8 +72,8 @@ let
-     inherit (lists) singleton foldr fold foldl foldl' imap0 imap1
-       concatMap flatten remove findSingle findFirst any all count
-       optional optionals toList range partition zipListsWith zipLists
--      reverseList listDfs toposort sort take drop sublist last init
--      crossLists unique intersectLists subtractLists
-+      reverseList listDfs toposort sort compareLists take drop sublist
-+      last init crossLists unique intersectLists subtractLists
-       mutuallyExclusive;
-     inherit (strings) concatStrings concatMapStrings concatImapStrings
-       intersperse concatStringsSep concatMapStringsSep
-diff --git a/lib/lists.nix b/lib/lists.nix
-index 8f67c6bb0ca3..f7e09040a5aa 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -385,6 +385,30 @@ rec {
-       if len < 2 then list
-       else (sort strictLess pivot.left) ++  [ first ] ++  (sort strictLess pivot.right));
+   # Remove invisible and internal options.
+-  optionsList = lib.filter (opt: opt.visible && !opt.internal) (lib.optionAttrSetToDocList options);
++  optionsListVisible = lib.filter (opt: opt.visible && !opt.internal) (lib.optionAttrSetToDocList options);
  
-+  /* Compare two lists element-by-element.
-+
-+     Example:
-+       compareLists compare [] []
-+       => 0
-+       compareLists compare [] [ "a" ]
-+       => -1
-+       compareLists compare [ "a" ] []
-+       => 1
-+       compareLists compare [ "a" "b" ] [ "a" "c" ]
-+       => 1
-+  */
-+  compareLists = cmp: a: b:
-+    if a == []
-+    then if b == []
-+         then 0
-+         else -1
-+    else if b == []
-+         then 1
-+         else let rel = cmp (head a) (head b); in
-+              if rel == 0
-+              then compareLists cmp (tail a) (tail b)
-+              else rel;
-+
-   /* Return the first (at most) N elements of a list.
+   # Replace functions by the string <function>
+   substFunction = x:
+@@ -16,7 +16,7 @@ let
+     else x;
  
-      Example:
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index d8d51298143e..a928e1dbca98 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -81,6 +81,42 @@ rec {
-   */
-   mod = base: int: base - (int * (builtins.div base int));
+   # Clean up declaration sites to not refer to the NixOS source tree.
+-  optionsList' = lib.flip map optionsList (opt: opt // {
++  optionsListDesc = lib.flip map optionsListVisible (opt: opt // {
+     declarations = map stripAnyPrefixes opt.declarations;
+   }
+   // lib.optionalAttrs (opt ? example) { example = substFunction opt.example; }
+@@ -32,8 +32,22 @@ let
+   prefixesToStrip = map (p: "${toString p}/") ([ ../../.. ] ++ extraSources);
+   stripAnyPrefixes = lib.flip (lib.fold lib.removePrefix) prefixesToStrip;
  
-+  /* C-style comparisons
++  # Custom "less" that pushes up all the things ending in ".enable*"
++  # and ".package"
++  optionListLess = a: b:
++    let
++      splt = lib.splitString ".";
++      ise = lib.hasPrefix "enable";
++      isp = lib.hasPrefix "package";
++      cmp = lib.splitByAndCompare ise lib.compare
++                                 (lib.splitByAndCompare isp lib.compare lib.compare);
++    in lib.compareLists cmp (splt a) (splt b) < 0;
 +
-+     a < b,  compare a b => -1
-+     a == b, compare a b => 0
-+     a > b,  compare a b => 1
-+  */
-+  compare = a: b:
-+    if a < b
-+    then -1
-+    else if a > b
-+         then 1
-+         else 0;
++  # Customly sort option list for the man page.
++  optionsList = lib.sort (a: b: optionListLess a.name b.name) optionsListDesc;
 +
-+  /* Split type into two subtypes by predicate `p`, take all elements
-+     of the first subtype to be less than all the elements of the
-+     second subtype, compare elements of a single subtype with `yes`
-+     and `no` respectively.
-+
-+     Example:
-+
-+       let cmp = splitByAndCompare (hasPrefix "foo") compare compare; in
-+
-+       cmp "a" "z" => -1
-+       cmp "fooa" "fooz" => -1
-+
-+       cmp "f" "a" => 1
-+       cmp "fooa" "a" => -1
-+       # while
-+       compare "fooa" "a" => 1
-+
-+  */
-+  splitByAndCompare = p: yes: no: a: b:
-+    if p a
-+    then if p b then yes a b else -1
-+    else if p b then 1 else no a b;
-+
-   /* Reads a JSON file. */
-   importJSON = path:
-     builtins.fromJSON (builtins.readFile path);
+   # Convert the list of options into an XML file.
+-  optionsXML = builtins.toFile "options.xml" (builtins.toXML optionsList');
++  optionsXML = builtins.toFile "options.xml" (builtins.toXML optionsList);
+ 
+   optionsDocBook = runCommand "options-db.xml" {} ''
+     optionsXML=${optionsXML}
+@@ -191,7 +205,7 @@ in rec {
+       mkdir -p $dst
+ 
+       cp ${builtins.toFile "options.json" (builtins.unsafeDiscardStringContext (builtins.toJSON
+-        (builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList'))))
++        (builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList))))
+       } $dst/options.json
+ 
+       mkdir -p $out/nix-support
