@@ -1,32 +1,15 @@
-From: "rkoe" <rkoe@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: slock: add configuration-hint to the description
-Date: Mon, 15 Jan 2018 21:06:35 +0000
-Message-ID: <33912@nixpkgs.nixlore.dev>
+Subject: Re: Python3-3.6.4 could not download from any binary cache
+Date: Mon, 15 Jan 2018 21:08:43 +0000
+Message-ID: <33852.c357789545@nixpkgs.nixlore.dev>
+In-Reply-To: <33852@nixpkgs.nixlore.dev>
+References: <33852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33912
-X-GitHub-Login: rkoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-357789545
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-After installing "slock" and trying to use it, you get the error-message
-> slock: unable to disable OOM killer. Make sure to suid or sgid slock.
-
-The solution is to use  `programs.slock.enable = true;` as described on https://nixos.wiki/wiki/Slock
-
-
-So, I suggest to modify the long description of the slock package to:
-
->      longDescription = ''
->        Simple X display locker. This is the simplest X screen locker.
->
->        Note that since slock requires root-priviledges on X11 for accessing passwords
->        and protecting itself from OOM killing, `programs.slock.enable = true;` must be
->        added to /etc/nixos/configuration.nix to be able to use slock.
->      '';
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33912
+It's not that easy, unfortunately.  I suppose it would be easiest to copy the `nixos-install` script end edit the `nix-build` commands within.  Or install some minimal system and then use `nixos-rebuild` with a full configuration.
