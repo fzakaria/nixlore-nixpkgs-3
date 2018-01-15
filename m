@@ -1,15 +1,16 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alembic: use threadsafe hdf5
-Date: Mon, 15 Jan 2018 11:35:15 +0000
-Message-ID: <30682.c357658111@nixpkgs.nixlore.dev>
-In-Reply-To: <30682@nixpkgs.nixlore.dev>
-References: <30682@nixpkgs.nixlore.dev>
+Subject: Re: Screen flicker on boot with Nvidia proprietary graphics
+Date: Mon, 15 Jan 2018 23:15:22 +0000
+Message-ID: <30788.c357810118@nixpkgs.nixlore.dev>
+In-Reply-To: <30788@nixpkgs.nixlore.dev>
+References: <30788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30682#issuecomment-357658111
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30788#issuecomment-357810118
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update? I'm using this (2 lines) changes in production since October without any issue, can we merge?
+Acording to the nvidia site I need the 384.111 version of the driver.
+There is no such version,at most the 381.22 (nvidia-beta) or the 387.34 (the stable version)
