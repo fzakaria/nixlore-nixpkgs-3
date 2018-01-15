@@ -1,17 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerabilty Roundup 32
-Date: Mon, 15 Jan 2018 08:17:56 +0000
-Message-ID: <33826.c357610869@nixpkgs.nixlore.dev>
-In-Reply-To: <33826@nixpkgs.nixlore.dev>
-References: <33826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvncserver: reduce dependencies; only use systemd on linux
+Date: Mon, 15 Jan 2018 08:18:04 +0000
+Message-ID: <33652.c357610894@nixpkgs.nixlore.dev>
+In-Reply-To: <33652@nixpkgs.nixlore.dev>
+References: <33652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33826#issuecomment-357610869
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33652#issuecomment-357610894
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I think it would be worthwhile to scan both master and 17.09. The resulting actions may be different for both - in master it is usually best to bump the version (if there is an upstream release), while in 17.09 we'll tend to backport patches.
-
-I'll try this approach the next time and we will see how far it goes.
+Thanks, looks nice in general.
