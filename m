@@ -1,31 +1,36 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeradius: 3.0.15 -> 3.0.16
-Date: Mon, 15 Jan 2018 18:33:21 +0000
-Message-ID: <33908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeradius: 3.0.15 -> 3.0.16
+Date: Mon, 15 Jan 2018 18:33:22 +0000
+Message-ID: <33908.patch.d8d17d101df8@nixpkgs.nixlore.dev>
+In-Reply-To: <33908@nixpkgs.nixlore.dev>
+References: <33908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33908/commits/d8d17d101df8d8809cd0427c619d00d23aab71d4
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/freeradius/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33908
-base-commit: af9724d9791fcda0217bd60dfdb7332fb181c9da
+diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
+index bf74ca81ced8..c6ec3d46dda3 100644
+--- a/pkgs/servers/freeradius/default.nix
++++ b/pkgs/servers/freeradius/default.nix
+@@ -40,11 +40,11 @@ assert withCollectd -> collectd != null;
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "freeradius-${version}";
+-  version = "3.0.15";
++  version = "3.0.16";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
+-    sha256 = "1qygf5if2xjzl7kfzwl428ydz5q1m0j5sx077n12v7znlgnwaagx";
++    sha256 = "062dw4ckaa7k2br16l3naz9dr7hvzqhpxdwam3klq1i44v4hvl1b";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
