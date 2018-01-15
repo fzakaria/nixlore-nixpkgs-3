@@ -1,17 +1,19 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] Home Assistant
-Date: Mon, 15 Jan 2018 12:15:02 +0000
-Message-ID: <33675.c357666513@nixpkgs.nixlore.dev>
-In-Reply-To: <33675@nixpkgs.nixlore.dev>
-References: <33675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: enforce python-modules path
+Date: Mon, 15 Jan 2018 12:23:19 +0000
+Message-ID: <33725.c357668440@nixpkgs.nixlore.dev>
+In-Reply-To: <33725@nixpkgs.nixlore.dev>
+References: <33725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675#issuecomment-357666513
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33725#issuecomment-357668440
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda, iirc I packaged everything which was mentioned in the requirements part of the `setup.py` from HA, but yes, it seems like it isn't there anymore.
+Alright, I reverted the awscli and aws_shell changes so the only remaining thing is that path-enforcing function for python-modules.nix. I don't care a lot of this PR so I might just close it.
 
-@all: Sorry for the low amount of input to this discussion from my side, but regarding my limitied knownledge about nix and nixOS, I'm probably not very helpful by packaging such a beast like HA.
+> The part that maybe creates more confusion is the ${name} and the omission of a path. Is the name the pname? What if that suddenly does not work because the pname starts with capital letter and the folder does not. And where does it get the expression from?
+
+The `name` is actually a relative path to the python-module. I expect most of the times it will match the `pname` but it's not necessary.
