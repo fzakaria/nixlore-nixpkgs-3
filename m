@@ -1,86 +1,60 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] wokring on luajit interpreters
-Date: Mon, 15 Jan 2018 15:53:17 +0000
-Message-ID: <33903.patch.9a11b581612b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] some more cleanup
+Date: Mon, 15 Jan 2018 15:53:18 +0000
+Message-ID: <33903.patch.f34aadf55147@nixpkgs.nixlore.dev>
 In-Reply-To: <33903@nixpkgs.nixlore.dev>
 References: <33903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/9a11b581612bd2a5dbb0f99cdc72f1afce02bef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/f34aadf551474b207c0f4f982c88aa36cfd51ef1
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/luajit/2.0.nix     |  9 +++++++++
- pkgs/development/interpreters/luajit/2.1.nix     |  6 ++++++
- pkgs/development/interpreters/luajit/default.nix |  1 -
- pkgs/top-level/all-packages.nix                  | 10 ++--------
- 4 files changed, 17 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/development/interpreters/luajit/2.0.nix
- create mode 100644 pkgs/development/interpreters/luajit/2.1.nix
+ pkgs/development/interpreters/lua-5/5.3.nix      | 2 +-
+ pkgs/development/interpreters/luajit/default.nix | 4 +---
+ pkgs/top-level/all-packages.nix                  | 3 ---
+ 3 files changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-new file mode 100644
-index 000000000000..eb17701dd6a8
---- /dev/null
-+++ b/pkgs/development/interpreters/luajit/2.0.nix
-@@ -0,0 +1,9 @@
-+{ self, callPackage, lib }:
-+callPackage ./default.nix {
-+    version = "2.0.5";
-+    isStable = true;
-+    sha256 = "0yg9q4q6v028bgh85317ykc9whgxgysp76qzaqgq55y6jy11yjw7";
-+    extraMeta = {
-+      platforms = lib.filter (p: p != "aarch64-linux") lib.meta.platforms;
-+    };
-+}
-diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
-new file mode 100644
-index 000000000000..510ac3eab732
---- /dev/null
-+++ b/pkgs/development/interpreters/luajit/2.1.nix
-@@ -0,0 +1,6 @@
-+{ self, callPackage, lib }:
-+callPackage ./default.nix {
-+  version = "2.1.0-beta3";
-+  isStable = false;
-+  sha256 = "1hyrhpkwjqsv54hnnx4cl8vk44h9d6c9w0fz1jfjz00w255y7lhs";
-+}
+diff --git a/pkgs/development/interpreters/lua-5/5.3.nix b/pkgs/development/interpreters/lua-5/5.3.nix
+index 84d84cd08086..3925979e4cd7 100644
+--- a/pkgs/development/interpreters/lua-5/5.3.nix
++++ b/pkgs/development/interpreters/lua-5/5.3.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, readline, compat ? false
+-, lua-setup-hook, callPackage
++, callPackage
+ , self
+ , packageOverrides ? (self: super: {})
+ }:
 diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index 8dcbfc2e915c..1e7ee45af7fc 100644
+index 1e7ee45af7fc..9142de3ad067 100644
 --- a/pkgs/development/interpreters/luajit/default.nix
 +++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -4,7 +4,6 @@
- , sha256
- , version
- , extraMeta ? {}
--, makeWrapper
- , lua-setup-hook
- , callPackage
- , self
+@@ -57,9 +57,7 @@ stdenv.mkDerivation rec {
+     ];
+     setupHook = lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
+ 
+-    passthru = let
+-      luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
+-    in rec {
++    passthru = rec {
+       buildEnv = callPackage ../lua-5/wrapper.nix { lua = self;
+       inherit (luaPackages) requiredLuaModules;
+       };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aabba90cc234..a58bc5f76cd9 100644
+index a58bc5f76cd9..d66115b8dbda 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7853,17 +7853,11 @@ in
-   luaPackages = lua52Packages;
+@@ -7859,9 +7859,6 @@ in
  
-   # override instead ?
--  luajit_2_0 = callPackages ../development/interpreters/luajit {
-+  luajit_2_0 = callPackage ../development/interpreters/luajit/2.0.nix {
-     self = luajit_2_0;
--    version = "2.0.5";
--    isStable = true;
--    sha256 = "0yg9q4q6v028bgh85317ykc9whgxgysp76qzaqgq55y6jy11yjw7";
--    extraMeta = {
--      platforms = lib.filter (p: p != "aarch64-linux") meta.platforms;
--    };
+   luajit_2_1 = callPackage ../development/interpreters/luajit/2.1.nix {
+     self = luajit_2_1;
+-    version = "2.1.0-beta3";
+-    isStable = false;
+-    sha256 = "1hyrhpkwjqsv54hnnx4cl8vk44h9d6c9w0fz1jfjz00w255y7lhs";
    };
  
--  luajit_2_1 = callPackages ../development/interpreters/luajit {
-+  luajit_2_1 = callPackage ../development/interpreters/luajit/2.1.nix {
-     self = luajit_2_1;
-     version = "2.1.0-beta3";
-     isStable = false;
+   luajit = luajit_2_1;
