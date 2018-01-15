@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <jannehess@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] evdi: 1.4.1+git2017-06-12 -> unstable-2018-01-12
-Date: Mon, 15 Jan 2018 17:47:31 +0000
-Message-ID: <33907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] evdi: Update to unstable
+Date: Mon, 15 Jan 2018 17:47:32 +0000
+Message-ID: <33907.patch.1dacc2aab981@nixpkgs.nixlore.dev>
+In-Reply-To: <33907@nixpkgs.nixlore.dev>
+References: <33907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33907/commits/1dacc2aab9814eacf167c01811cc15189405c850
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,36 @@ The currently packaged version does not work with the current kernel.
 This is why I updated to the currently unstable version which seems to
 be working here.
 There is currently no other way to use evdi on a recent kernel.
-
-###### Motivation for this change
-
-Evdi is not usable on a recent kernel.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/evdi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33907
-base-commit: af9724d9791fcda0217bd60dfdb7332fb181c9da
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+index 11d0a461da09..bbb88415de6e 100644
+--- a/pkgs/os-specific/linux/evdi/default.nix
++++ b/pkgs/os-specific/linux/evdi/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "evdi-${version}";
+-  version = "1.4.1+git2017-06-12";
++  version = "unstable-2018-01-12";
+ 
+   src = fetchFromGitHub {
+     owner = "DisplayLink";
+     repo = "evdi";
+-    rev = "ee1c578774e62fe4b08d92750620ed3094642160";
+-    sha256 = "1m3wkmw4hjpjax7rvhmpicz09d7vxcxklq797ddjg6ljvf12671b";
++    rev = "e7a08d08e3876efba8007e91df1b296f2447b8de";
++    sha256 = "01z7bx5rgpb5lc4c6dxfiv52ni25564djxmvmgy3d7r1x1mqhxgs";
+   };
+ 
+   buildInputs = [ kernel libdrm ];
+@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     license = licenses.gpl2;
+     homepage = http://www.displaylink.com/;
+-    broken = versionOlder kernel.version "4.9" || !stdenv.lib.versionOlder kernel.version "4.13";
++    broken = versionOlder kernel.version "4.9";
+   };
+ }
