@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvncserver: reduce dependencies; only use systemd on linux
-Date: Mon, 15 Jan 2018 09:25:10 +0000
-Message-ID: <33652.c357626121@nixpkgs.nixlore.dev>
-In-Reply-To: <33652@nixpkgs.nixlore.dev>
-References: <33652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.21.2 -> 0.21.3
+Date: Mon, 15 Jan 2018 09:28:05 +0000
+Message-ID: <33888.merged.1516008485@nixpkgs.nixlore.dev>
+In-Reply-To: <33888@nixpkgs.nixlore.dev>
+References: <33888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33652#issuecomment-357626121
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33888
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build aqemu
+Merged into master as 092aaf22f6b8da47bb367149a624fd05aee07c54.
