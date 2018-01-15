@@ -1,60 +1,90 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] some more cleanup
-Date: Mon, 15 Jan 2018 15:53:18 +0000
-Message-ID: <33903.patch.f34aadf55147@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] moved lua-setup-hook
+Date: Mon, 15 Jan 2018 15:53:19 +0000
+Message-ID: <33903.patch.72a8a475ea43@nixpkgs.nixlore.dev>
 In-Reply-To: <33903@nixpkgs.nixlore.dev>
 References: <33903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/f34aadf551474b207c0f4f982c88aa36cfd51ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/72a8a475ea433570e05994f566b226dc18a16e96
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/lua-5/5.3.nix      | 2 +-
- pkgs/development/interpreters/luajit/default.nix | 4 +---
- pkgs/top-level/all-packages.nix                  | 3 ---
- 3 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/interpreters/lua-5/5.2.nix | 4 ++--
+ pkgs/development/interpreters/lua-5/5.3.nix | 2 +-
+ pkgs/top-level/all-packages.nix             | 1 -
+ pkgs/top-level/lua-packages.nix             | 4 +++-
+ 4 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/5.3.nix b/pkgs/development/interpreters/lua-5/5.3.nix
-index 84d84cd08086..3925979e4cd7 100644
---- a/pkgs/development/interpreters/lua-5/5.3.nix
-+++ b/pkgs/development/interpreters/lua-5/5.3.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, readline, compat ? false
+diff --git a/pkgs/development/interpreters/lua-5/5.2.nix b/pkgs/development/interpreters/lua-5/5.2.nix
+index 222cf788dc30..afe927edc876 100644
+--- a/pkgs/development/interpreters/lua-5/5.2.nix
++++ b/pkgs/development/interpreters/lua-5/5.2.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, readline
+ # compiles compatibility layer with lua5.1
+ , compat ? false
 -, lua-setup-hook, callPackage
 +, callPackage
  , self
  , packageOverrides ? (self: super: {})
  }:
-diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index 1e7ee45af7fc..9142de3ad067 100644
---- a/pkgs/development/interpreters/luajit/default.nix
-+++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -57,9 +57,7 @@ stdenv.mkDerivation rec {
-     ];
-     setupHook = lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
--    passthru = let
--      luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
--    in rec {
-+    passthru = rec {
-       buildEnv = callPackage ../lua-5/wrapper.nix { lua = self;
-       inherit (luaPackages) requiredLuaModules;
-       };
+   LuaPathSearchPaths    = luaPackages.getLuaPath luaversion;
+   LuaCPathSearchPaths   = luaPackages.getLuaCPath luaversion;
+-  setupHook = lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
++  setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
+ 
+   src = fetchurl {
+     url = "https://www.lua.org/ftp/${name}.tar.gz";
+diff --git a/pkgs/development/interpreters/lua-5/5.3.nix b/pkgs/development/interpreters/lua-5/5.3.nix
+index 3925979e4cd7..2fca8bb4fe72 100644
+--- a/pkgs/development/interpreters/lua-5/5.3.nix
++++ b/pkgs/development/interpreters/lua-5/5.3.nix
+@@ -4,7 +4,7 @@
+ , packageOverrides ? (self: super: {})
+ }:
+ let
+-    luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
++  luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
+ in
+ stdenv.mkDerivation rec {
+   name = "lua-${version}";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a58bc5f76cd9..d66115b8dbda 100644
+index d66115b8dbda..1ac787337452 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7859,9 +7859,6 @@ in
+@@ -7823,7 +7823,6 @@ in
+   wabt = callPackage ../development/tools/wabt { };
  
-   luajit_2_1 = callPackage ../development/interpreters/luajit/2.1.nix {
-     self = luajit_2_1;
--    version = "2.1.0-beta3";
--    isStable = false;
--    sha256 = "1hyrhpkwjqsv54hnnx4cl8vk44h9d6c9w0fz1jfjz00w255y7lhs";
-   };
+   ### LUA MODULES
+-  lua-setup-hook = callPackage ../development/interpreters/lua-5/setup-hook.nix { };
  
-   luajit = luajit_2_1;
+   lua5_1 = callPackage ../development/interpreters/lua-5/5.1.nix {
+     self = lua5_1;
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 513b31724742..951044bbfa4e 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -27,6 +27,8 @@ let
+   isLua53 = lua.luaversion == "5.3";
+   isLuaJIT = (builtins.parseDrvName lua.name).name == "luajit";
+ 
++  lua-setup-hook = callPackage ../development/interpreters/lua-5/setup-hook.nix { };
++
+   # Check whether a derivation provides a lua module.
+   hasLuaModule = drv: drv ? luaModule ;
+ 
+@@ -77,7 +79,7 @@ with self; {
+      "lib/lua/${majorVersion}/?.so" "share/lua/${majorVersion}/?.so" "share/lua/${majorVersion}/?/init.so"
+   ];
+ 
+-  inherit toLuaModule;
++  inherit toLuaModule lua-setup-hook;
+   inherit requiredLuaModules luaOlder luaAtLeast
+     isLua51 isLua52 isLuaJIT buildLuarocksPackage buildLuaPackage lua callPackage;
+ 
