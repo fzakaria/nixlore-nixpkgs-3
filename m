@@ -1,37 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.uri: 1.9.5 -> 1.9.6
-Date: Mon, 15 Jan 2018 04:10:45 +0000
-Message-ID: <33880.patch.bed805f4edd0@nixpkgs.nixlore.dev>
-In-Reply-To: <33880@nixpkgs.nixlore.dev>
-References: <33880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netsniff-ng: 0.6.2 -> 0.6.3
+Date: Mon, 15 Jan 2018 04:20:56 +0000
+Message-ID: <33881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33880/commits/bed805f4edd0f5ba561087b76b39f5cc912297d0
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33881
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/uri/default.nix b/pkgs/development/ocaml-modules/uri/default.nix
-index 535af5708218..5059ef24aa32 100644
---- a/pkgs/development/ocaml-modules/uri/default.nix
-+++ b/pkgs/development/ocaml-modules/uri/default.nix
-@@ -3,12 +3,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.9.5";
-+  version = "1.9.6";
-   name = "ocaml${ocaml.version}-uri-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-uri/releases/download/v${version}/uri-${version}.tbz";
--    sha256 = "11cix26fisjbzd1kj12a78wjf3bfgaxpj8nz88bl3dssdakhswyc";
-+    sha256 = "1m845rwd70wi4iijkrigyz939m1x84ba70hvv0d9sgk6971w4kz0";
-   };
- 
-   unpackCmd = "tar -xjf $curSrc";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33881
+base-commit: 7e0402632d35817bd567da0909439176115a8cf3
