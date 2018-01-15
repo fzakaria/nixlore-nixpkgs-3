@@ -1,33 +1,55 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apache-directory-studio: add missing desktop item
-Date: Mon, 15 Jan 2018 09:55:56 +0000
-Message-ID: <33893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apache-directory-studio: add missing desktop item
+Date: Mon, 15 Jan 2018 09:55:57 +0000
+Message-ID: <33893.patch.524141e3f785@nixpkgs.nixlore.dev>
+In-Reply-To: <33893@nixpkgs.nixlore.dev>
+References: <33893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33893/commits/524141e3f785958e5ae34495af701a1e8a2cea80
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I added Apache Directory Studio, but didn't find it in my application menu.
-This adds the missing `.desktop` file.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../apache-directory-studio/default.nix         | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33893
-base-commit: 092aaf22f6b8da47bb367149a624fd05aee07c54
+diff --git a/pkgs/applications/networking/apache-directory-studio/default.nix b/pkgs/applications/networking/apache-directory-studio/default.nix
+index 36d0c9e4acf6..b6702a4e1d9c 100644
+--- a/pkgs/applications/networking/apache-directory-studio/default.nix
++++ b/pkgs/applications/networking/apache-directory-studio/default.nix
+@@ -1,9 +1,20 @@
+-{ stdenv, fetchurl, xorg, jre, makeWrapper }:
++{ stdenv, fetchurl, xorg, jre, makeWrapper, makeDesktopItem }:
+ 
+ let
+   rpath = stdenv.lib.makeLibraryPath (with xorg; [
+     libXtst
+   ]);
++
++  desktopItem = makeDesktopItem {
++    name = "apache-directory-studio";
++    exec = "ApacheDirectoryStudio";
++    icon = "apache-directory-studio";
++    comment = "Eclipse-based LDAP browser and directory client";
++    desktopName = "Apache Directory Studio";
++    genericName = "Apache Directory Studio";
++    categories = "Java;Network";
++  };
++
+ in
+ stdenv.mkDerivation rec {
+   name = "apache-directory-studio-${version}";
+@@ -36,6 +47,10 @@ stdenv.mkDerivation rec {
+         "$out/bin/ApacheDirectoryStudio" \
+         --prefix PATH : "${jre}/bin" \
+         --prefix LD_LIBRARY_PATH : "${rpath}"
++    mkdir -p "$out/share/pixmaps"
++    cp icon.xpm $out/share/pixmaps/apache-directory-studio.xpm
++    mkdir -p "$out/share/applications"
++    cp ${desktopItem}/share/applications/* $out/share/applications
+   '';
+ 
+   meta = with stdenv.lib; {
