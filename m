@@ -1,12 +1,12 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvncserver: reduce dependencies; only use systemd on linux
-Date: Mon, 15 Jan 2018 12:09:53 +0000
-Message-ID: <33652.r88799610@nixpkgs.nixlore.dev>
-In-Reply-To: <33652@nixpkgs.nixlore.dev>
-References: <33652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcm2niix: init at 1.0.20170130
+Date: Mon, 15 Jan 2018 12:10:12 +0000
+Message-ID: <33883.r88799685@nixpkgs.nixlore.dev>
+In-Reply-To: <33883@nixpkgs.nixlore.dev>
+References: <33883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33652#pullrequestreview-88799610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33883#pullrequestreview-88799685
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 Success for system: aarch64-linux
 
 ```
-copying path '/nix/store/2w45575p6lhwpaw7s18347h7y6706hw4-libXxf86vm-1.1.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/h8w2r13h0gmyadq7k33qij67r30v4c0z-libXdamage-1.1.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/3iilfwjmsqqc1fwa74qx628x5pmqpsdd-libXxf86misc-1.0.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/j5mjz0l7mdw152n0xy7d4a7m1qp6q0cs-libXtst-1.2.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/jc1qipkqxhjpwrn1a1gjc90zccgng5m0-libXrandr-1.5.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/ci0s6xbragj78x5jgbi6xf564p4b1c1l-libdmx-1.1.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/bs36kz802wwh2swig3wqd4fcnx30isv1-libXxf86dga-1.1.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/bf4i542ff29a95dj7gvnpn6qqnqzhcbq-xdpyinfo-1.3.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/xhx5mj7ly5knkil0zn157pssrm0mwi4a-x11vnc-0.9.13' from 'https://cache.nixos.org'...
-/nix/store/xhx5mj7ly5knkil0zn157pssrm0mwi4a-x11vnc-0.9.13
+-- Install configuration: "Release"
+-- Installing: /nix/store/dynvqc5wn4lwji40d4y1d56rjl7ng4qp-dcm2niix-1.0.20170130/bin/dcm2niix
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dynvqc5wn4lwji40d4y1d56rjl7ng4qp-dcm2niix-1.0.20170130
+shrinking /nix/store/dynvqc5wn4lwji40d4y1d56rjl7ng4qp-dcm2niix-1.0.20170130/bin/dcm2niix
+strip is /nix/store/c6qj0j45xizkrx58i65j75a5ysmqhgrs-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dynvqc5wn4lwji40d4y1d56rjl7ng4qp-dcm2niix-1.0.20170130/bin
+patching script interpreter paths in /nix/store/dynvqc5wn4lwji40d4y1d56rjl7ng4qp-dcm2niix-1.0.20170130
+checking for references to /build in /nix/store/dynvqc5wn4lwji40d4y1d56rjl7ng4qp-dcm2niix-1.0.20170130...
+/nix/store/dynvqc5wn4lwji40d4y1d56rjl7ng4qp-dcm2niix-1.0.20170130
 ```
