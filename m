@@ -1,13 +1,13 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "ashgillman" <ashgillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dcm2niix: init at 1.0.20170130
-Date: Mon, 15 Jan 2018 06:55:10 +0000
-Message-ID: <33883.rc161440331@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2018 06:57:54 +0000
+Message-ID: <33883.rc161440622@nixpkgs.nixlore.dev>
 In-Reply-To: <33883.rc161436056@nixpkgs.nixlore.dev>
 References: <33883@nixpkgs.nixlore.dev> <33883.rc161436056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33883#discussion_r161440331
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33883#discussion_r161440622
+X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = [ stdenv.lib.maintainers.ashgillman ];
 > +    platforms = stdenv.lib.platforms.linux;
 
-We have a bot (@GrahamcOfBorg) that will at least do a build test on darwin.
+cool, cheers
