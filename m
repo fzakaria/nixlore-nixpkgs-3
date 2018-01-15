@@ -1,82 +1,69 @@
 From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] hyperscan: init at 4.6.0
-Date: Mon, 15 Jan 2018 06:42:49 +0000
-Message-ID: <33886.patch.a0854a8230dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libnet: add 1.1.6.
+Date: Mon, 15 Jan 2018 06:42:50 +0000
+Message-ID: <33886.patch.56b45dfd3939@nixpkgs.nixlore.dev>
 In-Reply-To: <33886@nixpkgs.nixlore.dev>
 References: <33886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886/commits/a0854a8230dc35c26276a4c1ee1882b42955cc37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886/commits/56b45dfd393966fb7a2e773d03b1e31245d180a7
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/hyperscan/default.nix           | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/libraries/hyperscan/default.nix
+ pkgs/development/libraries/libnet/1.1.nix | 30 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/libnet/1.1.nix
 
-diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
+diff --git a/pkgs/development/libraries/libnet/1.1.nix b/pkgs/development/libraries/libnet/1.1.nix
 new file mode 100644
-index 000000000000..30827c9048cc
+index 000000000000..2392b7c3ee7f
 --- /dev/null
-+++ b/pkgs/development/libraries/hyperscan/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv
-+, fetchurl
-+, pkgconfig
-+, boost
-+, cmake
-+, python
-+, ragel
-+}:
++++ b/pkgs/development/libraries/libnet/1.1.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl }:
 +
 +let
 +
 +in
 +stdenv.mkDerivation rec {
-+  name = "hyperscan-${version}";
-+  version = "4.6.0";
++  name = "libnet-${version}";
++  version = "1.1.6";
 +
 +  src = fetchurl {
-+    url = "https://github.com/intel/hyperscan/archive/v${version}.tar.gz";
-+    sha256 = "05d8zpjcm13lldkzcxafkabllzgv10nrhgfazsrag9l2bqpgryqd";
++    url = "mirror://sourceforge/libnet-dev/${name}.tar.gz";
++    sha256 = "0yj6xjk1wwfhqsfjf32hw5jcjvf86f22d84kzirbddn44mcbp4nk";
 +  };
 +
-+  nativeBuildInputs = [
-+    boost
-+    cmake
-+    pkgconfig
-+    python
-+    ragel
++  configureFlags = [
++    "--localstatedir=/var"
++    "--sysconfdir=/etc"
 +  ];
 +
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = [
-+    "-DBUILD_AVX512=ON"
-+    "-DBUILD_SHARED_LIBS=ON"
++  installFlags = [
++    "sysconfdir=\${out}/etc"
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://01.org/hyperscan;
-+    description = "A high-performance multiple regex matching library";
-+    license = [ licenses.bsd3 licenses.bsd2 licenses.boost ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
++    homepage = https://github.com/sam-github/libnet;
++    description = "Portable framework for low-level network packet construction";
++    licenses = [ licenses.bsd2 licenses.bsd3 ];
++    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ad77d0f98a8..2fa9aa28fdc0 100644
+index 2fa9aa28fdc0..57497c7ae44a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15474,6 +15474,8 @@ with pkgs;
+@@ -9739,6 +9739,8 @@ with pkgs;
  
-   hydrogen = callPackage ../applications/audio/hydrogen { };
+   libnet = callPackage ../development/libraries/libnet { };
  
-+  hyperscan = callPackage ../development/libraries/hyperscan { };
++  libnet_1_1 = callPackage ../development/libraries/libnet/1.1.nix { };
 +
-   hyper = callPackage ../applications/misc/hyper { inherit (gnome2) GConf; };
-   hyperterm = self.hyper;
+   libnetfilter_conntrack = callPackage ../development/libraries/libnetfilter_conntrack { };
  
+   libnetfilter_cthelper = callPackage ../development/libraries/libnetfilter_cthelper { };
