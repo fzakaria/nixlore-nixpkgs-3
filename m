@@ -1,21 +1,35 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxel: init at 0.7.2
-Date: Mon, 15 Jan 2018 19:32:28 +0000
-Message-ID: <33882.r88915317@nixpkgs.nixlore.dev>
-In-Reply-To: <33882@nixpkgs.nixlore.dev>
-References: <33882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: glibc: fix CVE-2018-1000001 (getcwd() absolute path issue)
+Date: Mon, 15 Jan 2018 19:49:32 +0000
+Message-ID: <33909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33882#pullrequestreview-88915317
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33909
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Execution fails for me:
-```
-./result/bin/goxel
-./result/bin/goxel: relocation error: /nix/store/q3wx1gab2ysnk5nyvyyg56ana2v4r2ar-glibc-2.24/lib/libpthread.so.0: symbol __libc_dl_error_tsd, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
-```
+Fixing CVE-2018-1000001.
+
+I am currently trying to verify if stuff obviously breaks. My build machine just started building...
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33909
+base-commit: af9724d9791fcda0217bd60dfdb7332fb181c9da
