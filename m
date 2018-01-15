@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow using existing ACME certificate
-Date: Mon, 15 Jan 2018 13:47:14 +0000
-Message-ID: <33900.rc161522201@nixpkgs.nixlore.dev>
-In-Reply-To: <33900.rc161519788@nixpkgs.nixlore.dev>
-References: <33900@nixpkgs.nixlore.dev> <33900.rc161519788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: 6.1.2 -> 7.0.0
+Date: Mon, 15 Jan 2018 13:49:17 +0000
+Message-ID: <33895.merged.1516024157@nixpkgs.nixlore.dev>
+In-Reply-To: <33895@nixpkgs.nixlore.dev>
+References: <33895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33900#discussion_r161522201
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33895
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -194,7 +197,7 @@ let
->              ${concatMapStringsSep "\n" listenString redirectListen}
->  
->              server_name ${vhost.serverName} ${concatStringsSep " " vhost.serverAliases};
-> -            ${optionalString vhost.enableACME acmeLocation}
-> +            ${acmeLocation}
-
-I do not understand what you mean. Unless `(vhost.enableACME || vhost.useACMEHost != null)` is true, the variable will contain an empty string. I chose to move the condition back to `acmeLocation` definition in order to reduce duplication.
+Merged into master as 4c63cc8c4b05d53794f03d5c4499ff056b24e62c.
