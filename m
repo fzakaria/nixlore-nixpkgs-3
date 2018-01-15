@@ -1,42 +1,73 @@
 From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libnet: add 1.1.6.
-Date: Mon, 15 Jan 2018 06:42:50 +0000
-Message-ID: <33886.patch.56b45dfd3939@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] libprelude: init at 4.1.0
+Date: Mon, 15 Jan 2018 06:42:51 +0000
+Message-ID: <33886.patch.ca243391b55b@nixpkgs.nixlore.dev>
 In-Reply-To: <33886@nixpkgs.nixlore.dev>
 References: <33886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886/commits/56b45dfd393966fb7a2e773d03b1e31245d180a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886/commits/ca243391b55b7cdcd17940da83b51ad0a665e9b2
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libnet/1.1.nix | 30 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/libnet/1.1.nix
+ .../libraries/libprelude/default.nix          | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/libraries/libprelude/default.nix
 
-diff --git a/pkgs/development/libraries/libnet/1.1.nix b/pkgs/development/libraries/libnet/1.1.nix
+diff --git a/pkgs/development/libraries/libprelude/default.nix b/pkgs/development/libraries/libprelude/default.nix
 new file mode 100644
-index 000000000000..2392b7c3ee7f
+index 000000000000..16eb36459a09
 --- /dev/null
-+++ b/pkgs/development/libraries/libnet/1.1.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/development/libraries/libprelude/default.nix
+@@ -0,0 +1,64 @@
++{ stdenv
++, fetchurl
++, pkgconfig
++, bison
++, flex
++, gnutls
++, lua
++, perl
++, python
++, ruby
++, swig
++}:
 +
 +let
 +
 +in
 +stdenv.mkDerivation rec {
-+  name = "libnet-${version}";
-+  version = "1.1.6";
++  name = "libprelude-${version}";
++  version = "4.1.0";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/libnet-dev/${name}.tar.gz";
-+    sha256 = "0yj6xjk1wwfhqsfjf32hw5jcjvf86f22d84kzirbddn44mcbp4nk";
++    url = "https://www.prelude-siem.org/attachments/download/831/libprelude-4.1.0.tar.gz";
++    sha256 = "0bana4wq4n64i90pxjljksi34yvvja8pib86qq1nj4y45zp5pvi1";
 +  };
++
++  nativeBuildInputs = [
++    bison
++    flex
++    pkgconfig
++    swig
++  ];
++
++  buildInputs = [
++    gnutls
++  ];
++
++  propagatedBuildInputs = [
++    lua
++    perl
++    python
++    ruby
++  ];
++
++  enableParallelBuilding = true;
 +
 +  configureFlags = [
 +    "--localstatedir=/var"
@@ -44,26 +75,29 @@ index 000000000000..2392b7c3ee7f
 +  ];
 +
 +  installFlags = [
++    "PRELUDE_SPOOL_DIR=\${TMPDIR}"
++    "PRELUDE_CONFIG_DIR=\${out}/etc"
++    "localstatedir=\${TMPDIR}"
 +    "sysconfdir=\${out}/etc"
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/sam-github/libnet;
-+    description = "Portable framework for low-level network packet construction";
-+    licenses = [ licenses.bsd2 licenses.bsd3 ];
-+    platforms = platforms.unix;
++    homepage = https://www.prelude-siem.org/projects/libprelude;
++    description = "IDMEF transport library used by all Prelude agents";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2fa9aa28fdc0..57497c7ae44a 100644
+index 57497c7ae44a..00cdaf06feae 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9739,6 +9739,8 @@ with pkgs;
+@@ -3260,6 +3260,8 @@ with pkgs;
  
-   libnet = callPackage ../development/libraries/libnet { };
+   libpointmatcher = callPackage ../development/libraries/libpointmatcher { };
  
-+  libnet_1_1 = callPackage ../development/libraries/libnet/1.1.nix { };
++  libprelude = callPackage ../development/libraries/libprelude { };
 +
-   libnetfilter_conntrack = callPackage ../development/libraries/libnetfilter_conntrack { };
+   libtorrent = callPackage ../tools/networking/p2p/libtorrent { };
  
-   libnetfilter_cthelper = callPackage ../development/libraries/libnetfilter_cthelper { };
+   libmpack = callPackage ../development/libraries/libmpack { };
