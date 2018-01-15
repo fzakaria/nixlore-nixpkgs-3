@@ -1,128 +1,123 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] cleanup
-Date: Mon, 15 Jan 2018 15:53:15 +0000
-Message-ID: <33903.patch.8487b4caea4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] saving luajit interpreter
+Date: Mon, 15 Jan 2018 15:53:16 +0000
+Message-ID: <33903.patch.a68c31fb382b@nixpkgs.nixlore.dev>
 In-Reply-To: <33903@nixpkgs.nixlore.dev>
 References: <33903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/8487b4caea4da1015ea8b250aa0d93c076b0c769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/a68c31fb382b72b376a1154d54a692fa9b645e2f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/lua-5/5.1.nix |  1 -
- pkgs/development/interpreters/lua-5/5.2.nix |  2 --
- pkgs/development/interpreters/lua-5/5.3.nix | 20 ++++++++++++--------
- pkgs/top-level/all-packages.nix             |  7 -------
- 4 files changed, 12 insertions(+), 18 deletions(-)
+ .../interpreters/luajit/default.nix           | 66 ++++++++++---------
+ 1 file changed, 34 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/5.1.nix b/pkgs/development/interpreters/lua-5/5.1.nix
-index 20a6b4b980a9..4a5334a73616 100644
---- a/pkgs/development/interpreters/lua-5/5.1.nix
-+++ b/pkgs/development/interpreters/lua-5/5.1.nix
-@@ -22,7 +22,6 @@ stdenv.mkDerivation rec {
-     sha256 = "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333";
-   };
- 
--  # helper functions for dealing with LUA_PATH and LUA_CPATH
-   LuaPathSearchPaths    = luaPackages.getLuaPath luaversion;
-   LuaCPathSearchPaths   = luaPackages.getLuaCPath luaversion;
-   setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
-diff --git a/pkgs/development/interpreters/lua-5/5.2.nix b/pkgs/development/interpreters/lua-5/5.2.nix
-index f67f63849def..222cf788dc30 100644
---- a/pkgs/development/interpreters/lua-5/5.2.nix
-+++ b/pkgs/development/interpreters/lua-5/5.2.nix
-@@ -19,10 +19,8 @@ stdenv.mkDerivation rec {
-   luaversion = "5.2";
-   version = "${luaversion}.4";
- 
--  # helper functions for dealing with LUA_PATH and LUA_CPATH
-   LuaPathSearchPaths    = luaPackages.getLuaPath luaversion;
-   LuaCPathSearchPaths   = luaPackages.getLuaCPath luaversion;
--
-   setupHook = lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
- 
-   src = fetchurl {
-diff --git a/pkgs/development/interpreters/lua-5/5.3.nix b/pkgs/development/interpreters/lua-5/5.3.nix
-index 82a213bad882..84d84cd08086 100644
---- a/pkgs/development/interpreters/lua-5/5.3.nix
-+++ b/pkgs/development/interpreters/lua-5/5.3.nix
-@@ -1,9 +1,11 @@
- { stdenv, fetchurl, readline, compat ? false
- , lua-setup-hook, callPackage
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+index 89e4cd3d98bc..8dcbfc2e915c 100644
+--- a/pkgs/development/interpreters/luajit/default.nix
++++ b/pkgs/development/interpreters/luajit/default.nix
+@@ -1,14 +1,18 @@
+-{ stdenv, lib, fetchurl, hostPlatform
++{ stdenv, lib, fetchurl
+ , name ? "luajit-${version}"
+ , isStable
+ , sha256
+ , version
+ , extraMeta ? {}
+ , makeWrapper
+-, lua-setup-hook, callPackage
++, lua-setup-hook
++, callPackage
  , self
 -, luaPackages, packageOverrides ? (self: super: {})
 +, packageOverrides ? (self: super: {})
  }:
--
 +let
-+    luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
++  luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
 +in
  stdenv.mkDerivation rec {
-   name = "lua-${version}";
-   luaversion = "5.3";
-@@ -14,6 +16,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0c2eed3f960446e1a3e4b9a1ca2f3ff893b6ce41942cf54d5dd59ab4b3b058ac";
+   inherit name version;
+   pname = "luajit";
+@@ -17,7 +21,7 @@ stdenv.mkDerivation rec {
+     inherit sha256;
    };
  
-+  LuaPathSearchPaths    = luaPackages.getLuaPath luaversion;
-+  LuaCPathSearchPaths   = luaPackages.getLuaCPath luaversion;
-+  setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
-+
-   buildInputs = [ readline ];
+-  majorVersion = "5.1";
++  luaversion = "5.1";
  
-   patches = if stdenv.isDarwin then [ ./5.2.darwin.patch ] else [];
-@@ -58,12 +64,10 @@ stdenv.mkDerivation rec {
-     ln -s "$out/lib/pkgconfig/lua.pc" "$out/lib/pkgconfig/lua${luaversion}.pc"
-   '';
+   patchPhase = ''
+     substituteInPlace Makefile \
+@@ -36,43 +40,41 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
--  passthru = let
--    luaPackages = callPackage ../../../top-level/lua-packages.nix {lua=self; overrides=packageOverrides;};
--  in rec {
--    # executable = "${libPrefix}m";
--    buildEnv = callPackage ./wrapper.nix { lua = self;
--    inherit (luaPackages) requiredLuaModules;
-+  passthru = rec {
-+    buildEnv = callPackage ./wrapper.nix {
-+      lua = self;
+   installPhase   = ''
+-    make install PREFIX="$out"
+-    ( cd "$out/include"; ln -s luajit-*/* . )
+-    ln -s "$out"/bin/luajit-* "$out"/bin/lua
+-  ''
+-    + stdenv.lib.optionalString (!isStable)
+-      ''
+-        ln -s "$out"/bin/luajit-* "$out"/bin/luajit
+-      '';
++      make install PREFIX="$out"
++      ( cd "$out/include"; ln -s luajit-*/* . )
++      ln -s "$out"/bin/luajit-* "$out"/bin/lua
++    ''
++    + stdenv.lib.optionalString (!isStable) ''
++      ln -s "$out"/bin/luajit-* "$out"/bin/luajit
++    '';
+ 
+-      LuaPathSearchPaths    = [
+-        "lib/lua/${majorVersion}/?.lua" "share/lua/${majorVersion}/?.lua"
+-        "share/lua/${majorVersion}/?/init.lua" "lib/lua/${majorVersion}/?/init.lua"
+-        "share/${name}/?.lua"
+-      ];
+-      LuaCPathSearchPaths   = [
+-        "lib/lua/${majorVersion}/?.so" "share/lua/${majorVersion}/?.so"
+-      ];
+-      setupHook = lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
++    LuaPathSearchPaths    = [
++      "lib/lua/${luaversion}/?.lua" "share/lua/${luaversion}/?.lua"
++      "share/lua/${luaversion}/?/init.lua" "lib/lua/${luaversion}/?/init.lua"
++      "share/${name}/?.lua"
++    ];
++    LuaCPathSearchPaths   = [
++      "lib/lua/${luaversion}/?.so" "share/lua/${luaversion}/?.so"
++    ];
++    setupHook = lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
+ 
+-      passthru = let
+-        luaPackages = callPackage ../../../top-level/lua-packages.nix {lua=self; overrides=packageOverrides;};
+-      in rec {
+-        # executable = "${libPrefix}m";
+-        buildEnv = callPackage ../lua-5/wrapper.nix { lua = self;
+-        inherit (luaPackages) requiredLuaModules;
+-        };
+-        withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages;};
+-        pkgs = luaPackages;
+-        interpreter = "${self}/bin/lua";
++    passthru = let
++      luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
++    in rec {
++      buildEnv = callPackage ../lua-5/wrapper.nix { lua = self;
 +      inherit (luaPackages) requiredLuaModules;
-     };
-     withPackages = import ./with-packages.nix { inherit buildEnv luaPackages;};
-     pkgs = luaPackages;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86c61e5fba8e..aabba90cc234 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7825,29 +7825,22 @@ in
-   ### LUA MODULES
-   lua-setup-hook = callPackage ../development/interpreters/lua-5/setup-hook.nix { };
+       };
++      withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages;};
++      pkgs = luaPackages;
++      interpreter = "${self}/bin/lua";
++    };
  
--  # don't add ./?.lua or if you do it change the checks
--  # else every folder is going to be added and generate
--  # "/bin/tar: Argument list too long'
-   lua5_1 = callPackage ../development/interpreters/lua-5/5.1.nix {
-     self = lua5_1;
+   meta = with stdenv.lib; extraMeta // {
+     description = "High-performance JIT compiler for Lua 5.1";
+     homepage    = http://luajit.org;
+     license     = licenses.mit;
+     platforms   = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers ; [ thoughtpolice smironov vcunat andir ];
++    maintainers = with maintainers; [ thoughtpolice smironov vcunat andir ];
    };
-   lua5_2 = callPackage ../development/interpreters/lua-5/5.2.nix {
-     self = lua5_2;
--    # inherit getLuaPath getLuaCPath;
-   };
-   lua5_2_compat = callPackage ../development/interpreters/lua-5/5.2.nix {
-     compat = true;
-     self = lua5_2;
--    # inherit getLuaPath getLuaCPath;
-   };
-   lua5_3 = callPackage ../development/interpreters/lua-5/5.3.nix {
-     self = lua5_3;
--    # inherit getLuaPath getLuaCPath;
-   };
-   lua5_3_compat = callPackage ../development/interpreters/lua-5/5.3.nix {
-     compat = true;
-     self = lua5_3;
--    # inherit getLuaPath getLuaCPath;
-   };
-   lua5 = lua5_2_compat;
-   lua = lua5;
+ }
+ 
