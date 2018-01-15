@@ -1,15 +1,29 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 9.2.0 -> 12.2.2
-Date: Mon, 15 Jan 2018 10:07:10 +0000
-Message-ID: <33894.c357637095@nixpkgs.nixlore.dev>
-In-Reply-To: <33894@nixpkgs.nixlore.dev>
-References: <33894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tokei: 6.1.2 -> 7.0.0
+Date: Mon, 15 Jan 2018 10:34:22 +0000
+Message-ID: <33895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33894#issuecomment-357637095
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33895
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for working on this. You must also update the sha256 of ceph otherwise you will build the old version with a new name ;)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33895
+base-commit: 6e84522610598da609f47409c3d7701b709d77cc
