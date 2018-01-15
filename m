@@ -1,35 +1,31 @@
-From: "Alain Lehmann" <alain.lehmann@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kpcli: Fix darwin build
-Date: Mon, 15 Jan 2018 21:30:51 +0000
-Message-ID: <33913.patch.f198189177de@nixpkgs.nixlore.dev>
-In-Reply-To: <33913@nixpkgs.nixlore.dev>
-References: <33913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skim: init at 0.3.1
+Date: Mon, 15 Jan 2018 21:39:22 +0000
+Message-ID: <33914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33913/commits/f198189177de72d6c7f299ebc92977ebe89b6632
-X-GitHub-Login: ciderale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33914
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding MacPasteboard to perl path to support using clipboard on darwin
----
- pkgs/tools/security/kpcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/kpcli/default.nix b/pkgs/tools/security/kpcli/default.nix
-index 8d2ac2af010c..3776c883ac71 100644
---- a/pkgs/tools/security/kpcli/default.nix
-+++ b/pkgs/tools/security/kpcli/default.nix
-@@ -19,9 +19,9 @@ stdenv.mkDerivation rec {
-     chmod +x $out/bin/kpcli
- 
-     wrapProgram $out/bin/kpcli --set PERL5LIB \
--      "${with perlPackages; stdenv.lib.makePerlPath [
-+      "${with perlPackages; stdenv.lib.makePerlPath ([
-          CaptureTiny Clipboard Clone CryptRijndael SortNaturally TermReadKey TermShellUI FileKeePass TermReadLineGnu XMLParser
--      ]}"
-+      ] ++ stdenv.lib.optional stdenv.isDarwin MacPasteboard)}"
-   '';
- 
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33914
+base-commit: 9059c93b8436f6d591d956111dc6be02adb84436
