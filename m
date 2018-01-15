@@ -1,19 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Set man page path correctly
-Date: Sun, 14 Jan 2018 18:39:57 +0000
-Message-ID: <23601.c357532024@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2018 03:05:11 +0000
+Message-ID: <23601.c357571906@nixpkgs.nixlore.dev>
 In-Reply-To: <23601@nixpkgs.nixlore.dev>
 References: <23601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-357532024
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-357571906
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree with putting this in `nix-profile*.sh`. That script sets what is needed to run builds with the package manager. Man pages is a separate issue. As I wrote in https://github.com/NixOS/nix/pull/1782 we just got rid of `ASPELL_PATH` as well. 
+> The solution is to build a derivation that wraps e.g. man and sets the env var accordingly, similar as what is done with aspell.
 
-The solution is to build a derivation that wraps e.g. `man` and sets the env var accordingly, similar as what is done with `aspell`.
-
-For user friendliness installers could be made that, as part of the installation process, would install these derivations.
+Do you think we should also remove MANPATH from NixOS profile? Right now I think MANPATH is set somewhere in NixOS which is probably why more people aren't complaining about man not working. It would be nice to handle this entirely within nixpkgs so both NixOS and non-NixOS can benefit equally. There might be a technical reason why it's not possible though.
