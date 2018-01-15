@@ -1,26 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sudo: define extra rules in Nix language
-Date: Mon, 15 Jan 2018 18:28:22 +0000
-Message-ID: <33905.rc161589782@nixpkgs.nixlore.dev>
-In-Reply-To: <33905.patch.2ed7a7de16d8@nixpkgs.nixlore.dev>
-References: <33905@nixpkgs.nixlore.dev> <33905.patch.2ed7a7de16d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeradius: 3.0.15 -> 3.0.16
+Date: Mon, 15 Jan 2018 18:33:21 +0000
+Message-ID: <33908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33905#discussion_r161589782
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33908
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-> @@ -47,6 +63,80 @@ in
->          '';
->      };
-> 
-> +    security.sudo.extraRules = mkOption {
-> +      description = ''
-> +        Define specifc rules to be in the <filename>sudoers</filename> file.
-> +      '';
-> +      default = [];
+###### Motivation for this change
 
-Can you add also an example here?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33908
+base-commit: af9724d9791fcda0217bd60dfdb7332fb181c9da
