@@ -1,98 +1,105 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] some cleanup
-Date: Mon, 15 Jan 2018 15:53:12 +0000
-Message-ID: <33903.patch.3a2e31e69c95@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] WIP
+Date: Mon, 15 Jan 2018 15:53:13 +0000
+Message-ID: <33903.patch.da2725ae3ae0@nixpkgs.nixlore.dev>
 In-Reply-To: <33903@nixpkgs.nixlore.dev>
 References: <33903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/3a2e31e69c95e902cb067526d6a27444af989686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903/commits/da2725ae3ae0dadf3c2cc0858420e43e7cff7312
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/lua-5/5.1.nix        | 14 ++++++--------
- pkgs/development/interpreters/lua-5/5.2.nix        | 11 ++++-------
- pkgs/development/interpreters/lua-5/setup-hook.nix |  2 +-
- 3 files changed, 11 insertions(+), 16 deletions(-)
+ pkgs/development/interpreters/lua-5/5.3.nix    |  3 ---
+ .../interpreters/lua-5/build-lua-package.nix   | 18 ++++--------------
+ 2 files changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/5.1.nix b/pkgs/development/interpreters/lua-5/5.1.nix
-index d6d0da866e87..20a6b4b980a9 100644
---- a/pkgs/development/interpreters/lua-5/5.1.nix
-+++ b/pkgs/development/interpreters/lua-5/5.1.nix
+diff --git a/pkgs/development/interpreters/lua-5/5.3.nix b/pkgs/development/interpreters/lua-5/5.3.nix
+index 8a249e298578..82a213bad882 100644
+--- a/pkgs/development/interpreters/lua-5/5.3.nix
++++ b/pkgs/development/interpreters/lua-5/5.3.nix
 @@ -1,9 +1,6 @@
--{ stdenv, fetchurl, fetchpatch, readline
--, hostPlatform, makeWrapper
-+{ stdenv, fetchurl, readline
- , self
--# , luaPackages
--# might be ignored ?
--, lua-setup-hook, callPackage
-+, callPackage
- , packageOverrides ? (self: super: {})
- }:
- 
-@@ -28,7 +25,7 @@ stdenv.mkDerivation rec {
-   # helper functions for dealing with LUA_PATH and LUA_CPATH
-   LuaPathSearchPaths    = luaPackages.getLuaPath luaversion;
-   LuaCPathSearchPaths   = luaPackages.getLuaCPath luaversion;
--  setupHook = lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
-+  setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
- 
-   buildInputs = [ readline ];
- 
-@@ -53,8 +50,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = rec {
--    buildEnv = callPackage ./wrapper.nix { lua=self;
--    inherit (luaPackages) requiredLuaModules;
-+    buildEnv = callPackage ./wrapper.nix {
-+      lua=self;
-+      inherit (luaPackages) requiredLuaModules;
-     };
-     withPackages = import ./with-packages.nix { inherit buildEnv luaPackages;};
-     pkgs = luaPackages;
-diff --git a/pkgs/development/interpreters/lua-5/5.2.nix b/pkgs/development/interpreters/lua-5/5.2.nix
-index 02eee5235c3f..f67f63849def 100644
---- a/pkgs/development/interpreters/lua-5/5.2.nix
-+++ b/pkgs/development/interpreters/lua-5/5.2.nix
-@@ -1,12 +1,9 @@
- { stdenv, fetchurl, readline
- # compiles compatibility layer with lua5.1
- , compat ? false
+ { stdenv, fetchurl, readline, compat ? false
 -, hostPlatform
 -, makeWrapper
  , lua-setup-hook, callPackage
  , self
--# , getLuaPath, getLuaCPath
--, luaPackages, packageOverrides ? (self: super: {})
-+, packageOverrides ? (self: super: {})
+-, getLuaPath, getLuaCPath
+ , luaPackages, packageOverrides ? (self: super: {})
  }:
  
- let
-@@ -39,9 +36,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+index cf079daddb04..b42165f06916 100644
+--- a/pkgs/development/interpreters/lua-5/build-lua-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+@@ -3,9 +3,7 @@
+ , lua
+ , stdenv
+ , wrapLua
+-, unzip
+ , writeText
+-# Whether the derivation provides a lua module or not.
+ , toLuaModule
+ }:
  
+@@ -52,15 +50,16 @@ name ? "${attrs.pname}-${attrs.version}"
  
-   passthru = rec {
--    # executable = "${libPrefix}m";
--    buildEnv = callPackage ./wrapper.nix { lua = self;
--    inherit (luaPackages) requiredLuaModules;
-+    buildEnv = callPackage ./wrapper.nix {
-+      lua = self;
-+      inherit (luaPackages) requiredLuaModules;
-     };
-     withPackages = import ./with-packages.nix { inherit buildEnv luaPackages;};
-     pkgs = luaPackages;
-diff --git a/pkgs/development/interpreters/lua-5/setup-hook.nix b/pkgs/development/interpreters/lua-5/setup-hook.nix
-index e1c826c30821..62caffd8d8a0 100644
---- a/pkgs/development/interpreters/lua-5/setup-hook.nix
-+++ b/pkgs/development/interpreters/lua-5/setup-hook.nix
-@@ -1,4 +1,4 @@
--{ runCommand, lib}:
-+{ runCommand, lib, }:
+ # appended to luarocks generated config
+ # in peculiar variables like { EVENT_INCDIR } can be useful to work around
+-# luarocks limitations, ie, luarocks consider include/lib folders to be subfolders of the same package in external_deps_dirs
++# luarocks limitations, ie, luarocks consider include/lib folders to be
++# subfolders of the same package in external_deps_dirs
+ # as explained in https://github.com/luarocks/luarocks/issues/766
+ , extraConfig ? ""
  
- LuaPathSearchPaths: LuaCPathSearchPaths:
+ # relative to srcRoot, path to the rockspec to use when using j
+ , rockspecFilename ?  "../*.rockspec"
  
++# set when derivation is generated from a rockspec
+ , knownRockspec ? null
+-# , rockspecBased ? srcs != null
+ 
+ , ... } @ attrs:
+ 
+@@ -91,12 +90,6 @@ let
+     ${extraConfig}
+   '';
+ 
+-  #
+-  # rockspecs = lib.filter (a: lib.hasSuffix ".rockspec" ) srcs;
+-  # == []
+-  # fetchedRockspec = if rockspecBased then builtins.head srcs else null;
+-    # builtins.head rockspecs;
+-
+ in
+ toLuaModule ( lua.stdenv.mkDerivation (
+ builtins.removeAttrs attrs ["disabled" "checkInputs"] // {
+@@ -116,7 +109,7 @@ builtins.removeAttrs attrs ["disabled" "checkInputs"] // {
+   setSourceRoot= let
+     name_only=(builtins.parseDrvName name).name;
+   in
+-    # TODO define it differently depending if src.rock or rockspec based
++    # defined differently depending if generated from rock or rockspec
+     lib.optionalString (knownRockspec == null)
+   ''
+     # format is rockspec_basename/source_basename
+@@ -163,7 +156,6 @@ builtins.removeAttrs attrs ["disabled" "checkInputs"] // {
+ 
+   shellHook = attrs.shellHook or ''
+     ${preShellHook}
+-    echo "shellHook triggered"
+     ${postShellHook}
+   '';
+ 
+@@ -179,8 +171,6 @@ builtins.removeAttrs attrs ["disabled" "checkInputs"] // {
+     # the sole rockspec in that folder
+     # maybe we could reestablish dependency checking via passing --rock-trees
+ 
+-    echo "ROCKSPEC $rockspecFilename"
+-    nix_warn "cwd: $PWD"
+     $LUAROCKS make --deps-mode=none --tree $out ''${rockspecFilename}
+ 
+     # to prevent collisions when creating environments
