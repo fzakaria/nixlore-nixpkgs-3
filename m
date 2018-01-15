@@ -1,17 +1,31 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxel: init at 0.7.2
-Date: Mon, 15 Jan 2018 06:14:20 +0000
-Message-ID: <33882.c357591586@nixpkgs.nixlore.dev>
-In-Reply-To: <33882@nixpkgs.nixlore.dev>
-References: <33882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnftnl: 1.0.8 -> 1.0.9
+Date: Mon, 15 Jan 2018 06:34:58 +0000
+Message-ID: <33885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33882#issuecomment-357591586
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33885
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found someone to build this on darwin, but it doesn't find argp.h, even after adding gnulib to buildInputs. It's probably better for someone on darwin to fix this, I've removed the platform for now.
+###### Motivation for this change
 
-Ready to merge now! :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33885
+base-commit: 990ff97c6d82eb27486ec8dc3e9dbc453da88aa8
