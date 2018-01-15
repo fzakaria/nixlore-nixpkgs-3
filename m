@@ -1,31 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.evdi: also needs kernel.moduleBuildDependencies
-Date: Mon, 15 Jan 2018 17:47:33 +0000
-Message-ID: <33907.patch.638137bcada5@nixpkgs.nixlore.dev>
-In-Reply-To: <33907@nixpkgs.nixlore.dev>
-References: <33907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kernel: fix cross compilation
+Date: Mon, 15 Jan 2018 18:11:28 +0000
+Message-ID: <33813.c357754750@nixpkgs.nixlore.dev>
+In-Reply-To: <33813@nixpkgs.nixlore.dev>
+References: <33813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33907/commits/638137bcada55ae883c99f4d696bd6c2c1dba14b
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813#issuecomment-357754750
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/evdi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I rebased and added some new commits to fix some cosmetic issues and remove some dead code left over from the old cross compiling system. Most of these changes were not hash breaking, but I did revert a change @bgamari made to how `extraMeta` is merged (80f6b8e, it didn't seem right, but let me know if it was that way for a reason), and I made perf inherit its `makeFlags` from the kernel. I was unable to test cross building perf because some of its dependencies don't build yet, but a native build worked.
 
-diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index bbb88415de6e..5db64e15e048 100644
---- a/pkgs/os-specific/linux/evdi/default.nix
-+++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "01z7bx5rgpb5lc4c6dxfiv52ni25564djxmvmgy3d7r1x1mqhxgs";
-   };
- 
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-   buildInputs = [ kernel libdrm ];
- 
-   makeFlags = [ "KVER=${kernel.modDirVersion}" "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
+Another thing I was wondering about is why do we need to ignore config errors when cross compiling? Config errors are already ignored on all non "pc" host platforms, so the only case I can think of where the new cross compiling condition would be used is when cross compiling on Darwin for x86_64 Linux.
