@@ -1,38 +1,35 @@
 From: "Anton Schirg" <anton.schirg@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] portaudio: add old 2014 version
-Date: Mon, 15 Jan 2018 12:31:07 +0000
-Message-ID: <33899.patch.be776435ce59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lightworks: use portaudio 2014
+Date: Mon, 15 Jan 2018 12:31:08 +0000
+Message-ID: <33899.patch.e0af7de6de36@nixpkgs.nixlore.dev>
 In-Reply-To: <33899@nixpkgs.nixlore.dev>
 References: <33899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33899/commits/be776435ce59acd981fedf6313829543f978e243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33899/commits/e0af7de6de36092c8bff9882079ee55e571da7d6
 X-GitHub-Login: antonxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed e.g. for lightworks package as there was a breaking ABI change
-between portaudio 2014 and 2016
+There was an ABI change in portaudio 2016 which caused lightworks to
+fail to start
 ---
- pkgs/top-level/all-packages.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ce3ee5892ad..4cc8d801571d 100644
+index 4cc8d801571d..76c9bc76c1b2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10532,6 +10532,13 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AudioToolbox AudioUnit CoreAudio CoreServices Carbon;
+@@ -15875,7 +15875,9 @@ with pkgs;
+     inherit (gnome3) libpeas gsettings_desktop_schemas dconf;
    };
  
-+  portaudio2014 = portaudio.overrideAttrs (oldAttrs: {
-+    src = fetchurl {
-+      url = http://www.portaudio.com/archives/pa_stable_v19_20140130.tgz;
-+      sha256 = "0mwddk4qzybaf85wqfhxqlf0c5im9il8z03rd4n127k8y2jj9q4g";
-+    };
-+  });
-+
-   portmidi = callPackage ../development/libraries/portmidi {};
+-  lightworks = callPackage ../applications/video/lightworks { };
++  lightworks = callPackage ../applications/video/lightworks {
++    portaudio = portaudio2014;
++  };
  
-   prison = callPackage ../development/libraries/prison { };
+   lingot = callPackage ../applications/audio/lingot {
+     inherit (gnome2) libglade;
