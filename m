@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvncserver: reduce dependencies; only use systemd on linux
-Date: Mon, 15 Jan 2018 12:09:44 +0000
-Message-ID: <33652.r88799576@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2018 12:09:53 +0000
+Message-ID: <33652.r88799610@nixpkgs.nixlore.dev>
 In-Reply-To: <33652@nixpkgs.nixlore.dev>
 References: <33652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33652#pullrequestreview-88799576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33652#pullrequestreview-88799610
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: aarch64-linux
 
 ```
-Package ‘aqemu-0.9.2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/virtualization/aqemu/default.nix:20 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+copying path '/nix/store/2w45575p6lhwpaw7s18347h7y6706hw4-libXxf86vm-1.1.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/h8w2r13h0gmyadq7k33qij67r30v4c0z-libXdamage-1.1.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/3iilfwjmsqqc1fwa74qx628x5pmqpsdd-libXxf86misc-1.0.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/j5mjz0l7mdw152n0xy7d4a7m1qp6q0cs-libXtst-1.2.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/jc1qipkqxhjpwrn1a1gjc90zccgng5m0-libXrandr-1.5.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/ci0s6xbragj78x5jgbi6xf564p4b1c1l-libdmx-1.1.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/bs36kz802wwh2swig3wqd4fcnx30isv1-libXxf86dga-1.1.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/bf4i542ff29a95dj7gvnpn6qqnqzhcbq-xdpyinfo-1.3.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/xhx5mj7ly5knkil0zn157pssrm0mwi4a-x11vnc-0.9.13' from 'https://cache.nixos.org'...
+/nix/store/xhx5mj7ly5knkil0zn157pssrm0mwi4a-x11vnc-0.9.13
 ```
