@@ -1,24 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvpn: add option to store credentials
-Date: Mon, 15 Jan 2018 13:43:51 +0000
-Message-ID: <33890.rc161521343@nixpkgs.nixlore.dev>
-In-Reply-To: <33890.patch.22e83d266731@nixpkgs.nixlore.dev>
-References: <33890@nixpkgs.nixlore.dev> <33890.patch.22e83d266731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow using existing ACME certificate
+Date: Mon, 15 Jan 2018 13:47:14 +0000
+Message-ID: <33900.rc161522201@nixpkgs.nixlore.dev>
+In-Reply-To: <33900.rc161519788@nixpkgs.nixlore.dev>
+References: <33900@nixpkgs.nixlore.dev> <33900.rc161519788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33890#discussion_r161521343
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33900#discussion_r161522201
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
-> @@ -161,6 +166,27 @@ in
->              '';
->            };
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -194,7 +197,7 @@ let
+>              ${concatMapStringsSep "\n" listenString redirectListen}
 >  
-> +          authUserPass = mkOption {
+>              server_name ${vhost.serverName} ${concatStringsSep " " vhost.serverAliases};
+> -            ${optionalString vhost.enableACME acmeLocation}
+> +            ${acmeLocation}
 
-There should be a warning, that using this option, will put user and password world-readable in nix store.
-To avoid this a user would have to specify a file path for `auth-user-pass` in `services.openvpn.servers.<name>.config` instead.
-For the latter one, we could also provide an option.
+I do not understand what you mean. Unless `(vhost.enableACME || vhost.useACMEHost != null)` is true, the variable will contain an empty string. I chose to move the condition back to `acmeLocation` definition in order to reduce duplication.
