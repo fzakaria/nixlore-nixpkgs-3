@@ -1,34 +1,43 @@
-From: "ciderale" <ciderale@users.noreply.github.com>
+From: "Alain Lehmann" <alain.lehmann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kpcli: Fix darwin build
-Date: Mon, 15 Jan 2018 21:30:48 +0000
-Message-ID: <33913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.MacPasteboard: init at 0.009
+Date: Mon, 15 Jan 2018 21:30:49 +0000
+Message-ID: <33913.patch.9ea67c101cd7@nixpkgs.nixlore.dev>
+In-Reply-To: <33913@nixpkgs.nixlore.dev>
+References: <33913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33913/commits/9ea67c101cd721fa02309cb3788f098033ad85a9
 X-GitHub-Login: ciderale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix kpcli build on darwin as part of #29221 
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33913
-base-commit: 9059c93b8436f6d591d956111dc6be02adb84436
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f7df25af393d..9145eb56a5f0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8320,6 +8320,20 @@ let self = _self // overrides; _self = with self; {
+     inherit fetchurl buildPerlPackage stdenv DBDmysql;
+   };
+ 
++  MacPasteboard = buildPerlPackage rec {
++    name = "Mac-Pasteboard-0.009";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/W/WY/WYANT/${name}.tar.gz";
++      sha256 = "85b1d5e9630973b997c3c1634e2df964d6a8d6cb57d9abe1f7093385cf26cf54";
++    };
++    meta = with stdenv.lib; {
++      description = "Manipulate Mac OS X pasteboards";
++      license = with licenses; [ artistic1 gpl1Plus ];
++      platforms = platforms.darwin;
++    };
++    buildInputs = [ pkgs.darwin.apple_sdk.frameworks.ApplicationServices ];
++  };
++
+   MailMaildir = buildPerlPackage rec {
+     version = "1.0.0";
+     name = "Mail-Maildir-${version}";
