@@ -1,37 +1,53 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] vim-plugins/deoplete.nvim: 2017 -> 2018
-Date: Tue, 16 Jan 2018 16:19:48 +0000
-Message-ID: <33942.patch.c1ef975d0011@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] vim-plugins/vim-dashboard init
+Date: Tue, 16 Jan 2018 16:19:49 +0000
+Message-ID: <33942.patch.82f0cfaf58d5@nixpkgs.nixlore.dev>
 In-Reply-To: <33942@nixpkgs.nixlore.dev>
 References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/c1ef975d001186c0acf43e9fd16994573c2c363c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/82f0cfaf58d5fd8baa7b78a7076dc85e5c08c08b
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/vim-plugins/default.nix      | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index b7de8f9c3ebc..e62aec04cd2a 100644
+index e62aec04cd2a..c3ca0e5269e4 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -510,11 +510,11 @@ rec {
+@@ -2660,6 +2660,17 @@ rec {
+ 
    };
  
-   deoplete-nvim = buildVimPluginFrom2Nix { # created by nix#NixDerivation
--    name = "deoplete-nvim-2017-12-06";
-+    name = "deoplete-nvim-2018-01-14";
++  vim-dashboard = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-dashboard-2017-08-08";
++    src = fetchgit {
++      url = "git://github.com/junegunn/vim-github-dashboard";
++      rev = "054d7c69d9882a6ffccedd6e43623e184958d3b6";
++      sha256 = "1ns6dd8719hqrkqnxd52ssi7gxjxni7w4l1ih7ag72d62qzw0p8y";
++    };
++    dependencies = [];
++
++  };
++
+   vim-iced-coffee-script = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "vim-iced-coffee-script-2013-12-27";
      src = fetchgit {
-       url = "https://github.com/Shougo/deoplete.nvim";
--      rev = "9d048047807b7bfacd7406ebe85acdb1dc019018";
--      sha256 = "15b881j6f54ykljqhbpl9ajjbhjlgqywr963a7g0d35qnyxzidb8";
-+      rev = "b164eb8c36ddbb8835434e013358de29b9c8f1f2";
-+      sha256 = "0k3zmpdlg4y4f0y3pgfcqmglrrs1iagw8iaaz131nyswz0m2pf6x";
-     };
-     dependencies = [];
- 
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 5b17b9bd1eae..4c5a79091c99 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -214,6 +214,7 @@
+ "vim-airline"
+ "vim-coffee-script"
+ "vim-cursorword"
++"vim-dashboard"
+ "vim-easy-align"
+ "vim-ft-diff_fold"
+ "vim-gista"
