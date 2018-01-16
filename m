@@ -1,23 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kubernetes: 1.7.9 -> 1.9.1
-Date: Tue, 16 Jan 2018 20:57:18 +0000
-Message-ID: <33954.c358102706@nixpkgs.nixlore.dev>
-In-Reply-To: <33954@nixpkgs.nixlore.dev>
-References: <33954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mighttpd2: add service
+Date: Tue, 16 Jan 2018 20:57:48 +0000
+Message-ID: <33911.c358102885@nixpkgs.nixlore.dev>
+In-Reply-To: <33911@nixpkgs.nixlore.dev>
+References: <33911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33954#issuecomment-358102706
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33911#issuecomment-358102885
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
-Sorry I missed you in #nixos!
+Oh, I thought both of those things were for packages only.
 
-You can run the tests via:
+Done (I already am in the maintainers module)
 
-```
-nix-build nixos/tests/kubernetes -A rbac
-nix-build nixos/tests/kubernetes -A dns
-```
+edit: ~~wait, I managed to type the wrong thing in the commit message~~ done
