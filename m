@@ -1,15 +1,18 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netsniff-ng: 0.6.2 -> 0.6.3
-Date: Tue, 16 Jan 2018 08:00:40 +0000
-Message-ID: <33881.closed.1516089640@nixpkgs.nixlore.dev>
-In-Reply-To: <33881@nixpkgs.nixlore.dev>
-References: <33881@nixpkgs.nixlore.dev>
+Subject: Re: Python3-3.6.4 could not download from any binary cache
+Date: Tue, 16 Jan 2018 08:04:13 +0000
+Message-ID: <33852.c357881898@nixpkgs.nixlore.dev>
+In-Reply-To: <33852@nixpkgs.nixlore.dev>
+References: <33852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33881
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-357881898
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unstable isn't unusable at all; it's more about the fact that it's constantly changing.  Download problems don't seem to be common.
+
+1. 👍 
+2. your input config is **not** the same.  You did the `sed` command.
