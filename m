@@ -1,101 +1,146 @@
 From: "Ashley Gillman" <gillmanash@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] pythonPackages.nibabel: Move to separate file.
-Date: Tue, 16 Jan 2018 03:34:18 +0000
-Message-ID: <33916.patch.265e9be36ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] pythonPackages.nipype: To separate file.
+Date: Tue, 16 Jan 2018 03:34:19 +0000
+Message-ID: <33916.patch.5a6148f8b47b@nixpkgs.nixlore.dev>
 In-Reply-To: <33916@nixpkgs.nixlore.dev>
 References: <33916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/265e9be36ad628a8a528011790a1fe00b2edfccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/5a6148f8b47be60fd8060f0bd3cd3aa4adbbc62a
 X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nibabel/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +-------------
- 2 files changed, 38 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/nibabel/default.nix
+ .../python-modules/nipype/default.nix         | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 40 +----------
+ 2 files changed, 71 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nipype/default.nix
 
-diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
 new file mode 100644
-index 000000000000..5aba6ffd71ec
+index 000000000000..ac010f06b741
 --- /dev/null
-+++ b/pkgs/development/python-modules/nibabel/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -0,0 +1,69 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, isPy3k
++# python dependencies
++, click
++, configparser ? null
++, dateutil
++, funcsigs
++, future
++, mock
++, networkx
++, nibabel
 +, numpy
-+, nose
-+, six
++, packaging
++, prov
++, psutil
++, pydot
++, pytest
++, scipy
++, simplejson
++, traits
++, xvfbwrapper
++# other dependencies
++, which
 +}:
++
++assert !isPy3k -> configparser;
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "nibabel";
-+  version = "2.2.0";
++  pname = "nipype";
++  version = "0.14.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1h6nhi1s2ab7sdyyl3qjnvlw0kggcnam7vn4b3z56ay20596kvhw";
++    sha256 = "0airdrh93vwmbfkqxp5cqfzm0zzqcvjnvphv3zhg197y39xxpl1k";
 +  };
 +
++  doCheck = false; # fails with TypeError: None is not callable
++  checkInputs = [ which ];
++  buildInputs = [ pytest mock ];
 +  propagatedBuildInputs = [
++    click
++    dateutil
++    funcsigs
++    future
++    networkx
++    nibabel
 +    numpy
-+    nose
-+    six
++    packaging
++    prov
++    psutil
++    pydot
++    scipy
++    simplejson
++    traits
++    xvfbwrapper
++  ] ++ stdenv.lib.optional (!isPy3k) [
++    configparser
 +  ];
 +
-+  # Failing tests
-+  # nibabel.tests.test_minc1.test_old_namespace
-+  # nibabel.gifti.tests.test_parse_gifti_fast.test_parse_dataarrays
-+  # nibabel.gifti.tests.test_giftiio.test_read_deprecated
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    homepage = http://nipy.org/nibabel/;
-+    description = "Access a multitude of neuroimaging data formats";
-+    license = licenses.mit;
++    homepage = http://nipy.org/nipype/;
++    description = "Neuroimaging in Python: Pipelines and Interfaces";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ ashgillman ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06a0433372e7..cabac4fc7176 100644
+index cabac4fc7176..d5ea7ab661f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11319,32 +11319,7 @@ in {
+@@ -11366,44 +11366,8 @@ in {
      };
-   });
+   };
  
--  nibabel = buildPythonPackage rec {
--    version = "2.2.0";
--    name = "nibabel-${version}";
+-  nipype = buildPythonPackage rec {
+-    version = "0.14.0";
+-    name = "nipype-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/nibabel/${name}.tar.gz";
--      sha256 = "1h6nhi1s2ab7sdyyl3qjnvlw0kggcnam7vn4b3z56ay20596kvhw";
+-      url = "mirror://pypi/n/nipype/${name}.tar.gz";
+-      sha256 = "0airdrh93vwmbfkqxp5cqfzm0zzqcvjnvphv3zhg197y39xxpl1k";
 -    };
 -
+-    doCheck = false; # fails with TypeError: None is not callable
+-    checkInputs = [ pkgs.which ];
+-    buildInputs = with self; [ pytest mock ];
 -    propagatedBuildInputs = with self; [
+-      click
+-      dateutil
+-      funcsigs
+-      future
+-      networkx
+-      nibabel
 -      numpy
--      nose
--      six
+-      packaging
+-      prov
+-      psutil
+-      pydot
+-      scipy
+-      simplejson
+-      traits
+-      xvfbwrapper
+-    ] ++ stdenv.lib.optional (!isPy3k) [
+-      configparser
 -    ];
 -
--    # Failing tests
--    # nibabel.tests.test_minc1.test_old_namespace
--    # nisext.tests.test_testers.test_back_tick
--    doCheck = false;
--
 -    meta = {
--      homepage = http://nipy.org/nibabel/;
--      description = "Access a multitude of neuroimaging data formats";
--      license = licenses.mit;
+-      homepage = http://nipy.org/nipype/;
+-      description = "Neuroimaging in Python: Pipelines and Interfaces";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ ashgillman ];
 -    };
--  };
-+  nibabel = callPackage ../development/python-modules/nibabel {};
++  nipype = callPackage ../development/python-modules/nipype {
++    inherit (pkgs) which;
+   };
  
-   nilearn = callPackage ../development/python-modules/nilearn {};
- 
+   nose = buildPythonPackage rec {
