@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3-3.6.4 could not download from any binary cache
-Date: Tue, 16 Jan 2018 16:34:51 +0000
-Message-ID: <33852.c358021784@nixpkgs.nixlore.dev>
-In-Reply-To: <33852@nixpkgs.nixlore.dev>
-References: <33852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] pythonPackages.nipype: 0.10.0 -> 0.14.0
+Date: Tue, 16 Jan 2018 16:36:24 +0000
+Message-ID: <33916.rc161813785@nixpkgs.nixlore.dev>
+In-Reply-To: <33916.patch.56cd80df11b4@nixpkgs.nixlore.dev>
+References: <33916@nixpkgs.nixlore.dev> <33916.patch.56cd80df11b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-358021784
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916#discussion_r161813785
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that.  Failing downloads are transient errors.  If the package got downloaded in the meantime, it won't even try to re-download.
+> diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, fetchPypi
+> +, numpy
+> +, nose
+> +, six
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  name = "${pname}-${version}";
+
+no name
