@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kindlegen: Use unzip where necessary
-Date: Tue, 16 Jan 2018 14:04:05 +0000
-Message-ID: <33934.r89105157@nixpkgs.nixlore.dev>
-In-Reply-To: <33934@nixpkgs.nixlore.dev>
-References: <33934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.uri: 1.9.2 -> 1.9.6
+Date: Tue, 16 Jan 2018 14:04:14 +0000
+Message-ID: <33880.r89105204@nixpkgs.nixlore.dev>
+In-Reply-To: <33880@nixpkgs.nixlore.dev>
+References: <33880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33934#pullrequestreview-89105157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33880#pullrequestreview-89105204
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Success for system: aarch64-linux
 
 ```
-Package ‘kindlegen-2.9’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/tools/typesetting/kindlegen/default.nix:44 has an unfree license (‘unfree’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
+copying path '/nix/store/r6qx2qz0lhaqwcmdsmza33npc30hwlvp-ocaml4.04.2-ppx_derivers-1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/w9qkicinhavb3b1q8a0fpczq5q4nsq4l-ocaml4.04.2-ppx_tools-unstable-20161114' from 'https://cache.nixos.org'...
+copying path '/nix/store/vcrrcl8zc0xac8n6kn6i0n9g6irf8pv6-ocamlbuild-0.11.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/dwyf2wdlwvisq8chgh4vdgcahnyxmgm0-ocaml-re-1.7.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/a2hxv9k8jflysss0l9yvja28sp3yjbj6-ocaml4.04.2-sexplib-0.10.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/0ms49yqgsg6ll50lxvfc65qgvh2jjiwy-ocaml4.04.2-stringext-1.4.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/5pqq70jviba8h5ajl8sn3l7s3qdn342f-ocaml4.04.2-ocaml-migrate-parsetree-1.0.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/wqnz5swnkqkv9cj7qf53h7cajnnad8hi-ocaml-ppx_deriving-4.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/l0ygwbd5kybwldpsvj027v5h9h9nk5hm-ocaml4.04.2-uri-1.9.6' from 'https://cache.nixos.org'...
+/nix/store/l0ygwbd5kybwldpsvj027v5h9h9nk5hm-ocaml4.04.2-uri-1.9.6
 ```
