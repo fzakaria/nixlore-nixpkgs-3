@@ -1,19 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-hybrid-graphics module: remove
-Date: Tue, 16 Jan 2018 11:08:31 +0000
-Message-ID: <33915.c357927807@nixpkgs.nixlore.dev>
-In-Reply-To: <33915@nixpkgs.nixlore.dev>
-References: <33915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Avoid package attributes starting with a digit
+Date: Tue, 16 Jan 2018 11:21:02 +0000
+Message-ID: <33897.c357930617@nixpkgs.nixlore.dev>
+In-Reply-To: <33897@nixpkgs.nixlore.dev>
+References: <33897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33915#issuecomment-357927807
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33897#issuecomment-357930617
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Is the module itself broken?
+Other package managers do not avoid names starting with digits:
+- http://gpo.zugaina.org/net-nds/389-ds-base
+- https://aur.archlinux.org/packages/389-ds-base/
 
-I don't know.
-
-Last time it was broken, I was the only one to notice and submit #21227 which was eventually merged with only me having tested it (see also my last comment on the PR). Since there's nobody known to be using it and clearly nobody interested in maintaining it, I think it would be better to remove it rather than keep it around, since keeping around would suggest that it actually works.
+It seems that this issue is better addressed in Nix rather than in Nixpkgs: `[ 2bwm ]` should not be parsed as `[ 2 bwm ]`.
