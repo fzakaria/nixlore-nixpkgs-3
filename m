@@ -1,22 +1,35 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "ashgillman" <ashgillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hll2390dw-cups: init at 4.0.0-1
-Date: Tue, 16 Jan 2018 23:52:49 +0000
-Message-ID: <33919.rc161922192@nixpkgs.nixlore.dev>
-In-Reply-To: <33919.patch.22de8e19178b@nixpkgs.nixlore.dev>
-References: <33919@nixpkgs.nixlore.dev> <33919.patch.22de8e19178b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] pythonPackages.nipype: 0.10.0 -> 0.14.0
+Date: Tue, 16 Jan 2018 23:56:20 +0000
+Message-ID: <33916.rc161922739@nixpkgs.nixlore.dev>
+In-Reply-To: <33916.rc161717938@nixpkgs.nixlore.dev>
+References: <33916@nixpkgs.nixlore.dev> <33916.rc161717938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33919#discussion_r161922192
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916#discussion_r161922739
+X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19765,6 +19765,8 @@ with pkgs;
->  
->    canon-cups-ufr2 = callPackage ../misc/cups/drivers/canon { };
->  
-> +  hll2390dw-cups = callPackage ../misc/cups/drivers/hll2390dw-cups { };
+> diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    lxml
+> +    networkx
+> +    dateutil
+> +    six
+> +    pydotplus
+> +    rdflib
+> +  ];
+> +  doCheck = false; # takes forever!
 
-Directory name mismatch? - the `default.nix` added here seems to live in ` pkgs/misc/drivers/hll2390dw/default.nix`
+```
+Ran 956 tests in 3594.012s
+
+FAILED (failures=22, expected failures=17)
+Test failed: <unittest.runner.TextTestResult run=956 errors=0 failures=22>
+```
+So about an hour (total build time was about an hour and 10).
+
+I am investigating whether the errors are present in 1.5.1 before reporting upstream. (NB: Nipype currently requires exactly 1.5.0, this is being dealt with)
