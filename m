@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] alembic: use threadsafe hdf5
-Date: Tue, 16 Jan 2018 02:58:41 +0000
-Message-ID: <30682.rc161651768@nixpkgs.nixlore.dev>
-In-Reply-To: <30682.patch.2e4c22ba4cbf@nixpkgs.nixlore.dev>
-References: <30682@nixpkgs.nixlore.dev> <30682.patch.2e4c22ba4cbf@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2018 09:23:02 +0000
+Message-ID: <30682.rc161698120@nixpkgs.nixlore.dev>
+In-Reply-To: <30682.rc161651768@nixpkgs.nixlore.dev>
+References: <30682@nixpkgs.nixlore.dev> <30682.rc161651768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30682#discussion_r161651768
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30682#discussion_r161698120
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ unzip cmake openexr hdf5 ];
 > +  buildInputs = [ unzip cmake openexr hdf5-threadsafe ];
 
-Please shift unzip and cmake to ```nativeBuildInputs```.
+Done.
