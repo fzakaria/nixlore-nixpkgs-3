@@ -1,22 +1,27 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] pythonPackages.nipype: 0.10.0 -> 0.14.0
-Date: Tue, 16 Jan 2018 08:40:10 +0000
-Message-ID: <33916.rc161688331@nixpkgs.nixlore.dev>
-In-Reply-To: <33916.rc161678195@nixpkgs.nixlore.dev>
-References: <33916@nixpkgs.nixlore.dev> <33916.rc161678195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
+Date: Tue, 16 Jan 2018 08:41:40 +0000
+Message-ID: <33903.rc161688603@nixpkgs.nixlore.dev>
+In-Reply-To: <33903.patch.1f026636ff6f@nixpkgs.nixlore.dev>
+References: <33903@nixpkgs.nixlore.dev> <33903.patch.1f026636ff6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916#discussion_r161688331
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#discussion_r161688603
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6196,6 +6196,26 @@ in {
->      };
->    };
->  
-> +  prov = buildPythonPackage rec {
+> diff --git a/pkgs/development/interpreters/lua-5/wrapper.nix b/pkgs/development/interpreters/lua-5/wrapper.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +      . "${makeWrapper}/nix-support/setup-hook"
+> +
+> +      # get access to lua functions
+> +      . ${lua}/nix-support/setup-hook
+> +
+> +      if [ -L "$out/bin" ]; then
+> +          unlink "$out/bin"
 
-Thanks, can do
+How is the semantic different from using `rm` here?
