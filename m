@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3-3.6.4 could not download from any binary cache
-Date: Tue, 16 Jan 2018 08:04:13 +0000
-Message-ID: <33852.c357881898@nixpkgs.nixlore.dev>
-In-Reply-To: <33852@nixpkgs.nixlore.dev>
-References: <33852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wakatime: don't run check phase
+Date: Tue, 16 Jan 2018 08:11:33 +0000
+Message-ID: <33917.c357883492@nixpkgs.nixlore.dev>
+In-Reply-To: <33917@nixpkgs.nixlore.dev>
+References: <33917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-357881898
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33917#issuecomment-357883492
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unstable isn't unusable at all; it's more about the fact that it's constantly changing.  Download problems don't seem to be common.
-
-1. 👍 
-2. your input config is **not** the same.  You did the `sed` command.
+Can you test this update? I added the root cause, why tests do not work yet too.
