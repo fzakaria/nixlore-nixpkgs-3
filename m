@@ -1,27 +1,15 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] pythonPackages.nipype: 0.10.0 -> 0.14.0
-Date: Tue, 16 Jan 2018 13:38:27 +0000
-Message-ID: <33916.rc161758096@nixpkgs.nixlore.dev>
-In-Reply-To: <33916.rc161717938@nixpkgs.nixlore.dev>
-References: <33916@nixpkgs.nixlore.dev> <33916.rc161717938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwin: Fixes build
+Date: Tue, 16 Jan 2018 13:41:33 +0000
+Message-ID: <33933.c357963438@nixpkgs.nixlore.dev>
+In-Reply-To: <33933@nixpkgs.nixlore.dev>
+References: <33933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916#discussion_r161758096
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33933#issuecomment-357963438
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    lxml
-> +    networkx
-> +    dateutil
-> +    six
-> +    pydotplus
-> +    rdflib
-> +  ];
-> +  doCheck = false; # takes forever!
-
-Looking into this now (I wrote some of these expressions a number of months ago).
+Didnt notice this until I already pushed in https://github.com/NixOS/nixpkgs/commit/ec9ae466845abd431474ac9ebbf0eb4b95397fb9. Sorry :/
