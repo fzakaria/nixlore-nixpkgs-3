@@ -1,23 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {llvm,clang}-{4,5}: don't rebuild entire projects just to get manpages
-Date: Tue, 16 Jan 2018 20:30:26 +0000
-Message-ID: <33948.rc161877657@nixpkgs.nixlore.dev>
-In-Reply-To: <33948.rc161874162@nixpkgs.nixlore.dev>
-References: <33948@nixpkgs.nixlore.dev> <33948.rc161874162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kpcli: Fix darwin build
+Date: Tue, 16 Jan 2018 20:34:11 +0000
+Message-ID: <33913.c358096140@nixpkgs.nixlore.dev>
+In-Reply-To: <33913@nixpkgs.nixlore.dev>
+References: <33913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33948#discussion_r161877657
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33913#issuecomment-358096140
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/4/default.nix b/pkgs/development/compilers/llvm/4/default.nix
-> @@ -20,7 +20,7 @@ let
->    # Add man output without introducing extra dependencies.
->    overrideManOutput = drv:
->      let drv-manpages = drv.override { enableManpages = true; }; in
-> -    drv // { man = drv-manpages.man; /*outputs = drv.outputs ++ ["man"];*/ };
-> +    drv // { man = drv-manpages.out; /*outputs = drv.outputs ++ ["man"];*/ };
-
-BTW, the build-time closure of man pages _could_ be cut down, somewhat, but probably not too much.
+Backported in 855fbf5533e.
