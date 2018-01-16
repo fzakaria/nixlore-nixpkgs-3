@@ -1,37 +1,53 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] vim-plugins/Syntastic: 2017 -> 2018
-Date: Tue, 16 Jan 2018 16:19:27 +0000
-Message-ID: <33942.patch.f2f4d7a65894@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] vim-plugins/SyntaxRange init
+Date: Tue, 16 Jan 2018 16:19:28 +0000
+Message-ID: <33942.patch.52903053e3c1@nixpkgs.nixlore.dev>
 In-Reply-To: <33942@nixpkgs.nixlore.dev>
 References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/f2f4d7a658944640ea68a1cfbd4d29a49fe847f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/52903053e3c11d14a1bd9c60b547fda5c9501f9e
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/vim-plugins/default.nix      | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 2b3c16160faf..7962ac4914a0 100644
+index 7962ac4914a0..306354f88ab2 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -216,11 +216,11 @@ rec {
+@@ -226,6 +226,17 @@ rec {
+ 
    };
  
-   Syntastic = buildVimPluginFrom2Nix { # created by nix#NixDerivation
--    name = "Syntastic-2017-11-17";
-+    name = "Syntastic-2018-01-12";
++  SyntaxRange = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "SyntaxRange-2017-07-03";
++    src = fetchgit {
++      url = "git://github.com/inkarkat/vim-SyntaxRange";
++      rev = "213cfda0a0f11505665dbfe1e58c803f498761a6";
++      sha256 = "1dg9n3zll3a79lv96kdlxxs141binb8w79zdisj7djxc5y2k48qs";
++    };
++    dependencies = [];
++
++  };
++
+   Tabular = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "Tabular-2016-05-04";
      src = fetchgit {
-       url = "git://github.com/scrooloose/syntastic";
--      rev = "96cc251075f3f9d290c5afd4adf1b64c1542d469";
--      sha256 = "1c2nch9037565n3mrpxf17dnn4c6j7w8wwzfj3fw9anwzr1m5kwl";
-+      rev = "937d77d1f3ba8de08ad275e052e38d0e680a175b";
-+      sha256 = "10qrq1fs53srp4inxmcm8zq5kjdl56hh1lwh2jhda9mfwrbhg3fp";
-     };
-     dependencies = [];
- 
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index ff3c31fdd0c5..fb91ea03ece6 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -6,6 +6,7 @@
+ "Solarized"
+ "Supertab"
+ "Syntastic"
++"SyntaxRange"
+ "Tabular"
+ "Tagbar"
+ "The_NERD_Commenter"
