@@ -1,15 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] pythonPackages.nipype: 0.10.0 -> 0.14.0
-Date: Tue, 16 Jan 2018 10:37:38 +0000
-Message-ID: <33916.r89049848@nixpkgs.nixlore.dev>
-In-Reply-To: <33916@nixpkgs.nixlore.dev>
-References: <33916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.nimfa: init at 1.3.1
+Date: Tue, 16 Jan 2018 10:38:03 +0000
+Message-ID: <33918.rc161718096@nixpkgs.nixlore.dev>
+In-Reply-To: <33918.patch.4c9901121450@nixpkgs.nixlore.dev>
+References: <33918@nixpkgs.nixlore.dev> <33918.patch.4c9901121450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916#pullrequestreview-89049848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33918#discussion_r161718096
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/nimfa/default.nix b/pkgs/development/python-modules/nimfa/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, numpy
+> +, scipy
+> +, matplotlib
+> +, pytest
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  name = "${pname}-${version}";
+
+no `name`
