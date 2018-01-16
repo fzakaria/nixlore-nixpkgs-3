@@ -1,29 +1,23 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mighttpd2: add service
-Date: Tue, 16 Jan 2018 20:26:39 +0000
-Message-ID: <33911.rc161876769@nixpkgs.nixlore.dev>
-In-Reply-To: <33911.rc161873081@nixpkgs.nixlore.dev>
-References: <33911@nixpkgs.nixlore.dev> <33911.rc161873081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {llvm,clang}-{4,5}: don't rebuild entire projects just to get manpages
+Date: Tue, 16 Jan 2018 20:30:26 +0000
+Message-ID: <33948.rc161877657@nixpkgs.nixlore.dev>
+In-Reply-To: <33948.rc161874162@nixpkgs.nixlore.dev>
+References: <33948@nixpkgs.nixlore.dev> <33948.rc161874162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33911#discussion_r161876769
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33948#discussion_r161877657
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/mighttpd2.nix b/nixos/modules/services/web-servers/mighttpd2.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +        AmbientCapabilities = "cap_net_bind_service";
-> +        CapabilityBoundingSet = "cap_net_bind_service";
-> +      };
-> +    };
-> +
-> +    users.extraUsers.mighttpd2 = {
-> +      group = "mighttpd2";
-> +      uid = config.ids.uids.mighttpd2;
+> diff --git a/pkgs/development/compilers/llvm/4/default.nix b/pkgs/development/compilers/llvm/4/default.nix
+> @@ -20,7 +20,7 @@ let
+>    # Add man output without introducing extra dependencies.
+>    overrideManOutput = drv:
+>      let drv-manpages = drv.override { enableManpages = true; }; in
+> -    drv // { man = drv-manpages.man; /*outputs = drv.outputs ++ ["man"];*/ };
+> +    drv // { man = drv-manpages.out; /*outputs = drv.outputs ++ ["man"];*/ };
 
-Done & done (& rebased).
-
-Sorry, I forgot to `git add` those two files
+BTW, the build-time closure of man pages _could_ be cut down, somewhat, but probably not too much.
