@@ -1,17 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "benediktahle" <benediktahle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {llvm,clang}-{4,5}: don't rebuild entire projects just to get manpages
-Date: Tue, 16 Jan 2018 20:15:31 +0000
-Message-ID: <33948.r89233823@nixpkgs.nixlore.dev>
-In-Reply-To: <33948@nixpkgs.nixlore.dev>
-References: <33948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmpc: 1.0.3 -> 1.1.0
+Date: Tue, 16 Jan 2018 20:16:18 +0000
+Message-ID: <33946.closed.1516133778@nixpkgs.nixlore.dev>
+In-Reply-To: <33946@nixpkgs.nixlore.dev>
+References: <33946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33948#pullrequestreview-89233823
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33946
+X-GitHub-Login: benediktahle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Closed without merging.
