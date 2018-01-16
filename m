@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia: 0.6.0 -> 0.6.2
-Date: Tue, 16 Jan 2018 19:40:49 +0000
-Message-ID: <33945.merged.1516131649@nixpkgs.nixlore.dev>
-In-Reply-To: <33945@nixpkgs.nixlore.dev>
-References: <33945@nixpkgs.nixlore.dev>
+Subject: Re: services.phpfpm.phpOptions is ignored
+Date: Tue, 16 Jan 2018 19:42:39 +0000
+Message-ID: <33741.c358081029@nixpkgs.nixlore.dev>
+In-Reply-To: <33741@nixpkgs.nixlore.dev>
+References: <33741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33945
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33741#issuecomment-358081029
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a12ba709aba42525d04c67dc5dc99beed51f261f.
+Can you provide an example that demonstrates the issue? According to the module, the modified php.ini file is passed to php-fpm through `ExecStart` in the generated systemd `phpfpm-${pool}` unit:
+
+```
+ExecStart = "${cfg.phpPackage}/bin/php-fpm -y ${cfgFile} -c ${phpIni}";
+```
