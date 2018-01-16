@@ -1,34 +1,32 @@
-From: "Ashley Gillman" <ashley.gillman@csiro.au>
+From: "ashgillman" <ashgillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] pythonPackages.nipype: Document reason for buildInputs.
-Date: Tue, 16 Jan 2018 03:34:23 +0000
-Message-ID: <33916.patch.04c960c2e424@nixpkgs.nixlore.dev>
-In-Reply-To: <33916@nixpkgs.nixlore.dev>
-References: <33916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wakatime: don't run check phase
+Date: Tue, 16 Jan 2018 03:38:12 +0000
+Message-ID: <33917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/04c960c2e424d5d0050d24ce0bef231670aeab98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33917
 X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nipype/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Wakatime would not previously build for me (`nix-build -A wakatime`).
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 42566d99944b..8ee6eeb104b4 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -36,9 +36,9 @@ buildPythonPackage rec {
-     sha256 = "0airdrh93vwmbfkqxp5cqfzm0zzqcvjnvphv3zhg197y39xxpl1k";
-   };
- 
--  doCheck = false; # fails with TypeError: None is not callable
-+  doCheck = false;  # fails with TypeError: None is not callable
-   checkInputs = [ which ];
--  buildInputs = [ pytest mock ];
-+  buildInputs = [ pytest mock ];  # required in installPhase
-   propagatedBuildInputs = [
-     click
-     dateutil
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33917
+base-commit: 608eaeaeab10593a3f661e9e1012286febbaeb45
