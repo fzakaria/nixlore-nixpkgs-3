@@ -1,32 +1,51 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "Ashley Gillman" <ashley.gillman@csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.nimfa: init at 1.3.1
-Date: Tue, 16 Jan 2018 03:41:04 +0000
-Message-ID: <33918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.nimfa: init at 1.3.1
+Date: Tue, 16 Jan 2018 03:41:05 +0000
+Message-ID: <33918.patch.0d54f987daa3@nixpkgs.nixlore.dev>
+In-Reply-To: <33918@nixpkgs.nixlore.dev>
+References: <33918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33918/commits/0d54f987daa30407e127ee9cc1fd4af8b406aef9
 X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New Python package for nonnegative matrix factorization (maths and science).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33918
-base-commit: 608eaeaeab10593a3f661e9e1012286febbaeb45
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 10705d02d6bc..8f8672e4ec88 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11343,6 +11343,28 @@ in {
+ 
+   nilearn = callPackage ../development/python-modules/nilearn {};
+ 
++  nimfa = buildPythonPackage rec {
++    pname = "nimfa";
++    version = "1.3.1";
++    name = "${pname}-${version}";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/n/${pname}/${name}.tar.gz";
++      sha256 = "05d0m5n96bg6wj94r7m1har48f93797gk5v9s62zdv7x83a6n6j5";
++    };
++
++    propagatedBuildInputs = with self; [ numpy scipy ];
++    buildInputs = with self; [ matplotlib pytest ];
++    doCheck = false; # errors
++
++    meta = with pkgs.stdenv.lib; {
++      description = "Nonnegative matrix factorization library";
++      homepage = "http://nimfa.biolab.si";
++      license = licenses.bsd3;
++      maintainers = with maintainers; [ ashgillman ];
++    };
++  };
++
+   nipy = buildPythonPackage rec {
+     version = "0.4.0";
+     name = "nipy-${version}";
