@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] vim-plugins/autopairs init
-Date: Tue, 16 Jan 2018 16:19:25 +0000
-Message-ID: <33942.patch.5eb58fbc3724@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] vim-plugins/Cosco init
+Date: Tue, 16 Jan 2018 16:19:26 +0000
+Message-ID: <33942.patch.bb2bbe4ee677@nixpkgs.nixlore.dev>
 In-Reply-To: <33942@nixpkgs.nixlore.dev>
 References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/5eb58fbc37245f94d7689ab644cb964818636b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/bb2bbe4ee677a00b1ca500cdcd5b40672c4351e2
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,35 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index d50667e80e63..0a0990836e38 100644
+index 0a0990836e38..2b3c16160faf 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -127,6 +127,17 @@ rec {
+@@ -160,6 +160,17 @@ rec {
  
-   # --- generated packages bellow this line ---
+   };
  
-+  Auto_Pairs = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "Auto_Pairs-2017-07-03";
++  Cosco = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "Cosco-2017-07-26";
 +    src = fetchgit {
-+      url = "git://github.com/jiangmiao/auto-pairs";
-+      rev = "f0019fc6423e7ce7bbd01d196a7e027077687fda";
-+      sha256 = "1kzrdq3adwxwm3fw65g05ww9405lwqi368win5kayamyj9i0z7r6";
++      url = "git://github.com/lfilho/cosco.vim";
++      rev = "4a2a080415860196c936a32679d9032f41ba21e4";
++      sha256 = "0gljxy6shr7kmm8vvj6rm4c0lr0ydbny9lrsp64c3d4d0b2wnmig";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   CSApprox = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "CSApprox-2013-07-26";
+   Gist = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "Gist-2016-10-10";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 268888b08ec3..11198e101950 100644
+index 11198e101950..ff3c31fdd0c5 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -168,6 +168,7 @@
- "github:zig-lang/zig.vim"
- "goyo"
- "gruvbox"
-+"jiangmiao-auto-pairs"
- "matchit.zip"
- "pathogen"
- "quickfixstatus"
+@@ -1,5 +1,6 @@
+ "CSApprox"
+ "CheckAttach"
++"Cosco"
+ "Gist"
+ "Hoogle"
+ "Solarized"
