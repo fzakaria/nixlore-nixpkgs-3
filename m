@@ -1,47 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clang-{4,5}: set postBuild to empty string to avoid rebuild for now
-Date: Tue, 16 Jan 2018 19:42:57 +0000
-Message-ID: <33948.patch.514f67e3a89d@nixpkgs.nixlore.dev>
-In-Reply-To: <33948@nixpkgs.nixlore.dev>
-References: <33948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.MailPOP3Client: init at 2.19
+Date: Tue, 16 Jan 2018 19:48:15 +0000
+Message-ID: <33941.c358082807@nixpkgs.nixlore.dev>
+In-Reply-To: <33941@nixpkgs.nixlore.dev>
+References: <33941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33948/commits/514f67e3a89d2dc98aba1761f75210a649f2cf6c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33941#issuecomment-358082807
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/4/clang/default.nix | 3 +++
- pkgs/development/compilers/llvm/5/clang/default.nix | 3 +++
- 2 files changed, 6 insertions(+)
+It's best to use the `nix-generate-from-cpan` tool to generate Perl packages:
 
-diff --git a/pkgs/development/compilers/llvm/4/clang/default.nix b/pkgs/development/compilers/llvm/4/clang/default.nix
-index 81819f72c417..f9d1e5261523 100644
---- a/pkgs/development/compilers/llvm/4/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/4/clang/default.nix
-@@ -37,6 +37,9 @@ let
- 
-     patches = [ ./purity.patch ];
- 
-+    # XXX: TODO: This should be removed on next rebuild
-+    postBuild = "";
-+
-     postPatch = ''
-       sed -i -e 's/Args.hasArg(options::OPT_nostdlibinc)/true/' lib/Driver/Tools.cpp
-       sed -i -e 's/DriverArgs.hasArg(options::OPT_nostdlibinc)/true/' lib/Driver/ToolChains.cpp
-diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-index fdcfbfc3f3ed..749074ef53ac 100644
---- a/pkgs/development/compilers/llvm/5/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/5/clang/default.nix
-@@ -37,6 +37,9 @@ let
- 
-     patches = [ ./purity.patch ];
- 
-+    # XXX: TODO: This should be removed on next rebuild
-+    postBuild = "";
-+
-     postPatch = ''
-       sed -i -e 's/DriverArgs.hasArg(options::OPT_nostdlibinc)/true/' \
-              -e 's/Args.hasArg(options::OPT_nostdlibinc)/true/' \
+```console
+$ nix-generate-from-cpan Mail::POP3Client
+…
+===
+  MailPOP3Client = buildPerlPackage rec {
+    name = "Mail-POP3Client-2.19";
+    src = fetchurl {
+      url = "mirror://cpan/authors/id/S/SD/SDOWD/${name}.tar.gz";
+      sha256 = "1142d6247a93cb86b23ed8835553bb2d227ff8213ee2743e4155bb93f47acb59";
+    };
+    meta = {
+      description = "Perl 5 module to talk to a POP3 (RFC1939) server";
+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+    };
+  };
+```
+
+Please switch the PR to use this package definition instead and I'll merge.
