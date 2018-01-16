@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] haskell infra: Fix cross compilation to work with new system
-Date: Tue, 16 Jan 2018 13:57:31 +0000
-Message-ID: <26799.c357968007@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2018 19:00:15 +0000
+Message-ID: <26799.c358068691@nixpkgs.nixlore.dev>
 In-Reply-To: <26799@nixpkgs.nixlore.dev>
 References: <26799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799#issuecomment-357968007
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799#issuecomment-358068691
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco I haven't so tested it, but I did write it considering GHCJS. What issues did you have in mind?
+@Ericson2314 You compile `Setup.hs` with the native GHC instead of GHCJS (though you still pass the GHCJS-exclusive `-build-runner` argument).
