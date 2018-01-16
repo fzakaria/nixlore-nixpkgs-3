@@ -1,35 +1,53 @@
-From: "andsild" <andsild@users.noreply.github.com>
+From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] Add and update vim plugins
-Date: Tue, 16 Jan 2018 16:19:24 +0000
-Message-ID: <33942@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] vim-plugins/autopairs init
+Date: Tue, 16 Jan 2018 16:19:25 +0000
+Message-ID: <33942.patch.5eb58fbc3724@nixpkgs.nixlore.dev>
+In-Reply-To: <33942@nixpkgs.nixlore.dev>
+References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/5eb58fbc37245f94d7689ab644cb964818636b6a
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New vim plugins are cool. Updates also.
-
-###### Things done
-Updated a few vim plugins and added a few others. Can create separate MR's if thats desirable, or merge the commits.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/default.nix      | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
-Tested with `:nix-shell -I nixpkgs=~/nixpkgs -p vimPlugins.pluginnames2nix --command "vim-plugin-names-to-nix </dev/null"` and by applying the generated conf to [my own neovim](https://github.com/andsild/dotfiles/blob/master/nixpkgs/pkgs/nvim_config.nix).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33942
-base-commit: fccaa2acab1756b018a4f99b51cd7880e199be37
+diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+index d50667e80e63..0a0990836e38 100644
+--- a/pkgs/misc/vim-plugins/default.nix
++++ b/pkgs/misc/vim-plugins/default.nix
+@@ -127,6 +127,17 @@ rec {
+ 
+   # --- generated packages bellow this line ---
+ 
++  Auto_Pairs = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "Auto_Pairs-2017-07-03";
++    src = fetchgit {
++      url = "git://github.com/jiangmiao/auto-pairs";
++      rev = "f0019fc6423e7ce7bbd01d196a7e027077687fda";
++      sha256 = "1kzrdq3adwxwm3fw65g05ww9405lwqi368win5kayamyj9i0z7r6";
++    };
++    dependencies = [];
++
++  };
++
+   CSApprox = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "CSApprox-2013-07-26";
+     src = fetchgit {
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 268888b08ec3..11198e101950 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -168,6 +168,7 @@
+ "github:zig-lang/zig.vim"
+ "goyo"
+ "gruvbox"
++"jiangmiao-auto-pairs"
+ "matchit.zip"
+ "pathogen"
+ "quickfixstatus"
