@@ -1,19 +1,31 @@
-From: "bryaan" <bryaan@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3-3.6.4 could not download from any binary cache
-Date: Tue, 16 Jan 2018 03:41:56 +0000
-Message-ID: <33852.c357845887@nixpkgs.nixlore.dev>
-In-Reply-To: <33852@nixpkgs.nixlore.dev>
-References: <33852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hll2390dw-cups: init at 4.0.0-1
+Date: Tue, 16 Jan 2018 03:42:19 +0000
+Message-ID: <33919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-357845887
-X-GitHub-Login: bryaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33919
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the nixos-install script uses nix-env but clearly isn't passing the needed variables from invocation to it.  This seems like a good PR.
+###### Motivation for this change
 
-OTOH, I continue to receive the same error even though the file linked above is now downloading fine.  You can see in the attached image that there are a few files below that also fail to download, so it must be those are continuing to fail.
+Adding the driver for my printer.
 
-This makes me question how install must be for anyone serious about this, or if I'm doing anything wrong.  Could it be that unstable really means unusable?  But I was getting some other errors with 17 as well.  Also, TBF seems to be an issue with the Gnome package.
+This driver is *unified*, it has both the lpr and cupswrapper parts in one, when compared to other older brother drivers. This is why I used the `-cups` suffix. I definitely didn't know what to use.
+
+###### Things done
+
+- Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - NixOS
+- Tested execution of all binary files THROUGH CUPS (it prints!)
+- Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33919
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
