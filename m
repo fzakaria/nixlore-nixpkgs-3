@@ -1,21 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Avoid package attributes starting with a digit
-Date: Tue, 16 Jan 2018 13:21:22 +0000
-Message-ID: <33897.c357957320@nixpkgs.nixlore.dev>
-In-Reply-To: <33897@nixpkgs.nixlore.dev>
-References: <33897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kindlegen: Use unzip where necessary
+Date: Tue, 16 Jan 2018 13:21:49 +0000
+Message-ID: <33934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33897#issuecomment-357957320
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33934
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have checked that modifying the lexer to support IDs starting with an integer (and prioritizing INTs to IDs to disambiguate) does not affect parsing of any `.nix` file in Nixpkgs `master`. I am going to make a PR with this change (after adding tests). WRT this PR, I'd prefer that names in `all-packages.nix` continue to begin with digits; underscored aliases may be added to `aliases.nix`.
+###### Motivation for this change
 
-In https://github.com/NixOS/nixpkgs/commit/0b167040006f97e56eac60864112f46804e4f2de#r14008920 @edolstra said:
+kindlegen: Cannot unpack on macOS #33145
 
-> Please don't start package names with a digit. It confuses nix-env and requires quoting of attributes.
+###### Things done
 
-But e.g. `nix-env -iA 2048-in-terminal` works, and the proposed change will obsolete quoting. (`nix-env -i 2048-in-terminal` works too.)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33934
+base-commit: 222f905fd9042f80d4cdef65bb7d2801fdb63429
