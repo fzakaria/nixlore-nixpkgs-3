@@ -1,28 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.uri: 1.9.2 -> 1.9.6
-Date: Tue, 16 Jan 2018 14:04:14 +0000
-Message-ID: <33880.r89105204@nixpkgs.nixlore.dev>
-In-Reply-To: <33880@nixpkgs.nixlore.dev>
-References: <33880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimb: 2.11 -> 3.1.0
+Date: Tue, 16 Jan 2018 14:12:38 +0000
+Message-ID: <33936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33880#pullrequestreview-89105204
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33936
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+###### Motivation for this change
+Updates vimb to no longer depend on webkitgtk24x.
 
-```
-copying path '/nix/store/r6qx2qz0lhaqwcmdsmza33npc30hwlvp-ocaml4.04.2-ppx_derivers-1.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/w9qkicinhavb3b1q8a0fpczq5q4nsq4l-ocaml4.04.2-ppx_tools-unstable-20161114' from 'https://cache.nixos.org'...
-copying path '/nix/store/vcrrcl8zc0xac8n6kn6i0n9g6irf8pv6-ocamlbuild-0.11.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/dwyf2wdlwvisq8chgh4vdgcahnyxmgm0-ocaml-re-1.7.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/a2hxv9k8jflysss0l9yvja28sp3yjbj6-ocaml4.04.2-sexplib-0.10.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/0ms49yqgsg6ll50lxvfc65qgvh2jjiwy-ocaml4.04.2-stringext-1.4.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/5pqq70jviba8h5ajl8sn3l7s3qdn342f-ocaml4.04.2-ocaml-migrate-parsetree-1.0.7' from 'https://cache.nixos.org'...
-copying path '/nix/store/wqnz5swnkqkv9cj7qf53h7cajnnad8hi-ocaml-ppx_deriving-4.2.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/l0ygwbd5kybwldpsvj027v5h9h9nk5hm-ocaml4.04.2-uri-1.9.6' from 'https://cache.nixos.org'...
-/nix/store/l0ygwbd5kybwldpsvj027v5h9h9nk5hm-ocaml4.04.2-uri-1.9.6
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33936
+base-commit: 02393338dc8852b30f5ea04eb0307c3dc266e424
