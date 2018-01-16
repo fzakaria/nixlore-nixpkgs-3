@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] vim-plugins/vim-jsbeautify init
-Date: Tue, 16 Jan 2018 16:19:43 +0000
-Message-ID: <33942.patch.2f1be1f27dc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] vim-plugins/vim-logreview init
+Date: Tue, 16 Jan 2018 16:19:44 +0000
+Message-ID: <33942.patch.f1e3289286db@nixpkgs.nixlore.dev>
 In-Reply-To: <33942@nixpkgs.nixlore.dev>
 References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/2f1be1f27dc2dd82c0d5d7c6777add07a71fda4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/f1e3289286db1c2e55bc30469167113e48bde36f
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 4eb399fe571d..295e231249a9 100644
+index 295e231249a9..c6d7b119bfef 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -2660,6 +2660,17 @@ rec {
+@@ -2682,6 +2682,17 @@ rec {
  
    };
  
-+  vim-jsbeautify = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-jsbeautify-2017-05-20";
++  vim-logreview = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-logreview-2017-07-08";
 +    src = fetchgit {
-+      url = "git://github.com/maksimr/vim-jsbeautify";
-+      rev = "e83f749c3de7e958e7bc285e80e484707b6f1e12";
-+      sha256 = "0dy9ljqp6shac406xgawzrqcapm80rjxmbzwy93ypzlhi8b67w0a";
++      url = "git://github.com/andreshazard/vim-logreview";
++      rev = "b7b66ab338e904127d796af49235b8c29742f18f";
++      sha256 = "09lyymq0f3ybqdzhbpia7b0wcjbcyg5nkqd72qk8jkvc42da2af3";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   vim-latex-live-preview = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-latex-live-preview-2017-11-09";
+   vim-multiple-cursors = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "vim-multiple-cursors-2017-08-04";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c541e0aaafce..2a7b5e07f543 100644
+index 2a7b5e07f543..8b466f02baba 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -218,6 +218,7 @@
- "vim-gitgutter"
- "vim-iced-coffee-script"
+@@ -220,6 +220,7 @@
  "vim-javascript"
-+"vim-jsbeautify"
+ "vim-jsbeautify"
  "vim-latex-live-preview"
++"vim-logreview"
  "vim-multiple-cursors"
  "vim-ruby"
+ "vim-scouter"
