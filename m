@@ -1,45 +1,65 @@
 From: "Ashley Gillman" <ashley.gillman@csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] pythonPackages.traits: 4.5.0 -> 4.6.0
-Date: Tue, 16 Jan 2018 03:34:09 +0000
-Message-ID: <33916.patch.ab59e9d5c180@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] pythonPackages.xvfbwrapper: init at 0.2.9
+Date: Tue, 16 Jan 2018 03:34:10 +0000
+Message-ID: <33916.patch.1b69f23a7dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <33916@nixpkgs.nixlore.dev>
 References: <33916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/ab59e9d5c180d2fce83a4882c609f3e0d96d1765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/1b69f23a7dcb18ea93918508fa5e9fa308113c38
 X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/xvfbwrapper/default.nix    | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xvfbwrapper/default.nix
 
+diff --git a/pkgs/development/python-modules/xvfbwrapper/default.nix b/pkgs/development/python-modules/xvfbwrapper/default.nix
+new file mode 100644
+index 000000000000..4a26267fa80e
+--- /dev/null
++++ b/pkgs/development/python-modules/xvfbwrapper/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, xorgserver
++}:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "xvfbwrapper";
++  version = "0.2.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "097wxhvp01ikqpg1z3v8rqhss6f1vwr399zpz9a05d2135bsxx5w";
++  };
++  propagatedBuildInputs = [ xorgserver ];
++
++  meta = with stdenv.lib; {
++    description = "Run headless display inside X virtual framebuffer (Xvfb)";
++    homepage = https://github.com/cgoldberg/xvfbwrapper;
++    license = licenses.mit;
++    maintainers = with maintainers; [ ashgillman ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f599527b86d..134ee6cbef5f 100644
+index 134ee6cbef5f..d2467d1b6c81 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17851,11 +17851,11 @@ in {
- 
-   traits = buildPythonPackage rec {
-     name = "traits-${version}";
--    version = "4.5.0";
-+    version = "4.6.0";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/t/traits/${name}.tar.gz";
--      sha256 = "5293a8786030b0b243e059f52004355b6939d7c0f1be2eb5a605b63cca484c84";
-+      sha256 = "0w43qv36wnrimlh0nzzgg81315a18yza3vk494wqxf1l19g390jx";
+@@ -21677,6 +21677,10 @@ EOF
      };
+   };
  
-     # Use pytest because its easier to discover tests
-@@ -17868,7 +17868,7 @@ in {
-     # https://github.com/enthought/traits/issues/187
-     # https://github.com/enthought/traits/pull/188
-     # Furthermore, some tests fail due to being in a chroot
--    doCheck = false;
-+    doCheck = isPy33;
- 
-     propagatedBuildInputs = with self; [ numpy ];
- 
++  xvfbwrapper = callPackage ../development/python-modules/xvfbwrapper {
++    inherit (pkgs.xorg) xorgserver;
++  };
++
+   hidapi = callPackage ../development/python-modules/hidapi {
+     inherit (pkgs) udev libusb1;
+   };
