@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mighttpd2: add service
-Date: Tue, 16 Jan 2018 20:11:47 +0000
-Message-ID: <33911.c358089602@nixpkgs.nixlore.dev>
-In-Reply-To: <33911@nixpkgs.nixlore.dev>
-References: <33911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-small: Don't attempt to access "dbus.libs", etc., don't exist
+Date: Tue, 16 Jan 2018 20:12:17 +0000
+Message-ID: <33811.merged.1516133537@nixpkgs.nixlore.dev>
+In-Reply-To: <33811@nixpkgs.nixlore.dev>
+References: <33811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33911#issuecomment-358089602
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33811
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably also want to add the module to `nixos/modules/module-list.nix` so that it becomes available without an explicit module import. :)
+Merged into master as 5911b8d41593d3958585d43812945481d2672f57.
