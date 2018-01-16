@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "esoeylemez" <esoeylemez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
-Date: Tue, 16 Jan 2018 16:11:37 +0000
-Message-ID: <33903.c358014180@nixpkgs.nixlore.dev>
-In-Reply-To: <33903@nixpkgs.nixlore.dev>
-References: <33903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.MailPOP3Client: init at 2.19
+Date: Tue, 16 Jan 2018 16:17:19 +0000
+Message-ID: <33941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#issuecomment-358014180
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33941
+X-GitHub-Login: esoeylemez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto if you don't want to add the generator to nixpkgs it is up to you. For go (`go2nix`), ruby (`bundix`), rust (`carnix`) and node.js (`node2nix`) we have packages in nixpkgs. For automatically generated package sets in nixpkgs we should always have documentation available on how to regenerate it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33941
+base-commit: 246ba46db7bcdc282b59640c61d2610a120d95f7
