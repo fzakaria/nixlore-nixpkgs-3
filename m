@@ -1,35 +1,51 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lldb-{4,5}: install manpage
-Date: Tue, 16 Jan 2018 21:24:40 +0000
-Message-ID: <33955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lldb-{4,5}: install manpage
+Date: Tue, 16 Jan 2018 21:24:41 +0000
+Message-ID: <33955.patch.74bcd87ed9ab@nixpkgs.nixlore.dev>
+In-Reply-To: <33955@nixpkgs.nixlore.dev>
+References: <33955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33955/commits/74bcd87ed9ab48755984fb3529fa67bf06120204
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's just sitting there in docs/, waiting to be included!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/4/lldb.nix | 5 +++++
+ pkgs/development/compilers/llvm/5/lldb.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-Since the file is tiny, doesn't seem worth splitting to separate output.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33955
-base-commit: cf8643cc8e61b0482c87faf33e6310c4e15bcba1
+diff --git a/pkgs/development/compilers/llvm/4/lldb.nix b/pkgs/development/compilers/llvm/4/lldb.nix
+index 7d33179913be..5ffc346a479e 100644
+--- a/pkgs/development/compilers/llvm/4/lldb.nix
++++ b/pkgs/development/compilers/llvm/4/lldb.nix
+@@ -43,6 +43,11 @@ stdenv.mkDerivation {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    mkdir -p $out/share/man/man1
++    cp ../docs/lldb.1 $out/share/man/man1/
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A next-generation high-performance debugger";
+     homepage    = http://llvm.org/;
+diff --git a/pkgs/development/compilers/llvm/5/lldb.nix b/pkgs/development/compilers/llvm/5/lldb.nix
+index 03e65dde0e4d..559c52831cd2 100644
+--- a/pkgs/development/compilers/llvm/5/lldb.nix
++++ b/pkgs/development/compilers/llvm/5/lldb.nix
+@@ -42,6 +42,11 @@ stdenv.mkDerivation {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    mkdir -p $out/share/man/man1
++    cp ../docs/lldb.1 $out/share/man/man1/
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A next-generation high-performance debugger";
+     homepage    = http://llvm.org/;
