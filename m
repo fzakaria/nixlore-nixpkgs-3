@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] julia: 0.6.0 -> 0.6.2
-Date: Tue, 16 Jan 2018 19:31:07 +0000
-Message-ID: <33945.r89220373@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2018 19:31:31 +0000
+Message-ID: <33945.r89220510@nixpkgs.nixlore.dev>
 In-Reply-To: <33945@nixpkgs.nixlore.dev>
 References: <33945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33945#pullrequestreview-89220373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33945#pullrequestreview-89220510
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Success for system: x86_64-darwin
 
 ```
-Package ‘julia-0.6.2’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/compilers/julia/0.6.nix:183 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/julia/libccalltest.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/julia/sys-debug.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/libjulia.0.6.2.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/libjulia-debug.0.6.2.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/julia/libdSFMT.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/julia/libsuitesparse_wrapper.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/julia/sys.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/julia/libccalltest.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2/lib/julia/sys-debug.dylib: fixing dylib
+/nix/store/bx0aqmpnkmjq5708hz53fz4sl4pdfgiv-julia-0.6.2
 ```
