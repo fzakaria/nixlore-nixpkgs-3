@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "peterchibunna" <peterchibunna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] haskell infra: Fix cross compilation to work with new system
-Date: Tue, 16 Jan 2018 19:00:15 +0000
-Message-ID: <26799.c358068691@nixpkgs.nixlore.dev>
-In-Reply-To: <26799@nixpkgs.nixlore.dev>
-References: <26799@nixpkgs.nixlore.dev>
+Subject: Re: plasma5.systemsettings can't load: kcm_splashscreen, kcm_desktoptheme, kcm_lookandfeel
+Date: Tue, 16 Jan 2018 21:06:14 +0000
+Message-ID: <27050.c358105452@nixpkgs.nixlore.dev>
+In-Reply-To: <27050@nixpkgs.nixlore.dev>
+References: <27050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799#issuecomment-358068691
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27050#issuecomment-358105452
+X-GitHub-Login: peterchibunna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 You compile `Setup.hs` with the native GHC instead of GHCJS (though you still pass the GHCJS-exclusive `-build-runner` argument).
+`sudo apt install qml-module-org-kde-kcm` should fix it.
