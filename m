@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toot: 0.16.2 -> 0.17.1
-Date: Tue, 16 Jan 2018 14:03:59 +0000
-Message-ID: <33929.r89105127@nixpkgs.nixlore.dev>
-In-Reply-To: <33929@nixpkgs.nixlore.dev>
-References: <33929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kindlegen: Use unzip where necessary
+Date: Tue, 16 Jan 2018 14:04:05 +0000
+Message-ID: <33934.r89105157@nixpkgs.nixlore.dev>
+In-Reply-To: <33934@nixpkgs.nixlore.dev>
+References: <33934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33929#pullrequestreview-89105127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33934#pullrequestreview-89105157
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Failure for system: aarch64-linux
 
 ```
-copying path '/nix/store/98w2705md5qv3kc7gdb7xwl6lvcwy5jr-python3.6-pysocks-1.6.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/5xij8a703jy0nsr112bddna263yc7qrh-libffi-3.2.1-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/f03x7zric3y5v6y8f47vvczmsdw6484q-python3.6-cffi-1.11.2-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/aaf9k37qgkbbhbq66p6ybjzdssrb1m0w-python3.6-packaging-16.8' from 'https://cache.nixos.org'...
-copying path '/nix/store/a7zcg6rp92gqpirbffy9ipv58mxjiwzc-python3.6-cryptography-2.0.3-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/pxmv02rphq5cf5c26hzgnpp92gpms55j-python3.6-pyOpenSSL-17.2.0-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/k1sd5xbd8jvc94xv6x76n683f3i1zfpj-python3.6-urllib3-1.22' from 'https://cache.nixos.org'...
-copying path '/nix/store/fi9rkgz55dxjbkkdgvgqvwraizp8rqz9-python3.6-requests-2.18.4-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/ijar050z9av091fz60ndrdx2v1yqizyx-toot-0.17.1' from 'https://cache.nixos.org'...
-/nix/store/ijar050z9av091fz60ndrdx2v1yqizyx-toot-0.17.1
+Package ‘kindlegen-2.9’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/tools/typesetting/kindlegen/default.nix:44 has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
