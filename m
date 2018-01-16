@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adds support xen domU lightweight containers
-Date: Tue, 16 Jan 2018 15:48:19 +0000
-Message-ID: <33922.rc161798249@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2018 15:52:47 +0000
+Message-ID: <33922.rc161799721@nixpkgs.nixlore.dev>
 In-Reply-To: <33922.rc161698578@nixpkgs.nixlore.dev>
 References: <33922@nixpkgs.nixlore.dev> <33922.rc161698578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33922#discussion_r161798249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33922#discussion_r161799721
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        # we need the /sbin/init script.
 > +        default = config.boot.usePvKernel;
 
-I opened that issue here to discuss the problem: https://github.com/NixOS/nixpkgs/issues/33940
+We would need for each module where `isContainer` is set a local option to disable this aspect and then set the same option in your pv-kernel module or in a generic container profile. In the linked issue, where I propose a kernel-less module.
