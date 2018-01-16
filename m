@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/release.nix: Refactoring for better multi-system support
-Date: Tue, 16 Jan 2018 17:54:12 +0000
-Message-ID: <33749.merged.1516125252@nixpkgs.nixlore.dev>
-In-Reply-To: <33749@nixpkgs.nixlore.dev>
-References: <33749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 2048-in-terminal: 2015-01-15 -> 2017-11-29
+Date: Tue, 16 Jan 2018 17:59:41 +0000
+Message-ID: <33846.c358050011@nixpkgs.nixlore.dev>
+In-Reply-To: <33846@nixpkgs.nixlore.dev>
+References: <33846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33749
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33846#issuecomment-358050011
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dff3ee959035fadc77b0c2ac949a006b4249b20.
+Dropped the name change. Let's handle the naming (or alias or (!!) Nix syntax fix) as part of the other PR.
