@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds support xen domU lightweight containers
-Date: Tue, 16 Jan 2018 09:14:48 +0000
-Message-ID: <33922.c357898336@nixpkgs.nixlore.dev>
-In-Reply-To: <33922@nixpkgs.nixlore.dev>
-References: <33922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sudo: define extra rules in Nix language
+Date: Tue, 16 Jan 2018 09:19:00 +0000
+Message-ID: <33905.rc161697144@nixpkgs.nixlore.dev>
+In-Reply-To: <33905.rc161589782@nixpkgs.nixlore.dev>
+References: <33905@nixpkgs.nixlore.dev> <33905.rc161589782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33922#issuecomment-357898336
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33905#discussion_r161697144
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw. we also have a section in our wiki on how to install nixos on different providers: https://nixos.wiki/wiki/NixOS_friendly_hosters
+> diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+> @@ -47,6 +63,80 @@ in
+>          '';
+>      };
+> 
+> +    security.sudo.extraRules = mkOption {
+> +      description = ''
+> +        Define specifc rules to be in the <filename>sudoers</filename> file.
+> +      '';
+> +      default = [];
+
+@adisbladis Psst, fixed it in a new commit. :)
