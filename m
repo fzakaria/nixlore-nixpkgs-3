@@ -1,32 +1,33 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kwin: Fixes build
-Date: Tue, 16 Jan 2018 13:04:47 +0000
-Message-ID: <33933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kwin: Fixes build
+Date: Tue, 16 Jan 2018 13:04:48 +0000
+Message-ID: <33933.patch.0a496a130da7@nixpkgs.nixlore.dev>
+In-Reply-To: <33933@nixpkgs.nixlore.dev>
+References: <33933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33933/commits/0a496a130da799250f2f09b288cd4eff40ded9c4
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@adisbladis
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/plasma-5/kwin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33933
-base-commit: 222f905fd9042f80d4cdef65bb7d2801fdb63429
+diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+index f31294e00d6f..289d5a812f7f 100644
+--- a/pkgs/desktops/plasma-5/kwin/default.nix
++++ b/pkgs/desktops/plasma-5/kwin/default.nix
+@@ -30,8 +30,8 @@ mkDerivation {
+   ];
+   outputs = [ "bin" "dev" "out" ];
+   patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+-  NIX_CFLAGS_COMPILE = [
+-    ''-DNIXPKGS_XWAYLAND="${lib.getBin xwayland}/bin/Xwayland"''
++  CXXFLAGS = [
++    ''-DNIXPKGS_XWAYLAND=\"${lib.getBin xwayland}/bin/Xwayland\"''
+   ];
+   cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
+   postInstall = ''
