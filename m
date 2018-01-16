@@ -1,29 +1,39 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] toot: 0.16.2 -> 0.17.1
-Date: Tue, 16 Jan 2018 10:51:02 +0000
-Message-ID: <33929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toot: 0.16.2 -> 0.17.1
+Date: Tue, 16 Jan 2018 10:51:03 +0000
+Message-ID: <33929.patch.fd00da52050b@nixpkgs.nixlore.dev>
+In-Reply-To: <33929@nixpkgs.nixlore.dev>
+References: <33929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33929/commits/fd00da52050bc9e1ef49c329325c8eb88d9c3a62
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/toot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33929
-base-commit: 2995066e9bf24f9f929589c3019d2cc4d2150ef0
+diff --git a/pkgs/applications/misc/toot/default.nix b/pkgs/applications/misc/toot/default.nix
+index be8652619125..1f8ab8b438dd 100644
+--- a/pkgs/applications/misc/toot/default.nix
++++ b/pkgs/applications/misc/toot/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, python3Packages }:
+ 
+ python3Packages.buildPythonApplication rec {
+-  version = "0.16.2";
++  version = "0.17.1";
+   name    = "toot-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "ihabunek";
+     repo   = "toot";
+     rev    = "${version}";
+-    sha256 = "19n6rmm44y24zvkpk56vd2xmx49sn6wc5qayi1jm83jlnlbbwfh7";
++    sha256 = "05fzsakm089bn03z8gip6yp4xfmwa054v40x2f3gqpl04r504gis";
+   };
+ 
+   checkInputs = with python3Packages; [ pytest ];
