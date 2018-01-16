@@ -1,26 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bryaan" <bryaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds support xen domU lightweight containers
-Date: Tue, 16 Jan 2018 15:52:47 +0000
-Message-ID: <33922.rc161799721@nixpkgs.nixlore.dev>
-In-Reply-To: <33922.rc161698578@nixpkgs.nixlore.dev>
-References: <33922@nixpkgs.nixlore.dev> <33922.rc161698578@nixpkgs.nixlore.dev>
+Subject: Re: Python3-3.6.4 could not download from any binary cache
+Date: Tue, 16 Jan 2018 15:56:28 +0000
+Message-ID: <33852.c358008963@nixpkgs.nixlore.dev>
+In-Reply-To: <33852@nixpkgs.nixlore.dev>
+References: <33852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33922#discussion_r161799721
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33852#issuecomment-358008963
+X-GitHub-Login: bryaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/init-script/init-script.nix b/nixos/modules/system/boot/loader/init-script/init-script.nix
-> @@ -22,7 +22,10 @@ in
->      boot.loader.initScript = {
->  
->        enable = mkOption {
-> -        default = false;
-> +        # When being booted in as a xen domU
-> +        # with a provided kernel and initrd,
-> +        # we need the /sbin/init script.
-> +        default = config.boot.usePvKernel;
+Actually, the configs I am comparing are the same.  The first config set has graphical.nix (Gnome) enabled, but will always fail with that python error.  Now I modify that set of config scripts to do a text.nix install; that is the only change.  Install works, I get to a boot screen, I run the `sed` command now to switch back to the graphical.nix install, and now the set of config files *is* exactly the same as the non-working original, except now it's `magically` working.
 
-We would need for each module where `isContainer` is set a local option to disable this aspect and then set the same option in your pv-kernel module or in a generic container profile. In the linked issue, where I propose a kernel-less module.
+Quite sure this shouldn't be happening.
