@@ -1,31 +1,31 @@
 From: "Ashley Gillman" <ashley.gillman@csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] pythonPackages.prov: More descriptive reason for skipping check phase
-Date: Tue, 16 Jan 2018 03:34:21 +0000
-Message-ID: <33916.patch.4f6283d93251@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] pythonPackages.nipype: Fix bad definition for py27.
+Date: Tue, 16 Jan 2018 03:34:22 +0000
+Message-ID: <33916.patch.c3c65597faca@nixpkgs.nixlore.dev>
 In-Reply-To: <33916@nixpkgs.nixlore.dev>
 References: <33916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/4f6283d9325169ee741f7187667a64ff95eb4feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/c3c65597faca5036cc3969cf81b08a39905d87d9
 X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prov/default.nix | 2 +-
+ pkgs/development/python-modules/nipype/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
-index f80a3a1babfe..bf4b38aa146b 100644
---- a/pkgs/development/python-modules/prov/default.nix
-+++ b/pkgs/development/python-modules/prov/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     pydotplus
-     rdflib
-   ];
--  doCheck = false; # takes forever!
-+  doCheck = false; # takes ~60 mins
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index e2d5bd582974..42566d99944b 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -25,7 +25,7 @@
+ , which
+ }:
  
-   meta = with stdenv.lib; {
-     description = "A Python library for W3C Provenance Data Model (PROV)";
+-assert !isPy3k -> configparser;
++assert !isPy3k -> configparser != null;
+ 
+ buildPythonPackage rec {
+   pname = "nipype";
