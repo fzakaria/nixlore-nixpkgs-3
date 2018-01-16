@@ -1,34 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [discussion] patchShebangs and cross: what tools to use?
-Date: Tue, 16 Jan 2018 23:33:42 +0000
-Message-ID: <33956.c358143574@nixpkgs.nixlore.dev>
-In-Reply-To: <33956@nixpkgs.nixlore.dev>
-References: <33956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] release-17.09: ELK: 5.6.1 -> 5.6.5 & add ELK 6.1.0
+Date: Tue, 16 Jan 2018 23:36:31 +0000
+Message-ID: <33860.c358144155@nixpkgs.nixlore.dev>
+In-Reply-To: <33860@nixpkgs.nixlore.dev>
+References: <33860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956#issuecomment-358143574
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33860#issuecomment-358144155
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed on your example-- I've seen things like this and found them required to cross-compile various packages.
+@srhb no problem, I understand.
 
-Even so--it seems that all of the scripts in the output derivations should be "shifted" in the sense that:
+@fpletz would you be able to make a decision on this? 
 
-build <- host, host <- target, target <-? (presumably stays the same)
+To sum up this cherry-pick PR:
 
-That is, since we're supposedly generating outputs to run on "host" then there's no reason for any of the outputs to contain references to build packages.
+* This PR performs bug-fix upgrades for the attributes `elasticsearch5`, `logstash5`, `kibana5` and the beats (`filebeat`, `heartbeat`, `metricbeat` and `packetbeat`).
 
-Regarding your example--I know right now there certainly /are/ lots of references to build packages but that seems like a failure of our input categorization: If we want scripts we can run on buildPlatform they really need to be built by a stdenv where hostPlatform matches our current buildPlatform.
-(buildPackages vs nativeBuildInputs change other details but in this regard are the same)
+* It *adds* the attributes  `elasticsearch6`, `logstash6`, `kibana6` and the beats (`filebeat6`, `heartbeat6`, `metricbeat6` and `packetbeat6`).
 
--------
+* Although this PR adds a new major release of the ELK stack it doesn't break backwards-compatibility because we leave the existing `elasticsearch5` (and others) attributes. 
 
-In a way I'm asking what exactly is the *purpose* of cross-compilation: is it to produce outputs for further cross-compilation? Or is it to produce outputs meant for hostPlatform? Right now (as in your example, among many others) we're doing a blend of both in what appears to be a somewhat ad-hoc manner.
+* I think it's important that we add ELK-6 to NixOS-17.09 in order for our users to get bug and security fixes. ~~Note that the ELK project doesn't maintain old major versions like, for example, the PostgreSQL project does. So in order to fix bugs in elasticsearch-5.6.5 users need to upgrade to ELK-6.~~
+EDIT: I just discovered that they do [release new versions in the ELK-5 line](https://www.elastic.co/guide/en/kibana/5.6/release-notes-5.6.6.html).
 
-This is problematic if you actually want to use the resulting outputs on the hostPlatform -- both because your closure will likely be gigantic and because references to build packages may exist everywhere.
-
-The only outputs suitable for hostPlatform are things like bootstrapTools which is very very careful about what it does, and maybe fully-static builds of things (haskell perhaps?).  Is this an expected "result" of cross-compiling?
-
-If not, then we need to work on improving things.  If so, I'm silly and I'm sorry for my misunderstanding :).
+* The last point begs the question why we don't just drop all the separate versions and only provide ELK-6.1.0 since that has all the bug fixes. Well, ELK-6 has some [breaking changes](https://www.elastic.co/guide/en/elasticsearch/reference/current/breaking-changes-6.0.html) so I want to give users the option to move to ELK-6 on their own time-scale.
