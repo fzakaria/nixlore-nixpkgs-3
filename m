@@ -1,19 +1,33 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mighttpd2: add service
-Date: Tue, 16 Jan 2018 20:48:22 +0000
-Message-ID: <33911.c358099938@nixpkgs.nixlore.dev>
-In-Reply-To: <33911@nixpkgs.nixlore.dev>
-References: <33911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kubernetes: 1.7.9 -> 1.9.1
+Date: Tue, 16 Jan 2018 20:56:06 +0000
+Message-ID: <33954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33911#issuecomment-358099938
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33954
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if you're aware, but it's possible to specify a [maintainers list](https://nixos.org/nixos/manual/index.html#sec-meta-attributes) for NixOS modules as well. Would you care to add yourself?
+###### Motivation for this change
 
-Could you also redo the commit message to conform with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes)? That is: `nixos/mighttpd2: init`
+Upgrade kubernetes to latest v1.9.1 (as well as kuvecfg to v0.6.0, as well as kubernetes-dashboard to v1.8.2). Related to #30639.
 
-I think that should suffice for inclusion. :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33954
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
