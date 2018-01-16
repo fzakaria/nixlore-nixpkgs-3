@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] vim-plugins/riv init
-Date: Tue, 16 Jan 2018 16:19:37 +0000
-Message-ID: <33942.patch.565a912cbbca@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] vim-plugins/vim-ruby init
+Date: Tue, 16 Jan 2018 16:19:38 +0000
+Message-ID: <33942.patch.18ce75d24c04@nixpkgs.nixlore.dev>
 In-Reply-To: <33942@nixpkgs.nixlore.dev>
 References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/565a912cbbca9c34ef7bd8dff5650a4b980f4cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/18ce75d24c04f2159bd972bd882462bfb185a0f8
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 804362012865..e5dbc3afee94 100644
+index e5dbc3afee94..7f1d24b7b50c 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -2232,6 +2232,17 @@ rec {
+@@ -2649,6 +2649,17 @@ rec {
  
    };
  
-+  riv = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "riv-2017-02-07";
++  vim-ruby = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-ruby-2017-06-22";
 +    src = fetchgit {
-+      url = "git://github.com/Rykka/riv.vim";
-+      rev = "d1efdd92fbb51dc452c61eec54a0ec084f011b4b";
-+      sha256 = "18qcglbrixgqk05x34dy2cksaw0dg7n51p48i6zkh5sqspv98zz3";
++      url = "git://github.com/vim-ruby/vim-ruby";
++      rev = "074200ffa39b19baf9d9750d399d53d97f21ee07";
++      sha256 = "1w2d12cl40nf73f3hcpqc4sqma8h1a557fy8kds2x143gq7s5vx6";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   sensible = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "sensible-2017-05-09";
+   vim-scouter = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "vim-scouter-2014-08-10";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index d5e8e47c078f..ad508ea52aab 100644
+index ad508ea52aab..7cdc406d4c8b 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -180,6 +180,7 @@
- "prettyprint"
- "quickfixstatus"
- "rainbow_parentheses"
-+"riv"
- "sensible"
- "sleuth"
- "snipmate"
+@@ -217,6 +217,7 @@
+ "vim-iced-coffee-script"
+ "vim-latex-live-preview"
+ "vim-multiple-cursors"
++"vim-ruby"
+ "vim-scouter"
+ "vim-signature"
+ "vim-signify"
