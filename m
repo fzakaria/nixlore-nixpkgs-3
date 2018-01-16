@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-hybrid-graphics module: remove
-Date: Tue, 16 Jan 2018 15:57:37 +0000
-Message-ID: <33915.merged.1516118257@nixpkgs.nixlore.dev>
-In-Reply-To: <33915@nixpkgs.nixlore.dev>
-References: <33915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
+Date: Tue, 16 Jan 2018 16:02:59 +0000
+Message-ID: <33903.rc161803092@nixpkgs.nixlore.dev>
+In-Reply-To: <33903.rc161688603@nixpkgs.nixlore.dev>
+References: <33903@nixpkgs.nixlore.dev> <33903.rc161688603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#discussion_r161803092
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 822c9498339ac63b16da4bd385ce551ddfe03171.
+> diff --git a/pkgs/development/interpreters/lua-5/wrapper.nix b/pkgs/development/interpreters/lua-5/wrapper.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +      . "${makeWrapper}/nix-support/setup-hook"
+> +
+> +      # get access to lua functions
+> +      . ${lua}/nix-support/setup-hook
+> +
+> +      if [ -L "$out/bin" ]; then
+> +          unlink "$out/bin"
+
+@FRidh when does the case triggers for python projects?
