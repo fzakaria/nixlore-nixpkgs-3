@@ -1,69 +1,37 @@
 From: "Roman Kuznetsov" <roman@kuznero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kubernetes: 1.7.9 -> 1.9.1
-Date: Tue, 16 Jan 2018 20:56:07 +0000
-Message-ID: <33954.patch.bd0d9343ec87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kubernetes-dashboard (module): 1.6.3 -> 1.8.2
+Date: Tue, 16 Jan 2018 20:56:08 +0000
+Message-ID: <33954.patch.f63604a598e9@nixpkgs.nixlore.dev>
 In-Reply-To: <33954@nixpkgs.nixlore.dev>
 References: <33954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33954/commits/bd0d9343ec87dae16c5b83b800de6a80e565581f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33954/commits/f63604a598e9720ba82ee10686773a56e2f33d7d
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubecfg/default.nix    | 4 ++--
- pkgs/applications/networking/cluster/kubernetes/default.nix | 6 ++----
- 2 files changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/services/cluster/kubernetes/dashboard.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
-index 7f17bd57c194..73a28325f52d 100644
---- a/pkgs/applications/networking/cluster/kubecfg/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecfg/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildGoPackage, fetchFromGitHub, ... }:
+diff --git a/nixos/modules/services/cluster/kubernetes/dashboard.nix b/nixos/modules/services/cluster/kubernetes/dashboard.nix
+index 75d71fccfda4..e331889b9dd5 100644
+--- a/nixos/modules/services/cluster/kubernetes/dashboard.nix
++++ b/nixos/modules/services/cluster/kubernetes/dashboard.nix
+@@ -6,12 +6,12 @@ let
+   cfg = config.services.kubernetes.addons.dashboard;
  
--let version = "0.5.0"; in
-+let version = "0.6.0"; in
+   name = "gcr.io/google_containers/kubernetes-dashboard-amd64";
+-	version = "v1.6.3";
++	version = "v1.8.2";
  
- buildGoPackage {
-   name = "kubecfg-${version}";
-@@ -9,7 +9,7 @@ buildGoPackage {
-     owner = "ksonnet";
-     repo = "kubecfg";
-     rev = "v${version}";
--    sha256 = "1s8w133p8qkj3dr73jimajm9ddp678lw9k9symj8rjw5p35igr93";
-+    sha256 = "12kv1p707kdxjx5l8rcikd1gjwp5xjxdmmyvlpnvyagrphgrwpsf";
+   image = pkgs.dockerTools.pullImage {
+     imageName = name;
+     imageTag = version;
+-    sha256 = "1sf54d96nkgic9hir9c6p14gw24ns1k5d5a0r1sg414kjrvic0b4";
++    sha256 = "11h0fz3wxp0f10fsyqaxjm7l2qg7xws50dv5iwlck5gb1fjmajad";
    };
- 
-   goPackagePath = "github.com/ksonnet/kubecfg";
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index e8686ade5900..e2f431e2a5e5 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -8,8 +8,6 @@
-     "cmd/kube-controller-manager"
-     "cmd/kube-proxy"
-     "plugin/cmd/kube-scheduler"
--    "federation/cmd/federation-apiserver"
--    "federation/cmd/federation-controller-manager"
-     "test/e2e/e2e.test"
-   ]
- }:
-@@ -18,13 +16,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "kubernetes-${version}";
--  version = "1.7.9";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "0lxagvv8mysw6n0vp5vsccl87b628dgsjrf298dx2dqx7wn7zjgi";
-+    sha256 = "1dmq2g138h7fsswmq4l47b44gsl9anmm3ywqyi7y48f1rkvc11mk";
-   };
- 
-   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
+ in {
+   options.services.kubernetes.addons.dashboard = {
