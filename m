@@ -1,32 +1,52 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "Ashley Gillman" <ashley.gillman@csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.progressbar2: init at 3.12.0
-Date: Tue, 16 Jan 2018 03:42:54 +0000
-Message-ID: <33920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.progressbar2: init at 3.12.0
+Date: Tue, 16 Jan 2018 03:42:55 +0000
+Message-ID: <33920.patch.99e035ac7084@nixpkgs.nixlore.dev>
+In-Reply-To: <33920@nixpkgs.nixlore.dev>
+References: <33920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33920/commits/99e035ac7084667e5bd019dc9964092c30b7029b
 X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New python package, simple to use progress bar
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33920
-base-commit: ca12e1c088c419da1f71833a15ddf530eecd9c42
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 10705d02d6bc..cb012ed84b4b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14580,6 +14580,29 @@ in {
+     };
+   });
+ 
++  progressbar2 = buildPythonPackage (rec {
++    name = "progressbar2-${version}";
++    version = "3.12.0";
++
++    src = pkgs.fetchFromGitHub {
++      owner = "WoLpH";
++      repo = "python-progressbar";
++      rev = "v${version}";
++      sha256 = "1gk45sh8cd0kkyvzcvx95z6nlblmyx0x189mjfv3vfa43cr1mb0f";
++    };
++
++    buildInputs = with self; [ pytest ];
++    propagatedBuildInputs = with self; [ python-utils ];
++    doCheck = false;
++
++    meta = {
++      homepage = https://progressbar-2.readthedocs.io/en/latest/;
++      description = "Text progressbar library for python";
++      license = licenses.bsd3;
++      maintainers = with maintainers; [ ashgillman ];
++    };
++  });
++
+   ldap = callPackage ../development/python-modules/ldap {
+     inherit (pkgs) openldap cyrus_sasl openssl;
+   };
