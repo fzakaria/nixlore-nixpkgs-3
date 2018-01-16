@@ -1,37 +1,41 @@
-From: "Anders Sildnes" <andsild@posteo.net>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] vim-plugins/fugitive: 2017 -> 2018
-Date: Tue, 16 Jan 2018 16:19:50 +0000
-Message-ID: <33942.patch.999b889907fc@nixpkgs.nixlore.dev>
-In-Reply-To: <33942@nixpkgs.nixlore.dev>
-References: <33942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Renpy and pygame_sdl2 update - 6.99.14
+Date: Tue, 16 Jan 2018 16:29:19 +0000
+Message-ID: <33943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/999b889907fccee93e78ae324b88052b6e2dfb19
-X-GitHub-Login: andsild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33943
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index c3ca0e5269e4..ddb1555dd832 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -444,11 +444,11 @@ rec {
-   };
- 
-   fugitive = buildVimPluginFrom2Nix { # created by nix#NixDerivation
--    name = "fugitive-2017-11-30";
-+    name = "fugitive-2017-12-16";
-     src = fetchgit {
-       url = "git://github.com/tpope/vim-fugitive";
--      rev = "5032d9ee72361dc3cfaae1a9b3353211203e443f";
--      sha256 = "1zx5l8lx7440l3pvs2bx81r3wmpvbmq7qs8ziz9lvlp91s7dqy88";
-+      rev = "f3ccb0c12ee4985b8808f83059830a24cc92821c";
-+      sha256 = "1ry67wi5dci4jy54jyf3lsf0yq13a42z9w5qh39rwv5w9wiab2fb";
-     };
-     dependencies = [];
- 
+Ought to fix https://github.com/NixOS/nixpkgs/issues/20448.
+
+I just tested the tutorial a bit, seems fine. Sphinx however is non-functional.
+
+Is this the best format for pygame_sdl2 version number?
+
+cc @7c6f434c
+
+edit: fixed the new project launcher executable and added tkinter
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33943
+base-commit: e5a854e740ba2963af85a242229a8a8f3c250136
