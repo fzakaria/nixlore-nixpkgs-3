@@ -1,28 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeradius: 3.0.15 -> 3.0.16
-Date: Tue, 16 Jan 2018 08:27:28 +0000
-Message-ID: <33908.r89013429@nixpkgs.nixlore.dev>
-In-Reply-To: <33908@nixpkgs.nixlore.dev>
-References: <33908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sudo: define extra rules in Nix language
+Date: Tue, 16 Jan 2018 08:31:37 +0000
+Message-ID: <33905.rc161686673@nixpkgs.nixlore.dev>
+In-Reply-To: <33905.patch.2ed7a7de16d8@nixpkgs.nixlore.dev>
+References: <33905@nixpkgs.nixlore.dev> <33905.patch.2ed7a7de16d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33908#pullrequestreview-89013429
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33905#discussion_r161686673
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+> @@ -61,19 +168,35 @@ in
+> [...]
+>          # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
+>          Defaults env_keep+=SSH_AUTH_SOCK
+>  
+>          # "root" is allowed to do anything.
+>          root        ALL=(ALL:ALL) SETENV: ALL
+>  
+> -        # Users in the "wheel" group can do anything.
+> -        %wheel      ALL=(ALL:ALL) ${if cfg.wheelNeedsPassword then "" else "NOPASSWD: ALL, "}SETENV: ALL
+
+It now generates this line:
 
 ```
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/etc/raddb/certs/bootstrap: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/sbin/raddebug: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/sbin/rc.radiusd: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/bin/radzap: interpreter directive changed from "/bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/bin/radsqlrelay: interpreter directive changed from "/usr/bin/perl" to "/nix/store/89v4apcv1njanvkdgp5cva4jnj0fzgrs-perl-5.24.3/bin/perl"
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/bin/radlast: interpreter directive changed from " /bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/bin/radtest: interpreter directive changed from " /bin/sh" to "/nix/store/nkq0n2m4shlbdvdq0qijib5zyzgmn0vq-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-freeradius-3.0.16.drv-0 in /nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16...
-moving /nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/sbin/* to /nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16/bin
-/nix/store/kfhxnn615kv78qxj38jfcjcby82xc48m-freeradius-3.0.16
+wheel  ALL=(ALL:ALL) : ALL
 ```
+
+which misses the `SETENV` prefix and is therefore invalid:
+
+```
+parse error in /nix/store/76iail0ygnc0f81xp4lr42jg2ac1vy92-sudoers-in near line 11
+```
+
+You can test this by running: `nix-build nixos/tests/misc.nix`
