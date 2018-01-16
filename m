@@ -1,15 +1,15 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kubernetes: 1.7.9 -> 1.9.1
-Date: Tue, 16 Jan 2018 20:58:08 +0000
-Message-ID: <33954.c358102986@nixpkgs.nixlore.dev>
-In-Reply-To: <33954@nixpkgs.nixlore.dev>
-References: <33954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: patch cmake files for lib output
+Date: Tue, 16 Jan 2018 21:17:02 +0000
+Message-ID: <33953.merged.1516137422@nixpkgs.nixlore.dev>
+In-Reply-To: <33953@nixpkgs.nixlore.dev>
+References: <33953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33954#issuecomment-358102986
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33953
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb Excellent! Thanks, will try that!
+Merged into staging as eee6eef6afe39ebcd54029a4a69a70b3fa4a83aa.
