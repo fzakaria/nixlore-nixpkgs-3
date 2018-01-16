@@ -1,19 +1,32 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Cabal Flags Being Ignored?
-Date: Tue, 16 Jan 2018 12:47:26 +0000
-Message-ID: <33926.c357949256@nixpkgs.nixlore.dev>
-In-Reply-To: <33926@nixpkgs.nixlore.dev>
-References: <33926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kwin: Fixes build
+Date: Tue, 16 Jan 2018 13:04:47 +0000
+Message-ID: <33933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33926#issuecomment-357949256
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33933
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like this is happening because of the preConfigure options for `hmatrix`.
+###### Motivation for this change
 
-```
-       preConfigure = "sed -i hmatrix.cabal -e '/\\/usr\\//D'";   
-```
+@adisbladis
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33933
+base-commit: 222f905fd9042f80d4cdef65bb7d2801fdb63429
