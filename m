@@ -1,66 +1,70 @@
 From: "Ashley Gillman" <ashley.gillman@csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] pythonPackages.pydotplus: init at 2.0.2
-Date: Tue, 16 Jan 2018 03:34:12 +0000
-Message-ID: <33916.patch.0133d1e60b66@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] pythonPackages.prov: init at 1.5.0
+Date: Tue, 16 Jan 2018 03:34:13 +0000
+Message-ID: <33916.patch.2c9b615ef7c4@nixpkgs.nixlore.dev>
 In-Reply-To: <33916@nixpkgs.nixlore.dev>
 References: <33916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/0133d1e60b66d13a5fdaa8b5d539778142f60ae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33916/commits/2c9b615ef7c4ecf15eca693f12b165df6782f2f1
 X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydotplus/default.nix      | 27 +++++++++++++++++++
+ .../python-modules/prov/default.nix           | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydotplus/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/prov/default.nix
 
-diff --git a/pkgs/development/python-modules/pydotplus/default.nix b/pkgs/development/python-modules/pydotplus/default.nix
+diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
 new file mode 100644
-index 000000000000..db924e489985
+index 000000000000..4ce40f92fb86
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydotplus/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/prov/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pyparsing
-+, graphviz
++, lxml
++, networkx
++, dateutil
++, six
++, pydotplus
++, rdflib
 +}:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "pydotplus";
-+  version = "2.0.2";
++  pname = "prov";
++  version = "1.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1i05cnk3yh722fdyaq0asr7z9xf7v7ikbmnpxa8j6pdqx6g5xs4i";
++    sha256 = "1vkpayns0mf7i2357vxyvi2n5h5xsyg56ik2yqgrc91k3gx4x9wn";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pyparsing
-+    graphviz
++    lxml
++    networkx
++    dateutil
++    six
++    pydotplus
++    rdflib
 +  ];
-+
-+  meta = {
-+    homepage = https://code.google.com/p/pydot/;
-+    description = "An improved version of the old pydot project that provides a Python Interface to Graphviz’s Dot language";
-+  };
++  doCheck = false; # takes forever!
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9cb11ae816a4..5440b550cb4d 100644
+index 5440b550cb4d..f13ac2313baf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6293,6 +6293,8 @@ in {
-     inherit (pkgs.stdenv) mkDerivation;
+@@ -6196,6 +6196,8 @@ in {
+     };
    };
  
-+  pydotplus = callPackage ../development/python-modules/pydotplus { };
++  prov = callPackage ../development/python-modules/prov { };
 +
-   pyphen = callPackage ../development/python-modules/pyphen {};
+   pudb = buildPythonPackage rec {
+     name = "pudb-2016.2";
  
-   pypoppler = buildPythonPackage rec {
