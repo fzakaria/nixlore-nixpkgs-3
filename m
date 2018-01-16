@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/26] vim-plugins/vim-logreview init
-Date: Tue, 16 Jan 2018 16:19:44 +0000
-Message-ID: <33942.patch.f1e3289286db@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/26] vim-plugins/vim-ft-diff_fold init
+Date: Tue, 16 Jan 2018 16:19:45 +0000
+Message-ID: <33942.patch.ad746d1beb19@nixpkgs.nixlore.dev>
 In-Reply-To: <33942@nixpkgs.nixlore.dev>
 References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/f1e3289286db1c2e55bc30469167113e48bde36f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/ad746d1beb1993b577291009d883094053f4fb3f
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 295e231249a9..c6d7b119bfef 100644
+index c6d7b119bfef..019eb8e486c9 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -2682,6 +2682,17 @@ rec {
+@@ -2616,6 +2616,17 @@ rec {
  
    };
  
-+  vim-logreview = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-logreview-2017-07-08";
++  vim-ft-diff_fold = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-ft-diff_fold-2013-02-10";
 +    src = fetchgit {
-+      url = "git://github.com/andreshazard/vim-logreview";
-+      rev = "b7b66ab338e904127d796af49235b8c29742f18f";
-+      sha256 = "09lyymq0f3ybqdzhbpia7b0wcjbcyg5nkqd72qk8jkvc42da2af3";
++      url = "git://github.com/thinca/vim-ft-diff_fold";
++      rev = "89771dffd3682ef82a4b3b3e9c971b9909f08e87";
++      sha256 = "0bk95cxkfzamlgv1x2jb1bnfas2pmvvqgpn5fvxddf0andm8sfma";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   vim-multiple-cursors = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-multiple-cursors-2017-08-04";
+   vim-gista = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "vim-gista-2017-02-20";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2a7b5e07f543..8b466f02baba 100644
+index 8b466f02baba..070110b145b8 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -220,6 +220,7 @@
- "vim-javascript"
- "vim-jsbeautify"
- "vim-latex-live-preview"
-+"vim-logreview"
- "vim-multiple-cursors"
- "vim-ruby"
- "vim-scouter"
+@@ -214,6 +214,7 @@
+ "vim-coffee-script"
+ "vim-cursorword"
+ "vim-easy-align"
++"vim-ft-diff_fold"
+ "vim-gista"
+ "vim-gitgutter"
+ "vim-iced-coffee-script"
