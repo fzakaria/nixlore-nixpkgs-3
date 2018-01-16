@@ -1,28 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeradius: 3.0.15 -> 3.0.16
-Date: Tue, 16 Jan 2018 08:33:13 +0000
-Message-ID: <33908.r89014671@nixpkgs.nixlore.dev>
-In-Reply-To: <33908@nixpkgs.nixlore.dev>
-References: <33908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
+Date: Tue, 16 Jan 2018 08:34:40 +0000
+Message-ID: <33903.rc161687314@nixpkgs.nixlore.dev>
+In-Reply-To: <33903.patch.f478fa5aa010@nixpkgs.nixlore.dev>
+References: <33903@nixpkgs.nixlore.dev> <33903.patch.f478fa5aa010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33908#pullrequestreview-89014671
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#discussion_r161687314
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -10,44 +10,82 @@
+> [...]
+> +    inherit generatedPackages;
+> +    inherit (stdenv.lib) maintainers;
+> +
+> +  wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix {inherit lua; inherit (pkgs) makeSetupHook makeWrapper; };
+>  
+>    #define build lua package function
+> -  buildLuaPackage = callPackage ../development/lua-modules/generic lua;
+> +  buildLuaPackage = with pkgs.lib; makeOverridable( callPackage ../development/interpreters/lua-5/mk-lua-package.nix {
 
-```
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/etc/raddb/certs/bootstrap: interpreter directive changed from "/bin/sh" to "/nix/store/b2rfm1s05ria7d00r4p9r7f5lg7llazi-bash-4.4-p12/bin/sh"
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/sbin/raddebug: interpreter directive changed from "/bin/sh" to "/nix/store/b2rfm1s05ria7d00r4p9r7f5lg7llazi-bash-4.4-p12/bin/sh"
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/sbin/rc.radiusd: interpreter directive changed from "/bin/sh" to "/nix/store/b2rfm1s05ria7d00r4p9r7f5lg7llazi-bash-4.4-p12/bin/sh"
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/bin/radsqlrelay: interpreter directive changed from "/usr/bin/perl" to "/nix/store/zibfnwzv48dg4gww9mq1xp6lvnbkgpmd-perl-5.24.3/bin/perl"
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/bin/radzap: interpreter directive changed from "/bin/sh" to "/nix/store/b2rfm1s05ria7d00r4p9r7f5lg7llazi-bash-4.4-p12/bin/sh"
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/bin/radtest: interpreter directive changed from " /bin/sh" to "/nix/store/b2rfm1s05ria7d00r4p9r7f5lg7llazi-bash-4.4-p12/bin/sh"
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/bin/radlast: interpreter directive changed from " /bin/sh" to "/nix/store/b2rfm1s05ria7d00r4p9r7f5lg7llazi-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16...
-moving /nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/sbin/* to /nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16/bin
-/nix/store/l9ds6lcmg23c5if9cdvfqmkgg6lzcxw0-freeradius-3.0.16
-```
+Maybe name the file also `build-lua-package.nix` for consistency.
