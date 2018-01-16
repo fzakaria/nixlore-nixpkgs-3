@@ -1,31 +1,28 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [discussion] patchShebangs and cross: what tools to use?
-Date: Tue, 16 Jan 2018 22:34:31 +0000
-Message-ID: <33956.c358130702@nixpkgs.nixlore.dev>
-In-Reply-To: <33956@nixpkgs.nixlore.dev>
-References: <33956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added support for Factorio's experimental branch.
+Date: Tue, 16 Jan 2018 22:39:07 +0000
+Message-ID: <33957.rc161908192@nixpkgs.nixlore.dev>
+In-Reply-To: <33957.patch.722906669d59@nixpkgs.nixlore.dev>
+References: <33957@nixpkgs.nixlore.dev> <33957.patch.722906669d59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956#issuecomment-358130702
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33957#discussion_r161908192
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's inevitable that you need two (or more) variants of `patchShebangs` (or a command-line flag maybe). Consider e.g:
+> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+> @@ -14,19 +15,38 @@ let
+>  
+>    # NB If you nix-prefetch-url any of these, be sure to add a --name arg,
+>    #    where the ultimate "_" (before the version) is changed to a "-".
+> +  experimentalOrFinal = if experimental then "experimental" else "final";
 
-````
-   preConfigure = ''
-        # assume ./configure has #!/bin/bash
-        patchShebangs ./configure
-   '';
-   postInstall = ''
-       # assume $out/bin/foo has also #!/bin/bash
-       patchShebangs $out/bin/
-   '';
-````
-where the two exact same commands (well, modulo filename) need to give a different result.
+The variable could be named `branch` or something.
 
-> Actually, is there any reason for the outputs of a cross-built derivation to have dependencies on things from buildPackages?
+Also, the [website](https://www.factorio.com/) uses the following terms:
 
-`.dev` outputs when compiling stuff that have plugin APIs and such. E.g. if you look in `linux.dev` there's bunch of binaries that need to be run on the build platform when compiling external kernel modules, so they'd depend on build glibc, etc.
+> **Latest releases**
+> Stable: 0.15.40
+> Experimental: 0.16.16
