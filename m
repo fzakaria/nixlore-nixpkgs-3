@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] vim-plugins/SyntaxRange init
-Date: Tue, 16 Jan 2018 16:19:28 +0000
-Message-ID: <33942.patch.52903053e3c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] vim-plugins/caw init
+Date: Tue, 16 Jan 2018 16:19:29 +0000
+Message-ID: <33942.patch.8c83fd3edc0a@nixpkgs.nixlore.dev>
 In-Reply-To: <33942@nixpkgs.nixlore.dev>
 References: <33942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/52903053e3c11d14a1bd9c60b547fda5c9501f9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33942/commits/8c83fd3edc0a27c63e92f78086957fc97512e4dd
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 7962ac4914a0..306354f88ab2 100644
+index 306354f88ab2..dbe25d4924e2 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -226,6 +226,17 @@ rec {
- 
+@@ -330,6 +330,17 @@ rec {
+     sourceRoot = ".";
    };
  
-+  SyntaxRange = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "SyntaxRange-2017-07-03";
++  caw = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "caw-2018-01-01";
 +    src = fetchgit {
-+      url = "git://github.com/inkarkat/vim-SyntaxRange";
-+      rev = "213cfda0a0f11505665dbfe1e58c803f498761a6";
-+      sha256 = "1dg9n3zll3a79lv96kdlxxs141binb8w79zdisj7djxc5y2k48qs";
++      url = "git://github.com/tyru/caw.vim";
++      rev = "50efcd94e00dc3e814bcc0d3d8ccfa3ff324ea42";
++      sha256 = "06hpby2amh2pb4dlfd7s6wybzc8rh8wa3jz0gyv6xx3l91agfari";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   Tabular = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "Tabular-2016-05-04";
+   clang_complete = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "clang_complete-2017-09-25";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index ff3c31fdd0c5..fb91ea03ece6 100644
+index fb91ea03ece6..6f348f6c2f45 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -6,6 +6,7 @@
- "Solarized"
- "Supertab"
- "Syntastic"
-+"SyntaxRange"
- "Tabular"
- "Tagbar"
- "The_NERD_Commenter"
+@@ -15,6 +15,7 @@
+ "VimOutliner"
+ "WebAPI"
+ "YankRing"
++"caw"
+ "clang_complete"
+ "commentary"
+ "ctrlp-cmatcher"
