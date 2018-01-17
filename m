@@ -1,27 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] batman-adv 2017.4
-Date: Wed, 17 Jan 2018 02:15:19 +0000
-Message-ID: <33964.r89311541@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2018 02:16:05 +0000
+Message-ID: <33964.r89311629@nixpkgs.nixlore.dev>
 In-Reply-To: <33964@nixpkgs.nixlore.dev>
 References: <33964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33964#pullrequestreview-89311541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33964#pullrequestreview-89311629
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-error: while evaluating the attribute 'handled' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/stdenv/generic/check-meta.nix:204:3:
-while evaluating 'handleEvalIssue' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/stdenv/generic/check-meta.nix:127:21, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/stdenv/generic/check-meta.nix:205:10:
-while evaluating the attribute 'name' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/batman-adv/default.nix:6:3:
-while evaluating the attribute 'linux_4_14' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/top-level/all-packages.nix:12876:3:
-while evaluating 'callPackageWith' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:113:35, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/top-level/all-packages.nix:12876:16:
-while evaluating 'makeOverridable' at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:72:24, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:117:8:
-while evaluating anonymous function at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/linux-4.14.nix:1:1, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/lib/customisation.nix:74:12:
-while evaluating anonymous function at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/linux-4.14.nix:5:1:
-assertion failed at /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/os-specific/linux/kernel/generic.nix:32:1
+shrinking RPATHs of ELF executables and libraries in /nix/store/5cfahjbnpsy8xqdy1vf6lcvl5f2kygf2-batman-adv-2017.4-4.14.13
+strip is /nix/store/wxn5gn8amxm1w0ikcx4gbs8a17wvss4j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5cfahjbnpsy8xqdy1vf6lcvl5f2kygf2-batman-adv-2017.4-4.14.13/lib 
+patching script interpreter paths in /nix/store/5cfahjbnpsy8xqdy1vf6lcvl5f2kygf2-batman-adv-2017.4-4.14.13
+checking for references to /tmp/nix-build-batman-adv-2017.4-4.14.13.drv-0 in /nix/store/5cfahjbnpsy8xqdy1vf6lcvl5f2kygf2-batman-adv-2017.4-4.14.13...
+/nix/store/5cfahjbnpsy8xqdy1vf6lcvl5f2kygf2-batman-adv-2017.4-4.14.13
+/nix/store/jv14s4lxzq9vdvzms2lfn90aab0h4qlg-batman-adv-2017.4-4.9.76
+/nix/store/chiisfm3jq1wx9q20si2j7v0rdr7xfd1-batman-adv-2017.4-4.4.111
+/nix/store/k1rkbjs0dnhl8iynsaf47a12bs85wv38-batctl-2017.4
+/nix/store/awj3wcxcxz34lhawml8d0zvqy8jwb44b-alfred-2017.4
 ```
