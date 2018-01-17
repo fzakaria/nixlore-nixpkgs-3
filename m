@@ -1,49 +1,26 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add packages for suricata
-Date: Wed, 17 Jan 2018 09:28:07 +0000
-Message-ID: <33886.rc161994560@nixpkgs.nixlore.dev>
-In-Reply-To: <33886.rc161968915@nixpkgs.nixlore.dev>
-References: <33886@nixpkgs.nixlore.dev> <33886.rc161968915@nixpkgs.nixlore.dev>
+Subject: Re: [discussion] patchShebangs and cross: what tools to use?
+Date: Wed, 17 Jan 2018 09:34:59 +0000
+Message-ID: <33956.c358248314@nixpkgs.nixlore.dev>
+In-Reply-To: <33956@nixpkgs.nixlore.dev>
+References: <33956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161994560
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956#issuecomment-358248314
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    "-DBUILD_AVX512=ON"
-> +    "-DBUILD_SHARED_LIBS=ON"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://01.org/hyperscan;
-> +    description = "A high-performance multiple regex matching library";
-> +    license = [ licenses.bsd3 licenses.bsd2 licenses.boost ];
+> That is, since we're supposedly generating outputs to run on "host" then there's no reason for any of the outputs to contain references to build packages.
 
-Try it for yourself.
+> Regarding your example--I know right now there certainly /are/ lots of references to build packages but that seems like a failure of our input categorization: If we want scripts we can run on buildPlatform they really need to be built by a stdenv where hostPlatform matches our current buildPlatform.
+(buildPackages vs nativeBuildInputs change other details but in this regard are the same)
 
-https://gist.github.com/dhess/ec32c05364c73a69b91813d0d4e7e71d
+But all of these are not a failure on nixpkgs side - that's just how the upstream project works.
 
-```
-$ nix-build pkgs/top-level/release.nix -A hyperscan
-trace: WARNING: `addPassthru` is deprecated, replace with `extendDerivation true`
-trace: lib.zip is deprecated, use lib.zipAttrsWith instead
-trace: `mkStrict' is obsolete; use `mkOverride 0' instead.
-trace: `types.list` is deprecated; use `types.listOf` instead
-trace: types.optionSet is deprecated; use types.submodule instead
-error: Package ‘python2.7-dosage-2016.03.17’ in /home/dhess/git/nixpkgs/pkgs/top-level/python-packages.nix:1555 is marked as broken, refusing to evaluate.
+> In a way I'm asking what exactly is the purpose of cross-compilation: is it to produce outputs for further cross-compilation? Or is it to produce outputs meant for hostPlatform? Right now (as in your example, among many others) we're doing a blend of both in what appears to be a somewhat ad-hoc manner.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+ For the kernel example, you can't get rid of this without massively patching the kernel build system.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-(use ‘--show-trace’ to show detailed location information)
-```
+I would say it's a per-output property: `.dev` contains outputs for further cross-compilation and all the rest are outputs meant for hostPlatform.
