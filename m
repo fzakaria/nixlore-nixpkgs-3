@@ -1,27 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add packages for suricata
-Date: Wed, 17 Jan 2018 07:10:39 +0000
-Message-ID: <33886.rc161970535@nixpkgs.nixlore.dev>
-In-Reply-To: <33886.patch.ca243391b55b@nixpkgs.nixlore.dev>
-References: <33886@nixpkgs.nixlore.dev> <33886.patch.ca243391b55b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mencal: init at 3.0
+Date: Wed, 17 Jan 2018 07:13:25 +0000
+Message-ID: <33958.rc161970898@nixpkgs.nixlore.dev>
+In-Reply-To: <33958.rc161927391@nixpkgs.nixlore.dev>
+References: <33958@nixpkgs.nixlore.dev> <33958.rc161927391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161970535
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33958#discussion_r161970898
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libprelude/default.nix b/pkgs/development/libraries/libprelude/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/applications/misc/mencal/default.nix b/pkgs/applications/misc/mencal/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    "localstatedir=\${TMPDIR}"
-> +    "sysconfdir=\${out}/etc"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://www.prelude-siem.org/projects/libprelude;
-> +    description = "IDMEF transport library used by all Prelude agents";
-> +    license = licenses.gpl2;
+> +    description = "Menstruation calendar";
+> +    longDescription = ''
+> +      Mencal is a simple variation of the well-known unix command cal.
+> +      The main difference is that you can have some periodically repeating
+> +      days highlighted in color. This can be used to track
+> +      menstruation (or other) cycles conveniently.
+> +    '';
+> +    homepage = "http://www.kyberdigi.cz/projects/mencal/english.html";
 
-Seemingly, it is under `licenses.gpl2Plus`: https://github.com/Prelude-SIEM/libprelude/blob/855888af18f38433322e24589bc254bc2ea9ec85/src/common.c#L10
+Thank you for your suggestions! Done.
