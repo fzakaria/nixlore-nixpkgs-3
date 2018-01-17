@@ -1,27 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mencal: init at 3.0
-Date: Wed, 17 Jan 2018 07:13:25 +0000
-Message-ID: <33958.rc161970898@nixpkgs.nixlore.dev>
-In-Reply-To: <33958.rc161927391@nixpkgs.nixlore.dev>
-References: <33958@nixpkgs.nixlore.dev> <33958.rc161927391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add packages for suricata
+Date: Wed, 17 Jan 2018 07:16:04 +0000
+Message-ID: <33886.rc161971248@nixpkgs.nixlore.dev>
+In-Reply-To: <33886.rc161969839@nixpkgs.nixlore.dev>
+References: <33886@nixpkgs.nixlore.dev> <33886.rc161969839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33958#discussion_r161970898
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161971248
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mencal/default.nix b/pkgs/applications/misc/mencal/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +    description = "Menstruation calendar";
-> +    longDescription = ''
-> +      Mencal is a simple variation of the well-known unix command cal.
-> +      The main difference is that you can have some periodically repeating
-> +      days highlighted in color. This can be used to track
-> +      menstruation (or other) cycles conveniently.
-> +    '';
-> +    homepage = "http://www.kyberdigi.cz/projects/mencal/english.html";
+> +    sha256 = "05d8zpjcm13lldkzcxafkabllzgv10nrhgfazsrag9l2bqpgryqd";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    boost
+> +    cmake
+> +    pkgconfig
+> +    python
 
-Thank you for your suggestions! Done.
+Yes.
