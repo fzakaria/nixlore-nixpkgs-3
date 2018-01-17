@@ -1,24 +1,26 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "joncfoo" <joncfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aria2 module not working
-Date: Wed, 17 Jan 2018 23:06:27 +0000
-Message-ID: <33991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 1.1.383 -> 1.1.414
+Date: Wed, 17 Jan 2018 23:22:10 +0000
+Message-ID: <33901.c358483268@nixpkgs.nixlore.dev>
+In-Reply-To: <33901@nixpkgs.nixlore.dev>
+References: <33901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33991
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33901#issuecomment-358483268
+X-GitHub-Login: joncfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible that somebody forgot to put the aria2.nix line into nixos/modules/module-list.nix
+@sifmelcara it doesn't look like rstudio uses the updated rsconnect that you've updated
 
-I can't use:
-`services.aria2.enable = true;`
+I'm using the master branch of nixpkgs & installed rstudio via: `nix-env -f ~/src/nixpkgs -i -E 'f: let pkgs = (f {system = "x86_64-linux";}); in pkgs.rstudioWrapper.override { packages = [ pkgs.rPackages.PKI pkgs.rPackages.RCurl ]; }'`
 
-and I don't see aria2 entry in module-list-nix
+In the ide I see:
 
-when I try to rebuild I get:
-`error: The option services.aria2' defined in /etc/nixos/configuration.nix' does not exist.`
+```
+> packageVersion("rsconnect")
+[1] ‘0.8.5’
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/33991
+thoughts?
