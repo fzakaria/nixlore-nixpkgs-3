@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Wed, 17 Jan 2018 15:56:47 +0000
-Message-ID: <33980.rc162093603@nixpkgs.nixlore.dev>
-In-Reply-To: <33980.rc162091292@nixpkgs.nixlore.dev>
-References: <33980@nixpkgs.nixlore.dev> <33980.rc162091292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
+Date: Wed, 17 Jan 2018 16:17:31 +0000
+Message-ID: <33903.c358356378@nixpkgs.nixlore.dev>
+In-Reply-To: <33903@nixpkgs.nixlore.dev>
+References: <33903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162093603
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#issuecomment-358356378
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
-> @@ -332,6 +332,9 @@ stdenv.mkDerivation rec {
->      libName = if crate ? libName then crate.libName else crate.crateName;
->      libPath = if crate ? libPath then crate.libPath else "";
->  
-> +    # TODO: the documentation suggests this works, is this necessary?
-> +    preBuild = if lib.hasAttr "preBuild" crate then crate.preBuild else "";
-
-we would need to pass all arguments to the function defined by `cratesOverrides` before passing it to the underlying `stdenv.mkDerivation`
+It supports the strict minimum aka homepage/name/version/url/checksum. I would like to convert licences too as I use a placeholder for now. Anyway I am preparing an update with your input so that package generation/etc can be tested without too much tinkering + some documentation. I'll try to use lua.penlight for pretty printing ~~json~~ nix
