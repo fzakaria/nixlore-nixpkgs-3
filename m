@@ -1,22 +1,27 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [WIP] anbox: init at 2018-01-06
-Date: Wed, 17 Jan 2018 18:26:59 +0000
-Message-ID: <33970.c358397231@nixpkgs.nixlore.dev>
-In-Reply-To: <33970@nixpkgs.nixlore.dev>
-References: <33970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
+Date: Wed, 17 Jan 2018 18:27:44 +0000
+Message-ID: <33980.rc162138264@nixpkgs.nixlore.dev>
+In-Reply-To: <33980.patch.be797f7e1c48@nixpkgs.nixlore.dev>
+References: <33980@nixpkgs.nixlore.dev> <33980.patch.be797f7e1c48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970#issuecomment-358397231
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162138264
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's awesome! Thanks for the link.
-I neglected to mention that this does build and run, I just need to see how pkg-provided kernel modules are usually done, and it looks like you guys already got it working –  I should be able to cherry pick the NixOS module commits for that! Looks like you guys finished the udev rules, etc. Also looks like you were able to figure out gmock which is nice; I just disabled testing to get it to build.
+> diff --git a/pkgs/build-support/rust/cargo-vendor/default.nix b/pkgs/build-support/rust/cargo-vendor/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pkgconfig, zlib, openssl, libssh2, curl, libgit2,
+> +  darwin, libiconv }:
+> +
+> +let
+> +  inherit (darwin.apple_sdk.frameworks) CoreFoundation;
+> +in
+> +
+> +(callPackage ./cargo-vendor.nix {}).cargo_vendor_0_1_13.override {
 
-I like how the linked commits include process-cpp and friends in the anbox cfg for simplicity. Main issue I had to hunt down was newer boost versions (>=1.60) causing issues due to the use of deprecated functions – Anbox only used deprecated functions in one location (might submit upstream pr) but process-cpp and libproperties haven't been updated I suppose due to Ubuntu using an older boost dist-wide...
-
-Also had no idea about fetchbzr
-
-Would eventually like to test this on ARM on my rpi2/nitrogen6x as that's my use case.
+This can indeed be used in this way, but the intention is to gather all possible crateOverrides in pkgs/build-support/rust/default-crate-overrides.nix instead. The goal is that other users of the same packages won't have to do this again.
