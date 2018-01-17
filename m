@@ -1,31 +1,30 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muchsync: add homepage
-Date: Wed, 17 Jan 2018 09:43:28 +0000
-Message-ID: <33974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muchsync: add homepage
+Date: Wed, 17 Jan 2018 09:43:29 +0000
+Message-ID: <33974.patch.16ea43d1b4aa@nixpkgs.nixlore.dev>
+In-Reply-To: <33974@nixpkgs.nixlore.dev>
+References: <33974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33974/commits/16ea43d1b4aad0d81425cff52c9300b95248e82c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/mailreaders/notmuch/muchsync.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33974
-base-commit: 5ab499d2c753209381e721a66204fe7869d6dac9
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix b/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
+index b865622efe42..13d30d6ef942 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
+@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ notmuch openssl sqlite xapian zlib ];
+   meta = {
+     description = "Synchronize maildirs and notmuch databases";
++    homepage = "http://www.muchsync.org/";
+     platforms = stdenv.lib.platforms.unix;
+     maintainers = with stdenv.lib.maintainers; [ ocharles ];
+     license = stdenv.lib.licenses.gpl2Plus;
