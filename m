@@ -1,15 +1,27 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add packages for suricata
-Date: Wed, 17 Jan 2018 06:55:10 +0000
-Message-ID: <33886.c358214471@nixpkgs.nixlore.dev>
-In-Reply-To: <33886@nixpkgs.nixlore.dev>
-References: <33886@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2018 06:56:37 +0000
+Message-ID: <33886.rc161968915@nixpkgs.nixlore.dev>
+In-Reply-To: <33886.patch.a0854a8230dc@nixpkgs.nixlore.dev>
+References: <33886@nixpkgs.nixlore.dev> <33886.patch.a0854a8230dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#issuecomment-358214471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161968915
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you willing to maintain these packages? If so you should add yourself as a maintainer in the `meta.maintainers` attribute.
+> diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    "-DBUILD_AVX512=ON"
+> +    "-DBUILD_SHARED_LIBS=ON"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://01.org/hyperscan;
+> +    description = "A high-performance multiple regex matching library";
+> +    license = [ licenses.bsd3 licenses.bsd2 licenses.boost ];
+
+This could be simplified as `license = with licenses; [ bsd3 bsd2 boost ];`
