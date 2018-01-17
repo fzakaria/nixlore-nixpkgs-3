@@ -1,27 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.progressbar2: init at 3.12.0
-Date: Wed, 17 Jan 2018 00:13:28 +0000
-Message-ID: <33920.rc161925220@nixpkgs.nixlore.dev>
-In-Reply-To: <33920.patch.f4508a0adfe8@nixpkgs.nixlore.dev>
-References: <33920@nixpkgs.nixlore.dev> <33920.patch.f4508a0adfe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elk: 6.1.1 -> 6.1.2 (includes security fix)
+Date: Wed, 17 Jan 2018 00:17:36 +0000
+Message-ID: <33959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33920#discussion_r161925220
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33959
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/progressbar2/default.nix b/pkgs/development/python-modules/progressbar2/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "3.12.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "16r21cpjvv0spf4mymgpy7hx6977iy11k44n2w9kipwg4lhwh02k";
-> +  };
-> +
-> +  buildInputs = [ pytest ];
+###### Motivation for this change
 
-`pytest` belongs into `checkInputs`.
+Normal upgrade but including a security fix for kibana: CVE-2018-3818.
+
+https://www.elastic.co/guide/en/elasticsearch/reference/current/release-notes-6.1.2.html
+https://www.elastic.co/guide/en/logstash/6.1/logstash-6-1-2.html
+https://www.elastic.co/guide/en/kibana/6.1/release-notes-6.1.2.html
+https://www.elastic.co/guide/en/beats/libbeat/6.1/release-notes-6.1.2.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33959
+base-commit: a669adb381a7f0f4fbdb427d1af6de63ef9e39d7
