@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sudo: define extra rules in Nix language
-Date: Wed, 17 Jan 2018 14:56:23 +0000
-Message-ID: <33905.c358329406@nixpkgs.nixlore.dev>
-In-Reply-To: <33905@nixpkgs.nixlore.dev>
-References: <33905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixie: refactor to allow macOS build
+Date: Wed, 17 Jan 2018 15:01:40 +0000
+Message-ID: <33771.c358331147@nixpkgs.nixlore.dev>
+In-Reply-To: <33771@nixpkgs.nixlore.dev>
+References: <33771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33905#issuecomment-358329406
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33771#issuecomment-358331147
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! This is a nice improvement, for an otherwise scary configuration syntax.
+@alekcz I'd ignore it for now
