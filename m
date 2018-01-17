@@ -1,27 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Wed, 17 Jan 2018 20:38:15 +0000
-Message-ID: <33980.rc162171795@nixpkgs.nixlore.dev>
-In-Reply-To: <33980.rc162138264@nixpkgs.nixlore.dev>
-References: <33980@nixpkgs.nixlore.dev> <33980.rc162138264@nixpkgs.nixlore.dev>
+Subject: Only english language available in plasma regional settings
+Date: Wed, 17 Jan 2018 20:51:50 +0000
+Message-ID: <33987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162171795
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33987
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/cargo-vendor/default.nix b/pkgs/build-support/rust/cargo-vendor/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  pkgconfig, zlib, openssl, libssh2, curl, libgit2,
-> +  darwin, libiconv }:
-> +
-> +let
-> +  inherit (darwin.apple_sdk.frameworks) CoreFoundation;
-> +in
-> +
-> +(callPackage ./cargo-vendor.nix {}).cargo_vendor_0_1_13.override {
+## Issue description
+Only english language available in plasma regional settings, but all locales generated.
 
-This mechanism is indented for overrides outside of nixpkgs.
+![nixos](https://user-images.githubusercontent.com/29430720/35066325-425c3bfa-fbe1-11e7-9d47-87e9e8eab85b.png)
+
+### Steps to reproduce
+1. Open system settings.
+2. Open regional settings.
+
+## Technical details
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.9.76, NixOS, 17.09.2754.66b4de79e38 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/33987
