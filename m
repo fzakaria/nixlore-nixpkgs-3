@@ -1,31 +1,32 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitHUD: disable tests
-Date: Wed, 17 Jan 2018 16:22:42 +0000
-Message-ID: <33982.patch.9b577c44bc0d@nixpkgs.nixlore.dev>
-In-Reply-To: <33982@nixpkgs.nixlore.dev>
-References: <33982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hypothesis-python: 3.11.1 -> 3.27.0
+Date: Wed, 17 Jan 2018 16:24:30 +0000
+Message-ID: <33983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33982/commits/9b577c44bc0da7247e805852383c56678c51f354
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33983
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests require tasty-quickcheck ==0.8.*
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+I wanted to update PyNaCl in Nixpkgs, but it's tests require this version of hypothesis. I chose 3.27.0 because that's the earliest one with the features needed by pynacl.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 16eb66a4ad08..e02933f97a25 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -875,6 +875,7 @@ self: super: {
-   cryptohash-sha1 = doJailbreak super.cryptohash-sha1;
-   cryptohash-md5 = doJailbreak super.cryptohash-md5;
-   text-short = doJailbreak super.text-short;
-+  gitHUD = dontCheck super.gitHUD;
- 
-   # https://github.com/aisamanra/config-ini/issues/12
-   config-ini = dontCheck super.config-ini;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). - no maintainer, fits otherwise
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33983
+base-commit: 57da1b6f022becd2a1bddcc3ee46d743332013e8
