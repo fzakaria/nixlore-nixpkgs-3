@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Elixir: 1.6-rc -> 1.6
-Date: Wed, 17 Jan 2018 19:28:00 +0000
-Message-ID: <33986.r89562313@nixpkgs.nixlore.dev>
-In-Reply-To: <33986@nixpkgs.nixlore.dev>
-References: <33986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Nvidia Prime
+Date: Wed, 17 Jan 2018 19:38:59 +0000
+Message-ID: <33624.c358419078@nixpkgs.nixlore.dev>
+In-Reply-To: <33624@nixpkgs.nixlore.dev>
+References: <33624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33986#pullrequestreview-89562313
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33624#issuecomment-358419078
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+I'll hopefully get around to trying this out this weekend.
 
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0
-gzipping man pages under /nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0/share/man/
-strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0/lib  /nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0/bin
-patching script interpreter paths in /nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0
-/nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0/lib/elixir/bin/elixir: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0/lib/elixir/bin/elixirc: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0/lib/elixir/bin/iex: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0...
-/nix/store/jva2rqnwx4ldwhayzcw5mrx9jmdfmfpq-elixir-1.6.0
-```
+It would be nice to have it documented in the manual as well, perhaps under the [section on nvidia graphics](https://nixos.org/nixos/manual/#idm140737316500304).
