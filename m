@@ -1,15 +1,15 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.phpfpm.phpOptions is ignored
-Date: Wed, 17 Jan 2018 13:06:36 +0000
-Message-ID: <33741.closed.1516194396@nixpkgs.nixlore.dev>
-In-Reply-To: <33741@nixpkgs.nixlore.dev>
-References: <33741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muchsync: add homepage
+Date: Wed, 17 Jan 2018 13:17:54 +0000
+Message-ID: <33974.merged.1516195074@nixpkgs.nixlore.dev>
+In-Reply-To: <33974@nixpkgs.nixlore.dev>
+References: <33974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33741
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33974
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f6a87d7b8fe622e1e066b48ae82884be6e3b9dad.
