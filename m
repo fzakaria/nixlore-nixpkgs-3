@@ -1,12 +1,12 @@
 From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add packages for suricata
-Date: Wed, 17 Jan 2018 07:16:04 +0000
-Message-ID: <33886.rc161971248@nixpkgs.nixlore.dev>
-In-Reply-To: <33886.rc161969839@nixpkgs.nixlore.dev>
-References: <33886@nixpkgs.nixlore.dev> <33886.rc161969839@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2018 07:16:07 +0000
+Message-ID: <33886.rc161971253@nixpkgs.nixlore.dev>
+In-Reply-To: <33886.rc161969976@nixpkgs.nixlore.dev>
+References: <33886@nixpkgs.nixlore.dev> <33886.rc161969976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161971248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161971253
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
 > @@ -0,0 +1,43 @@
 > [...]
-> +    sha256 = "05d8zpjcm13lldkzcxafkabllzgv10nrhgfazsrag9l2bqpgryqd";
-> +  };
+> +    "-DBUILD_AVX512=ON"
+> +    "-DBUILD_SHARED_LIBS=ON"
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    boost
-> +    cmake
-> +    pkgconfig
-> +    python
+> +  meta = with stdenv.lib; {
+> +    homepage = https://01.org/hyperscan;
+> +    description = "A high-performance multiple regex matching library";
+> +    license = [ licenses.bsd3 licenses.bsd2 licenses.boost ];
 
-Yes.
+See https://github.com/intel/hyperscan/blob/master/LICENSE
