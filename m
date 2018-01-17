@@ -1,27 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ookhoi" <ookhoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add packages for suricata
-Date: Wed, 17 Jan 2018 10:25:24 +0000
-Message-ID: <33886.rc162008989@nixpkgs.nixlore.dev>
-In-Reply-To: <33886.rc161968915@nixpkgs.nixlore.dev>
-References: <33886@nixpkgs.nixlore.dev> <33886.rc161968915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Nvidia Prime
+Date: Wed, 17 Jan 2018 10:43:25 +0000
+Message-ID: <33624.c358266247@nixpkgs.nixlore.dev>
+In-Reply-To: <33624@nixpkgs.nixlore.dev>
+References: <33624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r162008989
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33624#issuecomment-358266247
+X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    "-DBUILD_AVX512=ON"
-> +    "-DBUILD_SHARED_LIBS=ON"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://01.org/hyperscan;
-> +    description = "A high-performance multiple regex matching library";
-> +    license = [ licenses.bsd3 licenses.bsd2 licenses.boost ];
+Does it make sense to test this with wayland?
 
-Found it, see https://github.com/NixOS/nix/issues/490.
+I'm using way-cooler on a thinkpad p70 with an nvidia quadro m3000m gm204.
