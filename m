@@ -1,30 +1,80 @@
 From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] add self to maintainers
-Date: Wed, 17 Jan 2018 06:13:24 +0000
-Message-ID: <33970.patch.3bc2bc0f68e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] dbus-cpp: init at 5.0.0
+Date: Wed, 17 Jan 2018 06:13:25 +0000
+Message-ID: <33970.patch.e7f620c38e15@nixpkgs.nixlore.dev>
 In-Reply-To: <33970@nixpkgs.nixlore.dev>
 References: <33970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970/commits/3bc2bc0f68e681cecf59c05380836b5df8df6ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970/commits/e7f620c38e155e359df48a6c7c825611ef96ac3e
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../libraries/dbus-cpp/default.nix            | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/dbus-cpp/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index d335f7f3b938..c00c77ac1407 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -389,6 +389,7 @@
-   lufia = "Kyohei Kadota <lufia@lufia.org>";
-   luispedro = "Luis Pedro Coelho <luis@luispedro.org>";
-   lukego = "Luke Gorrie <luke@snabb.co>";
-+  lukeadams = "Luke Adams <luke.adams@belljar.io>";
-   luz = "Luz <luz666@daum.net>";
-   lw = "Sergey Sofeychuk <lw@fmap.me>";
-   lyt = "Tim Liou <wheatdoge@gmail.com>";
+diff --git a/pkgs/development/libraries/dbus-cpp/default.nix b/pkgs/development/libraries/dbus-cpp/default.nix
+new file mode 100644
+index 000000000000..1a707d50bdee
+--- /dev/null
++++ b/pkgs/development/libraries/dbus-cpp/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchurl
++, dbus
++, boost
++, cmake
++, pkgconfig
++, libxml2
++, lcov
++, gmock
++, libprocess-cpp
++, libproperties-cpp
++}:
++
++stdenv.mkDerivation rec {
++  name = "dbus-cpp-${version}";
++  version = "5.0.0";
++
++  src = fetchurl {
++    url = "https://launchpad.net/ubuntu/+archive/primary/+files/dbus-cpp_5.0.0+16.10.20160809.orig.tar.gz";
++    sha256 = "1d0k65yfaxwvmskrcl3li5g0ylaj0k9sz2n19l7q5qlrl33v5lrf";
++  };
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ dbus dbus.dev boost libxml2 lcov gmock libprocess-cpp libproperties-cpp];
++  sourceRoot = ".";
++  cmakeFlags = [
++    "-DDBUS_CPP_VERSION_MAJOR=5"
++    "-DDBUS_CPP_VERSION_MINOR=0"
++    "-DDBUS_CPP_VERSION_PATCH=0"
++  ];
++
++  patchPhase = ''
++    truncate -s 0 tests/CMakeLists.txt
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://dbus-cplusplus.sourceforge.net;
++    description = "C++ API for D-BUS";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.goibhniu ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c2d5bb5d22e1..12245e914440 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8263,6 +8263,7 @@ with pkgs;
+   db62 = callPackage ../development/libraries/db/db-6.2.nix { };
+ 
+   dbus = callPackage ../development/libraries/dbus { };
++  dbus-cpp  = callPackage ../development/libraries/dbus-cpp {boost = boost15x; };
+   dbus_cplusplus  = callPackage ../development/libraries/dbus-cplusplus { };
+   dbus_glib       = callPackage ../development/libraries/dbus-glib { };
+   dbus_java       = callPackage ../development/libraries/java/dbus-java { };
