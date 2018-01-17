@@ -1,23 +1,22 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Wed, 17 Jan 2018 18:24:11 +0000
-Message-ID: <33980.rc162137275@nixpkgs.nixlore.dev>
-In-Reply-To: <33980.rc162091292@nixpkgs.nixlore.dev>
-References: <33980@nixpkgs.nixlore.dev> <33980.rc162091292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [WIP] anbox: init at 2018-01-06
+Date: Wed, 17 Jan 2018 18:26:59 +0000
+Message-ID: <33970.c358397231@nixpkgs.nixlore.dev>
+In-Reply-To: <33970@nixpkgs.nixlore.dev>
+References: <33970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162137275
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970#issuecomment-358397231
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
-> @@ -332,6 +332,9 @@ stdenv.mkDerivation rec {
->      libName = if crate ? libName then crate.libName else crate.crateName;
->      libPath = if crate ? libPath then crate.libPath else "";
->  
-> +    # TODO: the documentation suggests this works, is this necessary?
-> +    preBuild = if lib.hasAttr "preBuild" crate then crate.preBuild else "";
+That's awesome! Thanks for the link.
+I neglected to mention that this does build and run, I just need to see how pkg-provided kernel modules are usually done, and it looks like you guys already got it working –  I should be able to cherry pick the NixOS module commits for that! Looks like you guys finished the udev rules, etc. Also looks like you were able to figure out gmock which is nice; I just disabled testing to get it to build.
 
-If I remember correctly, my intention was to allow the user to override the derivation with standard Nix functions, but having multiple ways of doing this is not too bad. Wouldn't it look better with an inherit of multiple attributes instead of this extra line?
+I like how the linked commits include process-cpp and friends in the anbox cfg for simplicity. Main issue I had to hunt down was newer boost versions (>=1.60) causing issues due to the use of deprecated functions – Anbox only used deprecated functions in one location (might submit upstream pr) but process-cpp and libproperties haven't been updated I suppose due to Ubuntu using an older boost dist-wide...
+
+Also had no idea about fetchbzr
+
+Would eventually like to test this on ARM on my rpi2/nitrogen6x as that's my use case.
