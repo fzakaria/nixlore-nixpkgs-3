@@ -1,38 +1,37 @@
 From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] anbox: build kmod-binder
-Date: Wed, 17 Jan 2018 06:13:29 +0000
-Message-ID: <33970.patch.af9156fc7c2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] anbox: build kmod-ashmem
+Date: Wed, 17 Jan 2018 06:13:30 +0000
+Message-ID: <33970.patch.043884c5ec9f@nixpkgs.nixlore.dev>
 In-Reply-To: <33970@nixpkgs.nixlore.dev>
 References: <33970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970/commits/af9156fc7c2ea23911604c48c7bfb273bcfb8879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970/commits/043884c5ec9f6668f0ea11c803a8006371ccf8b0
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/anbox/kmod-binder.nix      | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
+ .../virtualization/anbox/kmod-ashmem.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/virtualization/anbox/kmod-binder.nix
+ create mode 100644 pkgs/applications/virtualization/anbox/kmod-ashmem.nix
 
-diff --git a/pkgs/applications/virtualization/anbox/kmod-binder.nix b/pkgs/applications/virtualization/anbox/kmod-binder.nix
+diff --git a/pkgs/applications/virtualization/anbox/kmod-ashmem.nix b/pkgs/applications/virtualization/anbox/kmod-ashmem.nix
 new file mode 100644
-index 000000000000..b1cf168f456b
+index 000000000000..ae91efeb1c36
 --- /dev/null
-+++ b/pkgs/applications/virtualization/anbox/kmod-binder.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, lib, fetchFromGitHub, fetchurl
-+
++++ b/pkgs/applications/virtualization/anbox/kmod-ashmem.nix
+@@ -0,0 +1,36 @@
++{ stdenv, lib, fetchFromGitHub
 +, linuxPackages
 +}:
 +let
 +  version = "2018-01-06";
 +in
 +stdenv.mkDerivation {
-+  name = "anbox-kmod-binder-${version}";
++  name = "anbox-kmod-ashmem-${version}";
 +  src = fetchFromGitHub {
 +    owner = "anbox";
 +    repo = "anbox";
@@ -51,7 +50,7 @@ index 000000000000..b1cf168f456b
 +    "KERNEL_SRC=${linuxPackages.kernel.dev}/lib/modules/${linuxPackages.kernel.dev.version}/build"
 +    "DESTDIR=\${out}/kmod"
 +  ];
-+  sourceRoot = "source/kernel/binder";
++  sourceRoot = "source/kernel/ashmem";
 +  hardeningDisable = [ "pic" ];
 +  meta = {
 +    description = "Android containerization layer";
@@ -62,14 +61,15 @@ index 000000000000..b1cf168f456b
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7a6f09edb02..e4b7fe00bed6 100644
+index e4b7fe00bed6..ea933f1a3f5e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -460,6 +460,7 @@ with pkgs;
-     boost = boost15x;
+@@ -461,6 +461,8 @@ with pkgs;
    };
  
-+  anbox-binder = callPackage ../applications/virtualization/anbox/kmod-binder.nix { };
+   anbox-binder = callPackage ../applications/virtualization/anbox/kmod-binder.nix { };
++  anbox-ashmem = callPackage ../applications/virtualization/anbox/kmod-ashmem.nix { };
++
    ansifilter = callPackage ../tools/text/ansifilter {};
  
    apktool = callPackage ../development/tools/apktool {
