@@ -1,32 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Only english language available in plasma regional settings
-Date: Wed, 17 Jan 2018 20:51:50 +0000
-Message-ID: <33987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fixup debian-patches script, use to fix dead patch URL's
+Date: Wed, 17 Jan 2018 20:57:47 +0000
+Message-ID: <33988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33987
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33988
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Only english language available in plasma regional settings, but all locales generated.
+Mostly I was interesteing in using the debian-patches script,
+but it references the long-dead patch-tracker.
 
-![nixos](https://user-images.githubusercontent.com/29430720/35066325-425c3bfa-fbe1-11e7-9d47-87e9e8eab85b.png)
+This "fixes" the script to get patches via sources.debian.org
+but I'm not sure how stable those URL's are.
 
-### Steps to reproduce
-1. Open system settings.
-2. Open regional settings.
+Hopefully the answer is "very".
 
-## Technical details
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 4.9.76, NixOS, 17.09.2754.66b4de79e38 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
-```
+Patches fixed here are currently dead anyway,
+so at least this way they live for a bit longer.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33987
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33988
+base-commit: 98b35db541a5cb2dac9edd83c9cff12275ae8230
