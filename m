@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kubernetes: 1.7.9 -> 1.9.1
-Date: Wed, 17 Jan 2018 00:40:05 +0000
-Message-ID: <33954.c358155970@nixpkgs.nixlore.dev>
-In-Reply-To: <33954@nixpkgs.nixlore.dev>
-References: <33954@nixpkgs.nixlore.dev>
+Subject: Re: [discussion] patchShebangs and cross: what tools to use?
+Date: Wed, 17 Jan 2018 00:41:37 +0000
+Message-ID: <33956.c358156273@nixpkgs.nixlore.dev>
+In-Reply-To: <33956@nixpkgs.nixlore.dev>
+References: <33956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33954#issuecomment-358155970
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956#issuecomment-358156273
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can test this on one of our kubernetes clusters which uses nixos in next week and check if everything works as it should. We want to update all clusters to kubernetes 1.9 anyway, so this is on agenda.
+> Buuuut I think the answer is actually this: patchShebangs should always patch scripts to use hostPlatform tools, refusing to use tools from buildPlatform (when the two are not the same).
+
+I needed an extended version of `patchShebangs` (called `substitute-paths`) to package Blast+, and faced with this issue I have chosen to use build platform tools during the build, and switch them for host platform tools after the install phase. The details are in #33961.
