@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport: init at v2.4.0
-Date: Wed, 17 Jan 2018 12:39:54 +0000
-Message-ID: <33853.r89425669@nixpkgs.nixlore.dev>
-In-Reply-To: <33853@nixpkgs.nixlore.dev>
-References: <33853@nixpkgs.nixlore.dev>
+Subject: Re: services.phpfpm.phpOptions is ignored
+Date: Wed, 17 Jan 2018 13:06:33 +0000
+Message-ID: <33741.c358298386@nixpkgs.nixlore.dev>
+In-Reply-To: <33741@nixpkgs.nixlore.dev>
+References: <33741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33853#pullrequestreview-89425669
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33741#issuecomment-358298386
+X-GitHub-Login: ivanovsaleksejs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
+After updating channel and all packages this problem disappeared.
