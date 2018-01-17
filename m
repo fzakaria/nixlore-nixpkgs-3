@@ -1,33 +1,35 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: initrd cryptsetup bloat: thin-provisioning-tools references boost-dev
-Date: Wed, 17 Jan 2018 16:17:33 +0000
-Message-ID: <33981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitHUD: disable tests
+Date: Wed, 17 Jan 2018 16:22:41 +0000
+Message-ID: <33982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33981
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33982
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Using cryptsetup in the initrd sucks in the lvm2 dependency which sucks in thin-provisioning which sucks in boost-dev. Investigating the last links shows that thin-provision mentions a .hpp file of boost-dev in its binaries.
+[gitHUD](https://github.com/gbataille/gitHUD) tests require tasty-quickcheck ==0.8.*
 
-$ strings thin_rmap | grep fl2bqzgij4ky6g84q2zfz40ypai4993c
-/nix/store/fl2bqzgij4ky6g84q2zfz40ypai4993c-boost-1.66_0-dev/include/boost/smart_ptr/shared_ptr.hpp
+###### Motivation for this change
 
-Scrubbing this reference should cut the size of my initrd from wooping 77mb to half.
+Tries to fix #33807
 
-### Steps to reproduce
-Build an initrd with luks support
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.13, NixOS, 18.03.git.6e84522 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - nixpkgs: `/nix/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33981
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33982
+base-commit: 501d5d9ef303bd4df9fe0aee5f7d2fe956fc12d5
