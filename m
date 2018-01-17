@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Wed, 17 Jan 2018 15:55:00 +0000
-Message-ID: <33980.rc162093038@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2018 15:56:47 +0000
+Message-ID: <33980.rc162093603@nixpkgs.nixlore.dev>
 In-Reply-To: <33980.rc162091292@nixpkgs.nixlore.dev>
 References: <33980@nixpkgs.nixlore.dev> <33980.rc162091292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162093038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162093603
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # TODO: the documentation suggests this works, is this necessary?
 > +    preBuild = if lib.hasAttr "preBuild" crate then crate.preBuild else "";
 
-Ideally it should work the same way as `defaultGemConfig`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ruby-modules/bundled-common/default.nix#L38
+we would need to pass all arguments to the function defined by `cratesOverrides` before passing it to the underlying `stdenv.mkDerivation`
