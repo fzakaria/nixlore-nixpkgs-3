@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.extfat-nofuse: fix libelf dependency
-Date: Wed, 17 Jan 2018 02:00:32 +0000
-Message-ID: <33963.r89309614@nixpkgs.nixlore.dev>
-In-Reply-To: <33963@nixpkgs.nixlore.dev>
-References: <33963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] batman-adv 2017.4
+Date: Wed, 17 Jan 2018 02:01:19 +0000
+Message-ID: <33964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33963#pullrequestreview-89309614
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33964
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gpjzjdkqy4bklrf0x9582zid58pda4ay-exfat-nofuse-2017-06-19-4.14.13
-shrinking /nix/store/gpjzjdkqy4bklrf0x9582zid58pda4ay-exfat-nofuse-2017-06-19-4.14.13/lib/modules/4.14.13/kernel/fs/exfat/exfat.ko
-wrong ELF type
-stripping (with flags -S) in /nix/store/gpjzjdkqy4bklrf0x9582zid58pda4ay-exfat-nofuse-2017-06-19-4.14.13/lib 
-patching script interpreter paths in /nix/store/gpjzjdkqy4bklrf0x9582zid58pda4ay-exfat-nofuse-2017-06-19-4.14.13
-checking for references to /tmp/nix-build-exfat-nofuse-2017-06-19-4.14.13.drv-0 in /nix/store/gpjzjdkqy4bklrf0x9582zid58pda4ay-exfat-nofuse-2017-06-19-4.14.13...
-wrong ELF type
-/nix/store/gpjzjdkqy4bklrf0x9582zid58pda4ay-exfat-nofuse-2017-06-19-4.14.13
-/nix/store/7k6sn486nkd8fnf3z8clznvng2l3m4z3-exfat-nofuse-2017-06-19-4.4.111
-```
+Update to latest stable release of `batman-adv` and the surrounding tools.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33964
+base-commit: ca094d7af2d34882edb6a9c3f26689804a75844e
