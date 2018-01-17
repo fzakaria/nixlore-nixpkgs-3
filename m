@@ -1,33 +1,32 @@
-From: "andir" <andir@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.extfat-nofuse: fix libelf dependency
-Date: Wed, 17 Jan 2018 01:50:58 +0000
-Message-ID: <33963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.exfat-nofuse: fix libelf dependency
+Date: Wed, 17 Jan 2018 01:50:59 +0000
+Message-ID: <33963.patch.66331b26b725@nixpkgs.nixlore.dev>
+In-Reply-To: <33963@nixpkgs.nixlore.dev>
+References: <33963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33963/commits/66331b26b725ec2d4e99d7443f42a0d228637e49
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added missing backport that is required with the latest 4.14 kernel.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5ccfd0ee34ae525b7e10a6973150a7bcf92cbb37)
 ---
+ pkgs/os-specific/linux/exfat/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33963
-base-commit: 183eac773b810a3d25b89113d3bf1e14d1d85372
+diff --git a/pkgs/os-specific/linux/exfat/default.nix b/pkgs/os-specific/linux/exfat/default.nix
+index ee6249ce0408..56da5b0f16f4 100644
+--- a/pkgs/os-specific/linux/exfat/default.nix
++++ b/pkgs/os-specific/linux/exfat/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "pic" ];
+ 
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
+   makeFlags = [
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   ];
