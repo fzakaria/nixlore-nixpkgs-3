@@ -1,36 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel-less profile/module in nixpkgs/nixos?
-Date: Wed, 17 Jan 2018 17:56:08 +0000
-Message-ID: <33940.c358387958@nixpkgs.nixlore.dev>
-In-Reply-To: <33940@nixpkgs.nixlore.dev>
-References: <33940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixie: refactor to allow macOS build
+Date: Wed, 17 Jan 2018 18:13:05 +0000
+Message-ID: <33771.c358393150@nixpkgs.nixlore.dev>
+In-Reply-To: <33771@nixpkgs.nixlore.dev>
+References: <33771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33940#issuecomment-358387958
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33771#issuecomment-358393150
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say propose the following.
-We could start small and keep the other occurrences of `isContainer`:
-
-```nix
-# nixos/modules/profiles/no-kernel.nix
-{
-   boot.loader.initScript = true;
-
-   ## the following options must be added:
-   # affects nixos/modules/system/activation/top-level.nix 
-   # and nixos/modules/system/boot/modprobe.nix
-   # and nixos/modules/system/boot/stage-1.nix
-   # -> this should replace the existing isContainer usage.
-   system.installKernel = true;
-   # nixos/modules/system/boot/loader/grub/grub.nix
-   boot.loader.enable = true;
-   
-   ## instead of using installKernel in nixos/modules/system/boot/stage-1.nix, 
-   # there could be a `boot.initrd.enable` for cases where can provide a initrd but no kernel - is there a use case that?
-   #boot.initrd.enable = true;
-}
-```
+Great! Thanks for taking that on. I don't have a mac, so I'll have to go with your assessment, but one question: Why did you remove `i686-linux` as a platform? Isn't it supported by pixie?
