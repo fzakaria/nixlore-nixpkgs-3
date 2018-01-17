@@ -1,20 +1,37 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gateone: fix url
-Date: Wed, 17 Jan 2018 05:47:06 +0000
-Message-ID: <33966.c358203987@nixpkgs.nixlore.dev>
-In-Reply-To: <33966@nixpkgs.nixlore.dev>
-References: <33966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wp-cli: use as much memory as possible
+Date: Wed, 17 Jan 2018 05:50:32 +0000
+Message-ID: <33968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33966#issuecomment-358203987
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33968
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ curl https://liftoffsoftware.com/Products/GateOne
-curl: (7) Failed to connect to liftoffsoftware.com port 443: Connection refused
-```
+###### Motivation for this change
 
-I can access HTTP version, though.
+Instead of imposing an arbitrary memory limit via php.ini, let wp-cli use as
+much as possible. If you need to limit the memory use, there are mechanisms in
+your OS far better suited for this.
+
+Cc: @grahamc
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33968
+base-commit: 846b5c42f19fe2ea8deb58f072d5c2df56605d19
