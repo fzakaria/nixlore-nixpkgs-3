@@ -1,27 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add packages for suricata
-Date: Wed, 17 Jan 2018 06:57:04 +0000
-Message-ID: <33886.rc161968964@nixpkgs.nixlore.dev>
-In-Reply-To: <33886.patch.434ddab5cfc8@nixpkgs.nixlore.dev>
-References: <33886@nixpkgs.nixlore.dev> <33886.patch.434ddab5cfc8@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2018 06:57:37 +0000
+Message-ID: <33886.rc161969011@nixpkgs.nixlore.dev>
+In-Reply-To: <33886.patch.81616589f57e@nixpkgs.nixlore.dev>
+References: <33886@nixpkgs.nixlore.dev> <33886.patch.81616589f57e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161968964
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33886#discussion_r161969011
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnet/1.1.nix b/pkgs/development/libraries/libnet/1.1.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+> @@ -0,0 +1,135 @@
 > [...]
-> +  installFlags = [
-> +    "sysconfdir=\${out}/etc"
-> +  ];
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/sam-github/libnet;
-> +    description = "Portable framework for low-level network packet construction";
-> +    license = [ licenses.bsd2 licenses.bsd3 ];
+> +in
+> +stdenv.mkDerivation rec {
+> +  version = "4.0.3";
+> +  name = "suricata-${version}";
+> +
+> +  src = fetchurl {
+> +    name = "${name}.tar.gz";
 
-Same here. Can be simplified.
+This seemingly can be omitted.
