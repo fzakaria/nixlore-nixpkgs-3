@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [discussion] patchShebangs and cross: what tools to use?
-Date: Wed, 17 Jan 2018 01:03:07 +0000
-Message-ID: <33956.c358160080@nixpkgs.nixlore.dev>
-In-Reply-To: <33956@nixpkgs.nixlore.dev>
-References: <33956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hll2390dw-cups: init at 4.0.0-1
+Date: Wed, 17 Jan 2018 01:04:33 +0000
+Message-ID: <33919.c358160311@nixpkgs.nixlore.dev>
+In-Reply-To: <33919@nixpkgs.nixlore.dev>
+References: <33919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956#issuecomment-358160080
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33919#issuecomment-358160311
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I needed an extended version of patchShebangs (called substitute-paths) to package Blast+, and faced with this issue I have chosen to use build platform tools during the build, and switch them for host platform tools after the install phase. The details are in #33961.
+Updates:
 
-awesome, I'll take a look! Thanks!
+ * Tested *without NIX_PATH set*, ensuring it wouldn't use my system's expressions...
