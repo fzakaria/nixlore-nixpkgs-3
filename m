@@ -1,33 +1,38 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oraclejre: 9.0.1 -> 9.0.4 [Critical security fixes]
-Date: Wed, 17 Jan 2018 14:10:15 +0000
-Message-ID: <33979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oraclejre: 9.0.1 -> 9.0.4
+Date: Wed, 17 Jan 2018 14:10:16 +0000
+Message-ID: <33979.patch.41cb6636fba8@nixpkgs.nixlore.dev>
+In-Reply-To: <33979@nixpkgs.nixlore.dev>
+References: <33979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33979/commits/41cb6636fba87b6698b3a4607b0ab645fc028223
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Sorry, I forgot to update JREs: #33976.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/oraclejdk/jdk9-linux.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/33979
-base-commit: a6dca0427221d7c249a9b6f1581cf0d73baf51da
+diff --git a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
+index dd0ffee3d22e..cc3a097d5bdd 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
+@@ -69,13 +69,13 @@ let result = stdenv.mkDerivation rec {
+       requireFile {
+         name = "jre-${version}_linux-x64_bin.tar.gz";
+         url = "${downloadUrlBase}/jre9-downloads-3848532.html";
+-        sha256 = "11pfcck8am48yv7riaj10g6h79xdiy8lm5a9wjqbm3g9cls9ar1w";
++        sha256 = "01fp079mr04nniyf06w8vd47qxr6rly1lbh8dqkddb8fp9h6a79k";
+       }
+     else if packageType == "ServerJRE" then
+       requireFile {
+         name = "serverjre-${version}_linux-x64_bin.tar.gz";
+         url = "${downloadUrlBase}/server-jre9-downloads-3848530.html";
+-        sha256 = "1biyks6jy0a2kksaj9qbsjifv34ym5mdw8akibmkwr1xh0wavygc";
++        sha256 = "1jlpa4mn306hx0p9jcw3i6cpdvnng29dwjsymgcan56810q6p6yj";
+       }
+     else abort "unknown package Type ${packageType}";
+ 
