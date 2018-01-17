@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tewisay: init at git-2017-04-14
-Date: Tue, 16 Jan 2018 22:20:52 +0000
-Message-ID: <33488.c358127346@nixpkgs.nixlore.dev>
-In-Reply-To: <33488@nixpkgs.nixlore.dev>
-References: <33488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang: add lib output
+Date: Wed, 17 Jan 2018 11:12:05 +0000
+Message-ID: <33342.c358273083@nixpkgs.nixlore.dev>
+In-Reply-To: <33342@nixpkgs.nixlore.dev>
+References: <33342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33488#issuecomment-358127346
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33342#issuecomment-358273083
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 LGTM. Could you have a look please?
+~- [ ] `ycmd` https://hydra.nixos.org/build/67630571~
