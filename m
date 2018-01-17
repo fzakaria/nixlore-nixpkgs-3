@@ -1,32 +1,27 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gutenberg: init at 0.3.1
-Date: Wed, 17 Jan 2018 10:14:29 +0000
-Message-ID: <33975.c358258627@nixpkgs.nixlore.dev>
-In-Reply-To: <33975@nixpkgs.nixlore.dev>
-References: <33975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fritzconnection: init at 0.6.5
+Date: Wed, 17 Jan 2018 10:16:47 +0000
+Message-ID: <33878.rc162006893@nixpkgs.nixlore.dev>
+In-Reply-To: <33878.patch.3064015b6d78@nixpkgs.nixlore.dev>
+References: <33878@nixpkgs.nixlore.dev> <33878.patch.3064015b6d78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33975#issuecomment-358258627
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33878#discussion_r162006893
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built successfully on macOS but failed on NixOS:
-```
-...
-   Compiling rayon v0.8.2
-   Compiling serde_derive_internals v0.16.0
-   Compiling walkdir v0.1.8
-   Compiling miow v0.1.5
-   Compiling ws v0.7.3
-   Compiling hyper v0.10.13
-error: failed to acquire jobserver token
+> diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ lxml requests tkinter ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Python-Tool to communicate with the AVM FritzBox using the TR-064 protocol";
+> +    homepage = https://bitbucket.org/kbr/fritzconnection;
+> +    license = licenses.mit;
+> +    platforms = platforms.unix;
 
-Caused by:
-  Resource temporarily unavailable (os error 11)
-builder for ‘/nix/store/6k94frs8fwk4cczdmnscy6zsfjvy9d7h-gutenberg-0.2.2.drv’ failed with exit code 101
-error: build of ‘/nix/store/6k94frs8fwk4cczdmnscy6zsfjvy9d7h-gutenberg-0.2.2.drv’ failed
-```
-
-Seems related to https://github.com/rust-lang/rust/issues/46981.
+Any reason for setting this?
