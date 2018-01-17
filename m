@@ -1,16 +1,15 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Intel Parallel Studio stdenv
-Date: Tue, 16 Jan 2018 15:13:33 +0000
-Message-ID: <32434.c357990993@nixpkgs.nixlore.dev>
-In-Reply-To: <32434@nixpkgs.nixlore.dev>
-References: <32434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] neovim: 0.2.1 -> 0.2.2
+Date: Wed, 17 Jan 2018 05:34:10 +0000
+Message-ID: <32509.c358202218@nixpkgs.nixlore.dev>
+In-Reply-To: <32509@nixpkgs.nixlore.dev>
+References: <32509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-357990993
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32509#issuecomment-358202218
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Progress! Installer runs, prints a bunch of warnings about unsupported OS and missing prerequisites though. Going to work on hushing the installer and then writing fixups to all the binaries to link them with their dependencies.
-https://imgur.com/a/lXxBe
+Could you rebase please ? you might need to edit pkgs/applications/editors/neovim/wrapper.nix
