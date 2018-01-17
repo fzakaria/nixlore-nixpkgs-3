@@ -1,15 +1,33 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport: init at v2.4.0
-Date: Wed, 17 Jan 2018 01:35:39 +0000
-Message-ID: <33853.c358165764@nixpkgs.nixlore.dev>
-In-Reply-To: <33853@nixpkgs.nixlore.dev>
-References: <33853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.extfat-nofuse: fix libelf dependency
+Date: Wed, 17 Jan 2018 01:50:58 +0000
+Message-ID: <33963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33853#issuecomment-358165764
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33963
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm @nlewo Thanks for the review!
+###### Motivation for this change
+
+Added missing backport that is required with the latest 4.14 kernel.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33963
+base-commit: 183eac773b810a3d25b89113d3bf1e14d1d85372
