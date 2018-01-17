@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 2048-in-terminal: 2015-01-15 -> 2017-11-29
-Date: Wed, 17 Jan 2018 12:25:28 +0000
-Message-ID: <33846.merged.1516191928@nixpkgs.nixlore.dev>
-In-Reply-To: <33846@nixpkgs.nixlore.dev>
-References: <33846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport: init at v2.4.0
+Date: Wed, 17 Jan 2018 12:39:54 +0000
+Message-ID: <33853.r89425669@nixpkgs.nixlore.dev>
+In-Reply-To: <33853@nixpkgs.nixlore.dev>
+References: <33853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33846
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33853#pullrequestreview-89425669
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b48569d5c607e7bf4c837e9782a61a82da0872c7.
+Approved.
+
+Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
