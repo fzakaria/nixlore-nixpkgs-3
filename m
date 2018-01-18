@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.15.1 -> 2.16.0
-Date: Thu, 18 Jan 2018 15:02:28 +0000
-Message-ID: <34009.closed.1516287748@nixpkgs.nixlore.dev>
-In-Reply-To: <34009@nixpkgs.nixlore.dev>
-References: <34009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_beagleboard: 4.9.61-ti-r76 -> 4.14.12-ti-r23
+Date: Thu, 18 Jan 2018 15:04:48 +0000
+Message-ID: <33879.merged.1516287888@nixpkgs.nixlore.dev>
+In-Reply-To: <33879@nixpkgs.nixlore.dev>
+References: <33879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34009
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33879
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 83a85b60adb950a06b4d1ff8909d7b163fcc7f29.
