@@ -1,23 +1,33 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: hydra: enable darwin build on 2017-11-21
-Date: Thu, 18 Jan 2018 11:48:01 +0000
-Message-ID: <33985.c358623593@nixpkgs.nixlore.dev>
-In-Reply-To: <33985@nixpkgs.nixlore.dev>
-References: <33985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netcat-openbsd: 1.130 -> 1.187
+Date: Thu, 18 Jan 2018 12:01:53 +0000
+Message-ID: <34004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33985#issuecomment-358623593
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34004
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status update. Currently hydra check phase fails, due to following test cases:
-```
-not ok 4 - Build 'succeed_with_failed' from jobs/basic.nix should have buildstatus 6 but has 1
-not ok 8 - Build 'empty_dir' from jobs/basic.nix should have buildstatus 0 but has 1
-not ok 12 - Build 'build1' from jobs/basic.nix should have buildstatus 0 but has 1
-not ok 14 - Evaluating jobs/build-output-as-input.nix for second time after building build1 should result in 1 build in queue
-not ok 70 - Build 'with_spaces' from jobs/build-products.nix should have buildstatus 0 but has 1
-```
-which translates to `hydra-queue-runner` runs into `1 = regular Nix failure (derivation returned non-zero exit code)` issues on macOS.
+fixes #34002
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34004
+base-commit: aee7a0e928212c3b092632cab7a083da49dca18d
