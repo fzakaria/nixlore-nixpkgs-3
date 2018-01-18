@@ -1,49 +1,35 @@
 From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gprof2dot does not run when installed with nix-env (ImportError: No module named gprof2dot)
-Date: Thu, 18 Jan 2018 06:41:32 +0000
-Message-ID: <33997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pypy: 5.9.0 -> 5.10.0
+Date: Thu, 18 Jan 2018 06:46:34 +0000
+Message-ID: <33998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33998
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`gprof2dot` runs correctly inside `nix-shell -p gprof2dot`. But if it’s installed with `nix-env -iA nixos.gprof2dot`, it fails with `ImportError: No module named gprof2dot`.
+PyPy 5.10.0 was released on 2017-12-25.
 
-The relevant difference is that `nix-shell` puts `/nix/store/fd6g76g205clp2m3mjs13k1gqknw6sf0-gprof2dot-2015-04-27/site-packages` in `PYTHONPATH`. Presumably this should be taken care of by the binary wrapper, but isn’t.
+###### Things done
 
-### Steps to reproduce
-
-This works:
-```
-$ nix-shell -p gprof2dot --run 'gprof2dot --help'
-Usage: 
-        gprof2dot [options] [file] ...
-```
-This does not:
-```
-$ nix-env -iA nixos.gprof2dot
-installing ‘gprof2dot-2015-04-27’
-
-$ gprof2dot --help
-Traceback (most recent call last):
-  File "/nix/store/fd6g76g205clp2m3mjs13k1gqknw6sf0-gprof2dot-2015-04-27/bin/.gprof2dot-wrapped", line 8, in <module>
-    from gprof2dot import main
-ImportError: No module named gprof2dot
-```
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.13, NixOS, 17.09.2731.92d088e891e (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2731.92d088e891e, nixos-unstable-18.03pre123130.1bc288591ea"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/33997
+
+Note: gprof2dot, which depends on pypy, compiles but fails to run outside of nix-shell; this is a pre-existing issue that I’ve reported as #33997.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/33998
+base-commit: ebd422af9b26326cd47c51a8cd6648d8dcd53b8f
