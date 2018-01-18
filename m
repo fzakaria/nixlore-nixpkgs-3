@@ -1,46 +1,20 @@
-From: "Leon Schuermann" <leon.git@is.currently.online>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshd: provide option to disable firewall altering
-Date: Thu, 18 Jan 2018 14:36:43 +0000
-Message-ID: <34008.patch.0a78a38d2679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd: provide option to disable firewall altering
+Date: Thu, 18 Jan 2018 14:41:03 +0000
+Message-ID: <34008.c358666256@nixpkgs.nixlore.dev>
 In-Reply-To: <34008@nixpkgs.nixlore.dev>
 References: <34008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34008/commits/0a78a38d2679e08844a57327b7a0804cbf1a9b93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34008#issuecomment-358666256
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ssh/sshd.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+There also are lots more modules that have this kind of behavior. Do you think it would be a good idea in general, to provide an option allowing altering the firewall?
+If so, would it be best to do possibly breaking changes and require the user to explicitly allow creation of firewall rules from now on, or just have the option to change the current behavior?
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index aa9c0fa1c09f..d08a25588b08 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -136,6 +136,14 @@ in
-           Specifies on which ports the SSH daemon listens.
-         '';
-       };
-+      
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to automatically open the specified ports in the firewall.
-+        '';
-+      };
- 
-       listenAddresses = mkOption {
-         type = with types; listOf (submodule {
-@@ -302,7 +310,7 @@ in
- 
-       };
- 
--    networking.firewall.allowedTCPPorts = cfg.ports;
-+    networking.firewall.allowedTCPPorts = if cfg.openFirewall then cfg.ports else [];
- 
-     security.pam.services.sshd =
-       { startSession = true;
+This is probably related to #19504.
+
+My proposed change is basically the same as in this file: [`nixos/modules/services/monitoring/prometheus/varnish-exporter.nix`](https://github.com/NixOS/nixpkgs/blob/bdb2985949714edb43e63f6ec9df5a9218369917/nixos/modules/services/monitoring/prometheus/varnish-exporter.nix#L40)
