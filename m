@@ -1,32 +1,51 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio: 3.5.0 -> 3.5.1
-Date: Thu, 18 Jan 2018 15:06:34 +0000
-Message-ID: <34011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio: 3.5.0 -> 3.5.1
+Date: Thu, 18 Jan 2018 15:06:35 +0000
+Message-ID: <34011.patch.12b7def4a8c0@nixpkgs.nixlore.dev>
+In-Reply-To: <34011@nixpkgs.nixlore.dev>
+References: <34011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34011/commits/12b7def4a8c091e5f6b22288d943ea7894284470
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version released today, I noticed they refactored out the python code, so excellent chance to reduce the package size.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/platformio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34011
-base-commit: 83a85b60adb950a06b4d1ff8909d7b163fcc7f29
+diff --git a/pkgs/development/python-modules/platformio/default.nix b/pkgs/development/python-modules/platformio/default.nix
+index f84ed9026f4d..6ac9b7eacfcf 100644
+--- a/pkgs/development/python-modules/platformio/default.nix
++++ b/pkgs/development/python-modules/platformio/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, arrow, bottle, click_5, colorama
++, bottle, click_5, colorama
+ , lockfile, pyserial, requests
+ , semantic-version
+ , isPy3k, isPyPy
+@@ -8,17 +8,17 @@ buildPythonPackage rec {
+   disabled = isPy3k || isPyPy;
+ 
+   pname = "platformio";
+-  version="3.5.0";
++  version="3.5.1";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0gy13cwp0i97lgjd8hh8kh9cswxh53x4cx2sq5b7d7vv8kd7bh6c";
++    sha256 = "0cc15mzh7p1iykip0jpxldz81yz946vrgvhwmfl8w3z5kgjjgx3n";
+   };
+ 
+   propagatedBuildInputs =  [
+-    arrow bottle click_5 colorama
+-    lockfile pyserial requests semantic-version
++    bottle click_5 colorama lockfile
++    pyserial requests semantic-version
+   ];
+ 
+   patches = [ ./fix-searchpath.patch ];
