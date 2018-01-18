@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profile-cleaner: add missing dependency
-Date: Thu, 18 Jan 2018 07:33:03 +0000
-Message-ID: <33947.merged.1516260783@nixpkgs.nixlore.dev>
-In-Reply-To: <33947@nixpkgs.nixlore.dev>
-References: <33947@nixpkgs.nixlore.dev>
+Subject: Re: gprof2dot does not run when installed with nix-env (ImportError: No module named gprof2dot)
+Date: Thu, 18 Jan 2018 07:34:31 +0000
+Message-ID: <33997.c358562250@nixpkgs.nixlore.dev>
+In-Reply-To: <33997@nixpkgs.nixlore.dev>
+References: <33997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33997#issuecomment-358562250
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43909be63c2a6ba2833270499c477915833a4dac.
+Cc: @FRidh
