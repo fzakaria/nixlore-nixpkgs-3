@@ -1,17 +1,33 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netcat-openbsd: out of date
-Date: Thu, 18 Jan 2018 14:10:30 +0000
-Message-ID: <34002.c358657444@nixpkgs.nixlore.dev>
-In-Reply-To: <34002@nixpkgs.nixlore.dev>
-References: <34002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weka: 3.8.1 -> 3.8.2
+Date: Thu, 18 Jan 2018 14:27:43 +0000
+Message-ID: <34007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34002#issuecomment-358657444
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34007
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the issue: `nixos/modules/config/system-path.nix` contains a reference to `pkgs.netcat` and I suppose that one overrides the `masterpkgs.netcat-openbsd` one.
+###### Motivation for this change
 
-`(stdenv.lib.meta.hiPrio masterpkgs.netcat-openbsd)` solves that.
+Update weka to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34007
+base-commit: 3fe396db27fa13bb772992d7ffc5d1a3a89a94f7
