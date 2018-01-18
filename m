@@ -1,27 +1,15 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme-client: init at 0.1.6
-Date: Thu, 18 Jan 2018 14:44:13 +0000
-Message-ID: <33996.rc162360794@nixpkgs.nixlore.dev>
-In-Reply-To: <33996.rc162264229@nixpkgs.nixlore.dev>
-References: <33996@nixpkgs.nixlore.dev> <33996.rc162264229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weka: 3.8.1 -> 3.8.2
+Date: Thu, 18 Jan 2018 14:45:49 +0000
+Message-ID: <34007.merged.1516286749@nixpkgs.nixlore.dev>
+In-Reply-To: <34007@nixpkgs.nixlore.dev>
+References: <34007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33996#discussion_r162360794
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34007
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/acme-client/default.nix b/pkgs/tools/networking/acme-client/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  preConfigure = ''
-> +    export PREFIX="$out"
-> +  '';
-> +
-> +  meta = {
-> +    homepage = https://kristaps.bsd.lv/acme-client/;
-> +    description = "Secure acme/Let's Encrypt client";
-
-This is copied verbatim from upstream's description, but happy to change.
+Merged into master as 0b559ed1cd219939482d40f286b6abe71752c850.
