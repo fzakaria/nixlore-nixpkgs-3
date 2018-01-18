@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
-Date: Thu, 18 Jan 2018 17:02:47 +0000
-Message-ID: <32947.c358712171@nixpkgs.nixlore.dev>
-In-Reply-To: <32947@nixpkgs.nixlore.dev>
-References: <32947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuplot_full: init with support for lua/tikz/tex
+Date: Thu, 18 Jan 2018 19:48:22 +0000
+Message-ID: <32957.c358760944@nixpkgs.nixlore.dev>
+In-Reply-To: <32957@nixpkgs.nixlore.dev>
+References: <32957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#issuecomment-358712171
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32957#issuecomment-358760944
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-f12f2ed44c66ac65b0307f3562152e9a45251d11
+Closing due to lack of interest (myself very much included), can revisit if someone is interested in this.
