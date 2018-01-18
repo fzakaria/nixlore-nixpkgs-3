@@ -1,17 +1,29 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix build of linuxPackages.perf
-Date: Thu, 18 Jan 2018 19:20:57 +0000
-Message-ID: <34017.c358753366@nixpkgs.nixlore.dev>
-In-Reply-To: <34017@nixpkgs.nixlore.dev>
-References: <34017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boomerang: switch to new active fork, cleanup, maintain
+Date: Thu, 18 Jan 2018 19:21:55 +0000
+Message-ID: <34021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34017#issuecomment-358753366
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34021
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strangely enough, this appears to be [a kernel bug](https://www.spinics.net/lists/kernel/msg2417895.html) that is triggered when the `ARCH` flag is used (even if you are not cross compiling). Applying the linked patch fixes it for me. The issue doesn't exist in 4.4 because the problematic file was not yet created and it was fixed sometime after 4.9 due to some reorganization of headers.
+Fixes many bugs and GUI doesn't have missing icons, etc.
 
-We can either apply the patch or exclude the `ARCH` flag from `makeFlags` on 4.9 (which I think would break cross compiling).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34021
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
