@@ -1,27 +1,32 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "jammerful" <jammerful@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme-client: init at 0.1.6
-Date: Thu, 18 Jan 2018 19:22:12 +0000
-Message-ID: <33996.rc162443179@nixpkgs.nixlore.dev>
-In-Reply-To: <33996.rc162264201@nixpkgs.nixlore.dev>
-References: <33996@nixpkgs.nixlore.dev> <33996.rc162264201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update Shibboleth Service Provider Packages
+Date: Thu, 18 Jan 2018 19:24:25 +0000
+Message-ID: <34022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33996#discussion_r162443179
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34022
+X-GitHub-Login: jammerful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/acme-client/default.nix b/pkgs/tools/networking/acme-client/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "acme-client-${version}";
-> +  version = "0.1.16";
-> +
-> +  src = fetchurl {
-> +    url = "https://kristaps.bsd.lv/acme-client/snapshots/acme-client-portable-${version}.tgz";
-> +    sha512 = "730c20bdf9d72b24e66c54b009a282e04da3ea8ce3b9eb053750672c53c9586b2879d87a565ddbab033d7ba6a577dd6399313b20cf654b185905db4de988b6b7";
+###### Motivation for this change
 
-Grabbed it from upstream's download page; will change
+There are a few known vulnerabilities in the current version of shibboleth-sp, opensaml-cpp, and xml-tooling-c as noted in this issue: #33875
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34022
+base-commit: dfa6a81a319a210b9143239065e2b26f9c01f7dc
