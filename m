@@ -1,33 +1,27 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netcat-openbsd: out of date
-Date: Thu, 18 Jan 2018 13:43:54 +0000
-Message-ID: <34002.c358649970@nixpkgs.nixlore.dev>
-In-Reply-To: <34002@nixpkgs.nixlore.dev>
-References: <34002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
+Date: Thu, 18 Jan 2018 13:47:49 +0000
+Message-ID: <33903.rc162345615@nixpkgs.nixlore.dev>
+In-Reply-To: <33903.rc161688603@nixpkgs.nixlore.dev>
+References: <33903@nixpkgs.nixlore.dev> <33903.rc161688603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34002#issuecomment-358649970
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#discussion_r162345615
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 
-I was able to build and test it (ran a simple client and server as in the Debian bug) using nix-build, but somehow 
+> diff --git a/pkgs/development/interpreters/lua-5/wrapper.nix b/pkgs/development/interpreters/lua-5/wrapper.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +      . "${makeWrapper}/nix-support/setup-hook"
+> +
+> +      # get access to lua functions
+> +      . ${lua}/nix-support/setup-hook
+> +
+> +      if [ -L "$out/bin" ]; then
+> +          unlink "$out/bin"
 
-```
-file `which nc`
-``` 
-continues to output
-`/nix/store/a8bb5f1aqzbzvkrcmzhcildkwmaxmp50-netcat-openbsd-1.130/bin/nc`. 
-
-after `nixos-rebuild switch`. 
-
-It can thus be merged, but I'd like to know how I can make it a part of my system configuration. 
-
-In my configuration I have:
-```
-masterpkgs = (import /home/coretemp/src/nixpkgs-directory-with-your-changes { config.allowUnfree = true; });
-environment.systemPackages = [ pkgs.wget masterpkgs.netcat-openbsd ];
-```
-That is supposed to work, isn't it?
+@teto I don't think we have that problem yet in Lua.
