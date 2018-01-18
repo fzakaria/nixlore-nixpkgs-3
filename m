@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "joncfoo" <joncfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: enable installation of localized editions
-Date: Thu, 18 Jan 2018 16:58:05 +0000
-Message-ID: <34014.c358710596@nixpkgs.nixlore.dev>
-In-Reply-To: <34014@nixpkgs.nixlore.dev>
-References: <34014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 1.1.383 -> 1.1.414
+Date: Thu, 18 Jan 2018 17:05:04 +0000
+Message-ID: <33901.c358713005@nixpkgs.nixlore.dev>
+In-Reply-To: <33901@nixpkgs.nixlore.dev>
+References: <33901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34014#issuecomment-358710596
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33901#issuecomment-358713005
+X-GitHub-Login: joncfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you plan to maintain this? If a new version comes out one would have to update both hashes. If I remember correctly, mathematica is quite a big download, and one would have to download all language versions. Perhaps we could fix versions per language, so mathematica-xx could be behind/ahead in version of mathematica-yy.
+@sifmelcara thanks for looking into this - I did have rsconnect installed locally as you mentioned.
 
-**edit:** they actually provide md5 hash on their site, but I don't see how can I change the download language
+btw I used `propagatedBuildInputs` as mentioned in #33702 and got rstudio working.  I added the line `propagatedBuildInputs = [ qtbase qtwebkit qtwebchannel ];`
