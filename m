@@ -1,17 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening luks devices fails when all have keyfiles set
-Date: Wed, 17 Jan 2018 04:34:30 +0000
-Message-ID: <29142.c358194476@nixpkgs.nixlore.dev>
-In-Reply-To: <29142@nixpkgs.nixlore.dev>
-References: <29142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zfs: import encrypted datasets by default for zfsUnstable
+Date: Thu, 18 Jan 2018 10:26:40 +0000
+Message-ID: <29426.c358604073@nixpkgs.nixlore.dev>
+In-Reply-To: <29426@nixpkgs.nixlore.dev>
+References: <29426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29142#issuecomment-358194476
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29426#issuecomment-358604073
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still fails sometimes for a luks on lvm setup.
-
-When I boot the machine without automatic luks unlocking, the corresponding lvm vg is not activated sometimes. I guess that causes the issue with unlocking the device during boot.
+Does this mean at the moment, for my UEFI setup, I still need a separate EFI boot partition that contains everything needed to boot the encrypted ZFS? Is there any plans to integrate this into the NixOS configuration (as a module) before 18.03 is released.
