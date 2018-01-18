@@ -1,54 +1,36 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No way to define the broadcast address for statically configured interfaces
-Date: Thu, 18 Jan 2018 22:14:08 +0000
-Message-ID: <34026@nixpkgs.nixlore.dev>
+Subject: Plasma5 forces "breeze" theme for SDDM
+Date: Thu, 18 Jan 2018 22:17:29 +0000
+Message-ID: <34027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34026
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34027
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+When using Plasma5 as desktop manager, it is impossible to set a theme for SDDM via services.xserver.displayManager.sddm.theme because "breeze" is hard-coded in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/desktop-managers/plasma5.nix on line 194-196
 
-So here:
+I am not sure, if there is a technical reason why "breeze" is hard-coded there, but if there isn't, it shouldn't be.
 
-https://github.com/NixOS/nixpkgs/blob/1dade8665a6d38fbab757f336aea1010ce1c811f/nixos/modules/tasks/network-interfaces.nix#L98-L117
-
-… we have no way to define the broadcast address for the interface.
 
 ### Steps to reproduce
+Set
+`  services.xserver.desktopManager.plasma5.enable = true;
+`
+and 
+`services.xserver.displayManager.sddm.theme = "maledives";` or any other pre-installed SDDM theme
 
-In `configuration.nix`:
+`nixos-rebuild`
 
-```nix
-{
-  networking.interfaces.wlan0.ip4 = [{ address = "10.77.4.1"; prefixLength = 24; }];
-}
-```
+`error: The unique option services.xserver.displayManager.sddm.theme is defined multiple times, in /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/services/x11/desktop-managers/plasma5.nix and /etc/nixos/configuration.nix.
+`
 
-And now the broadcast is set to `0`:
+### Technical details
 
-```
-# ifconfig wlan0 | head -2
-wlan0     Link encap:Ethernet  HWaddr 00:AA:AB:03:1C:D5
-          inet addr:10.77.4.1  Bcast:0.0.0.0  Mask:255.255.255.0
-```
-
-… which makes the machine **not** respond to ARP requests, which is very bad if it’s a local network software router or similar.
-
-@srhb suggests to use `networking.localCommands` to set it up yourself for now (thank you!).
-
-## Technical details
-
- - system: `"armv7l-linux"`
- - host os: `Linux 4.14.0, NixOS, 18.03.git.b8f7027360 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03.git.b8f7027360"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+The option is hard-coded on 17.09 aswell as on master, so I guess this does not matter.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34026
+GitHub: https://github.com/NixOS/nixpkgs/issues/34027
