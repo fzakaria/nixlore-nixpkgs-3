@@ -1,27 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq module: test config on system build
-Date: Thu, 18 Jan 2018 19:10:31 +0000
-Message-ID: <34019.rc162440059@nixpkgs.nixlore.dev>
-In-Reply-To: <34019.rc162438830@nixpkgs.nixlore.dev>
-References: <34019@nixpkgs.nixlore.dev> <34019.rc162438830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix build of linuxPackages.perf
+Date: Thu, 18 Jan 2018 19:20:57 +0000
+Message-ID: <34017.c358753366@nixpkgs.nixlore.dev>
+In-Reply-To: <34017@nixpkgs.nixlore.dev>
+References: <34017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34019#discussion_r162440059
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34017#issuecomment-358753366
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-> @@ -19,6 +19,22 @@ let
-> [...]
-> +    contain the string /etc/, but it's better than falsely rejecting a valid
-> +    config file.
-> +  */
-> +  configChecked = pkgs.runCommand "dnsmasq-config-checked" {} ''
-> +    sed '/\/etc\//d' ${dnsmasqConf} > dnsmasq.conf
-> +
-> +    ${dnsmasq}/bin/dnsmasq --test -C dnsmasq.conf && touch $out
-> +    echo "dnsmasq config file: ${dnsmasqConf}"
+Strangely enough, this appears to be [a kernel bug](https://www.spinics.net/lists/kernel/msg2417895.html) that is triggered when the `ARCH` flag is used (even if you are not cross compiling). Applying the linked patch fixes it for me. The issue doesn't exist in 4.4 because the problematic file was not yet created and it was fixed sometime after 4.9 due to some reorganization of headers.
 
-That said, I'm not sure there aren't other ways this could end up failing.
+We can either apply the patch or exclude the `ARCH` flag from `makeFlags` on 4.9 (which I think would break cross compiling).
