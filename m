@@ -1,30 +1,38 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Sayonara music player
-Date: Thu, 18 Jan 2018 21:54:33 +0000
-Message-ID: <34024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minio: 2018-01-02T23-07-00Z -> 2018-01-18T20-33-21Z (Critical Security Update)
+Date: Thu, 18 Jan 2018 22:02:48 +0000
+Message-ID: <34025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34024
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34025
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Package http://sayonara-player.com/index.php
+**Critical security fix** that fixes an issue that allows
+bypassing authentication.
 
-Why:
-- it has an interesting library management UI
-- has useful filesystem-based library view
-- generally nice-looking
+See: https://blog.minio.io/minio-release-jan-18-2018-security-advisory-4c64ca87721b
 
-Dependencies:
-- quoting http://sayonara-player.com/howto-build.php
-```
-sudo apt-get install git cmake libgstreamer-plugins-bad-1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer1.0-dev libtag1-dev pkg-config qtbase5-dev qttools5-dev qttools5-dev-tools zlib1g-dev 
-```
-- summary:  gstreamer, libtag, QT 5, zlib
+@grahamc @ckauhaus Should be backported to stable.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34024
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34025
+base-commit: 1dade8665a6d38fbab757f336aea1010ce1c811f
