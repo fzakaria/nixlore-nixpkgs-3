@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnsmasq module: test config on system build
-Date: Thu, 18 Jan 2018 19:05:40 +0000
-Message-ID: <34019.rc162438830@nixpkgs.nixlore.dev>
-In-Reply-To: <34019.patch.5f334662e2ac@nixpkgs.nixlore.dev>
-References: <34019@nixpkgs.nixlore.dev> <34019.patch.5f334662e2ac@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2018 19:09:41 +0000
+Message-ID: <34019.rc162439830@nixpkgs.nixlore.dev>
+In-Reply-To: <34019.rc162438830@nixpkgs.nixlore.dev>
+References: <34019@nixpkgs.nixlore.dev> <34019.rc162438830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34019#discussion_r162438830
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34019#discussion_r162439830
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${dnsmasq}/bin/dnsmasq --test -C dnsmasq.conf && touch $out
 > +    echo "dnsmasq config file: ${dnsmasqConf}"
 
-Are you sure, this will not break in sandbox builds? http://thekelleys.org.uk/gitweb/?p=dnsmasq.git;a=blob;f=src/option.c;h=1a5e359b8cabd045e25db082444035649871bcc4;hb=HEAD#l4842
-
-I see `gethostname` here for example.
+`gethostname` should just return "localhost" in a sandbox build.
