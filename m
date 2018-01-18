@@ -1,66 +1,35 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsmasq module: test config on system build
-Date: Thu, 18 Jan 2018 17:56:01 +0000
-Message-ID: <34019.patch.5f334662e2ac@nixpkgs.nixlore.dev>
-In-Reply-To: <34019@nixpkgs.nixlore.dev>
-References: <34019@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
+Date: Thu, 18 Jan 2018 18:05:16 +0000
+Message-ID: <33990.c358731333@nixpkgs.nixlore.dev>
+In-Reply-To: <33990@nixpkgs.nixlore.dev>
+References: <33990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34019/commits/5f334662e2ace071cbe3b7835166ce77b58ff4b2
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-358731333
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows catching issues with the configuration earlier on
-(previously config errors would only be caught at unit start time), and
-reduces the chance of painful outages. The method isn't 100% reliable
-(see comment) but it should be a significant improvement already.
----
- nixos/modules/services/networking/dnsmasq.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+Reproduced it with Ubuntu 14.04 image. So nix is pretty coherent in its errors.
+This is very bad for me, it means that there's *no way* to install nixos on my server anymore.
 
-diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-index 91a3e54474ac..314736e4bcef 100644
---- a/nixos/modules/services/networking/dnsmasq.nix
-+++ b/nixos/modules/services/networking/dnsmasq.nix
-@@ -19,6 +19,22 @@ let
-     ${cfg.extraConfig}
-   '';
- 
-+  /*
-+    The sed command removes stateful parts of the config that won't work in this
-+    derivation.  This method should be fine, as according to dnsmasq(8) (section
-+    CONFIG FILE) "the format of this file consist of one option per line". It
-+    does not mention any exceptions to this rule. The only caveat is that this
-+    will not catch any problems with the config file involving options that
-+    contain the string /etc/, but it's better than falsely rejecting a valid
-+    config file.
-+  */
-+  configChecked = pkgs.runCommand "dnsmasq-config-checked" {} ''
-+    sed '/\/etc\//d' ${dnsmasqConf} > dnsmasq.conf
-+
-+    ${dnsmasq}/bin/dnsmasq --test -C dnsmasq.conf && touch $out
-+    echo "dnsmasq config file: ${dnsmasqConf}"
-+  '';
-+
- in
- 
- {
-@@ -92,6 +108,8 @@ in
-       description = "Dnsmasq daemon user";
-     };
- 
-+    system.extraDependencies = [ configChecked ];
-+
-     systemd.services.dnsmasq = {
-         description = "Dnsmasq Daemon";
-         after = [ "network.target" "systemd-resolved.service" ];
-@@ -102,7 +120,6 @@ in
-           touch ${stateDir}/dnsmasq.leases
-           chown -R dnsmasq ${stateDir}
-           touch /etc/dnsmasq-{conf,resolv}.conf
--          dnsmasq --test
-         '';
-         serviceConfig = {
-           Type = "dbus";
+`tree -a /mnt` (before):
+
+```
+/mnt/
+|-- boot
+|-- etc
+|   `-- nixos
+|       |-- configuration.nix
+|       |-- hardware-configuration.nix
+|       `-- users.nix
+`-- home
+```
+
+`nixos-install`: http://lpaste.net/3012850413465501696
+
+`tree -a /mnt` (after): https://framadrop.org/r/7CSnUlbUbG#7PCZDqOGYZVtUwoPsPxZdkE1Sx3DCphnRH09pMmfl+c=
+
+`strace` of the `nixos-install`: https://framadrop.org/r/jO4TCuUDfM#mGO+o5Xi3Ngd4ACVTHpSxBo5P8H4ODyW8dX9qtO23DM=
