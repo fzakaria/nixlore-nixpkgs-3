@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell MacOSX git checkout
-Date: Wed, 17 Jan 2018 15:48:16 +0000
-Message-ID: <32981.c358346312@nixpkgs.nixlore.dev>
-In-Reply-To: <32981@nixpkgs.nixlore.dev>
-References: <32981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add haskell-ide-engine.
+Date: Thu, 18 Jan 2018 16:21:52 +0000
+Message-ID: <32947.c358698895@nixpkgs.nixlore.dev>
+In-Reply-To: <32947@nixpkgs.nixlore.dev>
+References: <32947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32981#issuecomment-358346312
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32947#issuecomment-358698895
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been fixed in master, but not in 17.09, which is what this issue was about.
+@shlevy, according to https://hydra.nixos.org/job/nixpkgs/haskell-updates/haskellPackages.haskell-ide-engine.x86_64-linux/all, the package hasn't seen a successful build yet, apparently because the test suite assumes network access. Would you mind taking a look at that issue?
