@@ -1,42 +1,54 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2018-01-02T23-07-00Z -> 2018-01-18T20-33-21Z
-Date: Thu, 18 Jan 2018 22:02:49 +0000
-Message-ID: <34025.patch.11e91c61efa4@nixpkgs.nixlore.dev>
-In-Reply-To: <34025@nixpkgs.nixlore.dev>
-References: <34025@nixpkgs.nixlore.dev>
+Subject: No way to define the broadcast address for statically configured interfaces
+Date: Thu, 18 Jan 2018 22:14:08 +0000
+Message-ID: <34026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34025/commits/11e91c61efa46e298d9a9b1d5fe132d9f28b2024
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34026
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Critical security fix that fixes an issue that allows
-bypassing authentication.
+## Issue description
 
-See: https://blog.minio.io/minio-release-jan-18-2018-security-advisory-4c64ca87721b
+So here:
+
+https://github.com/NixOS/nixpkgs/blob/1dade8665a6d38fbab757f336aea1010ce1c811f/nixos/modules/tasks/network-interfaces.nix#L98-L117
+
+… we have no way to define the broadcast address for the interface.
+
+### Steps to reproduce
+
+In `configuration.nix`:
+
+```nix
+{
+  networking.interfaces.wlan0.ip4 = [{ address = "10.77.4.1"; prefixLength = 24; }];
+}
+```
+
+And now the broadcast is set to `0`:
+
+```
+# ifconfig wlan0 | head -2
+wlan0     Link encap:Ethernet  HWaddr 00:AA:AB:03:1C:D5
+          inet addr:10.77.4.1  Bcast:0.0.0.0  Mask:255.255.255.0
+```
+
+… which makes the machine **not** respond to ARP requests, which is very bad if it’s a local network software router or similar.
+
+@srhb suggests to use `networking.localCommands` to set it up yourself for now (thank you!).
+
+## Technical details
+
+ - system: `"armv7l-linux"`
+ - host os: `Linux 4.14.0, NixOS, 18.03.git.b8f7027360 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-18.03.git.b8f7027360"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- pkgs/servers/minio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index a1ea5edaa6d9..b553a2022864 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -3,13 +3,13 @@
- buildGoPackage rec {
-   name = "minio-${version}";
- 
--  version = "2018-01-02T23-07-00Z";
-+  version = "2018-01-18T20-33-21Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "1bpiy6q9782mxs5f5lzw6c7zx83s2i68rf5f65xa9z7cyl19si74";
-+    sha256 = "102rilh1kjf9y6g6y83ikk42w7g1sbld11md3wm54hynyh956xrs";
-   };
- 
-   goPackagePath = "github.com/minio/minio";
+GitHub: https://github.com/NixOS/nixpkgs/issues/34026
