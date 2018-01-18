@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fritzconnection: init at 0.6.5
-Date: Thu, 18 Jan 2018 11:32:03 +0000
-Message-ID: <33878.rc162316243@nixpkgs.nixlore.dev>
-In-Reply-To: <33878.rc162006893@nixpkgs.nixlore.dev>
-References: <33878@nixpkgs.nixlore.dev> <33878.rc162006893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 1.1.383 -> 1.1.414
+Date: Thu, 18 Jan 2018 11:34:12 +0000
+Message-ID: <33901.c358620676@nixpkgs.nixlore.dev>
+In-Reply-To: <33901@nixpkgs.nixlore.dev>
+References: <33901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33878#discussion_r162316243
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33901#issuecomment-358620676
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ lxml requests tkinter ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Python-Tool to communicate with the AVM FritzBox using the TR-064 protocol";
-> +    homepage = https://bitbucket.org/kbr/fritzconnection;
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
-
-Good to know :)
-I've removed it
+Ok, thank you for the clarification!
