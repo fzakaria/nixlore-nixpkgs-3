@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gutenberg: init at 0.3.1
-Date: Thu, 18 Jan 2018 15:38:43 +0000
-Message-ID: <33975.r89824905@nixpkgs.nixlore.dev>
-In-Reply-To: <33975@nixpkgs.nixlore.dev>
-References: <33975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 3.5.0 -> 3.5.1
+Date: Thu, 18 Jan 2018 15:40:10 +0000
+Message-ID: <34011.merged.1516290010@nixpkgs.nixlore.dev>
+In-Reply-To: <34011@nixpkgs.nixlore.dev>
+References: <34011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33975#pullrequestreview-89824905
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34011
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
-
-```
-Package ‘cargo-0.23.0’ in /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/development/compilers/rust/cargo.nix:61 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Merged into master as 7ac14f0b836193132dad488d3fb74ec5afd2bb8f.
