@@ -1,27 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] GHC 8.4: compiler and package fixes
-Date: Fri, 19 Jan 2018 11:57:48 +0000
-Message-ID: <34023.rc162603974@nixpkgs.nixlore.dev>
-In-Reply-To: <34023.patch.8d027c1113ef@nixpkgs.nixlore.dev>
-References: <34023@nixpkgs.nixlore.dev> <34023.patch.8d027c1113ef@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2018 12:00:35 +0000
+Message-ID: <34023.r90089313@nixpkgs.nixlore.dev>
+In-Reply-To: <34023@nixpkgs.nixlore.dev>
+References: <34023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34023#discussion_r162603974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34023#pullrequestreview-90089313
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-> @@ -0,0 +1,764 @@
-> [...]
-> +    doCheck         = false;
-> +    jailbreak       = true;
-> +  });
-> +
-> +  conduit-extras = overrideCabal super.conduit-extras (drv: {
-> +    src = pkgs.fetchgit {
-> +      url    = "https://github.com//conduit-extras";
-> +      rev    = "";
+Changes requested.
 
-This doesn't seem like a good idea.
+I would be happy to merge a version of this PR that adds the compiler plus an empty configuration-ghc-8.4.x.nix file that defines nothing but the core packages. The version with all those overrides defined, however, scares me because it's seems like a really bad idea totally intransparent where these settings come from and how they are going to be maintained in the future.
