@@ -1,15 +1,15 @@
 From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-stable: 2.0.3 -> 3.0
-Date: Fri, 19 Jan 2018 01:25:39 +0000
-Message-ID: <34031.closed.1516325139@nixpkgs.nixlore.dev>
-In-Reply-To: <34031@nixpkgs.nixlore.dev>
-References: <34031@nixpkgs.nixlore.dev>
+Subject: Re: Idris doesn't have Builtins or Prelude packages available
+Date: Fri, 19 Jan 2018 01:26:54 +0000
+Message-ID: <33994.c358838032@nixpkgs.nixlore.dev>
+In-Reply-To: <33994@nixpkgs.nixlore.dev>
+References: <33994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33994#issuecomment-358838032
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can confirm, same behavior on my machine, not sure on what causes this yet.
