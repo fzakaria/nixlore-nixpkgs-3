@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: doc: implement related packages in the manual (again)
-Date: Fri, 19 Jan 2018 14:58:12 +0000
-Message-ID: <33898.c358988967@nixpkgs.nixlore.dev>
-In-Reply-To: <33898@nixpkgs.nixlore.dev>
-References: <33898@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 forces "breeze" theme for SDDM
+Date: Fri, 19 Jan 2018 14:59:10 +0000
+Message-ID: <34027.c358989264@nixpkgs.nixlore.dev>
+In-Reply-To: <34027@nixpkgs.nixlore.dev>
+References: <34027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33898#issuecomment-358988967
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34027#issuecomment-358989264
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with everything you said, sounds great! I look forward to the few remaining fixes :)
+Sorry, it seems my firefox had a caching issue, which is why it did not show me the `mkDefault`. After clearing my cache it was suddenly there. Anyway thanks for clearing that up!
