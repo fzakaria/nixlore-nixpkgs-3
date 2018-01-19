@@ -1,33 +1,31 @@
-From: "boronine" <boronine@users.noreply.github.com>
+From: "Alexei Boronine" <alexei@boronine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pngquant: change platforms from linux to unix
-Date: Fri, 19 Jan 2018 17:43:21 +0000
-Message-ID: <34057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pngquant: change platforms from linux to unix
+Date: Fri, 19 Jan 2018 17:43:22 +0000
+Message-ID: <34057.patch.dda4457eb1dc@nixpkgs.nixlore.dev>
+In-Reply-To: <34057@nixpkgs.nixlore.dev>
+References: <34057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34057/commits/dda4457eb1dc55a50fb21fb084a1ff1d28e205f8
 X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To support pngquant on MacOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/pngquant/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34057
-base-commit: 6060a6dd220bc62dcf48eece8e8f201b93cfeb52
+diff --git a/pkgs/tools/graphics/pngquant/default.nix b/pkgs/tools/graphics/pngquant/default.nix
+index 93f57f95e3e2..992e66965f8d 100644
+--- a/pkgs/tools/graphics/pngquant/default.nix
++++ b/pkgs/tools/graphics/pngquant/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = https://pngquant.org/;
+     description = "A tool to convert 24/32-bit RGBA PNGs to 8-bit palette with alpha channel preserved";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.gpl3;
+     maintainers = [ maintainers.volth ];
+   };
