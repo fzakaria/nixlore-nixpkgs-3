@@ -1,33 +1,42 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.data_table: OpenMP support on Darwin
-Date: Fri, 19 Jan 2018 10:40:25 +0000
-Message-ID: <34041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.data_table: OpenMP support on Darwin
+Date: Fri, 19 Jan 2018 10:40:26 +0000
+Message-ID: <34041.patch.25337209768d@nixpkgs.nixlore.dev>
+In-Reply-To: <34041@nixpkgs.nixlore.dev>
+References: <34041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34041/commits/25337209768d3126ffb4d42e3699181e0ab79e64
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #34040
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34041
-base-commit: d92eb4c920ec49062e7973629c483b5c603b05ad
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index b7b411a7decf..4510308d3e56 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -246,6 +246,7 @@ let
+     ChemmineOB = [ pkgs.openbabel pkgs.pkgconfig ];
+     cit = [ pkgs.gsl_1 ];
+     curl = [ pkgs.curl.dev ];
++    data_table = lib.optional stdenv.isDarwin pkgs.llvmPackages.openmp;
+     devEMF = [ pkgs.xorg.libXft.dev pkgs.x11 ];
+     diversitree = [ pkgs.gsl_1 pkgs.fftw ];
+     EMCluster = [ pkgs.liblapack ];
+@@ -744,6 +745,11 @@ let
+       patchPhase = "patchShebangs configure";
+     });
+ 
++    data_table = old.data_table.overrideDerivation (attrs: {
++      NIX_CFLAGS_COMPILE = attrs.NIX_CFLAGS_COMPILE
++        + lib.optionalString stdenv.isDarwin " -fopenmp";
++    });
++
+     rpf = old.rpf.overrideDerivation (attrs: {
+       patchPhase = "patchShebangs configure";
+     });
