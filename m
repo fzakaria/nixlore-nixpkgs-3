@@ -1,92 +1,48 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "erosennin" <erosennin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt5: debug flag should never be null
-Date: Fri, 19 Jan 2018 15:05:20 +0000
-Message-ID: <34047.patch.4a39533ab3a6@nixpkgs.nixlore.dev>
-In-Reply-To: <34047@nixpkgs.nixlore.dev>
-References: <34047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libvirt: add qemu to PATH for libvirtd
+Date: Fri, 19 Jan 2018 15:10:34 +0000
+Message-ID: <34048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34047/commits/4a39533ab3a67c52e0b896188e09bec76d9ffab8
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34048
+X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.10/default.nix |  2 +-
- pkgs/development/libraries/qt-5/5.6/default.nix  |  2 +-
- pkgs/development/libraries/qt-5/5.9/default.nix  |  2 +-
- pkgs/development/libraries/qt-5/mkDerivation.nix | 16 +++++++---------
- 4 files changed, 10 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/qt-5/5.10/default.nix b/pkgs/development/libraries/qt-5/5.10/default.nix
-index d65eeef65f44..cf66e60d5696 100644
---- a/pkgs/development/libraries/qt-5/5.10/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.10/default.nix
-@@ -24,7 +24,7 @@ top-level attribute to `top-level/all-packages.nix`.
-   # options
-   developerBuild ? false,
-   decryptSslTraffic ? false,
--  debug ? null,
-+  debug ? false,
- }:
- 
- with stdenv.lib;
-diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
-index 9ad5af8eecd2..1200884a30ce 100644
---- a/pkgs/development/libraries/qt-5/5.6/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.6/default.nix
-@@ -33,7 +33,7 @@ existing packages here and modify it as necessary.
-   # options
-   developerBuild ? false,
-   decryptSslTraffic ? false,
--  debug ? null,
-+  debug ? false,
- }:
- 
- with stdenv.lib;
-diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
-index 7bf61c98086a..9afa818c36e3 100644
---- a/pkgs/development/libraries/qt-5/5.9/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.9/default.nix
-@@ -24,7 +24,7 @@ top-level attribute to `top-level/all-packages.nix`.
-   # options
-   developerBuild ? false,
-   decryptSslTraffic ? false,
--  debug ? null,
-+  debug ? false,
- }:
- 
- with stdenv.lib;
-diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
-index 616c96a21fb6..739c9b4a1608 100644
---- a/pkgs/development/libraries/qt-5/mkDerivation.nix
-+++ b/pkgs/development/libraries/qt-5/mkDerivation.nix
-@@ -11,20 +11,18 @@ let
- 
-     qmakeFlags =
-       (args.qmakeFlags or [])
--      ++ optional (debug != null)
--          (if debug then "CONFIG+=debug" else "CONFIG+=release");
-+      ++ [ ("CONFIG+=" + (if debug then "debug" else "release")) ];
- 
-     NIX_CFLAGS_COMPILE =
--      let arg = args.NIX_CFLAGS_COMPILE or []; in
--      optional (debug == true) "-DQT_NO_DEBUG"
--      ++ (if builtins.isList arg then arg else [arg]);
-+      optional (!debug) "-DQT_NO_DEBUG"
-+      ++ lib.toList (args.NIX_CFLAGS_COMPILE or []);
- 
-     cmakeFlags =
-       (args.cmakeFlags or [])
--      ++ [ "-DBUILD_TESTING=OFF" ]
--      ++ optional (debug != null)
--          (if debug then "-DCMAKE_BUILD_TYPE=Debug"
--                    else "-DCMAKE_BUILD_TYPE=Release");
-+      ++ [
-+        "-DBUILD_TESTING=OFF"
-+        ("-DCMAKE_BUILD_TYPE=" + (if debug then "Debug" else "Release"))
-+      ];
- 
-     enableParallelBuilding = args.enableParallelBuilding or true;
- 
+`libvirtd` requires `qemu-img` to manage disk images.
+
+If `qemu-img` is not found by `libvirtd`, attempting to create a `qcow2` image fails with this error:
+```
+$ cat >/tmp/vol.xml <<EOF
+<volume>
+  <name>test</name>
+  <capacity>1000</capacity>
+  <target>
+    <format type="qcow2"/>
+  </target>
+</volume>
+EOF
+$ virsh -c qemu:///system vol-create --pool default --file /tmp/vol.xml
+error: Failed to create vol from /tmp/vol.xml
+error: internal error: creation of non-raw file images is not supported without qemu-img.
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34048
+base-commit: 1fbf696965ffea797285be3f737c1eb2cb219c08
