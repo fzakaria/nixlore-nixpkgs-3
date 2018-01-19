@@ -1,20 +1,17 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akonadi: Fixes build
-Date: Fri, 19 Jan 2018 09:12:30 +0000
-Message-ID: <34038.c358908242@nixpkgs.nixlore.dev>
-In-Reply-To: <34038@nixpkgs.nixlore.dev>
-References: <34038@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
+Date: Fri, 19 Jan 2018 09:15:09 +0000
+Message-ID: <33990.c358908862@nixpkgs.nixlore.dev>
+In-Reply-To: <33990@nixpkgs.nixlore.dev>
+References: <33990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34038#issuecomment-358908242
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-358908862
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without I get the following error:
-```
-<command-line>:0:86: error: 'mysqld' was not declared in this scope
-/tmp/nix-build-akonadi-17.12.1.drv-0/akonadi-17.12.1/src/server/storage/dbconfigmysql.cpp:104:33: note: in expansion of macro 'NIXPKGS_MYSQL_MYSQLD'
-     mMysqldPath = QLatin1String(NIXPKGS_MYSQL_MYSQLD);
-```
+Update: I can reproduce this on a scaleway machine. Reverting 77ce022 did not help. I'll try bisecting.
+
+Update 2: OK, I'm very confused now. Removing the channel and building purely from the git repo works just fine.
