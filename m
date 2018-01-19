@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Fri, 19 Jan 2018 23:02:31 +0000
-Message-ID: <33980.c359114060@nixpkgs.nixlore.dev>
-In-Reply-To: <33980@nixpkgs.nixlore.dev>
-References: <33980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qt 5: Fix debug flags
+Date: Fri, 19 Jan 2018 23:05:16 +0000
+Message-ID: <34047.c359114554@nixpkgs.nixlore.dev>
+In-Reply-To: <34047@nixpkgs.nixlore.dev>
+References: <34047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#issuecomment-359114060
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34047#issuecomment-359114554
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would work too. But the advantage of carnix is that we can also replace our bootstrap cargo binary and build cargo directly from source instead.
+> Do we want to reset the commits that we have created to circumvent the bug?
+
+I don't think that's necessary. The only practical difference between `NIX_CFLAGS_COMPILE` and `CXXFLAGS` is that the latter requires extra escapes because it passes through the shell once more.
