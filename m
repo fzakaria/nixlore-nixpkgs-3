@@ -1,35 +1,46 @@
-From: "Lengyel Balazs" <ikervagyok@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine-stable: 2.0.3 -> 3.0
-Date: Fri, 19 Jan 2018 00:22:31 +0000
-Message-ID: <34031.patch.c83fc7a5e633@nixpkgs.nixlore.dev>
-In-Reply-To: <34031@nixpkgs.nixlore.dev>
-References: <34031@nixpkgs.nixlore.dev>
+Subject: akonadi fails to build on latest unstable
+Date: Fri, 19 Jan 2018 00:31:57 +0000
+Message-ID: <34032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34031/commits/c83fc7a5e6338f46f94bd71e3f5b1e01a2dd0138
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34032
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index cb0561f76550..b4f3d37c7a5a 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -13,9 +13,9 @@ let fetchurl = args@{url, sha256, ...}:
- in rec {
- 
-   stable = fetchurl rec {
--    version = "2.0.3";
--    url = "https://dl.winehq.org/wine/source/2.0/wine-${version}.tar.xz";
--    sha256 = "0mmyc94r5drffir8zr8jx6iawhgfzjk96fj494aa18vhz1jcc4d8";
-+    version = "3.0";
-+    url = "https://dl.winehq.org/wine/source/3.0/wine-${version}.tar.xz";
-+    sha256 = "1v7vq9iinkscbq6wg85fb0d2137660fg2nk5iabxkl2wr850asil";
- 
-     ## see http://wiki.winehq.org/Gecko
-     gecko32 = fetchurl rec {
+```
+/tmp/nix-build-akonadi-17.12.1.drv-0/akonadi-17.12.1/src/server/storage/dbconfigpostgresql.cpp: In member function 'virtual bool Akonadi::Server::DbConfigPostgresql::init(QSettings&)':
+/tmp/nix-build-akonadi-17.12.1.drv-0/akonadi-17.12.1/src/server/storage/dbconfigpostgresql.cpp:72:43: error: 'NIXPKGS_POSTGRES_INITDB' was not declared in this scope
+         defaultInitDbPath = QLatin1String(NIXPKGS_POSTGRES_INITDB);
+                                           ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/nix-build-akonadi-17.12.1.drv-0/akonadi-17.12.1/src/server/storage/dbconfigpostgresql.cpp:92:33: error: 'NIXPKGS_POSTGRES_PG_CTL' was not declared in this scope
+     mServerPath = QLatin1String(NIXPKGS_POSTGRES_PG_CTL);
+                                 ^~~~~~~~~~~~~~~~~~~~~~~
+make[2]: *** [src/server/CMakeFiles/libakonadiserver.dir/build.make:1546: src/server/CMakeFiles/libakonadiserver.dir/storage/dbconfigpostgresql.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:1316: src/server/CMakeFiles/libakonadiserver.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+```
+
+Cc: @gnidorah @adisbladis @bkchr 
+
+### Steps to reproduce
+
+Try to install something that needs akonadi.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.13, NixOS, 18.03.git.9e0c8510f83M (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `""`
+ - channels(peter): `""`
+ - nixpkgs: `/home/peter/src/active/nixpkgs_unstable`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34032
