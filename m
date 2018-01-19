@@ -1,17 +1,21 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: doc: implement related packages in the manual (again)
-Date: Fri, 19 Jan 2018 02:36:46 +0000
-Message-ID: <33898.c358849383@nixpkgs.nixlore.dev>
-In-Reply-To: <33898@nixpkgs.nixlore.dev>
-References: <33898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixie: refactor to allow macOS build
+Date: Fri, 19 Jan 2018 03:01:00 +0000
+Message-ID: <33771.c358853028@nixpkgs.nixlore.dev>
+In-Reply-To: <33771@nixpkgs.nixlore.dev>
+References: <33771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33898#issuecomment-358849383
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33771#issuecomment-358853028
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it seems to work on my hacky cross-compiled aarch64 stdenv.
+OK.
 
-Ping @grahamc again because you was involved in 3 out of 4 related PRs.
+Strictly speaking, the executable name change is out of scope for an OSX PR, as well,
+but I'll accept it as part of this, because it is based on upstream consensus (and because pixie is not exactly a high-stakes package, right now).
+However, please keep this idea of separating concerns in mind, when filing further pull requests, as it makes reviewer's lifes a lot easier.
+
+Thanks and welcome to NixOS!
