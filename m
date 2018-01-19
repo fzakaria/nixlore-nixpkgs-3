@@ -1,15 +1,27 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: akonadi fails to build on latest unstable
-Date: Fri, 19 Jan 2018 06:57:30 +0000
-Message-ID: <34032.c358882759@nixpkgs.nixlore.dev>
-In-Reply-To: <34032@nixpkgs.nixlore.dev>
-References: <34032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Rust platform improvements
+Date: Fri, 19 Jan 2018 07:03:26 +0000
+Message-ID: <34034.rc162549167@nixpkgs.nixlore.dev>
+In-Reply-To: <34034.patch.89ff8051f8dc@nixpkgs.nixlore.dev>
+References: <34034@nixpkgs.nixlore.dev> <34034.patch.89ff8051f8dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34032#issuecomment-358882759
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34034#discussion_r162549167
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh! I think I know the problem and will look into it.
+> diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+> @@ -21,9 +21,8 @@ stdenv.mkDerivation {
+>  
+>      export CARGO_HOME=$(mktemp -d cargo-home.XXX)
+>  
+> -    cargo vendor
+> -
+> -    cp -ar vendor $out
+> +    mkdir -p "$out"
+> +    cargo vendor "$out/sources" | sed "s|$out|@out@|g" > "$out/config"
+
+How stable is the output of this tool?
+If we upgrade `cargo-vendor` we might break checksums again, right?
