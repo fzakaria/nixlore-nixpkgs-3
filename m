@@ -1,13 +1,13 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Fri, 19 Jan 2018 12:15:23 +0000
-Message-ID: <33980.rc162606964@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2018 12:19:07 +0000
+Message-ID: <33980.rc162607647@nixpkgs.nixlore.dev>
 In-Reply-To: <33980.rc162605719@nixpkgs.nixlore.dev>
 References: <33980@nixpkgs.nixlore.dev> <33980.rc162605719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162606964
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162607647
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    extraDerivationAttrs = lib.filterAttrs (n: v: ! lib.elem n processedAttrs) crate;
 
-The intent here was to remove only the attributes that had a special interpretation in the body below. All of these are valid to set. Re-reading, I think I could simplify colors, build, libName and libPath.
+Yes, I see that. But users might try to override them in `cratesOverrides` and wonder why the override has no effect for these special attributes. And assertion would make this an runtime error instead.
