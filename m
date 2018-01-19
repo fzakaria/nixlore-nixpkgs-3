@@ -1,31 +1,30 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] linuxPackages.phc-intel: fix build with linux-4.14
-Date: Fri, 19 Jan 2018 13:43:55 +0000
-Message-ID: <34044.patch.fbf27a545e8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] linuxPackages.v4l2loopback: fix compilation with linux-4.14
+Date: Fri, 19 Jan 2018 13:43:56 +0000
+Message-ID: <34044.patch.627ea8ace520@nixpkgs.nixlore.dev>
 In-Reply-To: <34044@nixpkgs.nixlore.dev>
 References: <34044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34044/commits/fbf27a545e8b9a0ba530a256cb6e41d7984681b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34044/commits/627ea8ace520372a633c4f3c8a53d827195c2361
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/phc-intel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/phc-intel/default.nix b/pkgs/os-specific/linux/phc-intel/default.nix
-index 949350b8944e..a17e049a187a 100644
---- a/pkgs/os-specific/linux/phc-intel/default.nix
-+++ b/pkgs/os-specific/linux/phc-intel/default.nix
-@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
-     name = "phc-intel-pack-${revbump}.tar.bz2";
-   };
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index 57f4b9ab6747..920c8c0bdee0 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+     export PATH=${kmod}/sbin:$PATH
+   '';
  
--  buildInputs = [ which ];
-+  nativeBuildInputs = [ which ] ++ kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies;
+   buildInputs = [ kmod ];
  
-   hardeningDisable = [ "pic" ];
- 
+   makeFlags = [
