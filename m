@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed GHCJS
-Date: Fri, 19 Jan 2018 19:21:28 +0000
-Message-ID: <34037.c359063664@nixpkgs.nixlore.dev>
-In-Reply-To: <34037@nixpkgs.nixlore.dev>
-References: <34037@nixpkgs.nixlore.dev>
+Subject: Re: No audio with tor-browser-bundle-bin-7.0.11
+Date: Fri, 19 Jan 2018 19:37:25 +0000
+Message-ID: <34012.c359067854@nixpkgs.nixlore.dev>
+In-Reply-To: <34012@nixpkgs.nixlore.dev>
+References: <34012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34037#issuecomment-359063664
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34012#issuecomment-359067854
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Oh I hadn't noticed that somehow. I'll give it a shot
+I can confirm master works as expected. Feel free to close this or later once backported.
