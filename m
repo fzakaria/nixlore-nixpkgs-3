@@ -1,20 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernel: fix cross compilation
-Date: Fri, 19 Jan 2018 03:54:11 +0000
-Message-ID: <33813.c358859856@nixpkgs.nixlore.dev>
-In-Reply-To: <33813@nixpkgs.nixlore.dev>
-References: <33813@nixpkgs.nixlore.dev>
+Subject: nixos-install --chroot option
+Date: Fri, 19 Jan 2018 05:07:33 +0000
+Message-ID: <34033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813#issuecomment-358859856
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34033
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I am a bit dense, I first tried this:
-`nix-build -A neovim  --arg 'localSystem.platform' '(import <nixpkgs/lib>).systems.platforms.raspberrypi' '<nixpkgs>' --show-trace ` but it doesnt recompile anything. I believe the identifier might be wrong as I've read some issues where it mentioned specific rules.
-In pseudo code I would like to do sthg like
-`nix-build -A neovim  --arg 'localSystem' 'localSystem.platform // {  kernelArch = "arm"; }' '<nixpkgs>' -vvv `, i.e. not having to define localSystem from scratch.
+Reposting from: https://github.com/NixOS/nixpkgs/commit/186c120bed6b5d4a9b1549159aa567005402000c#commitcomment-26939448
 
-NB: I would like to add your answer to the doc PR I prepare https://github.com/NixOS/nixpkgs/pull/29944
+@copumpkin This --chroot option is a bit strange. It enabled me to rebuild my corrupted boot partition by basically setting up my OS while booted in via USB NixOS distro. However before I could I actually run nixos-rebuild, I needed to create /run/user/0. Perhaps this --chroot option should also do this as well. Otherwise it cannot create the temporary files/directories for running nixos-rebuild.
+
+I also had to be careful with NIXOS_CONFIG setting (because the configuration.nix) may not be at the default position. And afterwards NIX_PATH when invoking the nixos-rebuild.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34033
