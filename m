@@ -1,36 +1,31 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libarchive: fix build on NetBSD
-Date: Mon, 14 Dec 2026 14:47:10 +0000
-Message-ID: <602347.patch.f2fa2a25f4ed@nixpkgs.nixlore.dev>
-In-Reply-To: <602347@nixpkgs.nixlore.dev>
-References: <602347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [17.09] Minio critical security update
+Date: Fri, 19 Jan 2018 17:43:09 +0000
+Message-ID: <34056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602347/commits/f2fa2a25f4ed72c6ae964476cb29c2b4d381ec17
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34056
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libarchive/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+See #34025
 
-diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index d15d1f944852..7e2ef8f4f2ab 100644
---- a/pkgs/by-name/li/libarchive/package.nix
-+++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -58,6 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/libarchive/libarchive/commit/032c0ddead2f7acb5be56a0577159e03b3d4dc69.patch";
-       hash = "sha256-KM4/R15uwNT7A0qhwrxfpMzYulxLFkuicVnvN7EnFbs=";
-     })
-+
-+    # Fixes build on NetBSD. Unclear why it is on master, but not released.
-+    # https://github.com/libarchive/libarchive/pull/3173
-+    (fetchpatch {
-+      url = "https://github.com/libarchive/libarchive/commit/ca1e27dd6a194b0d9524cc6842cc120cf1ebd26d.patch";
-+      hash = "sha256-pYbe8Cbb4PZjDETZblsKIf0vyf/F1I5YC0PTQsZMug4=";
-+    })
-   ];
- 
-   outputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34056
+base-commit: fd0abdcebc121c8685e3f1e514f022c59a81b2b5
