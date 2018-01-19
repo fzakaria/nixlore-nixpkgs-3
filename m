@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apparmor: updating utilities to fresh python
-Date: Fri, 19 Jan 2018 17:45:01 +0000
-Message-ID: <34049.rc162687311@nixpkgs.nixlore.dev>
-In-Reply-To: <34049.patch.387f40824fcf@nixpkgs.nixlore.dev>
-References: <34049@nixpkgs.nixlore.dev> <34049.patch.387f40824fcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: use perl-cross to enable cross-compilation (native build unchanged)
+Date: Fri, 19 Jan 2018 17:45:04 +0000
+Message-ID: <33578.c359039090@nixpkgs.nixlore.dev>
+In-Reply-To: <33578@nixpkgs.nixlore.dev>
+References: <33578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34049#discussion_r162687311
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33578#issuecomment-359039090
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-> @@ -2,13 +2,16 @@
-> [...]
->  , perl
->  , swig
-> +, ncurses
->  , pam
->  }:
->  
->  let
-> +  python = python3Packages.python;
-
-and drop this
+Cool! well merge in a second.
