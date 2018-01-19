@@ -1,35 +1,38 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Qt 5: Fix debug flags
-Date: Fri, 19 Jan 2018 15:05:18 +0000
-Message-ID: <34047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5.mkDerivation: honor argument NIX_CFLAGS_COMPILE
+Date: Fri, 19 Jan 2018 15:05:19 +0000
+Message-ID: <34047.patch.c1720b412b95@nixpkgs.nixlore.dev>
+In-Reply-To: <34047@nixpkgs.nixlore.dev>
+References: <34047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34047/commits/c1720b412b955fa7739f880738a3284a2d5b4460
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
+If ‘mkDerivation’ is passed ‘NIX_CFLAGS_COMPILE’, we should include those flags
+along with the common flags.
 
-Setting debug flags for Qt 5-based builds incorrectly overrides `NIX_CFLAGS_COMPILE`.
-
-Incidentally I decided that `debug` should be `true` or `false`, but never `null`. (What would that even mean?)
-
-### Testing
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See also: #34039 #34038 #33935 #33933 #33930 #33927
 ---
+ pkgs/development/libraries/qt-5/mkDerivation.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34047
-base-commit: a97eaae95088936df4e9029b368a1ce63f07234b
+diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
+index 97bd09c327b2..616c96a21fb6 100644
+--- a/pkgs/development/libraries/qt-5/mkDerivation.nix
++++ b/pkgs/development/libraries/qt-5/mkDerivation.nix
+@@ -14,7 +14,10 @@ let
+       ++ optional (debug != null)
+           (if debug then "CONFIG+=debug" else "CONFIG+=release");
+ 
+-    NIX_CFLAGS_COMPILE = optional (debug != null) "-DQT_NO_DEBUG";
++    NIX_CFLAGS_COMPILE =
++      let arg = args.NIX_CFLAGS_COMPILE or []; in
++      optional (debug == true) "-DQT_NO_DEBUG"
++      ++ (if builtins.isList arg then arg else [arg]);
+ 
+     cmakeFlags =
+       (args.cmakeFlags or [])
