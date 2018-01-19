@@ -1,32 +1,27 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: su does not retain `XDG_RUNTIME_DIR`
-Date: Fri, 19 Jan 2018 12:03:22 +0000
-Message-ID: <34042@nixpkgs.nixlore.dev>
+Subject: Re: kernel-less profile/module in nixpkgs/nixos?
+Date: Fri, 19 Jan 2018 12:04:05 +0000
+Message-ID: <33940.c358947421@nixpkgs.nixlore.dev>
+In-Reply-To: <33940@nixpkgs.nixlore.dev>
+References: <33940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34042
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33940#issuecomment-358947421
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I expect to be able to run `systemsettings5` without it displaying that `XDG_RUNTIME_DIR` is not set.
+> If there is an idea how this could be done properly, I'd be happy to take a shot at it.
 
-```
-Login as a plain user and then do
-$ sudo su - 
-# systemsettings5 
-QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
-```
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+Simple: completely separate bootloader profile generation from init profile generation as GuixSD and SLNOS do.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34042
+TBH, I find the current way NixOS does bootloaders (and, as consequence: the lack of proper PXE booting I implemented over changes rejected in NixOS somewhere around #2920, proper live ISOs discussed on "nix-devel" on 2014-02-19, and this issue) strange, to say the least.
+
+"Did you know, that every NixOS profile carries a script that is ought to be able to parse all future versions of all other NixOS profiles to generate GRUB menus for them?"
+"Eh? I'm pretty sure that is impossible."
+"Moreover, did you know that those scripts run on configuration switches, not on profile updates. I.e. that your GRUB menu is almost always stale?"
+"Why haven't anybody fixed that already?"
+"Because @edolstra said it was okay the way it is." (See conversation between me and @edolstra on "nix-devel" dated 2014-02-19..2014-02-25.)
+
+Such is life.
