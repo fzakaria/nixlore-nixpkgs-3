@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadpixi-sam: fix on Darwin, bump
-Date: Fri, 19 Jan 2018 05:28:20 +0000
-Message-ID: <34035.r90015054@nixpkgs.nixlore.dev>
-In-Reply-To: <34035@nixpkgs.nixlore.dev>
-References: <34035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geis: fix python programs
+Date: Fri, 19 Jan 2018 05:32:06 +0000
+Message-ID: <34036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34035#pullrequestreview-90015054
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34036
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+###### Motivation for this change
 
-```
-make[1]: Entering directory '/private/tmp/nix-build-deadpixi-sam-unstable-2016-10-08.drv-0/source/rsam'
-cp rsam /nix/store/8b1nzmp057zk5wd438akhyrihrsc7apc-deadpixi-sam-unstable-2016-10-08/bin
-make[1]: Leaving directory '/private/tmp/nix-build-deadpixi-sam-unstable-2016-10-08.drv-0/source/rsam'
-post-installation fixup
-gzipping man pages under /nix/store/8b1nzmp057zk5wd438akhyrihrsc7apc-deadpixi-sam-unstable-2016-10-08/share/man/
-strip is /nix/store/i1zz228nl3bljcbb83fq0rq7lr7nvv4y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8b1nzmp057zk5wd438akhyrihrsc7apc-deadpixi-sam-unstable-2016-10-08/bin
-patching script interpreter paths in /nix/store/8b1nzmp057zk5wd438akhyrihrsc7apc-deadpixi-sam-unstable-2016-10-08
-/nix/store/8b1nzmp057zk5wd438akhyrihrsc7apc-deadpixi-sam-unstable-2016-10-08/bin/B: interpreter directive changed from "/bin/sh" to "/nix/store/4cvvpbqdkrb0hr4p47q3s9l2a6k04y1g-bash-4.4-p12/bin/sh"
-/nix/store/8b1nzmp057zk5wd438akhyrihrsc7apc-deadpixi-sam-unstable-2016-10-08
-```
+Non working python programs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Also ran the only dependent program `/szhw3miyaqfxsw2lwkrsz4qdp03hd7vz-touchegg-1.1.1/bin/touchegg` successfully.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34036
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
