@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos: doc: implement related packages in the manual (again)
-Date: Fri, 19 Jan 2018 14:04:29 +0000
-Message-ID: <33898.rc162629220@nixpkgs.nixlore.dev>
-In-Reply-To: <33898.patch.ee3220440da5@nixpkgs.nixlore.dev>
-References: <33898@nixpkgs.nixlore.dev> <33898.patch.ee3220440da5@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2018 14:05:09 +0000
+Message-ID: <33898.rc162629376@nixpkgs.nixlore.dev>
+In-Reply-To: <33898.rc162629220@nixpkgs.nixlore.dev>
+References: <33898@nixpkgs.nixlore.dev> <33898.rc162629220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33898#discussion_r162629220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33898#discussion_r162629376
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  */
 > +  splitByAndCompare = p: yes: no: a: b:
 
-Please provide a usage example for these functions.
+Also, is this really trivial?
