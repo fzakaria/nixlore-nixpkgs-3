@@ -1,21 +1,19 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: su does not retain `XDG_RUNTIME_DIR`
-Date: Fri, 19 Jan 2018 18:02:44 +0000
-Message-ID: <34042.c359043682@nixpkgs.nixlore.dev>
-In-Reply-To: <34042@nixpkgs.nixlore.dev>
-References: <34042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
+Date: Fri, 19 Jan 2018 18:04:19 +0000
+Message-ID: <33980.c359044057@nixpkgs.nixlore.dev>
+In-Reply-To: <33980@nixpkgs.nixlore.dev>
+References: <33980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34042#issuecomment-359043682
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#issuecomment-359044057
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A long time ago running something as root would do the same thing as running as a user (before XDG_ existed); I would expect them to not break that behavior or to simply refuse to run, because it is not a supported configuration to run in. 
+Not sure if this helps here, but there is a [source tarball](https://github.com/alexcrichton/cargo-vendor/releases/download/0.1.13/cargo-vendor-src-0.1.13.tar.gz)  for cargo vendor on the [release](https://github.com/alexcrichton/cargo-vendor/releases) page that has all the dependencies vendored in.
 
-Now, when you run systemsettings5 as root, you don't see any icons being displayed for example, creating a degraded experience. 
+It's called: `cargo-vendor-src-${version}.tar.gz`. The idea was to allow build cargo-vendor without requiering `cargo-vendor` to fetch the dependencies first.
 
-I don't know what systemsettings5 is supposed to do, but I would like it to either say "you are not supposed to run this as root", or run in some way in which it can run as root without any rendering defects. The current situation is that it just does something and it doesn't work.
-
-I wasn't expecting to spend so much time on this, however, since it is only a minor issue. Perhaps a KDE developer could figure out what it is supposed to be doing?
+The tarball is generated on every release automatically by CI. See https://github.com/alexcrichton/cargo-vendor/pull/51 for more details.
