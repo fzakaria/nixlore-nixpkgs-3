@@ -1,32 +1,51 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Leon Schuermann" <leon.git@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos-installer: retry setting password on mismatch
-Date: Fri, 19 Jan 2018 17:48:26 +0000
-Message-ID: <34058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos-installer: retry setting password on mismatch
+Date: Fri, 19 Jan 2018 17:48:27 +0000
+Message-ID: <34058.patch.9594d49de692@nixpkgs.nixlore.dev>
+In-Reply-To: <34058@nixpkgs.nixlore.dev>
+References: <34058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34058/commits/9594d49de692da32ac3be4c5be43b6ca9fe4abf7
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `nixos-install` script should retry setting the password if it failed. This way, one can make a mistake when typing and retry instead of running the installer again or setting the password manually.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-install.sh | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34058
-base-commit: f1f50c10e5e0e66be6c2ee54f953fa436e463284
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index f994d5b4bde1..7229d7b063ee 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -7,6 +7,9 @@
+ #   * nix-env -p /nix/var/nix/profiles/system -i <nix-expr for the configuration>
+ #   * install the boot loader
+ 
++# Maximum attempts for setting the root password
++MAX_PASSWD_ATTEMPTS=3
++
+ # Ensure a consistent umask.
+ umask 0022
+ 
+@@ -199,7 +202,17 @@ chroot $mountPoint /nix/var/nix/profiles/system/activate
+ # Ask the user to set a root password.
+ if [ -z "$noRootPasswd" ] && chroot $mountPoint [ -x /run/wrappers/bin/passwd ] && [ -t 0 ]; then
+     echo "setting root password..."
+-    chroot $mountPoint /run/wrappers/bin/passwd
++
++    # Ask the password until it succeeds or MAX_PASSWD_ATTEMPTS is reached
++    for ATTEMPT in $(seq 1 $MAX_PASSWD_ATTEMPTS); do
++      chroot $mountPoint /run/wrappers/bin/passwd && break
++      if [ "$ATTEMPT" -lt "$MAX_PASSWD_ATTEMPTS" ]; then
++        echo "Wrong password - Attempt $(expr $ATTEMPT + 1) of $MAX_PASSWD_ATTEMPTS."
++      else
++        echo "Too many failed attempts, root won't have a password."
++        echo "Note: You can set one manually by running \"chroot $mountPoint passwd\"."
++      fi
++    done
+ fi
+ 
+ 
