@@ -1,27 +1,24 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GHC 8.4: compiler and package fixes
-Date: Fri, 19 Jan 2018 10:28:56 +0000
-Message-ID: <34023.rc162586684@nixpkgs.nixlore.dev>
-In-Reply-To: <34023.patch.8d027c1113ef@nixpkgs.nixlore.dev>
-References: <34023@nixpkgs.nixlore.dev> <34023.patch.8d027c1113ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-telegram-bot: init at 9.0.0
+Date: Fri, 19 Jan 2018 10:30:14 +0000
+Message-ID: <34015.rc162587018@nixpkgs.nixlore.dev>
+In-Reply-To: <34015.patch.7a82c83c63e7@nixpkgs.nixlore.dev>
+References: <34015@nixpkgs.nixlore.dev> <34015.patch.7a82c83c63e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34023#discussion_r162586684
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34015#discussion_r162587018
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-> @@ -0,0 +1,761 @@
-> [...]
-> +  jailbreak-cabal = pkgs.haskell.packages.ghc802.jailbreak-cabal;
+> diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, fetchPypi, buildPythonPackage, isPy3k, certifi, future }:
 > +
-> +  # haddock: No input file(s).
-> +  nats = dontHaddock super.nats;
-> +  bytestring-builder = dontHaddock super.bytestring-builder;
-> +
-> +  # We have time 1.5
-> +  aeson = disableCabalFlag super.aeson "old-locale";
+> +buildPythonPackage rec {
+> +  pname = "python-telegram-bot";
+> +  version = "9.0.0";
+> +  name = "${pname}-${version}";
 
-This override is actually necessary???
+No need for `name`. Will be derived from `pname` and `version`.
