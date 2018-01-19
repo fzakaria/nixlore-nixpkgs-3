@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] i2pd: 2.15.0 -> 2.17.0
-Date: Fri, 19 Jan 2018 22:24:12 +0000
-Message-ID: <34063.rc162747040@nixpkgs.nixlore.dev>
-In-Reply-To: <34063.patch.b45a117bd372@nixpkgs.nixlore.dev>
-References: <34063@nixpkgs.nixlore.dev> <34063.patch.b45a117bd372@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2018 23:44:24 +0000
+Message-ID: <34063.rc162758714@nixpkgs.nixlore.dev>
+In-Reply-To: <34063.rc162747040@nixpkgs.nixlore.dev>
+References: <34063@nixpkgs.nixlore.dev> <34063.rc162747040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34063#discussion_r162747040
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34063#discussion_r162758714
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ boost zlib openssl ];
 > +  buildInputs = [ boost165 zlib openssl ];
 
-Thank you! Please override versions in `all-packages.nix`, like this:
-https://github.com/NixOS/nixpkgs/blob/836951fc14e56c62cf5706d20ede240223db8f83/pkgs/top-level/all-packages.nix#L790-L792
+Oops. Should I override derivations which have a version in the name like this(`boost*`, `python*`, `python*Packages`, ...) for every package I change? Is it a common approach? Asking because I have other PR where it is probably could be a good thing :)
