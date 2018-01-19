@@ -1,31 +1,26 @@
-From: "Thomas Pham" <thomas.pham@ithings.ch>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update license to unfree
-Date: Fri, 19 Jan 2018 17:20:17 +0000
-Message-ID: <34053.patch.53682b90943e@nixpkgs.nixlore.dev>
-In-Reply-To: <34053@nixpkgs.nixlore.dev>
-References: <34053@nixpkgs.nixlore.dev>
+Subject: Vulnerability Roundup 33 (master)
+Date: Fri, 19 Jan 2018 17:29:35 +0000
+Message-ID: <34054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34053/commits/53682b90943e2b5387fcc92c1b7545ea52dbd527
-X-GitHub-Login: thpham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34054
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/serviio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Scanned nixos/release-combined.nix @ 3d2948e. Filtered out previously reported CVEs. 
 
-diff --git a/pkgs/servers/serviio/default.nix b/pkgs/servers/serviio/default.nix
-index 0c956a6c7573..876cc01592e9 100644
---- a/pkgs/servers/serviio/default.nix
-+++ b/pkgs/servers/serviio/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-       Serviio is a free media server. It allows you to stream your media files (music, video or images)
-       to any DLNA-certified renderer device (e.g. a TV set, Bluray player, games console) on your home network.
-     '';
--    license = licenses.free;
-+    license = licenses.unfree;
-     maintainers = [ maintainers.thpham ];
-     platforms = platforms.linux;
-   };
+See #34055 for open CVEs in release-17.09.
+
+### exiv2-0.26 ([search](https://search.nix.gsc.io/?q=exiv2&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=exiv2+in%3Apath&type=Code))
+ - [ ] [CVE-2017-18005](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-18005)
+ - [ ] [CVE-2018-4868](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-4868)
+
+Cc:  @NixOS/security-notifications, @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7
+
+Contact @ckauhaus for any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34054
