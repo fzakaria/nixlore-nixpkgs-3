@@ -1,28 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove mornfall from packages
-Date: Fri, 19 Jan 2018 05:55:51 +0000
-Message-ID: <33967.c358874201@nixpkgs.nixlore.dev>
-In-Reply-To: <33967@nixpkgs.nixlore.dev>
-References: <33967@nixpkgs.nixlore.dev>
+Subject: Re: akonadi fails to build on latest unstable
+Date: Fri, 19 Jan 2018 06:57:30 +0000
+Message-ID: <34032.c358882759@nixpkgs.nixlore.dev>
+In-Reply-To: <34032@nixpkgs.nixlore.dev>
+References: <34032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33967#issuecomment-358874201
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34032#issuecomment-358882759
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi,
->
-> Yegor Timoshenko <yegortimoshenko@...> writes:
-> > Here is a pull request that removes you from meta.maintainers on all
-> > packages: https://github.com/NixOS/nixpkgs/pull/33967
-> >
-> > Do you approve it? Sorry to see you go.
->
-> works for me.
->
-> Petr
->
-> --
-> id' Ash = Ash; id' Dust = Dust; id' _ = undefined
+Ahh! I think I know the problem and will look into it.
