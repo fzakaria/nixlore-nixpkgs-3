@@ -1,23 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt510-qtbase: fix darwin build
-Date: Fri, 19 Jan 2018 21:53:25 +0000
-Message-ID: <33989.rc162741367@nixpkgs.nixlore.dev>
-In-Reply-To: <33989.rc162226688@nixpkgs.nixlore.dev>
-References: <33989@nixpkgs.nixlore.dev> <33989.rc162226688@nixpkgs.nixlore.dev>
+Subject: Re: No audio with tor-browser-bundle-bin-7.0.11
+Date: Fri, 19 Jan 2018 22:09:06 +0000
+Message-ID: <34012.c359103184@nixpkgs.nixlore.dev>
+In-Reply-To: <34012@nixpkgs.nixlore.dev>
+References: <34012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33989#discussion_r162741367
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34012#issuecomment-359103184
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.10/default.nix b/pkgs/development/libraries/qt-5/5.10/default.nix
-> @@ -37,7 +37,7 @@ let
->    srcs = import ./srcs.nix { inherit fetchurl; inherit mirror; };
->  
->    patches = {
-> -    qtbase = [ ./qtbase.patch ];
-> +    qtbase = [ ./qtbase.patch ] ++ optional stdenv.isDarwin ./qtbase-darwin.patch;
-
-I would propose to try :)
+It's good to know that it works for somebody other than me :) Thanks for testing. I'll probably backport eventually.
