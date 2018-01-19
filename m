@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: It's impossible to override expressions that have "meta.broken = true" set.
-Date: Fri, 19 Jan 2018 12:18:17 +0000
-Message-ID: <7541.c358950840@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2018 14:05:33 +0000
+Message-ID: <7541.c358974841@nixpkgs.nixlore.dev>
 In-Reply-To: <7541@nixpkgs.nixlore.dev>
 References: <7541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7541#issuecomment-358950840
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7541#issuecomment-358974841
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, unfortunately, this change had the undesired side-effect of re-enabling the builds of all kinds of broken packages on Hydra, so now I get hundreds of evaluation errors where there used to be none, i.e.: https://hydra.nixos.org/jobset/nixpkgs/haskell-updates#tabs-errors.
-
-How am I supposed to remedy that issue?
+I'm a little confused by the fact/statement that there used to be none, but I think we can get rid of all, as there's now a lot of flexibility in handling the errors.
