@@ -1,32 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Fri, 19 Jan 2018 10:10:12 +0000
-Message-ID: <33980.rc162582255@nixpkgs.nixlore.dev>
-In-Reply-To: <33980.patch.62dcb3d5d0d2@nixpkgs.nixlore.dev>
-References: <33980@nixpkgs.nixlore.dev> <33980.patch.62dcb3d5d0d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calligra: Fixes build
+Date: Fri, 19 Jan 2018 10:10:25 +0000
+Message-ID: <34039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#discussion_r162582255
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34039
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
-> @@ -297,9 +297,15 @@ in
-> [...]
-> +      "buildDependencies" "dependencies" "features"
-> +      "crateName" "version" "build" "authors" "colors"
-> +    ];
-> +    extraDerivationAttrs = lib.filterAttrs (n: v: ! lib.elem n processedAttrs) crate;
->      buildInputs_ = buildInputs;
->  in
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (rec {
+###### Motivation for this change
+@adisbladis
 
-the following can be also simplified then:
+###### Things done
 
-```diff
-- buildInputs = [ rust ncurses ] ++ (crate.buildInputs or []) ++ buildInputs_;
-+ buildInputs = [ rust ncurses ] ++ buildInputs_;
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34039
+base-commit: d92eb4c920ec49062e7973629c483b5c603b05ad
