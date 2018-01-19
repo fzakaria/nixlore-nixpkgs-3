@@ -1,19 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "thpham" <thpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Fri, 19 Jan 2018 18:04:19 +0000
-Message-ID: <33980.c359044057@nixpkgs.nixlore.dev>
-In-Reply-To: <33980@nixpkgs.nixlore.dev>
-References: <33980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serviio: init at 1.9
+Date: Fri, 19 Jan 2018 18:09:52 +0000
+Message-ID: <34053.rc162692930@nixpkgs.nixlore.dev>
+In-Reply-To: <34053.rc162688062@nixpkgs.nixlore.dev>
+References: <34053@nixpkgs.nixlore.dev> <34053.rc162688062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#issuecomment-359044057
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34053#discussion_r162692930
+X-GitHub-Login: thpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this helps here, but there is a [source tarball](https://github.com/alexcrichton/cargo-vendor/releases/download/0.1.13/cargo-vendor-src-0.1.13.tar.gz)  for cargo vendor on the [release](https://github.com/alexcrichton/cargo-vendor/releases) page that has all the dependencies vendored in.
+> diff --git a/pkgs/servers/serviio/default.nix b/pkgs/servers/serviio/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  meta = with stdenv.lib; {
+> +    homepage = http://serviio.org;
+> +    description = "UPnP Media Streaming Server";
+> +    longDescription = ''
+> +      Serviio is a free media server. It allows you to stream your media files (music, video or images)
+> +      to any DLNA-certified renderer device (e.g. a TV set, Bluray player, games console) on your home network.
+> +    '';
+> +    license = licenses.free;
 
-It's called: `cargo-vendor-src-${version}.tar.gz`. The idea was to allow build cargo-vendor without requiering `cargo-vendor` to fetch the dependencies first.
-
-The tarball is generated on every release automatically by CI. See https://github.com/alexcrichton/cargo-vendor/pull/51 for more details.
+You're right, I hesitated. It's kind of "Freemium". Fully functional during 14 days with the Pro version, then free with limited features.
