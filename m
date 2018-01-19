@@ -1,67 +1,143 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "Dmitry Moskowski" <me@corpix.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] apparmor: updating utilities to fresh python
-Date: Fri, 19 Jan 2018 15:48:30 +0000
-Message-ID: <34049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] apparmor: updating utilities to fresh python
+Date: Fri, 19 Jan 2018 15:48:31 +0000
+Message-ID: <34049.patch.7f058db672cd@nixpkgs.nixlore.dev>
+In-Reply-To: <34049@nixpkgs.nixlore.dev>
+References: <34049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34049/commits/7f058db672cd90e46f7df1dded40bc9a5ff93698
 X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Apparmor utils are broken(I use 9ab77680b6a at the moment). For example, this is `aa-audit --help` output:
-``` console
-Traceback (most recent call last):
-  File "/nix/store/jwc12pm1shfkp4bnp8yrf0w74xnryfn5-apparmor-utils-2.10/bin/.aa-audit-wrapped", line 17, in <module>
-    import apparmor.tools
-  File "/nix/store/jwc12pm1shfkp4bnp8yrf0w74xnryfn5-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/tools.py", line 17, in <module>
-    import apparmor.aa as apparmor
-  File "/nix/store/jwc12pm1shfkp4bnp8yrf0w74xnryfn5-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/aa.py", line 4345, in <module>
-    if cfg['settings'].get('default_owner_prompt', False):
-  File "/nix/store/jwc12pm1shfkp4bnp8yrf0w74xnryfn5-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/config.py", line 27, in __getitem__
-    section_val = self.items(section)
-  File "/nix/store/6yb5rvr6rvgvx8ylpchwz808djfw07rb-python-2.7.14/lib/python2.7/ConfigParser.py", line 642, in items
-    raise NoSectionError(section)
-ConfigParser.NoSectionError: No section: 'settings'
-Error in atexit._run_exitfuncs:
-Traceback (most recent call last):
-  File "/nix/store/6yb5rvr6rvgvx8ylpchwz808djfw07rb-python-2.7.14/lib/python2.7/atexit.py", line 24, in _run_exitfuncs
-    func(*targs, **kargs)
-  File "/nix/store/jwc12pm1shfkp4bnp8yrf0w74xnryfn5-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/aa.py", line 128, in on_exit
-    debug_logger.debug('Exiting..')
-AttributeError: 'NoneType' object has no attribute 'debug'
-Error in sys.exitfunc:
-Traceback (most recent call last):
-  File "/nix/store/6yb5rvr6rvgvx8ylpchwz808djfw07rb-python-2.7.14/lib/python2.7/atexit.py", line 24, in _run_exitfuncs
-    func(*targs, **kargs)
-  File "/nix/store/jwc12pm1shfkp4bnp8yrf0w74xnryfn5-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/aa.py", line 128, in on_exit
-    debug_logger.debug('Exiting..')
-AttributeError: 'NoneType' object has no attribute 'debug'
-```
-I was trying to fix them, and decided to update apparmor. Found this PR #33222, but it does not fix the tools, just made an update. Apparmor utils have moved to python 3, so I have updated the python version(python 2 is deprecated in apparmor since 2.11) and added separate derivation for `aa-exec`(it was moved to `binutils` directory inside apparmor source tree).
-
-Mostly all tools are running successfully now, except two:
-- `aa-notify` probably perl(?) complains about `ERROR: bad programe name '.aa-notify-wrapped'`, I tried to give `.aa-notify-wrapped` different name, after that it failed with `Cannot read '/var/log/kern.log'`. Probably we should have a patch so this tool could work with journald?
-- `aa-remove-unknown` fails with `line 25: /lib/apparmor/rc.apparmor.functions: No such file or directory`. I have no idea what could be done to fix this.
-
-Based my changes on staging because #33222 is based on staging, feel free to contact me for a rebase :)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/apparmor/default.nix | 46 +++++++++++++++++----
+ pkgs/top-level/all-packages.nix             |  5 ++-
+ 2 files changed, 42 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34049
-base-commit: a18053bdfe6e7d918bf38aa167ae83ae9ea61280
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index b026e91cc0bf..4e8c9858ce3a 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -2,13 +2,16 @@
+ , pkgconfig, which
+ , flex, bison
+ , linuxHeaders ? stdenv.cc.libc.linuxHeaders
+-, pythonPackages
++, python3Packages
++, gawk
+ , perl
+ , swig
++, ncurses
+ , pam
+ }:
+ 
+ let
++  python = python3Packages.python;
+ 
+   apparmor-series = "2.12";
+   apparmor-patchver = "0";
+@@ -46,12 +49,13 @@ let
+       flex
+       pkgconfig
+       swig
++      ncurses
+       which
+     ];
+ 
+     buildInputs = [
+       perl
+-      pythonPackages.python
++      python
+     ];
+ 
+     # required to build apparmor-parser
+@@ -61,7 +65,6 @@ let
+       substituteInPlace ./libraries/libapparmor/src/Makefile.am --replace "/usr/include/netinet/in.h" "${stdenv.cc.libc.dev}/include/netinet/in.h"
+       substituteInPlace ./libraries/libapparmor/src/Makefile.in --replace "/usr/include/netinet/in.h" "${stdenv.cc.libc.dev}/include/netinet/in.h"
+     '';
+-
+     postPatch = "cd ./libraries/libapparmor";
+     configureFlags = "--with-python --with-perl";
+ 
+@@ -83,7 +86,7 @@ let
+ 
+     buildInputs = [
+       perl
+-      pythonPackages.python
++      python
+       libapparmor
+       libapparmor.python
+     ];
+@@ -95,7 +98,7 @@ let
+ 
+     postInstall = ''
+       for prog in aa-audit aa-autodep aa-cleanprof aa-complain aa-disable aa-enforce aa-genprof aa-logprof aa-mergeprof aa-status aa-unconfined ; do
+-        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${pythonPackages.python.libPrefix}/site-packages:$PYTHONPATH"
++        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
+       done
+ 
+       for prog in aa-notify ; do
+@@ -106,6 +109,29 @@ let
+     meta = apparmor-meta "user-land utilities";
+   };
+ 
++  apparmor-bin-utils = stdenv.mkDerivation {
++    name = "apparmor-bin-utils-${apparmor-version}";
++    src = apparmor-sources;
++
++    nativeBuildInputs = [
++      pkgconfig
++      libapparmor
++      gawk
++      which
++    ];
++
++    buildInputs = [
++      libapparmor
++    ];
++
++    prePatch = prePatchCommon;
++    postPatch = "cd ./binutils";
++    makeFlags = ''LANGS= USE_SYSTEM=1'';
++    installFlags = ''DESTDIR=$(out) BINDIR=$(out)/bin'';
++
++    meta = apparmor-meta "binary user-land utilities";
++  };
++
+   apparmor-parser = stdenv.mkDerivation {
+     name = "apparmor-parser-${apparmor-version}";
+     src = apparmor-sources;
+@@ -172,6 +198,12 @@ let
+ in
+ 
+ {
+-  inherit libapparmor apparmor-utils apparmor-parser apparmor-pam
+-  apparmor-profiles apparmor-kernel-patches;
++  inherit
++    libapparmor
++    apparmor-utils
++    apparmor-bin-utils
++    apparmor-parser
++    apparmor-pam
++    apparmor-profiles
++    apparmor-kernel-patches;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a36547af80dd..f6ca94fa9526 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12499,8 +12499,9 @@ with pkgs;
+ 
+   microcodeIntel = callPackage ../os-specific/linux/microcode/intel.nix { };
+ 
+-  inherit (callPackages ../os-specific/linux/apparmor { pythonPackages = python27Packages; swig = swig2; })
+-    libapparmor apparmor-pam apparmor-parser apparmor-profiles apparmor-utils;
++  inherit (callPackages ../os-specific/linux/apparmor { })
++    libapparmor apparmor-utils apparmor-bin-utils apparmor-parser apparmor-pam
++    apparmor-profiles apparmor-kernel-patches;
+ 
+   atop = callPackage ../os-specific/linux/atop { };
+ 
