@@ -1,31 +1,31 @@
-From: "jammerful" <jammerful@gmail.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mono{48,50,54}: Fix libgdiplus path in dll config map
-Date: Fri, 19 Jan 2018 16:17:53 +0000
-Message-ID: <34050.patch.7ae8d2b5672a@nixpkgs.nixlore.dev>
-In-Reply-To: <34050@nixpkgs.nixlore.dev>
-References: <34050@nixpkgs.nixlore.dev>
+Subject: plasma5: Empty panel displayed
+Date: Fri, 19 Jan 2018 16:19:37 +0000
+Message-ID: <34051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34050/commits/7ae8d2b5672a4378f252055fbc027e65115dbf13
-X-GitHub-Login: jammerful
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34051
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mono/generic-cmake.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/mono/generic-cmake.nix b/pkgs/development/compilers/mono/generic-cmake.nix
-index de19e4b633e7..7621bd56d47b 100644
---- a/pkgs/development/compilers/mono/generic-cmake.nix
-+++ b/pkgs/development/compilers/mono/generic-cmake.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-   postBuild = ''
-     find . -name 'config' -type f | xargs \
-     sed -i -e "s@libX11.so.6@${libX11.out}/lib/libX11.so.6@g" \
--           -e "s@/.*libgdiplus.so@${libgdiplus}/lib/libgdiplus.so@g" \
-+           -e 's#[^"]*libgdiplus[^"]*"#${libgdiplus}/lib/libgdiplus.so"#' \
-   '';
+## Issue description
+Pressing the rightmost button (with the three horizontal lines) in the screenshot below creates the empty grey panel instead of a panel with some buttons that allow you to do various actions. 
  
-   # Without this, any Mono application attempting to open an SSL connection will throw with
+![image](https://user-images.githubusercontent.com/34454443/35160073-675173a6-fd3c-11e7-8da3-fe767e6a0ba8.png)
+
+### Steps to reproduce
+Unknown, I just used Plasma5 for a few hours, then wanted to use this feature and found it didn't work.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34051
