@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkShell: add builder
-Date: Fri, 19 Jan 2018 10:14:45 +0000
-Message-ID: <30975.c358923553@nixpkgs.nixlore.dev>
-In-Reply-To: <30975@nixpkgs.nixlore.dev>
-References: <30975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.netaddr: fix patch hash
+Date: Fri, 19 Jan 2018 15:05:04 +0000
+Message-ID: <30992.c358990951@nixpkgs.nixlore.dev>
+In-Reply-To: <30992@nixpkgs.nixlore.dev>
+References: <30992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30975#issuecomment-358923553
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30992#issuecomment-358990951
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a new feature so it will land in 18.04
+@orivej @wizeman this actually seems to have produced a broken hash. See #34046 for my confusion on the issue. I'll probably revert it, since any attempt to `--check` that `fetchpatch` call now fails.
