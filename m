@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jammerful" <jammerful@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf-tools: 20160418 -> 20171219
-Date: Fri, 19 Jan 2018 19:55:21 +0000
-Message-ID: <34016.merged.1516391721@nixpkgs.nixlore.dev>
-In-Reply-To: <34016@nixpkgs.nixlore.dev>
-References: <34016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono{48,50,54}: Fix libgdiplus path in dll config map
+Date: Fri, 19 Jan 2018 19:55:23 +0000
+Message-ID: <34050.c359072400@nixpkgs.nixlore.dev>
+In-Reply-To: <34050@nixpkgs.nixlore.dev>
+References: <34050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34016
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34050#issuecomment-359072400
+X-GitHub-Login: jammerful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b694071838275b8aa4656be0931fe46fd5f8f897.
+Sounds good, just retesting. Agreed the regex is much cleaner.
