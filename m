@@ -1,20 +1,23 @@
-From: "RocketPuppy" <RocketPuppy@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keybase GUI shouldn't check hardcoded /keybase mountpoint
-Date: Sat, 20 Jan 2018 18:00:55 +0000
-Message-ID: <31261.c359190071@nixpkgs.nixlore.dev>
-In-Reply-To: <31261@nixpkgs.nixlore.dev>
-References: <31261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudnn*_cudatoolkit*: use public NVIDIA mirror
+Date: Sat, 20 Jan 2018 20:50:16 +0000
+Message-ID: <31551.rc162793230@nixpkgs.nixlore.dev>
+In-Reply-To: <31551.rc162778252@nixpkgs.nixlore.dev>
+References: <31551@nixpkgs.nixlore.dev> <31551.rc162778252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31261#issuecomment-359190071
-X-GitHub-Login: RocketPuppy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31551#discussion_r162793230
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also seeing this issue. Although in my case I've run both the kbfs and keybase services using:
-```
-systemctl --user start keybase
-systemctl --user start kbfs
-```
-After the kbfs service started I had a `keybase/` directory in my home. Setting the suggested env variable then worked fine.
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -49,7 +44,7 @@ stdenv.mkDerivation rec {
+>    meta = with stdenv.lib; {
+>      description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
+>      homepage = "https://developer.nvidia.com/cudnn";
+> -    license = licenses.unfree;
+> +    license = [ licenses.unfree licenses.bsd3 ];
+
+IMHO just keeping the old `unfree` is fine. Then it looks ready to merge.
