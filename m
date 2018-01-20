@@ -1,15 +1,28 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Support the us package
-Date: Sat, 20 Jan 2018 12:16:37 +0000
-Message-ID: <34076.c359167274@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2018 12:16:56 +0000
+Message-ID: <34076.r90302209@nixpkgs.nixlore.dev>
 In-Reply-To: <34076@nixpkgs.nixlore.dev>
 References: <34076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34076#issuecomment-359167274
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34076#pullrequestreview-90302209
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.us
+Success for system: x86_64-linux
+
+```
+reading manifest file 'us.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'us.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/7yxp126iyrdg85vd9ckgi5brksk0r1g9-python2.7-us-1.0.0
+```
