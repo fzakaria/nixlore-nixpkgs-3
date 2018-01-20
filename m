@@ -1,27 +1,35 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i2pd: 2.15.0 -> 2.17.0
-Date: Fri, 19 Jan 2018 23:44:24 +0000
-Message-ID: <34063.rc162758714@nixpkgs.nixlore.dev>
-In-Reply-To: <34063.rc162747040@nixpkgs.nixlore.dev>
-References: <34063@nixpkgs.nixlore.dev> <34063.rc162747040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ckb: Add option to restrict access to the devices to a particu...
+Date: Sat, 20 Jan 2018 00:00:41 +0000
+Message-ID: <34064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34063#discussion_r162758714
-X-GitHub-Login: corpix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34064
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-> @@ -1,19 +1,19 @@
-> [...]
->      repo = pname;
->      rev = version;
-> -    sha256 = "02nyk76q2ag0495ph62i0jij27nxpy6qvryjp25wah8f69k7bgfs";
-> +    sha256 = "1yl5h7mls50vkg7x5510mljmgsm02arqhcanwkrqw4ilwvcp1mgz";
->    };
->  
-> -  buildInputs = [ boost zlib openssl ];
-> +  buildInputs = [ boost165 zlib openssl ];
+…ar group
 
-Oops. Should I override derivations which have a version in the name like this(`boost*`, `python*`, `python*Packages`, ...) for every package I change? Is it a common approach? Asking because I have other PR where it is probably could be a good thing :)
+###### Motivation for this change
+
+By default, the ckb daemon allows acces to its controlling socket to any process (chmod 666), which is kinda crazy. This PR allows to restrict access to a unix group.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34064
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
