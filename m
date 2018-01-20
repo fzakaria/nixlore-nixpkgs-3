@@ -1,18 +1,15 @@
-From: "coveralls" <coveralls@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add cookiecutter
-Date: Thu, 14 Dec 2017 17:59:01 +0000
-Message-ID: <11589.c351788618@nixpkgs.nixlore.dev>
-In-Reply-To: <11589@nixpkgs.nixlore.dev>
-References: <11589@nixpkgs.nixlore.dev>
+Subject: Re: VBoxManage should be suid when hardening is enabled
+Date: Sat, 20 Jan 2018 09:06:56 +0000
+Message-ID: <12005.c359157514@nixpkgs.nixlore.dev>
+In-Reply-To: <12005@nixpkgs.nixlore.dev>
+References: <12005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11589#issuecomment-351788618
-X-GitHub-Login: coveralls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12005#issuecomment-359157514
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-[![Coverage Status](https://coveralls.io/builds/14660715/badge)](https://coveralls.io/builds/14660715)
-
-Changes Unknown when pulling **fb9052c098ffe8d6cab71e441ee8601540e826e7 on kragniz:cookiecutter** into ** on NixOS:master**.
+I had this problem when trying to use nixops and spining up a vm. i get the kernel driver not accessible even if I have hardening disabled. I am able to start Virtualbox and the vm by hand though.
