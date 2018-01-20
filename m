@@ -1,36 +1,36 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] samba: 4.6.11 -> 4.7.4
-Date: Sat, 20 Jan 2018 17:23:16 +0000
-Message-ID: <34085.patch.5ca7b34ed843@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ldb: 1.1.27 -> 1.3.1
+Date: Sat, 20 Jan 2018 17:23:17 +0000
+Message-ID: <34085.patch.bc474e2dd847@nixpkgs.nixlore.dev>
 In-Reply-To: <34085@nixpkgs.nixlore.dev>
 References: <34085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34085/commits/5ca7b34ed843a86a2b0c06a68c7fd6608d68b8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34085/commits/bc474e2dd847776193678ef83143c92da4925d95
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/samba/4.x.nix | 4 ++--
+ pkgs/development/libraries/ldb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 7e1ae7f60326..a0fecc183656 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -19,11 +19,11 @@ with lib;
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index 4f2785675f08..f7da9e9140d7 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -3,11 +3,11 @@
+ }:
  
  stdenv.mkDerivation rec {
-   name = "samba-${version}";
--  version = "4.6.11";
-+  version = "4.7.4";
+-  name = "ldb-1.1.27";
++  name = "ldb-1.3.1";
  
    src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
--    sha256 = "07gd41y4ajdiansfqa8c5wvrincgddfzyfgh1pf7g388zaq7l6q5";
-+    sha256 = "0iw290n0q4l5s92d0f9yz27yp3rdfr6bvsmvg1xvd19g8p2d04pv";
+     url = "mirror://samba/ldb/${name}.tar.gz";
+-    sha256 = "1b1mkl5p8swb67s9aswavhzswlib34hpgsv66zgns009paf2df6d";
++    sha256 = "1b1mkggp8swb67s9aswavhzswlib34hpgsv66zgns009paf2df6d";
    };
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "out" "dev" ];
