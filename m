@@ -1,22 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2_{gfx,mixer,net,ttf}: fix Darwin build
-Date: Sat, 20 Jan 2018 21:20:49 +0000
-Message-ID: <34089.rc162793946@nixpkgs.nixlore.dev>
-In-Reply-To: <34089.patch.bd57ec3870ae@nixpkgs.nixlore.dev>
-References: <34089@nixpkgs.nixlore.dev> <34089.patch.bd57ec3870ae@nixpkgs.nixlore.dev>
+Subject: Update Cava to 0.6.0
+Date: Sat, 20 Jan 2018 21:25:13 +0000
+Message-ID: <34090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34089#discussion_r162793946
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34090
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/SDL2_gfx/default.nix b/pkgs/development/libraries/SDL2_gfx/default.nix
-> @@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
->      sha256 = "16jrijzdp095qf416zvj9gs2fqqn6zkyvlxs5xqybd0ip37cp6yn";
->    };
->  
-> +  nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin darwin.libobjc;
+There have been a few releases since the 0.4.2 release that is currently in nixpkgs.
+I have tried to update the version number to 0.6.0 and the sha256 to `01maaq5pfd4a7zilgarwr1nl7jbqyrvir6w7ikchggsckrlk23wr`
+Unfortunately that results in a compilation failure:
+`gcc: error: /usr/local/lib: No such file or directory`
 
-Are you sure this should be in `nativeBuildInputs`?
+The cava package comes from github: https://github.com/karlstav/cava/releases
+And is defined by the nix package: nixpkgs/pkgs/applications/audio/cava/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34090
