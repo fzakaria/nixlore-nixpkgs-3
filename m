@@ -1,19 +1,17 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stunnel: add module
-Date: Sat, 20 Jan 2018 09:05:11 +0000
-Message-ID: <33151.c359157421@nixpkgs.nixlore.dev>
-In-Reply-To: <33151@nixpkgs.nixlore.dev>
-References: <33151@nixpkgs.nixlore.dev>
+Subject: Re: systemctl --user does not work
+Date: Sat, 20 Jan 2018 10:16:09 +0000
+Message-ID: <33451.c359161025@nixpkgs.nixlore.dev>
+In-Reply-To: <33451@nixpkgs.nixlore.dev>
+References: <33451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33151#issuecomment-359157421
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33451#issuecomment-359161025
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module has now gotten a lot of improvements and bug fixes, also the client-configuration should work completely.
-
-I have to admit that I didn't manage to get the stunnel client-mode to work with certificate validation, although I'm generating the correct configuration. The issue might have to do with SNI and I have to do some more experimenting to get it to work. I guess this is a problem with stunnel itself rather than NixOS, though it would be nice if someone could get it to work.
-
-The systemd-service somehow manages to work correctly even with `Type = "forking";` set (as expected), I must've made some stupid mistake before. However, running it with a PID file still fails.
+I did some further research and I think I found out what this is about.
+When the network manager has an error on stratup, the whole systemd for the user is shutdown and fails.
+The network manager on the other hand, does fail if for example a network device that it should ignore is not available at all. I think this is bonkers.
