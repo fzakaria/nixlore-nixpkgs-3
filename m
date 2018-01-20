@@ -1,15 +1,15 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.oauthenticator & dependencies
-Date: Sat, 20 Jan 2018 16:58:41 +0000
-Message-ID: <34079.c359185525@nixpkgs.nixlore.dev>
-In-Reply-To: <34079@nixpkgs.nixlore.dev>
-References: <34079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librsvg: 2.40.18 -> 2.42.0
+Date: Sat, 20 Jan 2018 17:11:27 +0000
+Message-ID: <34083.c359186439@nixpkgs.nixlore.dev>
+In-Reply-To: <34083@nixpkgs.nixlore.dev>
+References: <34083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34079#issuecomment-359185525
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34083#issuecomment-359186439
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh - fixed #31871 and rebased this PR.
+@GrahamcOfBorg build
