@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.multidict: 3.3.2 -> 4.0.0
-Date: Sat, 20 Jan 2018 15:51:41 +0000
-Message-ID: <33931.c359180766@nixpkgs.nixlore.dev>
-In-Reply-To: <33931@nixpkgs.nixlore.dev>
-References: <33931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serviio: init at 1.9
+Date: Sat, 20 Jan 2018 15:52:17 +0000
+Message-ID: <34053.r90306977@nixpkgs.nixlore.dev>
+In-Reply-To: <34053@nixpkgs.nixlore.dev>
+References: <34053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33931#issuecomment-359180766
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34053#pullrequestreview-90306977
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @FRidh
+Failure for system: x86_64-linux
+
+```
+Package ‘serviio-1.9’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/servers/serviio/default.nix:21 has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
