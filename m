@@ -1,28 +1,23 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stunnel: add module
-Date: Sat, 20 Jan 2018 11:57:54 +0000
-Message-ID: <33151.rc162780960@nixpkgs.nixlore.dev>
-In-Reply-To: <33151.rc162779337@nixpkgs.nixlore.dev>
-References: <33151@nixpkgs.nixlore.dev> <33151.rc162779337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qca2 and qca-qt5: use system CA certificates
+Date: Sat, 20 Jan 2018 14:56:23 +0000
+Message-ID: <33466.rc162784437@nixpkgs.nixlore.dev>
+In-Reply-To: <33466.patch.c9545d8c905a@nixpkgs.nixlore.dev>
+References: <33466@nixpkgs.nixlore.dev> <33466.patch.c9545d8c905a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33151#discussion_r162780960
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33466#discussion_r162784437
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/stunnel.nix b/nixos/modules/services/networking/stunnel.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +    environment.etc."stunnel.cfg".text = ''
-> +      ${ if cfg.user != null then "setuid = ${cfg.user}" else "" }
-> +      ${ if cfg.group != null then "setgid = ${cfg.group}" else "" }
-> +
-> +      debug = ${cfg.logLevel}
-> +
-> +      ${ optionalString cfg.fipsMode "fips = yes" }
-> +      ${ optionalString cfg.enableInsecureSSLv3 "options = -NO_SSLv3" }
+> diff --git a/pkgs/development/libraries/qca2/default.nix b/pkgs/development/libraries/qca2/default.nix
+> @@ -14,6 +14,12 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  # tells CMake to use this CA bundle file if it is accessible
+> +  preConfigure = ''export QC_CERTSTORE_PATH=/etc/ssl/certs/ca-certificates.crt'';
 
-I have to admit this is quite confusing. As you can see in the [manual](https://www.stunnel.org/static/stunnel.html) and in the [example configuration](https://www.stunnel.org/config_unix.html), options prefixed by a dash get removed. This is because `NO_SSLv3` is already the default.
-I was very scared of making the mistake of leaving out the dash or negating the Boolean somehow. In my option, this is an extraordinarily bad design and I'm happy there exists a Nix language to abstract it. ;)
+What happens at runtime?
