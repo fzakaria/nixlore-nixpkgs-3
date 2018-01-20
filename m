@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [17.09] Minio critical security update
+Subject: Re: [PATCH 0/1] mattermost: 4.4.1 -> 4.6.0
 Date: Sat, 20 Jan 2018 15:46:03 +0000
-Message-ID: <34056.c359180397@nixpkgs.nixlore.dev>
-In-Reply-To: <34056@nixpkgs.nixlore.dev>
-References: <34056@nixpkgs.nixlore.dev>
+Message-ID: <34059.c359180393@nixpkgs.nixlore.dev>
+In-Reply-To: <34059@nixpkgs.nixlore.dev>
+References: <34059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34056#issuecomment-359180397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34059#issuecomment-359180393
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build minio
+@GrahamcOfBorg build mattermost
