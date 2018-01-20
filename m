@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: prov: 1.5.0 -> 1.5.1
-Date: Sat, 20 Jan 2018 11:05:39 +0000
-Message-ID: <34077.patch.2aae8ca268ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: pylast: 2.0.0 -> 2.1.0
+Date: Sat, 20 Jan 2018 11:05:40 +0000
+Message-ID: <34077.patch.b1dc19f7c9fa@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/2aae8ca268ef053e80b445c573fe2a149fcb9ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/b1dc19f7c9fa2b0aa62aa013721ba9f37609a283
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prov/default.nix | 4 ++--
+ pkgs/development/python-modules/pylast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
-index bf4b38aa146b..9dac8677c33b 100644
---- a/pkgs/development/python-modules/prov/default.nix
-+++ b/pkgs/development/python-modules/prov/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
+index 1fcc72115049..e9b4db49dbd9 100644
+--- a/pkgs/development/python-modules/pylast/default.nix
++++ b/pkgs/development/python-modules/pylast/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "prov";
--  version = "1.5.0";
-+  version = "1.5.1";
+   pname = "pylast";
+-  version = "2.0.0";
++  version = "2.1.0";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1vkpayns0mf7i2357vxyvi2n5h5xsyg56ik2yqgrc91k3gx4x9wn";
-+    sha256 = "7a2d72b0df43cd9c6e374d815c8ce3cd5ca371d54f98f837853ac9fcc98aee4c";
+-    sha256 = "8e4d4962aa12d67bd357e1aa596a146b2e97afd943b5c9257e555014d13b3065";
++    sha256 = "b9b51dc40a7d3ac3eee17ab5b462b8efb7f2c2ff195261ea846ae4e1168e1c5b";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ certifi six ];
