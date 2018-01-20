@@ -1,101 +1,82 @@
-From: "Ashley Gillman" <gillmanash@gmail.com>
+From: "Ashley Gillman" <ashley.gillman@csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] pythonPackages.nibabel: Move to separate file.
-Date: Sat, 20 Jan 2018 11:04:50 +0000
-Message-ID: <34077.patch.655c9450f622@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] pythonPackages.{nibabel,nipype,prov,pydotplus,xvfbwrapper}: Remove name
+Date: Sat, 20 Jan 2018 11:04:51 +0000
+Message-ID: <34077.patch.100bf5ae98a0@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/655c9450f62215ef1a251c60bbc73a72dbe2a3e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/100bf5ae98a0c3031008bd646ef1951d870ae449
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nibabel/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +-------------
- 2 files changed, 38 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/nibabel/default.nix
+ pkgs/development/python-modules/nibabel/default.nix     | 1 -
+ pkgs/development/python-modules/nipype/default.nix      | 1 -
+ pkgs/development/python-modules/prov/default.nix        | 1 -
+ pkgs/development/python-modules/pydotplus/default.nix   | 1 -
+ pkgs/development/python-modules/xvfbwrapper/default.nix | 1 -
+ 5 files changed, 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
-new file mode 100644
-index 000000000000..5aba6ffd71ec
---- /dev/null
+index 5aba6ffd71ec..7db4378a6e63 100644
+--- a/pkgs/development/python-modules/nibabel/default.nix
 +++ b/pkgs/development/python-modules/nibabel/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, numpy
-+, nose
-+, six
-+}:
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "nibabel";
-+  version = "2.2.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1h6nhi1s2ab7sdyyl3qjnvlw0kggcnam7vn4b3z56ay20596kvhw";
-+  };
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    nose
-+    six
-+  ];
-+
-+  # Failing tests
-+  # nibabel.tests.test_minc1.test_old_namespace
-+  # nibabel.gifti.tests.test_parse_gifti_fast.test_parse_dataarrays
-+  # nibabel.gifti.tests.test_giftiio.test_read_deprecated
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://nipy.org/nibabel/;
-+    description = "Access a multitude of neuroimaging data formats";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ashgillman ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7687f735bee4..be92851919c0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11334,32 +11334,7 @@ in {
-     };
-   });
+@@ -7,7 +7,6 @@
+ }:
  
--  nibabel = buildPythonPackage rec {
--    version = "2.2.0";
--    name = "nibabel-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/nibabel/${name}.tar.gz";
--      sha256 = "1h6nhi1s2ab7sdyyl3qjnvlw0kggcnam7vn4b3z56ay20596kvhw";
--    };
--
--    propagatedBuildInputs = with self; [
--      numpy
--      nose
--      six
--    ];
--
--    # Failing tests
--    # nibabel.tests.test_minc1.test_old_namespace
--    # nisext.tests.test_testers.test_back_tick
--    doCheck = false;
--
--    meta = {
--      homepage = http://nipy.org/nibabel/;
--      description = "Access a multitude of neuroimaging data formats";
--      license = licenses.mit;
--    };
--  };
-+  nibabel = callPackage ../development/python-modules/nibabel {};
+ buildPythonPackage rec {
+-  name = "${pname}-${version}";
+   pname = "nibabel";
+   version = "2.2.0";
  
-   nilearn = callPackage ../development/python-modules/nilearn {};
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index c5174d7f94dd..8ee6eeb104b4 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -28,7 +28,6 @@
+ assert !isPy3k -> configparser != null;
+ 
+ buildPythonPackage rec {
+-  name = "${pname}-${version}";
+   pname = "nipype";
+   version = "0.14.0";
+ 
+diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
+index ce9a3e7d56cd..f80a3a1babfe 100644
+--- a/pkgs/development/python-modules/prov/default.nix
++++ b/pkgs/development/python-modules/prov/default.nix
+@@ -10,7 +10,6 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  name = "${pname}-${version}";
+   pname = "prov";
+   version = "1.5.0";
+ 
+diff --git a/pkgs/development/python-modules/pydotplus/default.nix b/pkgs/development/python-modules/pydotplus/default.nix
+index 0640374fa656..03b594a131a0 100644
+--- a/pkgs/development/python-modules/pydotplus/default.nix
++++ b/pkgs/development/python-modules/pydotplus/default.nix
+@@ -6,7 +6,6 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  name = "${pname}-${version}";
+   pname = "pydotplus";
+   version = "2.0.2";
+ 
+diff --git a/pkgs/development/python-modules/xvfbwrapper/default.nix b/pkgs/development/python-modules/xvfbwrapper/default.nix
+index 4a26267fa80e..0758baacff8a 100644
+--- a/pkgs/development/python-modules/xvfbwrapper/default.nix
++++ b/pkgs/development/python-modules/xvfbwrapper/default.nix
+@@ -5,7 +5,6 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  name = "${pname}-${version}";
+   pname = "xvfbwrapper";
+   version = "0.2.9";
  
