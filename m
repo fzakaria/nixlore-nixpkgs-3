@@ -1,17 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-vendor-bin: init at 0.1.13
-Date: Sat, 20 Jan 2018 15:29:01 +0000
-Message-ID: <34082.c359179202@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2018 15:29:13 +0000
+Message-ID: <34082.r90306398@nixpkgs.nixlore.dev>
 In-Reply-To: <34082@nixpkgs.nixlore.dev>
 References: <34082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34082#issuecomment-359179202
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34082#pullrequestreview-90306398
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed meta.platforms. There is no release for aarch64.
+Success for system: x86_64-darwin
 
-@GrahamcOfBorg build cargo-vendor-bin
+```
+/nix/store/jrlzfzx0l7sl8l2s5gig5ns2xrzggzpz-cargo-vendor-bin-0.1.13
+```
