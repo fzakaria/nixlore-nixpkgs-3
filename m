@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python: yapf: 0.20.0 -> 0.20.1
-Date: Sat, 20 Jan 2018 11:05:53 +0000
-Message-ID: <34077.patch.538edfbb9b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python: yarl: 0.17.0 -> 1.0.0
+Date: Sat, 20 Jan 2018 11:05:54 +0000
+Message-ID: <34077.patch.a6ae893054c6@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/538edfbb9b1d519c0a35881b58a74079f686d412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/a6ae893054c6cd154140373ab3f69e70da32e6a2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yapf/default.nix | 4 ++--
+ pkgs/development/python-modules/yarl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
-index d7617ae1551b..05913ab61c5e 100644
---- a/pkgs/development/python-modules/yapf/default.nix
-+++ b/pkgs/development/python-modules/yapf/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+index cf95803d5af4..fe6b806ab717 100644
+--- a/pkgs/development/python-modules/yarl/default.nix
++++ b/pkgs/development/python-modules/yarl/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "yapf";
--  version = "0.20.0";
-+  version = "0.20.1";
+   pname = "yarl";
+-  version = "0.17.0";
++  version = "1.0.0";
    name = "${pname}-${version}";
- 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ff28f8839a9a105854a099026a33f4cbec8bd933554bfed658aec359bfc88ae8";
-+    sha256 = "bd19f246be7193ad2acdc04702b92315f1ae28d49c82f6671afdeefe9d32f468";
+-    sha256 = "2e4e1aec650ad80e73e7063941cd8aadb48e72487ec680a093ad364cc61efe64";
++    sha256 = "5ea610467a04d99bfc8878186330b28859eafc6ca589cdd24ba6fb7234c4b011";
    };
  
-   meta = with stdenv.lib; {
+   checkInputs = [ pytest pytestrunner ];
