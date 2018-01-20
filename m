@@ -1,99 +1,64 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python.pkgs.click-threading: move and fix expression
-Date: Sat, 20 Jan 2018 11:06:08 +0000
-Message-ID: <34077.patch.217626a3e900@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] tmuxp: 1.3.4 -> 1.3.5
+Date: Sat, 20 Jan 2018 11:06:09 +0000
+Message-ID: <34077.patch.b4d9aaabda21@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/217626a3e900ad4726237ade5aa46fddbc91484b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/b4d9aaabda21957cb6cbe263e99ac43496e25873
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../click-threading/default.nix               | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +--------------
- 2 files changed, 35 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/click-threading/default.nix
+ pkgs/tools/misc/tmuxp/default.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click-threading/default.nix b/pkgs/development/python-modules/click-threading/default.nix
-new file mode 100644
-index 000000000000..5be41007c6a9
---- /dev/null
-+++ b/pkgs/development/python-modules/click-threading/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytest
-+, click
-+, isPy3k
-+, futures
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "click-threading";
-+  version = "0.4.2";
-+
+diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
+index 24486980b4ba..33a4ebd70b37 100644
+--- a/pkgs/tools/misc/tmuxp/default.nix
++++ b/pkgs/tools/misc/tmuxp/default.nix
+@@ -1,26 +1,29 @@
+-{ stdenv, fetchurl, pythonPackages }:
++{ stdenv, fetchurl, python }:
+ 
+-pythonPackages.buildPythonApplication rec {
+-  name = "tmuxp-${version}";
+-  version = "1.3.4";
++with python.pkgs;
+ 
+-  namePrefix = "";
++buildPythonApplication rec {
++  pname = "tmuxp";
++  version = "1.3.5";
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/t/tmuxp/${name}.tar.gz";
+-    sha256 = "149n35rr27n2c6yna1bla20x3w1zz9gxnjj3m3xxdfp4fbsd2y31";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "400b0bb63d9096b6bf2806efaf742a1cc8b6c88e0484f0afe7d7a7f0e9870609";
-+  };
-+
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ click ] ++ lib.optional (!isPy3k) futures;
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  # Tests are broken on 3.x
-+  doCheck = !isPy3k;
-+
-+  meta = {
-+    homepage = https://github.com/click-contrib/click-threading/;
-+    description = "Multithreaded Click apps made easy";
-+    license = lib.licenses.mit;
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6cd94286add2..9ff86d863ff7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2409,32 +2409,7 @@ in {
++    sha256 = "bdbbbf5980d6ec21838396a46cd5b599787e8540782b8e2e3f20d2135560a5d3";
+   };
  
-   click-plugins = callPackage ../development/python-modules/click-plugins {};
+-  patchPhase = ''
++  postPatch = ''
+     sed -i 's/==.*$//' requirements/base.txt requirements/test.txt
+   '';
  
--  click-threading = buildPythonPackage rec {
--    version = "0.4.2";
--    name = "click-threading-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/click-threading/${name}.tar.gz";
--      sha256 = "400b0bb63d9096b6bf2806efaf742a1cc8b6c88e0484f0afe7d7a7f0e9870609";
--    };
--
--    checkInputs = with self; [ pytest_29 ];
--    propagatedBuildInputs = with self; [ click ] ++ optional (!isPy3k) futures;
--
--    checkPhase = ''
--      py.test
--    '';
--
--    # Tests are broken on 3.x
--    doCheck = !isPy3k;
--
--    meta = {
--      homepage = https://github.com/click-contrib/click-threading/;
--      description = "Multithreaded Click apps made easy";
--      license = licenses.mit;
--      maintainers = with maintainers; [ ];
--    };
--  };
-+  click-threading = callPackage ../development/python-modules/click-threading {};
+-  buildInputs = with pythonPackages; [
+-    pytest_29
++  checkInputs = [
++    pytest
+     pytest-rerunfailures
+   ];
  
-   cligj = callPackage ../development/python-modules/cligj { };
+-  propagatedBuildInputs = with pythonPackages; [
++  # No tests in archive
++  doCheck = false;
++
++  propagatedBuildInputs = [
+     click colorama kaptan libtmux
+   ];
  
