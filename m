@@ -1,19 +1,24 @@
-From: "KaiLemke" <KaiLemke@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails: No space left on device
-Date: Sat, 20 Jan 2018 22:38:24 +0000
-Message-ID: <34091.c359207669@nixpkgs.nixlore.dev>
-In-Reply-To: <34091@nixpkgs.nixlore.dev>
-References: <34091@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: chrome remote desktop
+Date: Sat, 20 Jan 2018 23:13:06 +0000
+Message-ID: <34084.c359209651@nixpkgs.nixlore.dev>
+In-Reply-To: <34084@nixpkgs.nixlore.dev>
+References: <34084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34091#issuecomment-359207669
-X-GitHub-Login: KaiLemke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34084#issuecomment-359209651
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Would adding the following to your configuration work?
 
-[pkgs.nix.txt](https://github.com/NixOS/nixpkgs/files/1649350/pkgs.nix.txt)
-I started the job just before posting this.
+```
+programs.chromium = {
+    enable = true;
+    extensions = [ "gbchcmhmhahfdphkhkmpfmihenigjmpp" ];
+};
+```
 
-I don't think, I am modifying libreoffice, but have a look at my pkgs.nix
+See [chromium](https://github.com/NixOS/nixpkgs/blob/b5f4db21706b0bcd579697f87b0f45b771cfac32/nixos/modules/programs/chromium.nix) module.
