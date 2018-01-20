@@ -1,30 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-vendor-bin: init at 0.1.13
-Date: Sat, 20 Jan 2018 15:29:22 +0000
-Message-ID: <34082.r90306404@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2018 15:29:35 +0000
+Message-ID: <34082.r90306412@nixpkgs.nixlore.dev>
 In-Reply-To: <34082@nixpkgs.nixlore.dev>
 References: <34082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34082#pullrequestreview-90306404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34082#pullrequestreview-90306412
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+Failure for system: aarch64-linux
 
 ```
-                                 Dload  Upload   Total   Spent    Left  Speed
+Package ‘cargo-vendor-bin-0.1.13’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/tools/package-management/cargo-vendor-bin/default.nix:36 is not supported on ‘aarch64-linux’, refusing to evaluate.
 
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 10684  100 10684    0     0  10684      0  0:00:01 --:--:--  0:00:01 55645
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-building path(s) ‘/nix/store/k50p7zd2l4is5xqamyi8mga5jfxhsrlr-cargo-vendor-bin-0.1.13’
-unpacking sources
-unpacking source archive /nix/store/8xhvbchmyl03shrxqx9g4jwd1j4c9gqv-cargo-vendor-0.1.13-x86_64-unknown-linux-musl.tar.gz
-source root is cargo-vendor-0.1.13-x86_64-unknown-linux-musl
-setting SOURCE_DATE_EPOCH to timestamp 1509986910 of file cargo-vendor-0.1.13-x86_64-unknown-linux-musl/cargo-vendor
-installing
-/nix/store/k50p7zd2l4is5xqamyi8mga5jfxhsrlr-cargo-vendor-bin-0.1.13
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
