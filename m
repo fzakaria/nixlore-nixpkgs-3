@@ -1,76 +1,29 @@
-From: "Kai Harries" <kai.harries@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lbdb: 0.45.3 -> 0.46
-Date: Sat, 20 Jan 2018 08:06:34 +0000
-Message-ID: <34071.patch.81a386326a07@nixpkgs.nixlore.dev>
-In-Reply-To: <34071@nixpkgs.nixlore.dev>
-References: <34071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3: init at 6.0.0
+Date: Sat, 20 Jan 2018 08:25:05 +0000
+Message-ID: <34066.c359155484@nixpkgs.nixlore.dev>
+In-Reply-To: <34066@nixpkgs.nixlore.dev>
+References: <34066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34071/commits/81a386326a0727d6c0c5d2603bd710902c37a12a
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34066#issuecomment-359155484
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lbdb/default.nix | 13 ++++++++-----
- pkgs/top-level/all-packages.nix  |  2 +-
- 2 files changed, 9 insertions(+), 6 deletions(-)
+> Should I set the maintainer to myself, to @domenkozar who maintains the `pypy27` package I mostly copied, or both?
 
-diff --git a/pkgs/tools/misc/lbdb/default.nix b/pkgs/tools/misc/lbdb/default.nix
-index 10eca3d70024..1f52d83f1201 100644
---- a/pkgs/tools/misc/lbdb/default.nix
-+++ b/pkgs/tools/misc/lbdb/default.nix
-@@ -3,18 +3,19 @@
- , gnupg ? null
- , goobook ? null
- , khard ? null
-+, mu ? null
- }:
- 
- let
--  version = "0.45.3";
-+  version = "0.46";
- in
- with stdenv.lib;
- with perlPackages;
- stdenv.mkDerivation {
-   name = "lbdb-${version}";
-   src = fetchurl {
--    url = "http://www.spinnaker.de/debian/lbdb_${version}.tar.gz";
--    sha256 = "01lx1nb5nlhwz663v35gg7crd36c78hnipq4z0dqyb9wjigwwg9k";
-+    url = "http://www.spinnaker.de/lbdb/download/lbdb_${version}.tar.gz";
-+    sha256 = "16fx02xk98k3friigq2lcgk535xagp3kfnmngni5kw61f7yj6gxi";
-   };
- 
-   buildInputs = [ goobook makeWrapper perl ConvertASN1 NetLDAP AuthenSASL ]
-@@ -22,12 +23,14 @@ stdenv.mkDerivation {
-     ++ optional   (abook != null) abook
-     ++ optional   (gnupg != null) gnupg
-     ++ optional (goobook != null) goobook
--    ++ optional   (khard != null) khard;
-+    ++ optional   (khard != null) khard
-+    ++ optional      (mu != null) mu;
-   configureFlags = [ ]
-     ++ optional   (abook != null) "--with-abook"
-     ++ optional   (gnupg != null) "--with-gpg"
-     ++ optional (goobook != null) "--with-goobook"
--    ++ optional   (khard != null) "--with-khard";
-+    ++ optional   (khard != null) "--with-khard"
-+    ++ optional      (mu != null) "--with-mu";
- 
-   patches = [ ./add-methods-to-rc.patch ];
-   postFixup = "wrapProgram $out/lib/mutt_ldap_query --prefix PERL5LIB : "
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ad157fab781..949a224f1be2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15846,7 +15846,7 @@ with pkgs;
- 
-   lastfmsubmitd = callPackage ../applications/audio/lastfmsubmitd { };
- 
--  lbdb = callPackage ../tools/misc/lbdb { abook = null; gnupg = null; goobook = null; khard = null; };
-+  lbdb = callPackage ../tools/misc/lbdb { abook = null; gnupg = null; goobook = null; khard = null; mu = null; };
- 
-   lbzip2 = callPackage ../tools/compression/lbzip2 { };
- 
+To yourself. @domenkozar no longer maintains the package actually. I'll update the maintainers in `pkgs/interpreters/python/`.
+
+> Should we make an effort to share common packaging code between pypy27 and pypy3?
+
+Give it the same layout/structure/attributes, just as is done with the CPython 3 interpreters and mostly also with CPython 2.7.
+
+> How should we resolve the inconsistency between `pypy27`’s `libPrefix = "pypy5.10"` vs. `pypy3`’s `libPrefix = "pypy3-5.10"`? Should we change the former to `"pypy-5.10"` or `"pypy27-5.10"` or `"pypy2.7-5.10"`?
+
+I think we should use respectively `pypy2.7` and `pypy3.5`. It is not the PyPy version that matters, but the Python language version that is implemented.
+
+> Which of the `isPy*` flags should be set by `pypy3`? Should we set none of the existing ones and make a new `isPypy3` flag? Or should we redefine `isPypy` for use by both `pypy27` and `pypy3`, and have `pypy27` set {`isPy2`, `isPy27`, `isPypy`} while pypy3 sets {`isPy3`, `isPy35`, `isPypy`}?
+
+`isPyPy` is to indicate we have a PyPy interpreter. Which version of the language it implements does not matter. For that, we have e.g `isPy35`.
