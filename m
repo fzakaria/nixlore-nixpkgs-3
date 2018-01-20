@@ -1,17 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perf: apply patch to fix 4.9 build when inheriting kernel make flags
-Date: Sat, 20 Jan 2018 09:18:13 +0000
-Message-ID: <34068.r90299048@nixpkgs.nixlore.dev>
-In-Reply-To: <34068@nixpkgs.nixlore.dev>
-References: <34068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diff-so-fancy: 1.1.1 -> 1.2.0
+Date: Sat, 20 Jan 2018 09:18:37 +0000
+Message-ID: <34072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34068#pullrequestreview-90299048
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34072
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+Update diff-so-fancy to the last version
+https://github.com/so-fancy/diff-so-fancy/releases/tag/v1.2.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34072
+base-commit: 6428287fcbeb0bde1389ea3f7710946ac1dc9272
