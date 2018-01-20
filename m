@@ -1,25 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Rust platform improvements
-Date: Sat, 20 Jan 2018 19:39:46 +0000
-Message-ID: <34034.c359196748@nixpkgs.nixlore.dev>
-In-Reply-To: <34034@nixpkgs.nixlore.dev>
-References: <34034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadpixi-sam: fix on Darwin, bump
+Date: Sat, 20 Jan 2018 19:59:39 +0000
+Message-ID: <34035.rc162791992@nixpkgs.nixlore.dev>
+In-Reply-To: <34035.patch.6892838da010@nixpkgs.nixlore.dev>
+References: <34035@nixpkgs.nixlore.dev> <34035.patch.6892838da010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34034#issuecomment-359196748
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34035#discussion_r162791992
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I just watched the recording of your talk at NixCon 2017. You mentioned there what you did for Yarn and the lock file which includes checksums. As `Cargo.lock` includes checksums too, couldn't something similar be done too?
+> diff --git a/pkgs/applications/editors/deadpixi-sam/default.nix b/pkgs/applications/editors/deadpixi-sam/default.nix
+> @@ -1,25 +1,29 @@
+> [...]
+> +  };
+>  
+>    postPatch = ''
+>      substituteInPlace config.mk.def \
+>        --replace "/usr/include/freetype2" "${freetype.dev}/include/freetype2"
+> +  '' + stdenv.lib.optionalString stdenv.cc.isClang ''
+> +    substituteInPlace config.mk.def \
+> +      --replace gcc clang
 
-Excerpt form [Cargo.lock](https://github.com/bachp/git-mirror/blob/master/Cargo.lock):
-
-```
-...
-[metadata]
-"checksum advapi32-sys 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)" = "e06588080cb19d0acb6739808aafa5f26bfb2ca015b2b6370028b44cf7cb8a9a"
-"checksum ansi_term 0.9.0 (registry+https://github.com/rust-lang/crates.io-index)" = "23ac7c30002a5accbf7e8987d0632fa6de155b7c3d39d0067317a391e00a2ef6"
-...
-```
+you can use `cc` or `$CC` here, that works in all platforms.
