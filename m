@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python: ipykernel: 4.7.0 -> 4.8.0
-Date: Sat, 20 Jan 2018 11:05:30 +0000
-Message-ID: <34077.patch.a8c928a4ebfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python: Keras: 2.1.2 -> 2.1.3
+Date: Sat, 20 Jan 2018 11:05:31 +0000
+Message-ID: <34077.patch.be5d623946e6@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/a8c928a4ebfbac3161cc641139424812675acbff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/be5d623946e6028372a60a6e740d03bb057171cc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipykernel/default.nix | 4 ++--
+ pkgs/development/python-modules/keras/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index 8547a3ef99e9..330141fcd06e 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index b6c56cc8bc68..8ef263cdfa80 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "4.7.0";
-+  version = "4.8.0";
+   pname = "Keras";
+-  version = "2.1.2";
++  version = "2.1.3";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "354986612a38f0555c43d5af2425e2a67506b63b313a0325e38904003b9d977b";
-+    sha256 = "dedc199df6a38725c732986dfa606c245fb8fe0fe999b33a0c305b73d80c6774";
+-    sha256 = "3ee56fc129d9d00b1916046e50056047836f97ada59df029e5661fb34442d5e8";
++    sha256 = "7ca3a381523bad40a6922e88951a316664cb088fd01cea07e5ec8ada3327e3c7";
    };
  
-   buildInputs = [ nose ] ++ lib.optional isPy27 mock;
+   checkInputs = [
