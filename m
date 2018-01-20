@@ -1,65 +1,43 @@
 From: "Ashley Gillman" <ashley.gillman@csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pythonPackages.xvfbwrapper: init at 0.2.9
-Date: Sat, 20 Jan 2018 11:04:42 +0000
-Message-ID: <34077.patch.0a4e6ca222e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] pythonPackages.nibabel: 2.0.2 -> 2.2.0
+Date: Sat, 20 Jan 2018 11:04:43 +0000
+Message-ID: <34077.patch.0b47691400be@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/0a4e6ca222e2d5ed78c35f60d89c912ab0ad0bb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/0b47691400befd31e4d20345b4259c0bef0ebc77
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xvfbwrapper/default.nix    | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/xvfbwrapper/default.nix
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xvfbwrapper/default.nix b/pkgs/development/python-modules/xvfbwrapper/default.nix
-new file mode 100644
-index 000000000000..4a26267fa80e
---- /dev/null
-+++ b/pkgs/development/python-modules/xvfbwrapper/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, xorgserver
-+}:
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "xvfbwrapper";
-+  version = "0.2.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "097wxhvp01ikqpg1z3v8rqhss6f1vwr399zpz9a05d2135bsxx5w";
-+  };
-+  propagatedBuildInputs = [ xorgserver ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Run headless display inside X virtual framebuffer (Xvfb)";
-+    homepage = https://github.com/cgoldberg/xvfbwrapper;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ashgillman ];
-+  };
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45631159231d..3248b7e351d9 100644
+index 3248b7e351d9..02ae205b708e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21675,6 +21675,10 @@ EOF
-     };
-   };
+@@ -11331,17 +11331,18 @@ in {
+   });
  
-+  xvfbwrapper = callPackage ../development/python-modules/xvfbwrapper {
-+    inherit (pkgs.xorg) xorgserver;
-+  };
-+
-   hidapi = callPackage ../development/python-modules/hidapi {
-     inherit (pkgs) udev libusb1;
-   };
+   nibabel = buildPythonPackage rec {
+-    version = "2.0.2";
++    version = "2.2.0";
+     name = "nibabel-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/n/nibabel/${name}.tar.gz";
+-      sha256 = "0k8mv5zmwb6vc8kwrydl3pp0pnw937rf5mz10figkxczrw6dkk7h";
++      sha256 = "1h6nhi1s2ab7sdyyl3qjnvlw0kggcnam7vn4b3z56ay20596kvhw";
+     };
+ 
+     propagatedBuildInputs = with self; [
+       numpy
+       nose
++      six
+     ];
+ 
+     # Failing tests
