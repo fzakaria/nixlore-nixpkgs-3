@@ -1,34 +1,31 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] guzzle_sphinx_theme: don't set name attribute anymore
-Date: Sat, 20 Jan 2018 11:06:13 +0000
-Message-ID: <34077.patch.cddfa945cb89@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] pyte: don't set name attribute anymore
+Date: Sat, 20 Jan 2018 11:06:14 +0000
+Message-ID: <34077.patch.79745a0fbfca@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/cddfa945cb893b9302ddee2517e3d1fc1b69532f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/79745a0fbfcab370c98ae8fac78255796739fce3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/guzzle_sphinx_theme/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/pyte/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix b/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
-index e0b36de56729..08b42b807999 100644
---- a/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
-+++ b/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
-@@ -1,11 +1,8 @@
- { stdenv, buildPythonPackage, sphinx, fetchPypi }:
- 
--
+diff --git a/pkgs/development/python-modules/pyte/default.nix b/pkgs/development/python-modules/pyte/default.nix
+index 2bd710705815..ed408feec811 100644
+--- a/pkgs/development/python-modules/pyte/default.nix
++++ b/pkgs/development/python-modules/pyte/default.nix
+@@ -3,8 +3,6 @@
  buildPythonPackage rec {
--  name = "${pname}-${version}";
-   pname = "guzzle_sphinx_theme";
-   version = "0.7.11";
+   pname = "pyte";
+   version = "0.7.0";
+-  name  = "${pname}-${version}";
 -
    src = fetchPypi {
      inherit pname version;
-     sha256 = "1rnkzrrsbnifn3vsb4pfaia3nlvgvw6ndpxp7lzjrh23qcwid34v";
+     sha256 = "1an54hvyjm8gncx8cgabz9mkpgjkdb0bkyjlkh7g7f94nr3wnfl7";
