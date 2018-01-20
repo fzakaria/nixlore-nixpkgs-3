@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python: arrow: 0.12.0 -> 0.12.1
-Date: Sat, 20 Jan 2018 11:05:13 +0000
-Message-ID: <34077.patch.8af9928c9db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: asana: 0.6.5 -> 0.6.7
+Date: Sat, 20 Jan 2018 11:05:14 +0000
+Message-ID: <34077.patch.0d3929bec9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/8af9928c9db26da5119277e6b4d0fc87868ca941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/0d3929bec9aabbfa7394af23c0764a129bc7a67c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/arrow/default.nix | 4 ++--
+ pkgs/development/python-modules/asana/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arrow/default.nix b/pkgs/development/python-modules/arrow/default.nix
-index 374b82225a1a..65f4ae79f4b3 100644
---- a/pkgs/development/python-modules/arrow/default.nix
-+++ b/pkgs/development/python-modules/arrow/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
+index 41a111c3167a..7990ece749b5 100644
+--- a/pkgs/development/python-modules/asana/default.nix
++++ b/pkgs/development/python-modules/asana/default.nix
+@@ -4,7 +4,7 @@
  
  buildPythonPackage rec {
-   pname = "arrow";
--  version = "0.12.0";
-+  version = "0.12.1";
+   pname = "asana";
+-  version = "0.6.5";
++  version = "0.6.7";
+   name = "${pname}-${version}";
+ 
+   meta = {
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a15ecfddf334316e3ac8695e48c15d1be0d6038603b33043930dcf0e675c86ee";
-+    sha256 = "a558d3b7b6ce7ffc74206a86c147052de23d3d4ef0e17c210dd478c53575c4cd";
+-    sha256 = "eab8d24c2a4670b541b75da2f4bf5b995fe71559c1338da53ce9039f7b19c9a0";
++    sha256 = "d576601116764050c4cf63b417f1c24700b76cf6686f0e51e6b0b77d450e7973";
    };
  
-   checkPhase = ''
+   checkInputs = [ pytest ];
