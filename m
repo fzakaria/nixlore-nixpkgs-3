@@ -1,32 +1,61 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuclad: init at 0.2.4
-Date: Sat, 20 Jan 2018 03:43:39 +0000
-Message-ID: <34067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuclad: init at 0.2.4
+Date: Sat, 20 Jan 2018 03:43:40 +0000
+Message-ID: <34067.patch.8e478f8fe194@nixpkgs.nixlore.dev>
+In-Reply-To: <34067@nixpkgs.nixlore.dev>
+References: <34067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34067/commits/8e478f8fe194a6e1622f55a9d1d5fe5ce5166e79
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Nifty tool to make graphs of trees like https://github.com/jeffmaury/gldt
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/graphics/gnuclad/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/graphics/gnuclad/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34067
-base-commit: 37f6b0ff9cc05a80a5f1f31de9779ad7865bc4ac
+diff --git a/pkgs/applications/graphics/gnuclad/default.nix b/pkgs/applications/graphics/gnuclad/default.nix
+new file mode 100644
+index 000000000000..2b391710907c
+--- /dev/null
++++ b/pkgs/applications/graphics/gnuclad/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, pkgconfig
++}:
++
++stdenv.mkDerivation rec {
++  name = "gnuclad";
++  version = "0.2.4";
++
++  src = fetchurl {
++    url = "https://launchpad.net/gnuclad/trunk/0.2/+download/${name}-${version}.tar.gz";
++    sha256 = "0ka2kscpjff7gflsargv3r9fdaxhkf3nym9mfaln3pnq6q7fwdki";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++
++  meta = with stdenv.lib; {
++    homepage = https://launchpad.net/gnuclad;
++    description = "gnuclad tries to help the environment by creating trees.  It's primary use will be generating cladogram trees for the GNU/Linux distro timeline project.";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ mog ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0d310984ffe..4b0dde3bfc09 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2371,6 +2371,8 @@ with pkgs;
+ 
+   gnu-cobol = callPackage ../development/compilers/gnu-cobol { };
+ 
++  gnuclad = callPackage ../applications/graphics/gnuclad { };
++
+   gnufdisk = callPackage ../tools/system/fdisk {
+     guile = guile_1_8;
+   };
