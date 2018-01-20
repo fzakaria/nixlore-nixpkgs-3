@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Debian ucode update for CVE-2017-5715 (Spectre)
-Date: Sat, 20 Jan 2018 13:00:59 +0000
-Message-ID: <33563.c359169801@nixpkgs.nixlore.dev>
-In-Reply-To: <33563@nixpkgs.nixlore.dev>
-References: <33563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [17.09] tablib: 0.10.0 -> 0.12.1, re-enable on Python 3
+Date: Sat, 20 Jan 2018 13:50:28 +0000
+Message-ID: <33728.c359172930@nixpkgs.nixlore.dev>
+In-Reply-To: <33728@nixpkgs.nixlore.dev>
+References: <33728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33563#issuecomment-359169801
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33728#issuecomment-359172930
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir Accoding to `spectre-meltdown-checker --no-sysfs` output, to actually protect user, microcode update alone is not enought, IBRS patches for kernel are also required, but these have not been mainlined yet, right?
+Tested and works. Thanks!
