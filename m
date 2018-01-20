@@ -1,48 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python.pkgs.ansicolors: 1.0.2 -> 1.1.8
-Date: Sat, 20 Jan 2018 11:05:07 +0000
-Message-ID: <34077.patch.d16f07bdb967@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python: bleach: 2.0.0 -> 2.1.2
+Date: Sat, 20 Jan 2018 11:05:08 +0000
+Message-ID: <34077.patch.54e60bdc5e46@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/d16f07bdb967bf941cb036d2385d6748ca10baf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/54e60bdc5e46527627e4bef4e99dfe02fa59ffff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansicolors/default.nix          | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/bleach/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansicolors/default.nix b/pkgs/development/python-modules/ansicolors/default.nix
-index 9192186cd717..a737cb06ea22 100644
---- a/pkgs/development/python-modules/ansicolors/default.nix
-+++ b/pkgs/development/python-modules/ansicolors/default.nix
-@@ -1,15 +1,21 @@
--{ stdenv, buildPythonPackage, fetchPypi }:
-+{ stdenv, buildPythonPackage, fetchPypi, pytest }:
+diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
+index dc417a54ca3e..eafeae0f477c 100644
+--- a/pkgs/development/python-modules/bleach/default.nix
++++ b/pkgs/development/python-modules/bleach/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "ansicolors";
--  version = "1.0.2";
--  name = "${pname}-${version}";
-+  version = "1.1.8";
+   pname = "bleach";
+-  version = "2.0.0";
++  version = "2.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "02lmh2fbqcwr98cq13l9ql0fvyad1dcb3ap3c5xq9qwjp45m6r3n";
-+    extension = "zip";
-+    sha256 = "99f94f5e3348a0bcd43c82e5fc4414013ccc19d70bd939ad71e0133ce9c372e0";
+-    sha256 = "0c5w7hh70lqzca7ir71j891csvch1899r8q09zgswk1y00q22lmr";
++    sha256 = "38fc8cbebea4e787d8db55d6f324820c7f74362b70db9142c1ac7920452d1a19";
    };
  
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/verigak/colors/;
-     description = "ANSI colors for Python";
+   checkInputs = [ pytest pytestrunner ];
