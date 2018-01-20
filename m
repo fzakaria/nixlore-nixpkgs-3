@@ -1,47 +1,63 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python.pkgs.raven: fix expression
-Date: Sat, 20 Jan 2018 11:05:03 +0000
-Message-ID: <34077.patch.5e4e65f92d79@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python.pkgs.httpbin: fix expression
+Date: Sat, 20 Jan 2018 11:05:04 +0000
+Message-ID: <34077.patch.b3eea7ab9c03@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/5e4e65f92d797dbc409db72603a4136fb31ce041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/b3eea7ab9c03495d81da9f72ab0905f9238d3a1a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/raven/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../python-modules/httpbin/default.nix         | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/raven/default.nix b/pkgs/development/python-modules/raven/default.nix
-index 66e2595f8d2f..c13f08da7bab 100644
---- a/pkgs/development/python-modules/raven/default.nix
-+++ b/pkgs/development/python-modules/raven/default.nix
-@@ -1,12 +1,11 @@
--{ lib, buildPythonPackage, fetchurl, isPy3k, contextlib2 }:
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, contextlib2, blinker }:
+diff --git a/pkgs/development/python-modules/httpbin/default.nix b/pkgs/development/python-modules/httpbin/default.nix
+index 2f24a1ab72bd..77dc27f1096e 100644
+--- a/pkgs/development/python-modules/httpbin/default.nix
++++ b/pkgs/development/python-modules/httpbin/default.nix
+@@ -1,24 +1,38 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , flask
++, flask-common
++, flask-limiter
+ , markupsafe
+ , decorator
+ , itsdangerous
++, raven
+ , six
++, brotlipy
+ }:
  
  buildPythonPackage rec {
-   pname = "raven";
-   version = "6.4.0";
--  name = pname + "-" + version;
+   pname = "httpbin";
+   version = "0.6.2";
+-  name = "${pname}-${version}";
  
--  src = fetchurl {
--    url = "mirror://pypi/r/raven/${name}.tar.gz";
-+  src = fetchPypi {
-+    inherit pname version;
-     sha256 = "00m985w9fja2jf8dpvdhygcr26rwabxkgvcc2v5j6v7d6lrvpvdq";
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "0afa0486a76305cac441b5cc80d5d4ccd82b20875da7c5119ecfe616cefef45f";
    };
  
-@@ -14,7 +13,7 @@ buildPythonPackage rec {
-   # see https://github.com/getsentry/raven-python/blob/master/setup.py
+-  propagatedBuildInputs = [ flask markupsafe decorator itsdangerous six ];
++  patches = [
++    # https://github.com/kennethreitz/httpbin/issues/403
++    # https://github.com/kennethreitz/flask-common/issues/7
++    # https://github.com/evansd/whitenoise/issues/166
++    (fetchpatch {
++      url = "https://github.com/javabrett/httpbin/commit/5735c888e1e51b369fcec41b91670a90535e661e.patch";
++      sha256 = "167h8mscdjagml33dyqk8nziiz3dqbggnkl6agsirk5270nl5f7q";
++    })
++  ];
++
++  propagatedBuildInputs = [ brotlipy flask flask-common flask-limiter markupsafe decorator itsdangerous raven six ];
+ 
+   # No tests
    doCheck = false;
- 
--  propagatedBuildInputs = lib.optionals (!isPy3k) [ contextlib2 ];
-+  propagatedBuildInputs = [ blinker ] ++ lib.optionals (!isPy3k) [ contextlib2 ];
- 
-   meta = {
-     description = "A Python client for Sentry (getsentry.com)";
