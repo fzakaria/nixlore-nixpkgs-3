@@ -1,48 +1,41 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python.pkgs.libtmux: fix expression
-Date: Sat, 20 Jan 2018 11:06:06 +0000
-Message-ID: <34077.patch.6d282fa3b6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python.pkgs.MDP: fix expression
+Date: Sat, 20 Jan 2018 11:06:07 +0000
+Message-ID: <34077.patch.ed81943bdef0@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/6d282fa3b6bf2e3027f3099886f593b84a660a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/ed81943bdef0faee7b798abc8b0473765474f6e4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libtmux/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/mdp/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index 57f8d2c8114e..3fe0b3911c26 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -1,7 +1,6 @@
--{ stdenv, fetchPypi, buildPythonPackage, pytest_29 }:
-+{ stdenv, fetchPypi, buildPythonPackage, pytest }:
+diff --git a/pkgs/development/python-modules/mdp/default.nix b/pkgs/development/python-modules/mdp/default.nix
+index 28f6057e5633..9fbaced9b657 100644
+--- a/pkgs/development/python-modules/mdp/default.nix
++++ b/pkgs/development/python-modules/mdp/default.nix
+@@ -1,16 +1,15 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytest_29, future, numpy }:
++{ stdenv, buildPythonPackage, fetchPypi, pytest, future, numpy }:
  
  buildPythonPackage rec {
--  name = "${pname}-${version}";
-   pname = "libtmux";
-   version = "0.7.7";
+   pname = "MDP";
+   version = "3.5";
+-  name  = "${pname}-${version}";
  
-@@ -10,11 +9,14 @@ buildPythonPackage rec {
-     sha256 = "5670c8da8d0192d932ac1e34f010e0eeb098cdb2af6daad0307b5418e7a37733";
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "0aw1zxmyvx6gfmmnixbqmdaah28jl7rmqkzhxv53091asc23iw9k";
    };
  
--  buildInputs = [ pytest_29 ];
--  patchPhase = ''
+-  checkInputs = [ pytest_29 ];
 +  checkInputs = [ pytest ];
-+  postPatch = ''
-     sed -i 's/==.*$//' requirements/test.txt
-   '';
+   propagatedBuildInputs = [ future numpy ];
  
-+  # No tests in archive
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
-     description = "Scripting library for tmux";
-     homepage = https://libtmux.readthedocs.io/;
+   # Tests disabled because of missing dependencies not in nix
