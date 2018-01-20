@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-vendor-bin: init at 0.1.13
-Date: Sat, 20 Jan 2018 15:29:35 +0000
-Message-ID: <34082.r90306412@nixpkgs.nixlore.dev>
-In-Reply-To: <34082@nixpkgs.nixlore.dev>
-References: <34082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuclad: init at 0.2.4
+Date: Sat, 20 Jan 2018 15:45:59 +0000
+Message-ID: <34067.c359180383@nixpkgs.nixlore.dev>
+In-Reply-To: <34067@nixpkgs.nixlore.dev>
+References: <34067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34082#pullrequestreview-90306412
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34067#issuecomment-359180383
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
-
-```
-Package ‘cargo-vendor-bin-0.1.13’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/tools/package-management/cargo-vendor-bin/default.nix:36 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+@GrahamcOfBorg build gnuclad
