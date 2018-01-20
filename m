@@ -1,51 +1,31 @@
-From: "Luke Adams" <luke.adams@belljar.io>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] parallels: add package config option
-Date: Sat, 20 Jan 2018 06:02:18 +0000
-Message-ID: <34070.patch.52747120c100@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] prl-tools: use kernel.moduleBuildDependencies instead of libelf
+Date: Sat, 20 Jan 2018 06:02:19 +0000
+Message-ID: <34070.patch.45fa79d43bdc@nixpkgs.nixlore.dev>
 In-Reply-To: <34070@nixpkgs.nixlore.dev>
 References: <34070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34070/commits/52747120c100c4a37c61725322e9216618b552cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34070/commits/45fa79d43bdca35ac71c7dfba907cb031349bcaa
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allows overriding of package with newer versions
 ---
- nixos/modules/virtualisation/parallels-guest.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/prl-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
-index e3b28780ed6b..36ca7f356d44 100644
---- a/nixos/modules/virtualisation/parallels-guest.nix
-+++ b/nixos/modules/virtualisation/parallels-guest.nix
-@@ -3,9 +3,7 @@
- with lib;
+diff --git a/pkgs/os-specific/linux/prl-tools/default.nix b/pkgs/os-specific/linux/prl-tools/default.nix
+index 593b810dae5d..b2ebab447e10 100644
+--- a/pkgs/os-specific/linux/prl-tools/default.nix
++++ b/pkgs/os-specific/linux/prl-tools/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "pic" "format" ];
  
- let
--
--  prl-tools = config.boot.kernelPackages.prl-tools;
--
-+  prl-tools = config.hardware.parallels.package;
- in
+   # also maybe python2 to generate xorg.conf
+-  nativeBuildInputs = [ p7zip undmg libelf ] ++ lib.optionals (!libsOnly) [ makeWrapper ];
++  nativeBuildInputs = [ p7zip undmg ] ++ lib.optionals (!libsOnly) [ makeWrapper ] ++ kernel.moduleBuildDependencies;
  
- {
-@@ -32,6 +30,16 @@ in
-           disable this to manually mount shares.
-         '';
-       };
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = config.boot.kernelPackages.prl-tools;
-+        defaultText = "config.boot.kernelPackages.prl-tools";
-+        example = literalExample "config.boot.kernelPackages.prl-tools";
-+        description = ''
-+          Defines which package to use for prl-tools. Override to change the version.
-+        '';
-+      };
-     };
+   inherit libsOnly;
  
-   };
