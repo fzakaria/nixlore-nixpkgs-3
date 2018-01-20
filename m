@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python: alembic: 0.9.6 -> 0.9.7
-Date: Sat, 20 Jan 2018 11:05:11 +0000
-Message-ID: <34077.patch.a50c20510062@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python: APScheduler: 3.5.0 -> 3.5.1
+Date: Sat, 20 Jan 2018 11:05:12 +0000
+Message-ID: <34077.patch.702bb0118306@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/a50c205100622007b025e65b1f1a820eb7d0771e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/702bb0118306ff8ce8770429d4eb359d606e2c6c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/alembic/default.nix | 4 ++--
+ pkgs/development/python-modules/APScheduler/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
-index 364f4cf9a3ab..54e1a753597c 100644
---- a/pkgs/development/python-modules/alembic/default.nix
-+++ b/pkgs/development/python-modules/alembic/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/APScheduler/default.nix b/pkgs/development/python-modules/APScheduler/default.nix
+index 931239c09872..8af07ece6873 100644
+--- a/pkgs/development/python-modules/APScheduler/default.nix
++++ b/pkgs/development/python-modules/APScheduler/default.nix
+@@ -20,12 +20,12 @@
+ 
  buildPythonPackage rec {
+   pname = "APScheduler";
+-  version = "3.5.0";
++  version = "3.5.1";
    name = "${pname}-${version}";
-   pname = "alembic";
--  version = "0.9.6";
-+  version = "0.9.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "042851ebe9efa07be6dc1395b1793b6c1d8964a39b73a0ce1649e2bcd41ea732";
-+    sha256 = "46f4849c6dce69f54dd5001b3215b6a983dee6b17512efee10e237fa11f20cfa";
+-    sha256 = "1ce44d5132b7951f4614067c88ca34cfee1ff97f6f0892581d79b636d83eab89";
++    sha256 = "952c8f46a11f32b9d5bfbe3e347dac2cdf0680d8b4799590dc9c3a9865b73b65";
    };
  
-   buildInputs = [ pytest pytestcov mock coverage ];
+   buildInputs = [
