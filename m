@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuclad: init at 0.2.4
-Date: Sat, 20 Jan 2018 15:46:22 +0000
-Message-ID: <34067.r90306814@nixpkgs.nixlore.dev>
-In-Reply-To: <34067@nixpkgs.nixlore.dev>
-References: <34067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3: init at 6.0.0
+Date: Sat, 20 Jan 2018 15:46:24 +0000
+Message-ID: <34066.r90306815@nixpkgs.nixlore.dev>
+In-Reply-To: <34066@nixpkgs.nixlore.dev>
+References: <34066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34067#pullrequestreview-90306814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34066#pullrequestreview-90306815
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+Failure for system: x86_64-darwin
 
 ```
-make[2]: Leaving directory '/tmp/nix-build-gnuclad.drv-0/gnuclad-0.2.4'
-make[1]: Leaving directory '/tmp/nix-build-gnuclad.drv-0/gnuclad-0.2.4'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/m22vxy7sdjy659np3na0c8hc5pdg9vdn-gnuclad
-shrinking /nix/store/m22vxy7sdjy659np3na0c8hc5pdg9vdn-gnuclad/bin/gnuclad
-strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m22vxy7sdjy659np3na0c8hc5pdg9vdn-gnuclad/bin 
-patching script interpreter paths in /nix/store/m22vxy7sdjy659np3na0c8hc5pdg9vdn-gnuclad
-checking for references to /tmp/nix-build-gnuclad.drv-0 in /nix/store/m22vxy7sdjy659np3na0c8hc5pdg9vdn-gnuclad...
-/nix/store/m22vxy7sdjy659np3na0c8hc5pdg9vdn-gnuclad
+Package ‘pypy3-5.10.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/development/interpreters/python/pypy/3/default.nix:137 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
