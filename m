@@ -1,17 +1,17 @@
-From: "setupminimal" <setupminimal@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Exec format error when installing bumblebee
-Date: Sat, 20 Jan 2018 01:18:20 +0000
-Message-ID: <30702.c359132542@nixpkgs.nixlore.dev>
-In-Reply-To: <30702@nixpkgs.nixlore.dev>
-References: <30702@nixpkgs.nixlore.dev>
+Subject: Re: Minecraft: manual configuration needed
+Date: Sat, 20 Jan 2018 08:10:20 +0000
+Message-ID: <30592.c359154809@nixpkgs.nixlore.dev>
+In-Reply-To: <30592@nixpkgs.nixlore.dev>
+References: <30592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30702#issuecomment-359132542
-X-GitHub-Login: setupminimal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30592#issuecomment-359154809
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the same fundamental error (`while setting up the build environment: executing ‘/nix/store/mf3jxszrlhzpmv1qraxb88fxnffq8mkr-bash-4.4-p12/bin/bash’: Exec format error`) trying to build glslang on nixos-17.09.
+There was some argument I saw whether there should be configuration options for packages when they aren't relevant to the rest of the NixOS config (e.g. ports are important for the firewall, but number of users wouldn't be).
 
-Readelf says that the bash executable is a 32-bit executable, and I'm on a 64-bit system. Any ideas?
+I'll see if I can find the relevant PR, but it contained a huge number of options, maybe someone remembers it. I'll edit this comment when I find it.
