@@ -1,62 +1,78 @@
 From: "Markus Kowalewski" <markus.kowalewski.uu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] openmpi: refactor
-Date: Sat, 20 Jan 2018 00:21:12 +0000
-Message-ID: <34065.patch.58765282f821@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mpi4py/h5py: fix test to run reliably with openmpi-3
+Date: Sat, 20 Jan 2018 00:21:13 +0000
+Message-ID: <34065.patch.aa83877cf874@nixpkgs.nixlore.dev>
 In-Reply-To: <34065@nixpkgs.nixlore.dev>
 References: <34065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34065/commits/58765282f821216795a75c5cc130a75a02120df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34065/commits/aa83877cf874f38d998262e25e5cf1e547181e2f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openmpi/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/h5py/default.nix   | 8 ++++++--
+ pkgs/development/python-modules/mpi4py/default.nix | 8 ++++++--
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index c8cfec3ab2dd..3f764b1d8453 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -7,8 +7,6 @@
- , enablePrefix ? false
- }:
+diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
+index e9bae3f82060..bdbdcdcc2e74 100644
+--- a/pkgs/development/python-modules/h5py/default.nix
++++ b/pkgs/development/python-modules/h5py/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, python, buildPythonPackage
+ , numpy, hdf5, cython, six, pkgconfig
+-, mpi4py ? null }:
++, mpi4py ? null, openssh }:
  
--with stdenv.lib;
--
- let
-   majorVersion = "3.0";
-   minorVersion = "0";
-@@ -26,15 +24,15 @@ in stdenv.mkDerivation rec {
+ assert hdf5.mpiSupport -> mpi4py != null && hdf5.mpi == mpi4py.mpi;
+ 
+@@ -24,6 +24,10 @@ in buildPythonPackage rec {
+ 
+   postConfigure = ''
+     ${python.executable} setup.py configure ${configure_flags}
++
++    # Needed to run the tests reliably. See:
++    # https://bitbucket.org/mpi4py/mpi4py/issues/87/multiple-test-errors-with-openmpi-30
++    ${optionalString mpiSupport "export OMPI_MCA_rmaps_base_oversubscribe=yes"}
    '';
  
-   buildInputs = with stdenv; [ gfortran zlib ]
--    ++ optional isLinux libnl
--    ++ optional (isLinux || isFreeBSD) rdma-core;
-+    ++ lib.optional isLinux libnl
-+    ++ lib.optional (isLinux || isFreeBSD) rdma-core;
- 
-   nativeBuildInputs = [ perl ];
- 
--  configureFlags = []
--    ++ optional stdenv.isLinux  "--with-libnl=${libnl.dev}"
--    ++ optional enableSGE "--with-sge"
--    ++ optional enablePrefix "--enable-mpirun-prefix-by-default"
-+  configureFlags = with stdenv; []
-+    ++ lib.optional isLinux  "--with-libnl=${libnl.dev}"
-+    ++ lib.optional enableSGE "--with-sge"
-+    ++ lib.optional enablePrefix "--enable-mpirun-prefix-by-default"
+   preBuild = if mpiSupport then "export CC=${mpi}/bin/mpicc" else "";
+@@ -33,7 +37,7 @@ in buildPythonPackage rec {
+     ++ optional mpiSupport mpi
+     ;
+   propagatedBuildInputs = [ numpy six]
+-    ++ optional mpiSupport mpi4py
++    ++ optionals mpiSupport [ mpi4py openssh ]
      ;
  
-   enableParallelBuilding = true;
-@@ -45,7 +43,7 @@ in stdenv.mkDerivation rec {
+   meta = {
+diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
+index fcbca62ff9df..9329d386099c 100644
+--- a/pkgs/development/python-modules/mpi4py/default.nix
++++ b/pkgs/development/python-modules/mpi4py/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchPypi, python, buildPythonPackage, mpi }:
++{ stdenv, fetchPypi, python, buildPythonPackage, mpi, openssh }:
  
-   doCheck = true;
+ buildPythonPackage rec {
+   pname = "mpi4py";
+@@ -28,11 +28,15 @@ buildPythonPackage rec {
+     # sometimes packages specify where files should be installed outside the usual
+     # python lib prefix, we override that back so all infrastructure (setup hooks)
+     # work as expected
++
++    # Needed to run the tests reliably. See:
++    # https://bitbucket.org/mpi4py/mpi4py/issues/87/multiple-test-errors-with-openmpi-30
++    export OMPI_MCA_rmaps_base_oversubscribe=yes
+   '';
  
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://www.open-mpi.org/;
-     description = "Open source MPI-3 implementation";
-     longDescription = "The Open MPI Project is an open source MPI-3 implementation that is developed and maintained by a consortium of academic, research, and industry partners. Open MPI is therefore able to combine the expertise, technologies, and resources from all across the High Performance Computing community in order to build the best MPI library available. Open MPI offers advantages for system and software vendors, application developers and computer science researchers.";
+   setupPyBuildFlags = ["--mpicc=${mpi}/bin/mpicc"];
+ 
+-  buildInputs = [ mpi ];
++  buildInputs = [ mpi openssh ];
+ 
+   meta = {
+     description =
