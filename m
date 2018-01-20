@@ -1,16 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "plchldr" <plchldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernel: fix cross compilation
-Date: Sat, 20 Jan 2018 11:18:38 +0000
-Message-ID: <33813.c359164118@nixpkgs.nixlore.dev>
-In-Reply-To: <33813@nixpkgs.nixlore.dev>
-References: <33813@nixpkgs.nixlore.dev>
+Subject: Re: Oracle JDK 8 gets upgraded to Oracle JDK 9 on `nix-env -u`
+Date: Sat, 20 Jan 2018 11:57:45 +0000
+Message-ID: <34005.c359166274@nixpkgs.nixlore.dev>
+In-Reply-To: <34005@nixpkgs.nixlore.dev>
+References: <34005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33813#issuecomment-359164118
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34005#issuecomment-359166274
+X-GitHub-Login: plchldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My example was bad, I was more interested in changing the platform like ` platform = lib.systems.platforms.pc64_simplekernel; }'` which works with your answer \o/
-I am glad I asked since the answer is not so trivial. I'll add it to the manual as it is handy until kernel config becomes easier. Once again my apologies for having hijacked the thread.
+`nix-env -i [name]` apparently searches in all package names for `name` and in case of multiple results choses one for you. If you want a bit more control in this case, you can use `nox`:
+```
+>nox oraclejdk-8u151                                                                                                                                                 
+Refreshing cache
+1 oraclejdk-8u151 (nixos.oraclejdk)
+2 oraclejdk-8u151 (nixos.oraclejdk8)
+Packages to install:
+```
+So I'm assuming that you actually installed the first attribute, but that shouldn't have changed recently .. did you perhaps override it somehow?
