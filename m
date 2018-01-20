@@ -1,31 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SDL2_{gfx,mixer,net,ttf}: fix Darwin build
-Date: Sat, 20 Jan 2018 21:16:29 +0000
-Message-ID: <34089.r90314871@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2018 21:16:47 +0000
+Message-ID: <34089.r90314880@nixpkgs.nixlore.dev>
 In-Reply-To: <34089@nixpkgs.nixlore.dev>
 References: <34089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34089#pullrequestreview-90314871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34089#pullrequestreview-90314880
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+Success for system: aarch64-linux
 
 ```
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 13696  100 13696    0     0  13696      0  0:00:01 --:--:--  0:00:01 76088
-
-
-100 63272  100 63272    0     0  63272      0  0:00:01 --:--:--  0:00:01  566k
-
-/nix/store/pfinsmw3pd0cpd9h7g0g994n9jbrxbr8-SDL2_gfx-1.0.1
-/nix/store/gc7xjyi5z5fi7a80if5myzv1gqb4jr32-SDL2_mixer-2.0.2
-/nix/store/81yjh9hhcksj32rv0hljan55sczcag6w-SDL2_net-2.0.1
-/nix/store/qxl0smqzvchn870gk5s122ak08waqa2c-SDL2_ttf-2.0.14
+copying path '/nix/store/am2jlyi40299w38k5iy0dlw7b1plvx5d-SDL2-2.0.7-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/qkq67g4xmq56b2gnhb6sy943s08zf1b6-SDL2_gfx-1.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/wwa18pwxr962j47687q6m4x1s9rpv4py-SDL2_ttf-2.0.14' from 'https://cache.nixos.org'...
+copying path '/nix/store/6cwsn2j4jqpk6als73rx7g6a75ynkcbm-SDL2_net-2.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/1x2jb5zfhwdic20x7g1xmnq5b2k6y7hq-smpeg2-svn412' from 'https://cache.nixos.org'...
+copying path '/nix/store/xbpps45zmhr9xcs9q11s8wrnw62x0wb4-SDL2_mixer-2.0.2' from 'https://cache.nixos.org'...
+/nix/store/qkq67g4xmq56b2gnhb6sy943s08zf1b6-SDL2_gfx-1.0.1
+/nix/store/xbpps45zmhr9xcs9q11s8wrnw62x0wb4-SDL2_mixer-2.0.2
+/nix/store/6cwsn2j4jqpk6als73rx7g6a75ynkcbm-SDL2_net-2.0.1
+/nix/store/wwa18pwxr962j47687q6m4x1s9rpv4py-SDL2_ttf-2.0.14
 ```
