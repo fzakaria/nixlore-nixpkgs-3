@@ -1,18 +1,32 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: chrome remote desktop
-Date: Sat, 20 Jan 2018 17:21:19 +0000
-Message-ID: <34084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] samba: 4.6.11 -> 4.7.4
+Date: Sat, 20 Jan 2018 17:23:15 +0000
+Message-ID: <34085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34084
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34085
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-There is no google remote desktop host package in nixpkgs. It seems like it would be possible to add it: [AUR](https://aur.archlinux.org/packages/chrome-remote-desktop/). I could try although I have very little experience with writing nix package expressions.
+###### Things done
+updated samba and then made it compile again
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34084
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34085
+base-commit: e842d449283e81eb8d84735eca67e8c5dc4f76ff
