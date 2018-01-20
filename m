@@ -1,32 +1,36 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] samba: 4.6.11 -> 4.7.4
-Date: Sat, 20 Jan 2018 17:23:15 +0000
-Message-ID: <34085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] samba: 4.6.11 -> 4.7.4
+Date: Sat, 20 Jan 2018 17:23:16 +0000
+Message-ID: <34085.patch.5ca7b34ed843@nixpkgs.nixlore.dev>
+In-Reply-To: <34085@nixpkgs.nixlore.dev>
+References: <34085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34085/commits/5ca7b34ed843a86a2b0c06a68c7fd6608d68b8ca
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-updated samba and then made it compile again
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34085
-base-commit: e842d449283e81eb8d84735eca67e8c5dc4f76ff
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 7e1ae7f60326..a0fecc183656 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -19,11 +19,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "samba-${version}";
+-  version = "4.6.11";
++  version = "4.7.4";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
+-    sha256 = "07gd41y4ajdiansfqa8c5wvrincgddfzyfgh1pf7g388zaq7l6q5";
++    sha256 = "0iw290n0q4l5s92d0f9yz27yp3rdfr6bvsmvg1xvd19g8p2d04pv";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
