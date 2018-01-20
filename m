@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python: pylast: 2.0.0 -> 2.1.0
-Date: Sat, 20 Jan 2018 11:05:40 +0000
-Message-ID: <34077.patch.b1dc19f7c9fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python: pyodbc: 4.0.21 -> 4.0.22
+Date: Sat, 20 Jan 2018 11:05:41 +0000
+Message-ID: <34077.patch.47ddc8283b9b@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/b1dc19f7c9fa2b0aa62aa013721ba9f37609a283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/47ddc8283b9b0a0d4a9d1ac2fdf95ddd406195df
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylast/default.nix | 4 ++--
+ pkgs/development/python-modules/pyodbc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 1fcc72115049..e9b4db49dbd9 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/pyodbc/default.nix b/pkgs/development/python-modules/pyodbc/default.nix
+index b236715a5d65..0fab9979aaca 100644
+--- a/pkgs/development/python-modules/pyodbc/default.nix
++++ b/pkgs/development/python-modules/pyodbc/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "pylast";
--  version = "2.0.0";
-+  version = "2.1.0";
+   pname = "pyodbc";
+-  version = "4.0.21";
++  version = "4.0.22";
    name = "${pname}-${version}";
+   disabled = isPyPy;  # use pypypdbc instead
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8e4d4962aa12d67bd357e1aa596a146b2e97afd943b5c9257e555014d13b3065";
-+    sha256 = "b9b51dc40a7d3ac3eee17ab5b462b8efb7f2c2ff195261ea846ae4e1168e1c5b";
+-    sha256 = "9655f84ca9e5cb2dfffff705601017420c840d55271ba62dd44f05383eff0329";
++    sha256 = "e2d742b42c8b92b10018c51d673fe72d925ab90d4dbaaccd4f209e10e228ba73";
    };
  
-   propagatedBuildInputs = [ certifi six ];
+   buildInputs = [ libiodbc ];
