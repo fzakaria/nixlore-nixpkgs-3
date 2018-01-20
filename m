@@ -1,35 +1,47 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ckb: Add option to restrict access to the devices to a particu...
-Date: Sat, 20 Jan 2018 00:00:41 +0000
-Message-ID: <34064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ckb: Add option to restrict access to the devices to a particular group
+Date: Sat, 20 Jan 2018 00:00:42 +0000
+Message-ID: <34064.patch.6ecd930919a6@nixpkgs.nixlore.dev>
+In-Reply-To: <34064@nixpkgs.nixlore.dev>
+References: <34064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34064/commits/6ecd930919a60c6747cae8cc6111ade088d554aa
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ar group
-
-###### Motivation for this change
-
-By default, the ckb daemon allows acces to its controlling socket to any process (chmod 666), which is kinda crazy. This PR allows to restrict access to a unix group.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/ckb.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34064
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/hardware/ckb.nix b/nixos/modules/hardware/ckb.nix
+index 8429572a8822..6a72dcfb34fe 100644
+--- a/nixos/modules/hardware/ckb.nix
++++ b/nixos/modules/hardware/ckb.nix
+@@ -10,6 +10,15 @@ in
+     options.hardware.ckb = {
+       enable = mkEnableOption "the Corsair keyboard/mouse driver";
+ 
++      gid = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        example = 100;
++        description = ''
++          Limit access to the ckb daemon to a particular group.
++        '';
++      };
++
+       package = mkOption {
+         type = types.package;
+         default = pkgs.ckb;
+@@ -26,7 +35,7 @@ in
+       systemd.services.ckb = {
+         description = "Corsair Keyboard Daemon";
+         wantedBy = ["multi-user.target"];
+-        script = "${cfg.package}/bin/ckb-daemon";
++        script = "${cfg.package}/bin/ckb-daemon${optionalString (cfg.gid != null) " --gid=${builtins.toString cfg.gid}"}";
+         serviceConfig = {
+           Restart = "always";
+           StandardOutput = "syslog";
