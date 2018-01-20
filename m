@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python: raven: 6.4.0 -> 6.5.0
-Date: Sat, 20 Jan 2018 11:05:44 +0000
-Message-ID: <34077.patch.a40f160d072c@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python: regex: 2017.12.12 -> 2018.01.10
+Date: Sat, 20 Jan 2018 11:05:45 +0000
+Message-ID: <34077.patch.bea86ca20c66@nixpkgs.nixlore.dev>
 In-Reply-To: <34077@nixpkgs.nixlore.dev>
 References: <34077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/a40f160d072c5ec7af72f722c43398207464ee00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34077/commits/bea86ca20c6689f12d158b3039407f33f4d92247
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/raven/default.nix | 4 ++--
+ pkgs/development/python-modules/regex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/raven/default.nix b/pkgs/development/python-modules/raven/default.nix
-index c13f08da7bab..b6cc70ed787c 100644
---- a/pkgs/development/python-modules/raven/default.nix
-+++ b/pkgs/development/python-modules/raven/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
+index a1349ae5c36d..c6279f5e7c41 100644
+--- a/pkgs/development/python-modules/regex/default.nix
++++ b/pkgs/development/python-modules/regex/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "raven";
--  version = "6.4.0";
-+  version = "6.5.0";
+   pname = "regex";
+-  version = "2017.12.12";
++  version = "2018.01.10";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "00m985w9fja2jf8dpvdhygcr26rwabxkgvcc2v5j6v7d6lrvpvdq";
-+    sha256 = "84da75114739191bdf2388f296ffd6177e83567a7fbaf2701e034ad6026e4f3b";
+-    sha256 = "ee069308c2757e565cc2b6f417ba5288e76cfe4c1764b6826063f4fbd53219d7";
++    sha256 = "139678fc013b75e486e580c39b4c52d085ed7362e400960f8be1711a414f16b5";
    };
  
-   # way too many dependencies to run tests
+   meta = {
