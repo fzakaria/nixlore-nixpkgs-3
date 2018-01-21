@@ -1,15 +1,32 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lldb/lldb_5 does not build anymore
-Date: Sun, 21 Jan 2018 00:12:44 +0000
-Message-ID: <34087.c359212609@nixpkgs.nixlore.dev>
-In-Reply-To: <34087@nixpkgs.nixlore.dev>
-References: <34087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octopus: init at 7.2
+Date: Sun, 21 Jan 2018 01:34:16 +0000
+Message-ID: <34094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34087#issuecomment-359212609
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34094
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this will be fixed once https://github.com/NixOS/nixpkgs/pull/33953 is in master.
+###### Motivation for this change
+
+###### Things done
+Test suite runs all relevant tests (one minor failure).
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34094
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
