@@ -1,43 +1,33 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdm doesn't show a session chooser
-Date: Sun, 21 Jan 2018 13:01:44 +0000
-Message-ID: <34101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] jetbrain-editors: 2017.3.2 -> 2017.3.3
+Date: Sun, 21 Jan 2018 13:03:35 +0000
+Message-ID: <34102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34101
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34102
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
-In the NixOS configuration.nix enable two desktops and gdm, e.g.
-```nix
-    desktopManager = {
-      gnome3.enable = true;
-      xterm.enable = true;
-      plasma5.enable = false;
-    };
+###### Motivation for this change
 
-    displayManager = {
-      gdm.enable = true;
-      gdm.wayland = false; #not sure if this is important but I don't use wayland
-    };
-  };
-```
+New minor releases, I am only using IDEA, though.
 
-Boot the system to gdm and note that there is not way of choosing the session. 
-I'd expect there to be a button that allows to choose the session used for the next login.
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.14, NixOS, 17.09.2823.fd0abdcebc1 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-unstable-18.03pre125750.a6dca042722, nixos-17.09.2823.fd0abdcebc1"`
- - channels(steveej): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34101
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34102
+base-commit: 962e79ef32c95435eca1c84856fdc9941ce06720
