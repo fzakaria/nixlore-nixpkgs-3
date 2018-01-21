@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gpp: init at 2.25 and add @nmattia as maintainer
-Date: Sun, 21 Jan 2018 17:48:04 +0000
-Message-ID: <34098.r90339178@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2018 17:48:07 +0000
+Message-ID: <34098.r90339181@nixpkgs.nixlore.dev>
 In-Reply-To: <34098@nixpkgs.nixlore.dev>
 References: <34098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34098#pullrequestreview-90339178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34098#pullrequestreview-90339181
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
  --nostdinc : don't search standard directories for files to include
@@ -24,5 +24,5 @@ Success for system: x86_64-darwin
  --version : display version information and exit
  -h, --help : display this message and exit
 
-/nix/store/57ibhgm69nszf4bj4bf7vsymx1cvvvp7-gpp-2.25
+/nix/store/kw8i2z5vc49hmfzp38sbrx46f16h7v21-gpp-2.25
 ```
