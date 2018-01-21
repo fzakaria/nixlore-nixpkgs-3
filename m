@@ -1,42 +1,27 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixie: 1356 -> 1367
-Date: Sun, 21 Jan 2018 22:38:22 +0000
-Message-ID: <34118.patch.e65315cecee9@nixpkgs.nixlore.dev>
-In-Reply-To: <34118@nixpkgs.nixlore.dev>
-References: <34118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update hy to latest version
+Date: Sun, 21 Jan 2018 22:38:48 +0000
+Message-ID: <34116.r90347425@nixpkgs.nixlore.dev>
+In-Reply-To: <34116@nixpkgs.nixlore.dev>
+References: <34116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34118/commits/e65315cecee9273f4e05d125b289f46b421fad80
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34116#pullrequestreview-90347425
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/pixie/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failure for system: aarch64-linux
+```
 
-diff --git a/pkgs/development/interpreters/pixie/default.nix b/pkgs/development/interpreters/pixie/default.nix
-index d41977b4f5cc..a2ed092048c8 100644
---- a/pkgs/development/interpreters/pixie/default.nix
-+++ b/pkgs/development/interpreters/pixie/default.nix
-@@ -3,7 +3,7 @@
-   variant ? "jit", buildWithPypy ? false }:
- 
- let
--  commit-count = "1356";
-+  commit-count = "1367";
-   common-flags = "--thread --gcrootfinder=shadowstack --continuation";
-   variants = {
-     jit = { flags = "--opt=jit"; target = "target.py"; };
-@@ -13,8 +13,8 @@ let
-   };
-   pixie-src = fetchgit {
-     url = "https://github.com/pixie-lang/pixie.git";
--    rev = "d2a4267ea088f711af36a74928e8dfd8360584ad";
--    sha256 = "1asf6yx7zy9cx4bsg8iai57dy3r3m45xcmkmw2vix70xvfy23ryf";
-+    rev = "d76adb041a4968906bf22575fee7a572596e5796";
-+    sha256 = "1lq2cd9gg6f0myswjdvd75jhmbk035zzmz40mc4ny8sdkpbd5v9l";
-   };
-   pypy-tag = "91db1a9";
-   pypy-src = fetchurl {
+----------------------------------------------------------------------
+Ran 34 tests in 80.648s
+
+FAILED (errors=2, skipped=1)
+Test failed: <unittest.runner.TextTestResult run=34 errors=2 failures=0>
+error: Test failed: <unittest.runner.TextTestResult run=34 errors=2 failures=0>
+builder for '/nix/store/qn1ngp1a3ysn67km59srqv10pxj8iqca-python2.7-astor-0.6.2.drv' failed with exit code 1
+cannot build derivation '/nix/store/9hayfa2bmj9pl1hc3nd8mrfbbjxk2kv8-hy-0.13.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/9hayfa2bmj9pl1hc3nd8mrfbbjxk2kv8-hy-0.13.1.drv' failed
+```
