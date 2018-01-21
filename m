@@ -1,48 +1,42 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixie: 1356 -> 1367
-Date: Sun, 21 Jan 2018 22:38:21 +0000
-Message-ID: <34118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixie: 1356 -> 1367
+Date: Sun, 21 Jan 2018 22:38:22 +0000
+Message-ID: <34118.patch.e65315cecee9@nixpkgs.nixlore.dev>
+In-Reply-To: <34118@nixpkgs.nixlore.dev>
+References: <34118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34118/commits/e65315cecee9273f4e05d125b289f46b421fad80
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update pixie to latest git version: https://github.com/pixie-lang/pixie/commit/d76adb041a4968906bf22575fee7a572596e5796
-
-Pixie compiles successfully, but running it fails with:
-```
-± ./result/bin/pixie
-in internal function run_load_stdlib
-
-in internal function load-ns
-
-in internal function load-file
-
-in internal function load-reader
-
-RuntimeException: <inst pixie.stdlib.Keyword> Var assoc is undefined
-```
-@alekcz do you have an idea, what's going on?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/pixie/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34118
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/interpreters/pixie/default.nix b/pkgs/development/interpreters/pixie/default.nix
+index d41977b4f5cc..a2ed092048c8 100644
+--- a/pkgs/development/interpreters/pixie/default.nix
++++ b/pkgs/development/interpreters/pixie/default.nix
+@@ -3,7 +3,7 @@
+   variant ? "jit", buildWithPypy ? false }:
+ 
+ let
+-  commit-count = "1356";
++  commit-count = "1367";
+   common-flags = "--thread --gcrootfinder=shadowstack --continuation";
+   variants = {
+     jit = { flags = "--opt=jit"; target = "target.py"; };
+@@ -13,8 +13,8 @@ let
+   };
+   pixie-src = fetchgit {
+     url = "https://github.com/pixie-lang/pixie.git";
+-    rev = "d2a4267ea088f711af36a74928e8dfd8360584ad";
+-    sha256 = "1asf6yx7zy9cx4bsg8iai57dy3r3m45xcmkmw2vix70xvfy23ryf";
++    rev = "d76adb041a4968906bf22575fee7a572596e5796";
++    sha256 = "1lq2cd9gg6f0myswjdvd75jhmbk035zzmz40mc4ny8sdkpbd5v9l";
+   };
+   pypy-tag = "91db1a9";
+   pypy-src = fetchurl {
