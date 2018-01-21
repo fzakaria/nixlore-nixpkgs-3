@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geis: fix python programs
-Date: Sun, 21 Jan 2018 09:23:04 +0000
-Message-ID: <34036.rc162805445@nixpkgs.nixlore.dev>
-In-Reply-To: <34036.patch.aa54ac3b512b@nixpkgs.nixlore.dev>
-References: <34036@nixpkgs.nixlore.dev> <34036.patch.aa54ac3b512b@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install --chroot option
+Date: Sun, 21 Jan 2018 10:19:00 +0000
+Message-ID: <34033.c359237709@nixpkgs.nixlore.dev>
+In-Reply-To: <34033@nixpkgs.nixlore.dev>
+References: <34033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34036#discussion_r162805445
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34033#issuecomment-359237709
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/geis/default.nix b/pkgs/development/libraries/geis/default.nix
-> @@ -25,8 +31,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +  buildInputs = [ atk dbus_libs evemu frame gdk_pixbuf gobjectIntrospection grail
-> +    gtk3 libX11 libXext libXi libXtst pango python3Packages.python xorgserver
-> +  ];
-> +
-> +  preFixup = ''
-> +    buildPythonPath "$out $pythonPath"
-> +    gappsWrapperArgs+=(--prefix PYTHONPATH : "$program_PYTHONPATH")
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "$out/lib")
-
-Patching the code to hardcode a path to the required libraries is the preferred solution.
+Perhaps systemd-nspawn would be a better option for entering the system properly?
