@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: symlink all programs that do not need wrapping
-Date: Sun, 21 Jan 2018 10:57:19 +0000
-Message-ID: <33110.c359239690@nixpkgs.nixlore.dev>
-In-Reply-To: <33110@nixpkgs.nixlore.dev>
-References: <33110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stunnel: add module
+Date: Sun, 21 Jan 2018 11:23:08 +0000
+Message-ID: <33151.merged.1516533788@nixpkgs.nixlore.dev>
+In-Reply-To: <33151@nixpkgs.nixlore.dev>
+References: <33151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33110#issuecomment-359239690
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33151
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314: now these PRs have been merged.
+Merged into master as 04c4c0108997543d4668e535c9ec225fec375478.
