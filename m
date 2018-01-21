@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: Fix CVE-2017-15105
-Date: Sun, 21 Jan 2018 18:29:13 +0000
-Message-ID: <34114.c359269273@nixpkgs.nixlore.dev>
-In-Reply-To: <34114@nixpkgs.nixlore.dev>
-References: <34114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tablib: 0.10.0 -> 0.12.1
+Date: Sun, 21 Jan 2018 18:42:45 +0000
+Message-ID: <34115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34114#issuecomment-359269273
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34115
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash all together, though we can do it with the green button as well.  I believe the update is the best course, to `staging` and `release-17.09` branches.  /cc maintainers @fpletz, @ehmry.
+(cherry picked from commit c32302514091966797580f17b5ba81f7f81b7e28)
+
+###### Motivation for this change
+
+See #33728
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34115
+base-commit: fbe17703ab437cd294d1d97bb3bc5395cea74b64
