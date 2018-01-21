@@ -1,26 +1,33 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "tiramiseb" <tiramiseb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: XDG_DATA_DIRS reinitalized to an incomplete value by zshenv
-Date: Sun, 21 Jan 2018 12:01:21 +0000
-Message-ID: <33219.c359243153@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2018 12:10:25 +0000
+Message-ID: <33219.c359243728@nixpkgs.nixlore.dev>
 In-Reply-To: <33219@nixpkgs.nixlore.dev>
 References: <33219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33219#issuecomment-359243153
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33219#issuecomment-359243728
+X-GitHub-Login: tiramiseb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a simple demonstration. My default shell is bash, I enabled `programs.zsh` and then I get
+Could you please telle me more about "when an graphical login is started the environment is typically set up through bash"? I'm not an expert of this area, so I'm not sure I understand what you are saying.
 
-```console
-$ echo $SHELL
-/run/current-system/sw/bin/bash
+What is sure is that I have no `__ETC_*_SOURCES` related to Bash in my environment
+
+----
+
+Regarding the zprofile file, indeed it is not loaded when I start a terminal. However, when I start zsh with the `--login` option, this file is correctly loaded but there is no impact on the value of XDG_DATA_DIRS.
+
+-----
+
+I confirm your last assertion (I don't understand the relation with the current issue, but if it can help, I'm happy to help):
+```
+$ echo $SHELL        
+/run/current-system/sw/bin/zsh
 $ EDITOR=vim zsh -c 'echo $EDITOR'
-nano
+vim
 $ EDITOR=vim bash -c 'echo $EDITOR'
 vim
 ```
-
-I believe a person having zsh as their default shell will get the output "vim" in both cases.
