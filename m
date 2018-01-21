@@ -1,27 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm doesn't show a session chooser
-Date: Sun, 21 Jan 2018 13:46:03 +0000
-Message-ID: <34101.c359249548@nixpkgs.nixlore.dev>
-In-Reply-To: <34101@nixpkgs.nixlore.dev>
-References: <34101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Configure aarch64 toolchain
+Date: Sun, 21 Jan 2018 13:49:31 +0000
+Message-ID: <34105.c359249775@nixpkgs.nixlore.dev>
+In-Reply-To: <34105@nixpkgs.nixlore.dev>
+References: <34105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34101#issuecomment-359249548
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34105#issuecomment-359249775
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like [the patch we're using to modify the session lookup path](https://github.com/NixOS/nixpkgs/blob/69698ec11cc0619d84b14764fa9e708fe7e7223c/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch) is not working as expected.
-I have verified this by testing the default paths with an ugly activationScripts hack in my configuration:
-```nix
-  system.activationScripts.etcX11sessinos = ''
-    echo "setting up /etc/X11/sessions..."
-    mkdir -p /etc/X11
-    [[ ! -L /etc/X11/sessions ]] || rm /etc/X11/sessions
-    ln -sf ${config.services.xserver.displayManager.session.desktops} /etc/X11/sessions
-  '';
-```
-This allows gdm to find the installed desktop sessions.
-
-/cc @jtojnar
+Yeah, I checked some time back that Arch Linux ARM applies a similar patch to Chromium but for some reason their patch didn't work for us. So this approach should be perfectly fine. Let me build-test this.
