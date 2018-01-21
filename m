@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbuild: platform version
-Date: Sun, 21 Jan 2018 02:28:56 +0000
-Message-ID: <34088.r90320006@nixpkgs.nixlore.dev>
-In-Reply-To: <34088@nixpkgs.nixlore.dev>
-References: <34088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octopus: init at 7.2
+Date: Sun, 21 Jan 2018 02:31:34 +0000
+Message-ID: <34094.r90320047@nixpkgs.nixlore.dev>
+In-Reply-To: <34094@nixpkgs.nixlore.dev>
+References: <34094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34088#pullrequestreview-90320006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34094#pullrequestreview-90320047
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Failure for system: aarch64-linux
 
 ```
-copying path '/nix/store/kd1d7b7jhlc015fsjw9s0frhia3ybmcl-stdenv' from 'https://cache.nixos.org'...
-building '/nix/store/s7mml3m80mwafmyrznvkaxcgqmlhmj89-xcbuild-wrapper-0.1.2-pre.drv'...
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/76bck6yqg8sk53aw8vybax9w94nwsl4a-xcbuild-wrapper-0.1.2-pre
-strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/76bck6yqg8sk53aw8vybax9w94nwsl4a-xcbuild-wrapper-0.1.2-pre/bin
-patching script interpreter paths in /nix/store/76bck6yqg8sk53aw8vybax9w94nwsl4a-xcbuild-wrapper-0.1.2-pre
-checking for references to /build in /nix/store/76bck6yqg8sk53aw8vybax9w94nwsl4a-xcbuild-wrapper-0.1.2-pre...
-/nix/store/76bck6yqg8sk53aw8vybax9w94nwsl4a-xcbuild-wrapper-0.1.2-pre
+make[3]: *** [Makefile:751: test-suite.log] Error 1
+make[3]: Leaving directory '/build/gsl-2.4/linalg'
+make[2]: *** [Makefile:859: check-TESTS] Error 2
+make[2]: Leaving directory '/build/gsl-2.4/linalg'
+make[1]: *** [Makefile:930: check-am] Error 2
+make[1]: Leaving directory '/build/gsl-2.4/linalg'
+make: *** [Makefile:961: check-recursive] Error 1
+builder for '/nix/store/25adkpa9ma0fsyy5rx6nh0vkcdhv7az8-gsl-2.4.drv' failed with exit code 2
+cannot build derivation '/nix/store/cxp46v6c9xarfd3mbg4c8v8jqfp64cgb-octopus-7.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/cxp46v6c9xarfd3mbg4c8v8jqfp64cgb-octopus-7.2.drv' failed
 ```
