@@ -1,33 +1,30 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "Nicolas Mattia" <nicolas@nmattia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gpp: init at 2.25 and add @nmattia as maintainer
-Date: Sun, 21 Jan 2018 12:25:36 +0000
-Message-ID: <34098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add nmattia
+Date: Sun, 21 Jan 2018 12:25:37 +0000
+Message-ID: <34098.patch.0ee27ccc813a@nixpkgs.nixlore.dev>
+In-Reply-To: <34098@nixpkgs.nixlore.dev>
+References: <34098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34098/commits/0ee27ccc813af5971b09ba11d153a625edaceff1
 X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The handy [gpp](https://github.com/logological/gpp) tool was not yet available in Nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34098
-base-commit: 4532826e99e1d0eda2044189538a99a0ac458af4
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index f839d025129e..9f9234f18a55 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -485,6 +485,7 @@
+   nico202 = "Nicolò Balzarotti <anothersms@gmail.com>";
+   NikolaMandic = "Ratko Mladic <nikola@mandic.email>";
+   nixy = "Andrew R. M. <nixy@nixy.moe>";
++  nmattia = "Nicolas Mattia <nicolas@nmattia.com>";
+   nocoolnametom = "Tom Doggett <nocoolnametom@gmail.com>";
+   notthemessiah = "Brian Cohen <brian.cohen.88@gmail.com>";
+   np = "Nicolas Pouillard <np.nix@nicolaspouillard.fr>";
