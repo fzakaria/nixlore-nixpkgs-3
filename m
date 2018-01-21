@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
-Date: Sun, 21 Jan 2018 10:51:41 +0000
-Message-ID: <33980.c359239399@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2018 10:51:48 +0000
+Message-ID: <33980.r90327820@nixpkgs.nixlore.dev>
 In-Reply-To: <33980@nixpkgs.nixlore.dev>
 References: <33980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#issuecomment-359239399
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#pullrequestreview-90327820
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cargo-vendor
+Failure for system: x86_64-linux
+
+```
+error: attribute ‘cargo-vendor’ in selection path ‘cargo-vendor’ not found
+```
