@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Oracle JDK 8 gets upgraded to Oracle JDK 9 on `nix-env -u`
-Date: Sun, 21 Jan 2018 10:23:30 +0000
-Message-ID: <34005.c359237928@nixpkgs.nixlore.dev>
-In-Reply-To: <34005@nixpkgs.nixlore.dev>
-References: <34005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {llvm,clang}-{4,5}: don't rebuild entire projects just to get manpages
+Date: Sun, 21 Jan 2018 10:37:48 +0000
+Message-ID: <33948.r90327451@nixpkgs.nixlore.dev>
+In-Reply-To: <33948@nixpkgs.nixlore.dev>
+References: <33948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34005#issuecomment-359237928
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33948#pullrequestreview-90327451
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-env -u` has the same problem as `nix-env -i` without `-A`. See https://nixos.wiki/wiki/FAQ/nix-env_-iA for details; if you want to have a declarative specification of which packages to have installed, I'd suggest creating an overlay like [LnL's](https://gist.github.com/LnL7/570349866bb69467d0caf5cb175faa74) and running `nix-rebuild` to update your software.
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
