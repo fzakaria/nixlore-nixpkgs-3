@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added support for Factorio's experimental branch.
-Date: Sun, 21 Jan 2018 20:06:46 +0000
-Message-ID: <33957.c359276414@nixpkgs.nixlore.dev>
-In-Reply-To: <33957@nixpkgs.nixlore.dev>
-References: <33957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.multidict: 3.3.2 -> 4.0.0
+Date: Sun, 21 Jan 2018 20:12:47 +0000
+Message-ID: <33931.merged.1516565567@nixpkgs.nixlore.dev>
+In-Reply-To: <33931@nixpkgs.nixlore.dev>
+References: <33931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33957#issuecomment-359276414
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33931
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not see any problems but structural changes like these are better judged by the maintainers. cc @Baughn and @elitak
+Merged into master as 58e78238e7cfd74441a3f2666f0407cb4247e421.
