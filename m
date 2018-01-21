@@ -1,43 +1,32 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: Configure aarch64 toolchain
-Date: Sun, 21 Jan 2018 13:44:55 +0000
-Message-ID: <34105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Configure aarch64 toolchain
+Date: Sun, 21 Jan 2018 13:44:56 +0000
+Message-ID: <34105.patch.7a8754c082a7@nixpkgs.nixlore.dev>
+In-Reply-To: <34105@nixpkgs.nixlore.dev>
+References: <34105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34105/commits/7a8754c082a7a0bfed6e2b332e0e2ece9e5e99ca
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Running chromium on aarch64.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (aarch64 only)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/chromium/common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-So far as I can tell, there's nothing about the build process for chromium that doesn't work on aarch64, except for the toolchain configuration. Removing the prefix makes it build and run.
-
-After building this I noticed the following, which probably isn't having any effect.
-```
-      # use our own nodejs
-      mkdir -p third_party/node/linux/node-linux-x64/bin
-      ln -s $(which node) third_party/node/linux/node-linux-x64/bin/node
-```
-It took a number of days for this build, (admittedly with two cores idle, which is the default for this package). I don't know how viable it is to iterate on this, so I'm presenting it in its current state. Having the package build and run is better than not building at all, even if it's not perfect.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34105
-base-commit: 94276da9e98691be7d083b06301c3e434ba2cfa4
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index ee26588cbc57..e9032ee7675c 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -201,6 +201,9 @@ let
+             \! -regex '.*\.\(gn\|gni\|isolate\|py\)' \
+             -delete
+       done
++    '' + optionalString stdenv.isAarch64 ''
++      substituteInPlace build/toolchain/linux/BUILD.gn \
++        --replace 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
+     '';
+ 
+     gnFlags = mkGnFlags ({
