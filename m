@@ -1,15 +1,15 @@
-From: "Stekke" <Stekke@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Cava to 0.6.0
-Date: Sun, 21 Jan 2018 10:24:03 +0000
-Message-ID: <34090.c359237947@nixpkgs.nixlore.dev>
-In-Reply-To: <34090@nixpkgs.nixlore.dev>
-References: <34090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.react-native-cli: init at 2.0.1
+Date: Sun, 21 Jan 2018 10:29:40 +0000
+Message-ID: <34097.c359238248@nixpkgs.nixlore.dev>
+In-Reply-To: <34097@nixpkgs.nixlore.dev>
+References: <34097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34090#issuecomment-359237947
-X-GitHub-Login: Stekke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34097#issuecomment-359238248
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm Hi, your PR works correctly. Thank you!
+currently running `nox-review` against this PR :)
