@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: init at 0.5.0
-Date: Sun, 21 Jan 2018 17:44:40 +0000
-Message-ID: <34096.r90339103@nixpkgs.nixlore.dev>
-In-Reply-To: <34096@nixpkgs.nixlore.dev>
-References: <34096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] initrd-network: Document the need for modules
+Date: Sun, 21 Jan 2018 17:45:08 +0000
+Message-ID: <34112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34096#pullrequestreview-90339103
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34112
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+###### Motivation for this change
 
-```
-                       ^~~~~~~~~~
-src/utils/screengrabber.cpp:51:10: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
-src/utils/screengrabber.cpp:38:8: error: case value is not a constant expression
-                case m_info.GNOME: {
-                     ^~~~~~~~~~~~
-src/utils/screengrabber.cpp:38:8: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
-2 errors generated.
-make: *** [Makefile:2074: screengrabber.o] Error 1
-builder for '/nix/store/jlahkn045lp2p0mf2zr0r3hdkrkagnwy-flameshot-0.5.0.drv' failed with exit code 2
-error: build of '/nix/store/jlahkn045lp2p0mf2zr0r3hdkrkagnwy-flameshot-0.5.0.drv' failed
-```
+Without the right kernel module, this setting does nothing at all. Ideally nixos-generate-config would figure it out, but let's at least document it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34112
+base-commit: 9858950687a83f325fbda07b8dce866cae1d253f
