@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] octopus: init at 7.2
-Date: Sun, 21 Jan 2018 02:31:34 +0000
-Message-ID: <34094.r90320047@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2018 02:58:52 +0000
+Message-ID: <34094.r90320409@nixpkgs.nixlore.dev>
 In-Reply-To: <34094@nixpkgs.nixlore.dev>
 References: <34094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34094#pullrequestreview-90320047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34094#pullrequestreview-90320409
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Failure for system: x86_64-darwin
 
 ```
-make[3]: *** [Makefile:751: test-suite.log] Error 1
-make[3]: Leaving directory '/build/gsl-2.4/linalg'
-make[2]: *** [Makefile:859: check-TESTS] Error 2
-make[2]: Leaving directory '/build/gsl-2.4/linalg'
-make[1]: *** [Makefile:930: check-am] Error 2
-make[1]: Leaving directory '/build/gsl-2.4/linalg'
-make: *** [Makefile:961: check-recursive] Error 1
-builder for '/nix/store/25adkpa9ma0fsyy5rx6nh0vkcdhv7az8-gsl-2.4.drv' failed with exit code 2
-cannot build derivation '/nix/store/cxp46v6c9xarfd3mbg4c8v8jqfp64cgb-octopus-7.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/cxp46v6c9xarfd3mbg4c8v8jqfp64cgb-octopus-7.2.drv' failed
+Package ‘octopus-7.2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/science/chemistry/octopus/default.nix:41 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
