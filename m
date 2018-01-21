@@ -1,33 +1,33 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] initrd-network: Document the need for modules
-Date: Sun, 21 Jan 2018 17:45:08 +0000
-Message-ID: <34112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] initrd-network: Document the need for modules
+Date: Sun, 21 Jan 2018 17:45:09 +0000
+Message-ID: <34112.patch.5c5259d68df6@nixpkgs.nixlore.dev>
+In-Reply-To: <34112@nixpkgs.nixlore.dev>
+References: <34112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34112/commits/5c5259d68df6b39e43c47b430011e321a8f35040
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without the right kernel module, this setting does nothing at all. Ideally nixos-generate-config would figure it out, but let's at least document it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/initrd-network.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34112
-base-commit: 9858950687a83f325fbda07b8dce866cae1d253f
+diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
+index 6e226c190609..bb50d3c57b31 100644
+--- a/nixos/modules/system/boot/initrd-network.nix
++++ b/nixos/modules/system/boot/initrd-network.nix
+@@ -40,6 +40,10 @@ in
+         kernel documentation</link>.  Otherwise, if
+         <option>networking.useDHCP</option> is enabled, an IP address
+         is acquired using DHCP.
++
++        You should add the module(s) required for your network card to
++        boot.initrd.availableKernelModules. lspci -v -s <ethernet controller>
++        will tell you which.
+       '';
+     };
+ 
