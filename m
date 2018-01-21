@@ -1,27 +1,48 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update hy to latest version
-Date: Sun, 21 Jan 2018 22:37:59 +0000
-Message-ID: <34116.r90347385@nixpkgs.nixlore.dev>
-In-Reply-To: <34116@nixpkgs.nixlore.dev>
-References: <34116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixie: 1356 -> 1367
+Date: Sun, 21 Jan 2018 22:38:21 +0000
+Message-ID: <34118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34116#pullrequestreview-90347385
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34118
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
-```
+###### Motivation for this change
 
-----------------------------------------------------------------------
-Ran 34 tests in 21.944s
+Update pixie to latest git version: https://github.com/pixie-lang/pixie/commit/d76adb041a4968906bf22575fee7a572596e5796
 
-FAILED (errors=2, skipped=1)
-Test failed: <unittest.runner.TextTestResult run=34 errors=2 failures=0>
-error: Test failed: <unittest.runner.TextTestResult run=34 errors=2 failures=0>
-builder for ‘/nix/store/cxbhq1r565yhqx7q7q3dvd08dvzc20lr-python2.7-astor-0.6.2.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/ljd3l276hijmnjdzdmk8pd4baxqkisbl-hy-0.13.1.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/ljd3l276hijmnjdzdmk8pd4baxqkisbl-hy-0.13.1.drv’ failed
+Pixie compiles successfully, but running it fails with:
 ```
+± ./result/bin/pixie
+in internal function run_load_stdlib
+
+in internal function load-ns
+
+in internal function load-file
+
+in internal function load-reader
+
+RuntimeException: <inst pixie.stdlib.Keyword> Var assoc is undefined
+```
+@alekcz do you have an idea, what's going on?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34118
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
