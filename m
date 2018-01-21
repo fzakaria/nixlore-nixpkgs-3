@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build Telegram on unstable
-Date: Sun, 21 Jan 2018 15:36:32 +0000
-Message-ID: <34010.closed.1516548992@nixpkgs.nixlore.dev>
-In-Reply-To: <34010@nixpkgs.nixlore.dev>
-References: <34010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-vendor: Build from source using carnix
+Date: Sun, 21 Jan 2018 17:08:43 +0000
+Message-ID: <33980.r90338117@nixpkgs.nixlore.dev>
+In-Reply-To: <33980@nixpkgs.nixlore.dev>
+References: <33980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34010
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33980#pullrequestreview-90338117
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Failure for system: x86_64-darwin
+
+```
+error: attribute 'cargo-vendor' in selection path 'cargo-vendor' not found
+```
