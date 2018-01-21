@@ -1,15 +1,32 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tablib: 0.10.0 -> 0.12.1
-Date: Sun, 21 Jan 2018 20:58:08 +0000
-Message-ID: <34115.c359280308@nixpkgs.nixlore.dev>
-In-Reply-To: <34115@nixpkgs.nixlore.dev>
-References: <34115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bpython: fetch from PyPi
+Date: Sun, 21 Jan 2018 21:03:56 +0000
+Message-ID: <34117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34115#issuecomment-359280308
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34117
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the "re-enable on Python 3" part from the tile of this PR and from the message of the commit produced by the cherry-picking, as that part of the change doesn't apply to `master`, where `tablib` hadn't been disabled for Python 3.
+###### Motivation for this change
+0.17 recently got released on PyPi, so we can stop fetching it from github
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34117
+base-commit: fbe17703ab437cd294d1d97bb3bc5395cea74b64
