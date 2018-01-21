@@ -1,31 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spectre-meltdown-checker: 0.31 -> 0.32
-Date: Sun, 21 Jan 2018 14:56:06 +0000
-Message-ID: <34106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spectre-meltdown-checker: 0.31 -> 0.32
+Date: Sun, 21 Jan 2018 14:56:07 +0000
+Message-ID: <34106.patch.286889e6b513@nixpkgs.nixlore.dev>
+In-Reply-To: <34106@nixpkgs.nixlore.dev>
+References: <34106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34106/commits/286889e6b51301fe2f4704bfd058cc6b39e9c496
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/spectre-meltdown-checker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34106
-base-commit: d1a04efbf7dc593903355e64e8b52cc5a6d00551
+diff --git a/pkgs/tools/security/spectre-meltdown-checker/default.nix b/pkgs/tools/security/spectre-meltdown-checker/default.nix
+index 65377538fc16..9fa6307ebdec 100644
+--- a/pkgs/tools/security/spectre-meltdown-checker/default.nix
++++ b/pkgs/tools/security/spectre-meltdown-checker/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, makeWrapper, coreutils, binutils-unwrapped }:
++{ stdenv, fetchFromGitHub, makeWrapper, coreutils, binutils-unwrapped }:
+ 
+ stdenv.mkDerivation rec {
+   name = "spectre-meltdown-checker-${version}";
+-  version = "0.31";
++  version = "0.32";
+ 
+   src = fetchFromGitHub {
+     owner = "speed47";
+     repo = "spectre-meltdown-checker";
+     rev = "v${version}";
+-    sha256 = "14g5q2prd5w2zhwi7sr9pnalakd87zkvxk0vrzw4cv3x71d44nk2";
++    sha256 = "1qd3cwmg3p309czmghczlacygiyngp2wcwdghacg0y4l9vrndg8c";
+   };
+ 
+   prePatch = ''
