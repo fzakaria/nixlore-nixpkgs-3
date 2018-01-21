@@ -1,15 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-info: build locally
-Date: Sun, 21 Jan 2018 13:18:20 +0000
-Message-ID: <34103.c359247851@nixpkgs.nixlore.dev>
-In-Reply-To: <34103@nixpkgs.nixlore.dev>
-References: <34103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgumbo: rename to gumbo
+Date: Sun, 21 Jan 2018 13:33:32 +0000
+Message-ID: <34104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34103#issuecomment-359247851
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34104
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copying a file locally is faster then copying everything back and forth with build-remote.
+###### Motivation for this change
+
+Similar to readline, Gumbo doesn't have a lib- prefix in its name.
+
+See: https://github.com/google/gumbo-parser
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34104
+base-commit: 94276da9e98691be7d083b06301c3e434ba2cfa4
