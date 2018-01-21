@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed GHCJS
-Date: Sun, 21 Jan 2018 06:31:29 +0000
-Message-ID: <34037.c359227411@nixpkgs.nixlore.dev>
-In-Reply-To: <34037@nixpkgs.nixlore.dev>
-References: <34037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: set sysconfdir to /run/opengl-driver/etc
+Date: Sun, 21 Jan 2018 08:29:17 +0000
+Message-ID: <33590.c359232239@nixpkgs.nixlore.dev>
+In-Reply-To: <33590@nixpkgs.nixlore.dev>
+References: <33590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34037#issuecomment-359227411
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33590#issuecomment-359232239
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fosskers GHCJS is currently broken on unstable (which this PR will fix), but it works fine on the 17.09 channel.
+The override would be possible with minor changes in the code that creates the `/run/opengl-driver*` paths.
