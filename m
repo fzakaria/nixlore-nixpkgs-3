@@ -2,14 +2,14 @@ From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-vendor-bin: init at 0.1.13
 Date: Sun, 21 Jan 2018 17:09:31 +0000
-Message-ID: <34082.c359263698@nixpkgs.nixlore.dev>
+Message-ID: <34082.closed.1516554571@nixpkgs.nixlore.dev>
 In-Reply-To: <34082@nixpkgs.nixlore.dev>
 References: <34082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34082#issuecomment-359263698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34082
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds good. closing in favor of #33980
+Closed without merging.
