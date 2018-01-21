@@ -1,43 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: chrome remote desktop
-Date: Sun, 21 Jan 2018 19:16:26 +0000
-Message-ID: <34084.c359272569@nixpkgs.nixlore.dev>
-In-Reply-To: <34084@nixpkgs.nixlore.dev>
-References: <34084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpp: init at 2.25 and add @nmattia as maintainer
+Date: Sun, 21 Jan 2018 19:17:32 +0000
+Message-ID: <34098.merged.1516562252@nixpkgs.nixlore.dev>
+In-Reply-To: <34098@nixpkgs.nixlore.dev>
+References: <34098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34084#issuecomment-359272569
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34098
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem to build though. 
-```
-$ nixos-rebuild build-vm -I nixpkgs=./nixpkgs -I nixos-config=./test.nix 
-building Nix...
-building the system configuration...
-error: value is a function while a set was expected, at /home/balsoft/Документы/nixpkgs/lib/modules.nix:450:12
-(use ‘--show-trace’ to show detailed location information)
-```
-test.nix:
-```nix
-{ pkgs, ... }:
-{
-  environment.systemPackages = with pkgs; [
-    binutils
-  ];
-  services.xserver = {
-    enable = true;
-    desktopManager.xfce = {
-      enable = true;
-    };
-  };
-  users.extraUsers.u = {
-    isNormalUser = true;
-    uid = 1000;
-    extraGroups = [ "wheel" "networkmanager" ];
-    password = "";
-  };
-}
-```
+Merged into master as 1d479088792e8a5999c4ffcb747653a53c1e78fe.
