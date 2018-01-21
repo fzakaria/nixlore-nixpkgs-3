@@ -1,31 +1,31 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cataclysm-dda: build the icon only on Darwin
-Date: Sun, 21 Jan 2018 15:08:36 +0000
-Message-ID: <34107.patch.cf8cd83effe5@nixpkgs.nixlore.dev>
-In-Reply-To: <34107@nixpkgs.nixlore.dev>
-References: <34107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dunst: 1.2.0 -> 1.3.0
+Date: Sun, 21 Jan 2018 15:14:56 +0000
+Message-ID: <34108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34107/commits/cf8cd83effe519c0bfc121cd4e3b62dc60cad3fa
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34108
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cataclysm-dda/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://dunst-project.org/changelog/
 
-diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
-index 6ab2b4449b92..550d557e57ef 100644
---- a/pkgs/games/cataclysm-dda/default.nix
-+++ b/pkgs/games/cataclysm-dda/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     "OSX_MIN=10.6"  # SDL for macOS only supports deploying on 10.6 and above
-   ];
- 
--  postBuild = ''
-+  postBuild = stdenv.lib.optionalString stdenv.isDarwin ''
-     # iconutil on macOS is not available in nixpkgs
-     png2icns data/osx/AppIcon.icns data/osx/AppIcon.iconset/*
-   '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34108
+base-commit: d1a04efbf7dc593903355e64e8b52cc5a6d00551
