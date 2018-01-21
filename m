@@ -1,15 +1,15 @@
-From: "stubbfel" <stubbfel@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: odfpy build broken
-Date: Sat, 20 Jan 2018 20:09:04 +0000
-Message-ID: <33362.c359198614@nixpkgs.nixlore.dev>
-In-Reply-To: <33362@nixpkgs.nixlore.dev>
-References: <33362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: Add QT_QPA_PLATFORM_PLUGIN_PATH
+Date: Sun, 21 Jan 2018 09:50:14 +0000
+Message-ID: <33146.closed.1516528214@nixpkgs.nixlore.dev>
+In-Reply-To: <33146@nixpkgs.nixlore.dev>
+References: <33146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33362#issuecomment-359198614
-X-GitHub-Login: stubbfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33146
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i got also the error when i add  `nix.useSandbox = true;` to my configuration.nix
+Closed without merging.
