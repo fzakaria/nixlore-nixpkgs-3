@@ -1,77 +1,24 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texinfo: fix cross
-Date: Mon, 22 Jan 2018 23:44:29 +0000
-Message-ID: <34180.patch.f57fc787fd33@nixpkgs.nixlore.dev>
-In-Reply-To: <34180@nixpkgs.nixlore.dev>
-References: <34180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skrooge: 2.9.0 -> 2.10.5
+Date: Mon, 22 Jan 2018 23:45:35 +0000
+Message-ID: <34163.rc163105350@nixpkgs.nixlore.dev>
+In-Reply-To: <34163.patch.2b1cd8f6d979@nixpkgs.nixlore.dev>
+References: <34163@nixpkgs.nixlore.dev> <34163.patch.2b1cd8f6d979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34180/commits/f57fc787fd334ee1fcb70c9840b78e8545f34362
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34163#discussion_r163105350
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/texinfo/5.2.nix |  9 ++++++++-
- pkgs/development/tools/misc/texinfo/6.5.nix | 11 ++++++++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
+> @@ -24,6 +24,8 @@ mkDerivation rec {
+>      kactivities karchive kguiaddons knotifyconfig krunner kwindowsystem libofx
+>    ];
+>  
+> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
 
-diff --git a/pkgs/development/tools/misc/texinfo/5.2.nix b/pkgs/development/tools/misc/texinfo/5.2.nix
-index 571af764fcf7..0feb4b943df3 100644
---- a/pkgs/development/tools/misc/texinfo/5.2.nix
-+++ b/pkgs/development/tools/misc/texinfo/5.2.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses, perl, xz, procps, interactive ? false }:
-+{ stdenv, buildPackages, fetchurl, ncurses, perl, xz, procps, interactive ? false }:
- 
- with stdenv.lib;
- 
-@@ -10,10 +10,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1njfwh2z34r2c4r0iqa7v24wmjzvsfyz4vplzry8ln3479lfywal";
-   };
- 
-+  # We need a native compiler to build perl XS extensions
-+  # when cross-compiling.
-+  depsBuildBuild = [ buildPackages.stdenv.cc perl ];
-+
-   buildInputs = [ perl xz.bin ]
-     ++ optional interactive ncurses
-     ++ optional doCheck procps; # for tests
- 
-+  configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
-+    ++ stdenv.lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
-+
-   preInstall = ''
-     installFlags="TEXMF=$out/texmf-dist";
-     installTargets="install install-tex";
-diff --git a/pkgs/development/tools/misc/texinfo/6.5.nix b/pkgs/development/tools/misc/texinfo/6.5.nix
-index 4691df6917b4..afa7e9a0a206 100644
---- a/pkgs/development/tools/misc/texinfo/6.5.nix
-+++ b/pkgs/development/tools/misc/texinfo/6.5.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses, perl, xz, libiconv, gawk, procps, interactive ? false }:
-+{ stdenv, buildPackages, fetchurl, ncurses, perl, xz, libiconv, gawk, procps, interactive ? false }:
- 
- with stdenv.lib;
- 
-@@ -10,12 +10,17 @@ stdenv.mkDerivation rec {
-     sha256 = "0qjzvbvnv9003xdrcpi3jp7y68j4hq2ciw9frh2hghh698zlnxvp";
-   };
- 
--  buildInputs = [ perl xz ]
-+  # We need a native compiler to build perl XS extensions
-+  # when cross-compiling.
-+  depsBuildBuild = [ buildPackages.stdenv.cc perl ];
-+
-+  buildInputs = [ xz ]
-     ++ optionals stdenv.isSunOS [ libiconv gawk ]
-     ++ optional interactive ncurses
-     ++ optional doCheck procps; # for tests
- 
--  configureFlags = stdenv.lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
-+  configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
-+    ++ stdenv.lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
- 
-   preInstall = ''
-     installFlags="TEXMF=$out/texmf-dist";
+This is added automatically by cmake setup-hook. Don't add manually.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L52
