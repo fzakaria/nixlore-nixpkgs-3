@@ -1,49 +1,41 @@
-From: "Nadrieril" <nadrieril@gmail.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckb: 0.2.8 -> 0.2.9 + project moved
-Date: Mon, 22 Jan 2018 13:25:34 +0000
-Message-ID: <34142.patch.c1bf1904d217@nixpkgs.nixlore.dev>
-In-Reply-To: <34142@nixpkgs.nixlore.dev>
-References: <34142@nixpkgs.nixlore.dev>
+Subject: Upgrading pytest has broken multiple packages
+Date: Mon, 22 Jan 2018 13:32:54 +0000
+Message-ID: <34143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34142/commits/c1bf1904d2178bbffc1a2fbbe1f556cd2a3d2b06
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34143
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ckb/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/misc/ckb/default.nix b/pkgs/tools/misc/ckb/default.nix
-index 6ea31f434f23..0af90ae2bf22 100644
---- a/pkgs/tools/misc/ckb/default.nix
-+++ b/pkgs/tools/misc/ckb/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, substituteAll, libudev, pkgconfig, qtbase, qmake, zlib, kmod }:
- 
- stdenv.mkDerivation rec {
--  version = "0.2.8";
-+  version = "0.2.9";
-   name = "ckb-next-${version}";
- 
-   src = fetchFromGitHub {
--    owner = "mattanger";
-+    owner = "ckb-next";
-     repo = "ckb-next";
-     rev = "v${version}";
--    sha256 = "0b3h1d54mdyfcx46zvsd7dfqf2656h4jjkiw044170gnfdzxjb3w";
-+    sha256 = "0hl41znyhp3k5l9rcgz0gig36gsg95ivrs1dyngv45q9jkr6fchm";
-   };
- 
-   buildInputs = [
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Driver and configuration tool for Corsair keyboards and mice";
--    homepage = https://github.com/mattanger/ckb-next;
-+    homepage = https://github.com/ckb-next/ckb-next;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ kierdavis ];
+On unstable, I'm not able to build the following Python packages: `pytest-cram`, `nbstripout` and `pytest-flake8`. I suppose this is related to an upgrade of pytest.
+
+### Steps to reproduce
+
+For instance,
+
+```
+nix-shell -p pythonPackages.pytest-cram
+```
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.76, NixOS, 18.03.git.3a763b9 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34143
