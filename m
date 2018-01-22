@@ -1,28 +1,19 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 4.3.2 -> 4.3.3
-Date: Mon, 22 Jan 2018 10:56:12 +0000
-Message-ID: <34129.r90432396@nixpkgs.nixlore.dev>
-In-Reply-To: <34129@nixpkgs.nixlore.dev>
-References: <34129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: clean up and fix on Darwin
+Date: Mon, 22 Jan 2018 10:56:20 +0000
+Message-ID: <34120.r90432437@nixpkgs.nixlore.dev>
+In-Reply-To: <34120@nixpkgs.nixlore.dev>
+References: <34120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34129#pullrequestreview-90432396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34120#pullrequestreview-90432437
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-darwin
 
 ```
-Package ‘dbeaver-ce-4.3.3’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/dbeaver/default.nix:59 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+/nix/store/w4xqfxn5cn6xbg79wrp6kn69i73c1yf0-newsboat-2.10.2
 ```
