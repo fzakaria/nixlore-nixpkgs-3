@@ -1,17 +1,25 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell: 1.6.1 -> 1.6.2
-Date: Mon, 22 Jan 2018 08:49:26 +0000
-Message-ID: <34124.r90398650@nixpkgs.nixlore.dev>
-In-Reply-To: <34124@nixpkgs.nixlore.dev>
-References: <34124@nixpkgs.nixlore.dev>
+Subject: julia: wrong compiler?
+Date: Mon, 22 Jan 2018 09:15:40 +0000
+Message-ID: <34135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34124#pullrequestreview-90398650
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34135
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+The issue is described here: https://discourse.julialang.org/t/julia-script-segfault-on-errors/8484
+Short: an error in a running a script causes a segfault instead of reporting the error. The hypothesis is a compiler mismatch
 
-Reviewed-by: Fuuzetsu <Fuuzetsu@users.noreply.github.com>
+
+### Steps to reproduce
+just run a script containing any kind of error in julia 0.6
+
+
+@raskin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34135
