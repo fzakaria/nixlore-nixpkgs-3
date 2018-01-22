@@ -1,34 +1,52 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski.uu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arpack: 3.3.0 -> 3.5.0
-Date: Mon, 22 Jan 2018 23:46:02 +0000
-Message-ID: <34181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arpack: 3.3.0 -> 3.5.0
+Date: Mon, 22 Jan 2018 23:46:03 +0000
+Message-ID: <34181.patch.eb30d65de637@nixpkgs.nixlore.dev>
+In-Reply-To: <34181@nixpkgs.nixlore.dev>
+References: <34181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34181/commits/eb30d65de6373e94a6be877b84773d1879aa0462
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update version. This PR also contains a solution for https://github.com/NixOS/nixpkgs/issues/33921.
-
-CC @ttuegel
-###### Things done
-Enabled `doCheck`, since the test suite provides checks for incompatibilities with the underlying BLAS libraries
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/science/math/arpack/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34181
-base-commit: beb70f1370bd1a35e473ff0cc489e057b5432fd2
+diff --git a/pkgs/development/libraries/science/math/arpack/default.nix b/pkgs/development/libraries/science/math/arpack/default.nix
+index fe90d41ccb29..a7baddad86a9 100644
+--- a/pkgs/development/libraries/science/math/arpack/default.nix
++++ b/pkgs/development/libraries/science/math/arpack/default.nix
+@@ -4,23 +4,27 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "3.3.0";
++  version = "3.5.0";
+ in
+ stdenv.mkDerivation {
+   name = "arpack-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/opencollab/arpack-ng/archive/${version}.tar.gz";
+-    sha256 = "1cz53wqzcf6czmcpfb3vb61xi0rn5bwhinczl65hpmbrglg82ndd";
++    sha256 = "0f8jx3fifmj9qdp289zr7r651y1q48k1jya859rqxq62mvis7xsh";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake gettext libtool ];
+   buildInputs = [ gfortran openblas ];
+ 
++  doCheck = true;
++
+   BLAS_LIBS = "-L${openblas}/lib -lopenblas";
+ 
+   FFLAGS = optional openblas.blas64 "-fdefault-integer-8";
+ 
++  INTERFACE64 = optional openblas.blas64 "1";
++
+   preConfigure = ''
+     ./bootstrap
+   '';
