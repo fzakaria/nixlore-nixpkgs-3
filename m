@@ -1,12 +1,12 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] star: init at 2.5.3a
-Date: Mon, 22 Jan 2018 23:50:54 +0000
-Message-ID: <34156.rc163106159@nixpkgs.nixlore.dev>
-In-Reply-To: <34156.patch.72d675b23cf1@nixpkgs.nixlore.dev>
-References: <34156@nixpkgs.nixlore.dev> <34156.patch.72d675b23cf1@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2018 23:52:41 +0000
+Message-ID: <34156.rc163106424@nixpkgs.nixlore.dev>
+In-Reply-To: <34156.rc163092974@nixpkgs.nixlore.dev>
+References: <34156@nixpkgs.nixlore.dev> <34156.rc163092974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#discussion_r163106159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#discussion_r163106424
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,9 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/science/biology/star/default.nix b/pkgs/applications/science/biology/star/default.nix
 > @@ -0,0 +1,35 @@
-> +{ stdenv, fetchFromGitHub, zlib }:
+> [...]
+> +    sha256 = "1fd9xl7i1zxgsxn2qf6gz8s42g2djm29qmp6qb35d8nnxh8ns54x";
+> +  };
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "star";
+> +  buildInputs = [ zlib ];
+> +
+> +  buildPhase = ''
+> +    cd source
+> +    sed 's/\/bin\/rm/rm/g' Makefile > Makefile2
 
-Include version into the name attribute. Nix parses package version from name attribute and `version` one has no special meaning.
+Use another separator to avoid escaping slashes. Also, use inline sed processing to avoid extra `mv`.
+```sh
+sed 's:/bin/rm:rm/g' -i Makefile
+```
