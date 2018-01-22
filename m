@@ -1,29 +1,44 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mktemp: 1.6 -> 1.7, fix for cross
-Date: Mon, 22 Jan 2018 23:37:53 +0000
-Message-ID: <34179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mktemp: 1.6 -> 1.7
+Date: Mon, 22 Jan 2018 23:37:54 +0000
+Message-ID: <34179.patch.e02f427b4a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <34179@nixpkgs.nixlore.dev>
+References: <34179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34179/commits/e02f427b4a9c0349f4360458867589dfdcdb7b6c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://www.mktemp.org/release_notes.html
 ---
+ pkgs/tools/security/mktemp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Have not tested all packages that depend on this, FWIW.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34179
-base-commit: 4e5a4a92e898e8255ff3a8d2c9293abfd48168e8
+diff --git a/pkgs/tools/security/mktemp/default.nix b/pkgs/tools/security/mktemp/default.nix
+index 8b2a60fd7657..2a40315932e7 100644
+--- a/pkgs/tools/security/mktemp/default.nix
++++ b/pkgs/tools/security/mktemp/default.nix
+@@ -1,16 +1,16 @@
+ { stdenv, fetchurl, groff }:
+ 
+ stdenv.mkDerivation {
+-  name = "mktemp-1.6";
++  name = "mktemp-1.7";
+ 
+   # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
+   NROFF = "${groff}/bin/nroff";
+ 
+   src = fetchurl {
+-    url = ftp://ftp.mktemp.org/pub/mktemp/mktemp-1.6.tar.gz;
+-    sha256 = "1nfj89b0dv1c2fyqi1pg54fyzs3462cbp7jv7lskqsxvqy4mh9x1";
++    url = ftp://ftp.mktemp.org/pub/mktemp/mktemp-1.7.tar.gz;
++    sha256 = "0x969152znxxjbj7387xb38waslr4yv6bnj5jmhb4rpqxphvk54f";
+   };
+-  
++
+   meta = {
+     platforms = stdenv.lib.platforms.unix;
+   };
