@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-cffi: fix clang build
-Date: Mon, 22 Jan 2018 19:54:07 +0000
-Message-ID: <34158.merged.1516650847@nixpkgs.nixlore.dev>
-In-Reply-To: <34158@nixpkgs.nixlore.dev>
-References: <34158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-bin: 57.0.4 -> 58.0, firefox-esr: 52.5.3esr -> 52.6.0esr
+Date: Mon, 22 Jan 2018 19:59:12 +0000
+Message-ID: <34073.c359546329@nixpkgs.nixlore.dev>
+In-Reply-To: <34073@nixpkgs.nixlore.dev>
+References: <34073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34158
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34073#issuecomment-359546329
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c84ddb7a413cdeee694e3d0bf4f31cdbe2e76cb.
+Still no release notes, and their web suggests installing FF 57.  That seems like they don't mean 58 for general public yet.
