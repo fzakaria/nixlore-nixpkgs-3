@@ -1,35 +1,32 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] libxslt: Explicitly specify libxml prefix
-Date: Mon, 22 Jan 2018 23:16:10 +0000
-Message-ID: <34173.patch.6719bf5a743f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] zip: Enable cross-compilation
+Date: Mon, 22 Jan 2018 23:16:11 +0000
+Message-ID: <34173.patch.a4179bf45f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <34173@nixpkgs.nixlore.dev>
 References: <34173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/6719bf5a743f3e29e2e9e2520012146a22182a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/a4179bf45f4e171ea0fa4c633e2f75e17dfa8565
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise configure seems not to find xml2-config while cross-compiling.
 ---
- pkgs/development/libraries/libxslt/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/archivers/zip/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-index 2f9130938734..62b68ff9ab81 100644
---- a/pkgs/development/libraries/libxslt/default.nix
-+++ b/pkgs/development/libraries/libxslt/default.nix
-@@ -41,7 +41,10 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ findXMLCatalogs ];
+diff --git a/pkgs/tools/archivers/zip/default.nix b/pkgs/tools/archivers/zip/default.nix
+index 3c841aa621fe..cb2d29e239dc 100644
+--- a/pkgs/tools/archivers/zip/default.nix
++++ b/pkgs/tools/archivers/zip/default.nix
+@@ -12,6 +12,9 @@ stdenv.mkDerivation {
+     ];
+     sha256 = "0sb3h3067pzf3a7mlxn1hikpcjrsvycjcnj9hl9b1c3ykcgvps7h";
+   };
++  patchPhase = ''
++    substituteInPlace unix/Makefile --replace 'CC = cc' ""
++  '';
  
-   # TODO move cryptoSupport as last flag, when upgrading libxslt
--  configureFlags = optional (!cryptoSupport) "--without-crypto" ++ [
-+  configureFlags = []
-+    ++ optional (buildPlatform != hostPlatform) "--with-libxml-prefix=${libxml2.dev}"
-+    ++ optional (!cryptoSupport) "--without-crypto"
-+    ++ [
-     "--without-debug"
-     "--without-mem-debug"
-     "--without-debugger"
+   hardeningDisable = [ "format" ];
+ 
