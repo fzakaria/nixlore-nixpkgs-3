@@ -1,33 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] misc minor cross fixups from @bgamari
-Date: Mon, 22 Jan 2018 23:16:07 +0000
-Message-ID: <34173@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] libdaemon: Enable cross-compilation
+Date: Mon, 22 Jan 2018 23:16:08 +0000
+Message-ID: <34173.patch.2e4124c8c9ac@nixpkgs.nixlore.dev>
+In-Reply-To: <34173@nixpkgs.nixlore.dev>
+References: <34173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/2e4124c8c9acaaee44e543d563401f4f5229e423
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another chunk of cross fixups from the big PR.
-
-These are part of stack of patches I've used quite a bit.
-Not sure if these are directly buildable from current 'staging',
-but are mostly obvious fixes of input categorization.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libdaemon/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34173
-base-commit: e1b8eb7d36f7a7f39ad9896df7728a9b053df6f7
+diff --git a/pkgs/development/libraries/libdaemon/default.nix b/pkgs/development/libraries/libdaemon/default.nix
+index 07d5b77efc4f..af832a70a73b 100644
+--- a/pkgs/development/libraries/libdaemon/default.nix
++++ b/pkgs/development/libraries/libdaemon/default.nix
+@@ -8,7 +8,11 @@ stdenv.mkDerivation rec {
+     sha256 = "0d5qlq5ab95wh1xc87rqrh1vx6i8lddka1w3f1zcqvcqdxgyn8zx";
+   };
+ 
+-  configureFlags = [ "--disable-lynx" ];
++  configureFlags = [ "--disable-lynx" ]
++    ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
++    [ # Can't run this test while cross-compiling
++      "ac_cv_func_setpgrp_void=yes"
++    ];
+ 
+   meta = {
+     description = "Lightweight C library that eases the writing of UNIX daemons";
