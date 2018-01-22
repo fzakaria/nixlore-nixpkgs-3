@@ -1,36 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Prometheus 2.x support for 18.03
-Date: Mon, 22 Jan 2018 21:34:41 +0000
-Message-ID: <34166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb: 0.2.8 -> 0.2.9 + project moved
+Date: Mon, 22 Jan 2018 21:39:54 +0000
+Message-ID: <34142.c359574098@nixpkgs.nixlore.dev>
+In-Reply-To: <34142@nixpkgs.nixlore.dev>
+References: <34142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34166
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34142#issuecomment-359574098
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@Nadrieril thanks for this. The modprobe PR (#33287) has just been merged (I bumped the issue in IRC), so it shouldn't be necessary to include the changes in this PR anymore.
 
-Prometheus 2 contains several [breaking changes](https://prometheus.io/docs/prometheus/2.1/migration/).
+Somewhat relatedly, I'm not usually a fan of PRs that combine many changes into one - in particular because the modprobe patch had already been reviewed and was ready for merged. I do agree however that it felt like things were moving quite slowly; I suppose the repo maintainers likely just have their hands full at the moment.
 
-Most relevant to NixOS are:
-1. Command line parameters changed
-2. New storage engine
-
----
-
-1. can be dealt with in the module and should not affect the user.
-
-2. however makes the data incompatible and there seems to be no possibility of migrating the data.
-
-The question is now how can we handle this for 18.03.
-
-1. Just replace Prometheus 1.8 with Prometheus 2.1 and set the storage location to one different from the 1.x version. 1.x => `/var/lib/prometheus/metrics` 2.x => `/var/lib/prometheus/data`.
-2. Make both Prometheus version available and allow the user to select which one to use. Again with the storage folders different as above.
-3. Same as 2. but make the choice depend on `system.stateVersion`
-
-/cc @benley @fpletz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34166
+Back on topic, I've tested this PR on my system with no problems. Though as @7c6f434c suggests it would be good to point the homepage URL at the [new location](https://github.com/ckb-next/ckb-next) of ckb-next.
