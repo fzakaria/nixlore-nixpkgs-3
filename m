@@ -1,17 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alexcrichton" <alexcrichton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: su does not retain `XDG_RUNTIME_DIR`
-Date: Mon, 22 Jan 2018 14:48:00 +0000
-Message-ID: <34042.c359444646@nixpkgs.nixlore.dev>
-In-Reply-To: <34042@nixpkgs.nixlore.dev>
-References: <34042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Rust platform improvements
+Date: Mon, 22 Jan 2018 15:31:09 +0000
+Message-ID: <34034.rc162970902@nixpkgs.nixlore.dev>
+In-Reply-To: <34034.rc162549167@nixpkgs.nixlore.dev>
+References: <34034@nixpkgs.nixlore.dev> <34034.rc162549167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34042#issuecomment-359444646
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34034#discussion_r162970902
+X-GitHub-Login: alexcrichton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running graphical applications through sudo is often what causes a permissions problem.
+> diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+> @@ -21,9 +21,8 @@ stdenv.mkDerivation {
+>  
+>      export CARGO_HOME=$(mktemp -d cargo-home.XXX)
+>  
+> -    cargo vendor
+> -
+> -    cp -ar vendor $out
+> +    mkdir -p "$out"
+> +    cargo vendor "$out/sources" | sed "s|$out|@out@|g" > "$out/config"
 
-Anyways, it is not a Plasma issue – no modern graphical application supports it; if it works, it is only by accident. Though some applications, for example, Wireshark, do show a warning you propose.
+Hm I'm not sure I understand, isn't that expected? If a crate depends on git repositories we need to tell cargo where to find them instead, right?
