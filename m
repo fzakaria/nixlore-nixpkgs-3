@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screenkey: init at 0.9
-Date: Mon, 22 Jan 2018 23:54:43 +0000
-Message-ID: <34167.rc163106746@nixpkgs.nixlore.dev>
-In-Reply-To: <34167.rc163097637@nixpkgs.nixlore.dev>
-References: <34167@nixpkgs.nixlore.dev> <34167.rc163097637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mktemp: 1.6 -> 1.7, fix for cross
+Date: Mon, 22 Jan 2018 23:55:04 +0000
+Message-ID: <34179.merged.1516665304@nixpkgs.nixlore.dev>
+In-Reply-To: <34179@nixpkgs.nixlore.dev>
+References: <34179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34167#discussion_r163106746
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34179
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    rev = name;
-> +    sha256 = "14g7fiv9n7m03djwz1pp5034pffi87ssvss9bc1q8vq0ksn23vrw";
-> +  };
-> +
-> +  buildInputs = [
-> +    distutils_extra
-> +    setuptools-git
-> +    intltool
-
-:+1:
+Merged into staging as 7344773d4ddba35e9b35da520fcbd086f8c91024.
