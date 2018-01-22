@@ -1,25 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: julia: wrong compiler?
-Date: Mon, 22 Jan 2018 09:15:40 +0000
-Message-ID: <34135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrain-editors: 2017.3.2 -> 2017.3.3
+Date: Mon, 22 Jan 2018 09:42:37 +0000
+Message-ID: <34102.c359371563@nixpkgs.nixlore.dev>
+In-Reply-To: <34102@nixpkgs.nixlore.dev>
+References: <34102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34135
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34102#issuecomment-359371563
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The issue is described here: https://discourse.julialang.org/t/julia-script-segfault-on-errors/8484
-Short: an error in a running a script causes a segfault instead of reporting the error. The hypothesis is a compiler mismatch
-
-
-### Steps to reproduce
-just run a script containing any kind of error in julia 0.6
-
-
-@raskin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34135
+@Mic92 sure thing, there you go
