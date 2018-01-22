@@ -1,31 +1,17 @@
-From: "bledari" <bledari@users.noreply.github.com>
+From: "alekcz" <alekcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enable oracle server jre and other oracle java binaries for nix
-Date: Mon, 22 Jan 2018 06:26:22 +0000
-Message-ID: <34131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixie: 1356 -> 1367
+Date: Mon, 22 Jan 2018 07:25:34 +0000
+Message-ID: <34118.c359344132@nixpkgs.nixlore.dev>
+In-Reply-To: <34118@nixpkgs.nixlore.dev>
+References: <34118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34131
-X-GitHub-Login: bledari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34118#issuecomment-359344132
+X-GitHub-Login: alekcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Cannot install official java.
+@bendlas the last merge broke the build. We need one of the maintainers to roll back to merge #531. The other problem is our build script on Travis doesn't pick up runtime errors. That's how the broken merge happened. I'm working to fix our build script.  
 
-So, I guess I'm not the only one who wants official java on his machine. Make it possible and easy and production ready, please.
-
-
-### Steps to reproduce
-nix-env -iA nixos.oraclejre  (or oracleserverjre)
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-Gives error I am using virtualbox nix image
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34131
+See https://github.com/pixie-lang/pixie/issues/535
