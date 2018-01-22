@@ -1,39 +1,40 @@
-From: "kamidon" <kamidon@users.noreply.github.com>
+From: "Keith Amidon" <keith@awakenetworks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.9.3 -> 1.9.4
-Date: Mon, 22 Jan 2018 19:34:41 +0000
-Message-ID: <34160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: 1.9.3 -> 1.9.4
+Date: Mon, 22 Jan 2018 19:34:42 +0000
+Message-ID: <34160.patch.9d82bf2e0ecf@nixpkgs.nixlore.dev>
+In-Reply-To: <34160@nixpkgs.nixlore.dev>
+References: <34160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34160/commits/9d82bf2e0ecf9b40d1920d988740f9b3f775bf51
 X-GitHub-Login: kamidon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces PR #34122, by moving it to the `staging` branch as requested due to the number of rebuilds it causes.
-
-###### Motivation for this change
 This rev-bump of libinput resolves issues with out of order key press
 delivery as described here:
 
 https://lists.freedesktop.org/archives/wayland-devel/2017-December/036147.html
-
-###### Things done
-
-In addition to the items below, I've been running this change in an overlay of unstable on two NixOS computers for several weeks without any problems.
-
-- [*] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [*] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [*] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [*] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34160
-base-commit: 6b0873440b995b3d02bbcf0f84e474acf533df5c
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index a0f7807786ea..dc88df31fbfd 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -16,11 +16,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libinput-${version}";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "09wkc5qqk1k2a68cwfy4x853z8z35wf2qkijh66kacsvc2fjq394";
++    sha256 = "142icwzpirwddl7ghfmynxpnsbjg53rjxpzv4arjsaiw9r6bvk8b";
+   };
+ 
+   outputs = [ "out" "dev" ];
