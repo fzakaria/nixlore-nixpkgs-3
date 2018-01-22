@@ -1,35 +1,39 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: =?utf-8?q?Arcadio_Rubio_Garc=C3=ADa?= <arc@well.ox.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bowtie2: 2.3.3.1 -> 2.3.4
-Date: Mon, 22 Jan 2018 12:29:41 +0000
-Message-ID: <34141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bowtie2: 2.3.3.1 -> 2.3.4
+Date: Mon, 22 Jan 2018 12:29:42 +0000
+Message-ID: <34141.patch.612953567d82@nixpkgs.nixlore.dev>
+In-Reply-To: <34141@nixpkgs.nixlore.dev>
+References: <34141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34141/commits/612953567d823b5f8a8dc6602bcbd3028dec4563
 X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade bowtie2 to latest stable release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/biology/bowtie2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-@rybern
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34141
-base-commit: 7dd50deae5a357d3e4679fdd43d7b04cce697ae9
+diff --git a/pkgs/applications/science/biology/bowtie2/default.nix b/pkgs/applications/science/biology/bowtie2/default.nix
+index 05a85cafedf1..f04b81ea9795 100644
+--- a/pkgs/applications/science/biology/bowtie2/default.nix
++++ b/pkgs/applications/science/biology/bowtie2/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bowtie2";
+-  version = "2.3.3.1";
++  version = "2.3.4";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "BenLangmead";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1pcyks76bnnkq6h0gqjw4fkdddjjnw7k5ibim7ajkbvfw58a99y0";
++    sha256 = "15k86ln1xgqkyk8ms09cgdhagz49jpvr6ij6mha1f9ga5fxnnp1m";
+   };
+ 
+   buildInputs = [ zlib tbb ];
