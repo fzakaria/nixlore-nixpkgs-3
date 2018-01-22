@@ -1,28 +1,33 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keepalived module completeness
-Date: Mon, 22 Jan 2018 15:10:48 +0000
-Message-ID: <34145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix epkowa
+Date: Mon, 22 Jan 2018 15:20:20 +0000
+Message-ID: <34146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34145
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34146
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/keepalived/default.nix misses for example `virtual_server` blocks. (http://www.keepalived.org/doc/configuration_synopsis.html)
+###### Motivation for this change
 
-It is possible to work around this using extraConfig.
+the file served by an url changed, breaking the build
 
-Automated firewall configuration is missing too for networks supporting multicast. 
-```
-# iptables -I INPUT -i eth0 -d 224.0.0.0/8 -p vrrp -j ACCEPT
-# iptables -I OUTPUT -o eth0 -d 224.0.0.0/8 -p vrrp -j ACCEPT
-```
+###### Things done
 
-### Steps to reproduce
-See master
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (says "nothing changed)
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34145
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34146
+base-commit: 4c88132d25a1d793da5df67ce0bececd7b864ff5
