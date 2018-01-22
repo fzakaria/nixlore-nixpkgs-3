@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
-Date: Mon, 22 Jan 2018 14:47:35 +0000
-Message-ID: <33990.c359444513@nixpkgs.nixlore.dev>
-In-Reply-To: <33990@nixpkgs.nixlore.dev>
-References: <33990@nixpkgs.nixlore.dev>
+Subject: Re: su does not retain `XDG_RUNTIME_DIR`
+Date: Mon, 22 Jan 2018 14:48:00 +0000
+Message-ID: <34042.c359444646@nixpkgs.nixlore.dev>
+In-Reply-To: <34042@nixpkgs.nixlore.dev>
+References: <34042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-359444513
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34042#issuecomment-359444646
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gbuisson your NIX_PATH entry for nixos is incorrect. Did you do `export NIX_PATH=nixpkgs=$PWD:nixos=$PWD/nixos` as written in my instructions? Using `-f '<nixpkgs/nixos>'` instead of `-f '<nixos>'` should also work.
+Running graphical applications through sudo is often what causes a permissions problem.
+
+Anyways, it is not a Plasma issue – no modern graphical application supports it; if it works, it is only by accident. Though some applications, for example, Wireshark, do show a warning you propose.
