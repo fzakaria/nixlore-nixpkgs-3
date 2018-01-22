@@ -1,37 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] audit: depsBuildBuild for build-native cc
-Date: Mon, 22 Jan 2018 23:26:08 +0000
-Message-ID: <34176.patch.0b0e2d68b8cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] libedit: disable workaround for non-sandbox, avoid false groff dep
+Date: Mon, 22 Jan 2018 23:26:09 +0000
+Message-ID: <34176.patch.60d5e68a259f@nixpkgs.nixlore.dev>
 In-Reply-To: <34176@nixpkgs.nixlore.dev>
 References: <34176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34176/commits/0b0e2d68b8cdb7425e0a65e5d40f457538020e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34176/commits/60d5e68a259fd1abc017c757ab310b9c638d8a2e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/audit/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libedit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-index 0558b42dda3f..4adc321d9308 100644
---- a/pkgs/os-specific/linux/audit/default.nix
-+++ b/pkgs/os-specific/linux/audit/default.nix
-@@ -1,5 +1,5 @@
- {
--  stdenv, fetchurl,
-+  stdenv, buildPackages, fetchurl,
-   enablePython ? false, python ? null,
- }:
+diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
+index c61876713c10..bd230c61028f 100644
+--- a/pkgs/development/libraries/libedit/default.nix
++++ b/pkgs/development/libraries/libedit/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+   # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
+-  NROFF = "${groff}/bin/nroff";
++  # NROFF = "${groff}/bin/nroff";
  
-   outputs = [ "bin" "dev" "out" "man" ];
+   patches = [ ./01-cygwin.patch ];
  
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-   buildInputs = stdenv.lib.optional enablePython python;
- 
-   configureFlags = [
