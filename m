@@ -1,33 +1,38 @@
-From: "kamidon" <kamidon@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] libinput: 1.9.3 -> 1.9.4
-Date: Mon, 22 Jan 2018 01:42:26 +0000
-Message-ID: <34122@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] gzip: 1.8 -> 1.9
+Date: Mon, 22 Jan 2018 01:42:27 +0000
+Message-ID: <34122.patch.31eedb3084fa@nixpkgs.nixlore.dev>
+In-Reply-To: <34122@nixpkgs.nixlore.dev>
+References: <34122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34122/commits/31eedb3084fa1f73fb2262222edfd8a6e157a33e
 X-GitHub-Login: kamidon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This rev-bump of libinput resolves issues with out of order key press
-delivery as described here:
-
-https://lists.freedesktop.org/archives/wayland-devel/2017-December/036147.html
-###### Things done
-In addition to the items below, I've been running this change in an overlay of unstable on two NixOS computers for several weeks without any problems.
-
-- [x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See http://lists.gnu.org/archive/html/info-gnu/2018-01/msg00004.html
+for release informations.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34122
-base-commit: 3e1dd9215fb1c1d8e489574c7725975c62dffdd1
+ pkgs/tools/compression/gzip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index bb9555fa600c..49d1b614f3b0 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gzip-${version}";
+-  version = "1.8";
++  version = "1.9";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gzip/${name}.tar.xz";
+-    sha256 = "1lxv3p4iyx7833mlihkn5wfwmz4cys5nybwpz3dfawag8kn6f5zz";
++    sha256 = "16h8g4acy7fgfxcjacr3wijjsnixwsfd2jhz3zwdi2qrzi262l5f";
+   };
+ 
+   patches = stdenv.lib.optional hostPlatform.isDarwin stdenv.secure-format-patch;
