@@ -1,61 +1,23 @@
-From: "Alexey Shmalko" <rasen.dubi@gmail.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.screenkey: remove
-Date: Mon, 22 Jan 2018 22:06:06 +0000
-Message-ID: <34167.patch.40389db4a2d7@nixpkgs.nixlore.dev>
-In-Reply-To: <34167@nixpkgs.nixlore.dev>
-References: <34167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ckb: Add option to restrict access to the devices to a particu...
+Date: Mon, 22 Jan 2018 22:08:34 +0000
+Message-ID: <34064.rc163083498@nixpkgs.nixlore.dev>
+In-Reply-To: <34064.patch.6ecd930919a6@nixpkgs.nixlore.dev>
+References: <34064@nixpkgs.nixlore.dev> <34064.patch.6ecd930919a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34167/commits/40389db4a2d71dde920506a8e5aa903f8004d039
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34064#discussion_r163083498
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 32 ------------------------------
- 1 file changed, 32 deletions(-)
+> diff --git a/nixos/modules/hardware/ckb.nix b/nixos/modules/hardware/ckb.nix
+> @@ -10,6 +10,15 @@ in
+>      options.hardware.ckb = {
+>        enable = mkEnableOption "the Corsair keyboard/mouse driver";
+>  
+> +      gid = mkOption {
+> +        type = types.nullOr types.str;
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a7e47b0c5170..33bc529cc8a7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19144,38 +19144,6 @@ EOF
-     };
-   };
- 
--  screenkey = buildPythonPackage rec {
--    version = "0.2-b3634a2c6eb6d6936c3b2c1ef5078bf3a84c40c6";
--    name = "screenkey-${version}";
--
--    propagatedBuildInputs = with self; [ pygtk distutils_extra xlib pkgs.xorg.xmodmap ];
--
--    preConfigure = ''
--      substituteInPlace setup.py --replace "/usr/share" "./share"
--
--      # disable the feature that binds a shortcut to turning on/off
--      # screenkey. This is because keybinder is not packages in Nix as
--      # of today.
--      substituteInPlace Screenkey/screenkey.py \
--        --replace "import keybinder" "" \
--        --replace "        keybinder.bind(self.options['hotkey'], self.hotkey_cb, show_item)" ""
--    '';
--
--    src = pkgs.fetchgit {
--        url = https://github.com/scs3jb/screenkey.git;
--        rev = "b3634a2c6eb6d6936c3b2c1ef5078bf3a84c40c6";
--        sha256 = "1535mpm5x6v85d4ghxhdiianhjrsz280dwvs61ss0yyjx4kivx3s";
--    };
--
--    meta = {
--      homepage = https://github.com/scs3jb/screenkey;
--      description = "A screencast tool to show your keys";
--      license = licenses.gpl3Plus;
--      maintainers = with maintainers; [ ];
--      platforms = platforms.linux;
--    };
--  };
--
-   tarman = buildPythonPackage rec {
-     version = "0.1.3";
-     name = "tarman-${version}";
+It appears that ckb-daemon only accepts actual GIDs and not group names, so please could we change the type of this option to `types.int` and update the example to reflect this?
