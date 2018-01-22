@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.0.1257 -> 8.0.1428
+Subject: Re: [PATCH 0/2] python-cffi: fix clang build
 Date: Mon, 22 Jan 2018 19:04:02 +0000
-Message-ID: <34149.merged.1516647842@nixpkgs.nixlore.dev>
-In-Reply-To: <34149@nixpkgs.nixlore.dev>
-References: <34149@nixpkgs.nixlore.dev>
+Message-ID: <34158.c359529698@nixpkgs.nixlore.dev>
+In-Reply-To: <34158@nixpkgs.nixlore.dev>
+References: <34158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34149
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34158#issuecomment-359529698
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92bf8c66ba1b1efc69e4c8a594cc404622fe43cc.
+@GrahamcOfBorg build python3Packages.cffi python2Packages.cffi
