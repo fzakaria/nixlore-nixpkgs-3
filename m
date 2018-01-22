@@ -1,34 +1,68 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] almonds: init at 2015-12-27
-Date: Mon, 22 Jan 2018 22:43:32 +0000
-Message-ID: <34169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] almonds: init at 2015-12-27
+Date: Mon, 22 Jan 2018 22:43:33 +0000
+Message-ID: <34169.patch.8e8a259df4db@nixpkgs.nixlore.dev>
+In-Reply-To: <34169@nixpkgs.nixlore.dev>
+References: <34169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34169/commits/8e8a259df4db59decc71f7139ceeb05f261f0042
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Almonds is a pretty cool terminal mandelbrot set explorer!
-
-![screenshot](https://cloud.githubusercontent.com/assets/4116708/10803277/adec2722-7dc1-11e5-9599-a5e90bead5d8.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/math/almonds/default.nix          | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/science/math/almonds/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34169
-base-commit: 55a186bb210aabadd38855a1ddfa98c1e8febe93
+diff --git a/pkgs/applications/science/math/almonds/default.nix b/pkgs/applications/science/math/almonds/default.nix
+new file mode 100644
+index 000000000000..fb76699b0c83
+--- /dev/null
++++ b/pkgs/applications/science/math/almonds/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonApplication, fetchFromGitHub, ncurses, pillow, pytest }:
++
++let
++  version = "1.25b";
++in
++
++buildPythonApplication {
++  name = "almonds-${version}";
++  src = fetchFromGitHub {
++    owner = "Tenchi2xh";
++    repo = "Almonds";
++    rev = version;
++    sha256 = "0j8d8jizivnfx8lpc4w6sbqj5hq35nfz0vdg7ld80sc5cs7jr3ws";
++  };
++
++  nativeBuildInputs = [ pytest ];
++  buildInputs = [ ncurses ];
++  propagatedBuildInputs = [ pillow ];
++
++  checkPhase = "py.test";
++
++  meta = with stdenv.lib; {
++    description = "Terminal Mandelbrot fractal viewer";
++    homepage = https://github.com/Tenchi2xh/Almonds;
++    # No license has been specified
++    license = licenses.unfree;
++    maintainers = with maintainers; [ infinisil ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3469d5c42003..d3b2a842cc57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18981,6 +18981,8 @@ with pkgs;
+ 
+   ### SCIENCE/MATH
+ 
++  almonds = pythonPackages.callPackage ../applications/science/math/almonds { };
++
+   arpack = callPackage ../development/libraries/science/math/arpack { };
+ 
+   atlas = callPackage ../development/libraries/science/math/atlas {
