@@ -1,35 +1,38 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: =?utf-8?q?Arcadio_Rubio_Garc=C3=ADa?= <arc@well.ox.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bedtools: 2.26.0 -> 2.27.1
-Date: Mon, 22 Jan 2018 12:11:43 +0000
-Message-ID: <34139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bedtools: 2.26.0 -> 2.27.1
+Date: Mon, 22 Jan 2018 12:11:44 +0000
+Message-ID: <34139.patch.c75e91a3747e@nixpkgs.nixlore.dev>
+In-Reply-To: <34139@nixpkgs.nixlore.dev>
+References: <34139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34139/commits/c75e91a3747ee6762e124425eeb37c756d0ed563
 X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade bedtools to latest stable release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/biology/bedtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-@jbedo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34139
-base-commit: 7dd50deae5a357d3e4679fdd43d7b04cce697ae9
+diff --git a/pkgs/applications/science/biology/bedtools/default.nix b/pkgs/applications/science/biology/bedtools/default.nix
+index d6e00659c1a9..406f42e9ad7b 100644
+--- a/pkgs/applications/science/biology/bedtools/default.nix
++++ b/pkgs/applications/science/biology/bedtools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bedtools-${version}";
+-  version = "2.26.0";
++  version = "2.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "arq5x";
+     repo = "bedtools2";
+     rev = "v${version}";
+-    sha256 = "1j2ia68rmcw3qksjm5gvv1cb84bh76vmln59mvncr2an23f5a3ss";
++    sha256 = "1pk68y052rm2m24yfmy82ms8p6kd6xcqxxgi7n0a1sbh89wllm6s";
+   };
+ 
+   buildInputs = [ zlib python ];
