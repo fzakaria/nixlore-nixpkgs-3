@@ -1,15 +1,17 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samba: 4.6.11 -> 4.7.4
-Date: Mon, 22 Jan 2018 19:38:12 +0000
-Message-ID: <34085.c359540150@nixpkgs.nixlore.dev>
-In-Reply-To: <34085@nixpkgs.nixlore.dev>
-References: <34085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add Spanish (es) language support and sort langs list
+Date: Mon, 22 Jan 2018 19:40:03 +0000
+Message-ID: <34159.c359540678@nixpkgs.nixlore.dev>
+In-Reply-To: <34159@nixpkgs.nixlore.dev>
+References: <34159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34085#issuecomment-359540150
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34159#issuecomment-359540678
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc: do you have a Mac to test 'acl' on it? Did it even work before? I would test it, if I had a Mac, but I don't.
+Probably it is more like @ me…
+
+Segfault in tests is probably caused by some update outside the LibreOffice package, I guess…
