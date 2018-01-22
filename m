@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: clean up and fix on Darwin
-Date: Mon, 22 Jan 2018 12:17:53 +0000
-Message-ID: <34120.rc162920654@nixpkgs.nixlore.dev>
-In-Reply-To: <34120.patch.40f58e35156a@nixpkgs.nixlore.dev>
-References: <34120@nixpkgs.nixlore.dev> <34120.patch.40f58e35156a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picard-tools: 2.7.1 -> 2.17.4
+Date: Mon, 22 Jan 2018 12:19:09 +0000
+Message-ID: <34140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34120#discussion_r162920654
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34140
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-> @@ -12,16 +12,24 @@ stdenv.mkDerivation rec {
-> [...]
->      substituteInPlace Makefile --replace "|| true" ""
-> +    # Allow other ncurses versions on Darwin
-> +    substituteInPlace config.sh \
-> +      --replace "ncurses5.4" "ncurses"
->    '';
->  
-> -  nativeBuildInputs = [ pkgconfig asciidoc docbook_xml_dtd_45 libxslt docbook_xml_xslt ]
-> +  nativeBuildInputs = [ pkgconfig asciidoc docbook_xml_dtd_45 libxslt docbook_xml_xslt libiconv ]
+###### Motivation for this change
 
-This is only a dependency on darwin and should be move in the optional block a line below.
+Upgrade picard-tools to latest stable release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@jbedo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34140
+base-commit: 7dd50deae5a357d3e4679fdd43d7b04cce697ae9
