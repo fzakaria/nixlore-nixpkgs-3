@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: su does not retain `XDG_RUNTIME_DIR`
-Date: Mon, 22 Jan 2018 14:37:15 +0000
-Message-ID: <34042.c359441372@nixpkgs.nixlore.dev>
-In-Reply-To: <34042@nixpkgs.nixlore.dev>
-References: <34042@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
+Date: Mon, 22 Jan 2018 14:47:35 +0000
+Message-ID: <33990.c359444513@nixpkgs.nixlore.dev>
+In-Reply-To: <33990@nixpkgs.nixlore.dev>
+References: <33990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34042#issuecomment-359441372
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-359444513
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running as root can sometimes help test whether there is a permissions problem. If running as root is not a supported operation, then I would much rather just see an error message, instead of a degraded experience, but a Plasma developer should probably also have a say in this. If the option is degraded experience or a message like "Running as root is not supported", then I would prefer such a message.
+@gbuisson your NIX_PATH entry for nixos is incorrect. Did you do `export NIX_PATH=nixpkgs=$PWD:nixos=$PWD/nixos` as written in my instructions? Using `-f '<nixpkgs/nixos>'` instead of `-f '<nixos>'` should also work.
