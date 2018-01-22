@@ -1,36 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Dmitry Moskowski" <me@corpix.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] gtk2: 2.24.31 -> 2.24.32 (maintenance)
-Date: Mon, 22 Jan 2018 01:42:35 +0000
-Message-ID: <34122.patch.720f498d7a55@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] unbound: 1.6.7 -> 1.6.8
+Date: Mon, 22 Jan 2018 01:42:36 +0000
+Message-ID: <34122.patch.baa23aa2fcb2@nixpkgs.nixlore.dev>
 In-Reply-To: <34122@nixpkgs.nixlore.dev>
 References: <34122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34122/commits/720f498d7a5568864e2ea3df0d14c1d982eb8179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34122/commits/baa23aa2fcb2fc20a0786dde9f71ffd935ff776d
 X-GitHub-Login: kamidon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes CVE-2017-15105
 ---
- pkgs/development/libraries/gtk+/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/unbound/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
-index 169fd119d51f..8a3ce884dfd7 100644
---- a/pkgs/development/libraries/gtk+/2.x.nix
-+++ b/pkgs/development/libraries/gtk+/2.x.nix
-@@ -12,11 +12,11 @@ assert cupsSupport -> cups != null;
- with stdenv.lib;
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index b124352fd7b9..614447cd5ecf 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  name = "gtk+-2.24.31";
-+  name = "gtk+-2.24.32";
+   name = "unbound-${version}";
+-  version = "1.6.7";
++  version = "1.6.8";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/2.24/${name}.tar.xz";
--    sha256 = "68c1922732c7efc08df4656a5366dcc3afdc8791513400dac276009b40954658";
-+    sha256 = "b6c8a93ddda5eabe3bfee1eb39636c9a03d2a56c7b62828b359bf197943c582e";
+-    url = "http://unbound.net/downloads/${name}.tar.gz";
+-    sha256 = "17qwfmlls0w9kpkya3dlpn44b3kr87wsswzg3gawc13hh8yx8ysf";
++    url = "https://unbound.net/downloads/${name}.tar.gz";
++    sha256 = "0jfxhh4gc5amhndikskz1s7da27ycn442j3l20bm992n7zijid73";
    };
  
-   outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
