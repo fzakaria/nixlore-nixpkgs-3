@@ -1,32 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski.uu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeipmi: 1.5.5 -> 1.5.7
-Date: Mon, 22 Jan 2018 22:59:22 +0000
-Message-ID: <34171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeipmi: 1.5.5 -> 1.5.7
+Date: Mon, 22 Jan 2018 22:59:23 +0000
+Message-ID: <34171.patch.ab59aef9f68a@nixpkgs.nixlore.dev>
+In-Reply-To: <34171@nixpkgs.nixlore.dev>
+References: <34171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34171/commits/ab59aef9f68a0259bf27de69c9f945e126568545
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bumb.  Fixes some memleaks
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/freeipmi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34171
-base-commit: beb70f1370bd1a35e473ff0cc489e057b5432fd2
+diff --git a/pkgs/tools/system/freeipmi/default.nix b/pkgs/tools/system/freeipmi/default.nix
+index de6c91518654..038393399263 100644
+--- a/pkgs/tools/system/freeipmi/default.nix
++++ b/pkgs/tools/system/freeipmi/default.nix
+@@ -1,12 +1,12 @@
+ { fetchurl, stdenv, libgcrypt, readline }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.5";
++  version = "1.5.7";
+   name = "freeipmi-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/freeipmi/${name}.tar.gz";
+-    sha256 = "0lzzvhzbdl1cxin4xz3lirqxsjwmjr5ac0qr4g21cqsv2j6vj85f";
++    sha256 = "1rdxs33klk6956rg8mn2dxwkk43y5yilvgvbcka8g6v4x0r98v5l";
+   };
+ 
+   buildInputs = [ libgcrypt readline ];
