@@ -1,33 +1,36 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skrooge: 2.9.0 -> 2.10.5
-Date: Mon, 22 Jan 2018 21:13:17 +0000
-Message-ID: <34163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skrooge: 2.9.0 -> 2.10.5
+Date: Mon, 22 Jan 2018 21:13:18 +0000
+Message-ID: <34163.patch.bdb8ad1f938d@nixpkgs.nixlore.dev>
+In-Reply-To: <34163@nixpkgs.nixlore.dev>
+References: <34163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34163/commits/bdb8ad1f938d9a3d3804b700976f5f20fa3da77b
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updated version. Took the chance to set the build type to release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/skrooge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34163
-base-commit: ec0c4802ae89dccfbff1060fd411b46113e87671
+diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
+index 1aaf05a123e1..436644ef247f 100644
+--- a/pkgs/applications/office/skrooge/default.nix
++++ b/pkgs/applications/office/skrooge/default.nix
+@@ -7,11 +7,11 @@
+ 
+ mkDerivation rec {
+   name = "skrooge-${version}";
+-  version = "2.9.0";
++  version = "2.10.5";
+ 
+   src = fetchurl {
+     url = "http://download.kde.org/stable/skrooge/${name}.tar.xz";
+-    sha256 = "1dbvdrkdpgv39v8h7k3mri0nzlslfyd5kk410czj0jdn4qq400md";
++    sha256 = "1c1yihypb6qgbzfcrw4ylqr9zivyba10xzvibrmfkrilxi6i582n";
+   };
+ 
+   nativeBuildInputs = [
