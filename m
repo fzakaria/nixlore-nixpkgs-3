@@ -1,15 +1,15 @@
-From: "esoeylemez" <esoeylemez@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.MailPOP3Client: init at 2.19
-Date: Mon, 22 Jan 2018 08:38:47 +0000
-Message-ID: <33941.c359356879@nixpkgs.nixlore.dev>
-In-Reply-To: <33941@nixpkgs.nixlore.dev>
-References: <33941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-stable: 2.0.3 -> 3.0
+Date: Mon, 22 Jan 2018 09:55:53 +0000
+Message-ID: <34031.c359374762@nixpkgs.nixlore.dev>
+In-Reply-To: <34031@nixpkgs.nixlore.dev>
+References: <34031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33941#issuecomment-359356879
-X-GitHub-Login: esoeylemez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34031#issuecomment-359374762
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Note: rebased.
+@volth seems like it: https://github.com/wine-compholio/wine-staging/ latest commit is 2 months old
