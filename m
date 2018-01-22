@@ -1,32 +1,31 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] zip: Enable cross-compilation
-Date: Mon, 22 Jan 2018 23:16:11 +0000
-Message-ID: <34173.patch.a4179bf45f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] libtool2: Enable cross-compilation
+Date: Mon, 22 Jan 2018 23:16:12 +0000
+Message-ID: <34173.patch.8f8b836bce23@nixpkgs.nixlore.dev>
 In-Reply-To: <34173@nixpkgs.nixlore.dev>
 References: <34173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/a4179bf45f4e171ea0fa4c633e2f75e17dfa8565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/8f8b836bce23bbdc4fb9b6e4d9bcc0cd793bb6cb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/zip/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/tools/misc/libtool/libtool2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/archivers/zip/default.nix b/pkgs/tools/archivers/zip/default.nix
-index 3c841aa621fe..cb2d29e239dc 100644
---- a/pkgs/tools/archivers/zip/default.nix
-+++ b/pkgs/tools/archivers/zip/default.nix
-@@ -12,6 +12,9 @@ stdenv.mkDerivation {
-     ];
-     sha256 = "0sb3h3067pzf3a7mlxn1hikpcjrsvycjcnj9hl9b1c3ykcgvps7h";
-   };
-+  patchPhase = ''
-+    substituteInPlace unix/Makefile --replace 'CC = cc' ""
-+  '';
+diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
+index bf134c459d97..85821ee2089d 100644
+--- a/pkgs/development/tools/misc/libtool/libtool2.nix
++++ b/pkgs/development/tools/misc/libtool/libtool2.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
  
-   hardeningDisable = [ "format" ];
+   outputs = [ "out" "lib" ];
  
+-  nativeBuildInputs = [ perl help2man ];
++  nativeBuildInputs = [ perl help2man m4 ];
+   propagatedBuildInputs = [ m4 ];
+ 
+   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
