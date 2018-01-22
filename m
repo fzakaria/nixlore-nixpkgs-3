@@ -1,61 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] arpa2cm: init -> 0.5
-Date: Mon, 22 Jan 2018 21:01:59 +0000
-Message-ID: <34161.patch.ae6887d22274@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.asn1ate: unstable -> 0.6
+Date: Mon, 22 Jan 2018 21:02:00 +0000
+Message-ID: <34161.patch.32efe661825a@nixpkgs.nixlore.dev>
 In-Reply-To: <34161@nixpkgs.nixlore.dev>
 References: <34161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161/commits/ae6887d22274741f2fd88136012f083e50405515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161/commits/32efe661825a49c62015280ea9e4a46477230219
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/arpa2cm/default.nix  | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/arpa2cm/default.nix
+ pkgs/development/python-modules/asn1ate/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/arpa2cm/default.nix b/pkgs/development/tools/build-managers/arpa2cm/default.nix
-new file mode 100644
-index 000000000000..0aec7491e4ad
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/arpa2cm/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchFromGitHub, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "arpa2cm";
-+  version = "0.5";
-+  name = "${pname}-${version}";
-+
-+  src = fetchFromGitHub {
-+    sha256 = "093h7njj8d8iiwnw5byfxkkzlbny60fwv1w57j8f1lsd4yn6rih4";
-+    rev = "version-${version}";
-+    repo = "${pname}";
-+    owner = "arpa2";
-+  };
-+
-+  buildInputs = [ cmake ];
-+
-+  meta = with stdenv.lib; {
-+    description = "CMake Module library for the ARPA2 project";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ leenaars ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 391c3017a7c9..a5357715bf39 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7231,6 +7231,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/asn1ate/default.nix b/pkgs/development/python-modules/asn1ate/default.nix
+index 7605e2c30858..29dae1fd663a 100644
+--- a/pkgs/development/python-modules/asn1ate/default.nix
++++ b/pkgs/development/python-modules/asn1ate/default.nix
+@@ -1,15 +1,12 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub
+-, pyparsing }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, pyparsing }:
  
-   kt = callPackage ../tools/misc/kt {};
+ buildPythonPackage rec {
+   pname = "asn1ate";
+-  date = "20160810";
+-  version = "unstable-${date}";
+-  name = "${pname}-${version}";
++  version= "0.6";
  
-+  arpa2cm = callPackage ../development/tools/build-managers/arpa2cm { };
-+
-   asn2quickder = callPackage ../development/tools/asn2quickder {};
- 
-   astyle = callPackage ../development/tools/misc/astyle { };
+   src = fetchFromGitHub {
+-    sha256 = "04pddr1mh2v9qq8fg60czwvjny5qwh4nyxszr3qc4bipiiv2xk9w";
+-    rev = "c56104e8912400135509b584d84423ee05a5af6b";
++    sha256 = "1p8hv4gsyqsdr0gafcq497n52pybiqmc22di8ai4nsj60fv0km45";
++    rev = "v${version}";
+     owner = "kimgr";
+     repo = pname;
+   };
