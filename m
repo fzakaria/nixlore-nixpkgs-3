@@ -1,79 +1,88 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] asn2quickder: 0.7RC1 -> 1.2-6
-Date: Mon, 22 Jan 2018 21:02:01 +0000
-Message-ID: <34161.patch.4f53b7788979@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] quickder: 1.0-RC2 -> 1.2-6
+Date: Mon, 22 Jan 2018 21:02:02 +0000
+Message-ID: <34161.patch.1afb012df6f2@nixpkgs.nixlore.dev>
 In-Reply-To: <34161@nixpkgs.nixlore.dev>
 References: <34161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161/commits/4f53b7788979219bf66b11d7936b0821d64db2a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161/commits/1afb012df6f2a5237d47812ec53e25e360b7f630
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/asn2quickder/default.nix            | 29 ++++++++-----------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 13 insertions(+), 18 deletions(-)
+ .../libraries/quickder/default.nix            | 47 +++++++++++++------
+ 1 file changed, 33 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/tools/asn2quickder/default.nix b/pkgs/development/tools/asn2quickder/default.nix
-index 812053902a57..e0b9aec9ee15 100644
---- a/pkgs/development/tools/asn2quickder/default.nix
-+++ b/pkgs/development/tools/asn2quickder/default.nix
-@@ -1,30 +1,25 @@
--{ stdenv, fetchFromGitHub, python2Packages, makeWrapper }:
-+{ stdenv, buildPythonApplication, fetchFromGitHub, makeWrapper, cmake
-+, pytestrunner, pytest, six, pyparsing, asn1ate }:
+diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
+index 73bd9e863cde..98be3b4087b1 100644
+--- a/pkgs/development/libraries/quickder/default.nix
++++ b/pkgs/development/libraries/quickder/default.nix
+@@ -1,32 +1,51 @@
+-{ stdenv, fetchFromGitHub, fetchurl, hexio, python, which, asn2quickder, bash }:
++{ stdenv, fetchFromGitHub, fetchurl, python2Packages, hexio
++, which, cmake, bash, arpa2cm, git, asn2quickder, pkgconfig }:
  
--stdenv.mkDerivation rec {
-+buildPythonApplication rec {
-   pname = "asn2quickder";
--  name = "${pname}-${version}";
--  version = "0.7-RC1";
+ stdenv.mkDerivation rec {
+   pname = "quickder";
+   name = "${pname}-${version}";
+-  version = "1.0-RC2";
 +  version = "1.2-6";
  
    src = fetchFromGitHub {
--    sha256 = "0ynajhbml28m4ipbj5mscjcv6g1a7frvxfimxh813rhgl0w3sgq8";
+-    sha256 = "1nzk8x6qzpvli8bf74dc2qya63nlppqjrnkaxvjxr2dbqb8qcrqd";
 +    sha256 = "00wifjydgmqw2i5vmr049visc3shjqccgzqynkmmhkjhs86ghzr6";
      rev = "version-${version}";
      owner = "vanrein";
--    repo = "${pname}";
-+    repo = "quick-der";
+     repo = "quick-der";
    };
  
--  propagatedBuildInputs = with python2Packages; [ pyparsing makeWrapper ];
-+  patchPhase = ''
-+    patchShebangs ./python/scripts/*
-+  '';
+-  buildInputs = [ which asn2quickder bash ];
++  buildInputs = with python2Packages; [
++    arpa2cm
++    asn1ate
++    bash
++    cmake
++    git
++    hexio
++    pyparsing
++    python
++    six
++    which
++    asn1ate
++    asn2quickder
++    pkgconfig
++  ];
  
--  patchPhase = with python2Packages; ''
+   patchPhase = ''
 -    substituteInPlace Makefile \
--      --replace '..' '..:$(DESTDIR)/${python.sitePackages}:${python2Packages.pyparsing}/${python.sitePackages}' \
--    '';
-+  buildInputs = [ makeWrapper cmake ];
-+  checkInputs = [ pytestrunner pytest ];
+-      --replace 'lib tool test rfc' 'lib test rfc'
+-    substituteInPlace ./rfc/Makefile \
+-      --replace 'ASN2QUICKDER_CMD = ' 'ASN2QUICKDER_CMD = ${asn2quickder}/bin/asn2quickder #'
++    substituteInPlace ./CMakeLists.txt \
++      --replace "get_version_from_git" "set (Quick-DER_VERSION 1.2) #"
++    substituteInPlace ./CMakeLists.txt \
++      --replace \$\{ARPA2CM_TOOLCHAIN_DIR} "$out/share/ARPA2CM/toolchain/"
+     '';
  
+-  installFlags = "ASN2QUICKDER_DIR=${asn2quickder}/bin ASN2QUICKDER_CMD=${asn2quickder}/bin/asn2quickder";
 -  installPhase = ''
--    mkdir -p $out/${python2Packages.python.sitePackages}/
--    mkdir -p $out/bin $out/lib $out/sbin $out/man
+-    mkdir -p $out/lib $out/man
 -    make DESTDIR=$out PREFIX=/ all
 -    make DESTDIR=$out PREFIX=/ install
 -    '';
-+  propagatedBuildInputs = [ pyparsing asn1ate six ];
++   cmakeFlags = [ "-DNO_TESTING=ON"
++   		  "-DARPA2CM_TOOLCHAIN_DIR=$out/share/ARPA2CM/toolchain/"
++  		  "-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON"
++  		  "-DCMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY=ON"
++  		  "-DPACKAGE_NO_PACKAGE_REGISTRY=ON"
++	        ];
++
++  preConfigure = ''
++    export PREFIX=$out
++  '';
  
    meta = with stdenv.lib; {
-     description = "An ASN.1 compiler with a backend for Quick DER";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5357715bf39..842a5164ee59 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7233,7 +7233,7 @@ with pkgs;
- 
-   arpa2cm = callPackage ../development/tools/build-managers/arpa2cm { };
- 
--  asn2quickder = callPackage ../development/tools/asn2quickder {};
-+  asn2quickder = python2Packages.callPackage ../development/tools/asn2quickder {};
- 
-   astyle = callPackage ../development/tools/misc/astyle { };
- 
+     description = "Quick (and Easy) DER, a Library for parsing ASN.1";
