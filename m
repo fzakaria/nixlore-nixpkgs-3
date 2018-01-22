@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mktemp: 1.6 -> 1.7, fix for cross
-Date: Mon, 22 Jan 2018 23:55:04 +0000
-Message-ID: <34179.merged.1516665304@nixpkgs.nixlore.dev>
-In-Reply-To: <34179@nixpkgs.nixlore.dev>
-References: <34179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: init at 2.5.3a
+Date: Mon, 22 Jan 2018 23:55:07 +0000
+Message-ID: <34156.rc163106883@nixpkgs.nixlore.dev>
+In-Reply-To: <34156.patch.72d675b23cf1@nixpkgs.nixlore.dev>
+References: <34156@nixpkgs.nixlore.dev> <34156.patch.72d675b23cf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34179
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#discussion_r163106883
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7344773d4ddba35e9b35da520fcbd086f8c91024.
+> diff --git a/pkgs/applications/science/biology/star/default.nix b/pkgs/applications/science/biology/star/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    cp STAR STARlong $out/bin
+> +  '';
+> +  
+> +  meta = with stdenv.lib; {
+> +    description = "Spliced Transcripts Alignment to a Reference";
+> +    homepage = https://github.com/alexdobin/STAR;
+> +    license = licenses.gpl3;
+
+It should be `gpl3Plus`.
