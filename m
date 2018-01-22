@@ -1,31 +1,32 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] libtool2: Enable cross-compilation
-Date: Mon, 22 Jan 2018 23:16:12 +0000
-Message-ID: <34173.patch.8f8b836bce23@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] automake: Enable cross-compilation
+Date: Mon, 22 Jan 2018 23:16:13 +0000
+Message-ID: <34173.patch.289365701490@nixpkgs.nixlore.dev>
 In-Reply-To: <34173@nixpkgs.nixlore.dev>
 References: <34173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/8f8b836bce23bbdc4fb9b6e4d9bcc0cd793bb6cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/289365701490fcb3d3d06fa3a24733fec9ea9fa7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/libtool/libtool2.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/misc/automake/automake-1.15.x.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
-index bf134c459d97..85821ee2089d 100644
---- a/pkgs/development/tools/misc/libtool/libtool2.nix
-+++ b/pkgs/development/tools/misc/libtool/libtool2.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/misc/automake/automake-1.15.x.nix b/pkgs/development/tools/misc/automake/automake-1.15.x.nix
+index d6399e128a39..507df5def0c1 100644
+--- a/pkgs/development/tools/misc/automake/automake-1.15.x.nix
++++ b/pkgs/development/tools/misc/automake/automake-1.15.x.nix
+@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1bzd9g32dfm4rsbw93ld9x7b5nc1y6i4m6zp032qf1i28a8s6sxg";
+   };
  
-   outputs = [ "out" "lib" ];
+-  buildInputs = [ perl autoconf ];
++  nativeBuildInputs = [ autoconf perl ];
++  buildInputs = [ autoconf ];
  
--  nativeBuildInputs = [ perl help2man ];
-+  nativeBuildInputs = [ perl help2man m4 ];
-   propagatedBuildInputs = [ m4 ];
+   setupHook = ./setup-hook.sh;
  
-   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
