@@ -1,26 +1,26 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: init at 2.5.3a
-Date: Mon, 22 Jan 2018 23:56:29 +0000
-Message-ID: <34156.rc163107345@nixpkgs.nixlore.dev>
-In-Reply-To: <34156.patch.72d675b23cf1@nixpkgs.nixlore.dev>
-References: <34156@nixpkgs.nixlore.dev> <34156.patch.72d675b23cf1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: fix cross
+Date: Mon, 22 Jan 2018 23:56:55 +0000
+Message-ID: <34180.rc163107399@nixpkgs.nixlore.dev>
+In-Reply-To: <34180.patch.f57fc787fd33@nixpkgs.nixlore.dev>
+References: <34180@nixpkgs.nixlore.dev> <34180.patch.f57fc787fd33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#discussion_r163107345
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34180#discussion_r163107399
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18962,6 +18962,8 @@ with pkgs;
+> diff --git a/pkgs/development/tools/misc/texinfo/5.2.nix b/pkgs/development/tools/misc/texinfo/5.2.nix
+> @@ -19,6 +26,13 @@ stdenv.mkDerivation rec {
+>      installTargets="install install-tex";
+>    '';
 >  
->    snpeff = callPackage ../applications/science/biology/snpeff/default.nix { };
->  
-> +  star = callPackage ../applications/science/biology/star/default.nix { };
+> +  configureFlags =
+> +    stdenv.lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk"
+> +    ++ optionals crossCompiling [
+> +      "PERL=${buildPackages.perl}/bin/perl"
+> +      "BUILD_CC=${buildPackages.stdenv.cc.targetPrefix}gcc"
 
-`default.nix` is default path when calling a directory—do not specify it explicitly.
-
-```
-star = callPackage ../applications/science/biology/star { };
-```
+Should be not needed anymore?
