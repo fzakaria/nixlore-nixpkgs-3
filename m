@@ -1,16 +1,35 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 4.3.2 -> 4.3.3
-Date: Mon, 22 Jan 2018 13:13:57 +0000
-Message-ID: <34129.c359419653@nixpkgs.nixlore.dev>
-In-Reply-To: <34129@nixpkgs.nixlore.dev>
-References: <34129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ckb: 0.2.8 -> 0.2.9 + project moved
+Date: Mon, 22 Jan 2018 13:25:33 +0000
+Message-ID: <34142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34129#issuecomment-359419653
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34142
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr While I think that this version bump PR is fine (thanks!) we should ideally build everything we can from source.
-I would really appreciate if we could change this derivation to use the source rather than pre-built binaries.
+###### Motivation for this change
+The ckb project owner was unreachable (see https://github.com/NixOS/nixpkgs/pull/33286) so the community has now organized itself around a github community instead and moved the project.
+They has also made a new release.
+
+This PR also includes a patch to fix a missing dependency (closes https://github.com/NixOS/nixpkgs/pull/33287).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34142
+base-commit: 5b5aaf73623b17d317ce19c67538d5a2172869ec
