@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.cabal-helper build failed on current master
-Date: Sun, 21 Jan 2018 19:04:27 +0000
-Message-ID: <32969.c359271712@nixpkgs.nixlore.dev>
-In-Reply-To: <32969@nixpkgs.nixlore.dev>
-References: <32969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: Support creating EFI images
+Date: Mon, 22 Jan 2018 09:18:24 +0000
+Message-ID: <32618.merged.1516612704@nixpkgs.nixlore.dev>
+In-Reply-To: <32618@nixpkgs.nixlore.dev>
+References: <32618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32969#issuecomment-359271712
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32618
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wanggang1 have you updated channels? In up to date `nixos-unstable` (which is behind `nixpkgs-unstable`), you should get `cabal-helper-0.8.0.0`, which doesn't have the bug anymore.
+Merged into master as 962e79ef32c95435eca1c84856fdc9941ce06720.
