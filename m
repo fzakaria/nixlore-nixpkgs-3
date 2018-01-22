@@ -1,19 +1,19 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckb: 0.2.8 -> 0.2.9 + project moved
-Date: Mon, 22 Jan 2018 21:39:54 +0000
-Message-ID: <34142.c359574098@nixpkgs.nixlore.dev>
-In-Reply-To: <34142@nixpkgs.nixlore.dev>
-References: <34142@nixpkgs.nixlore.dev>
+Subject: Re: Nix does not use binary cache for LibreOffice
+Date: Mon, 22 Jan 2018 21:49:19 +0000
+Message-ID: <34164.c359577895@nixpkgs.nixlore.dev>
+In-Reply-To: <34164@nixpkgs.nixlore.dev>
+References: <34164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34142#issuecomment-359574098
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34164#issuecomment-359577895
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nadrieril thanks for this. The modprobe PR (#33287) has just been merged (I bumped the issue in IRC), so it shouldn't be necessary to include the changes in this PR anymore.
+`libreoffice` on your claimed revision (5141f28) did **failed** on Hydra: https://hydra.nixos.org/eval/1427782?filter=libreoffice&compare=1427693&full=#tabs-aborted
 
-Somewhat relatedly, I'm not usually a fan of PRs that combine many changes into one - in particular because the modprobe patch had already been reviewed and was ready for merged. I do agree however that it felt like things were moving quite slowly; I suppose the repo maintainers likely just have their hands full at the moment.
+You are not the only one with that issue: https://groups.google.com/forum/#!topic/nix-devel/yvuWUlhlqSM
 
-Back on topic, I've tested this PR on my system with no problems. Though as @7c6f434c suggests it would be good to point the homepage URL at the [new location](https://github.com/ckb-next/ckb-next) of ckb-next.
+You may want e.g. `nix-channel --rollback`, temporarily.
