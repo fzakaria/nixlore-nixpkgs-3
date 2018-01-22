@@ -1,53 +1,31 @@
-From: "Nick Novitski" <nick@expo.io>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] init: kubectl at 1.7.9 (alias for kubernetes with only kubectl component)
-Date: Mon, 22 Jan 2018 02:17:05 +0000
-Message-ID: <34126.patch.0fdf29224eae@nixpkgs.nixlore.dev>
-In-Reply-To: <34126@nixpkgs.nixlore.dev>
-References: <34126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: disable component updater
+Date: Mon, 22 Jan 2018 02:34:46 +0000
+Message-ID: <34127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34126/commits/0fdf29224eae3876aa9d695fb1fe16faeb7cbdb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34127
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                       | 4 ++++
- 2 files changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 408019eeb4b2..f9548ce87f74 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, kubernetes }:
-+{ stdenv, fetchurl, kubectl }:
- let
-   arch = if stdenv.isLinux
-          then "linux-amd64"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ ];
- 
--  propagatedBuildInputs = [ kubernetes ];
-+  propagatedBuildInputs = [ kubectl ];
- 
-   phases = [ "buildPhase" "installPhase" ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a92c95ea9c60..136077fb1219 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15834,6 +15834,10 @@ with pkgs;
- 
-   kubernetes = callPackage ../applications/networking/cluster/kubernetes {  };
- 
-+  kubectl = (kubernetes.override { components = [ "cmd/kubectl" ]; }).overrideAttrs(oldAttrs: {
-+    name = "kubectl-${oldAttrs.version}";
-+  });
-+
-   kubernetes-helm = callPackage ../applications/networking/cluster/helm { };
- 
-   kupfer = callPackage ../applications/misc/kupfer { };
+The `gcloud` tool will start occasionally printing update instructions whenever google publishes a new version.  On a nix system, those instructions error out.  I looked into it what other package managers do and found that there's a config option for fixing the second problem (the error is replaced with a simple explanation that you've installed the tool using some external package manager), and that a change to a different config file will fix the first.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34127
+base-commit: d585a3207b4cf83279b12e80d4aed3a21b475de2
