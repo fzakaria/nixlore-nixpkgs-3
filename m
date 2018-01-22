@@ -1,39 +1,33 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
-Date: Mon, 22 Jan 2018 10:57:12 +0000
-Message-ID: <31263.c359389840@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2018 14:02:48 +0000
+Message-ID: <31263.c359431741@nixpkgs.nixlore.dev>
 In-Reply-To: <31263@nixpkgs.nixlore.dev>
 References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-359389840
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-359431741
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reply to https://github.com/NixOS/nixpkgs/issues/33219#issuecomment-359367384
+> The 0.01% which can't be fixed automagically should be reported to developers.
 
-> Dynamically wrapping certain executables is very error-prone, impossible in some cases (e.g. executables are checksummed) and also duplicates effort for every app that would need to run such executables.
-The problem is that people simply copy broken `LD_LIBRARY_PATH` examples from Stack Overflow.
+This is not how it works. You could use the same argument against fixing this at all.
 
-I'm sure 99.9% of the apps don't checksum their start scripts and make the same error of
+> I'm sure 99.9% of the apps don't checksum their start scripts and make the same error of
 
-```
-LD_LIBRARY_PATH=...
-```
+Executables themselves might not, but apps that download those executables can and do checksum contents to verify file integrity. Steam does that. If you repair game data inside Steam interface, this patch will be reverted and you'll be notified about corrupted game data.
 
-instead of
+> Adding NIX_* version just makes the problem worse by adding another place to fuck it up.
 
-```
-LD_LIBRARY_PATH='...${LD_LIBRARY_PATH:+':'}$LD_LIBRARY_PATH
-```
+These are private to Nix. Only Nix-aware tools ever override it, unless environment is completely wiped.
 
-which can be fixed with a `sed` script. The 0.01% which can't be fixed automagically should be reported to developers.
+> LD_LIBRARY_PATH is a list, if I, as a developer, override it instead of adding my stuff to the front of it - its my fuckup.
 
-Also, while I don't like `NIX_SSL_CERT_FILE` and think we should just make something better (a list!), I think there's a difference between it and `NIX_LD_LIBRARY_PATH`.
+It doesn't matter: NixOS users can't play games that work on other Linux distributions. NixOS users can't use tools that work elsewhere, like `platformio` with `avrdude`. That's all that matters. It's not very effective to blame others, even if you're right.
 
-* `SSL_CERT_FILE` is not a list. How, as a developer, do I add my stuff there except by overriding it? Do I need maintain cert db and update it with the contents of `SSL_CERT_FILE` just for my piece of software? That's crazy.
+Most important of all: executing some code in response to some app doing something (e.g. writing a daemon that responds to ~/.local/share/Steam events via `inotify` and patches script wrappers) is a very flaky solution, for the reasons described above. And it will have to know about every app that might require that, and it will do a lot of unnecessary work. Userspace daemons should not be required to run a game or use a tool.
 
-* `LD_LIBRARY_PATH` is a list, if I, as a developer, override it instead of adding my stuff to the front of it - its my fuckup.
-  Adding `NIX_*` version just makes the problem worse by adding another place to fuck it up.
+The only other viable solution is to make `LD_LIBRARY_PATH` append only, by patching `setenv`. I think it's potentially troublesome (we might want to override `LD_LIBRARY_PATH`, or let someone do that), and complex (changes environment semantics for a specific case). Hence this patch.
