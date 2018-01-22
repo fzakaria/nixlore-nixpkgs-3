@@ -1,15 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: clean up and fix on Darwin
-Date: Mon, 22 Jan 2018 12:08:16 +0000
-Message-ID: <34120.c359405396@nixpkgs.nixlore.dev>
-In-Reply-To: <34120@nixpkgs.nixlore.dev>
-References: <34120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bedtools: 2.26.0 -> 2.27.1
+Date: Mon, 22 Jan 2018 12:11:43 +0000
+Message-ID: <34139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34120#issuecomment-359405396
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34139
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this can be merged.
+###### Motivation for this change
+
+Upgrade bedtools to latest stable release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@jbedo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34139
+base-commit: 7dd50deae5a357d3e4679fdd43d7b04cce697ae9
