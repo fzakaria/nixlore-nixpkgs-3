@@ -1,34 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mktemp: fix w/cross
-Date: Mon, 22 Jan 2018 23:37:55 +0000
-Message-ID: <34179.patch.3785e0ac7e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <34179@nixpkgs.nixlore.dev>
-References: <34179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screenkey: init at 0.9
+Date: Mon, 22 Jan 2018 23:38:57 +0000
+Message-ID: <34167.rc163104197@nixpkgs.nixlore.dev>
+In-Reply-To: <34167.rc163097637@nixpkgs.nixlore.dev>
+References: <34167@nixpkgs.nixlore.dev> <34167.rc163097637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34179/commits/3785e0ac7e2dfa7e9ff4687ab3b4cb0e76b2c7ed
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34167#discussion_r163104197
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/mktemp/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    rev = name;
+> +    sha256 = "14g7fiv9n7m03djwz1pp5034pffi87ssvss9bc1q8vq0ksn23vrw";
+> +  };
+> +
+> +  buildInputs = [
+> +    distutils_extra
+> +    setuptools-git
+> +    intltool
 
-diff --git a/pkgs/tools/security/mktemp/default.nix b/pkgs/tools/security/mktemp/default.nix
-index 2a40315932e7..a2a4f82f652c 100644
---- a/pkgs/tools/security/mktemp/default.nix
-+++ b/pkgs/tools/security/mktemp/default.nix
-@@ -6,6 +6,11 @@ stdenv.mkDerivation {
-   # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
-   NROFF = "${groff}/bin/nroff";
- 
-+  # Don't use "install -s"
-+  postPatch = ''
-+    substituteInPlace Makefile.in --replace " 0555 -s " " 0555 "
-+  '';
-+
-   src = fetchurl {
-     url = ftp://ftp.mktemp.org/pub/mktemp/mktemp-1.7.tar.gz;
-     sha256 = "0x969152znxxjbj7387xb38waslr4yv6bnj5jmhb4rpqxphvk54f";
+`slop` is an optional runtime dependency and is not required for normal operation. (Even "install dependencies" command for Ubuntu/Debian does not list it.)
+
+As for `nativeBuildInputs`, I agree. (Developed the expression on top of the stable channel and it does not feature `nativeBuildInputs` as a separate argument in `mk-python-derivation` yet.)
