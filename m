@@ -1,15 +1,26 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "alexcrichton" <alexcrichton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {llvm,clang}-{4,5}: don't rebuild entire projects just to get manpages
-Date: Sun, 21 Jan 2018 21:54:51 +0000
-Message-ID: <33948.c359284464@nixpkgs.nixlore.dev>
-In-Reply-To: <33948@nixpkgs.nixlore.dev>
-References: <33948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Rust platform improvements
+Date: Mon, 22 Jan 2018 04:36:03 +0000
+Message-ID: <34034.rc162847790@nixpkgs.nixlore.dev>
+In-Reply-To: <34034.rc162549167@nixpkgs.nixlore.dev>
+References: <34034@nixpkgs.nixlore.dev> <34034.rc162549167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33948#issuecomment-359284464
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34034#discussion_r162847790
+X-GitHub-Login: alexcrichton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @vcunat! (and thanks for review/follow-up @orivej :+1:)
+> diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+> @@ -21,9 +21,8 @@ stdenv.mkDerivation {
+>  
+>      export CARGO_HOME=$(mktemp -d cargo-home.XXX)
+>  
+> -    cargo vendor
+> -
+> -    cp -ar vendor $out
+> +    mkdir -p "$out"
+> +    cargo vendor "$out/sources" | sed "s|$out|@out@|g" > "$out/config"
+
+Sorry I'm not sure I understand the question :(
