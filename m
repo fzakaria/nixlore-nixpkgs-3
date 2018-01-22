@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: clean up and fix on Darwin
-Date: Mon, 22 Jan 2018 10:33:18 +0000
-Message-ID: <34120.r90426410@nixpkgs.nixlore.dev>
-In-Reply-To: <34120@nixpkgs.nixlore.dev>
-References: <34120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrain-editors: 2017.3.2 -> 2017.3.3
+Date: Mon, 22 Jan 2018 10:35:21 +0000
+Message-ID: <34102.merged.1516617321@nixpkgs.nixlore.dev>
+In-Reply-To: <34102@nixpkgs.nixlore.dev>
+References: <34102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34120#pullrequestreview-90426410
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34102
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
-```
-/nix/store/784ldpngll0nrqb7lzazg315vav97854-newsboat-2.10.2
-```
+Merged into master as 77d843676e24f198384cf5d81fe4fca98130ed3b.
