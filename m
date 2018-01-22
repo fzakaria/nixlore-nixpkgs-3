@@ -1,32 +1,35 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] po4a: Docbook dependencies are nativeBuildInputs
-Date: Mon, 22 Jan 2018 23:16:09 +0000
-Message-ID: <34173.patch.0235539dfe46@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] libxslt: Explicitly specify libxml prefix
+Date: Mon, 22 Jan 2018 23:16:10 +0000
+Message-ID: <34173.patch.6719bf5a743f@nixpkgs.nixlore.dev>
 In-Reply-To: <34173@nixpkgs.nixlore.dev>
 References: <34173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/0235539dfe46ee0c72a620430c41f8fd7d19af53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173/commits/6719bf5a743f3e29e2e9e2520012146a22182a8b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise configure seems not to find xml2-config while cross-compiling.
 ---
- pkgs/top-level/perl-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libxslt/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ff74410ffbdc..656f68cd8910 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11263,7 +11263,8 @@ let self = _self // overrides; _self = with self; {
-       url = "https://alioth.debian.org/frs/download.php/file/4142/po4a-0.47.tar.gz";
-       sha256 = "5010e1b7df1115cbd475f46587fc05fefc97301f9bba0c2f15106005ca017507";
-     };
--    propagatedBuildInputs = [ pkgs.docbook_xml_xslt TextWrapI18N LocaleGettext TermReadKey SGMLSpm ModuleBuild UnicodeLineBreak ModuleBuild ];
-+    nativeBuildInputs = [ pkgs.docbook_xml_xslt pkgs.docbook_xsl pkgs.docbook_xsl_ns ];
-+    propagatedBuildInputs = [ TextWrapI18N LocaleGettext TermReadKey SGMLSpm ModuleBuild UnicodeLineBreak ModuleBuild ];
-     buildInputs = [ pkgs.gettext pkgs.libxslt pkgs.glibcLocales pkgs.docbook_xml_dtd_412 pkgs.docbook_sgml_dtd_41 pkgs.texlive.combined.scheme-basic pkgs.jade ];
-     LC_ALL="en_US.UTF-8";
-     SGML_CATALOG_FILES = "${pkgs.docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml";
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 2f9130938734..62b68ff9ab81 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -41,7 +41,10 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ findXMLCatalogs ];
+ 
+   # TODO move cryptoSupport as last flag, when upgrading libxslt
+-  configureFlags = optional (!cryptoSupport) "--without-crypto" ++ [
++  configureFlags = []
++    ++ optional (buildPlatform != hostPlatform) "--with-libxml-prefix=${libxml2.dev}"
++    ++ optional (!cryptoSupport) "--without-crypto"
++    ++ [
+     "--without-debug"
+     "--without-mem-debug"
+     "--without-debugger"
