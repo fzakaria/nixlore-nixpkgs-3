@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: su does not retain `XDG_RUNTIME_DIR`
-Date: Mon, 22 Jan 2018 20:21:24 +0000
-Message-ID: <34042.c359552442@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2018 20:36:58 +0000
+Message-ID: <34042.c359556600@nixpkgs.nixlore.dev>
 In-Reply-To: <34042@nixpkgs.nixlore.dev>
 References: <34042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34042#issuecomment-359552442
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34042#issuecomment-359556600
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`su` and `sudo` have always been resetting the environment. It's most likely that systemsettings5 started using some environment variable in a critical way. The issue is not root itself but that you don't have a proper environment set up for running such programs.
-To spawn a shell with a different user while preserving the current environment do `sudo -sE`.
+@rnhmjoj if the app did not check for ownership (as QT thankfully does, see [above](https://github.com/NixOS/nixpkgs/issues/34042#issuecomment-359019816)), it would most definitely break the user session by transferring some critical files to root.
