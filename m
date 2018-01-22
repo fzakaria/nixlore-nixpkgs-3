@@ -1,48 +1,40 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] openssh: pin to openssl 1.0.x
-Date: Mon, 22 Jan 2018 08:25:00 +0000
-Message-ID: <34134.patch.aff7d90024ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] gnome-vfs-2.24.4: pin to openssl 1.0.x
+Date: Mon, 22 Jan 2018 08:25:01 +0000
+Message-ID: <34134.patch.f81932f523f7@nixpkgs.nixlore.dev>
 In-Reply-To: <34134@nixpkgs.nixlore.dev>
 References: <34134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34134/commits/aff7d90024cacb716cd552f3bba8ee02ec2878de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34134/commits/f81932f523f7759f42af2c8df7c6f048214ff2d1
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a massive patch at [1] that apparently adds support for version 1.1.x,
-but that patch looks to scary, IMHO; I'd rather wait for upstream to add proper
-support.
-
-[1] https://src.fedoraproject.org/rpms/openssh/blob/fffad0579c5aa8c634ef50cd7b290d743e1a5471/f/openssh-7.3p1-openssl-1.1.0.patch
 ---
- pkgs/top-level/all-packages.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/desktops/gnome-2/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 25932968262c..a5a5b88eb03a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3887,13 +3887,13 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Carbon;
-   };
+diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+index 4fec962f16d8..2d92a7651beb 100644
+--- a/pkgs/desktops/gnome-2/default.nix
++++ b/pkgs/desktops/gnome-2/default.nix
+@@ -1,5 +1,6 @@
+-{ callPackage, self, stdenv, gettext, gvfs, libunique, bison2
+-, libstartup_notification, overrides ? {} }:
++{ callPackage, self, stdenv, gettext, gvfs, libunique, bison2, openssl_1_0_2
++, libstartup_notification, overrides ? {}
++}:
  
--  openssh =
--    callPackage ../tools/networking/openssh {
--      hpnSupport = false;
--      withKerberos = stdenv.isDarwin;
--      etcDir = "/etc/ssh";
--      pam = if stdenv.isLinux then pam else null;
--    };
-+  openssh = callPackage ../tools/networking/openssh {
-+    hpnSupport = false;
-+    withKerberos = stdenv.isDarwin;
-+    etcDir = "/etc/ssh";
-+    pam = if stdenv.isLinux then pam else null;
-+    openssl = openssl_1_0_2;
-+  };
+ let overridden = set // overrides; set = with overridden; {
+   # Backward compatibility.
+@@ -50,7 +51,7 @@ let overridden = set // overrides; set = with overridden; {
+   gnome_python_desktop = callPackage ./bindings/gnome-python-desktop { };
+   python_rsvg = overridden.gnome_python_desktop;
  
-   openssh_hpn = pkgs.appendToName "with-hpn" (openssh.override { hpnSupport = true; });
+-  gnome_vfs = callPackage ./platform/gnome-vfs { };
++  gnome_vfs = callPackage ./platform/gnome-vfs { openssl = openssl_1_0_2; };
+ 
+   gnome_vfs_monikers = callPackage ./platform/gnome-vfs-monikers { };
  
