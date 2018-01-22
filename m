@@ -1,54 +1,29 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scanmem: 0.16 -> 0.17
-Date: Mon, 22 Jan 2018 18:20:42 +0000
-Message-ID: <34154.patch.4361cc5ffa17@nixpkgs.nixlore.dev>
-In-Reply-To: <34154@nixpkgs.nixlore.dev>
-References: <34154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: 8.0.1257 -> 8.0.1428
+Date: Mon, 22 Jan 2018 18:23:07 +0000
+Message-ID: <34155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34154/commits/4361cc5ffa17d6b525b426aef49ed43632cfa891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34155
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/scanmem/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/misc/scanmem/default.nix b/pkgs/tools/misc/scanmem/default.nix
-index 132012de1230..bd760adecf75 100644
---- a/pkgs/tools/misc/scanmem/default.nix
-+++ b/pkgs/tools/misc/scanmem/default.nix
-@@ -1,26 +1,26 @@
- { stdenv, autoconf, automake, intltool, libtool, fetchFromGitHub, readline }:
- 
- stdenv.mkDerivation rec {
--  version = "0.16";
-+  version = "0.17";
-   name = "scanmem-${version}";
-- 
-+
-   src = fetchFromGitHub {
-     owner  = "scanmem";
-     repo   = "scanmem";
-     rev    = "v${version}";
--    sha256 = "131rx6cpnlz2x36r0ry80gqapmxpz2qc3h0040xhvp7ydmd4fyjd";
-+    sha256 = "17p8sh0rj8yqz36ria5bp48c8523zzw3y9g8sbm2jwq7sc27i7s9";
-   };
- 
-   nativeBuildInputs = [ autoconf automake intltool libtool ];
-   buildInputs = [ readline ];
--  
-+
-   preConfigure = ''
-     ./autogen.sh
-   '';
-   meta = with stdenv.lib; {
-     homepage = https://github.com/scanmem/scanmem;
-     description = "Memory scanner for finding and poking addresses in executing processes";
--    maintainers = [ maintainers.chattered  ];
-+    maintainers = [ maintainers.chattered ];
-     platforms = platforms.linux;
-     license = licenses.gpl3;
-   };
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34155
+base-commit: 7490d4d6988ffdc3d201e439127f4757a616670d
