@@ -1,28 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bowtie2: 2.3.3.1 -> 2.3.4
-Date: Mon, 22 Jan 2018 14:25:44 +0000
-Message-ID: <34141.r90487473@nixpkgs.nixlore.dev>
-In-Reply-To: <34141@nixpkgs.nixlore.dev>
-References: <34141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cataclysm-dda{,-git}: fix share directory
+Date: Mon, 22 Jan 2018 14:49:13 +0000
+Message-ID: <34144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34141#pullrequestreview-90487473
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34144
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-shrinking /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4/bin/bowtie2-inspect-l
-shrinking /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4/bin/bowtie2-build-s
-shrinking /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4/bin/bowtie2-align-l
-shrinking /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4/bin/bowtie2-inspect-s
-shrinking /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4/bin/bowtie2-build-l
-strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4/bin 
-patching script interpreter paths in /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4
-checking for references to /tmp/nix-build-bowtie2-2.3.4.drv-0 in /nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4...
-/nix/store/fhbj6a1rvrf7n2fzr8851q3a97316w26-bowtie2-2.3.4
-```
+So far, the data (mods, tile sets, etc.) have been put into `$out/share`. This is weird. They should be in `$out/share/cataclysm-dda`.
+Then, no need to wrap the binary because `$out/share/cataclysm-dda` is the default data path.
+
+Moreover, fixed to install missing translations.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS: merge #34107 and then test it
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34144
+base-commit: beb70f1370bd1a35e473ff0cc489e057b5432fd2
