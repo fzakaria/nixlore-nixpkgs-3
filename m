@@ -1,37 +1,43 @@
-From: =?utf-8?q?Arcadio_Rubio_Garc=C3=ADa?= <arc@well.ox.ac.uk>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igv: 2.3.98 -> 2.4.6
-Date: Sun, 21 Jan 2018 23:54:00 +0000
-Message-ID: <34119.patch.550e6146d406@nixpkgs.nixlore.dev>
-In-Reply-To: <34119@nixpkgs.nixlore.dev>
-References: <34119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsboat: clean up and fix on Darwin
+Date: Mon, 22 Jan 2018 00:01:49 +0000
+Message-ID: <34120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34119/commits/550e6146d4062f07bdeb574a13f477c9b4f91498
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34120
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/igv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Build is currently broken on Darwin: https://hydra.nixos.org/build/67522006/nixlog/1
+I am not able to test whether this actually fixes it.
 
-diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
-index a2a40f0acc80..13cb407391c0 100644
---- a/pkgs/applications/science/biology/igv/default.nix
-+++ b/pkgs/applications/science/biology/igv/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "igv-${version}";
--  version = "2.3.98";
-+  version = "2.4.6";
- 
-   src = fetchurl {
--    url = "http://data.broadinstitute.org/igv/projects/downloads/IGV_${version}.zip";
--    sha256 = "1bjdsvx8jsbcry6v7yfclh3vrlsvaw38f3s9587lklj63zj638l2";
-+    url = "http://data.broadinstitute.org/igv/projects/downloads/2.4/IGV_${version}.zip";
-+    sha256 = "00p9xhfn6snzm31q9l3dxccsj7rhlci8n3pgpy3k67q91mi2hkna";
-   };
- 
-   buildInputs = [ unzip jre ];
+Also, I noticed a `-DLOCALEDIR=\"/usr/share/locale\"` in the output of `make`.
+
+Finally I followed some suggestions from @nicknovitski's [comment](https://github.com/NixOS/nixpkgs/pull/31719#issuecomment-346526046):
+- copying `contrib/` to `$out` and
+- adding him as a maintainer.
+
+On a side note, can someone please close #31719?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34120
+base-commit: 7dd50deae5a357d3e4679fdd43d7b04cce697ae9
