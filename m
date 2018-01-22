@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screenkey: init at 0.9
-Date: Mon, 22 Jan 2018 23:04:59 +0000
-Message-ID: <34167.rc163097637@nixpkgs.nixlore.dev>
-In-Reply-To: <34167.patch.d1fbbb09bf52@nixpkgs.nixlore.dev>
-References: <34167@nixpkgs.nixlore.dev> <34167.patch.d1fbbb09bf52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] almonds: init at 2015-12-27
+Date: Mon, 22 Jan 2018 23:06:28 +0000
+Message-ID: <34169.c359602704@nixpkgs.nixlore.dev>
+In-Reply-To: <34169@nixpkgs.nixlore.dev>
+References: <34169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34167#discussion_r163097637
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34169#issuecomment-359602704
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    rev = name;
-> +    sha256 = "14g7fiv9n7m03djwz1pp5034pffi87ssvss9bc1q8vq0ksn23vrw";
-> +  };
-> +
-> +  buildInputs = [
-> +    distutils_extra
-> +    setuptools-git
-> +    intltool
-
-Why didn't you include all dependencies from https://www.thregr.org/~wavexx/software/screenkey/#installation-and-basic-usage?
-Also, some of these should go into `nativeBuildInputs` since they are only needed for building. See https://nixos.org/nixpkgs/manual/#ssec-stdenv-attributes.
+The package doesn't have a license (https://github.com/Tenchi2xh/Almonds), so i didn't set it, not sure what's the usual way to handle this
