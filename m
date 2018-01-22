@@ -1,28 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: clean up and fix on Darwin
-Date: Mon, 22 Jan 2018 12:24:54 +0000
-Message-ID: <34120.rc162922062@nixpkgs.nixlore.dev>
-In-Reply-To: <34120.rc162920654@nixpkgs.nixlore.dev>
-References: <34120@nixpkgs.nixlore.dev> <34120.rc162920654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bowtie2: 2.3.3.1 -> 2.3.4
+Date: Mon, 22 Jan 2018 12:29:41 +0000
+Message-ID: <34141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34120#discussion_r162922062
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34141
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-> @@ -12,16 +12,24 @@ stdenv.mkDerivation rec {
-> [...]
->      substituteInPlace Makefile --replace "|| true" ""
-> +    # Allow other ncurses versions on Darwin
-> +    substituteInPlace config.sh \
-> +      --replace "ncurses5.4" "ncurses"
->    '';
->  
-> -  nativeBuildInputs = [ pkgconfig asciidoc docbook_xml_dtd_45 libxslt docbook_xml_xslt ]
-> +  nativeBuildInputs = [ pkgconfig asciidoc docbook_xml_dtd_45 libxslt docbook_xml_xslt libiconv ]
+###### Motivation for this change
 
-Actually, `iconv.h` is referenced in [utils.cpp](https://github.com/NixOS/nixpkgs/pull/15647/commits/f3a753829d8e385255db2a85ff67798ea34c86fd) so it is a dependency on both, Darwin and Linux.
-But maybe it's in one of the dependenies' `propagatedBuildInputs` for Linux only.
+Upgrade bowtie2 to latest stable release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@rybern
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34141
+base-commit: 7dd50deae5a357d3e4679fdd43d7b04cce697ae9
