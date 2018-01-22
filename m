@@ -1,28 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kamidon" <kamidon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-cffi: fix clang build
-Date: Mon, 22 Jan 2018 19:28:36 +0000
-Message-ID: <34158.r90596359@nixpkgs.nixlore.dev>
-In-Reply-To: <34158@nixpkgs.nixlore.dev>
-References: <34158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libinput: 1.9.3 -> 1.9.4
+Date: Mon, 22 Jan 2018 19:34:41 +0000
+Message-ID: <34160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34158#pullrequestreview-90596359
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34160
+X-GitHub-Login: kamidon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+This replaces PR #34122, by moving it to the `staging` branch as requested due to the number of rebuilds it causes.
 
-```
-    % (self.verifier.get_module_name()))
+###### Motivation for this change
+This rev-bump of libinput resolves issues with out of order key press
+delivery as described here:
 
-testing/cffi0/test_verify2.py::test_ffi_gc_size_arg
-  /tmp/nix-build-python3.6-cffi-1.11.4.drv-0/cffi-1.11.4/cffi/vengine_cpy.py:192: UserWarning: reimporting '_cffi__xa155022ax7f1150e2' might overwrite older definitions
-    % (self.verifier.get_module_name()))
+https://lists.freedesktop.org/archives/wayland-devel/2017-December/036147.html
 
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-====== 1876 passed, 89 skipped, 4 xfailed, 202 warnings in 200.96 seconds ======
-/nix/store/q4hx38x4fkbgj3ick114mflicyh25q48-python3.6-cffi-1.11.4
-/nix/store/ibgvw4nhlvc0kpd88b789qbynhnjym5z-python2.7-cffi-1.11.4
-```
+###### Things done
+
+In addition to the items below, I've been running this change in an overlay of unstable on two NixOS computers for several weeks without any problems.
+
+- [*] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [*] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [*] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [*] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34160
+base-commit: 6b0873440b995b3d02bbcf0f84e474acf533df5c
