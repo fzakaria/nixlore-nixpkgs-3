@@ -1,16 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "pjan" <pjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slow nixos-rebuild (1h+) for XMonad
-Date: Tue, 23 Jan 2018 23:43:51 +0000
-Message-ID: <34208.c359970527@nixpkgs.nixlore.dev>
-In-Reply-To: <34208@nixpkgs.nixlore.dev>
-References: <34208@nixpkgs.nixlore.dev>
+Subject: urlview not working on OSX
+Date: Tue, 23 Jan 2018 23:44:12 +0000
+Message-ID: <34210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34208#issuecomment-359970527
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34210
+X-GitHub-Login: pjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's building GHC from source and all that depends on it however I don't see any override or anything else in your configuration that should require it.
-I don't know, If I were you I would try switching to 17.09 and see if it still happens.
+## Issue description
+urlview is not opening links in browser on OSX / Darwin
+
+
+### Steps to reproduce
+1) `echo "https://google.com" | urlview`
+2) select the link & 2 times CR
+3) should open the url in the browser but it doesn't
+
+## Technical details
+not relevant
+
+In homebrew, this is solved by patching the source with setting the `default command` to `open` ([ref](https://github.com/Homebrew/homebrew-core/blob/master/Formula/urlview.rb#L23)).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34210
