@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] almonds: init at 2015-12-27
-Date: Tue, 23 Jan 2018 12:28:18 +0000
-Message-ID: <34169.c359775670@nixpkgs.nixlore.dev>
-In-Reply-To: <34169@nixpkgs.nixlore.dev>
-References: <34169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3lock-color: 2.9.1-c -> 2.10.1-1-c & i3lock-fancy: 2016-10-13 -> 2017-12-14
+Date: Tue, 23 Jan 2018 12:43:21 +0000
+Message-ID: <34162.merged.1516711401@nixpkgs.nixlore.dev>
+In-Reply-To: <34162@nixpkgs.nixlore.dev>
+References: <34162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34169#issuecomment-359775670
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34162
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I'm not so sure how I feel about the unfree license, since this hides it from some listings (such as https://nixos.org/nixos/packages.html) and it being unfree was most likely not the intention of the author, used it for now anyways though. I fixed all the stuff you mentioned @dotlambda
+Merged into master as 55a186bb210aabadd38855a1ddfa98c1e8febe93.
