@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] brotli: tests, install man pages
-Date: Tue, 23 Jan 2018 18:08:40 +0000
-Message-ID: <34191.r90924834@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2018 18:08:43 +0000
+Message-ID: <34191.r90924847@nixpkgs.nixlore.dev>
 In-Reply-To: <34191@nixpkgs.nixlore.dev>
 References: <34191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34191#pullrequestreview-90924834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34191#pullrequestreview-90924847
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-strip is /nix/store/i1zz228nl3bljcbb83fq0rq7lr7nvv4y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zs6ir5s2988nm3j35lkjzhai6d9cda6d-brotli-1.0.2/bin
-patching script interpreter paths in /nix/store/zs6ir5s2988nm3j35lkjzhai6d9cda6d-brotli-1.0.2
-strip is /nix/store/i1zz228nl3bljcbb83fq0rq7lr7nvv4y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cjld74s19xv3z7qcyq14a9mp818z6w7v-brotli-1.0.2-dev/lib
-patching script interpreter paths in /nix/store/cjld74s19xv3z7qcyq14a9mp818z6w7v-brotli-1.0.2-dev
-strip is /nix/store/i1zz228nl3bljcbb83fq0rq7lr7nvv4y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hm39j7z21fc02c1avbj34qm78cv2n8pi-brotli-1.0.2-lib/lib
-patching script interpreter paths in /nix/store/hm39j7z21fc02c1avbj34qm78cv2n8pi-brotli-1.0.2-lib
-/nix/store/zs6ir5s2988nm3j35lkjzhai6d9cda6d-brotli-1.0.2
+checking for references to /tmp/nix-build-brotli-1.0.2.drv-0 in /nix/store/5220i7jcpbh4plychvc7dscz54b2kpn7-brotli-1.0.2-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/9avd9ri0jdy0s3g32arb66g1q847s67x-brotli-1.0.2-lib
+shrinking /nix/store/9avd9ri0jdy0s3g32arb66g1q847s67x-brotli-1.0.2-lib/lib/libbrotlicommon.so.1.0.2
+shrinking /nix/store/9avd9ri0jdy0s3g32arb66g1q847s67x-brotli-1.0.2-lib/lib/libbrotlienc.so.1.0.2
+shrinking /nix/store/9avd9ri0jdy0s3g32arb66g1q847s67x-brotli-1.0.2-lib/lib/libbrotlidec.so.1.0.2
+strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9avd9ri0jdy0s3g32arb66g1q847s67x-brotli-1.0.2-lib/lib 
+patching script interpreter paths in /nix/store/9avd9ri0jdy0s3g32arb66g1q847s67x-brotli-1.0.2-lib
+checking for references to /tmp/nix-build-brotli-1.0.2.drv-0 in /nix/store/9avd9ri0jdy0s3g32arb66g1q847s67x-brotli-1.0.2-lib...
+/nix/store/klrawmrln6q216j18wc4qc0pazxnanln-brotli-1.0.2
 ```
