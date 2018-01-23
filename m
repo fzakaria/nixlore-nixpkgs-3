@@ -1,39 +1,45 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustc fails to build on release-17.09
-Date: Tue, 23 Jan 2018 11:36:09 +0000
-Message-ID: <34189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/acpid: pass event parameters to handler
+Date: Tue, 23 Jan 2018 11:46:51 +0000
+Message-ID: <34190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34189
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34190
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Previously the parameters were just dropped. Now they can be read
+from within the handler script. An example to show this is added.
 
-`rustc` seems to be broken on the `17.09` channel. Apparently, the breakage was introduced with 0186286433cccbf6faf288c22df03e63e46dd94d as [Hydra suggests](https://hydra.nixos.org/eval/1427256?filter=rustc&compare=1427240&full=#tabs-now-fail).
+Makes use of the new writeShellScript function as suggested in:
+issue #21557
 
-Maybe we can use that as a starting point.
+resolves:  #21557
 
+###### Motivation for this change
+Previously the script for a certain event was run with no further information. This is fine for a button event where an action is executed on every press. But for something like ac_adapter we want to know what state the connection changed to.
 
-### Steps to reproduce
-```
-cd nixpkgs
-git checkout channels/nixos-17.09
-nix-build -A pkgs.rustc
-```
+To find out what the parameters are, you can listen to the socket with: `nc -U /var/run/acpid.socket`
 
+###### Things done
+- Pass parameter with '%e' argument
+- Add example which takes advantage of parameters
+- Add and use new writeShellScript function
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.77, NixOS, 17.09.git.5225428 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.12pre5788_e3013543`
- - channels(root): `"nixos-16.09.1512.6b28bd0"`
- - nixpkgs: `/home/justin/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)). _There are no tests_
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)  __no binaries because is a module__
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34189
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34190
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
