@@ -1,17 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
-Date: Tue, 23 Jan 2018 15:44:13 +0000
-Message-ID: <33990.c359831441@nixpkgs.nixlore.dev>
-In-Reply-To: <33990@nixpkgs.nixlore.dev>
-References: <33990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [WIP] Home Assistant
+Date: Tue, 23 Jan 2018 16:21:20 +0000
+Message-ID: <33675.c359844707@nixpkgs.nixlore.dev>
+In-Reply-To: <33675@nixpkgs.nixlore.dev>
+References: <33675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-359831441
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33675#issuecomment-359844707
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gbuisson yes exactly. So you managed to install your machine, right?
-
-Let's hope this nix-channel thing is  only  transient.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/34188. Thanks for the work!
