@@ -1,37 +1,23 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brotli: install man pages
-Date: Tue, 23 Jan 2018 12:47:36 +0000
-Message-ID: <34191.patch.c4034108453f@nixpkgs.nixlore.dev>
-In-Reply-To: <34191@nixpkgs.nixlore.dev>
-References: <34191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] misc minor cross fixups from @bgamari
+Date: Tue, 23 Jan 2018 12:50:59 +0000
+Message-ID: <34173.rc163232651@nixpkgs.nixlore.dev>
+In-Reply-To: <34173.rc163176604@nixpkgs.nixlore.dev>
+References: <34173@nixpkgs.nixlore.dev> <34173.rc163176604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34191/commits/c4034108453ff8450a58f69244fed3a79716724b
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34173#discussion_r163232651
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/brotli/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
+> @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "lib" ];
+>  
+> -  nativeBuildInputs = [ perl help2man ];
+> +  nativeBuildInputs = [ perl help2man m4 ];
 
-diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
-index 153a38146238..45af74b0b3e5 100644
---- a/pkgs/tools/compression/brotli/default.nix
-+++ b/pkgs/tools/compression/brotli/default.nix
-@@ -25,6 +25,14 @@ stdenv.mkDerivation rec {
-   # and the wonderful bazel BUILD file is already there (yay case-insensitivity?)
-   prePatch = "rm BUILD";
- 
-+  # Don't bother with "man" output for now,
-+  # it currently only makes the manpages hard to use.
-+  postInstall = ''
-+    mkdir -p $out/share/man/man{1,3}
-+    cp ../docs/*.1 $out/share/man/man1/
-+    cp ../docs/*.3 $out/share/man/man3/
-+  '';
-+
-   meta = with stdenv.lib; {
-     inherit (src.meta) homepage;
- 
+It's certainly possible, and fairly harmless if it isn't. But we can always try without too.
