@@ -1,36 +1,45 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] misc cross fixes, batch 4
-Date: Tue, 23 Jan 2018 18:48:22 +0000
-Message-ID: <34198@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] e2fsprogs: Enable cross-compilation
+Date: Tue, 23 Jan 2018 18:48:23 +0000
+Message-ID: <34198.patch.b62864adf47d@nixpkgs.nixlore.dev>
+In-Reply-To: <34198@nixpkgs.nixlore.dev>
+References: <34198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198/commits/b62864adf47d06897caff6f9e7b485febc814257
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on aarch64, all build except jwhois
-which fails due to dependency not being fixed yet.
-
-Included jwhois patch is relatively straightforward
-and fixes cross-build on multiple musl-based platforms.
-
-Coming Soon (tm).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @Ericson2314
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34198
-base-commit: f4348cc5cbb598d9779a3660e2c2f232ed1278b2
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index e6a83e32632c..a27eb5094dba 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, libuuid, gettext, texinfo }:
++{ stdenv, buildPackages, fetchurl, pkgconfig, libuuid, gettext, texinfo }:
+ 
+ stdenv.mkDerivation rec {
+   name = "e2fsprogs-1.43.8";
+@@ -10,15 +10,9 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "dev" "out" "man" "info" ];
+ 
+-  nativeBuildInputs = [ pkgconfig texinfo ];
++  nativeBuildInputs = [ pkgconfig texinfo buildPackages.stdenv.cc ];
+   buildInputs = [ libuuid ] ++ stdenv.lib.optional (!stdenv.isLinux) gettext;
+ 
+-  crossAttrs = {
+-    preConfigure = ''
+-      export CC=$crossConfig-gcc
+-    '';
+-  };
+-
+   configureFlags =
+     if stdenv.isLinux then [
+       "--enable-elf-shlibs" "--enable-symlink-install" "--enable-relative-symlinks"
