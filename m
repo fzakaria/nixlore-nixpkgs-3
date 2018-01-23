@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Tue, 23 Jan 2018 16:41:42 +0000
-Message-ID: <34188.rc163303552@nixpkgs.nixlore.dev>
-In-Reply-To: <34188.rc163294297@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev> <34188.rc163294297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screenkey: init at 0.9
+Date: Tue, 23 Jan 2018 16:42:26 +0000
+Message-ID: <34167.rc163303834@nixpkgs.nixlore.dev>
+In-Reply-To: <34167.rc163106513@nixpkgs.nixlore.dev>
+References: <34167@nixpkgs.nixlore.dev> <34167.rc163106513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r163303552
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34167#discussion_r163303834
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +        src = oldAttrs.src.override {
-> +          inherit version;
-> +          sha256 = "0fzfpx5ny7559xrxaawnylq20dvrkjiag0ypcd13frwwivrlsagy";
-> +        };
-> +      });
-> +    };
-> +  };
-> +  hass-frontend = python.pkgs.callPackage ./frontend.nix { };
+> +, pygtk
+> +, libX11
+> +, libXtst
+> +}:
+> +buildPythonApplication rec {
+> +  name = "screenkey-0.9";
+> +
+> +  src = fetchFromGitHub {
 
-It also has the advantage of being able to modify the frontend package.
+Please do use `pname` and `version` since in long term `buildPython*` will likely get rid of `name`.
