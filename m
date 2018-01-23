@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linode-api: 4.1.2b0 -> 4.1.6b0
-Date: Tue, 23 Jan 2018 13:13:37 +0000
-Message-ID: <33928.r90816403@nixpkgs.nixlore.dev>
-In-Reply-To: <33928@nixpkgs.nixlore.dev>
-References: <33928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 0.9.11 -> 0.9.15.post1
+Date: Tue, 23 Jan 2018 13:13:55 +0000
+Message-ID: <33992.c359786339@nixpkgs.nixlore.dev>
+In-Reply-To: <33992@nixpkgs.nixlore.dev>
+References: <33992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33928#pullrequestreview-90816403
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33992#issuecomment-359786339
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
-
-```
-error: attribute ‘linode-api’ in selection path ‘linode-api’ not found
-```
+@GrahamcOfBorg build buildbot
