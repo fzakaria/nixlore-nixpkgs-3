@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bedtools: 2.26.0 -> 2.27.1
-Date: Tue, 23 Jan 2018 13:07:31 +0000
-Message-ID: <34139.r90814613@nixpkgs.nixlore.dev>
-In-Reply-To: <34139@nixpkgs.nixlore.dev>
-References: <34139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bowtie2: 2.3.3.1 -> 2.3.4
+Date: Tue, 23 Jan 2018 13:07:40 +0000
+Message-ID: <34141.r90814661@nixpkgs.nixlore.dev>
+In-Reply-To: <34141@nixpkgs.nixlore.dev>
+References: <34141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34139#pullrequestreview-90814613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34141#pullrequestreview-90814661
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Failure for system: aarch64-linux
 
 ```
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/closestBed: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/bedpeToBam: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/bedToIgv: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/bedToBam: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/bed12ToBed6: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/bamToFastq: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/bamToBed: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1/bin/annotateBed: interpreter directive changed from "/bin/sh" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1...
-/nix/store/jd0ckfy0723mjn7j88xlwsbbi562np34-bedtools-2.27.1
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/bash
+/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/bash: which: command not found
+dirname: missing operand
+Try 'dirname --help' for more information.
+Makefile:184: *** bowtie2 compilation requires a 64-bit platform .  Stop.
+builder for '/nix/store/lgfc3pd4lg2dfs4bz51jxbkk9amyly6f-bowtie2-2.3.4.drv' failed with exit code 2
+error: build of '/nix/store/lgfc3pd4lg2dfs4bz51jxbkk9amyly6f-bowtie2-2.3.4.drv' failed
 ```
