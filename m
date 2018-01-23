@@ -1,37 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Importing multiple versions of python using new syntax
-Date: Tue, 23 Jan 2018 16:32:58 +0000
-Message-ID: <34165.c359848941@nixpkgs.nixlore.dev>
-In-Reply-To: <34165@nixpkgs.nixlore.dev>
-References: <34165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: Add vim-dirdiff
+Date: Tue, 23 Jan 2018 16:35:00 +0000
+Message-ID: <34195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34165#issuecomment-359848941
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34195
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do you want to install this? NixOS `configuration.nix` or `nix-env -i`? Or do you want this working with `nix-shell` or `nix run`?
+I'd like to use this plugin, others might as well :).
 
-In case of `configuration.nix` you can simply add each line to `environment.systemPackages`. With `nix-env` you could install each line separate. If, however, you would want to `nix-env -i` a file like this, you could put the derivations in a list:
-```nix
-with import <nixpkgs> {};
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[
-    (python36.withPackages (ps: with ps; [ numpy toolz ]))
-    (python27.withPackages (ps: with ps; [ setuptools ]))
-]
-```
-Often people put them together in a dedicated derivation (using `stdenv.mkDerivation`), although when taking this direction `buildEnv` is preferred:
-```nix
-with import <nixpkgs> {};
+---
 
-buildEnv {
-    name = "pythons";
-    paths = [
-        (python36.withPackages (ps: with ps; [ numpy toolz ]))
-        (python27.withPackages (ps: with ps; [ setuptools ]))
-   ];
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34195
+base-commit: eb5d7d2b26c226040d74867c55f4f07717e84d59
