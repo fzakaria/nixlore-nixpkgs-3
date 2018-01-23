@@ -1,19 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/jupyter: init service
-Date: Tue, 23 Jan 2018 16:51:19 +0000
-Message-ID: <33673.rc163306823@nixpkgs.nixlore.dev>
-In-Reply-To: <33673.patch.cec28b1b7b61@nixpkgs.nixlore.dev>
-References: <33673@nixpkgs.nixlore.dev> <33673.patch.cec28b1b7b61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-api: 4.1.2b0 -> 4.1.6b0
+Date: Tue, 23 Jan 2018 16:57:19 +0000
+Message-ID: <33928.r90901019@nixpkgs.nixlore.dev>
+In-Reply-To: <33928@nixpkgs.nixlore.dev>
+References: <33928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#discussion_r163306823
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33928#pullrequestreview-90901019
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/jupyterKernels/default.nix b/pkgs/development/misc/jupyterKernels/default.nix
-> @@ -0,0 +1,88 @@
-> +{pkgs, lib}:
+Failure for system: x86_64-darwin
 
-I don't think `pkgs` is used
+```
+error: attribute 'linode-api' in selection path 'linode-api' not found
+```
