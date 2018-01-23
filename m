@@ -1,17 +1,26 @@
-From: "gbuisson" <gbuisson@users.noreply.github.com>
+From: "alexcrichton" <alexcrichton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
-Date: Tue, 23 Jan 2018 15:04:30 +0000
-Message-ID: <33990.c359818306@nixpkgs.nixlore.dev>
-In-Reply-To: <33990@nixpkgs.nixlore.dev>
-References: <33990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Rust platform improvements
+Date: Tue, 23 Jan 2018 15:18:30 +0000
+Message-ID: <34034.rc163274647@nixpkgs.nixlore.dev>
+In-Reply-To: <34034.rc162549167@nixpkgs.nixlore.dev>
+References: <34034@nixpkgs.nixlore.dev> <34034.rc162549167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-359818306
-X-GitHub-Login: gbuisson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34034#discussion_r163274647
+X-GitHub-Login: alexcrichton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpotier Thank you, actually my `NIX_PATH` was wrong because I set it with the command @lheckemann supplied but from another directory...
+> diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+> @@ -21,9 +21,8 @@ stdenv.mkDerivation {
+>  
+>      export CARGO_HOME=$(mktemp -d cargo-home.XXX)
+>  
+> -    cargo vendor
+> -
+> -    cp -ar vendor $out
+> +    mkdir -p "$out"
+> +    cargo vendor "$out/sources" | sed "s|$out|@out@|g" > "$out/config"
 
-I also had to skip adding the nix channel (as marked on the instructions) and make some room binding a local folder on the target partition.
+Cargo currently understands "sources" of packages and cargo-vendor emits a source-replacement configuration for each source necessary. All of crates.io is one source, while each git repository is another source.
