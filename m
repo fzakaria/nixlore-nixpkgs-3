@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
-Date: Tue, 23 Jan 2018 07:14:24 +0000
-Message-ID: <34161.rc163159367@nixpkgs.nixlore.dev>
-In-Reply-To: <34161.rc163092322@nixpkgs.nixlore.dev>
-References: <34161@nixpkgs.nixlore.dev> <34161.rc163092322@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2018 07:21:56 +0000
+Message-ID: <34161.c359698787@nixpkgs.nixlore.dev>
+In-Reply-To: <34161@nixpkgs.nixlore.dev>
+References: <34161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#discussion_r163159367
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#issuecomment-359698787
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/asn2quickder/default.nix b/pkgs/development/tools/asn2quickder/default.nix
-> @@ -1,30 +1,22 @@
-> -{ stdenv, fetchFromGitHub, python2Packages, makeWrapper }:
-> +{ stdenv, fetchFromGitHub, python2Packages, makeWrapper, cmake }:
->  
-> -stdenv.mkDerivation rec {
-> +python2Packages.buildPythonPackage rec {
-
-Actually, this should be `buildPythonApplication`, since it's not a library.
+@dotlambda: I removed the 'name' but it turns out then you get a real ugly prefix, e.g. python2.7-asn1ate-0.6 and python2.7-asn2quickder-1.2-5 instead of asn1ate-0.6. So I reverted back to what I had.
