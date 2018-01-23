@@ -1,22 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Tue, 23 Jan 2018 16:20:42 +0000
-Message-ID: <34188.c359844466@nixpkgs.nixlore.dev>
-In-Reply-To: <34188@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2018 16:21:37 +0000
+Message-ID: <34188.rc163296720@nixpkgs.nixlore.dev>
+In-Reply-To: <34188.rc163295765@nixpkgs.nixlore.dev>
+References: <34188@nixpkgs.nixlore.dev> <34188.rc163295765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#issuecomment-359844466
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r163296720
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding `--skip-pip`:
-> When I disable that option, not even the frontend component can be loaded because home-assistant isn't able to import pip. I have no idea why.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11954,6 +11954,8 @@ with pkgs;
+>  
+>    hiawatha = callPackage ../servers/http/hiawatha {};
+>  
+> +  home-assistant = python3Packages.callPackage ../servers/home-assistant { };
 
-Provide `pip` conditionally?
-
-> Could you please have a look at whether I implemented extraPackages exactly as you intended it to be?
-
-Exactly as intended! :+1:
+That's true, but it will hopefully change in the future when home-assistant allows newer versions of the dependencies :)
