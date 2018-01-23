@@ -1,25 +1,22 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
-Date: Tue, 23 Jan 2018 18:44:12 +0000
-Message-ID: <34161.rc163338528@nixpkgs.nixlore.dev>
-In-Reply-To: <34161.rc163091666@nixpkgs.nixlore.dev>
-References: <34161@nixpkgs.nixlore.dev> <34161.rc163091666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: init at 2.5.3a
+Date: Tue, 23 Jan 2018 18:47:23 +0000
+Message-ID: <34156.rc163339478@nixpkgs.nixlore.dev>
+In-Reply-To: <34156.rc163281471@nixpkgs.nixlore.dev>
+References: <34156@nixpkgs.nixlore.dev> <34156.rc163281471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#discussion_r163338528
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#discussion_r163339478
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asn1ate/default.nix b/pkgs/development/python-modules/asn1ate/default.nix
-> @@ -3,13 +3,12 @@
->  
->  buildPythonPackage rec {
->    pname = "asn1ate";
-> -  date = "20160810";
-> -  version = "unstable-${date}";
-> +  version= "0.6";
->    name = "${pname}-${version}";
+> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+> @@ -55,6 +55,7 @@
+>    antonxy = "Anton Schirg <anton.schirg@posteo.de>";
+>    apeschar = "Albert Peschar <albert@peschar.net>";
+>    apeyroux = "Alexandre Peyroux <alex@px.io>";
+> +  arc = "Arcadio Rubio García <arc@well.ox.ac.uk>";
 
-Done. Thanks for helping out!
+No, it's fine.
