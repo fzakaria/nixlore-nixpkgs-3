@@ -1,57 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] busybox: don't use utmp/wtmp on musl since they won't work anyway
-Date: Tue, 23 Jan 2018 22:09:24 +0000
-Message-ID: <34207.patch.b78025586b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] busybox: bump copybuf 4kB -> 64kB
+Date: Tue, 23 Jan 2018 22:09:25 +0000
+Message-ID: <34207.patch.329db7b49053@nixpkgs.nixlore.dev>
 In-Reply-To: <34207@nixpkgs.nixlore.dev>
 References: <34207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34207/commits/b78025586b5b28043c8db40b9ed250b245edc2d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34207/commits/329db7b49053245875e79fbc3dbe26755759dce8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wiki.musl-libc.org/faq.html#Q:-Why-is-the-utmp/wtmp-functionality-only-implemented-as-stubs?
 ---
- pkgs/os-specific/linux/busybox/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/busybox/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index a8d5ab48ac21..e35c50450539 100644
+index e35c50450539..5a485cdcf9fe 100644
 --- a/pkgs/os-specific/linux/busybox/default.nix
 +++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -1,11 +1,13 @@
- { stdenv, lib, buildPackages, fetchurl, fetchpatch
- , enableStatic ? false
- , enableMinimal ? false
--, useMusl ? false, musl
-+, useMusl ? stdenv.hostPlatform.libc == "musl", musl
- , extraConfig ? ""
- , buildPlatform, hostPlatform
- }:
+@@ -73,6 +73,9 @@ stdenv.mkDerivation rec {
+     # Set paths for console fonts.
+     CONFIG_DEFAULT_SETFONT_DIR "/etc/kbd"
  
-+assert stdenv.hostPlatform.libc == "musl" -> useMusl;
++    # Bump from 4KB, much faster I/O
++    CONFIG_FEATURE_COPYBUF_KB 64
 +
- let
-   configParser = ''
-     function parseconfig {
-@@ -24,6 +26,10 @@ let
-     }
-   '';
- 
-+  libcConfig = lib.optionalString useMusl ''
-+    CONFIG_FEATURE_UTMP n
-+    CONFIG_FEATURE_WTMP n
-+  '';
- in
- 
- stdenv.mkDerivation rec {
-@@ -69,6 +75,7 @@ stdenv.mkDerivation rec {
- 
      ${extraConfig}
      CONFIG_CROSS_COMPILER_PREFIX "${stdenv.cc.targetPrefix}"
-+    ${libcConfig}
-     EOF
- 
-     make oldconfig
+     ${libcConfig}
