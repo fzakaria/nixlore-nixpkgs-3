@@ -1,22 +1,31 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: init at 2.5.3a
+Subject: [PATCH 04/12] jwhois: set AR to fix cross build
 Date: Tue, 23 Jan 2018 18:48:26 +0000
-Message-ID: <34156.rc163339819@nixpkgs.nixlore.dev>
-In-Reply-To: <34156.rc163107345@nixpkgs.nixlore.dev>
-References: <34156@nixpkgs.nixlore.dev> <34156.rc163107345@nixpkgs.nixlore.dev>
+Message-ID: <34198.patch.10aa7a9611b4@nixpkgs.nixlore.dev>
+In-Reply-To: <34198@nixpkgs.nixlore.dev>
+References: <34198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#discussion_r163339819
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198/commits/10aa7a9611b4ba64c8b229ddc8cb912045e8ad9c
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18962,6 +18962,8 @@ with pkgs;
->  
->    snpeff = callPackage ../applications/science/biology/snpeff/default.nix { };
->  
-> +  star = callPackage ../applications/science/biology/star/default.nix { };
+---
+ pkgs/tools/networking/jwhois/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Done. Some packages in all-packages do explicitly specify this. I will try to clean them up, at least for the `science` section sometime.
+diff --git a/pkgs/tools/networking/jwhois/default.nix b/pkgs/tools/networking/jwhois/default.nix
+index 1d7932c7ad38..cd0821ef9ef5 100644
+--- a/pkgs/tools/networking/jwhois/default.nix
++++ b/pkgs/tools/networking/jwhois/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation {
+ 
+   patches = [ ./connect.patch ./service-name.patch ];
+ 
++  makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
++
+   meta = {
+     description = "A client for the WHOIS protocol allowing you to query the owner of a domain name";
+     homepage = http://www.gnu.org/software/jwhois/;
