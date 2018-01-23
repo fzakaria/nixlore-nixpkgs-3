@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "clang-{4,5}: prefer python3, much friendlier for cross"
-Date: Tue, 23 Jan 2018 15:14:10 +0000
-Message-ID: <34193.c359821303@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2018 15:15:12 +0000
+Message-ID: <34193.c359821645@nixpkgs.nixlore.dev>
 In-Reply-To: <34193@nixpkgs.nixlore.dev>
 References: <34193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34193#issuecomment-359821303
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34193#issuecomment-359821645
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that, LGTM!
+Cool! cc @LnL7 who probably cares about this kind of thing too 😄
