@@ -1,29 +1,53 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-plugins: Add vim-dirdiff
-Date: Tue, 23 Jan 2018 16:35:00 +0000
-Message-ID: <34195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-plugins: Add vim-dirdiff
+Date: Tue, 23 Jan 2018 16:35:01 +0000
+Message-ID: <34195.patch.950a69c351a1@nixpkgs.nixlore.dev>
+In-Reply-To: <34195@nixpkgs.nixlore.dev>
+References: <34195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34195/commits/950a69c351a126ff49026e84478569c5aaea9dd7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to use this plugin, others might as well :).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/default.nix      | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34195
-base-commit: eb5d7d2b26c226040d74867c55f4f07717e84d59
+diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+index 6e3d77b3be25..c772f4173ce3 100644
+--- a/pkgs/misc/vim-plugins/default.nix
++++ b/pkgs/misc/vim-plugins/default.nix
+@@ -2628,6 +2628,17 @@ rec {
+ 
+   };
+ 
++  vim-dirdiff = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-dirdiff-2017-01-19";
++    src = fetchgit {
++      url = "https://github.com/will133/vim-dirdiff";
++      rev = "db1fe77dcefa7a5b1089c8a84d1b401a4bd780bc";
++      sha256 = "1540h5skh8rcpzj0vp8sr53hg9jmmknj155pxs4z5w6gvzk7nx0p";
++    };
++    dependencies = [];
++
++  };
++
+   vim-easy-align = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "vim-easy-align-2017-06-03";
+     src = fetchgit {
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 0f73bf145ee1..661917c955be 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -166,6 +166,7 @@
+ "github:w0rp/ale"
+ "github:wakatime/vim-wakatime"
+ "github:wincent/command-t"
++"github:will133/vim-dirdiff"
+ "github:xolox/vim-easytags"
+ "github:xolox/vim-misc"
+ "github:zah/nim.vim"
