@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 0.9.11 -> 0.9.15.post1
-Date: Tue, 23 Jan 2018 14:28:31 +0000
-Message-ID: <33992.r90840538@nixpkgs.nixlore.dev>
-In-Reply-To: <33992@nixpkgs.nixlore.dev>
-References: <33992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-api: 4.1.2b0 -> 4.1.6b0
+Date: Tue, 23 Jan 2018 14:28:53 +0000
+Message-ID: <33928.r90840687@nixpkgs.nixlore.dev>
+In-Reply-To: <33928@nixpkgs.nixlore.dev>
+References: <33928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33992#pullrequestreview-90840538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33928#pullrequestreview-90840687
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Success for system: aarch64-linux
 
 ```
-buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440devVersion
-buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440p1dev
-buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440p1tag
-buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440tag
--------------------------------------------------------------------------------
-Ran 5231 tests in 379.563s
-
-FAILED (skips=236, errors=15, successes=4986)
-builder for '/nix/store/na67ynjz6fc4b5wprl6xpyfgpmlsjq8k-buildbot-0.9.15.post1.drv' failed with exit code 1
-error: build of '/nix/store/na67ynjz6fc4b5wprl6xpyfgpmlsjq8k-buildbot-0.9.15.post1.drv' failed
+Successfully installed linode-api-4.1.6b0
+/build/linode-api-4.1.6b0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/askcmigf380j0xqjibfm3h0lw4m023zv-python3.6-linode-api-4.1.6b0
+strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/askcmigf380j0xqjibfm3h0lw4m023zv-python3.6-linode-api-4.1.6b0/lib
+patching script interpreter paths in /nix/store/askcmigf380j0xqjibfm3h0lw4m023zv-python3.6-linode-api-4.1.6b0
+checking for references to /build in /nix/store/askcmigf380j0xqjibfm3h0lw4m023zv-python3.6-linode-api-4.1.6b0...
+/nix/store/ry4c5sdc5p8dpfl0483qymdh18h6kp7s-python2.7-linode-api-4.1.6b0
+/nix/store/askcmigf380j0xqjibfm3h0lw4m023zv-python3.6-linode-api-4.1.6b0
 ```
