@@ -1,15 +1,28 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linode-api: 4.1.2b0 -> 4.1.6b0
-Date: Tue, 23 Jan 2018 13:14:41 +0000
-Message-ID: <33928.c359786517@nixpkgs.nixlore.dev>
-In-Reply-To: <33928@nixpkgs.nixlore.dev>
-References: <33928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 0.9.11 -> 0.9.15.post1
+Date: Tue, 23 Jan 2018 13:17:06 +0000
+Message-ID: <33992.r90817452@nixpkgs.nixlore.dev>
+In-Reply-To: <33992@nixpkgs.nixlore.dev>
+References: <33992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33928#issuecomment-359786517
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33992#pullrequestreview-90817452
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2Packages.linode-api python3Packages.linode-api
+Failure for system: x86_64-linux
+
+```
+buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440devVersion
+buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440p1dev
+buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440p1tag
+buildbot.test.unit.test_version.VersioningUtilsTests_PKG.test_gitDescribeToPep440tag
+-------------------------------------------------------------------------------
+Ran 5231 tests in 122.976s
+
+FAILED (skips=236, errors=6, successes=4989)
+builder for ‘/nix/store/0mikqyim45q2j6agj484xvsas52ddr6z-buildbot-0.9.15.post1.drv’ failed with exit code 1
+error: build of ‘/nix/store/0mikqyim45q2j6agj484xvsas52ddr6z-buildbot-0.9.15.post1.drv’ failed
+```
