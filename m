@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Tue, 23 Jan 2018 16:21:37 +0000
-Message-ID: <34188.rc163296720@nixpkgs.nixlore.dev>
-In-Reply-To: <34188.rc163295765@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev> <34188.rc163295765@nixpkgs.nixlore.dev>
+Subject: Re: Can the commercial version of Qt be installed?
+Date: Tue, 23 Jan 2018 16:23:41 +0000
+Message-ID: <34183.c359845599@nixpkgs.nixlore.dev>
+In-Reply-To: <34183@nixpkgs.nixlore.dev>
+References: <34183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r163296720
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34183#issuecomment-359845599
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11954,6 +11954,8 @@ with pkgs;
->  
->    hiawatha = callPackage ../servers/http/hiawatha {};
->  
-> +  home-assistant = python3Packages.callPackage ../servers/home-assistant { };
-
-That's true, but it will hopefully change in the future when home-assistant allows newer versions of the dependencies :)
+Closed-source typically require patching or being build with the `buildFHSUserEnv` function. I don't know regarding the commercial Qt toolkit by itself. We do have some closed-source Qt applications packaged (e.g. `mendeley`).
