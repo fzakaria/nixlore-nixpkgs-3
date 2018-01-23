@@ -1,20 +1,15 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.oauthenticator & dependencies
-Date: Tue, 23 Jan 2018 20:37:27 +0000
-Message-ID: <34079.rc163369465@nixpkgs.nixlore.dev>
-In-Reply-To: <34079.rc163002210@nixpkgs.nixlore.dev>
-References: <34079@nixpkgs.nixlore.dev> <34079.rc163002210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-bin: 57.0.4 -> 58.0, firefox-esr: 52.5.3esr -> 52.6.0esr
+Date: Tue, 23 Jan 2018 20:38:11 +0000
+Message-ID: <34073.merged.1516739891@nixpkgs.nixlore.dev>
+In-Reply-To: <34073@nixpkgs.nixlore.dev>
+References: <34073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34079#discussion_r163369465
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34073
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-tornado/default.nix b/pkgs/development/python-modules/pytest-tornado/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, python
-
-Done.
+Merged into master as 0c88f6c770e2a704bd01353963a37f0bb66428fa.
