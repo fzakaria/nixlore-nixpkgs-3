@@ -1,22 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.7.1 -> 2.17.4
-Date: Tue, 23 Jan 2018 13:07:44 +0000
-Message-ID: <34140.r90814671@nixpkgs.nixlore.dev>
-In-Reply-To: <34140@nixpkgs.nixlore.dev>
-References: <34140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-cffi: fix clang build
+Date: Tue, 23 Jan 2018 13:07:51 +0000
+Message-ID: <34158.r90814717@nixpkgs.nixlore.dev>
+In-Reply-To: <34158@nixpkgs.nixlore.dev>
+References: <34158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34140#pullrequestreview-90814671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34158#pullrequestreview-90814717
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Success for system: aarch64-linux
 
 ```
-error: while evaluating the attribute 'buildInputs' of the derivation 'picard-tools-2.17.4' at /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute 'buildInputs' of the derivation 'openjdk-8u172b02' at /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute 'buildCommand' of the derivation 'openjdk-bootstrap' at /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/stdenv/generic/make-derivation.nix:148:11:
-No bootstrap for system
+  /nix/store/7wdhdh91j6fn9323rx45sbc4f01wk1sm-expat-2.2.5
+  /nix/store/mhlap6kz8zcr3bhw52v8j8zgwl5srzpw-python3.6-cffi-1.11.4
+  /nix/store/mn2c28fa7mp8ck3p74n80nls6g2w7flw-python3-3.6.4
+  /nix/store/r5c2fd1mn4wksbyzxqgda8whdqk3k6z5-python2.7-cffi-1.11.4
+copying path '/nix/store/r5c2fd1mn4wksbyzxqgda8whdqk3k6z5-python2.7-cffi-1.11.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/7wdhdh91j6fn9323rx45sbc4f01wk1sm-expat-2.2.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/mn2c28fa7mp8ck3p74n80nls6g2w7flw-python3-3.6.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/mhlap6kz8zcr3bhw52v8j8zgwl5srzpw-python3.6-cffi-1.11.4' from 'https://cache.nixos.org'...
+/nix/store/mhlap6kz8zcr3bhw52v8j8zgwl5srzpw-python3.6-cffi-1.11.4
+/nix/store/r5c2fd1mn4wksbyzxqgda8whdqk3k6z5-python2.7-cffi-1.11.4
 ```
