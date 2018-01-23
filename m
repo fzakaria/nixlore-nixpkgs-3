@@ -1,17 +1,21 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
-Date: Tue, 23 Jan 2018 06:34:38 +0000
-Message-ID: <33990.c359690368@nixpkgs.nixlore.dev>
-In-Reply-To: <33990@nixpkgs.nixlore.dev>
-References: <33990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_client: Re-link with qt 5.9
+Date: Tue, 23 Jan 2018 07:19:56 +0000
+Message-ID: <33863.c359698345@nixpkgs.nixlore.dev>
+In-Reply-To: <33863@nixpkgs.nixlore.dev>
+References: <33863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-359690368
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33863#issuecomment-359698345
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gbuisson I admit there may be a hole in the instructions, since those were not assembled with this latest "bug" in mind. I can say that the installation ran fine with the `release-17.09` branch of nixpkgs from a few days ago.
+Thanks for updating and testing this.
 
-I may be able to help, can you show the content of your NIX_PATH?
+I don't really use this package any more so it's pretty low on my list of
+priorities. If anyone else wants to pick up maintenance then go for it.
+
+Cheers,
+Nathaniel Baxter
