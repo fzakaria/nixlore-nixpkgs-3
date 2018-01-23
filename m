@@ -1,42 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] libgpg-error: fixup
-Date: Tue, 23 Jan 2018 18:48:32 +0000
-Message-ID: <34198.patch.162398f907b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] file: fix for cross
+Date: Tue, 23 Jan 2018 18:48:33 +0000
+Message-ID: <34198.patch.2060f547dffe@nixpkgs.nixlore.dev>
 In-Reply-To: <34198@nixpkgs.nixlore.dev>
 References: <34198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198/commits/162398f907b7950e967b16076bcc12dfd9e76481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198/commits/2060f547dffed412c6df38b8c4dcb4088fea0024
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For whatever reason "selfNativeBuildInput = true"
+doesn't seeem to do the trick here?
+(reasons may include "it's not intended to solve this problem" ;))
 ---
- pkgs/development/libraries/libgpg-error/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/file/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
-index 4771e229d831..9faf7a404585 100644
---- a/pkgs/development/libraries/libgpg-error/default.nix
-+++ b/pkgs/development/libraries/libgpg-error/default.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index 47d67f91ec73..3765f9134308 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, zlib }:
++{ stdenv, fetchurl, file, zlib }:
  
-   # If architecture-dependent MO files aren't available, they're generated
-   # during build, so we need gettext for cross-builds.
--  crossAttrs.nativeBuildInputs = [ gettext buildPackages.stdenv.cc ];
--  crossAttrs.buildInputs = [ gettext ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  nativeBuildInputs = [ gettext ];
+ stdenv.mkDerivation rec {
+   name = "file-${version}";
+@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0l1bfa0icng9vdwya00ff48fhvjazi5610ylbhl35qi13d6xqfc6";
+   };
  
-   postConfigure =
-     stdenv.lib.optionalString stdenv.isSunOS
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     # Thus, re-run it with Bash.
-       "${stdenv.shell} config.status";
++  nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
+   buildInputs = [ zlib ];
  
--  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
-+  doCheck = true; # not cross
- 
-   meta = with stdenv.lib; {
-     homepage = https://www.gnupg.org/related_software/libgpg-error/index.html;
+   doCheck = true;
