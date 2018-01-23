@@ -1,23 +1,18 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package dbeaver using source build
-Date: Tue, 23 Jan 2018 00:20:53 +0000
-Message-ID: <34182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 4.3.2 -> 4.3.3
+Date: Tue, 23 Jan 2018 00:21:09 +0000
+Message-ID: <34129.c359623626@nixpkgs.nixlore.dev>
+In-Reply-To: <34129@nixpkgs.nixlore.dev>
+References: <34129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34129#issuecomment-359623626
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is a followup from the [last comment of PR 34129](https://github.com/NixOS/nixpkgs/pull/34129#issuecomment-359419653)
-
-> @samueldr While I think that this version bump PR is fine (thanks!) we should ideally build everything we can from source.
-> I would really appreciate if we could change this derivation to use the source rather than pre-built binaries.
-
-* * *
-
-`dbeaver` is built exactly like eclipse is built. Its upstream build is using maven tooling, which few packages seem to do properly, and the attempt I made initially doesn't seem to want to build properly (with my experience with nix). There is one dependency in the maven dependency which seems troublesome to package (with the complete unfamiliarity I have with maven).
+Hi @adisbladis, dbeaver is built exactly like eclipse is built. Its upstream build is using maven tooling, which few packages seem to do properly, and the attempt I made initially doesn't seem to want to build properly (with my experience with nix). There is one dependency in the maven dependency which seems troublesome to package (with the complete unfamiliarity I have with maven).
 
  * https://github.com/NixOS/nixpkgs/blob/d30f5f8a2e3511d8b88f2c03334fff13b9c2ff44/pkgs/applications/editors/eclipse/build-eclipse.nix
 
@@ -31,7 +26,4 @@ The tycho bundle external bit makes using the existing maven patterns harder; I 
 
 * * *
 
-Ideally, some kind of framework for software built the same way eclipse is may be needed for this to be built with the sources, and this would probably allow building eclipse from sources too. This may even apply for other software, I don't know if there's anything else packaged (or not packaged) that is using the eclipse frameworks for its UI.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34182
+Anyway, this should be discussed in an issue instead of a merged PR; See issue #34182 for the followup.
