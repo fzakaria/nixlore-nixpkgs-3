@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_client: Re-link with qt 5.9
-Date: Tue, 23 Jan 2018 01:31:31 +0000
-Message-ID: <33863.c359639757@nixpkgs.nixlore.dev>
-In-Reply-To: <33863@nixpkgs.nixlore.dev>
-References: <33863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] innoextract: support extraction of multi-file archives
+Date: Tue, 23 Jan 2018 01:53:18 +0000
+Message-ID: <33999.c359643652@nixpkgs.nixlore.dev>
+In-Reply-To: <33999@nixpkgs.nixlore.dev>
+References: <33999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33863#issuecomment-359639757
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33999#issuecomment-359643652
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing 👍
+My line of reasoning was that considering this is more likely to be used on desktop systems where the parts of the closure is probably available, it is better than adding non-free.
+
+The other option is of course to simply toggle it to false by default and use overrides for those that don't mind the large closure.
