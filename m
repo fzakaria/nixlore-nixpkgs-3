@@ -1,36 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrome-gnome-shell doesn't work in 17.09
-Date: Tue, 23 Jan 2018 23:33:23 +0000
-Message-ID: <34184.c359968448@nixpkgs.nixlore.dev>
-In-Reply-To: <34184@nixpkgs.nixlore.dev>
-References: <34184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] busybox: bump copybuf, disable utmp/wtmp when not supported (musl)
+Date: Tue, 23 Jan 2018 23:33:51 +0000
+Message-ID: <34207.rc163411285@nixpkgs.nixlore.dev>
+In-Reply-To: <34207.patch.329db7b49053@nixpkgs.nixlore.dev>
+References: <34207@nixpkgs.nixlore.dev> <34207.patch.329db7b49053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34184#issuecomment-359968448
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34207#discussion_r163411285
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can definitely run services from different paths. For example, if you register `unstable` channel to your path, you can use the following configuration.nix.
-```nix
-{
-  imports = [
-    <unstable/nixos/modules/services/desktops/gnome3/chrome-gnome-shell.nix>
-  ];
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -24,6 +24,10 @@ let
+>      }
+>    '';
+>  
+> +  libcConfig = lib.optionalString (useMusl || stdenv.cc.libc == "musl") ''
 
-  # Disable the module from the default channel
-  disabledModules = [ "desktops/gnome3/chrome-gnome-shell.nix" ];
-
-  services.gnome3.chrome-gnome-shell.enable = true;
-
-  nixpkgs.config.firefox.enableGnomeExtensions = true;
-
-  nixpkgs.config.packageOverrides = super: {
-    firefox = unstable.firefox;
-
-    # Not sure if this is necessary, or the module picks up the package from the channel
-    chrome-gnome-shell = unstable.chrome-gnome-shell;
-  };
-}
-```
+Can do `useMusl ? stdenv.hostPlatform.libc == "musl"` in the arguments and `assert stdenv.hostPlatform.libc == "musl" -> useMusl;` down below?
