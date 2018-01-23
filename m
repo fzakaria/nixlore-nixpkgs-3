@@ -1,25 +1,25 @@
 From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
-Date: Tue, 23 Jan 2018 18:43:38 +0000
-Message-ID: <34161.rc163338346@nixpkgs.nixlore.dev>
-In-Reply-To: <34161.rc163092085@nixpkgs.nixlore.dev>
-References: <34161@nixpkgs.nixlore.dev> <34161.rc163092085@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2018 18:44:12 +0000
+Message-ID: <34161.rc163338528@nixpkgs.nixlore.dev>
+In-Reply-To: <34161.rc163091666@nixpkgs.nixlore.dev>
+References: <34161@nixpkgs.nixlore.dev> <34161.rc163091666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#discussion_r163338346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#discussion_r163338528
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/asn2quickder/default.nix b/pkgs/development/tools/asn2quickder/default.nix
-> @@ -1,30 +1,22 @@
-> -{ stdenv, fetchFromGitHub, python2Packages, makeWrapper }:
-> +{ stdenv, fetchFromGitHub, python2Packages, makeWrapper, cmake }:
+> diff --git a/pkgs/development/python-modules/asn1ate/default.nix b/pkgs/development/python-modules/asn1ate/default.nix
+> @@ -3,13 +3,12 @@
 >  
-> -stdenv.mkDerivation rec {
-> +python2Packages.buildPythonPackage rec {
->    pname = "asn2quickder";
+>  buildPythonPackage rec {
+>    pname = "asn1ate";
+> -  date = "20160810";
+> -  version = "unstable-${date}";
+> +  version= "0.6";
 >    name = "${pname}-${version}";
 
-Done.
+Done. Thanks for helping out!
