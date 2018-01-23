@@ -1,18 +1,15 @@
-From: "jor1196" <jor1196@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can the commercial version of Qt be installed?
-Date: Tue, 23 Jan 2018 00:57:26 +0000
-Message-ID: <34183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flex: fix for cross
+Date: Tue, 23 Jan 2018 01:05:50 +0000
+Message-ID: <34170.c359632620@nixpkgs.nixlore.dev>
+In-Reply-To: <34170@nixpkgs.nixlore.dev>
+References: <34170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34183
-X-GitHub-Login: jor1196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34170#issuecomment-359632620
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a doubt if I can install this with Nix?
-I also have another
-Can proprietary software be installed with Nix?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34183
+Tested on aarch64.
