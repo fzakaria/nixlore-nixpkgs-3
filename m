@@ -1,34 +1,50 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libomxil-bellagio: Enable cross-compilation
-Date: Tue, 23 Jan 2018 18:48:30 +0000
-Message-ID: <34198.patch.3655157d2249@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] libgpg-error: Enable cross-compilation
+Date: Tue, 23 Jan 2018 18:48:31 +0000
+Message-ID: <34198.patch.4df330ea6e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <34198@nixpkgs.nixlore.dev>
 References: <34198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198/commits/3655157d2249795b0f09f77fc82624f668dc36df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198/commits/4df330ea6e6a4b5b6882781b1c1b5f87e67d8300
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libomxil-bellagio/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libgpg-error/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libomxil-bellagio/default.nix b/pkgs/development/libraries/libomxil-bellagio/default.nix
-index 5140402eacb9..28c8a915c635 100644
---- a/pkgs/development/libraries/libomxil-bellagio/default.nix
-+++ b/pkgs/development/libraries/libomxil-bellagio/default.nix
-@@ -8,7 +8,10 @@ stdenv.mkDerivation rec {
-     url = "mirror://sourceforge/omxil/omxil/Bellagio%20${version}/${name}.tar.gz";
-     sha256 = "0k6p6h4npn8p1qlgq6z3jbfld6n1bqswzvxzndki937gr0lhfg2r";
-   };
--  
-+
-+  configureFlags =
-+    stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "ac_cv_func_malloc_0_nonnull=yes" ];
-+
-   patches = [ ./fedora-fixes.patch ];
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index 56bf9b177b56..4771e229d831 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, gettext }:
++{ stdenv, buildPackages, fetchurl, gettext }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libgpg-error-${version}";
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   # If architecture-dependent MO files aren't available, they're generated
+   # during build, so we need gettext for cross-builds.
++  crossAttrs.nativeBuildInputs = [ gettext buildPackages.stdenv.cc ];
+   crossAttrs.buildInputs = [ gettext ];
+ 
+   postConfigure =
+@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
+     # Thus, re-run it with Bash.
+       "${stdenv.shell} config.status";
+ 
+-  doCheck = true;
++  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
  
    meta = with stdenv.lib; {
+     homepage = https://www.gnupg.org/related_software/libgpg-error/index.html;
+@@ -45,4 +46,3 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.fuuzetsu maintainers.vrthra ];
+   };
+ }
+-
