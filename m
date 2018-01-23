@@ -1,28 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abcm2ps: 8.13.18 -> 8.13.19
-Date: Tue, 23 Jan 2018 17:39:49 +0000
-Message-ID: <34196.r90915668@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2018 17:39:59 +0000
+Message-ID: <34196.r90915710@nixpkgs.nixlore.dev>
 In-Reply-To: <34196@nixpkgs.nixlore.dev>
 References: <34196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34196#pullrequestreview-90915668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34196#pullrequestreview-90915710
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
-
+Failure for system: x86_64-darwin
 ```
-glibPreFixupPhase
-post-installation fixup
-moving /nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19/doc to /nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19/share/doc
-shrinking RPATHs of ELF executables and libraries in /nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19
-shrinking /nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19/bin/abcm2ps
-strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19/bin
-patching script interpreter paths in /nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19
-checking for references to /build in /nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19...
-/nix/store/gmfpkdqxck04fiqsab5syqcqa94kfca9-abcm2ps-8.13.19
+configure flags: --prefix=/nix/store/f64n1rm1j720al1l247k3f8s1gzs0cga-abcm2ps-8.13.19 --INSTALL=install
+Makefile created
+config.h created
+building
+build flags: SHELL=/nix/store/4cvvpbqdkrb0hr4p47q3s9l2a6k04y1g-bash-4.4-p12/bin/bash
+gcc -g -O2 -Wall -pipe -DHAVE_PANGO=1 -I.  -c -o abcm2ps.o abcm2ps.c
+/nix/store/4cvvpbqdkrb0hr4p47q3s9l2a6k04y1g-bash-4.4-p12/bin/bash: gcc: command not found
+make: *** [<builtin>: abcm2ps.o] Error 127
+builder for '/nix/store/wzlv92p8fsjjinrbvc7nxai0s1jvs4z4-abcm2ps-8.13.19.drv' failed with exit code 2
+error: build of '/nix/store/wzlv92p8fsjjinrbvc7nxai0s1jvs4z4-abcm2ps-8.13.19.drv' failed
 ```
