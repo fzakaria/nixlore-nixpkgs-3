@@ -1,28 +1,66 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-cffi: fix clang build
-Date: Tue, 23 Jan 2018 13:07:51 +0000
-Message-ID: <34158.r90814717@nixpkgs.nixlore.dev>
-In-Reply-To: <34158@nixpkgs.nixlore.dev>
-References: <34158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: init at 2.5.3a
+Date: Tue, 23 Jan 2018 13:12:12 +0000
+Message-ID: <34156.rc163237631@nixpkgs.nixlore.dev>
+In-Reply-To: <34156.rc163093187@nixpkgs.nixlore.dev>
+References: <34156@nixpkgs.nixlore.dev> <34156.rc163093187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34158#pullrequestreview-90814717
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#discussion_r163237631
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+> diff --git a/pkgs/applications/science/biology/star/default.nix b/pkgs/applications/science/biology/star/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "1fd9xl7i1zxgsxn2qf6gz8s42g2djm29qmp6qb35d8nnxh8ns54x";
+> +  };
+> +
+> +  buildInputs = [ zlib ];
+> +
+> +  buildPhase = ''
+> +    cd source
 
-```
-  /nix/store/7wdhdh91j6fn9323rx45sbc4f01wk1sm-expat-2.2.5
-  /nix/store/mhlap6kz8zcr3bhw52v8j8zgwl5srzpw-python3.6-cffi-1.11.4
-  /nix/store/mn2c28fa7mp8ck3p74n80nls6g2w7flw-python3-3.6.4
-  /nix/store/r5c2fd1mn4wksbyzxqgda8whdqk3k6z5-python2.7-cffi-1.11.4
-copying path '/nix/store/r5c2fd1mn4wksbyzxqgda8whdqk3k6z5-python2.7-cffi-1.11.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/7wdhdh91j6fn9323rx45sbc4f01wk1sm-expat-2.2.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/mn2c28fa7mp8ck3p74n80nls6g2w7flw-python3-3.6.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/mhlap6kz8zcr3bhw52v8j8zgwl5srzpw-python3.6-cffi-1.11.4' from 'https://cache.nixos.org'...
-/nix/store/mhlap6kz8zcr3bhw52v8j8zgwl5srzpw-python3.6-cffi-1.11.4
-/nix/store/r5c2fd1mn4wksbyzxqgda8whdqk3k6z5-python2.7-cffi-1.11.4
+I had tried `sourceRoot = "source"` already, but it didn't work. I might be missing something entirely obvious as I'm migrating packages from Guix, and there are some subtle differences.
+
+Note that STAR has a `source` directory, which shows up inside Nix-created `source` after unpacking. This is the derivation I'm using, which works fine:
+
+```nix
+{ stdenv, fetchFromGitHub, zlib }:
+
+stdenv.mkDerivation rec {
+  name = "star-${version}";
+  version = "2.5.3a";
+
+  src = fetchFromGitHub {
+    repo = "STAR";
+    owner = "alexdobin";
+    rev = version;
+    sha256 = "1fd9xl7i1zxgsxn2qf6gz8s42g2djm29qmp6qb35d8nnxh8ns54x";
+  };
+
+  sourceRoot = "source/source";
+  
+  postPatch = "sed 's:/bin/rm:rm:g' -i Makefile";
+  
+  buildInputs = [ zlib ];
+  
+  buildPhase = "make STAR STARlong";
+
+  installPhase = ''
+    mkdir -p $out/bin
+    cp STAR STARlong $out/bin
+  '';
+  
+  meta = with stdenv.lib; {
+    description = "Spliced Transcripts Alignment to a Reference";
+    homepage = https://github.com/alexdobin/STAR;
+    license = licenses.gpl3Plus;
+    platforms = platforms.linux;
+    maintainers = [ maintainers.arc ];
+  };
+}
 ```
