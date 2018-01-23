@@ -1,16 +1,15 @@
-From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: GraalVM
-Date: Tue, 23 Jan 2018 08:55:30 +0000
-Message-ID: <34187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc841: update to 8.4.1-alpha2
+Date: Tue, 23 Jan 2018 10:14:44 +0000
+Message-ID: <34172.merged.1516702484@nixpkgs.nixlore.dev>
+In-Reply-To: <34172@nixpkgs.nixlore.dev>
+References: <34172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34187
-X-GitHub-Login: MasseGuillaume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34172
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Available here: http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34187
+Merged into master as 4bed2d659d364e6345317f18e5e5aa2de25daca0.
