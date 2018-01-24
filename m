@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: bump copybuf, disable utmp/wtmp when not supported (musl)
-Date: Wed, 24 Jan 2018 20:41:17 +0000
-Message-ID: <34207.r91323038@nixpkgs.nixlore.dev>
-In-Reply-To: <34207@nixpkgs.nixlore.dev>
-References: <34207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 3.0.0 -> 3.0.5
+Date: Wed, 24 Jan 2018 20:43:33 +0000
+Message-ID: <34239.c360267069@nixpkgs.nixlore.dev>
+In-Reply-To: <34239@nixpkgs.nixlore.dev>
+References: <34239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34207#pullrequestreview-91323038
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34239#issuecomment-360267069
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
-
-```
-/nix/store/phcvaw2p525izw6g0iqp36lr2p9p868p-busybox-1.28.0
-```
+@GrahamcOfBorg build slack
