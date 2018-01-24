@@ -1,15 +1,32 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ipvsadm missing
-Date: Wed, 24 Jan 2018 17:31:36 +0000
-Message-ID: <34226.c360211636@nixpkgs.nixlore.dev>
-In-Reply-To: <34226@nixpkgs.nixlore.dev>
-References: <34226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Carnix: 0.5.0 -> 0.6.0
+Date: Wed, 24 Jan 2018 17:32:35 +0000
+Message-ID: <34238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34226#issuecomment-360211636
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34238
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill I plan to do that tomorrow. I hope the tools will tell me the crucial information I need to make it work.
+###### Motivation for this change
+This new version fixes bugs with the "log" crate, and compiles the `include` field of `Cargo.toml` as `filterSource`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34238
+base-commit: 7a2662569d898f71e9c34e96cc4ddfdc49289f7d
