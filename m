@@ -1,15 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brotli: tests, install man pages
-Date: Wed, 24 Jan 2018 02:55:24 +0000
-Message-ID: <34191.c360004595@nixpkgs.nixlore.dev>
-In-Reply-To: <34191@nixpkgs.nixlore.dev>
-References: <34191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.63.1 -> 0.64.0
+Date: Wed, 24 Jan 2018 03:02:06 +0000
+Message-ID: <34213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34191#issuecomment-360004595
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34213
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-\o/
+###### Motivation for this change
+
+New flow version
+
+I've tested execution on nixos-unstable, but not on master because it's compiling clang.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34213
+base-commit: 2a2793f6181fa5fc37bb30e6ca44108bcd7e033d
