@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update hy to latest version
-Date: Wed, 24 Jan 2018 16:26:18 +0000
-Message-ID: <34116.r91238628@nixpkgs.nixlore.dev>
-In-Reply-To: <34116@nixpkgs.nixlore.dev>
-References: <34116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] busybox: bump copybuf, disable utmp/wtmp when not supported (musl)
+Date: Wed, 24 Jan 2018 16:27:15 +0000
+Message-ID: <34207.r91238992@nixpkgs.nixlore.dev>
+In-Reply-To: <34207@nixpkgs.nixlore.dev>
+References: <34207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34116#pullrequestreview-91238628
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34207#pullrequestreview-91238992
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: aarch64-linux
+Approved.
 
-```
-reading manifest file 'hy.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'hy.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/sg7jmpc7nmyjp4fwzai6lpbjq07hr3jg-hy-0.13.1
-```
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
