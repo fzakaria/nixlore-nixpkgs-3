@@ -1,51 +1,35 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] addPassthru: fix argument order
-Date: Wed, 24 Jan 2018 23:14:06 +0000
-Message-ID: <34245.patch.ce1d740fa662@nixpkgs.nixlore.dev>
-In-Reply-To: <34245@nixpkgs.nixlore.dev>
-References: <34245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dep: 0.3.1 -> 0.4.0
+Date: Wed, 24 Jan 2018 23:50:04 +0000
+Message-ID: <34246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34245/commits/ce1d740fa6621818b9d9660aeef443b0758ae486
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34246
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addPassthru became unused in #33057, but its signature was changed at the same
-time.  This commit restores the original signature and updates the warning and
-the changelog.
----
- lib/customisation.nix                      | 5 +++--
- nixos/doc/manual/release-notes/rl-1803.xml | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index fb78335ea1c2..3988f4e9b690 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -157,8 +157,9 @@ rec {
- 
-   /* Add attributes to each output of a derivation without changing
-      the derivation itself. */
--  addPassthru = lib.warn "`addPassthru` is deprecated, replace with `extendDerivation true`"
--                         (extendDerivation true);
-+  addPassthru =
-+    lib.warn "`addPassthru drv passthru` is deprecated, replace with `extendDerivation true passthru drv`"
-+      (drv: passthru: extendDerivation true passthru drv);
- 
-   /* Strip a derivation of all non-essential attributes, returning
-      only those needed by hydra-eval-jobs. Also strictly evaluate the
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-index 1a146473e23c..beda33f601b3 100644
---- a/nixos/doc/manual/release-notes/rl-1803.xml
-+++ b/nixos/doc/manual/release-notes/rl-1803.xml
-@@ -133,7 +133,7 @@ following incompatible changes:</para>
-   </listitem>
-   <listitem>
-     <para>
--      <literal>lib.addPassthru</literal> is removed.  Use <literal>lib.extendDerivation true</literal> instead.  <emphasis role="strong">TODO: actually remove it before branching 18.03 off.</emphasis>
-+      <literal>lib.addPassthru drv passthru</literal> is removed.  Use <literal>lib.extendDerivation true passthru drv</literal> instead.  <emphasis role="strong">TODO: actually remove it before branching 18.03 off.</emphasis>
-     </para>
-   </listitem>
-   <listitem>
+###### Motivation for this change
+
+Bump version 👼
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34246
+base-commit: 0e7a5207ec9e34adb77e5c9a596be22d6120103e
