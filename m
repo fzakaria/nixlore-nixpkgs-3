@@ -1,36 +1,17 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] googlemaps: Move the .so to the right location
-Date: Wed, 24 Jan 2018 10:41:38 +0000
-Message-ID: <34219.patch.bf147372886b@nixpkgs.nixlore.dev>
-In-Reply-To: <34219@nixpkgs.nixlore.dev>
-References: <34219@nixpkgs.nixlore.dev>
+Subject: Re: GHCJS versioning
+Date: Wed, 24 Jan 2018 10:46:13 +0000
+Message-ID: <34217.c360092096@nixpkgs.nixlore.dev>
+In-Reply-To: <34217@nixpkgs.nixlore.dev>
+References: <34217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34219/commits/bf147372886b9163ec64514e3ee87c13fb036219
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34217#issuecomment-360092096
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes Subsurface googlemaps plugin detection.
----
- pkgs/applications/misc/subsurface/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@peti Well we have two versions right now: 7.10 and 8.0. It's just that one of them goes by the name "HEAD" at the moment. I know that at least the `miso` community commonly uses the 7.10 version from `nixpkgs`, and the `reflex` community commonly uses the 8.0 version, so I do think there is value in maintaining other versions.
 
-diff --git a/pkgs/applications/misc/subsurface/default.nix b/pkgs/applications/misc/subsurface/default.nix
-index 376ea9e293aa..5e1e7bf32258 100644
---- a/pkgs/applications/misc/subsurface/default.nix
-+++ b/pkgs/applications/misc/subsurface/default.nix
-@@ -48,9 +48,9 @@ let
-     pluginsSubdir = "lib/qt-${qtbase.qtCompatVersion}/plugins";
- 
-     installPhase = ''
--      mkdir -p $out $(dirname ${pluginsSubdir})
--      mkdir -p ${pluginsSubdir}
--      mv *.so ${pluginsSubdir}
-+      mkdir -p $out $(dirname ${pluginsSubdir}/geoservices)
-+      mkdir -p ${pluginsSubdir}/geoservices
-+      mv *.so ${pluginsSubdir}/geoservices
-       mv lib $out/
-     '';
- 
+That said, it may not be valuable *enough* to warrant the ever-increasing maintenance costs. So I think we should maintain at least the ones that already work, plus 8.2. But in the future, we should *cease* to maintain any old version as soon as it becomes non-trivial to support that version.
