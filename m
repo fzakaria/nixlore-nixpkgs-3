@@ -1,15 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Carnix: 0.5.0 -> 0.6.0
-Date: Wed, 24 Jan 2018 17:41:58 +0000
-Message-ID: <34238.c360214733@nixpkgs.nixlore.dev>
-In-Reply-To: <34238@nixpkgs.nixlore.dev>
-References: <34238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37: init at 3.7.0b1
+Date: Wed, 24 Jan 2018 17:44:58 +0000
+Message-ID: <34231.c360215639@nixpkgs.nixlore.dev>
+In-Reply-To: <34231@nixpkgs.nixlore.dev>
+References: <34231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34238#issuecomment-360214733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34231#issuecomment-360215639
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we already had 0.5.2: https://github.com/NixOS/nixpkgs/pull/33514
+Finally we can remove many encoding work-arounds in `checkPhase`: https://docs.python.org/3.7/whatsnew/3.7.html#pep-538-legacy-c-locale-coercion
+
+Also great for my own projects and sanity.
