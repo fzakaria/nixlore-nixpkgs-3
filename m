@@ -1,15 +1,28 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: fix extraction of submodule hashes on latest git
-Date: Wed, 24 Jan 2018 18:27:37 +0000
-Message-ID: <34232.c360228344@nixpkgs.nixlore.dev>
-In-Reply-To: <34232@nixpkgs.nixlore.dev>
-References: <34232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update hy to latest version
+Date: Wed, 24 Jan 2018 18:30:19 +0000
+Message-ID: <34116.r91281419@nixpkgs.nixlore.dev>
+In-Reply-To: <34116@nixpkgs.nixlore.dev>
+References: <34116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34232#issuecomment-360228344
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34116#pullrequestreview-91281419
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg thank you! And agreed :).
+Success for system: x86_64-linux
+
+```
+reading manifest file 'hy.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'hy.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/qzyw2bxr15dv2pskgpj0z11hq0q11x3s-hy-0.13.1
+```
