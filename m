@@ -1,31 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-prefetch-git: fix extraction of submodule hashes on latest git
-Date: Wed, 24 Jan 2018 15:17:57 +0000
-Message-ID: <34232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-prefetch-git: fix extraction of submodule hashes on latest git
+Date: Wed, 24 Jan 2018 15:17:58 +0000
+Message-ID: <34232.patch.42d6a7dcc89b@nixpkgs.nixlore.dev>
+In-Reply-To: <34232@nixpkgs.nixlore.dev>
+References: <34232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34232/commits/42d6a7dcc89bec7be4adf426d40102b7232c4335
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Un-break nix-prefetch-git when using latest git
-(which has been in 'master' for roughly a weeek now)
-
-No hashes should be broken or changed.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 Summary:
 
@@ -57,7 +42,20 @@ where previously it would generate an error:
 fatal: '22564a95d9ab58865a096b8d9f7324ea5f2e03e' is not a commit and a branch 'fetchgit' cannot be created from it
 
 (we dropped a '2' from the beginning of the hash)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34232
-base-commit: f7dd6951aaa26087c8fd9f01bbe21f7c1254117b
+ pkgs/build-support/fetchgit/nix-prefetch-git | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 17962d08acc3..2441da156d1a 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -184,7 +184,7 @@ init_submodules(){
+         local url
+ 
+         # checkout each submodule
+-        hash=$(echo "$l" | awk '{print substr($1,2)}')
++        hash=$(echo "$l" | awk '{print $1}' | tr -d '-')
+         dir=$(echo "$l" | awk '{print $2}')
+         name=$(
+             git config -f .gitmodules --get-regexp submodule\..*\.path |
