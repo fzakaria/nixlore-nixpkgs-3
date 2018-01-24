@@ -1,23 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: Fix corrupted .rlib files caused by stripping on Darwin
-Date: Wed, 24 Jan 2018 22:25:33 +0000
-Message-ID: <34227.rc163698107@nixpkgs.nixlore.dev>
-In-Reply-To: <34227.patch.7857399288e9@nixpkgs.nixlore.dev>
-References: <34227@nixpkgs.nixlore.dev> <34227.patch.7857399288e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postfix: fix default postfix config
+Date: Wed, 24 Jan 2018 22:35:32 +0000
+Message-ID: <34060.rc163700353@nixpkgs.nixlore.dev>
+In-Reply-To: <34060.rc163697949@nixpkgs.nixlore.dev>
+References: <34060@nixpkgs.nixlore.dev> <34060.rc163697949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34227#discussion_r163698107
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34060#discussion_r163700353
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -37,6 +37,9 @@ stdenv.mkDerivation {
->    # The build will fail at the very end on AArch64 without this.
->    dontUpdateAutotoolsGnuConfigScripts = if stdenv.isAarch64 then true else null;
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -24,7 +24,7 @@ let
+>      then [ (concatStringsSep ", " (map (s: "reject_rbl_client " + s) cfg.dnsBlacklists)) ]
+>      else [];
 >  
-> +  # Running the default `strip -S` command corrupts the .rlib files.
-> +  dontStrip = if stdenv.isDarwin then true else null;
+> -  clientRestrictions = concatStringsSep ", " (clientAccess ++ dnsBl);
+> +  clientRestrictions = clientAccess ++ dnsBl;
 
-How about `stripDebugList = stdenv.lib.optional stdenv.isDarwin "bin";` instead of disabling it entirely.
+I think I made a mistake there, as I can't think of why I did that. Thank you 👍
