@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-shell-extension-pixel-saver: init at 1.10
-Date: Wed, 24 Jan 2018 02:12:30 +0000
-Message-ID: <34185.rc163437583@nixpkgs.nixlore.dev>
-In-Reply-To: <34185.patch.d48e704e38bc@nixpkgs.nixlore.dev>
-References: <34185@nixpkgs.nixlore.dev> <34185.patch.d48e704e38bc@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2018 02:18:37 +0000
+Message-ID: <34185.rc163438279@nixpkgs.nixlore.dev>
+In-Reply-To: <34185.rc163437583@nixpkgs.nixlore.dev>
+References: <34185@nixpkgs.nixlore.dev> <34185.rc163437583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34185#discussion_r163437583
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34185#discussion_r163438279
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = with maintainers; [ jonafato ];
 
-Could you add the platforms attribute? https://nixos.org/nixpkgs/manual/#idm140737317010160
+Updated to include `platforms = platforms.linux;`.
