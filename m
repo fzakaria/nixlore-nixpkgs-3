@@ -1,15 +1,24 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 0.9.11 -> 0.9.15.post1
-Date: Tue, 23 Jan 2018 22:55:40 +0000
-Message-ID: <33992.c359959868@nixpkgs.nixlore.dev>
-In-Reply-To: <33992@nixpkgs.nixlore.dev>
-References: <33992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutegram: Build with qt59
+Date: Wed, 24 Jan 2018 00:36:10 +0000
+Message-ID: <33823.c359980552@nixpkgs.nixlore.dev>
+In-Reply-To: <33823@nixpkgs.nixlore.dev>
+References: <33823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33992#issuecomment-359959868
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33823#issuecomment-359980552
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, it looks like one of my overlays disabled the tests, so I didn't see these failures. I'm really busy this week, so I'll look into this over the weekend.
+I get yet another error (on xmonad, no KDE):
+
+```
+result/bin/cutegram 
+This application failed to start because it could not find or load the Qt platform plugin "xcb"
+in "".
+
+Reinstalling the application may fix this problem.
+fish: “result/bin/cutegram” terminated by signal SIGABRT (Abort)
+```
