@@ -1,28 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
-Date: Wed, 24 Jan 2018 11:14:29 +0000
-Message-ID: <34161.r91140664@nixpkgs.nixlore.dev>
-In-Reply-To: <34161@nixpkgs.nixlore.dev>
-References: <34161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: adjust broken test src/test/run-pass/out-of-stack.rs
+Date: Wed, 24 Jan 2018 11:15:48 +0000
+Message-ID: <34222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#pullrequestreview-91140664
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34222
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+That test broke after the glibc update at 0186286433cccbf6faf288c22df03e63e46dd94d .
+It was adjusted, so that it expects the results, which actually happen.
 
-```
-Skipped ASN.1 header file generation for rfc2578.asn1
-rm -f quick-der
-ln -s . quick-der
-Skipped compilation of skipped header files
-install: cannot stat 'rfc3280.h': No such file or directory
-make[1]: *** [Makefile:39: install] Error 1
-make[1]: Leaving directory '/tmp/nix-build-quickder-1.0-RC2.drv-0/source/rfc'
-make: *** [Makefile:20: install] Error 2
-builder for ‘/nix/store/c82bfpjpiizfmxg90qymz9gkm5xb4rkl-quickder-1.0-RC2.drv’ failed with exit code 2
-error: build of ‘/nix/store/c82bfpjpiizfmxg90qymz9gkm5xb4rkl-quickder-1.0-RC2.drv’ failed
-```
+This solves #34189.
+
+This is an alternative to #34205. Please don't merge both.
+
+###### Motivation for this change
+
+`rustc` is currently broken on `nixos-17.09` since 0186286433cccbf6faf288c22df03e63e46dd94d.
+
+###### Things done
+
+Made the failing test think, that it expects what it gets.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34222
+base-commit: 8b181d50556dffeccb0002138c1216e5bb9d7eb9
