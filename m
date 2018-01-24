@@ -1,68 +1,47 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: adjust broken test src/test/run-pass/out-of-stack.rs
-Date: Wed, 24 Jan 2018 11:15:49 +0000
-Message-ID: <34222.patch.30c531ec2129@nixpkgs.nixlore.dev>
-In-Reply-To: <34222@nixpkgs.nixlore.dev>
-References: <34222@nixpkgs.nixlore.dev>
+Subject: matplotlib fails to install
+Date: Wed, 24 Jan 2018 11:20:30 +0000
+Message-ID: <34223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34222/commits/30c531ec21291b51f69437b20beda1a78786d70a
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34223
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That test broke after the glibc update at 0186286433cccbf6faf288c22df03e63e46dd94d .
-It was adjusted, so that it expects the results, which actually happen.
----
- .../patches/adapt-out-of-stack-test.patch     | 25 +++++++++++++++++++
- pkgs/development/compilers/rust/rustc.nix     |  4 ++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/rust/patches/adapt-out-of-stack-test.patch
+## Issue description
 
-diff --git a/pkgs/development/compilers/rust/patches/adapt-out-of-stack-test.patch b/pkgs/development/compilers/rust/patches/adapt-out-of-stack-test.patch
-new file mode 100644
-index 000000000000..babbd10f6f60
---- /dev/null
-+++ b/pkgs/development/compilers/rust/patches/adapt-out-of-stack-test.patch
-@@ -0,0 +1,25 @@
-+diff --git a/src/test/run-pass/out-of-stack.rs b/src/test/run-pass/out-of-stack.rs
-+index a7748b6d6a..7679eabccc 100644
-+--- a/src/test/run-pass/out-of-stack.rs
-++++ b/src/test/run-pass/out-of-stack.rs
-+@@ -47,7 +47,7 @@ fn check_status(status: std::process::ExitStatus)
-+     use std::os::unix::process::ExitStatusExt;
-+
-+     assert!(!status.success());
-+-    assert_eq!(status.signal(), Some(libc::SIGABRT));
-++    assert_eq!(status.signal(), Some(libc::SIGSEGV));
-+ }
-+
-+ #[cfg(not(unix))]
-+@@ -86,10 +86,6 @@ fn main() {
-+             let silent = Command::new(&args[0]).arg(mode).output().unwrap();
-+
-+             check_status(silent.status);
-+-
-+-            let error = String::from_utf8_lossy(&silent.stderr);
-+-            assert!(error.contains("has overflowed its stack"),
-+-                    "missing overflow message: {}", error);
-+         }
-+     }
-+ }
-+
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index a7eeb5c0bcef..224cb639925b 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -55,7 +55,9 @@ stdenv.mkDerivation {
-                 ++ optional (targets != []) "--target=${target}"
-                 ++ optional (!forceBundledLLVM) "--llvm-root=${llvmShared}";
- 
--  patches = patches ++ targetPatches;
-+  patches = patches ++ targetPatches 
-+    # See https://github.com/NixOS/nixpkgs/issues/34189 for that. This adjusts a test, which failed after a glibc update.
-+    ++ [ ./patches/adapt-out-of-stack-test.patch ];
- 
-   passthru.target = target;
- 
+Starting a nix-shell with Python+matplotlib returns a collision error.
+This happens for python35 as well as python36.
+
+### Steps to reproduce
+
+```
+> nix-shell -p 'python35.withPackages(ps: with ps; [ matplotlib ])'
+these derivations will be built:
+[...]
+  /nix/store/32mj6i0kvijapr2j0bxxbkhvl4dsw62v-python3-3.5.4-env.drv
+[...]
+building path(s) ‘/nix/store/lx79nrazwpsb5iarsrscsvsqwrgzdlg1-python3-3.5.4-env’
+collision between `/nix/store/l9cnza6mi8z508d8z6xm59h1p57lghgw-python3.5-backports.ssl_match_hostname-3.5.0.1/lib/python3.5/site-packages/backports/__pycache__/__init__.cpython-35.pyc' and `/nix/store/bbylnxf405hm8k1f2p0v9b8frhs4kc7x-python3.5-backports.functools_lru_cache-1.4/lib/python3.5/site-packages/backports/__pycache__/__init__.cpython-35.pyc'
+builder for ‘/nix/store/32mj6i0kvijapr2j0bxxbkhvl4dsw62v-python3-3.5.4-env.drv’ failed with exit code 25
+error: build of ‘/nix/store/32mj6i0kvijapr2j0bxxbkhvl4dsw62v-python3-3.5.4-env.drv’ failed
+/home/frijters/.nix-profile/bin/nix-shell: failed to build all dependencies
+```
+
+## Technical details
+
+```
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.4.0-109-generic, Ubuntu, 16.04.3 LTS (Xenial Xerus)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(frijters): `"nixpkgs-18.03pre125997.a8d0b805b19"`
+ - nixpkgs: `/home/frijters/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34223
