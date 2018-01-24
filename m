@@ -1,28 +1,55 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Llammissar" <Llammissar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cataclysm-dda{,-git}: fix share directory
-Date: Wed, 24 Jan 2018 18:33:01 +0000
-Message-ID: <34144.r91282312@nixpkgs.nixlore.dev>
-In-Reply-To: <34144@nixpkgs.nixlore.dev>
-References: <34144@nixpkgs.nixlore.dev>
+Subject: nix-build of a Docker image misplaces env symlink
+Date: Wed, 24 Jan 2018 19:08:00 +0000
+Message-ID: <34240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34144#pullrequestreview-91282312
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34240
+X-GitHub-Login: Llammissar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+## Issue description
+When I build a new image that includes `pkgs.coreutils`, the resulting tree doesn't have /usr/bin/env (or, indeed, /usr at all).  This breaks pretty much everything written since people learned to use /usr/bin/env to portably find interpreters.  A normal NixOS install has this symlink, so I think it's entirely reasonable to expect it in an image too.
 
+### Steps to reproduce
+Build this image:
 ```
-LOCALE_DIR=/nix/store/g38v05w70qinaf9f42kspvb5814sf9vb-cataclysm-dda-git-2017-12-09/share/locale lang/compile_mo.sh all
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g38v05w70qinaf9f42kspvb5814sf9vb-cataclysm-dda-git-2017-12-09
-shrinking /nix/store/g38v05w70qinaf9f42kspvb5814sf9vb-cataclysm-dda-git-2017-12-09/bin/cataclysm-tiles
-strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g38v05w70qinaf9f42kspvb5814sf9vb-cataclysm-dda-git-2017-12-09/bin 
-patching script interpreter paths in /nix/store/g38v05w70qinaf9f42kspvb5814sf9vb-cataclysm-dda-git-2017-12-09
-checking for references to /tmp/nix-build-cataclysm-dda-git-2017-12-09.drv-0 in /nix/store/g38v05w70qinaf9f42kspvb5814sf9vb-cataclysm-dda-git-2017-12-09...
-/nix/store/4zl144ry2i968jizh2fsfzbi4ajqg656-cataclysm-dda-0.C
-/nix/store/g38v05w70qinaf9f42kspvb5814sf9vb-cataclysm-dda-git-2017-12-09
+  repro = buildImage {
+    name = "repro";
+    tag = "latest";
+    contents = [
+      pkgs.sysvinit
+      pkgs.bashInteractive
+      pkgs.coreutils
+    ];
+    config = {
+      Cmd = ["/sbin/init"];
+    };
+  };
 ```
+Load, run, and get a shell in the resulting image and you can see
+```
+bash-4.4# type env
+env is hashed (/bin/env)
+bash-4.4# ls /usr
+ls: cannot access '/usr': No such file or directory
+```
+
+## Technical details
+Not sure if it's relevant to this case, but here's the other details
+```
+[6s] jwe29@jwe29-desktop ~ $ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.13.0-107-generic, Ubuntu, 14.04.5 LTS, Trusty Tahr`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(jwe29): `"nixpkgs-18.03pre125190.2f6b88551ba"`
+ - nixpkgs: `/home/jwe29/.nix-defexpr/channels/nixpkgs`
+```
+(Yes, it's an old release.  Not my choice.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34240
