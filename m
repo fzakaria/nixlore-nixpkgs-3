@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20171022 -> 20180122
-Date: Wed, 24 Jan 2018 00:48:33 +0000
-Message-ID: <34121.r91034504@nixpkgs.nixlore.dev>
-In-Reply-To: <34121@nixpkgs.nixlore.dev>
-References: <34121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] misc cross fixes, batch 4
+Date: Wed, 24 Jan 2018 00:51:38 +0000
+Message-ID: <34198.c359983352@nixpkgs.nixlore.dev>
+In-Reply-To: <34198@nixpkgs.nixlore.dev>
+References: <34198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34121#pullrequestreview-91034504
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198#issuecomment-359983352
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: aarch64-linux
+Feedback addressed, but haven't pushed yet, waiting on testing :).
 
-```
-building '/nix/store/p18shmcaklrkyp6dk2yvkcc9fsipr2sj-parallel-20180122.tar.bz2.drv'...
-
-trying http://ftpmirror.gnu.org/parallel/parallel-20180122.tar.bz2
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 1677k  100 1677k    0     0   838k      0  0:00:02  0:00:02 --:--:-- 1203k
-output path '/nix/store/q7nqmxqv83ymjg8iy8b1vm36gbp0nyj6-parallel-20180122.tar.bz2' has sha256 hash '1wkbppb4mc56grl6jsp803sf0hm7mg5ff7qmxalp7sd0vxqw41p9' when '1wkkqghdjp9j2aqnrfh57kad1w41gdg7knhhlciczkm853f4d0sw' was expected
-cannot build derivation '/nix/store/b8czpxwngq1xl3fbhpdd5zzvrkavgwlp-parallel-20180122.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/b8czpxwngq1xl3fbhpdd5zzvrkavgwlp-parallel-20180122.drv' failed
-```
+Thanks for the review!  Piece by piece the cross-compilation world shall be conquered!
