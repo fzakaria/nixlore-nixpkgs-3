@@ -1,27 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aview: init at 1.3.0rc1
-Date: Wed, 24 Jan 2018 00:37:27 +0000
-Message-ID: <34168.r91032644@nixpkgs.nixlore.dev>
-In-Reply-To: <34168@nixpkgs.nixlore.dev>
-References: <34168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] samba: 4.6.11 -> 4.7.4
+Date: Wed, 24 Jan 2018 00:37:47 +0000
+Message-ID: <34085.c359980841@nixpkgs.nixlore.dev>
+In-Reply-To: <34085@nixpkgs.nixlore.dev>
+References: <34085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34168#pullrequestreview-91032644
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34085#issuecomment-359980841
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
-```
-building
-build flags: SHELL=/nix/store/4cvvpbqdkrb0hr4p47q3s9l2a6k04y1g-bash-4.4-p12/bin/bash
-clang -DHAVE_CONFIG_H -I. -I. -I.     -g -O2 -I/nix/store/x3l0yy47cx1fdjbg0gp0nihagrik6p9m-aalib-1.4rc5-dev/include -c image.c
-image.c:3:10: fatal error: 'malloc.h' file not found
-#include <malloc.h>
-         ^~~~~~~~~~
-1 error generated.
-make: *** [Makefile:187: image.o] Error 1
-builder for '/nix/store/wh0h426jqbmqg07qvqlcg09ldh849kyn-aview-1.3.0rc1.drv' failed with exit code 2
-error: build of '/nix/store/wh0h426jqbmqg07qvqlcg09ldh849kyn-aview-1.3.0rc1.drv' failed
-```
+> Did it even work before?
+
+No, it didn't. `acl` has been a build input of samba since the package was first added to nixpkgs.
+
+ACL are a POSIX feature and darwin is only "mostly POSIX". However looking into the build system of `acl` darwin is at least handled so we could try to enable it ([currently](https://github.com/NixOS/nixpkgs/commit/40879a95ee017d45eb49d54ef9ca89651ea4ac39#diff-b638742180d93c1ff81afe06abd91dc0) its platforms are restricted to Linux) and see if it builds. Ideally it could be set to `platforms.unix`.
