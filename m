@@ -1,15 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add "ghc-mod" to darwin stable channel
-Date: Wed, 24 Jan 2018 20:17:07 +0000
-Message-ID: <34203.c360260057@nixpkgs.nixlore.dev>
-In-Reply-To: <34203@nixpkgs.nixlore.dev>
-References: <34203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pyrseas: init at 0.8.0
+Date: Wed, 24 Jan 2018 20:29:47 +0000
+Message-ID: <34225.rc163669048@nixpkgs.nixlore.dev>
+In-Reply-To: <34225.patch.9da9c6b6fcce@nixpkgs.nixlore.dev>
+References: <34225@nixpkgs.nixlore.dev> <34225.patch.9da9c6b6fcce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34203#issuecomment-360260057
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34225#discussion_r163669048
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the recent rust issues (see https://github.com/NixOS/nixpkgs/issues/34189) we should probably have a more general discussion on what kinds of things should block channel updates.
+> diff --git a/pkgs/development/tools/database/pyrseas/default.nix b/pkgs/development/tools/database/pyrseas/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    propagatedBuildInputs = [
+> +      python2Packages.psycopg2
+> +      python2Packages.pytest
+> +    ];
+> +  };
+> +in
+> +
+> +python2Packages.buildPythonPackage rec {
+
+Does not it work with python 3? Python 2.7 or higher is listed in the README.
