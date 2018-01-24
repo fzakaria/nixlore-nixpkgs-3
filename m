@@ -1,35 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20171022 -> 20180122
-Date: Wed, 24 Jan 2018 00:47:25 +0000
-Message-ID: <34121.r91034322@nixpkgs.nixlore.dev>
-In-Reply-To: <34121@nixpkgs.nixlore.dev>
-References: <34121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aview: init at 1.3.0rc1
+Date: Wed, 24 Jan 2018 00:47:26 +0000
+Message-ID: <34168.r91034328@nixpkgs.nixlore.dev>
+In-Reply-To: <34168@nixpkgs.nixlore.dev>
+References: <34168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34121#pullrequestreview-91034322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34168#pullrequestreview-91034328
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+Success for system: aarch64-linux
 
 ```
-
-
-trying http://ftpmirror.gnu.org/parallel/parallel-20180122.tar.bz2
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-
-  3 1677k    3 67803    0     0  67803      0  0:00:25  0:00:01  0:00:24 67803
- 21 1677k   21  368k    0     0   184k      0  0:00:09  0:00:02  0:00:07  317k
- 65 1677k   65 1092k    0     0   364k      0  0:00:04  0:00:03  0:00:01  523k
-100 1677k  100 1677k    0     0   559k      0  0:00:03  0:00:03 --:--:--  665k
-output path ‘/nix/store/q7nqmxqv83ymjg8iy8b1vm36gbp0nyj6-parallel-20180122.tar.bz2’ has sha256 hash ‘1wkbppb4mc56grl6jsp803sf0hm7mg5ff7qmxalp7sd0vxqw41p9’ when ‘1wkkqghdjp9j2aqnrfh57kad1w41gdg7knhhlciczkm853f4d0sw’ was expected
-cannot build derivation ‘/nix/store/3jnagv03bn5jspv79wsv4yc19d75gx11-parallel-20180122.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/3jnagv03bn5jspv79wsv4yc19d75gx11-parallel-20180122.drv’ failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1
+shrinking /nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1/bin/aaflip
+shrinking /nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1/bin/aview
+gzipping man pages under /nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1/share/man/
+strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1/bin
+patching script interpreter paths in /nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1
+/nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1/bin/asciiview: interpreter directive changed from "/bin/bash" to "/nix/store/rc78viijga8i0m4imrnqk8d1csyqr8yx-bash-4.4-p12/bin/bash"
+checking for references to /build in /nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1...
+/nix/store/k196bvwfccs5ljhqv2kljrrb892i20kf-aview-1.3.0rc1
 ```
