@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citra is broken
-Date: Wed, 24 Jan 2018 15:36:35 +0000
-Message-ID: <34212.c360173637@nixpkgs.nixlore.dev>
-In-Reply-To: <34212@nixpkgs.nixlore.dev>
-References: <34212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] misc cross fixes, batch 4
+Date: Wed, 24 Jan 2018 15:37:16 +0000
+Message-ID: <34198.c360173864@nixpkgs.nixlore.dev>
+In-Reply-To: <34198@nixpkgs.nixlore.dev>
+References: <34198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34212#issuecomment-360173637
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198#issuecomment-360173864
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thank you.
+Fixed "file" per review, thank you!  Things still looking good on native and cross-aarch64.
