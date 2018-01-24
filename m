@@ -1,23 +1,28 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS versioning
-Date: Wed, 24 Jan 2018 11:44:05 +0000
-Message-ID: <34217.c360105734@nixpkgs.nixlore.dev>
-In-Reply-To: <34217@nixpkgs.nixlore.dev>
-References: <34217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
+Date: Wed, 24 Jan 2018 11:56:25 +0000
+Message-ID: <34161.r91151190@nixpkgs.nixlore.dev>
+In-Reply-To: <34161@nixpkgs.nixlore.dev>
+References: <34161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34217#issuecomment-360105734
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#pullrequestreview-91151190
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco at LumiGuide we use `miso` with the `ghcjsHEAD` package set. So *we* wouldn't mind if the current `ghcjs` (7.10) package set is dropped to ease maintenance costs. 
+Failure for system: x86_64-darwin
 
-@peti I would be very happy with a single well maintained `ghcjsHEAD` package set (targeting the 8.2 branch).
+```
+Package ‘quickder-1.0-RC2’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/quickder/default.nix:32 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-I think we should consider having multiple GHCJS package sets once GHCJS starts to have releases.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-@ElvishJerricco let me know if you need help testing your prototype. I'm really looking forward to using GHCJS-8.2!
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 
-ping @FPtje @roelvandijk.
+```
