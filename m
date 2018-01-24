@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-steam-integration: Append "Settings" to launcher menu item
-Date: Wed, 24 Jan 2018 18:26:49 +0000
-Message-ID: <34020.merged.1516818409@nixpkgs.nixlore.dev>
-In-Reply-To: <34020@nixpkgs.nixlore.dev>
-References: <34020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added support for Factorio's experimental branch.
+Date: Wed, 24 Jan 2018 22:35:25 +0000
+Message-ID: <33957.c360297286@nixpkgs.nixlore.dev>
+In-Reply-To: <33957@nixpkgs.nixlore.dev>
+References: <33957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34020
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33957#issuecomment-360297286
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d57426eeda4e9ef2f217b4a8d4bf78808efc344.
+@elitak I squashed the commits and in the process believe I've sorted the commit message.
