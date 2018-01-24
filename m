@@ -1,39 +1,22 @@
-From: "Ruben Maher" <ruben@maher.fyi>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.63.1 -> 0.64.0
-Date: Wed, 24 Jan 2018 03:02:07 +0000
-Message-ID: <34213.patch.e17d01dffcf7@nixpkgs.nixlore.dev>
-In-Reply-To: <34213@nixpkgs.nixlore.dev>
-References: <34213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] misc cross fixes, batch 4
+Date: Wed, 24 Jan 2018 03:28:58 +0000
+Message-ID: <34198.rc163445551@nixpkgs.nixlore.dev>
+In-Reply-To: <34198.rc163410843@nixpkgs.nixlore.dev>
+References: <34198@nixpkgs.nixlore.dev> <34198.rc163410843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34213/commits/e17d01dffcf765752719310743563e270797e2b8
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34198#discussion_r163445551
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+> @@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "0l1bfa0icng9vdwya00ff48fhvjazi5610ylbhl35qi13d6xqfc6";
+>    };
+>  
+> +  depsBuildBuild = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 1ae8a4ff4043..f90893ee79de 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -4,14 +4,14 @@
- with lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.63.1";
-+  version = "0.64.0";
-   name = "flow-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "1djcyf1c88xw5mv1gh4wggy16d2gi84ndj31n11y5qh99hh3lmfl";
-+    sha256 = "1jvx2vx1d3n5z689zqm0gylmmjxim176avinwn3q8xla3gz3srp8";
-   };
- 
-   installPhase = ''
+Oh, duh!
