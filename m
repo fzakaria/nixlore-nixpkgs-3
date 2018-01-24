@@ -1,19 +1,29 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "gsauthof" <gsauthof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: init at 58.0.3029.110-1
-Date: Sun, 21 Jan 2018 23:28:40 +0000
-Message-ID: <30916.c359291371@nixpkgs.nixlore.dev>
-In-Reply-To: <30916@nixpkgs.nixlore.dev>
-References: <30916@nixpkgs.nixlore.dev>
+Subject: Re: Clang can't find C++ header files
+Date: Wed, 24 Jan 2018 22:02:18 +0000
+Message-ID: <30670.c360288678@nixpkgs.nixlore.dev>
+In-Reply-To: <30670@nixpkgs.nixlore.dev>
+References: <30670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30916#issuecomment-359291371
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30670#issuecomment-360288678
+X-GitHub-Login: gsauthof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try to minimize copy-pasting, by either
-a) modifying the regular chromium package, to accept an `enableUngoogled` flag, or
-b) creating a separate package, by using `overrideDerivation` on regular chromium
+I can reproduce the issue with a newer clang and a small test program that includes iostream:
 
-if you copy-paste the whole chromium derivation as a starting point, please do so in a separate commit, so that changes can be picked out later.
+    $ nix-env -i clang-wrapper-5.0.1
+    $ clang++ test.cc -g -Wall
+    test.cc:2:10: fatal error: 'iostream' file not found
+    #include <iostream>
+             ^~~~~~~~~~
+    1 error generated.
+
+With current GCC it works as expected:
+
+    $ nix-env -i gcc-wrapper-7.2.0
+    $ g++ test.cc -g -Wall
+    $ echo $?
+    0
