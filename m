@@ -1,17 +1,15 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mrtrix3: init at 0.3.16
-Date: Wed, 24 Jan 2018 05:17:37 +0000
-Message-ID: <33892.c360023647@nixpkgs.nixlore.dev>
-In-Reply-To: <33892@nixpkgs.nixlore.dev>
-References: <33892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rx: init at 1.6.0
+Date: Wed, 24 Jan 2018 07:27:16 +0000
+Message-ID: <33626.merged.1516778836@nixpkgs.nixlore.dev>
+In-Reply-To: <33626@nixpkgs.nixlore.dev>
+References: <33626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33892#issuecomment-360023647
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33626
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I have made all suggested changes.
-
-I also created a new category: science/imaging. If accepted, I will make a new PR to move science/biology/ants to science/imaging/ants also, as it is a more appropriate classification. I also have some other packages to contribute upstream that would belong there.
+Merged into master as 25e3e2d69dc1713d3f54b4eb203c2c0d6390eda8.
