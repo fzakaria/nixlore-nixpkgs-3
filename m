@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
-Date: Wed, 24 Jan 2018 17:06:23 +0000
-Message-ID: <34161.c360203758@nixpkgs.nixlore.dev>
-In-Reply-To: <34161@nixpkgs.nixlore.dev>
-References: <34161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: cleanup, 1.3.3 -> 1.3.5
+Date: Wed, 24 Jan 2018 17:14:26 +0000
+Message-ID: <34214.c360206274@nixpkgs.nixlore.dev>
+In-Reply-To: <34214@nixpkgs.nixlore.dev>
+References: <34214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#issuecomment-360203758
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34214#issuecomment-360206274
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was `quickder` broken before?
+@GrahamcOfBorg build rhash
