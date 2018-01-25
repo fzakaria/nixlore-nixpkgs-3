@@ -1,15 +1,28 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add dependency on kerberos
-Date: Thu, 25 Jan 2018 22:22:18 +0000
-Message-ID: <33706.c360620431@nixpkgs.nixlore.dev>
-In-Reply-To: <33706@nixpkgs.nixlore.dev>
-References: <33706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Add nixpkgs.pkgs option
+Date: Thu, 25 Jan 2018 23:15:34 +0000
+Message-ID: <33700.rc163996762@nixpkgs.nixlore.dev>
+In-Reply-To: <33700.patch.f2a45a47d4b4@nixpkgs.nixlore.dev>
+References: <33700@nixpkgs.nixlore.dev> <33700.patch.f2a45a47d4b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33706#issuecomment-360620431
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33700#discussion_r163996762
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebuild my Google Chrome package with this change and it still works fine on my NixOS install. I have not tested kerberos though, I have never used it, so I will just that @catern has tested it succesfully before submitting this pull request. I also checked the Chromium package and saw that it already includes the kerberos dependency, so it really ought to also be in the Google Chrome package. So if anyone with merge rights can merge this pull request, that would be appreciated.
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -42,12 +44,42 @@ let
+> [...]
+>  {
+>    options.nixpkgs = {
+> +
+> +    pkgs = mkOption {
+> +      default = null;
+> +      defaultText = "Situation-dependent; plain NixOS sets this to `null`.";
+> +      type = types.nullOr pkgsType;
+> +      example = literalExample ''import pkgs.path {}'';
+
+That's sounds like a nice example of an infinite loop, if someone write that within a module.
+Maybe use `<nixpkgs>` instead of `pkgs.path`.
