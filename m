@@ -1,49 +1,48 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "psychon" <psychon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.interfaces.<name?>.virtualType: Documentation does not match implementation
-Date: Thu, 25 Jan 2018 15:33:45 +0000
-Message-ID: <34258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awesome: Remove $LD_LIBRARY_PATH handling
+Date: Thu, 25 Jan 2018 15:54:35 +0000
+Message-ID: <34259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34258
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34259
+X-GitHub-Login: psychon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I have no idea why gobjectIntrospection even was in here. The only
+library in there, libgirepository-1.0.so, is not used by awesome. It is
+only used by lgi.so and that means it should be found via its RPATH.
 
-Documentation states that it accept null, but while it accepts null, it doesn't work.
-```
-networking.interfaces.<name?>.virtualType
-         The explicit type of interface to create. Accepts tun or
-         tap strings. Also accepts null to implicitly detect the
-         type of device.
+The Pango path is not needed in $LD_LIBRARY_PATH ever since
+gobjectIntrospection started patching .typelib files with absolute
+paths. Relevant commits are 36bef2b26731a9 from 2014
+("gobject-introspection: refer to shlibs with absolute paths in
+typelibs") and c420de6b05710 from 2016 ("gobject-introspection: Fix
+patching shared objects").
 
-         Type: null or one of "tun", "tap"
+The above patches did not work for cairo, because cairo's typelib is a
+bit "special". However, this was fixed by e44038bccab0cae some days ago
+("gobjectIntrospection: use absolute path for cairo GIR").
 
-         Default: null
-```
-Output:
-```
-myvirtual-netdev-start[1234]: You failed to specify a tunnel mode
-```
-### Steps to reproduce
-Specify virtualType to be `null` in a virtual by not specifying it:
-```
-        networking.interfaces.myvirtual = {
-         ip4 = [{address = "10.0.0.1"; prefixLength = 24;}];
-         virtual = true;
-         };
-````
+Thus, setting $GI_TYPELIB_PATH is enough so that all needed libraries
+are found.
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+Fixes: https://github.com/NixOS/nixpkgs/issues/14164
+Signed-off-by: Uli Schlachter <psychon@znc.in>
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34258
+GitHub: https://github.com/NixOS/nixpkgs/pull/34259
+base-commit: f83b6e1130e3193dd9480ca5d60b764870de9d3f
