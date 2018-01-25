@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/36] vim-plugins/vim-smalls: init
-Date: Thu, 25 Jan 2018 16:20:06 +0000
-Message-ID: <34260.patch.18dd939118c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/36] vim-plugins/vim-themis: init
+Date: Thu, 25 Jan 2018 16:20:07 +0000
+Message-ID: <34260.patch.7aa5e6bfafe9@nixpkgs.nixlore.dev>
 In-Reply-To: <34260@nixpkgs.nixlore.dev>
 References: <34260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/18dd939118c426db3782dc20067e8a646dc05b7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/7aa5e6bfafe9d6436a019c692e3638bc918e6ebe
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index bc52e67a89b0..af685f4e0d8e 100644
+index af685f4e0d8e..1fcc187d75e7 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -2001,6 +2001,17 @@ rec {
+@@ -2056,6 +2056,17 @@ rec {
  
    };
  
-+  vim-smalls = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-smalls-2015-05-02";
++  vim-themis = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-themis-2017-12-28";
 +    src = fetchgit {
-+      url = "https://github.com/t9md/vim-smalls";
-+      rev = "9619eae81626bd63f88165e0520c467698264e34";
-+      sha256 = "0s5z3zv220cg95yky2av6w0jmpc56ysyhsx0596ksvgz5jwhpbad";
++      url = "https://github.com/thinca/vim-themis";
++      rev = "691cd3912ba318dbd8d9fa0035fee629b424766d";
++      sha256 = "1mrdaah3iyg35v6cgvr3jav3386czialfcinwa3y9jy14basbqhd";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   vim-hardtime = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-hardtime-2017-03-31";
+   molokai = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "molokai-2015-11-11";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 5f227e2638dc..4e8f265fc999 100644
+index 4e8f265fc999..ed316d609f15 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -252,6 +252,7 @@
+@@ -251,6 +251,7 @@
+ "github:rhysd/vim-operator-surround"
  "github:chikatoike/concealedyank.vim"
  "github:osyo-manga/vim-textobj-multiblock"
++"github:thinca/vim-themis"
  "github:cespare/vim-toml"
-+"github:t9md/vim-smalls"
+ "github:t9md/vim-smalls"
  "github:ehamberg/vim-cute-python.git"
- "github:shougo/neoinclude.vim"
- "github:rhysd/committia.vim.git"
