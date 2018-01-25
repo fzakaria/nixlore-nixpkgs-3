@@ -1,38 +1,22 @@
-From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gthumb: 3.5.3 -> 3.6.0
-Date: Thu, 25 Jan 2018 13:55:58 +0000
-Message-ID: <34254.patch.3f88d9dd33d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: 3.5.3 -> 3.6.0
+Date: Thu, 25 Jan 2018 14:15:16 +0000
+Message-ID: <34254.c360478346@nixpkgs.nixlore.dev>
 In-Reply-To: <34254@nixpkgs.nixlore.dev>
 References: <34254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34254/commits/3f88d9dd33d08b17afa218cf3f87db2760daecab
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34254#issuecomment-360478346
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gthumb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Wanted to test this out, but both the old and the new version seem to not work for me, going to a folder with pictures in it shows it as empty. I am getting the following seemingly related errors when starting it:
 
-diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
-index d9e0f42e53e3..161e89151249 100644
---- a/pkgs/applications/graphics/gthumb/default.nix
-+++ b/pkgs/applications/graphics/gthumb/default.nix
-@@ -6,12 +6,12 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "gthumb";
--  version = "${major}.3";
--  major = "3.5";
-+  version = "${major}.0";
-+  major = "3.6";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${major}/${name}.tar.xz";
--    sha256 = "0hka1b3l8mf94zsk7jff87wsb8bz4pj5pixjrs0w2j8jbsa9sggk";
-+    sha256 = "1zc7myvnzgq7dawjg03rqvwfad7p938m20f25sfhv65jsfq8n928";
-   };
- 
-   nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+```
+(gthumb:8477): GLib-GIO-CRITICAL **: g_file_new_for_path: assertion 'path != NULL' failed
+(gthumb:8477): GLib-GIO-CRITICAL **: g_file_get_uri: assertion 'G_IS_FILE (file)' failed
+(gthumb:8477): GLib-GObject-CRITICAL **: g_object_unref: assertion 'G_IS_OBJECT (object)'
+ failed
+```
