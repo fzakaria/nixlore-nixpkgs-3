@@ -1,37 +1,60 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: Allow parsing platform configs with arch of `{riscv,wasm}{32,64}`
-Date: Thu, 25 Jan 2018 21:33:03 +0000
-Message-ID: <34269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: Allow parsing platform configs with arch of `{riscv,wasm}{32,64}`
+Date: Thu, 25 Jan 2018 21:33:04 +0000
+Message-ID: <34269.patch.d1478c91c342@nixpkgs.nixlore.dev>
+In-Reply-To: <34269@nixpkgs.nixlore.dev>
+References: <34269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34269/commits/d1478c91c34287a7c9a94c6027b88b81eb1117f5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also add `isRiscv` and `isWasm` predicates.
-
-###### Motivation for this change
-
-We want to compile to more platforms! This is the first step.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/inspect.nix | 7 +++++--
+ lib/systems/parse.nix   | 4 ++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-CC @ElvishJerricco @boomshroom
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34269
-base-commit: 15ce244d0cb123648e6a99086d10af122834fc41
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index a4fa9af4e0a8..3f0335a0adf5 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -5,8 +5,6 @@ with lib.lists;
+ 
+ rec {
+   patterns = rec {
+-    "32bit"      = { cpu = { bits = 32; }; };
+-    "64bit"      = { cpu = { bits = 64; }; };
+     i686         = { cpu = cpuTypes.i686; };
+     x86_64       = { cpu = cpuTypes.x86_64; };
+     PowerPC      = { cpu = cpuTypes.powerpc; };
+@@ -14,6 +12,11 @@ rec {
+     Arm          = { cpu = { family = "arm"; }; };
+     Aarch64      = { cpu = { family = "aarch64"; }; };
+     Mips         = { cpu = { family = "mips"; }; };
++    RiscV        = { cpu = { family = "riscv"; }; };
++    Wasm         = { cpu = { family = "wasm"; }; };
++
++    "32bit"      = { cpu = { bits = 32; }; };
++    "64bit"      = { cpu = { bits = 64; }; };
+     BigEndian    = { cpu = { significantByte = significantBytes.bigEndian; }; };
+     LittleEndian = { cpu = { significantByte = significantBytes.littleEndian; }; };
+ 
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index d14ca04bfb9e..f59549ec2f33 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -44,6 +44,10 @@ rec {
+     x86_64   = { bits = 64; significantByte = littleEndian; family = "x86"; };
+     mips64el = { bits = 32; significantByte = littleEndian; family = "mips"; };
+     powerpc  = { bits = 32; significantByte = bigEndian;    family = "power"; };
++    riscv32  = { bits = 32; significantByte = littleEndian; family = "riscv"; };
++    riscv64  = { bits = 64; significantByte = littleEndian; family = "riscv"; };
++    wasm32   = { bits = 32; significantByte = littleEndian; family = "wasm"; };
++    wasm64   = { bits = 64; significantByte = littleEndian; family = "wasm"; };
+   };
+ 
+   isVendor = isType "vendor";
