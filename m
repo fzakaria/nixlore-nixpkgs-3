@@ -1,61 +1,62 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/36] vim-plugins/cute-python: init
-Date: Thu, 25 Jan 2018 16:19:48 +0000
-Message-ID: <34260.patch.40f8ccbb3cd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/36] vim-plugins/vim-json: init
+Date: Thu, 25 Jan 2018 16:19:49 +0000
+Message-ID: <34260.patch.b39683a4df71@nixpkgs.nixlore.dev>
 In-Reply-To: <34260@nixpkgs.nixlore.dev>
 References: <34260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/40f8ccbb3cd0442a4e9a3c80c604358b7b4a0fb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/b39683a4df71a8cbeb319bad52b0774f624990e4
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/default.nix      | 12 ++++++++++++
+ pkgs/misc/vim-plugins/default.nix      | 17 ++++++++++++++---
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index c34b99a18e9a..6c80ed7e3cd0 100644
+index 6c80ed7e3cd0..bb005ffa1e24 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -108,6 +108,7 @@ rec {
-   wombat256           = wombat256-vim; # backwards compat, added 2015-7-8
-   yankring            = YankRing;
-   concealedyank = concealedyank-vim;
-+  cute-python = vim-cute-python-git;
-   vim-grepper = vim-grepper-git;
-   peskcolor = peskcolor-vim-git;
-   mayansmoke = mayansmoke-git;
-@@ -835,6 +836,17 @@ rec {
+@@ -880,12 +880,23 @@ rec {
  
    };
  
-+  vim-cute-python-git = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-cute-python-git-2016-04-04";
++  vim-json = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-json-2018-01-10";
 +    src = fetchgit {
-+      url = "https://github.com/ehamberg/vim-cute-python.git";
-+      rev = "d7a6163f794500447242df2bedbe20bd751b92da";
-+      sha256 = "1jrfd6z84cdzn3yxdfp0xfxygscq7s8kbzxk37hf9cf5pl9ln0qf";
++      url = "https://github.com/elzr/vim-json";
++      rev = "3727f089410e23ae113be6222e8a08dd2613ecf2";
++      sha256 = "1c19pqrys45pzflj5jyrm4q6hcvs977lv6qsfvbnk7nm4skxrqp1";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   acp = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "acp-2013-02-05";
+   vim-localvimrc = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+-    name = "vim-localvimrc-2017-07-06";
++    name = "vim-localvimrc-2018-01-04";
      src = fetchgit {
+       url = "https://github.com/embear/vim-localvimrc";
+-      rev = "48c01c214ea0312e8045aaa1a28b30850e98a194";
+-      sha256 = "158ajdg3n8j0cxk2ry8rmnpfvnzmznhl573v8ddw6xni58b7bg4d";
++      rev = "b915ce29c619fb367ed41d4c95d57eaaaed31b39";
++      sha256 = "13bc3davmw2pms663yniiha8bayzy1m08xjhyrnlqqb2dz77m5gy";
+     };
+     dependencies = [];
+ 
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 4c31e9961e9f..08731537d24a 100644
+index 08731537d24a..f33cb8f8951a 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -242,6 +242,7 @@
+@@ -239,6 +239,7 @@
+ "vundle"
+ "xterm-color-table"
+ "zeavim"
++"github:elzr/vim-json"
  "github:rhysd/vim-operator-surround"
  "github:chikatoike/concealedyank.vim"
  "github:cespare/vim-toml"
-+"github:ehamberg/vim-cute-python.git"
- "github:mhinz/vim-grepper.git"
- "github:andsild/peskcolor.vim.git"
- "github:vim-scripts/mayansmoke.git"
