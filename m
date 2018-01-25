@@ -1,22 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: Fixes runtime errors
-Date: Thu, 25 Jan 2018 17:36:43 +0000
-Message-ID: <34252.rc163914464@nixpkgs.nixlore.dev>
-In-Reply-To: <34252.patch.9abc4a550f10@nixpkgs.nixlore.dev>
-References: <34252@nixpkgs.nixlore.dev> <34252.patch.9abc4a550f10@nixpkgs.nixlore.dev>
+Subject: boost missing dependency on which
+Date: Thu, 25 Jan 2018 18:00:17 +0000
+Message-ID: <34263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34252#discussion_r163914464
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34263
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-> @@ -96,6 +96,7 @@ pythonPackages.buildPythonApplication {
->        --with-systraydir=$out/xdg/autostart
->        --with-mimedir=$out/etc/cups
->        --enable-policykit
-> +      ${stdenv.lib.optionals withQt5 "--enable-qt5 --disable-qt4"}
+## Issue description
 
-Should we not always pass `--disable-qt4` because we don't support Qt4.
+While building boost I see this error:
+```
+./bootstrap.sh: line 27: which: command not found
+```
+
+### Steps to reproduce
+
+```
+$ nix-build -A boost164
+...
+./bootstrap.sh: line 27: which: command not found
+```
+
+```
+$ shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.71, NixOS, 17.09.git.cae4047 (Hummingbird)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-14.12.335.676e8d7"`
+ - channels(ivan): `"nixos-14.12.801.221101a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34263
