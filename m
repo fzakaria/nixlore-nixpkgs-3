@@ -1,53 +1,53 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/36] vim-plugins/vim-textobj-user: init
-Date: Thu, 25 Jan 2018 16:20:10 +0000
-Message-ID: <34260.patch.d8311b87c2fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/36] vim-plugins/auto_pairs: remove redundant/dead reference
+Date: Thu, 25 Jan 2018 16:20:11 +0000
+Message-ID: <34260.patch.81d444102c8c@nixpkgs.nixlore.dev>
 In-Reply-To: <34260@nixpkgs.nixlore.dev>
 References: <34260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/d8311b87c2fd52aff413234dfe735bc57a5b2417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/81d444102c8c4f724ca47c520ac38a7a0a5a3788
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/default.nix      | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+ pkgs/misc/vim-plugins/default.nix      | 11 -----------
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 -
+ 2 files changed, 12 deletions(-)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index aa49742e70ac..042c45488161 100644
+index 042c45488161..3899e4ca6f6e 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -1308,6 +1308,17 @@ rec {
+@@ -142,17 +142,6 @@ rec {
  
-   };
+   # --- generated packages bellow this line ---
  
-+  vim-textobj-user = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-textobj-user-2017-09-28";
-+    src = fetchgit {
-+      url = "https://github.com/kana/vim-textobj-user";
-+      rev = "e231b65797b5765b3ee862d71077e9bd56f3ca3e";
-+      sha256 = "0zsgr2cn8s42d7jllnxw2cvqkl27lc921d1mkph7ny7jgnghaay9";
-+    };
-+    dependencies = [];
-+
-+  };
-+
-   latex-box = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "latex-box-2015-06-01";
+-  Auto_Pairs = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+-    name = "Auto_Pairs-2017-07-03";
+-    src = fetchgit {
+-      url = "git://github.com/jiangmiao/auto-pairs";
+-      rev = "f0019fc6423e7ce7bbd01d196a7e027077687fda";
+-      sha256 = "1kzrdq3adwxwm3fw65g05ww9405lwqi368win5kayamyj9i0z7r6";
+-    };
+-    dependencies = [];
+-
+-  };
+-
+   CSApprox = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "CSApprox-2013-07-26";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 15e55a0a4bb7..492218d33494 100644
+index 492218d33494..bcdcd255727c 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -249,6 +249,7 @@
- "github:kana/vim-operator-user"
- "github:kana/vim-niceblock"
- "github:kana/vim-operator-replace"
-+"github:kana/vim-textobj-user"
- "github:rhysd/vim-operator-surround"
- "github:chikatoike/concealedyank.vim"
- "github:osyo-manga/vim-textobj-multiblock"
+@@ -175,7 +175,6 @@
+ "github:zig-lang/zig.vim"
+ "goyo"
+ "gruvbox"
+-"jiangmiao-auto-pairs"
+ "matchit.zip"
+ "neco-look"
+ "pathogen"
