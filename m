@@ -1,17 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FrancescElies" <FrancescElies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: question: Nix expression to obtain configured IPv4 DHCP address
-Date: Thu, 25 Jan 2018 21:29:29 +0000
-Message-ID: <34266.c360606556@nixpkgs.nixlore.dev>
-In-Reply-To: <34266@nixpkgs.nixlore.dev>
-References: <34266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [aspell] adds turkish dictionary
+Date: Thu, 25 Jan 2018 21:30:23 +0000
+Message-ID: <34268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34266#issuecomment-360606556
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34268
+X-GitHub-Login: FrancescElies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS configuration is first evaluated and then a system is generated based on it. The address of a DHCP interface is not defined at this point and can change at any later time, how would Nix now that before the system is even running?
+###### Motivation for this change
+Adds turkish dictionary to aspell
 
-Depending of what you are trying to do, yes, calling `ip addr` might work. You mean it's not "functional" in the sense of being a side effect/not deterministic? You will be simply declaring a shell command that will be executed at "runtime", much like the `main` of a Haskell program: the Nix configuration is still deterministic.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34268
+base-commit: 7a2662569d898f71e9c34e96cc4ddfdc49289f7d
