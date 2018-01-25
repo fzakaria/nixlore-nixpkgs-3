@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG_DATA_DIRS reinitalized to an incomplete value by zshenv
-Date: Tue, 23 Jan 2018 21:13:15 +0000
-Message-ID: <33219.c359932274@nixpkgs.nixlore.dev>
-In-Reply-To: <33219@nixpkgs.nixlore.dev>
-References: <33219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: add new dep on at_spi2_atk
+Date: Thu, 25 Jan 2018 22:49:04 +0000
+Message-ID: <33062.c360626823@nixpkgs.nixlore.dev>
+In-Reply-To: <33062@nixpkgs.nixlore.dev>
+References: <33062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33219#issuecomment-359932274
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33062#issuecomment-360626823
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm curious if not the bash setup actually has the same problem. Could somebody who use zsh as login shell try the `EDITOR=vim bash -c 'echo $EDITOR'` command in a console login (i.e., not in an X session)?
+Please backport this to stable, otherwise today's update to 64 will break Google Crhome there entirely.
+
+cc @bendlas @vcunat
