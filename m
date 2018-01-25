@@ -1,63 +1,23 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "Llammissar" <Llammissar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hplip: Fixes runtime errors
-Date: Thu, 25 Jan 2018 13:31:07 +0000
-Message-ID: <34252.patch.9abc4a550f10@nixpkgs.nixlore.dev>
-In-Reply-To: <34252@nixpkgs.nixlore.dev>
-References: <34252@nixpkgs.nixlore.dev>
+Subject: Re: Installing nix fails with perl local::lib
+Date: Thu, 25 Jan 2018 13:42:06 +0000
+Message-ID: <34251.c360469566@nixpkgs.nixlore.dev>
+In-Reply-To: <34251@nixpkgs.nixlore.dev>
+References: <34251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34252/commits/9abc4a550f105db6fdf1ddfc6928eba3f5f2171c
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34251#issuecomment-360469566
+X-GitHub-Login: Llammissar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following errors are fixed:
-- pyqt4 not found
-- hpasio for sane not found
----
- pkgs/misc/drivers/hplip/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Actually, this isn't just installing.  I just had the same problem with nix-build:
+```
+[0s] jwe29@jwe29-desktop ~/nix $ nix-build tools.nix
+/nix/store/hlx4viisc6a6b003r9ik0viaa62hdl1y-perl-5.24.3/bin/perl: symbol lookup error: /opt/cas/lib/perl5/x86_64-linux-thread-multi/auto/Cwd/Cwd.so: undefined symbol: Perl_Istack_sp_ptr
+```
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index 9897345b88a6..f8f8d16d142d 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -78,12 +78,12 @@ pythonPackages.buildPythonApplication {
-   prePatch = ''
-     # HPLIP hardcodes absolute paths everywhere. Nuke from orbit.
-     find . -type f -exec sed -i \
--      -e s,/etc/hp,$out/etc/hp, \
--      -e s,/etc/sane.d,$out/etc/sane.d, \
--      -e s,/usr/include/libusb-1.0,${libusb1.dev}/include/libusb-1.0, \
--      -e s,/usr/share/hal/fdi/preprobe/10osvendor,$out/share/hal/fdi/preprobe/10osvendor, \
--      -e s,/usr/lib/systemd/system,$out/lib/systemd/system, \
--      -e s,/var/lib/hp,$out/var/lib/hp, \
-+      -e s,/etc/hp,$out/etc/hp,g \
-+      -e s,/etc/sane.d,$out/etc/sane.d,g \
-+      -e s,/usr/include/libusb-1.0,${libusb1.dev}/include/libusb-1.0,g \
-+      -e s,/usr/share/hal/fdi/preprobe/10osvendor,$out/share/hal/fdi/preprobe/10osvendor,g \
-+      -e s,/usr/lib/systemd/system,$out/lib/systemd/system,g \
-+      -e s,/var/lib/hp,$out/var/lib/hp,g \
-       {} +
-   '';
- 
-@@ -96,6 +96,8 @@ pythonPackages.buildPythonApplication {
-       --with-systraydir=$out/xdg/autostart
-       --with-mimedir=$out/etc/cups
-       --enable-policykit
-+      --disable-qt4
-+      ${stdenv.lib.optionals withQt5 "--enable-qt5"}
-     "
- 
-     export makeFlags="
-@@ -140,9 +142,6 @@ pythonPackages.buildPythonApplication {
-     mkdir -p $out/var/lib/hp
-     cp ${hplipState} $out/var/lib/hp/hplip.state
- 
--    mkdir -p $out/etc/sane.d/dll.d
--    mv $out/etc/sane.d/dll.conf $out/etc/sane.d/dll.d/hpaio.conf
--
-     rm $out/etc/udev/rules.d/56-hpmud.rules
-   '';
- 
+I should have verified more thoroughly; sorry.
+
+EDIT: Should probably update the title, but I'm not sure what to call it now.
