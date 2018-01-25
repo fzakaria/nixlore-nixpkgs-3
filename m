@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] npth: 1.3 -> 1.5, enable tests, update license
-Date: Thu, 25 Jan 2018 04:10:53 +0000
-Message-ID: <34175.r91408641@nixpkgs.nixlore.dev>
-In-Reply-To: <34175@nixpkgs.nixlore.dev>
-References: <34175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unpackPhase: Handle sources starting with a hyphen
+Date: Thu, 25 Jan 2018 06:00:46 +0000
+Message-ID: <34247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34175#pullrequestreview-91408641
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34247
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-make[1]: Leaving directory '/tmp/nix-build-npth-1.5.drv-0/npth-1.5'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5
-shrinking /nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5/lib/libnpth.so.0.1.1
-strip is /nix/store/vi79f177brsaqgiarjldil74cbryy3hn-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5/lib  /nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5/bin 
-patching script interpreter paths in /nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5
-/nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5/bin/npth-config: interpreter directive changed from "/bin/sh" to "/nix/store/0m6fzbb4gp3dswjk26vz8p3gi7ag7g38-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-npth-1.5.drv-0 in /nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5...
-/nix/store/k1h6ha4dkymvyckxvkd3i9jdxxnmdvi9-npth-1.5
-```
+Builds fail if your src has a name starting with a hyphen.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34247
+base-commit: bf87e56cda1dc0a032fa75cf235cff3e36f64e09
