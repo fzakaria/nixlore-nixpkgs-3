@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: init at 2.5.3a
-Date: Thu, 25 Jan 2018 02:50:38 +0000
-Message-ID: <34156.r91399836@nixpkgs.nixlore.dev>
-In-Reply-To: <34156@nixpkgs.nixlore.dev>
-References: <34156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kallisto: init at 0.43.1
+Date: Thu, 25 Jan 2018 03:05:25 +0000
+Message-ID: <34199.r91401696@nixpkgs.nixlore.dev>
+In-Reply-To: <34199@nixpkgs.nixlore.dev>
+References: <34199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34156#pullrequestreview-91399836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34199#pullrequestreview-91401696
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-Package ‘star-2.5.3a’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/science/biology/star/default.nix:28 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+-- Install configuration: "Release"
+-- Installing: /nix/store/cfxs65gnys4a72h1wnvid3hqww27762n-kallisto-0.43.1/bin/kallisto
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cfxs65gnys4a72h1wnvid3hqww27762n-kallisto-0.43.1
+shrinking /nix/store/cfxs65gnys4a72h1wnvid3hqww27762n-kallisto-0.43.1/bin/kallisto
+strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cfxs65gnys4a72h1wnvid3hqww27762n-kallisto-0.43.1/bin 
+patching script interpreter paths in /nix/store/cfxs65gnys4a72h1wnvid3hqww27762n-kallisto-0.43.1
+checking for references to /tmp/nix-build-kallisto-0.43.1.drv-0 in /nix/store/cfxs65gnys4a72h1wnvid3hqww27762n-kallisto-0.43.1...
+/nix/store/cfxs65gnys4a72h1wnvid3hqww27762n-kallisto-0.43.1
 ```
