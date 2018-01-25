@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] vim-plugins/vim-textobj-multiblock: init
-Date: Thu, 25 Jan 2018 16:19:52 +0000
-Message-ID: <34260.patch.d718644baf32@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] vim-plugins/vim-niceblock: init
+Date: Thu, 25 Jan 2018 16:19:53 +0000
+Message-ID: <34260.patch.e77a83b8087e@nixpkgs.nixlore.dev>
 In-Reply-To: <34260@nixpkgs.nixlore.dev>
 References: <34260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/d718644baf32e1aa26ab3736303204b5ba3ff55a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/e77a83b8087e9bd8b3ce8bfb91eb45f4bbc7c71f
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index e895a3f47d36..9b40d02aacae 100644
+index 9b40d02aacae..16db44f8ebc4 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -1559,6 +1559,17 @@ rec {
+@@ -1266,6 +1266,17 @@ rec {
  
    };
  
-+  vim-textobj-multiblock = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-textobj-multiblock-2014-06-02";
++  vim-niceblock = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-niceblock-2015-08-22";
 +    src = fetchgit {
-+      url = "https://github.com/osyo-manga/vim-textobj-multiblock";
-+      rev = "670a5ba57d73fcd793f480e262617c6eb0103355";
-+      sha256 = "1s71hdr73cl8yg9mrdflvzrdccpiv7qrlainai7gqw30r1hfhfzf";
++      url = "https://github.com/kana/vim-niceblock";
++      rev = "03c59f648fcadd415fc91d7b100cf48bd0a55fac";
++      sha256 = "05p3xr61v3infi07r9ahr30190kamgdjxkjjlawbqnrn8pv9fws4";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   vim-watchdogs = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-watchdogs-2017-12-03";
+   latex-box = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "latex-box-2015-06-01";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 39b23919c636..084868d8229c 100644
+index 084868d8229c..22cf5b2e31db 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -242,6 +242,7 @@
+@@ -240,6 +240,7 @@
+ "xterm-color-table"
+ "zeavim"
  "github:elzr/vim-json"
++"github:kana/vim-niceblock"
  "github:rhysd/vim-operator-surround"
  "github:chikatoike/concealedyank.vim"
-+"github:osyo-manga/vim-textobj-multiblock"
- "github:cespare/vim-toml"
- "github:ehamberg/vim-cute-python.git"
- "github:mhinz/vim-grepper.git"
+ "github:osyo-manga/vim-textobj-multiblock"
