@@ -1,10 +1,12 @@
-From: "psychon" <psychon@users.noreply.github.com>
+From: "Uli Schlachter" <psychon@znc.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awesome: Remove $LD_LIBRARY_PATH handling
-Date: Thu, 25 Jan 2018 15:54:35 +0000
-Message-ID: <34259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awesome: Remove $LD_LIBRARY_PATH handling
+Date: Thu, 25 Jan 2018 15:54:36 +0000
+Message-ID: <34259.patch.ba12a867f7d5@nixpkgs.nixlore.dev>
+In-Reply-To: <34259@nixpkgs.nixlore.dev>
+References: <34259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34259/commits/ba12a867f7d57e60466a9715be402fb56e861749
 X-GitHub-Login: psychon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,19 +32,27 @@ are found.
 
 Fixes: https://github.com/NixOS/nixpkgs/issues/14164
 Signed-off-by: Uli Schlachter <psychon@znc.in>
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34259
-base-commit: f83b6e1130e3193dd9480ca5d60b764870de9d3f
+ pkgs/applications/window-managers/awesome/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index ca596cdfddc1..2808c8552eff 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -41,7 +41,6 @@ with luaPackages; stdenv.mkDerivation rec {
+   #cmakeFlags = "-DGENERATE_MANPAGES=ON";
+   cmakeFlags = "-DOVERRIDE_VERSION=${version}";
+ 
+-  LD_LIBRARY_PATH = "${stdenv.lib.makeLibraryPath [ cairo pango gobjectIntrospection ]}";
+   GI_TYPELIB_PATH = "${pango.out}/lib/girepository-1.0";
+   LUA_CPATH = "${lgi}/lib/lua/${lua.luaversion}/?.so";
+   LUA_PATH  = "${lgi}/share/lua/${lua.luaversion}/?.lua;${lgi}/share/lua/${lua.luaversion}/lgi/?.lua";
+@@ -52,7 +51,6 @@ with luaPackages; stdenv.mkDerivation rec {
+       --add-flags '--search ${lgi}/lib/lua/${lua.luaversion}' \
+       --add-flags '--search ${lgi}/share/lua/${lua.luaversion}' \
+       --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+-      --prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH" \
+       --prefix PATH : "${stdenv.lib.makeBinPath [ compton unclutter procps iproute coreutils curl alsaUtils findutils xterm ]}"
+ 
+     wrapProgram $out/bin/awesome-client \
