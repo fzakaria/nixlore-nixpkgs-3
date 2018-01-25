@@ -1,12 +1,12 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/36] vim-plugins/vim-niceblock: init
-Date: Thu, 25 Jan 2018 16:19:53 +0000
-Message-ID: <34260.patch.e77a83b8087e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/36] vim-plugins/vim-operator-replace: init
+Date: Thu, 25 Jan 2018 16:19:54 +0000
+Message-ID: <34260.patch.5fa0183d0094@nixpkgs.nixlore.dev>
 In-Reply-To: <34260@nixpkgs.nixlore.dev>
 References: <34260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/e77a83b8087e9bd8b3ce8bfb91eb45f4bbc7c71f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/5fa0183d00945a25bd78431efb2c5e26ffe885a4
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 9b40d02aacae..16db44f8ebc4 100644
+index 16db44f8ebc4..b35a6633b40c 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -1266,6 +1266,17 @@ rec {
+@@ -1277,6 +1277,17 @@ rec {
  
    };
  
-+  vim-niceblock = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-niceblock-2015-08-22";
++  vim-operator-replace = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-operator-replace-2015-02-25";
 +    src = fetchgit {
-+      url = "https://github.com/kana/vim-niceblock";
-+      rev = "03c59f648fcadd415fc91d7b100cf48bd0a55fac";
-+      sha256 = "05p3xr61v3infi07r9ahr30190kamgdjxkjjlawbqnrn8pv9fws4";
++      url = "https://github.com/kana/vim-operator-replace";
++      rev = "1345a556a321a092716e149d4765a5e17c0e9f0f";
++      sha256 = "07cibp61zwbzpjfxqdc77fzrgnz8jhimmdhhyjr0lvgrjgvsnv6q";
 +    };
 +    dependencies = [];
 +
@@ -40,14 +40,14 @@ index 9b40d02aacae..16db44f8ebc4 100644
      name = "latex-box-2015-06-01";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 084868d8229c..22cf5b2e31db 100644
+index 22cf5b2e31db..b26047dc4f75 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -240,6 +240,7 @@
- "xterm-color-table"
+@@ -241,6 +241,7 @@
  "zeavim"
  "github:elzr/vim-json"
-+"github:kana/vim-niceblock"
+ "github:kana/vim-niceblock"
++"github:kana/vim-operator-replace"
  "github:rhysd/vim-operator-surround"
  "github:chikatoike/concealedyank.vim"
  "github:osyo-manga/vim-textobj-multiblock"
