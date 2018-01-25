@@ -1,21 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [discussion] patchShebangs and cross: what tools to use?
-Date: Thu, 25 Jan 2018 23:30:07 +0000
-Message-ID: <33956.c360635634@nixpkgs.nixlore.dev>
-In-Reply-To: <33956@nixpkgs.nixlore.dev>
-References: <33956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Add nixpkgs.pkgs option
+Date: Thu, 25 Jan 2018 23:33:57 +0000
+Message-ID: <33700.c360636442@nixpkgs.nixlore.dev>
+In-Reply-To: <33700@nixpkgs.nixlore.dev>
+References: <33700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33956#issuecomment-360635634
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33700#issuecomment-360636442
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill 
+@roberth 
+> @nbp do we have a way to check if nixpkgs.config, nixpkgs.system or nixpkgs.overlays have been set by the user?
 
-> Or is it to produce outputs meant for hostPlatform?
+Yes you can do:
+```
+{ config, options, ...}:
 
-It is that and that alone.
+let
+  isSpecialized = options.nixpkgs.overlays.isDefined && options.nixpkgs.config.isDefined && options.nixpkgs.system.isDefined;
+  isOverwritten = options.nixpkgs.pkgs.isDefined;
+in
+  …
+```
 
-A long term goal is to kind of allow different outputs to effectively live in different bootstrapping stages. One part of this is giving them different `allowedRequisites`, as we really should indeed enforce that `buildPakages` stuff doesn't make it to `out`, `bin`, `lib`, etc. Another part is making `dev` have a `depsTargetTargetPropagated` dependency on the runtime ones so that if `dev` itself is a `nativeBuildInput`, the offesets cancel out and `out` is a transitive `buildInput` (`pkgsHostTarget` array member in practice).
+While I understand what you are looking for, remember that this is a valid use-case to use `nixpkgs.pkgs` to ignore other options.  I guess what you might look for is if there is a priority inversion, where a forced overlays / config / system is not taken into account.  In such case we do not yet report the priority, but you might be able to extract it from the `opt.definitions`.
