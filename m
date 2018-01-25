@@ -1,36 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nixpkgs master breaks nixops
-Date: Thu, 25 Jan 2018 13:46:29 +0000
-Message-ID: <34253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpackPhase: Handle sources starting with a hyphen
+Date: Thu, 25 Jan 2018 13:48:04 +0000
+Message-ID: <34247.merged.1516888084@nixpkgs.nixlore.dev>
+In-Reply-To: <34247@nixpkgs.nixlore.dev>
+References: <34247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34253
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34247
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-With nixops being:
-/run/current-system/sw/bin/nixops: symbolic link to /nix/store/nm6iyrkjxyrz2br1cv8fiap9rwpj3cqy-nixops-1.5.1/bin/nixops
-
-using the master branch of nixpkgs, the following failure output appears with deployment target `libvirtd`.
-
-```
-keepalive.> mounting Nix store...
-keepalive.> mounting host's temporary directory...
-keepalive.> starting stage 2 (/nix/store/9ksdkg15y6k620xzlch8w5vkjvvlj09m-vm-run-stage2)
-keepalive.> Information: You may need to update /etc/fstab.
-keepalive.>
-Information: You may need to update /etc/fstab.
-keepalive.>
-mknod: /dev/vda1: File exists
-keepalive.> [    1.087000] reboot: Power down
-keepalive.> builder for ‘/nix/store/jssfngvvww49icqv9j8kvl4zwbwdxgc4-libvirtd-image.drv’ failed with exit code 1
-keepalive.> cannot build derivation ‘/nix/store/qg65rxvyy6cn6hzssikdlq0lgwg5rd2w-libvirtd-ssh-image.drv’: 1 dependencies couldn't be built
-keepalive.> error: build of ‘/nix/store/qg65rxvyy6cn6hzssikdlq0lgwg5rd2w-libvirtd-ssh-image.drv’ failed
-```
-When using a release branch (17.09) this problem does not exist.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34253
+Merged into staging as f83b6e1130e3193dd9480ca5d60b764870de9d3f.
