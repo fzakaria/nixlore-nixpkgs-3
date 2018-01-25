@@ -1,33 +1,31 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unpackPhase: Handle sources starting with a hyphen
-Date: Thu, 25 Jan 2018 06:00:46 +0000
-Message-ID: <34247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unpackPhase: Handle sources starting with a hyphen
+Date: Thu, 25 Jan 2018 06:00:47 +0000
+Message-ID: <34247.patch.f83b6e1130e3@nixpkgs.nixlore.dev>
+In-Reply-To: <34247@nixpkgs.nixlore.dev>
+References: <34247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34247/commits/f83b6e1130e3193dd9480ca5d60b764870de9d3f
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Builds fail if your src has a name starting with a hyphen.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34247
-base-commit: bf87e56cda1dc0a032fa75cf235cff3e36f64e09
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index dbbe45e45f3f..e4a77af199b9 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -769,7 +769,7 @@ _defaultUnpack() {
+         # We can't preserve hardlinks because they may have been
+         # introduced by store optimization, which might break things
+         # in the build.
+-        cp -pr --reflink=auto "$fn" "$(stripHash "$fn")"
++        cp -pr --reflink=auto -- "$fn" "$(stripHash "$fn")"
+ 
+     else
+ 
