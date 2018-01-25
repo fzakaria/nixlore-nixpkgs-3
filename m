@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error while building Sage
-Date: Wed, 24 Jan 2018 22:51:44 +0000
-Message-ID: <31714.c360301151@nixpkgs.nixlore.dev>
-In-Reply-To: <31714@nixpkgs.nixlore.dev>
-References: <31714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove "argsOverride" from linux kernel
+Date: Thu, 25 Jan 2018 06:29:21 +0000
+Message-ID: <32014.c360373976@nixpkgs.nixlore.dev>
+In-Reply-To: <32014@nixpkgs.nixlore.dev>
+References: <32014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31714#issuecomment-360301151
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32014#issuecomment-360373976
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently sage adds some boilerplate, including a shebang, to the `spkg-install` files at build-time. That should be patched now.
-
-Third time's the charm.
+rebase ?
