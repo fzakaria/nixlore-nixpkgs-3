@@ -1,19 +1,32 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `boot.initrd.network.ssh.hostRSAKey` breaks activation if removed
-Date: Thu, 25 Jan 2018 22:56:37 +0000
-Message-ID: <34262.c360628475@nixpkgs.nixlore.dev>
-In-Reply-To: <34262@nixpkgs.nixlore.dev>
-References: <34262@nixpkgs.nixlore.dev>
+Subject: Nix fails to cross-compile for armv7 due to it using cross-compiled perl during the build
+Date: Thu, 25 Jan 2018 23:12:43 +0000
+Message-ID: <34273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34262#issuecomment-360628475
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34273
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a lot of digging, it seems the problem is here: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L84
+## Issue description
+Error is
 
-Specifically, write_entry gets called in a loop, for every generation. This fails when the host key has already been removed from the system. It's theoretically fixable by not updating the initrd unnecessarily, but it might be easier to document it and wait for secrets-in-nix-store to exist.
+    /nix/store/ldwy8j2gbd01v6b7xw5663dirpzkmzyj-builder.sh: line 25:
+      /nix/store/05v0bipbd5j9633fwak5x9n88cb5n11d-perl-5.24.3-arm-unknown-linux-gnueabihf/bin/perl:
+      cannot execute binary file: Exec format error
 
-There's another bug which would block that fix. Assuming this initrd secret is the only difference between the configurations, their respective initrds will have the same hash -- and so the same filename in /boot. That wouldn't cause trouble for initrd ssh, but should be fixed anyway.
+Cross-compiling from x86
+
+### Steps to reproduce
+
+With latest master(4fec62d01d9):
+
+    nix-build '<nixpkgs>' -A nix \
+      --arg crossSystem '(import <nixpkgs/lib>).systems.examples.armv7l-hf-multiplatform'
+
+@Ericson2314 @bgamari
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34273
