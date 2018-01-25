@@ -1,15 +1,33 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ipvsadm missing
-Date: Thu, 25 Jan 2018 13:53:25 +0000
-Message-ID: <34226.c360472451@nixpkgs.nixlore.dev>
-In-Reply-To: <34226@nixpkgs.nixlore.dev>
-References: <34226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gthumb: 3.5.3 -> 3.6.0
+Date: Thu, 25 Jan 2018 13:55:57 +0000
+Message-ID: <34254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34226#issuecomment-360472451
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34254
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill This works great and should be merged. It told me something unexpected, but that's good.
+###### Motivation for this change
+
+Update gthumb to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34254
+base-commit: e401af5f980f38d72e130a75ee55c3d01a627996
