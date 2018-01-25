@@ -1,36 +1,44 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/36] vim-plugins/denite-git: init
-Date: Thu, 25 Jan 2018 16:19:46 +0000
-Message-ID: <34260.patch.edeeae7b5c06@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/36] vim-plugins/concealedyank: init
+Date: Thu, 25 Jan 2018 16:19:47 +0000
+Message-ID: <34260.patch.e55ffc0c3e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <34260@nixpkgs.nixlore.dev>
 References: <34260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/edeeae7b5c066449954f6e94425b949899536d95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34260/commits/e55ffc0c3e4e373bf73d9c72d613b2cd12849f3d
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/default.nix      | 11 +++++++++++
+ pkgs/misc/vim-plugins/default.nix      | 12 ++++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 1f68b4a10908..9f87d83aaa8a 100644
+index 9f87d83aaa8a..c34b99a18e9a 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -680,6 +680,17 @@ rec {
+@@ -107,6 +107,7 @@ rec {
+   webapi-vim          = WebAPI;
+   wombat256           = wombat256-vim; # backwards compat, added 2015-7-8
+   yankring            = YankRing;
++  concealedyank = concealedyank-vim;
+   vim-grepper = vim-grepper-git;
+   peskcolor = peskcolor-vim-git;
+   mayansmoke = mayansmoke-git;
+@@ -691,6 +692,17 @@ rec {
  
    };
  
-+  denite-git = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "denite-git-2017-11-02";
++  concealedyank-vim = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "concealedyank-vim-2013-03-24";
 +    src = fetchgit {
-+      url = "https://github.com/chemzqm/denite-git";
-+      rev = "d40026c9b2c0e53ecdd3883d26260f19c74c7dfe";
-+      sha256 = "0c9602pj67hqfkyvanz5gw1s6vlf8q7s9r55g4dws5aakvjbqc0g";
++      url = "https://github.com/chikatoike/concealedyank.vim";
++      rev = "e7e65a395e0e6a266f3a808bc07441aa7d03ebbd";
++      sha256 = "0z7i8dmwfjh6mcrmgrxv3j86ic867617fas9mv4gqsrhhvrrkzsb";
 +    };
 +    dependencies = [];
 +
@@ -40,13 +48,14 @@ index 1f68b4a10908..9f87d83aaa8a 100644
      name = "vim-sort-motion-2017-10-03";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 3e756cc90f93..d48267921dd8 100644
+index d48267921dd8..4c31e9961e9f 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -244,5 +244,6 @@
+@@ -240,6 +240,7 @@
+ "xterm-color-table"
+ "zeavim"
+ "github:rhysd/vim-operator-surround"
++"github:chikatoike/concealedyank.vim"
+ "github:cespare/vim-toml"
  "github:mhinz/vim-grepper.git"
  "github:andsild/peskcolor.vim.git"
- "github:vim-scripts/mayansmoke.git"
-+"github:chemzqm/denite-git"
- "github:chemzqm/denite-extra"
- "github:bazelbuild/vim-bazel"
