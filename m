@@ -1,23 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability Roundup 34 (master)
-Date: Fri, 26 Jan 2018 15:34:51 +0000
-Message-ID: <34297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: 7.2.0 -> 7.3.0
+Date: Fri, 26 Jan 2018 15:35:04 +0000
+Message-ID: <34294.merged.1516980904@nixpkgs.nixlore.dev>
+In-Reply-To: <34294@nixpkgs.nixlore.dev>
+References: <34294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34297
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34294
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scanned nixos/release-combined.nix @ a4f433c. Filtered out previously reported CVEs. May contain false positives.
-
-### coreutils-8.29 ([search](https://search.nix.gsc.io/?q=coreutils&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=coreutils+in%3Apath&type=Code))
- - [x] [CVE-2017-18018](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-18018)
-
-Cc: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7, @grahamc
-
-Contact @ckauhaus for any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34297
+Merged into master as e3df936356b76488b398f2ef667527aadba658c5.
