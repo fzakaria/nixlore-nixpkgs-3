@@ -1,28 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.colorlog: 2.6.1 -> 3.1.0
-Date: Fri, 26 Jan 2018 16:58:36 +0000
-Message-ID: <34278.r91901485@nixpkgs.nixlore.dev>
-In-Reply-To: <34278@nixpkgs.nixlore.dev>
-References: <34278@nixpkgs.nixlore.dev>
+Subject: Re: hledger package does not install man pages or other user documention
+Date: Fri, 26 Jan 2018 17:17:21 +0000
+Message-ID: <34301.c360846922@nixpkgs.nixlore.dev>
+In-Reply-To: <34301@nixpkgs.nixlore.dev>
+References: <34301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34278#pullrequestreview-91901485
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34301#issuecomment-360846922
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+The documentation *is* installed. It's just that hledger puts them into strange locations where system tools can't find them. Check out:
 
-```
-colorlog/tests/test_colorlog.py ...........                              [ 40%]
-colorlog/tests/test_config.py ..                                         [ 48%]
-colorlog/tests/test_escape_codes.py .........                            [ 81%]
-colorlog/tests/test_example.py .                                         [ 85%]
-colorlog/tests/test_exports.py .                                         [ 88%]
-colorlog/tests/test_logging.py ...                                       [100%]
+~~~
+$ hledger help -h
+help [OPTIONS] [MANUAL]
+  show any of the hledger manuals, choosing the most suitable viewer (info,
+  man, a pager, or stdout). With no argument, list the manuals.
 
-========================== 27 passed in 0.79 seconds ===========================
-/nix/store/xdk85sbpfd4hnvnqqqcnczswf3xzvbx1-python2.7-colorlog-3.1.2
-/nix/store/hkpxryqfk5bwy764397wx5s6slia426p-python3.6-colorlog-3.1.2
-```
+     --info   show the manual with info
+     --man    show the manual with man
+     --pager  show the manual with $PAGER or less
+     --cat    show the manual on stdout
+~~~
+
+The command `hledger help --man hledger`, for example, gives you the man page for hledger itself.
+
+It's not a pretty solution. I'll see whether I'll find a way to make those documents visible to system tools without breaking hledger's internal viewer.
