@@ -1,48 +1,51 @@
-From: "yegle" <yegle@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop failed to run
-Date: Fri, 26 Jan 2018 23:06:32 +0000
-Message-ID: <33729.c360929710@nixpkgs.nixlore.dev>
-In-Reply-To: <33729@nixpkgs.nixlore.dev>
-References: <33729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 0.9.11 -> 0.9.15.post1
+Date: Fri, 26 Jan 2018 23:53:32 +0000
+Message-ID: <33992.c360937226@nixpkgs.nixlore.dev>
+In-Reply-To: <33992@nixpkgs.nixlore.dev>
+References: <33992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33729#issuecomment-360929710
-X-GitHub-Login: yegle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33992#issuecomment-360937226
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's still failing:
+The problem seems to be that `buildbot` runs tests that require `buildbot-pkg` to be available. `buildbot-pkg` is currently only used by the plugins, and is not a real package (the derivation is defined in a `let` block in `plugins.nix`).
 
+I moved `buildbot-pkg` to its own file and added it as a `buildInput` of buildbot. This fixed the tests, but introduced a new problem, seemingly related to how buildbot_pkg monkey patches `os.listdir`
+
+This is the current error, which I can't find a way to fix:
 ```
-$ nix-shell -p tdesktop --pure
-
-[nix-shell:~]$ QT_DEBUG_PLUGINS=1 telegram-desktop
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/yay7zpv8g65md88l60waa47wamcp8b28-patchelf-0.9/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/qd4dsi9qsnfyisiqznhl6h2zdyr2lg0z-paxctl-0.9/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/6s3dl13ingr21z93dy6zxcc652wdlcrh-gcc-wrapper-6.4.0/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/zg2rbsm898sxgz27ps8vg006gywbcggc-gcc-6.4.0/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/07sm9955r98psvdzqzq18nikmvlm06ii-glibc-2.26-131-bin/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/qd55j183ym04y43aam889xkimq704rdx-coreutils-8.29/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/i8fxs7ppvkayaczq1vwzw9vcqkqrrj02-binutils-wrapper-2.28.1/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/xfpvbsn0yhlgrfxlg1gpdszdan2f0dqx-telegram-desktop-1.2.6/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/8x05myb28xqwixakpz0xhqyb8735kvy7-findutils-4.6.0/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/18ak9x2mqr2inprnr4biad04n6pi4bc5-diffutils-3.6/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/zgr9zbw7p8gihn9h0nj8ggkcplrd9g7f-gnused-4.4/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/rhbm7javg5n5zmhhld7qbi23n5qc0srf-gnugrep-3.1/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/va1vrgbmbrr6k80r63cfy1121ypdlrrz-gawk-4.2.0/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/zr5z057g5ilp885mp2mlnq2x9djp386w-gnutar-1.30/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/l2qzm4i6kfraiwwvr6xvjs8a3qq4iz0i-gzip-1.8/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/n16brhwmh08as707294s3b9q6m74jy47-bzip2-1.0.6.0.1-bin/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/pi3cnkd4v5d4ncgg1c4m3avmvdin953s-gnumake-4.2.1/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/i0ay05pqkbnvpfijm52mmlrp6kmkl80c-bash-4.4-p12/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/4s37ffm568sykkjffjjyc7skhampbmi6-patch-2.7.5/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/f7jfl4ql2302g07r6hym9dgna2db7772-xz-5.2.3-bin/lib/qt-5.10/plugins/platforms" ...
-QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/xfpvbsn0yhlgrfxlg1gpdszdan2f0dqx-telegram-desktop-1.2.6/bin/platforms" ...
-This application failed to start because it could not find or load the Qt platform plugin "xcb"
-in "".
-
-Reinstalling the application may fix this problem.
-Aborted
+Traceback (most recent call last):
+  File "nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 556, in <module>
+    setup(**setup_args)
+  File "/nix/store/a4zb290zkx8avpand4a58ndci8ppczik-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/setuptools/__init__.py", line 129, in setup
+    return distutils.core.setup(**attrs)
+  File "/nix/store/87l8l9w3x8saxqz9sfcfw2i3jiilmxfi-python-2.7.14/lib/python2.7/distutils/core.py", line 151, in setup
+    dist.run_commands()
+  File "/nix/store/87l8l9w3x8saxqz9sfcfw2i3jiilmxfi-python-2.7.14/lib/python2.7/distutils/dist.py", line 953, in run_commands
+    self.run_command(cmd)
+  File "/nix/store/87l8l9w3x8saxqz9sfcfw2i3jiilmxfi-python-2.7.14/lib/python2.7/distutils/dist.py", line 972, in run_command
+    cmd_obj.run()
+  File "/nix/store/a4zb290zkx8avpand4a58ndci8ppczik-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/setuptools/command/test.py", line 226, in run
+    self.run_tests()
+  File "/nix/store/87l8l9w3x8saxqz9sfcfw2i3jiilmxfi-python-2.7.14/lib/python2.7/contextlib.py", line 35, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/nix/store/a4zb290zkx8avpand4a58ndci8ppczik-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/setuptools/command/test.py", line 171, in project_on_sys_path
+    working_set.__init__()
+  File "/nix/store/a4zb290zkx8avpand4a58ndci8ppczik-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/pkg_resources/__init__.py", line 650, in __init__
+    self.add_entry(entry)
+  File "/nix/store/a4zb290zkx8avpand4a58ndci8ppczik-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/pkg_resources/__init__.py", line 706, in add_entry
+    for dist in find_distributions(entry, True):
+  File "/nix/store/a4zb290zkx8avpand4a58ndci8ppczik-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/pkg_resources/__init__.py", line 2032, in find_on_path
+    entries = safe_listdir(path_item)
+  File "/nix/store/a4zb290zkx8avpand4a58ndci8ppczik-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/pkg_resources/__init__.py", line 2091, in safe_listdir
+    return os.listdir(path)
+  File "/nix/store/8gkpajpp6fl78ck3jjdy3znnpswqakm4-python2.7-buildbot-pkg-0.9.15.post1/lib/python2.7/site-packages/buildbot_pkg.py", line 41, in listdir
+    l = old_listdir(path)
+TypeError: 'NoneType' object is not callable
 ```
