@@ -1,43 +1,27 @@
-From: "Andrew Slough" <ajss@forbidden.co.uk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: add new dep on at_spi2_atk
-Date: Fri, 26 Jan 2018 10:30:58 +0000
-Message-ID: <34283.patch.d39f359cebbe@nixpkgs.nixlore.dev>
-In-Reply-To: <34283@nixpkgs.nixlore.dev>
-References: <34283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Carnix: 0.5.0 -> 0.6.0
+Date: Fri, 26 Jan 2018 10:43:53 +0000
+Message-ID: <34238.rc164081031@nixpkgs.nixlore.dev>
+In-Reply-To: <34238.patch.1d70a7838396@nixpkgs.nixlore.dev>
+References: <34238@nixpkgs.nixlore.dev> <34238.patch.1d70a7838396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34283/commits/d39f359cebbe97ebe6a2fbe54e3ad8ca08e565e1
-X-GitHub-Login: andrewjss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34238#discussion_r164081031
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #32978
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6476,7 +6476,11 @@ with pkgs;
+> [...]
+>    buildRustCrate = callPackage ../build-support/rust/build-rust-crate.nix { };
+>  
+> -  carnix = (callPackage ../build-support/rust/carnix.nix { }).carnix_0_5_2;
+> +  carnix =
+> +    let carnix = callPackage ../build-support/rust/carnix.nix { };
+> +        carnixFeatures = carnix.carnix_0_6_0_features {};
+> +    in
+> +    carnix.carnix_0_6_0 carnixFeatures;
 
-(cherry picked from commit fa6c8beaab4567b0c5b7e887d1c0a41f1f7e8c7a)
----
- .../networking/browsers/google-chrome/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 9a4d90701b28..0eb31d21a9d1 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -4,7 +4,7 @@
- , glib, fontconfig, freetype, pango, cairo, libX11, libXi, atk, gconf, nss, nspr
- , libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
- , alsaLib, libXdamage, libXtst, libXrandr, expat, cups
--, dbus_libs, gtk2, gtk3, gdk_pixbuf, gcc-unwrapped
-+, dbus_libs, gtk2, gtk3, gdk_pixbuf, gcc-unwrapped, at_spi2_atk
- 
- # command line arguments which are always set e.g "--disable-gpu"
- , commandLineArgs ? ""
-@@ -57,7 +57,7 @@ let
-     libexif
-     liberation_ttf curl utillinux xdg_utils wget
-     flac harfbuzz icu libpng opusWithCustomModes snappy speechd
--    bzip2 libcap
-+    bzip2 libcap at_spi2_atk
-   ] ++ optional pulseSupport libpulseaudio
-     ++ [ gtk ];
- 
+It would be a nice feature to have an alias for the latest version of the crate, that is build in the Cargo.toml. Then there would be no need to always update `all-packages.nix`.
