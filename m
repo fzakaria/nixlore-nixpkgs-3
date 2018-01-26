@@ -1,28 +1,28 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hledger package does not install man pages or other user documention
-Date: Fri, 26 Jan 2018 16:22:38 +0000
-Message-ID: <34301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otter-browser: init at 0.9.94
+Date: Fri, 26 Jan 2018 16:31:32 +0000
+Message-ID: <34275.r91892889@nixpkgs.nixlore.dev>
+In-Reply-To: <34275@nixpkgs.nixlore.dev>
+References: <34275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34301
-X-GitHub-Login: axgfn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34275#pullrequestreview-91892889
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success for system: aarch64-linux
 
-The hledger package in nixpkgs does not include its man pages or other end-user documentation. You can only get its Hackage documentation. I counted the following missing manpages:
-
-* hledger(1)
-* hledger_csv(5)
-* hledger_journal(5)
-* hledger_timeclock(5)
-* hledger_timedot(5)
-
-There is also some other documentation which would be nice to include but is probably not essential. I had a hard time determining from the source how it is generated or installed, though.
-
-Maintainer: @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34301
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/wb1xrvhcrka4wpxq8ai0sphmxaa9f5lw-otter-browser-0.9.94
+shrinking /nix/store/wb1xrvhcrka4wpxq8ai0sphmxaa9f5lw-otter-browser-0.9.94/bin/otter-browser
+gzipping man pages under /nix/store/wb1xrvhcrka4wpxq8ai0sphmxaa9f5lw-otter-browser-0.9.94/share/man/
+strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wb1xrvhcrka4wpxq8ai0sphmxaa9f5lw-otter-browser-0.9.94/bin
+patching script interpreter paths in /nix/store/wb1xrvhcrka4wpxq8ai0sphmxaa9f5lw-otter-browser-0.9.94
+checking for references to /build in /nix/store/wb1xrvhcrka4wpxq8ai0sphmxaa9f5lw-otter-browser-0.9.94...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/wb1xrvhcrka4wpxq8ai0sphmxaa9f5lw-otter-browser-0.9.94
+```
