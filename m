@@ -1,15 +1,41 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [WIP] anbox: init at 2018-01-06
-Date: Fri, 26 Jan 2018 00:26:47 +0000
-Message-ID: <33970.c360646384@nixpkgs.nixlore.dev>
-In-Reply-To: <33970@nixpkgs.nixlore.dev>
-References: <33970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehm-gc, libatomic_ops: 7.6.0 -> 7.6.2
+Date: Fri, 26 Jan 2018 06:27:40 +0000
+Message-ID: <33810.c360695550@nixpkgs.nixlore.dev>
+In-Reply-To: <33810@nixpkgs.nixlore.dev>
+References: <33810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970#issuecomment-360646384
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33810#issuecomment-360695550
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since volth's branch is relatively complete I'm going to overlay my changes on top of those commits. I've rebased onto master and resolved merge conflicts in [this branch](https://github.com/lukeadams/nixpkgs/tree/volth-anbox), which will eventually become the one in this pr
+This breaks `asymptote` on darwin:
+```
+clang++ -Wall -DHAVE_CONFIG_H -D_FILE_OFFSET_BITS=64 -DUSEGC  -D_THREAD_SAFE -pthread -DFFTWPP_SINGLE_THREAD  -std=c++11 -g -O3 -I. -I/nix/store/s9p77paw85dcs0bp1n48s12cha309czy-asymptote-2.41/include/gc -I/usr/include/gc -o settings.o -c settings.cc
+In file included from settings.cc:18:
+In file included from ./common.h:35:
+In file included from ./memory.h:13:
+/nix/store/942hw6bhnppjqy7szdyfrr0fiiaj7818-libc++-4.0.1/include/c++/v1/map:1577:27: error: no matching member function for call to 'select_on_container_copy_construction'
+          __alloc_traits::select_on_container_copy_construction(__m.__tree_.__alloc()))
+          ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./memory.h:146:14: note: in instantiation of member function 'std::__1::multimap<const sym::symbol, trans::tyEntry *, std::__1::less<const sym::symbol>, gc_allocator<std::__1::pair<const sym::symbol, trans::tyEntry *> > >::multimap' requested here
+GC_CONTAINER(multimap);
+             ^
+./env.h:61:8: note: in instantiation of member function 'sym::table<trans::tyEntry *>::collapseScope' requested here
+    te.collapseScope(); ve.collapseScope();
+       ^
+/nix/store/942hw6bhnppjqy7szdyfrr0fiiaj7818-libc++-4.0.1/include/c++/v1/memory:1582:9: note: candidate function not viable: no known conversion from 'gc_allocator<std::__1::__value_type<const sym::symbol, trans::tyEntry *>>' to 'const gc_allocator<std::__1::pair<const sym::symbol, trans::tyEntry *>>' for 1st argument
+        select_on_container_copy_construction(const allocator_type& __a)
+        ^
+/nix/store/942hw6bhnppjqy7szdyfrr0fiiaj7818-libc++-4.0.1/include/c++/v1/memory:1723:9: note: candidate function not viable: requires 2 arguments, but 1 was provided
+        select_on_container_copy_construction(true_type, const allocator_type& __a)
+        ^
+/nix/store/942hw6bhnppjqy7szdyfrr0fiiaj7818-libc++-4.0.1/include/c++/v1/memory:1727:9: note: candidate function not viable: requires 2 arguments, but 1 was provided
+        select_on_container_copy_construction(false_type, const allocator_type& __a)
+        ^
+1 error generated.
+make: *** [Makefile:318: settings.o] Error 1
+```
