@@ -1,37 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Bombono gcc7
-Date: Fri, 26 Jan 2018 14:58:53 +0000
-Message-ID: <34293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bombono: add symphorien as maintainer
+Date: Fri, 26 Jan 2018 14:58:54 +0000
+Message-ID: <34293.patch.93d7267a77f9@nixpkgs.nixlore.dev>
+In-Reply-To: <34293@nixpkgs.nixlore.dev>
+References: <34293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34293/commits/93d7267a77f91da4475b39cc2e03044d5006870c
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-see https://github.com/NixOS/nixpkgs/issues/31747
-
-###### Things done
-
-I mainly imported all patches from AUR and checked that bombono builds and runs on top of
-80e8e5 (failed build linked in the issue: https://hydra.nixos.org/build/64002338
-It also should still build on master.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/bombono/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34293
-base-commit: 5925caf39daf0eda9b62067a78eff595636b8011
+diff --git a/pkgs/applications/video/bombono/default.nix b/pkgs/applications/video/bombono/default.nix
+index 40d9aa2f2282..0d55b35c6eba 100644
+--- a/pkgs/applications/video/bombono/default.nix
++++ b/pkgs/applications/video/bombono/default.nix
+@@ -31,5 +31,6 @@ stdenv.mkDerivation rec {
+     description = "a DVD authoring program for personal computers";
+     homepage = "http://www.bombono.org/";
+     license = stdenv.lib.licenses.gpl2;
++    maintainers = with stdenv.lib.maintainers; [ symphorien ];
+   };
+ }
