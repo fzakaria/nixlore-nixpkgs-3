@@ -1,40 +1,28 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: 7.2.0 -> 7.3.0
-Date: Fri, 26 Jan 2018 15:07:39 +0000
-Message-ID: <34294.patch.2f83f52ab86f@nixpkgs.nixlore.dev>
-In-Reply-To: <34294@nixpkgs.nixlore.dev>
-References: <34294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: 8.0 -> 8.1, fix sandbox build
+Date: Fri, 26 Jan 2018 15:13:24 +0000
+Message-ID: <34291.r91866636@nixpkgs.nixlore.dev>
+In-Reply-To: <34291@nixpkgs.nixlore.dev>
+References: <34291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34294/commits/2f83f52ab86fd5d7ac2c63da9969107bb5ece883
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34291#pullrequestreview-91866636
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/7/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure for system: x86_64-darwin
 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 9ce3808b73f2..0e5f69c27262 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -56,7 +56,7 @@ assert langGo -> langCC;
- with stdenv.lib;
- with builtins;
- 
--let version = "7.2.0";
-+let version = "7.3.0";
- 
-     # Whether building a cross-compiler for GNU/Hurd.
-     crossGNU = targetPlatform != hostPlatform && targetPlatform.config == "i586-pc-gnu";
-@@ -185,7 +185,7 @@ stdenv.mkDerivation ({
- 
-   src = fetchurl {
-     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
--    sha256 = "16j7i0888j2f1yp9l0nhji6cq65dy6y4nwy8868a8njbzzwavxqw";
-+    sha256 = "0p71bij6bfhzyrs8676a8jmpjsfz392s2rg862sdnsk30jpacb43";
-   };
- 
-   inherit patches;
+```
+Package ‘sage-8.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/science/math/sage/default.nix:195 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
