@@ -1,15 +1,32 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc841: update to 8.4.1-alpha2
-Date: Fri, 26 Jan 2018 13:43:15 +0000
-Message-ID: <34172.c360787840@nixpkgs.nixlore.dev>
-In-Reply-To: <34172@nixpkgs.nixlore.dev>
-References: <34172@nixpkgs.nixlore.dev>
+Subject: btrbk: Executable in sbin only
+Date: Fri, 26 Jan 2018 13:43:51 +0000
+Message-ID: <34290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34172#issuecomment-360787840
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34290
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. I've applied the update again in 83f88b347685c40e3ea1af6b5f0388cd557ab03b, which is re-based to the current `master`. Let's hope this succeeds now.
+## Issue description
+
+The btrbk executable is only installed to the sbin directory. Therefore that it isn't available in the standard PATH.
+
+If I understand it correctly, normally binaries in sbin are are moved to bin and sbin is linked to bin in the fixup phase. As btrbk is wrapped though in the fixup phase, that isn't done. (See e.g. https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/build-support/setup-hooks/move-sbin.sh)
+
+I'll try to fix this later.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.14, NixOS, 17.09.2859.8b181d50556 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.12pre5788_e3013543`
+ - channels(root): `"nixos-17.09-small, nixos-unstable-18.03pre121484.ff7be8f807d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34290
