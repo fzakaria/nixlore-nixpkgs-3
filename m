@@ -1,17 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: 8.0 -> 8.1, fix sandbox build
-Date: Fri, 26 Jan 2018 15:34:24 +0000
-Message-ID: <34291.c360817036@nixpkgs.nixlore.dev>
-In-Reply-To: <34291@nixpkgs.nixlore.dev>
-References: <34291@nixpkgs.nixlore.dev>
+Subject: Vulnerability Roundup 34 (master)
+Date: Fri, 26 Jan 2018 15:34:51 +0000
+Message-ID: <34297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34291#issuecomment-360817036
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34297
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An optimist would hope that they would actually change their build in the future and make it easier to package with system versions of software! Oh well…
+Scanned nixos/release-combined.nix @ a4f433c. Filtered out previously reported CVEs. May contain false positives.
 
-On the other hand, Debian does seem to be forcing Sage to reuse at least some of the dependencies from the outer system.
+### coreutils-8.29 ([search](https://search.nix.gsc.io/?q=coreutils&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=coreutils+in%3Apath&type=Code))
+ - [x] [CVE-2017-18018](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-18018)
+
+Cc: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7, @grahamc
+
+Contact @ckauhaus for any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34297
