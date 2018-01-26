@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `boot.initrd.network.ssh.hostRSAKey` breaks activation if removed
-Date: Fri, 26 Jan 2018 13:43:08 +0000
-Message-ID: <34262.c360787814@nixpkgs.nixlore.dev>
-In-Reply-To: <34262@nixpkgs.nixlore.dev>
-References: <34262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc841: update to 8.4.1-alpha2
+Date: Fri, 26 Jan 2018 13:43:15 +0000
+Message-ID: <34172.c360787840@nixpkgs.nixlore.dev>
+In-Reply-To: <34172@nixpkgs.nixlore.dev>
+References: <34172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34262#issuecomment-360787814
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34172#issuecomment-360787840
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the looks of #8, we won't be getting a perfect solution anytime soon. That leaves the options of "fixing" systemd-boot (which would make it more fragile), or simply documenting the bug in the hostess key and related attributes. I'm inclined towards the latter.
+OK. I've applied the update again in 83f88b347685c40e3ea1af6b5f0388cd557ab03b, which is re-based to the current `master`. Let's hope this succeeds now.
