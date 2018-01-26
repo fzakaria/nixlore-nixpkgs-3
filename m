@@ -1,31 +1,35 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hledger package does not install man pages or other user documention
-Date: Fri, 26 Jan 2018 17:17:21 +0000
-Message-ID: <34301.c360846922@nixpkgs.nixlore.dev>
-In-Reply-To: <34301@nixpkgs.nixlore.dev>
-References: <34301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc: Two cleanups to the cross compilation chapter
+Date: Fri, 26 Jan 2018 17:41:30 +0000
+Message-ID: <34302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34301#issuecomment-360846922
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34302
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The documentation *is* installed. It's just that hledger puts them into strange locations where system tools can't find them. Check out:
+###### Motivation for this change
 
-~~~
-$ hledger help -h
-help [OPTIONS] [MANUAL]
-  show any of the hledger manuals, choosing the most suitable viewer (info,
-  man, a pager, or stdout). With no argument, list the manuals.
+Recent discussion on IRC convinced me the command tag didn't stand out enough. Also, after just making the issue, and I thought we should come clean in the manual.
 
-     --info   show the manual with info
-     --man    show the manual with man
-     --pager  show the manual with $PAGER or less
-     --cat    show the manual on stdout
-~~~
+###### Things done
 
-The command `hledger help --man hledger`, for example, gives you the man page for hledger itself.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It's not a pretty solution. I'll see whether I'll find a way to make those documents visible to system tools without breaking hledger's internal viewer.
+---
+
+CC @Infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34302
+base-commit: 15ce244d0cb123648e6a99086d10af122834fc41
