@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove cruft from platform descriptions
-Date: Fri, 26 Jan 2018 15:28:42 +0000
-Message-ID: <34274.c360815413@nixpkgs.nixlore.dev>
-In-Reply-To: <34274@nixpkgs.nixlore.dev>
-References: <34274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duktape: init at 2.2.0
+Date: Fri, 26 Jan 2018 15:30:38 +0000
+Message-ID: <34285.c360815968@nixpkgs.nixlore.dev>
+In-Reply-To: <34285@nixpkgs.nixlore.dev>
+References: <34285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34274#issuecomment-360815413
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34285#issuecomment-360815968
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made some WIP stuff for the kernel one time: https://github.com/NixOS/nixpkgs/compare/master...dezgeg:kernel-plat-fix?expand=1, but IIRC some of the kernels failed to boot during runtime, still need to debug that one day.
+@dotlambda it's there because I wanted to try [updateWalker](https://nixos.org/nixpkgs/manual/index.html#chap-meta), but I never found any info about it (do you have any pointers about it?).
+
+Moving it now.
