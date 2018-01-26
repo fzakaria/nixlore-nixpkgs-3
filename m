@@ -1,39 +1,27 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: Cross chapter: Add note on why use example platforms
-Date: Fri, 26 Jan 2018 17:41:32 +0000
-Message-ID: <34302.patch.94a2af91eb8c@nixpkgs.nixlore.dev>
-In-Reply-To: <34302@nixpkgs.nixlore.dev>
-References: <34302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Allow parsing platform configs with arch of `{riscv,wasm}{32,64}`
+Date: Fri, 26 Jan 2018 17:44:38 +0000
+Message-ID: <34269.rc164175854@nixpkgs.nixlore.dev>
+In-Reply-To: <34269.rc163974481@nixpkgs.nixlore.dev>
+References: <34269@nixpkgs.nixlore.dev> <34269.rc163974481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34302/commits/94a2af91eb8cb9665de95b52bf9f3d61ca564e92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34269#discussion_r164175854
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/cross-compilation.xml | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+> @@ -5,15 +5,18 @@ with lib.lists;
+> [...]
+>      i686         = { cpu = cpuTypes.i686; };
+>      x86_64       = { cpu = cpuTypes.x86_64; };
+>      PowerPC      = { cpu = cpuTypes.powerpc; };
+>      x86          = { cpu = { family = "x86"; }; };
+>      Arm          = { cpu = { family = "arm"; }; };
+>      Aarch64      = { cpu = { family = "aarch64"; }; };
+>      Mips         = { cpu = { family = "mips"; }; };
+> +    Riscv        = { cpu = { family = "riscv"; }; };
 
-diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
-index 3e67944e58f7..10e4706b0590 100644
---- a/doc/cross-compilation.xml
-+++ b/doc/cross-compilation.xml
-@@ -256,6 +256,16 @@
-     You can use them programmatically, or on the command line: <programlisting>
- nix-build &lt;nixpkgs&gt; --arg crossSystem '(import &lt;nixpkgs/lib&gt;).systems.examples.fooBarBaz' -A whatever</programlisting>
-   </para>
-+  <note>
-+    <para>
-+      Eventually we would like to make these platform examples an unnecessary convenience so that <programlisting>
-+nix-build &lt;nixpkgs&gt; --arg crossSystem.config '&lt;arch&gt;-&lt;os&gt;-&lt;vendor&gt;-&lt;abi&gt;' -A whatever</programlisting>
-+      works in the vast majority of cases.
-+      The problem today is dependencies on other sorts of configuration which aren't given proper defaults.
-+      We rely on the examples to crudely to set those configuration parameters in some vaguely sane manner on the users behalf.
-+      Issue <link xlink:href="https://github.com/NixOS/nixpkgs/issues/34274">#34274</link> tracks this inconvenience along with its root cause in crufty configuration options.
-+    </para>
-+  </note>
-   <para>
-     While one is free to pass both parameters in full, there's a lot of logic to fill in missing fields.
-     As discussed in the previous section, only one of <varname>system</varname>, <varname>config</varname>, and <varname>parsed</varname> is needed to infer the other two.
+Convinced!
