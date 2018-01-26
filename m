@@ -1,173 +1,168 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mesa_drivers_glvnd: init
-Date: Fri, 26 Jan 2018 06:26:23 +0000
-Message-ID: <34282.patch.2c4d71b9a774@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] modules/nvidia-optimus: add enable stub
+Date: Fri, 26 Jan 2018 06:26:24 +0000
+Message-ID: <34282.patch.747dee8fcd61@nixpkgs.nixlore.dev>
 In-Reply-To: <34282@nixpkgs.nixlore.dev>
 References: <34282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34282/commits/2c4d71b9a774f9b3c40f2e442d5fe370935d4493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34282/commits/747dee8fcd611d7fab381ad1b3e8b931d2f70807
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/opengl.nix           | 34 +++++++++++++++------
- pkgs/development/libraries/mesa/default.nix | 22 ++++++++++---
- pkgs/top-level/all-packages.nix             |  8 +++++
- 3 files changed, 49 insertions(+), 15 deletions(-)
+ nixos/modules/hardware/video/nvidia.nix       | 50 +++++++++++++------
+ .../services/hardware/nvidia-optimus.nix      | 15 ++++--
+ 2 files changed, 46 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
-index c2c36f02a143..c78d6fac2dd7 100644
---- a/nixos/modules/hardware/opengl.nix
-+++ b/nixos/modules/hardware/opengl.nix
-@@ -10,23 +10,26 @@ let
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 50c085dd7ee2..3653216e2b98 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -1,26 +1,24 @@
+ # This module provides the proprietary NVIDIA X11 / OpenGL drivers.
  
-   videoDrivers = config.services.xserver.videoDrivers;
+-{ config, lib, pkgs, pkgs_i686, ... }:
++{ config, lib, pkgs, pkgs_i686, options, ... }:
  
--  makePackage = p: pkgs.buildEnv {
--    name = "mesa-drivers+txc-${p.mesa_drivers.version}";
--    paths =
--      [ p.mesa_drivers
--        p.mesa_drivers.out # mainly for libGL
--        (if cfg.s3tcSupport then p.libtxc_dxtn else p.libtxc_dxtn_s2tc)
--      ];
--  };
-+  makePackage = p:
-+    let
-+      mesa_drivers = if cfg.useGLVND then p.mesa_drivers_glvnd else p.mesa_drivers;
-+    in pkgs.buildEnv {
-+      name = "mesa-drivers+txc-${mesa_drivers.version}";
-+      paths =
-+        [ mesa_drivers
-+          mesa_drivers.out # mainly for libGL
-+          (if cfg.s3tcSupport then p.libtxc_dxtn else p.libtxc_dxtn_s2tc)
-+        ];
+ with lib;
+ 
+ let
+ 
++  cfg = config.hardware.video.nvidia;
+   drivers = config.services.xserver.videoDrivers;
+ 
+-  # FIXME: should introduce an option like
+-  # ‘hardware.video.nvidia.package’ for overriding the default NVIDIA
+-  # driver.
+   nvidiaForKernel = kernelPackages:
+-    if elem "nvidia" drivers then
++    if elem "nvidia" cfg.package then
+         kernelPackages.nvidia_x11
+-    else if elem "nvidiaBeta" drivers then
++    else if elem "nvidiaBeta" cfg.package then
+         kernelPackages.nvidia_x11_beta
+-    else if elem "nvidiaLegacy173" drivers then
++    else if elem "nvidiaLegacy173" cfg.package then
+       kernelPackages.nvidia_x11_legacy173
+-    else if elem "nvidiaLegacy304" drivers then
++    else if elem "nvidiaLegacy304" cfg.package then
+       kernelPackages.nvidia_x11_legacy304
+-    else if elem "nvidiaLegacy340" drivers then
++    else if elem "nvidiaLegacy340" cfg.package then
+       kernelPackages.nvidia_x11_legacy340
+     else null;
+ 
+@@ -28,17 +26,32 @@ let
+   nvidia_libs32 = (nvidiaForKernel pkgs_i686.linuxPackages).override { libsOnly = true; kernel = null; };
+ 
+   nvidiaPackage = nvidia: pkgs:
+-    if !nvidia.useGLVND then nvidia.out
++    assert config.hardware.opengl.useGLVND -> nvidia.useGLVND;
++    if !nvidia.useGLVND || config.hardware.opengl.useGLVND then nvidia.out
+     else pkgs.buildEnv {
+       name = "nvidia-libs";
+       paths = [ pkgs.libglvnd nvidia.out ];
+     };
+ 
++  package = nvidiaPackage nvidia_x11 pkgs;
++  package32 = nvidiaPackage nvidia_libs32 pkgs_i686;
++
+   enabled = nvidia_x11 != null;
++  optimus = config.hardware.nvidiaOptimus.enable;
+ in
+ 
+ {
+ 
++  options = {
++    hardware.video.nvidia.package = options.services.xserver.videoDrivers // {
++      default = drivers;
++      description = ''
++        Package to use. One of nvidia, nvidiaBeta, nvidiaLegacy173,
++        nvidiaLegacy304, nvidiaLegacy340.
++      '';
++    };
++  };
++
+   config = mkIf enabled {
+     assertions = [
+       {
+@@ -47,10 +60,10 @@ in
+       }
+     ];
+ 
+-    services.xserver.drivers = singleton
++    services.xserver.drivers = optional (!optimus)
+       { name = "nvidia"; modules = [ nvidia_x11.bin ]; libPath = [ nvidia_x11 ]; };
+ 
+-    services.xserver.screenSection =
++    services.xserver.screenSection = optionalString (!optimus)
+       ''
+         Option "RandRRotation" "on"
+       '';
+@@ -59,8 +72,13 @@ in
+       source = "${nvidia_x11.bin}/share/nvidia/nvidia-application-profiles-rc";
+     };
+ 
+-    hardware.opengl.package = nvidiaPackage nvidia_x11 pkgs;
+-    hardware.opengl.package32 = nvidiaPackage nvidia_libs32 pkgs_i686;
++    hardware.opengl = if (!optimus) then {
++      inherit package package32;
++    } else {
++      useGLVND = true;
++      extraPackages = singleton package;
++      extraPackages32 = singleton package32;
 +    };
  
-   package = pkgs.buildEnv {
-     name = "opengl-drivers";
--    paths = [ cfg.package ] ++ cfg.extraPackages;
-+    paths = [ cfg.package ] ++ cfg.extraPackages ++ optional cfg.useGLVND pkgs.libglvnd;
-   };
+     environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
+       ++ lib.filter (p: p != null) [ nvidia_x11.persistenced ];
+@@ -68,8 +86,8 @@ in
+     boot.extraModulePackages = [ nvidia_x11.bin ];
  
-   package32 = pkgs.buildEnv {
-     name = "opengl-drivers-32bit";
--    paths = [ cfg.package32 ] ++ cfg.extraPackages32;
-+    paths = [ cfg.package32 ] ++ cfg.extraPackages32 ++ optional cfg.useGLVND pkgs_i686.libglvnd;
-   };
+     # nvidia-uvm is required by CUDA applications.
+-    boot.kernelModules = [ "nvidia-uvm" ] ++
+-      lib.optionals config.services.xserver.enable [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
++    boot.kernelModules = optionals (!optimus) ([ "nvidia-uvm" ] ++
++      lib.optionals config.services.xserver.enable [ "nvidia" "nvidia_modeset" "nvidia_drm" ]);
  
- in
-@@ -111,6 +114,17 @@ in
+ 
+     # Create /dev/nvidia-uvm when the nvidia-uvm module is loaded.
+diff --git a/nixos/modules/services/hardware/nvidia-optimus.nix b/nixos/modules/services/hardware/nvidia-optimus.nix
+index 9fe4021c4247..56dad8ef7f17 100644
+--- a/nixos/modules/services/hardware/nvidia-optimus.nix
++++ b/nixos/modules/services/hardware/nvidia-optimus.nix
+@@ -1,6 +1,9 @@
+ { config, pkgs, lib, ... }:
+ 
+-let kernel = config.boot.kernelPackages; in
++let
++  kernel = config.boot.kernelPackages;
++  cfg = config.hardware.nvidiaOptimus;
++in
+ 
+ {
+ 
+@@ -17,13 +20,19 @@ let kernel = config.boot.kernelPackages; in
        '';
      };
  
-+    hardware.opengl.useGLVND = mkOption {
-+      type = types.bool;
++    hardware.nvidiaOptimus.enable = lib.mkOption {
 +      default = false;
-+      description = ''
-+        Whether to use libglvnd for vendor-neutral dispatching. Useful in case you need to use
-+        both Mesa and proprietary drivers without going into conflict, the last can be added via
-+        <option>hardware.opengl.extraPackages</option> and
-+        <option>hardware.opengl.extraPackages32</option>.
-+      '';
++      type = lib.types.bool;
++      internal = true;
 +    };
 +
    };
  
-   config = mkIf cfg.enable {
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index d343bd1112d0..908d091f8958 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -11,6 +11,7 @@
- , galliumDrivers ? null
- , driDrivers ? null
- , vulkanDrivers ? null
-+, useGLVND ? false, libglvnd
- }:
  
- /** Packaging design:
-@@ -120,8 +121,6 @@ stdenv.mkDerivation {
-     (enableFeature stdenv.isLinux "nine") # Direct3D in Wine
-     "--enable-dri"
-     "--enable-driglx-direct"
--    "--enable-gles1"
--    "--enable-gles2"
-     "--enable-glx"
-     "--enable-glx-tls"
-     "--enable-gallium-osmesa" # used by wine
-@@ -137,6 +136,10 @@ stdenv.mkDerivation {
-     "--enable-omx"
-     "--enable-va"
-     "--disable-opencl"
-+  ] ++ optionals useGLVND [
-+    "--disable-gles1"
-+    "--disable-gles2"
-+    "--enable-libglvnd"
-   ];
+   ###### implementation
  
-   nativeBuildInputs = [ autoreconfHook intltool pkgconfig file ];
-@@ -152,7 +155,7 @@ stdenv.mkDerivation {
-     libffi wayland wayland-protocols libvdpau libelf libXvMC
-     libomxil-bellagio libva libpthreadstubs openssl/*or another sha1 provider*/
-     valgrind-light python2
--  ];
-+  ] ++ optional useGLVND libglvnd;
+-  config = lib.mkIf config.hardware.nvidiaOptimus.disable {
+-    boot.blacklistedKernelModules = ["nouveau" "nvidia" "nvidiafb"];
++  config = lib.mkIf (cfg.disable || cfg.enable) {
++    boot.blacklistedKernelModules = ["nouveau" "nvidia" "nvidiafb" "nvidia-drm"];
+     boot.kernelModules = [ "bbswitch" ];
+     boot.extraModulePackages = [ kernel.bbswitch ];
  
- 
-   enableParallelBuilding = true;
-@@ -163,6 +166,11 @@ stdenv.mkDerivation {
-     "localstatedir=\${TMPDIR}"
-   ];
- 
-+  postBuild = optionalString useGLVND ''
-+    substituteInPlace src/egl/Makefile.am \
-+      --replace "@LIBGLVND_DATADIR@/glvnd/egl_vendor.d" "$out/share/glvnd/egl_vendor.d"
-+  '';
-+
-   # TODO: probably not all .la files are completely fixed, but it shouldn't matter;
-   postInstall = ''
-     # move gallium-related stuff to $drivers, so $out doesn't depend on LLVM
-@@ -188,7 +196,8 @@ stdenv.mkDerivation {
-     substituteInPlace "$dev/lib/pkgconfig/dri.pc" --replace '$(drivers)' "${driverLink}"
-   '' + optionalString (vulkanDrivers != []) ''
-     # move share/vulkan/icd.d/
--    mv $out/share/ $drivers/
-+    mkdir -p $drivers/share
-+    mv $out/share/vulkan $drivers/share/
-     # Update search path used by Vulkan (it's pointing to $out but
-     # drivers are in $drivers)
-     for js in $drivers/share/vulkan/icd.d/*.json; do
-@@ -209,7 +218,10 @@ stdenv.mkDerivation {
-     done
-   '';
- 
--  passthru = { inherit libdrm version driverLink; };
-+  passthru = {
-+    inherit libdrm driverLink;
-+    version = "${optionalString useGLVND "glvnd-"}${version}";
-+  };
- 
-   meta = with stdenv.lib; {
-     description = "An open source implementation of OpenGL";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a48f43fc9ffe..e013c805c3fa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10190,6 +10190,14 @@ with pkgs;
-     };
-     in mo.drivers
-   );
-+  mesa_drivers_glvnd = mesaDarwinOr (
-+    let mo = mesa_noglu.override {
-+      grsecEnabled = config.grsecurity or false;
-+      enableTextureFloats = true;
-+      useGLVND = true;
-+    };
-+    in mo.drivers
-+  );
- 
-   # Please, avoid using this attribute.  It was meant as transitional hack
-   # for packages that assume that libGLU and libGL live in the same prefix.
