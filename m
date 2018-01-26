@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] idrisPackages.optparse: init at 2016-06-18 [wip]
-Date: Sun, 21 Jan 2018 01:39:00 +0000
-Message-ID: <19018.closed.1516498740@nixpkgs.nixlore.dev>
-In-Reply-To: <19018@nixpkgs.nixlore.dev>
-References: <19018@nixpkgs.nixlore.dev>
+Subject: Re: GCC has unwanted flags
+Date: Fri, 26 Jan 2018 00:47:09 +0000
+Message-ID: <18995.c360650125@nixpkgs.nixlore.dev>
+In-Reply-To: <18995@nixpkgs.nixlore.dev>
+References: <18995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19018
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-360650125
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@edolstra Awesome - thanks! I'll address @Ericson2314's points and try to get it ready for merging soon as I can - probably before the weekend is up.
