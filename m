@@ -1,32 +1,35 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: btrbk: Executable in sbin only
-Date: Fri, 26 Jan 2018 13:43:51 +0000
-Message-ID: <34290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: 8.0 -> 8.1, fix sandbox build
+Date: Fri, 26 Jan 2018 13:50:49 +0000
+Message-ID: <34291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34290
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34291
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This updates sage to 8.1 and, more importantly, makes the build work sandboxed.
 
-The btrbk executable is only installed to the sbin directory. Therefore that it isn't available in the standard PATH.
+###### Motivation for this change
 
-If I understand it correctly, normally binaries in sbin are are moved to bin and sbin is linked to bin in the fixup phase. As btrbk is wrapped though in the fixup phase, that isn't done. (See e.g. https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/build-support/setup-hooks/move-sbin.sh)
+The sandboxed build was failing, because it relied heavily on /usr/bin/env. This is fixed with a lot of shebang patching (both to system packages and to sage-internal packages).
 
-I'll try to fix this later.
+###### Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.14, NixOS, 17.09.2859.8b181d50556 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.12pre5788_e3013543`
- - channels(root): `"nixos-17.09-small, nixos-unstable-18.03pre121484.ff7be8f807d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) (Well, there are too many to test all. But at least ./result/bin/sage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34290
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34291
+base-commit: 4a2f7a73cc2bfde778194fafb8efb0c16de366bb
