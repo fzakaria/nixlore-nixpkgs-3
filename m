@@ -1,32 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski.uu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxc: set platform to x86_64-linux only
-Date: Fri, 26 Jan 2018 21:50:30 +0000
-Message-ID: <34306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxc: set platform to x86_64-linux only
+Date: Fri, 26 Jan 2018 21:50:31 +0000
+Message-ID: <34306.patch.32d99a4f52c2@nixpkgs.nixlore.dev>
+In-Reply-To: <34306@nixpkgs.nixlore.dev>
+References: <34306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34306/commits/32d99a4f52c22a789d2c84d89c53a4bb36168e0a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Libxc fails to properly build on aarch64 due to some failed tests (https://hydra.nixos.org/build/68239191). This library is mainly used by scientific software that has traditionally been developed for HPC platforms like x86 and thus I do not expect it to be useful on arm in the near future.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libxc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34306
-base-commit: bdf4eeb49c9adbfa4287f3caf20260b1c6014023
+diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
+index 1c4cdd81d7ce..67ec3b57fa77 100644
+--- a/pkgs/development/libraries/libxc/default.nix
++++ b/pkgs/development/libraries/libxc/default.nix
+@@ -26,7 +26,7 @@ in stdenv.mkDerivation {
+     description = "Library of exchange-correlation functionals for density-functional theory";
+     homepage = http://octopus-code.org/wiki/Libxc;
+     license = licenses.lgpl3;
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ markuskowa ];
+   };
+ }
