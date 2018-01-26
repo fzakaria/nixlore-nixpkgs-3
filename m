@@ -1,29 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Add nixpkgs.pkgs option
-Date: Thu, 25 Jan 2018 23:33:57 +0000
-Message-ID: <33700.c360636442@nixpkgs.nixlore.dev>
-In-Reply-To: <33700@nixpkgs.nixlore.dev>
-References: <33700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [WIP] anbox: init at 2018-01-06
+Date: Fri, 26 Jan 2018 00:26:47 +0000
+Message-ID: <33970.c360646384@nixpkgs.nixlore.dev>
+In-Reply-To: <33970@nixpkgs.nixlore.dev>
+References: <33970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33700#issuecomment-360636442
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970#issuecomment-360646384
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth 
-> @nbp do we have a way to check if nixpkgs.config, nixpkgs.system or nixpkgs.overlays have been set by the user?
-
-Yes you can do:
-```
-{ config, options, ...}:
-
-let
-  isSpecialized = options.nixpkgs.overlays.isDefined && options.nixpkgs.config.isDefined && options.nixpkgs.system.isDefined;
-  isOverwritten = options.nixpkgs.pkgs.isDefined;
-in
-  …
-```
-
-While I understand what you are looking for, remember that this is a valid use-case to use `nixpkgs.pkgs` to ignore other options.  I guess what you might look for is if there is a priority inversion, where a forced overlays / config / system is not taken into account.  In such case we do not yet report the priority, but you might be able to extract it from the `opt.definitions`.
+Since volth's branch is relatively complete I'm going to overlay my changes on top of those commits. I've rebased onto master and resolved merge conflicts in [this branch](https://github.com/lukeadams/nixpkgs/tree/volth-anbox), which will eventually become the one in this pr
