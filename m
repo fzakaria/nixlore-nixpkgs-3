@@ -1,28 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: 8.0 -> 8.1, fix sandbox build
-Date: Fri, 26 Jan 2018 15:13:24 +0000
-Message-ID: <34291.r91866636@nixpkgs.nixlore.dev>
-In-Reply-To: <34291@nixpkgs.nixlore.dev>
-References: <34291@nixpkgs.nixlore.dev>
+Subject: Vulnerability Roundup 34 (release-17.09)
+Date: Fri, 26 Jan 2018 15:18:39 +0000
+Message-ID: <34295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34291#pullrequestreview-91866636
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34295
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Scanned nixos/release-combined.nix @ a4f433c. Filtered out previously reported CVEs. May contain false positives.
 
-```
-Package ‘sage-8.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/applications/science/math/sage/default.nix:195 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+### coreutils-8.29 ([search](https://search.nix.gsc.io/?q=coreutils&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=coreutils+in%3Apath&type=Code))
+ - [x] [CVE-2017-18018](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-18018)
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+Cc: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7, @grahamc
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+Contact @ckauhaus for any questions.
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34295
