@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: 8.0 -> 8.1, fix sandbox build
-Date: Fri, 26 Jan 2018 22:02:45 +0000
-Message-ID: <34291.c360916726@nixpkgs.nixlore.dev>
-In-Reply-To: <34291@nixpkgs.nixlore.dev>
-References: <34291@nixpkgs.nixlore.dev>
+Subject: Re: Add fmod to pkgs.fmod
+Date: Fri, 26 Jan 2018 22:11:52 +0000
+Message-ID: <34279.c360918623@nixpkgs.nixlore.dev>
+In-Reply-To: <34279@nixpkgs.nixlore.dev>
+References: <34279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34291#issuecomment-360916726
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34279#issuecomment-360918623
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There goes my plan to improve builder utilisation…
+See https://github.com/NixOS/nixpkgs/issues/10213
