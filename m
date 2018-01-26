@@ -1,30 +1,22 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GHCJS: no Cabal in the global package database
-Date: Fri, 26 Jan 2018 18:07:07 +0000
-Message-ID: <32847.c360859817@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2018 21:34:36 +0000
+Message-ID: <32847.c360910441@nixpkgs.nixlore.dev>
 In-Reply-To: <32847@nixpkgs.nixlore.dev>
 References: <32847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32847#issuecomment-360859817
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32847#issuecomment-360910441
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No luck, still missing Cabal:
-
 ```
-{
-  "owner": "NixOS",
-  "repo": "nixpkgs",
-  "rev": "15ce244d0cb123648e6a99086d10af122834fc41",
-  "sha256": "01xrgxf31m5jzcsfha5y08lbm7hgrm6dcvc4ykrh81fcgz52nvcy"
-}
-```
-```
-$ ghcjs-pkg list
-/nix/store/r7wzzjlhdfcwf36zkyxv7zhzid8hajdc-ghcjs-0.2.020170323/lib/ghcjs-0.2.020170323/package.conf.d
+$ nix-shell -p "haskell.packages.ghcjsHEAD.ghcWithPackages (hp: [ hp.Cabal ])"
+nix-shell> ghcjs-pkg list
+/nix/store/4ijhgv9zdc7m7iwijj8s8hd2iczmqmba-ghcjs-0.2.020170323-with-packages/lib/ghcjs-0.2.020170323/package.conf.d
+    Cabal-1.24.0.0
     array-0.5.1.1
     base-4.9.0.0
     binary-0.8.3.0
@@ -50,3 +42,5 @@ $ ghcjs-pkg list
     transformers-0.5.2.0
     unix-2.7.2.0
 ```
+
+Does that help?
