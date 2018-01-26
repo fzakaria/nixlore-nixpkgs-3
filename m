@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Fri, 26 Jan 2018 13:32:46 +0000
-Message-ID: <34188.c360785349@nixpkgs.nixlore.dev>
-In-Reply-To: <34188@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postfix: fix default postfix config
+Date: Fri, 26 Jan 2018 13:33:49 +0000
+Message-ID: <34060.merged.1516973629@nixpkgs.nixlore.dev>
+In-Reply-To: <34060@nixpkgs.nixlore.dev>
+References: <34060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#issuecomment-360785349
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34060
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And finally, I think the package should actually go into `python-packages.nix` since it also provides a Python API: https://dev-docs.home-assistant.io/en/dev/
+Merged into master as 1c2e33f3cfe0278b15629b0b22a0cf7e3cfacc86.
