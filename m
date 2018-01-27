@@ -1,52 +1,36 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cpupower: enable cross compilation
-Date: Sat, 27 Jan 2018 01:36:36 +0000
-Message-ID: <34312.patch.84f54b898aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <34312@nixpkgs.nixlore.dev>
-References: <34312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: Remove two tiny old cross hacks
+Date: Sat, 27 Jan 2018 01:52:59 +0000
+Message-ID: <34313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34312/commits/84f54b898aaffb67254628e89803a49e8836ee03
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34313
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cpupower/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/cpupower/default.nix b/pkgs/os-specific/linux/cpupower/default.nix
-index d6d529627e24..7cde965d2153 100644
---- a/pkgs/os-specific/linux/cpupower/default.nix
-+++ b/pkgs/os-specific/linux/cpupower/default.nix
-@@ -1,22 +1,21 @@
--{ stdenv, fetchurl, kernel, coreutils, pciutils, gettext }:
-+{ stdenv, buildPackages, fetchurl, kernel, pciutils, gettext }:
- 
- stdenv.mkDerivation {
-   name = "cpupower-${kernel.version}";
- 
-   src = kernel.src;
- 
--  buildInputs = [ coreutils pciutils gettext ];
-+  nativeBuildInputs = [ gettext ];
-+  buildInputs = [ pciutils ];
- 
-   configurePhase = ''
-     cd tools/power/cpupower
--    sed -i 's,/bin/true,${coreutils}/bin/true,' Makefile
--    sed -i 's,/bin/pwd,${coreutils}/bin/pwd,' Makefile
--    sed -i 's,/usr/bin/install,${coreutils}/bin/install,' Makefile
-+    sed -i 's,/bin/true,${buildPackages.coreutils}/bin/true,' Makefile
-+    sed -i 's,/bin/pwd,${buildPackages.coreutils}/bin/pwd,' Makefile
-+    sed -i 's,/usr/bin/install,${buildPackages.coreutils}/bin/install,' Makefile
-   '';
- 
--  buildPhase = ''
--    make
--  '';
-+  makeFlags = [ "CROSS=${stdenv.cc.targetPrefix}" ];
- 
-   installPhase = ''
-     make \
+ - Name is already suffixed
+ - Env vars are already exported
+
+###### Things done
+
+https://hydra.nixos.org/jobset/nixpkgs/ericson2314-cross-trunk
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34313
+base-commit: 7f1c5a124c5eea0930fbbcb642e13c78681aee75
