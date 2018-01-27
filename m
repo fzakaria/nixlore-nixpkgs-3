@@ -1,31 +1,39 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dtools: 2.078.0 -> 2.078.1
-Date: Sat, 27 Jan 2018 10:47:15 +0000
-Message-ID: <34325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dtools: 2.078.0 -> 2.078.1
+Date: Sat, 27 Jan 2018 10:47:16 +0000
+Message-ID: <34325.patch.820d78492d15@nixpkgs.nixlore.dev>
+In-Reply-To: <34325@nixpkgs.nixlore.dev>
+References: <34325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34325/commits/820d78492d15487e197760287dba00e82671372f
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/dtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34325
-base-commit: cca2c2014a2eaccbb6a3d97e478d7c9cb5048227
+diff --git a/pkgs/development/tools/dtools/default.nix b/pkgs/development/tools/dtools/default.nix
+index b6774fe24168..daa25de95080 100644
+--- a/pkgs/development/tools/dtools/default.nix
++++ b/pkgs/development/tools/dtools/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dtools-${version}";
+-  version = "2.078.0";
++  version = "2.078.1";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       owner = "dlang";
+       repo = "dmd";
+       rev = "v${version}";
+-      sha256 = "1ia4swyq0xqppnpmcalh2yxywdk2gv3kvni2abx1mq6wwqgmwlcr";
++      sha256 = "0b9lphh4g3r9cyzv4wcfppv9j3w952vvwv615za23acgwav3mqg2";
+       name = "dmd";
+     })
+     (fetchFromGitHub {
