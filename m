@@ -1,35 +1,76 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib: Platform attribute cleanup
-Date: Sat, 27 Jan 2018 01:56:47 +0000
-Message-ID: <34315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib: Remove examples platforms' `bigEndian` attr
+Date: Sat, 27 Jan 2018 01:56:48 +0000
+Message-ID: <34315.patch.46d501af3455@nixpkgs.nixlore.dev>
+In-Reply-To: <34315@nixpkgs.nixlore.dev>
+References: <34315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34315/commits/46d501af3455aaf73796fd2906acb112f9455d1e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Progress towards #34274
-
-###### Things done
-
-No native hashes should be changed. Only cross openssl's hash should be changed.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+They still have `parsed.cpu.significantByte` which has the same info.
 ---
+ lib/systems/examples.nix        | 5 -----
+ pkgs/top-level/all-packages.nix | 1 -
+ 2 files changed, 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34315
-base-commit: 7f1c5a124c5eea0930fbbcb642e13c78681aee75
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 8d7d2440e889..31d96ab28f72 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -11,7 +11,6 @@ rec {
+ 
+   sheevaplug = rec {
+     config = "armv5tel-unknown-linux-gnueabi";
+-    bigEndian = false;
+     arch = "armv5tel";
+     float = "soft";
+     libc = "glibc";
+@@ -21,7 +20,6 @@ rec {
+ 
+   raspberryPi = rec {
+     config = "armv6l-unknown-linux-gnueabihf";
+-    bigEndian = false;
+     arch = "armv6l";
+     float = "hard";
+     fpu = "vfp";
+@@ -32,7 +30,6 @@ rec {
+ 
+   armv7l-hf-multiplatform = rec {
+     config = "arm-unknown-linux-gnueabihf";
+-    bigEndian = false;
+     arch = "armv7-a";
+     float = "hard";
+     fpu = "vfpv3-d16";
+@@ -43,7 +40,6 @@ rec {
+ 
+   aarch64-multiplatform = rec {
+     config = "aarch64-unknown-linux-gnu";
+-    bigEndian = false;
+     arch = "aarch64";
+     libc = "glibc";
+     platform = platforms.aarch64-multiplatform;
+@@ -68,7 +64,6 @@ rec {
+ 
+   fuloongminipc = rec {
+     config = "mips64el-unknown-linux-gnu";
+-    bigEndian = false;
+     arch = "mips";
+     float = "hard";
+     libc = "glibc";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dddadcf2b7eb..c7fe74da62e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5363,7 +5363,6 @@ with pkgs;
+           # Ben Nanonote system
+           crossSystem = {
+             config = crossPrefix;
+-            bigEndian = true;
+             arch = "mips";
+             float = "soft";
+             libc = "uclibc";
