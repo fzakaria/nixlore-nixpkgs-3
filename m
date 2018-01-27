@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: fix connector-c library install_name on darwin
-Date: Sat, 27 Jan 2018 22:54:58 +0000
-Message-ID: <34345.r92038283@nixpkgs.nixlore.dev>
-In-Reply-To: <34345@nixpkgs.nixlore.dev>
-References: <34345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd: 2.078.0 -> 2.078.1
+Date: Sat, 27 Jan 2018 23:17:45 +0000
+Message-ID: <34324.c361023495@nixpkgs.nixlore.dev>
+In-Reply-To: <34324@nixpkgs.nixlore.dev>
+References: <34324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34345#pullrequestreview-92038283
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34324#issuecomment-361023495
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+Oh, if that's a major version bump I agree that we shouldn't backport without reason.
 
-```
-** testing if installed package can be loaded
-* DONE (rgdal)
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g6d9riz2yb3wrbcc9wglrrkhjn67dj7p-r-rgdal-1.2-16
-shrinking /nix/store/g6d9riz2yb3wrbcc9wglrrkhjn67dj7p-r-rgdal-1.2-16/library/rgdal/libs/rgdal.so
-strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/g6d9riz2yb3wrbcc9wglrrkhjn67dj7p-r-rgdal-1.2-16
-checking for references to /tmp/nix-build-r-rgdal-1.2-16.drv-0 in /nix/store/g6d9riz2yb3wrbcc9wglrrkhjn67dj7p-r-rgdal-1.2-16...
-/nix/store/6kl22pij3n5qppcmlg3a6m8ny19yylqj-mariadb-10.2.12
-/nix/store/g6d9riz2yb3wrbcc9wglrrkhjn67dj7p-r-rgdal-1.2-16
-```
-Full log: https://logs.nix.gsc.io/?key=nixos/nixpkgs.34345
+I do have permissions to use ofborg, but I just built this locally. Thanks for the concern anyway! :)
