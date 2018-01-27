@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dub: 1.6.0 -> 1.7.1
-Date: Sat, 27 Jan 2018 19:41:01 +0000
-Message-ID: <34326.r92033799@nixpkgs.nixlore.dev>
-In-Reply-To: <34326@nixpkgs.nixlore.dev>
-References: <34326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitolite: 3.6.3 -> 3.6.7
+Date: Sat, 27 Jan 2018 20:17:09 +0000
+Message-ID: <34341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34326#pullrequestreview-92033799
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34341
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+###### Motivation for this change
+More features in newer version.
+VERSION file contains (unknown) due to lack of proper git repository during build
 
-```
-Linking...
-Running ./test/subpackage-ref/test
-Edit source/app.d to start your project.
-installing
-post-installation fixup
-strip is /nix/store/i1zz228nl3bljcbb83fq0rq7lr7nvv4y-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/np5ykzd3nh6d2iakwrqsc7n09iih9fj6-dubUnittests-1.7.1
-building '/nix/store/2rv5g0a0069i6h3cza6cpclpd9kapwqb-dub-1.7.1.drv'...
-installing
-/nix/store/rr24mdglqdi091xfwknk9b47idk1kyvk-dub-1.7.1
-```
-Full log: https://logs.nix.gsc.io/?key=nixos/nixpkgs.34326
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34341
+base-commit: 355a6ca18971b75219fa6bcf20902a2ac2d9b3e3
