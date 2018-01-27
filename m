@@ -1,28 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-zsh-completions only works when installed in the profile
-Date: Sat, 27 Jan 2018 15:38:53 +0000
-Message-ID: <34333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Duplicate overlaying unless stdenvOverrides comes last
+Date: Sat, 27 Jan 2018 15:42:10 +0000
+Message-ID: <34332.r92028135@nixpkgs.nixlore.dev>
+In-Reply-To: <34332@nixpkgs.nixlore.dev>
+References: <34332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34333
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34332#pullrequestreview-92028135
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have ``environment.systemPackages = [ nix-zsh-completions ];`` in my config.
-When I type ``nix-env -TAB`` I get no completion, or completion of a filename containing ``-``.
-When I run ``nix-env -f $NIXPKGS -iA nix-zsh-completions``, open a new shell and try again, it works as expected.
+Approved.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.14, NixOS, 18.03.git.cb8ff8f (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(bart): `""`
- - channels(root): `"nixos-18.03pre126246.a4f433c03cc"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+Great sluething! I'll wait for @nbp's final approval but looks good to me.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34333
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
