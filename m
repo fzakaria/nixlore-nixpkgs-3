@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectre-meltdown-checker: 0.32 -> 0.33
-Date: Sat, 27 Jan 2018 09:05:22 +0000
-Message-ID: <34320.c360971390@nixpkgs.nixlore.dev>
-In-Reply-To: <34320@nixpkgs.nixlore.dev>
-References: <34320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq: 2.3.3 -> 2.3.4
+Date: Sat, 27 Jan 2018 09:13:06 +0000
+Message-ID: <34321.rc164267815@nixpkgs.nixlore.dev>
+In-Reply-To: <34321.rc164267636@nixpkgs.nixlore.dev>
+References: <34321@nixpkgs.nixlore.dev> <34321.rc164267636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34320#issuecomment-360971390
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34321#discussion_r164267815
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @andir
+> diff --git a/pkgs/development/tools/yq/default.nix b/pkgs/development/tools/yq/default.nix
+> @@ -4,7 +4,7 @@ buildPythonApplication rec {
+>  
+>    name = "${pname}-${version}";
+
+Done
