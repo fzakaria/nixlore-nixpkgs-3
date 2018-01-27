@@ -1,19 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
-Date: Sat, 27 Jan 2018 15:27:46 +0000
-Message-ID: <33903.c360992074@nixpkgs.nixlore.dev>
-In-Reply-To: <33903@nixpkgs.nixlore.dev>
-References: <33903@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop failed to run
+Date: Sat, 27 Jan 2018 15:56:48 +0000
+Message-ID: <33729.c360993942@nixpkgs.nixlore.dev>
+In-Reply-To: <33729@nixpkgs.nixlore.dev>
+References: <33729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#issuecomment-360992074
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33729#issuecomment-360993942
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still a bit messy but at least it becomes usable by others (I think);
-You can generate the packages via this command
-```
-nixpkgs$ maintainers/scripts/update-luarocks-packages.sh >  pkgs/top-level/lua-generated-packages.nix
-```
+@yegle Could it be possible that nixos-unstable was at 95880aaf062 (unfortunately nixos-unstable is often a bit behind master)? Currently nixos-unstable is based on 95880aaf062 which contains the fix (a03b2b99af92a97198c903436823d3135a5f6e49). Could you try updating your channel and running `nix-shell -p tdesktop --pure` again?
