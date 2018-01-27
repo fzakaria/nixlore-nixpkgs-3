@@ -1,42 +1,27 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vagrant: Make bsdtar available to extract boxes
-Date: Sat, 27 Jan 2018 23:49:53 +0000
-Message-ID: <34347.patch.9c33aa846598@nixpkgs.nixlore.dev>
-In-Reply-To: <34347@nixpkgs.nixlore.dev>
-References: <34347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dub: 1.6.0 -> 1.7.1
+Date: Sat, 27 Jan 2018 23:50:06 +0000
+Message-ID: <34326.rc164284763@nixpkgs.nixlore.dev>
+In-Reply-To: <34326.patch.b07f0f9eece7@nixpkgs.nixlore.dev>
+References: <34326@nixpkgs.nixlore.dev> <34326.patch.b07f0f9eece7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34347/commits/9c33aa8465989bce3725c0130758851a8afbb619
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34326#discussion_r164284763
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vagrant/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
+> @@ -4,18 +4,34 @@ let
+> [...]
+>        repo = "dub";
+>        rev = "v${version}";
+> -      sha256 = "1xjr5pp263lbcd4harxy1ybh7q0kzj9iyy63ji6pn66fizrgm7zk";
+> +      sha256 = "09bcc9bq2z1rbm8sdip1l81y5p8q13r30k02lzifyasiplrnpvlv";
+>      };
+>  
+>      postPatch = ''
+> +      # TODO Remove with next release which contains https://github.com/dlang/dub/pull/1354
 
-diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index 714935513f74..5d967ba81271 100644
---- a/pkgs/development/tools/vagrant/default.nix
-+++ b/pkgs/development/tools/vagrant/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby }:
-+{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive }:
- 
- let
-   version = "2.0.1";
-@@ -36,9 +36,12 @@ in buildRubyGem rec {
-     ./unofficial-installation-nowarn.patch
-   ];
- 
-+  # PATH additions:
-+  #   - libarchive: Make `bsdtar` available for extracting downloaded boxes
-   postInstall = ''
-     wrapProgram "$out/bin/vagrant" \
--      --set GEM_PATH "${deps}/lib/ruby/gems/${ruby.version.libDir}"
-+      --set GEM_PATH "${deps}/lib/ruby/gems/${ruby.version.libDir}" \
-+      --prefix PATH ':' "${lib.getBin libarchive}/bin"
-   '';
- 
-   passthru = {
+Why not just apply https://patch-diff.githubusercontent.com/raw/dlang/dub/pull/1354.patch in `patches`?
