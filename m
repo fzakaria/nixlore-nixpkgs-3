@@ -1,27 +1,39 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdp: 1.0.10 -> 1.0.12
-Date: Sat, 27 Jan 2018 07:41:51 +0000
-Message-ID: <34319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdp: 1.0.10 -> 1.0.12
+Date: Sat, 27 Jan 2018 07:41:52 +0000
+Message-ID: <34319.patch.8b3e0561f513@nixpkgs.nixlore.dev>
+In-Reply-To: <34319@nixpkgs.nixlore.dev>
+References: <34319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34319/commits/8b3e0561f5138050eb739569d1df1522380a7bbe
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/mdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34319
-base-commit: 9c95eb828ab6cc7b022197f68e1e0a8ce4241d89
+diff --git a/pkgs/applications/misc/mdp/default.nix b/pkgs/applications/misc/mdp/default.nix
+index f627a3cda22f..9e584217c598 100644
+--- a/pkgs/applications/misc/mdp/default.nix
++++ b/pkgs/applications/misc/mdp/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.0.10";
++  version = "1.0.12";
+   name = "mdp-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "visit1985";
+     repo = "mdp";
+     rev = version;
+-    sha256 = "1swp1hqryai84c8dpzsvjpgg5rz2vnn2vrp0dhwy8r0qgpmby2nn";
++    sha256 = "04izj9i9rxmgswjh2iawqs6qglfv44zfv042smmcvfh1pm43361i";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
