@@ -1,33 +1,34 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] distrho: Fix build on non x86_64 platforms
-Date: Sat, 27 Jan 2018 04:16:11 +0000
-Message-ID: <34316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distrho: Fix build on non x86_64 platforms
+Date: Sat, 27 Jan 2018 04:16:12 +0000
+Message-ID: <34316.patch.99fbbaa385cd@nixpkgs.nixlore.dev>
+In-Reply-To: <34316@nixpkgs.nixlore.dev>
+References: <34316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34316/commits/99fbbaa385cd7c2678043bbb96be1a885fe47574
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/distrho/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-cc @magnetophon
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34316
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
+index a6a7ad22fa1a..f4bfac25f241 100644
+--- a/pkgs/applications/audio/distrho/default.nix
++++ b/pkgs/applications/audio/distrho/default.nix
+@@ -21,7 +21,10 @@ stdenv.mkDerivation rec {
+     xorg.libXinerama xorg.libXrender ladspa-sdk
+   ];
+ 
+-  buildPhase = ''
++  buildPhase = with stdenv; ''
++    # Remove x86_64 specific optimisations
++    ${if system != "x86_64-linux" then "export LINUX_EMBED=1" else ""}
++
+     sh ./scripts/premake-update.sh linux
+     make lv2
+   '';
