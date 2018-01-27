@@ -1,38 +1,34 @@
-From: =?utf-8?b?TmV0aXggKEVzcGluZXQgRnJhbmPMp29pcyk=?= <dev.espinetfrancois@gmail.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sshd: added missing systemd controls
-Date: Sat, 27 Jan 2018 15:12:43 +0000
-Message-ID: <34331.patch.723b5f861f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <34331@nixpkgs.nixlore.dev>
-References: <34331@nixpkgs.nixlore.dev>
+Subject: Re: overrideAttrs and overlays don't play well together (overrides get invoked twice)
+Date: Sat, 27 Jan 2018 15:22:31 +0000
+Message-ID: <34086.c360991748@nixpkgs.nixlore.dev>
+In-Reply-To: <34086@nixpkgs.nixlore.dev>
+References: <34086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34331/commits/723b5f861f1ec954bc028fc0de0f4d7b0b606594
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34086#issuecomment-360991748
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added after= and requires= systemd order options.
-Without the two options, sshd fails to start if
-ip binding is configured in ssh_config (because
-ip address is not defined when sshd starts)
+Okay, I think I may have wrapped my head around this one.  The final bootstrap stage (provide by _stdenv/linux/default.nix_) provides the following `stdenv.overrides`overlay to the `stdenvOverrides` overlay (provide by _stage.nix_) which passes the previous  stages `stdenv` tools through.  
 
-This fixes issue #30903 for sshd service.
----
- nixos/modules/services/networking/ssh/sshd.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+```nix
+      overrides = self: super: {
+        inherit (prevStage)
+          gzip bzip2 xz bash coreutils diffutils findutils gawk
+          glibc gnumake gnused gnutar gnugrep gnupatch patchelf
+          attr acl paxctl zlib pcre;
+      } // lib.optionalAttrs (super.targetPlatform == localSystem) {
+        # Need to get rid of these when cross-compiling.
+        inherit (prevStage) binutils binutils-raw;
+        gcc = cc;
+      };
+```
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index e50c4dbacf36..0566a50f26d3 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -257,7 +257,8 @@ in
-         service =
-           { description = "SSH Daemon";
-             wantedBy = optional (!cfg.startWhenNeeded) "multi-user.target";
--            after = [ "network.target" ];
-+            after = [ "network-online.target" ];
-+            requires = [ "network-online.target" ];
-             stopIfChanged = false;
-             path = [ cfgc.package pkgs.gawk ];
-             environment.LD_LIBRARY_PATH = nssModulesPath;
+The problem with this is the  previous stages `stdenv` tools  have  already had the overlay stack  applied to them.  Bringing them forward into the next stage results in the all the overlay stack following `stdenvOverrides` (which is currently `[ configOverrides ] ++ overlays`) being applied to them again.
+
+Note that this is  actually a general issue for the whole bootstrapping `stdenv.overrides`  overlay system.  Any tools brought forward from the previous stage via the `stdenv.overrides` is going to suffer  from this and windup with the remainder of the overlay stack applied again to them.
+
+Possibly `stdenvOverrides`  should always be at the end of overlays list in _stage.nix_.  If  it is only used to bring packages forward, this could be valid as previous packages will already have the overlays applied to them.    I don't  know if this is correct, but I'll submit a pull request.
