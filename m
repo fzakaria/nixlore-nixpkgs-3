@@ -1,223 +1,200 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monero: build libmonero-wallet
-Date: Sat, 27 Jan 2018 00:28:18 +0000
-Message-ID: <34311.patch.7ecafaffa484@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monero-gui: init at 0.11.1.0
+Date: Sat, 27 Jan 2018 00:28:19 +0000
+Message-ID: <34311.patch.717bea49836b@nixpkgs.nixlore.dev>
 In-Reply-To: <34311@nixpkgs.nixlore.dev>
 References: <34311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34311/commits/7ecafaffa484934c89855726e4d006ba30688a33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34311/commits/717bea49836b592b55a552aed281dc8fdd55e4de
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../altcoins/monero/build-wallet-rpc.patch    | 78 +++++++++++++++++++
- pkgs/applications/altcoins/monero/default.nix | 46 +++++++++++
- pkgs/applications/misc/monero/default.nix     | 44 -----------
- pkgs/top-level/all-packages.nix               |  2 +-
- 4 files changed, 125 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/applications/altcoins/monero/build-wallet-rpc.patch
- create mode 100644 pkgs/applications/altcoins/monero/default.nix
- delete mode 100644 pkgs/applications/misc/monero/default.nix
+ .../altcoins/monero-gui/default.nix           | 89 +++++++++++++++++++
+ .../altcoins/monero-gui/move-log-file.patch   | 42 +++++++++
+ .../monero-gui/move-translations-dir.patch    | 14 +++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 147 insertions(+)
+ create mode 100644 pkgs/applications/altcoins/monero-gui/default.nix
+ create mode 100644 pkgs/applications/altcoins/monero-gui/move-log-file.patch
+ create mode 100644 pkgs/applications/altcoins/monero-gui/move-translations-dir.patch
 
-diff --git a/pkgs/applications/altcoins/monero/build-wallet-rpc.patch b/pkgs/applications/altcoins/monero/build-wallet-rpc.patch
+diff --git a/pkgs/applications/altcoins/monero-gui/default.nix b/pkgs/applications/altcoins/monero-gui/default.nix
 new file mode 100644
-index 000000000000..5436332db802
+index 000000000000..0d2899b2e649
 --- /dev/null
-+++ b/pkgs/applications/altcoins/monero/build-wallet-rpc.patch
-@@ -0,0 +1,78 @@
-+diff --git a/src/wallet/CMakeLists.txt b/src/wallet/CMakeLists.txt
-+index 63908005..f6656d5c 100644
-+--- a/src/wallet/CMakeLists.txt
-++++ b/src/wallet/CMakeLists.txt
-+@@ -86,43 +86,40 @@ target_link_libraries(wallet
-+     ${EXTRA_LIBRARIES})
-+ add_dependencies(wallet version)
-+ 
-+-if (NOT BUILD_GUI_DEPS)
-+-  set(wallet_rpc_sources
-+-    wallet_rpc_server.cpp)
-++set(wallet_rpc_sources
-++  wallet_rpc_server.cpp)
-+ 
-+-  set(wallet_rpc_headers)
-++set(wallet_rpc_headers)
-+ 
-+-  set(wallet_rpc_private_headers
-+-    wallet_rpc_server.h)
-++set(wallet_rpc_private_headers
-++  wallet_rpc_server.h)
-+ 
-+-  monero_private_headers(wallet_rpc_server
-+-    ${wallet_rpc_private_headers})
-+-  monero_add_executable(wallet_rpc_server
-+-    ${wallet_rpc_sources}
-+-    ${wallet_rpc_headers}
-+-    ${wallet_rpc_private_headers})
-+-
-+-  target_link_libraries(wallet_rpc_server
-+-    PRIVATE
-+-      wallet
-+-      epee
-+-      rpc
-+-      cryptonote_core
-+-      cncrypto
-+-      common
-+-      ${Boost_CHRONO_LIBRARY}
-+-      ${Boost_PROGRAM_OPTIONS_LIBRARY}
-+-      ${Boost_FILESYSTEM_LIBRARY}
-+-      ${Boost_THREAD_LIBRARY}
-+-      ${CMAKE_THREAD_LIBS_INIT}
-+-      ${EXTRA_LIBRARIES})
-+-  add_dependencies(wallet_rpc_server version)
-+-  set_property(TARGET wallet_rpc_server
-+-    PROPERTY
-+-      OUTPUT_NAME "monero-wallet-rpc")
-+-  install(TARGETS wallet_rpc_server DESTINATION bin)
-+-endif()
-++monero_private_headers(wallet_rpc_server
-++  ${wallet_rpc_private_headers})
-++monero_add_executable(wallet_rpc_server
-++  ${wallet_rpc_sources}
-++  ${wallet_rpc_headers}
-++  ${wallet_rpc_private_headers})
-+ 
-++target_link_libraries(wallet_rpc_server
-++  PRIVATE
-++    wallet
-++    epee
-++    rpc
-++    cryptonote_core
-++    cncrypto
-++    common
-++    ${Boost_CHRONO_LIBRARY}
-++    ${Boost_PROGRAM_OPTIONS_LIBRARY}
-++    ${Boost_FILESYSTEM_LIBRARY}
-++    ${Boost_THREAD_LIBRARY}
-++    ${CMAKE_THREAD_LIBS_INIT}
-++    ${EXTRA_LIBRARIES})
-++add_dependencies(wallet_rpc_server version)
-++set_property(TARGET wallet_rpc_server
-++  PROPERTY
-++    OUTPUT_NAME "monero-wallet-rpc")
-++install(TARGETS wallet_rpc_server DESTINATION bin)
-+ 
-+ # build and install libwallet_merged only if we building for GUI
-+ if (BUILD_GUI_DEPS)
-diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
-new file mode 100644
-index 000000000000..4b1e9cd4ea3e
---- /dev/null
-+++ b/pkgs/applications/altcoins/monero/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchpatch, fetchFromGitHub, cmake
-+, boost, miniupnpc, openssl, pkgconfig, unbound
++++ b/pkgs/applications/altcoins/monero-gui/default.nix
+@@ -0,0 +1,89 @@
++{ stdenv, fetchFromGitHub
++, makeWrapper, makeDesktopItem
++, qtbase, qmake, qtmultimedia, qttools
++, qtgraphicaleffects, qtdeclarative
++, qtlocation, qtquickcontrols, qtwebchannel
++, qtwebengine, qtx11extras, qtxmlpatterns
++, monero, unbound, readline, boost, libunwind
 +}:
 +
++with stdenv.lib;
++
 +stdenv.mkDerivation rec {
-+  name    = "monero-${version}";
++  name = "monero-gui-${version}";
 +  version = "0.11.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner  = "monero-project";
-+    repo   = "monero";
++    repo   = "monero-gui";
 +    rev    = "v${version}";
-+    sha256 = "0nrpxx6r63ia6ard85d504x2kgaikvrhb5sg93ml70l6djyy1148";
++    sha256 = "01d7apwrv8j8bh7plvvhlnll3ransaha3n6rx19nkgvfn319hswq";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ qmake ];
 +
-+  buildInputs = [ boost miniupnpc openssl unbound ];
++  buildInputs = [
++    qtbase qtmultimedia qtgraphicaleffects
++    qtdeclarative qtlocation qtquickcontrols
++    qtwebchannel qtwebengine qtx11extras
++    qtxmlpatterns monero unbound readline
++    boost libunwind makeWrapper
++  ];
 +
 +  patches = [
-+    ./build-wallet-rpc.patch # fixed in next release
++    ./move-log-file.patch
++    ./move-translations-dir.patch
 +  ];
 +
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    "-DBUILD_GUI_DEPS=ON"
-+  ];
-+
-+  doCheck = false;
-+
-+  installPhase = ''
-+    make install
-+    install -Dt "$out/bin/" \
-+      bin/monero-blockchain-export \
-+      bin/monero-blockchain-import \
-+      bin/monero-wallet-rpc
++  postPatch = ''
++    echo '
++      var GUI_VERSION = "${version}";
++      var GUI_MONERO_VERSION = "${getVersion monero}";
++    ' > version.js
++    substituteInPlace monero-wallet-gui.pro \
++      --replace '$$[QT_INSTALL_BINS]/lrelease' '${getDev qttools}/bin/lrelease'
++    substituteInPlace src/daemon/DaemonManager.cpp \
++      --replace 'QApplication::applicationDirPath() + "' '"${monero}/bin'
 +  '';
 +
-+  meta = with stdenv.lib; {
++  makeFlags = [ "INSTALL_ROOT=$(out)" ];
++
++  preBuild = ''
++    sed -i s#/opt/monero-wallet-gui##g Makefile
++    make -C src/zxcvbn-c
++  '';
++
++  desktopItem = makeDesktopItem {
++    name = "monero-wallet-gui";
++    exec = "monero-wallet-gui";
++    icon = "monero";
++    desktopName = "Monero Wallet";
++    genericName = "Wallet";
++    categories  = "Application;Network;Utility;";
++  };
++
++  postInstall = ''
++    # install desktop entry
++    mkdir -p $out/share/applications
++    cp ${desktopItem}/share/applications/* $out/share/applications
++
++    # install translations
++    cp -r release/bin/translations $out/share/
++
++    # install icons
++    for n in 16 24 32 48 64 96 128 256; do
++      size=$n"x"$n
++      mkdir -p $out/share/icons/hicolor/$size/apps
++      cp $src/images/appicons/$size.png \
++         $out/share/icons/hicolor/$size/apps/monero.png
++    done;
++  '';
++
++  meta = {
 +    description = "Private, secure, untraceable currency";
 +    homepage    = https://getmonero.org/;
 +    license     = licenses.bsd3;
 +    platforms   = platforms.all;
-+    maintainers = [ maintainers.ehmry ];
++    maintainers = with maintainers; [ rnhmjoj ];
 +  };
 +}
-diff --git a/pkgs/applications/misc/monero/default.nix b/pkgs/applications/misc/monero/default.nix
-deleted file mode 100644
-index ed2049ee5abe..000000000000
---- a/pkgs/applications/misc/monero/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ stdenv, fetchFromGitHub, cmake, boost, miniupnpc, openssl, pkgconfig, unbound }:
--
--let
--  version = "0.11.1.0";
--in
--stdenv.mkDerivation {
--  name = "monero-${version}";
--
--  src = fetchFromGitHub {
--    owner = "monero-project";
--    repo = "monero";
--    rev = "v${version}";
--    sha256 = "0nrpxx6r63ia6ard85d504x2kgaikvrhb5sg93ml70l6djyy1148";
--  };
--
--  nativeBuildInputs = [ cmake pkgconfig ];
--
--  buildInputs = [ boost miniupnpc openssl unbound ];
--
--  # these tests take a long time and don't
--  # always complete in the build environment
--  postPatch = "sed -i '/add_subdirectory(tests)/d' CMakeLists.txt";
--
--  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
--
--  doCheck = false;
--
--  installPhase = ''
--    install -Dt "$out/bin/" \
--        bin/monerod \
--        bin/monero-blockchain-export \
--        bin/monero-blockchain-import \
--        bin/monero-wallet-cli \
--        bin/monero-wallet-rpc
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Private, secure, untraceable currency";
--    homepage = https://getmonero.org/;
--    license = licenses.bsd3;
--    maintainers = [ maintainers.ehmry ];
--    platforms = [ "x86_64-linux" ];
--  };
--}
+diff --git a/pkgs/applications/altcoins/monero-gui/move-log-file.patch b/pkgs/applications/altcoins/monero-gui/move-log-file.patch
+new file mode 100644
+index 000000000000..928fb32911f5
+--- /dev/null
++++ b/pkgs/applications/altcoins/monero-gui/move-log-file.patch
+@@ -0,0 +1,42 @@
++diff --git a/main.cpp b/main.cpp
++index 1a9a979..2316929 100644
++--- a/main.cpp
+++++ b/main.cpp
++@@ -74,10 +74,6 @@ int main(int argc, char *argv[])
++ //    qDebug() << "High DPI auto scaling - enabled";
++ //#endif
++ 
++-    // Log settings
++-    Monero::Wallet::init(argv[0], "monero-wallet-gui");
++-//    qInstallMessageHandler(messageHandler);
++-
++     MainApp app(argc, argv);
++ 
++     qDebug() << "app startd";
++@@ -86,6 +82,13 @@ int main(int argc, char *argv[])
++     app.setOrganizationDomain("getmonero.org");
++     app.setOrganizationName("monero-project");
++ 
+++    // Log settings
+++    QString logfile =
+++      QStandardPaths::writableLocation(QStandardPaths::CacheLocation)
+++      + "/monero-wallet-gui.log";
+++    Monero::Wallet::init(argv[0], logfile.toUtf8().constData());
+++
+++
++     filter *eventFilter = new filter;
++     app.installEventFilter(eventFilter);
++ 
++diff --git a/src/libwalletqt/Wallet.cpp b/src/libwalletqt/Wallet.cpp
++index 8525bf3..6967b24 100644
++--- a/src/libwalletqt/Wallet.cpp
+++++ b/src/libwalletqt/Wallet.cpp
++@@ -613,7 +613,7 @@ QString Wallet::getDaemonLogPath() const
++ 
++ QString Wallet::getWalletLogPath() const
++ {
++-    return QCoreApplication::applicationDirPath() + "/monero-wallet-gui.log";
+++    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/monero-wallet-gui.log";
++ }
++ 
++ Wallet::Wallet(Monero::Wallet *w, QObject *parent)
+diff --git a/pkgs/applications/altcoins/monero-gui/move-translations-dir.patch b/pkgs/applications/altcoins/monero-gui/move-translations-dir.patch
+new file mode 100644
+index 000000000000..29bb56301547
+--- /dev/null
++++ b/pkgs/applications/altcoins/monero-gui/move-translations-dir.patch
+@@ -0,0 +1,14 @@
++diff --git a/TranslationManager.cpp b/TranslationManager.cpp
++index fa39d35..5a410f7 100644
++--- a/TranslationManager.cpp
+++++ b/TranslationManager.cpp
++@@ -29,7 +29,7 @@ bool TranslationManager::setLanguage(const QString &language)
++ #ifdef Q_OS_MACX
++     QString dir = qApp->applicationDirPath() + "/../Resources/translations";
++ #else
++-    QString dir = qApp->applicationDirPath() + "/translations";
+++    QString dir = qApp->applicationDirPath() + "/../share/translations";
++ #endif
++ 
++     QString filename = "monero-core_" + language;
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b24c98499cb..b434d9b8e5a7 100644
+index b434d9b8e5a7..0cae65dd8f60 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16097,7 +16097,7 @@ with pkgs;
+@@ -16099,6 +16099,8 @@ with pkgs;
  
-   mod-distortion = callPackage ../applications/audio/mod-distortion { };
+   monero = callPackage ../applications/altcoins/monero { };
  
--  monero = callPackage ../applications/misc/monero { };
-+  monero = callPackage ../applications/altcoins/monero { };
- 
++  monero-gui = libsForQt5.callPackage ../applications/altcoins/monero-gui { };
++
    xmr-stak = callPackage ../applications/misc/xmr-stak {
      hwloc = hwloc-nox;
+   };
