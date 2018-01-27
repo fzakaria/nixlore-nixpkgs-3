@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-wmiplus: init at 1.64
-Date: Sat, 27 Jan 2018 04:11:51 +0000
-Message-ID: <34250.r92016307@nixpkgs.nixlore.dev>
-In-Reply-To: <34250@nixpkgs.nixlore.dev>
-References: <34250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] distrho: Fix build on non x86_64 platforms
+Date: Sat, 27 Jan 2018 04:16:11 +0000
+Message-ID: <34316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34250#pullrequestreview-92016307
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34316
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hvds13x07mw0b6ghw805qiazszdj659l-sensu-check-wmiplus-1.63
-strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hvds13x07mw0b6ghw805qiazszdj659l-sensu-check-wmiplus-1.63/bin 
-patching script interpreter paths in /nix/store/hvds13x07mw0b6ghw805qiazszdj659l-sensu-check-wmiplus-1.63
-checking for references to /tmp/nix-build-sensu-check-wmiplus-1.63.drv-0 in /nix/store/hvds13x07mw0b6ghw805qiazszdj659l-sensu-check-wmiplus-1.63...
-/nix/store/hvds13x07mw0b6ghw805qiazszdj659l-sensu-check-wmiplus-1.63
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @magnetophon
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34316
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
