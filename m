@@ -1,29 +1,42 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yq: 2.3.3 -> 2.3.4
-Date: Sat, 27 Jan 2018 07:54:54 +0000
-Message-ID: <34321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yq: 2.3.3 -> 2.3.4
+Date: Sat, 27 Jan 2018 07:54:55 +0000
+Message-ID: <34321.patch.cda71dc907af@nixpkgs.nixlore.dev>
+In-Reply-To: <34321@nixpkgs.nixlore.dev>
+References: <34321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34321/commits/cda71dc907af3552e45a31825943c1d528ef1b7d
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update yq to the last version
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/yq/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34321
-base-commit: 9c95eb828ab6cc7b022197f68e1e0a8ce4241d89
+diff --git a/pkgs/development/tools/yq/default.nix b/pkgs/development/tools/yq/default.nix
+index 6ddea86f1a7c..6fb7f8440ef4 100644
+--- a/pkgs/development/tools/yq/default.nix
++++ b/pkgs/development/tools/yq/default.nix
+@@ -2,9 +2,8 @@
+ 
+ buildPythonApplication rec {
+ 
+-  name = "${pname}-${version}";
+   pname = "yq";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   propagatedBuildInputs = [ pyyaml jq ];
+ 
+@@ -13,7 +12,7 @@ buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "14ywdi464z68qclsqzb8r50rzmypknaz74zmpppkahjigfcfppm3";
++    sha256 = "04ckrlmin8m176iicyfhddp4r0yry5hx306vhfglf8mcp1jkga78";
+   };
+ 
+   meta = with lib; {
