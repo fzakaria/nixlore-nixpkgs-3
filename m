@@ -1,17 +1,17 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "RCHG" <RCHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amarok not working with phonon + gstreamer + pulseaudio + kde5
-Date: Fri, 05 Jan 2018 03:50:55 +0000
-Message-ID: <16588.c355466616@nixpkgs.nixlore.dev>
-In-Reply-To: <16588@nixpkgs.nixlore.dev>
-References: <16588@nixpkgs.nixlore.dev>
+Subject: Re: No way to install OpenJFX (JavaFX for OpenJDK) and use it for development
+Date: Sat, 27 Jan 2018 21:07:28 +0000
+Message-ID: <16727.c361015309@nixpkgs.nixlore.dev>
+In-Reply-To: <16727@nixpkgs.nixlore.dev>
+References: <16727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16588#issuecomment-355466616
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16727#issuecomment-361015309
+X-GitHub-Login: RCHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like amarok has been removed in 6c317b62a3b8eb5007b7655640309441b449dd7b / #32927.  There is still amarok-kf5 (#26436), but I haven't tested that.
-
-However, in the course of researching it, I discovered https://www.clementine-player.org/, which is in nixpkgs and after a bit of testing seems to do the main things I used amarok for.  So, if others are running into this problem, I recommend trying clementine as a replacement.
+I am a beginner with Nixos, so I don't know if this would help but:
+https://wiki.openjdk.java.net/display/OpenJFX/Building+OpenJFX
+gives indications about how to build openjfx. Tecnically several nixos packages could be updated once openjfx is installed, for example, JabRef-3.8.1 to JabRef-4.1
