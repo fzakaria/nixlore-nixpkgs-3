@@ -1,22 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.hbmqtt: init at 0.9.1
-Date: Sat, 27 Jan 2018 10:22:02 +0000
-Message-ID: <34322.rc164268900@nixpkgs.nixlore.dev>
-In-Reply-To: <34322.rc164268822@nixpkgs.nixlore.dev>
-References: <34322@nixpkgs.nixlore.dev> <34322.rc164268822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradio: 7.0-> 7.1
+Date: Sat, 27 Jan 2018 10:37:44 +0000
+Message-ID: <34323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34322#discussion_r164268900
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34323
+X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hbmqtt/default.nix b/pkgs/development/python-modules/hbmqtt/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, buildPythonPackage, fetchPypi
-> +, transitions, websockets, passlib, docopt, pyyaml, nose }:
-> +
-> +buildPythonPackage rec {
+###### Motivation for this change
 
-Yes, but `websockets` is py3 only as well, so it's automatic. I'll add it anyway.
+New upstream release:  https://github.com/haecker-felix/gradio/releases/tag/v7.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34323
+base-commit: cca2c2014a2eaccbb6a3d97e478d7c9cb5048227
