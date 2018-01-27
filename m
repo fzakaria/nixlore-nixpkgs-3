@@ -1,37 +1,52 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "Tyson Whitehead" <twhitehead@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level: Duplicate overlaying unless stdenvOverrides comes last
-Date: Sat, 27 Jan 2018 15:34:18 +0000
-Message-ID: <34332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level: Duplicate overlaying unless stdenvOverrides comes last
+Date: Sat, 27 Jan 2018 15:34:19 +0000
+Message-ID: <34332.patch.e6adc52aacf4@nixpkgs.nixlore.dev>
+In-Reply-To: <34332@nixpkgs.nixlore.dev>
+References: <34332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34332/commits/e6adc52aacf4a010c2be5783ed14d032bbfab560
 X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stdenvOverrides overlay is used to bring packages forward during bootstrapping via stdenv.overrides.  These packages have already had the overlays applied to them in the previous boostrapping stage.  If stdenvOverrides is not last in the overlays stack, all remaining overlays will windup being applied again to these packages.
+The stdenvOverrides overlay is used to bring packages forward during
+bootstrapping via stdenv.overrides.  These packages have already had
+the overlays applied to them in the previous boostrapping stage.  If
+stdenvOverrides is not last in the overlays stack, all remaining
+overlays will windup being applied again to these packages.
 
 closes #34086
-
-###### Motivation for this change
-
-See #34086 and above description.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/stage.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34332
-base-commit: 38fbc93f46415d645d8325526e61eecb9ea76343
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 7cddc664570b..de676c5a4210 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -116,7 +116,9 @@ let
+     lib.optionalAttrs allowCustomOverrides
+       ((config.packageOverrides or (super: {})) super);
+ 
+-  # The complete chain of package set builders, applied from top to bottom
++  # The complete chain of package set builders, applied from top to bottom.
++  # stdenvOverlays must be last as it brings package forward from the
++  # previous bootstrapping phases which have already been overlayed.
+   toFix = lib.foldl' (lib.flip lib.extends) (self: {}) ([
+     stdenvBootstappingAndPlatforms
+     platformCompat
+@@ -125,9 +127,9 @@ let
+     splice
+     allPackages
+     aliases
+-    stdenvOverrides
+     configOverrides
+-  ] ++ overlays);
++  ] ++ overlays ++ [
++    stdenvOverrides ]);
+ 
+ in
+   # Return the complete set of packages.
