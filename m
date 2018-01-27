@@ -1,60 +1,40 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmidi: init at 1.7.1
-Date: Sat, 27 Jan 2018 21:34:56 +0000
-Message-ID: <34344.patch.5ba11ca00e0d@nixpkgs.nixlore.dev>
-In-Reply-To: <34344@nixpkgs.nixlore.dev>
-References: <34344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: fix connector-c library install_name on darwin
+Date: Sat, 27 Jan 2018 21:54:24 +0000
+Message-ID: <34345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34344/commits/5ba11ca00e0db937ef12c1af146ed41a7a8329c8
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34345
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pmidi/default.nix | 21 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/audio/pmidi/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/pmidi/default.nix b/pkgs/applications/audio/pmidi/default.nix
-new file mode 100644
-index 000000000000..9f51d3008259
---- /dev/null
-+++ b/pkgs/applications/audio/pmidi/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, alsaLib
-+, version ? "1.7.1"
-+, sourceSha256 ? "051mv6f13c8y13c1iv3279k1hhzpz4fm9sfczhgp9sim2bjdj055"
-+}:
-+stdenv.mkDerivation {
-+  name = "pmidi-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/pmidi/${version}/pmidi-${version}.tar.gz";
-+    sha256 = sourceSha256;
-+  };
-+
-+  buildInputs = [ alsaLib ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://www.parabola.me.uk/alsa/pmidi.html;
-+    description = "A straightforward command line program to play midi files through the ALSA sequencer";
-+    maintainers = with maintainers; [ lheckemann ];
-+    license = licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9302ba1af866..00abdb249bb1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17070,6 +17070,8 @@ with pkgs;
- 
-   peru = callPackage ../applications/version-management/peru {};
- 
-+  pmidi = callPackage ../applications/audio/pmidi { };
-+
-   printrun = callPackage ../applications/misc/printrun { };
- 
-   sddm = libsForQt5.callPackage ../applications/display-managers/sddm { };
+Another build with a broken install_name.
+
+Fixes #34343
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+```
+Estimating rebuild amount by counting changed Hydra jobs.
+    292 x86_64-darwin
+   1411 x86_64-linux
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34345
+base-commit: 32925f082b1fed774f7b860eb58a12d89a808d10
