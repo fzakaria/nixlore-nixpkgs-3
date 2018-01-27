@@ -1,15 +1,15 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fac: 1.0.1 -> 1.0.4, add man page
-Date: Sat, 27 Jan 2018 09:41:21 +0000
-Message-ID: <34317.c360973220@nixpkgs.nixlore.dev>
-In-Reply-To: <34317@nixpkgs.nixlore.dev>
-References: <34317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdp: 1.0.10 -> 1.0.12
+Date: Sat, 27 Jan 2018 09:43:15 +0000
+Message-ID: <34319.c360973318@nixpkgs.nixlore.dev>
+In-Reply-To: <34319@nixpkgs.nixlore.dev>
+References: <34319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34317#issuecomment-360973220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34319#issuecomment-360973318
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! 👍
+@GrahamcOfBorg build mdp
