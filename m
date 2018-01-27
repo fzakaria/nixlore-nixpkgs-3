@@ -1,15 +1,35 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] styx: 0.7.0 -> 0.7.1
-Date: Sat, 27 Jan 2018 01:56:35 +0000
-Message-ID: <34286.c360950799@nixpkgs.nixlore.dev>
-In-Reply-To: <34286@nixpkgs.nixlore.dev>
-References: <34286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib: Platform attribute cleanup
+Date: Sat, 27 Jan 2018 01:56:47 +0000
+Message-ID: <34315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34286#issuecomment-360950799
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34315
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+###### Motivation for this change
+
+Progress towards #34274
+
+###### Things done
+
+No native hashes should be changed. Only cross openssl's hash should be changed.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34315
+base-commit: 7f1c5a124c5eea0930fbbcb642e13c78681aee75
