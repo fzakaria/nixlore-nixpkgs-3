@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update keepass238
-Date: Sun, 28 Jan 2018 19:22:16 +0000
-Message-ID: <34360.r92062834@nixpkgs.nixlore.dev>
-In-Reply-To: <34360@nixpkgs.nixlore.dev>
-References: <34360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ranger: 1.8.1 -> 1.9.0
+Date: Sun, 28 Jan 2018 19:23:23 +0000
+Message-ID: <34362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34360#pullrequestreview-92062834
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34362
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+###### Motivation for this change
 
-[Full log](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34360)
-```
-'Build/KeePassLib/Release/KeePassLib.pdb' -> '/nix/store/lgi5ca6y1767gbjgj9chhhy1wprmf14h-keepass-2.38/lib/dotnet/keepass/KeePassLib.pdb'
-'Build/KeePassLib/Release/KeePassLib.xml' -> '/nix/store/lgi5ca6y1767gbjgj9chhhy1wprmf14h-keepass-2.38/lib/dotnet/keepass/KeePassLib.xml'
-/nix/store/lgi5ca6y1767gbjgj9chhhy1wprmf14h-keepass-2.38 /private/tmp/nix-build-keepass-2.38.drv-0
-/private/tmp/nix-build-keepass-2.38.drv-0
-Created /nix/store/lgi5ca6y1767gbjgj9chhhy1wprmf14h-keepass-2.38/lib/pkgconfig/KeePassLib.pc
-rscFileExt=ico
-glibPreFixupPhase
-post-installation fixup
-patching script interpreter paths in /nix/store/lgi5ca6y1767gbjgj9chhhy1wprmf14h-keepass-2.38
-/nix/store/lgi5ca6y1767gbjgj9chhhy1wprmf14h-keepass-2.38
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34362
+base-commit: d8a345ddafd52e006977905e4535d96a9fa5e6b2
