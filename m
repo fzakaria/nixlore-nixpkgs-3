@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell cannot find installed dictionaries when using nix-shell
-Date: Sun, 28 Jan 2018 15:44:32 +0000
-Message-ID: <34308.c361072266@nixpkgs.nixlore.dev>
-In-Reply-To: <34308@nixpkgs.nixlore.dev>
-References: <34308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monero-gui: init at 0.11.1.0
+Date: Sun, 28 Jan 2018 16:11:50 +0000
+Message-ID: <34311.c361074181@nixpkgs.nixlore.dev>
+In-Reply-To: <34311@nixpkgs.nixlore.dev>
+References: <34311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-361072266
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34311#issuecomment-361074181
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is, make the contents of the `nix-shell` available as a profile?
+@ehmry Thank you!
