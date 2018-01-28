@@ -1,19 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix fails to cross-compile for armv7 due to it using cross-compiled perl during the build
-Date: Sun, 28 Jan 2018 00:38:28 +0000
-Message-ID: <34273.c361028154@nixpkgs.nixlore.dev>
-In-Reply-To: <34273@nixpkgs.nixlore.dev>
-References: <34273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetophonDSP: remove workarounds for:
+Date: Sun, 28 Jan 2018 00:39:12 +0000
+Message-ID: <34300.c361028188@nixpkgs.nixlore.dev>
+In-Reply-To: <34300@nixpkgs.nixlore.dev>
+References: <34300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34273#issuecomment-361028154
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34300#issuecomment-361028188
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, see @bgamari's cc6e9996dcffac689f7401475021447c8236546c for nixUnstable anyway.
+@adisbladis Thanks!
 
-Needs some touchups for improvements made in cross support since then, but should get things far enough that nix tries to build.
-
-EDIT: might need misc fixups elsewhere in that branch, sorry! :)
+What are these rebuild labels for?   I always assumed they indicate work to do for hydra, but these pkgs aren't built by hydra.
