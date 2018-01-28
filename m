@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot.nix: fallback to interactive password entry when no keyfile found
-Date: Sun, 28 Jan 2018 14:28:33 +0000
-Message-ID: <30416.c361067055@nixpkgs.nixlore.dev>
-In-Reply-To: <30416@nixpkgs.nixlore.dev>
-References: <30416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: excluded plugins into arguments
+Date: Sun, 28 Jan 2018 20:01:40 +0000
+Message-ID: <30387.closed.1517169700@nixpkgs.nixlore.dev>
+In-Reply-To: <30387@nixpkgs.nixlore.dev>
+References: <30387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416#issuecomment-361067055
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30387
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hum should I add something to make this mergeable ?
+Closed without merging.
