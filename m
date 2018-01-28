@@ -1,32 +1,36 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] racket: 6.11 -> 6.12
-Date: Sun, 28 Jan 2018 20:34:02 +0000
-Message-ID: <34365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] racket: 6.11 -> 6.12
+Date: Sun, 28 Jan 2018 20:34:03 +0000
+Message-ID: <34365.patch.69b5ff8b6e66@nixpkgs.nixlore.dev>
+In-Reply-To: <34365@nixpkgs.nixlore.dev>
+References: <34365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34365/commits/69b5ff8b6e66348109e46b96fbc0c98a61bd6484
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates racket to 6.12.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34365
-base-commit: d8a345ddafd52e006977905e4535d96a9fa5e6b2
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index f949e16321da..2397cce97eab 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -33,11 +33,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "racket-${version}";
+-  version = "6.11";
++  version = "6.12";
+ 
+   src = fetchurl {
+     url = "https://mirror.racket-lang.org/installers/${version}/${name}-src.tgz";
+-    sha256 = "1nk7705x24jjlbqqhj8yvbgqkfscxx3m81bry1g56kjxysjmf3sw";
++    sha256 = "0cwcypzjfl9py1s695mhqkiapff7c1w29llsmdj7qgn58wl0apk5";
+   };
+ 
+   FONTCONFIG_FILE = fontsConf;
