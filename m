@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdadm: Make 4.0 the default
-Date: Sun, 28 Jan 2018 14:43:08 +0000
-Message-ID: <34356.merged.1517150588@nixpkgs.nixlore.dev>
-In-Reply-To: <34356@nixpkgs.nixlore.dev>
-References: <34356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/powerManagement: set `cpuFreqGovernor` with `mkOptionDefault`
+Date: Sun, 28 Jan 2018 14:46:51 +0000
+Message-ID: <34350.merged.1517150811@nixpkgs.nixlore.dev>
+In-Reply-To: <34350@nixpkgs.nixlore.dev>
+References: <34350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34356
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34350
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e305380f0c3f92b765af1f36f42cc6c6ba9e7e14.
+Merged into master as 50dda062d872c82e075458186fede4f70c79eb61.
