@@ -1,39 +1,124 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update keepass238
-Date: Sun, 28 Jan 2018 18:37:47 +0000
-Message-ID: <34360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepass: from 2.37 to 2.38
+Date: Sun, 28 Jan 2018 18:37:48 +0000
+Message-ID: <34360.patch.1fbe208cd6e7@nixpkgs.nixlore.dev>
+In-Reply-To: <34360@nixpkgs.nixlore.dev>
+References: <34360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34360/commits/1fbe208cd6e79c4068c100244d98738d39e0e835
 X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-keepass: from 2.37 to 2.38
-
-Deletion of unnecessary patch files.
-
-Apologies, changes to `all-packages.nix` are also in PR https://github.com/NixOS/nixpkgs/pull/34358.  I'm not sure why it's in this PR given it's not in this commit (into a now branch).  I am not experienced enough with Git, so I don't know why this occurred or how to resolve.
-
-###### Motivation for this change
-
-Update to Keepass latest version.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Motivation for change:
+Update to software.
 ---
+ pkgs/applications/misc/keepass/default.nix    | 21 +--------
+ .../misc/keepass/keepass-plugins-load.patch   |  1 -
+ .../misc/keepass/keepass-plugins.patch        | 46 -------------------
+ 3 files changed, 2 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/applications/misc/keepass/keepass-plugins-load.patch
+ delete mode 100644 pkgs/applications/misc/keepass/keepass-plugins.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34360
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
+index 49e4711550da..bee86cb0ed39 100644
+--- a/pkgs/applications/misc/keepass/default.nix
++++ b/pkgs/applications/misc/keepass/default.nix
+@@ -8,34 +8,17 @@
+ # plugin derivations in the Nix store and nowhere else.
+ with builtins; buildDotnetPackage rec {
+   baseName = "keepass";
+-  version = "2.37";
++  version = "2.38";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/keepass/KeePass-${version}-Source.zip";
+-    sha256 = "1wfbpfjng1blzkbjnxsdnny544297bm9869ianbr6l0hrvcgv3qx";
++    sha256 = "0m33gfpvv01xc28k4rrc8llbyk6qanm9rsqcnv8ydms0cr78dbbk";
+   };
+ 
+   sourceRoot = ".";
+ 
+   buildInputs = [ unzip makeWrapper icoutils ];
+ 
+-  pluginLoadPathsPatch =
+-    let outputLc = toString (add 7 (length plugins));
+-        patchTemplate = readFile ./keepass-plugins.patch;
+-        loadTemplate  = readFile ./keepass-plugins-load.patch;
+-        loads =
+-          lib.concatStrings
+-            (map
+-              (p: replaceStrings ["$PATH$"] [ (unsafeDiscardStringContext (toString p)) ] loadTemplate)
+-              plugins);
+-    in replaceStrings ["$OUTPUT_LC$" "$DO_LOADS$"] [outputLc loads] patchTemplate;
+-
+-  passAsFile = [ "pluginLoadPathsPatch" ];
+-  postPatch = ''
+-    sed -i 's/\r*$//' KeePass/Forms/MainForm.cs
+-    patch -p1 <$pluginLoadPathsPatchPath
+-  '';
+-
+   preConfigure = ''
+     rm -rvf Build/*
+     find . -name "*.sln" -print -exec sed -i 's/Format Version 10.00/Format Version 11.00/g' {} \;
+diff --git a/pkgs/applications/misc/keepass/keepass-plugins-load.patch b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
+deleted file mode 100644
+index b7bea38e4c81..000000000000
+--- a/pkgs/applications/misc/keepass/keepass-plugins-load.patch
++++ /dev/null
+@@ -1 +0,0 @@
+-+				m_pluginManager.LoadAllPlugins("$PATH$/lib/dotnet/keepass", SearchOption.TopDirectoryOnly, new string[] {});
+diff --git a/pkgs/applications/misc/keepass/keepass-plugins.patch b/pkgs/applications/misc/keepass/keepass-plugins.patch
+deleted file mode 100644
+index 1793f04a1708..000000000000
+--- a/pkgs/applications/misc/keepass/keepass-plugins.patch
++++ /dev/null
+@@ -1,46 +0,0 @@
+---- old/KeePass/Forms/MainForm.cs
+-+++ new/KeePass/Forms/MainForm.cs
+-@@ -386,42 +386,$OUTPUT_LC$ @@ namespace KeePass.Forms
+- 			m_pluginManager.UnloadAllPlugins();
+- 			if(AppPolicy.Current.Plugins)
+- 			{
+--				string[] vExclNames = new string[] {
+--					AppDefs.FileNames.Program, AppDefs.FileNames.XmlSerializers,
+--					AppDefs.FileNames.NativeLib32, AppDefs.FileNames.NativeLib64,
+--					AppDefs.FileNames.ShInstUtil
+--				};
+--
+--				string strPlgRoot = UrlUtil.GetFileDirectory(
+--					WinUtil.GetExecutable(), false, true);
+--				m_pluginManager.LoadAllPlugins(strPlgRoot, SearchOption.TopDirectoryOnly,
+--					vExclNames);
+--
+--				if(!NativeLib.IsUnix())
+--				{
+--					string strPlgSub = UrlUtil.EnsureTerminatingSeparator(strPlgRoot,
+--						false) + AppDefs.PluginsDir;
+--					m_pluginManager.LoadAllPlugins(strPlgSub, SearchOption.AllDirectories,
+--						vExclNames);
+--				}
+--				else // Unix
+--				{
+--					try
+--					{
+--						DirectoryInfo diPlgRoot = new DirectoryInfo(strPlgRoot);
+--						foreach(DirectoryInfo diSub in diPlgRoot.GetDirectories())
+--						{
+--							if(diSub == null) { Debug.Assert(false); continue; }
+--
+--							if(string.Equals(diSub.Name, AppDefs.PluginsDir,
+--								StrUtil.CaseIgnoreCmp))
+--								m_pluginManager.LoadAllPlugins(diSub.FullName,
+--									SearchOption.AllDirectories, vExclNames);
+--						}
+--					}
+--					catch(Exception) { Debug.Assert(false); }
+--				}
+--			}
+-$DO_LOADS$+			}
+- 
+- 			// Delete old files *after* loading plugins (when timestamps
+- 			// of loaded plugins have been updated already)
