@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doitlive: init at 3.0.3
-Date: Sun, 28 Jan 2018 21:32:06 +0000
-Message-ID: <34361.r92066503@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jan 2018 21:32:32 +0000
+Message-ID: <34361.r92066513@nixpkgs.nixlore.dev>
 In-Reply-To: <34361@nixpkgs.nixlore.dev>
 References: <34361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34361#pullrequestreview-92066503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34361#pullrequestreview-92066513
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34361)
+Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34361)
 
 Partial log (click to expand)
 ```
-reading manifest file 'doitlive.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'doitlive.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/3dds2kdx2kkwnd01ichfmxb80gbijixk-doitlive-3.0.3
+Reading https://pypi.python.org/simple/pytest/
+Download error on https://pypi.python.org/simple/pytest/: [Errno -2] Name or service not known -- Some packages may not be found!
+Couldn't find index page for 'pytest' (maybe misspelled?)
+Scanning index of all packages (this may take a while)
+Reading https://pypi.python.org/simple/
+Download error on https://pypi.python.org/simple/: [Errno -2] Name or service not known -- Some packages may not be found!
+No local packages or working download links found for pytest
+error: Could not find suitable distribution for Requirement.parse('pytest')
+builder for ‘/nix/store/7idllqrfw69j5pqmksmmpk7yay60k2ii-doitlive-3.0.3.drv’ failed with exit code 1
+error: build of ‘/nix/store/7idllqrfw69j5pqmksmmpk7yay60k2ii-doitlive-3.0.3.drv’ failed
 ```
