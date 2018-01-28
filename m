@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [RFC] get lua support closer to python
-Date: Sun, 28 Jan 2018 05:16:49 +0000
-Message-ID: <33903.c361039060@nixpkgs.nixlore.dev>
-In-Reply-To: <33903@nixpkgs.nixlore.dev>
-References: <33903@nixpkgs.nixlore.dev>
+Subject: Re: No way to define the broadcast address for statically configured interfaces
+Date: Sun, 28 Jan 2018 12:39:47 +0000
+Message-ID: <34026.c361059896@nixpkgs.nixlore.dev>
+In-Reply-To: <34026@nixpkgs.nixlore.dev>
+References: <34026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33903#issuecomment-361039060
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34026#issuecomment-361059896
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I would like to do next is update the lua 5.1/5.3 interpreters to work as 5.2 does. Python copy/pastes the interpreters I believe but in this case I wonder if it's not easier to maintain to just override 5.2 with 5.1 source for instance ?
+Is there an easy way to determine that it's not responding correctly to ARP requests? I feel like the output of ifconfig/ip is simply incorrect. At least, I see normal responses to broadcast pings (when I enable those responses.)
+
+It feels like a lot of things would be fundamentally broken if this is truly the behaviour.
