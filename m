@@ -1,46 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS: no Cabal in the global package database
-Date: Fri, 26 Jan 2018 21:34:36 +0000
-Message-ID: <32847.c360910441@nixpkgs.nixlore.dev>
-In-Reply-To: <32847@nixpkgs.nixlore.dev>
-References: <32847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.0.6 -> 4.0.8 (fixes CVE-2017-15120)
+Date: Sun, 28 Jan 2018 17:07:44 +0000
+Message-ID: <32565.c361078342@nixpkgs.nixlore.dev>
+In-Reply-To: <32565@nixpkgs.nixlore.dev>
+References: <32565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32847#issuecomment-360910441
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32565#issuecomment-361078342
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-shell -p "haskell.packages.ghcjsHEAD.ghcWithPackages (hp: [ hp.Cabal ])"
-nix-shell> ghcjs-pkg list
-/nix/store/4ijhgv9zdc7m7iwijj8s8hd2iczmqmba-ghcjs-0.2.020170323-with-packages/lib/ghcjs-0.2.020170323/package.conf.d
-    Cabal-1.24.0.0
-    array-0.5.1.1
-    base-4.9.0.0
-    binary-0.8.3.0
-    bytestring-0.10.8.1
-    containers-0.5.7.1
-    deepseq-1.4.2.0
-    directory-1.2.6.2
-    filepath-1.4.1.1
-    ghc-8.0.1
-    ghc-boot-8.0.1
-    ghc-boot-th-8.0.1
-    ghc-prim-0.5.0.0
-    ghci-8.0.1
-    ghcjs-prim-0.1.0.0
-    ghcjs-th-0.1.0.0
-    integer-gmp-1.0.0.1
-    pretty-1.1.3.3
-    primitive-0.6.1.0
-    process-1.4.2.0
-    rts-1.0
-    template-haskell-2.11.0.0
-    time-1.6.0.1
-    transformers-0.5.2.0
-    unix-2.7.2.0
-```
+I found out with this update recursor stopped resolving several names when DNSSEC is set to `validate` (the default in NixOS). For example `news.ycombinator.com` now "validates as bogus" and I get a SERVFAIL.This is an example [trace](https://gist.github.com/rnhmjoj/b9217398bd21af0eae084a20f4ddf7f5). I don't know much about how DNSSEC is supposed to work but this is problem.
 
-Does that help?
+cc @jpierre03 @vcunat that may know more about it
