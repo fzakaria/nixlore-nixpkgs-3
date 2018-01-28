@@ -1,31 +1,38 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.supervise_api: 0.2.0 -> 0.3.0
-Date: Sun, 28 Jan 2018 17:10:09 +0000
-Message-ID: <34359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.supervise_api: 0.2.0 -> 0.3.0
+Date: Sun, 28 Jan 2018 17:10:10 +0000
+Message-ID: <34359.patch.bce1355a5f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <34359@nixpkgs.nixlore.dev>
+References: <34359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34359/commits/bce1355a5f6d434031966bbc4743f15c53244470
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/supervise_api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34359
-base-commit: 05cb4dca11cd3971c0a2a33ac90fd0f871a24a39
+diff --git a/pkgs/development/python-modules/supervise_api/default.nix b/pkgs/development/python-modules/supervise_api/default.nix
+index 99c6dfaf9397..f16310131522 100644
+--- a/pkgs/development/python-modules/supervise_api/default.nix
++++ b/pkgs/development/python-modules/supervise_api/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "supervise_api";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e6982633a924cb5192d2291d25b366ff311876a31b0f5961471b39d87397ef5b";
++    sha256 = "13gy2m14zh6lbdm45b40ffjnw8y3dapz9hvzpwk8vyvbxj4f1vaf";
+   };
+ 
+   propagatedBuildInputs = [
