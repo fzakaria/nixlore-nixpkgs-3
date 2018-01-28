@@ -1,30 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "chisui" <chisui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Carnix: 0.6.1 -> 0.6.4
-Date: Sun, 28 Jan 2018 19:43:53 +0000
-Message-ID: <34363.r92063385@nixpkgs.nixlore.dev>
-In-Reply-To: <34363@nixpkgs.nixlore.dev>
-References: <34363@nixpkgs.nixlore.dev>
+Subject: Terminal broken under NixOS-17.09.2826.5141f28405e
+Date: Sun, 28 Jan 2018 19:58:04 +0000
+Message-ID: <34364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34363#pullrequestreview-92063385
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34364
+X-GitHub-Login: chisui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin
+## Issue description
 
-Partial log (click to expand)
+On the graphical image as well as a system installed from it `terminfo` is broken. This manifests in the form of `clear` and `reset` not work and `nano` only displaying available commands at the bottom with no file content or way to edit anything. I would classify this as a blocker since I only have `nano` as an editor on the installation and `cat`/`echo` are no real alternatives.
+
+The problem seems to be that `ncurses-6.0-20170902` installs a broken `terminfo` database to `/run/current-system/sw/share/terminfo/`. There any lowercase entry that has corresponding uppercase entries is followed by `~nix~case~hack~1`. Both the entry for `l`(with `linux` in it) and `x`(`xterm*`) have these.
+
+Creating a copy of this directory where the postfixes are removed and setting the `TERMINFO_DIRS` environment variable to point to that directory fixes the problems. This isn't an acceptable fix though.
+
+### Steps to reproduce
+
+1. run the iso
+2. login
+3. enter `clear`
+   **actual**: `'linux': unknown terminal type.`
+   **excpected**: a cleared terminal.
+
+## Technical details
+
 ```
-patching sources
-configuring
-no configure script, doing nothing
-building
-installing
-post-installation fixup
-strip is /nix/store/i1zz228nl3bljcbb83fq0rq7lr7nvv4y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pmbqgh6d3mx2wvhlglq18c7kslgl6yll-rust_carnix-0.6.4/lib
-patching script interpreter paths in /nix/store/pmbqgh6d3mx2wvhlglq18c7kslgl6yll-rust_carnix-0.6.4
-/nix/store/pmbqgh6d3mx2wvhlglq18c7kslgl6yll-rust_carnix-0.6.4
+ - system: `x86_64-linux`
+ - host os: `Linux 4.9.77, NixOS, 17.09.2826.5141f28405e (Hummingbird)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
-[Full log](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34363)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34364
