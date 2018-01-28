@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable Kerberos by default for OpenSSH
-Date: Sun, 28 Jan 2018 21:26:44 +0000
-Message-ID: <34348.c361097504@nixpkgs.nixlore.dev>
-In-Reply-To: <34348@nixpkgs.nixlore.dev>
-References: <34348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: 6.11 -> 6.12
+Date: Sun, 28 Jan 2018 21:27:30 +0000
+Message-ID: <34365.c361097554@nixpkgs.nixlore.dev>
+In-Reply-To: <34365@nixpkgs.nixlore.dev>
+References: <34365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34348#issuecomment-361097504
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34365#issuecomment-361097554
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ehh I'll just pick it :)
+@GrahamcOfBorg build racket
