@@ -1,36 +1,29 @@
-From: "geistesk" <github.jyf300hj@0x21.biz>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket: 6.11 -> 6.12
-Date: Sun, 28 Jan 2018 20:34:03 +0000
-Message-ID: <34365.patch.69b5ff8b6e66@nixpkgs.nixlore.dev>
-In-Reply-To: <34365@nixpkgs.nixlore.dev>
-References: <34365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Carnix: 0.6.1 -> 0.6.4
+Date: Sun, 28 Jan 2018 20:34:55 +0000
+Message-ID: <34363.r92064720@nixpkgs.nixlore.dev>
+In-Reply-To: <34363@nixpkgs.nixlore.dev>
+References: <34363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34365/commits/69b5ff8b6e66348109e46b96fbc0c98a61bd6484
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34363#pullrequestreview-92064720
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/racket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34363)
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index f949e16321da..2397cce97eab 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -33,11 +33,11 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "racket-${version}";
--  version = "6.11";
-+  version = "6.12";
- 
-   src = fetchurl {
-     url = "https://mirror.racket-lang.org/installers/${version}/${name}-src.tgz";
--    sha256 = "1nk7705x24jjlbqqhj8yvbgqkfscxx3m81bry1g56kjxysjmf3sw";
-+    sha256 = "0cwcypzjfl9py1s695mhqkiapff7c1w29llsmdj7qgn58wl0apk5";
-   };
- 
-   FONTCONFIG_FILE = fontsConf;
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/81id9xzrj1gx54smwcyx1g08fqd7yb4m-rust_syn-0.11.11.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/6pvm5bmqkyw5zf0x2c8c73pkaggmhbrg-rust_tempdir-0.3.5.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/m0iliq3gfckgd8bycywizxygf2xhj7zz-rust_thread_local-0.3.4.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/25793q0cfilclqw4dnyl6vniaril7f4a-rust_error-chain-0.11.0.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/73ia5k6fig5fz13n635py6p758kblgh1-rust_regex-0.2.2.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/nslwkl7vdjvskyrivmbfhd0id6pjyla6-rust_serde_derive_internals-0.17.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/zgl68mb8ggga9nmvpfzq8cx1fkpgni9f-rust_env_logger-0.4.3.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/64jzkqc99l0di6zi9k3s84zzdgb957wb-rust_serde_derive-1.0.21.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/3bh14aal3rsdxx9211mklja3sgz6jbcn-rust_carnix-0.6.4.drv': 48 dependencies couldn't be built
+error: build of '/nix/store/3bh14aal3rsdxx9211mklja3sgz6jbcn-rust_carnix-0.6.4.drv' failed
+```
