@@ -1,37 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add predictable-interface-names.nix
-Date: Sun, 28 Jan 2018 14:07:36 +0000
-Message-ID: <34305.c361065579@nixpkgs.nixlore.dev>
-In-Reply-To: <34305@nixpkgs.nixlore.dev>
-References: <34305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.discordpy: Use websockets==3.4
+Date: Sun, 28 Jan 2018 14:07:46 +0000
+Message-ID: <34353.r92054134@nixpkgs.nixlore.dev>
+In-Reply-To: <34353@nixpkgs.nixlore.dev>
+References: <34353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34305#issuecomment-361065579
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34353#pullrequestreview-92054134
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is my attempt at adding this test to `release-small.nix` as suggested.
-My file evaluates as an attrset whose values are the actual tests like the chromium test.
-Yet, when I try to build `release-small.nix` I get this error:
+Success for system: x86_64-linux
+
 ```
-nix-build --no-out-link nixos/release-small.nix --show-trace
-error: while evaluating ‘hydraJob’ at /home/symphorien/src/nixpkgs/lib/customisation.nix:167:14, called from /home/symphorien/src/nixpkgs/nixos/release-small.nix:81:12:
-while evaluating the attribute ‘drvPath’ at /home/symphorien/src/nixpkgs/lib/customisation.nix:184:13:
-while evaluating the attribute ‘drvPath’ at /home/symphorien/src/nixpkgs/lib/customisation.nix:146:13:
-while evaluating the attribute ‘constituents’ of the derivation ‘nixos-18.03pre56789.gfedcba’ at /home/symphorien/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating ‘collect’ at /home/symphorien/src/nixpkgs/lib/attrsets.nix:169:19, called from /home/symphorien/src/nixpkgs/nixos/release-small.nix:92:10:
-while evaluating ‘concatMap’ at /home/symphorien/src/nixpkgs/lib/lists.nix:102:18, called from /home/symphorien/src/nixpkgs/lib/attrsets.nix:173:7:
-while evaluating ‘collect’ at /home/symphorien/src/nixpkgs/lib/attrsets.nix:169:19, called from undefined position:
-while evaluating ‘concatMap’ at /home/symphorien/src/nixpkgs/lib/lists.nix:102:18, called from /home/symphorien/src/nixpkgs/lib/attrsets.nix:173:7:
-while evaluating ‘collect’ at /home/symphorien/src/nixpkgs/lib/attrsets.nix:169:19, called from undefined position:
-while evaluating ‘concatMap’ at /home/symphorien/src/nixpkgs/lib/lists.nix:102:18, called from /home/symphorien/src/nixpkgs/lib/attrsets.nix:173:7:
-while evaluating ‘collect’ at /home/symphorien/src/nixpkgs/lib/attrsets.nix:169:19, called from undefined position:
-while evaluating ‘isDerivation’ at /home/symphorien/src/nixpkgs/lib/attrsets.nix:295:18, called from /home/symphorien/src/nixpkgs/lib/attrsets.nix:170:8:
-while evaluating anonymous function at /home/symphorien/src/nixpkgs/nixos/release.nix:19:72, called from /home/symphorien/src/nixpkgs/lib/attrsets.nix:282:43:
-while evaluating ‘hydraJob’ at /home/symphorien/src/nixpkgs/lib/customisation.nix:167:14, called from /home/symphorien/src/nixpkgs/nixos/release.nix:19:80:
-while evaluating the attribute ‘meta’ at /home/symphorien/src/nixpkgs/lib/customisation.nix:172:24:
-attribute ‘meta’ missing, at /home/symphorien/src/nixpkgs/lib/customisation.nix:172:10
+Installing collected packages: discord.py
+Successfully installed discord.py-0.16.12
+/tmp/nix-build-python3.6-discord.py-0.16.12.drv-0/discord.py-0.16.12
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0jlffjsyfnxq2vb3avgm3an4v7m4c1sy-python3.6-discord.py-0.16.12
+strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0jlffjsyfnxq2vb3avgm3an4v7m4c1sy-python3.6-discord.py-0.16.12/lib 
+patching script interpreter paths in /nix/store/0jlffjsyfnxq2vb3avgm3an4v7m4c1sy-python3.6-discord.py-0.16.12
+checking for references to /tmp/nix-build-python3.6-discord.py-0.16.12.drv-0 in /nix/store/0jlffjsyfnxq2vb3avgm3an4v7m4c1sy-python3.6-discord.py-0.16.12...
+/nix/store/0jlffjsyfnxq2vb3avgm3an4v7m4c1sy-python3.6-discord.py-0.16.12
 ```
-I have no idea how to fix this so some help would be greatly appreciated :)
+Full log: https://logs.nix.gsc.io/?key=nixos/nixpkgs.34353
