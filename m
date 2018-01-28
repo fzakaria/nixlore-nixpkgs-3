@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "chisui" <chisui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doitlive: init at 3.0.3
-Date: Sun, 28 Jan 2018 21:32:32 +0000
-Message-ID: <34361.r92066513@nixpkgs.nixlore.dev>
-In-Reply-To: <34361@nixpkgs.nixlore.dev>
-References: <34361@nixpkgs.nixlore.dev>
+Subject: Re: Terminal broken under NixOS-17.09.2826.5141f28405e
+Date: Sun, 28 Jan 2018 21:34:11 +0000
+Message-ID: <34364.closed.1517175251@nixpkgs.nixlore.dev>
+In-Reply-To: <34364@nixpkgs.nixlore.dev>
+References: <34364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34361#pullrequestreview-92066513
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34364
+X-GitHub-Login: chisui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34361)
-
-Partial log (click to expand)
-```
-Reading https://pypi.python.org/simple/pytest/
-Download error on https://pypi.python.org/simple/pytest/: [Errno -2] Name or service not known -- Some packages may not be found!
-Couldn't find index page for 'pytest' (maybe misspelled?)
-Scanning index of all packages (this may take a while)
-Reading https://pypi.python.org/simple/
-Download error on https://pypi.python.org/simple/: [Errno -2] Name or service not known -- Some packages may not be found!
-No local packages or working download links found for pytest
-error: Could not find suitable distribution for Requirement.parse('pytest')
-builder for ‘/nix/store/7idllqrfw69j5pqmksmmpk7yay60k2ii-doitlive-3.0.3.drv’ failed with exit code 1
-error: build of ‘/nix/store/7idllqrfw69j5pqmksmmpk7yay60k2ii-doitlive-3.0.3.drv’ failed
-```
+Closed.
