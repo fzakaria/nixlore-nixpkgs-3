@@ -1,39 +1,28 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nautilus use incorrect file associations
-Date: Sun, 28 Jan 2018 08:31:35 +0000
-Message-ID: <34349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dub: 1.6.0 -> 1.7.1
+Date: Sun, 28 Jan 2018 08:33:07 +0000
+Message-ID: <34326.rc164293003@nixpkgs.nixlore.dev>
+In-Reply-To: <34326.rc164284763@nixpkgs.nixlore.dev>
+References: <34326@nixpkgs.nixlore.dev> <34326.rc164284763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34349
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34326#discussion_r164293003
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I installed nautilus via nix-env -iA nautilus, mostly because I don't like having such big software in my configuration.nix.
-Nautilus doesn't seem to respect at all my mime type configuration and basically the last application I setup as default is used for all filetypes.
-This has happened for as long as I remember (=months). I do have a $HOME/.config/mimeapps.list available. 
-My window manager is i3 so I might miss some gnome services. I tried asking on #gnome to no avail.
+> diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
+> @@ -4,18 +4,34 @@ let
+> [...]
+>        repo = "dub";
+>        rev = "v${version}";
+> -      sha256 = "1xjr5pp263lbcd4harxy1ybh7q0kzj9iyy63ji6pn66fizrgm7zk";
+> +      sha256 = "09bcc9bq2z1rbm8sdip1l81y5p8q13r30k02lzifyasiplrnpvlv";
+>      };
+>  
+>      postPatch = ''
+> +      # TODO Remove with next release which contains https://github.com/dlang/dub/pull/1354
 
-### Steps to reproduce
-1/ nix-env -iA nautilus
-2/ start nautilus
-3/ Right lick on a file to see what's the default associated program (there is a good chance filetype association would be wrong)
-4/ fix the associated program. For instance for an html file I right click on it -> "Properties" -> "Open with" -> set firefox as default 
-5/ then open a file which is not an html one, it will open with firefox 
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.13, NixOS, 18.03.git.a4f433c (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2378.af7e47921c4"`
- - channels(teto): `"nixos-18.03pre121925.3eccd0b11d1"`
- - nixpkgs: `/home/teto/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34349
+You are right, it's nicer and easier this way.
+Pushed the change.
