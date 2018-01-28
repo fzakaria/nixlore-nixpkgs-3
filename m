@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nautilus use incorrect file associations
-Date: Sun, 28 Jan 2018 22:21:04 +0000
-Message-ID: <34349.c361101566@nixpkgs.nixlore.dev>
-In-Reply-To: <34349@nixpkgs.nixlore.dev>
-References: <34349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bombono gcc7
+Date: Sun, 28 Jan 2018 22:21:52 +0000
+Message-ID: <34293.c361101632@nixpkgs.nixlore.dev>
+In-Reply-To: <34293@nixpkgs.nixlore.dev>
+References: <34293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34349#issuecomment-361101566
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34293#issuecomment-361101632
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto do you have `shared_mime_info` installed?
+@GrahamcOfBorg build bombono
