@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdns-recursor: 4.0.6 -> 4.0.8 (fixes CVE-2017-15120)
-Date: Sun, 28 Jan 2018 17:07:44 +0000
-Message-ID: <32565.c361078342@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jan 2018 17:22:03 +0000
+Message-ID: <32565.c361079368@nixpkgs.nixlore.dev>
 In-Reply-To: <32565@nixpkgs.nixlore.dev>
 References: <32565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32565#issuecomment-361078342
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32565#issuecomment-361079368
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out with this update recursor stopped resolving several names when DNSSEC is set to `validate` (the default in NixOS). For example `news.ycombinator.com` now "validates as bogus" and I get a SERVFAIL.This is an example [trace](https://gist.github.com/rnhmjoj/b9217398bd21af0eae084a20f4ddf7f5). I don't know much about how DNSSEC is supposed to work but this is problem.
-
-cc @jpierre03 @vcunat that may know more about it
+@rnhmjoj: the current version in nixpkgs ~[is insecure](https://doc.powerdns.com/recursor/security-advisories/powerdns-advisory-2018-01.html)~ (I incidentally helped to discover that CVE), so I suppose "we" should start by trying the updated version.  DNSSEC records in news.ycombinator.com [seem OK ATM](http://dnsviz.net/d/news.ycombinator.com/dnssec/), so if the new version suffers from this as well, we should move the issue upstream.
