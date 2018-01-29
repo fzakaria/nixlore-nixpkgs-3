@@ -1,50 +1,48 @@
-From: "Roman Kuznetsov" <roman@kuznero.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] mono: init at 4.8
-Date: Mon, 29 Jan 2018 16:44:26 +0000
-Message-ID: <34390.patch.b9fef61e06f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] mono: re-enable parallel building
+Date: Mon, 29 Jan 2018 16:44:27 +0000
+Message-ID: <34390.patch.bf2a553b0228@nixpkgs.nixlore.dev>
 In-Reply-To: <34390@nixpkgs.nixlore.dev>
 References: <34390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34390/commits/b9fef61e06f5545595989823a43ac2877eefb864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34390/commits/bf2a553b0228d244b35df6da7d5848274d25da10
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fccc81a6712f3499454853b880e30a9db306669f)
+(cherry picked from commit 391485e3b3185b0b1c03ceccbda64085ac26a877)
 ---
- pkgs/development/compilers/mono/4.8.nix | 7 +++++++
- pkgs/top-level/all-packages.nix         | 5 +++++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/compilers/mono/4.8.nix
+ pkgs/development/compilers/mono/generic-cmake.nix | 3 +--
+ pkgs/development/compilers/mono/generic.nix       | 3 +--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/mono/4.8.nix b/pkgs/development/compilers/mono/4.8.nix
-new file mode 100644
-index 000000000000..6d870ae30680
---- /dev/null
-+++ b/pkgs/development/compilers/mono/4.8.nix
-@@ -0,0 +1,7 @@
-+{ stdenv, callPackage, Foundation, libobjc }:
-+
-+callPackage ./generic-cmake.nix (rec {
-+  inherit Foundation libobjc;
-+  version = "4.8.1.0";
-+  sha256 = "1vyvp2g28ihcgxgxr8nhzyzdmzicsh5djzk8dk1hj5p5f2k3ijqq";
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37cffcbb5bc6..406fcb41e4f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6082,6 +6082,11 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Foundation;
-   });
+diff --git a/pkgs/development/compilers/mono/generic-cmake.nix b/pkgs/development/compilers/mono/generic-cmake.nix
+index f6e3f5a0100b..cdab3787795c 100644
+--- a/pkgs/development/compilers/mono/generic-cmake.nix
++++ b/pkgs/development/compilers/mono/generic-cmake.nix
+@@ -45,8 +45,7 @@ stdenv.mkDerivation rec {
+   # The file /nix/store/xxx-mono-2.4.2.1/lib/mscorlib.dll is an invalid CIL image
+   dontStrip = true;
  
-+  mono48 = lowPrio (callPackage ../development/compilers/mono/4.8.nix {
-+    inherit (darwin) libobjc;
-+    inherit (darwin.apple_sdk.frameworks) Foundation;
-+  });
-+
-   mono50 = lowPrio (callPackage ../development/compilers/mono/5.0.nix {
-     inherit (darwin) libobjc;
-     inherit (darwin.apple_sdk.frameworks) Foundation;
+-  # Parallel building doesn't work, as shows http://hydra.nixos.org/build/2983601
+-  enableParallelBuilding = false;
++  enableParallelBuilding = true;
+ 
+   # We want pkg-config to take priority over the dlls in the Mono framework and the GAC
+   # because we control pkg-config
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+index 3bc962859e28..367b05bef5b5 100644
+--- a/pkgs/development/compilers/mono/generic.nix
++++ b/pkgs/development/compilers/mono/generic.nix
+@@ -40,8 +40,7 @@ stdenv.mkDerivation rec {
+   # The file /nix/store/xxx-mono-2.4.2.1/lib/mscorlib.dll is an invalid CIL image
+   dontStrip = true;
+ 
+-  # Parallel building doesn't work, as shows http://hydra.nixos.org/build/2983601
+-  enableParallelBuilding = false;
++  enableParallelBuilding = true;
+ 
+   # We want pkg-config to take priority over the dlls in the Mono framework and the GAC
+   # because we control pkg-config
