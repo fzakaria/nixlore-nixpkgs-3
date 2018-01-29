@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Mon, 29 Jan 2018 10:55:06 +0000
-Message-ID: <34188.r92160298@nixpkgs.nixlore.dev>
-In-Reply-To: <34188@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildImage sometimes fails to build the image
+Date: Mon, 29 Jan 2018 10:56:30 +0000
+Message-ID: <34137.c361210055@nixpkgs.nixlore.dev>
+In-Reply-To: <34137@nixpkgs.nixlore.dev>
+References: <34137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#pullrequestreview-92160298
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34137#issuecomment-361210055
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34188)
-
-Partial log (click to expand)
-```
-hass: exit status 1
-syncing
-hass: running command: sync
-hass: exit status 0
-test script finished in 45.61s
-cleaning up
-killing hass (pid 593)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-home-assistant.drv-0/vde1.ctl': Directory not empty
-/nix/store/j6f4gfhgyq2axydxln5d1pwyj2kk6gn7-vm-test-run-home-assistant
-```
+Seems like that `layer` was added to `passthru` in #19024, but without explanation. So maybe @adnelson still knows the reason for this change and can help?
