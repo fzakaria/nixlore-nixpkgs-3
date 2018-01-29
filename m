@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv fixupPhase breaks packages for which $out isn't a directory
-Date: Mon, 29 Jan 2018 21:37:02 +0000
-Message-ID: <34366.c361394950@nixpkgs.nixlore.dev>
-In-Reply-To: <34366@nixpkgs.nixlore.dev>
-References: <34366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass: change from mono40 to mono54
+Date: Mon, 29 Jan 2018 21:40:28 +0000
+Message-ID: <34398.c361395911@nixpkgs.nixlore.dev>
+In-Reply-To: <34398@nixpkgs.nixlore.dev>
+References: <34398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34366#issuecomment-361394950
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34398#issuecomment-361395911
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, any more general solution to this is sketchy cause we don't want to either sneakily move things around or drop `nix-support` items.
+@GrahamcOfBorg build keepass
