@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.0.8 -> 4.1.1
-Date: Mon, 29 Jan 2018 00:30:46 +0000
-Message-ID: <34367.merged.1517185846@nixpkgs.nixlore.dev>
-In-Reply-To: <34367@nixpkgs.nixlore.dev>
-References: <34367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing-gtk: explicitly depend on gobjectIntrospection
+Date: Mon, 29 Jan 2018 00:33:48 +0000
+Message-ID: <34277.c361111411@nixpkgs.nixlore.dev>
+In-Reply-To: <34277@nixpkgs.nixlore.dev>
+References: <34277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34367
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34277#issuecomment-361111411
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e81697e0ee8706fc0baf1f50a95835456b17864.
+Merged as part of #32016.
