@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
-Date: Mon, 29 Jan 2018 18:43:06 +0000
-Message-ID: <34379.rc164524702@nixpkgs.nixlore.dev>
-In-Reply-To: <34379.rc164449783@nixpkgs.nixlore.dev>
-References: <34379@nixpkgs.nixlore.dev> <34379.rc164449783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: Remove $LD_LIBRARY_PATH handling
+Date: Mon, 29 Jan 2018 19:00:31 +0000
+Message-ID: <34259.merged.1517252431@nixpkgs.nixlore.dev>
+In-Reply-To: <34259@nixpkgs.nixlore.dev>
+References: <34259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164524702
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34259
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/profiling/pyprof2calltree/default.nix b/pkgs/development/tools/profiling/pyprof2calltree/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  version = "1.4.3";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "38a0774f7716d5303d4c57ff89ec24258154942666e4404558f6ac10f8bb1e52";
-> +  };
-> +
-> +  doCheck = false;
-
-Yes, it is. Raising an issue is a good idea, although I did notice they moved the test files around a bit since the current release.
+Merged into staging as 303d5b119e3f3342cb6f8c3fc2314c462f2ed5fc.
