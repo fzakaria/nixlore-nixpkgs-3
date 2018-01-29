@@ -1,15 +1,18 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "velovix" <velovix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrbk: Executable in sbin only
-Date: Mon, 29 Jan 2018 22:07:07 +0000
-Message-ID: <34290.closed.1517263627@nixpkgs.nixlore.dev>
-In-Reply-To: <34290@nixpkgs.nixlore.dev>
-References: <34290@nixpkgs.nixlore.dev>
+Subject: Update unity3d to 2017.3.0
+Date: Mon, 29 Jan 2018 22:46:52 +0000
+Message-ID: <34399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34290
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34399
+X-GitHub-Login: velovix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Unity has introduced the 2017 cycle, with the latest release being 2017.3.0. The current version for the unity3d package is 5.6.1.
+
+@jb55 who is marked as the maintainer for this package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34399
