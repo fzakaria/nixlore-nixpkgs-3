@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/availableKernelModules: add logitech hid
-Date: Mon, 29 Jan 2018 07:51:54 +0000
-Message-ID: <33529.c361164997@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2018 08:22:39 +0000
+Message-ID: <33529.c361171315@nixpkgs.nixlore.dev>
 In-Reply-To: <33529@nixpkgs.nixlore.dev>
 References: <33529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33529#issuecomment-361164997
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33529#issuecomment-361171315
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-17.09 seems to additionally contain `hid_logitech_dj`.  I have no idea why or what these modules do exactly.
+Oh. I wonder why was it removed.. Maybe should put that back? I'll try if adding it solves my issue.
