@@ -1,33 +1,32 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "Brian Olsen" <brian@maven-group.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awstats: add tools directory
-Date: Mon, 29 Jan 2018 19:56:07 +0000
-Message-ID: <34397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awstats: add tools directory
+Date: Mon, 29 Jan 2018 19:56:08 +0000
+Message-ID: <34397.patch.e9559e6b0916@nixpkgs.nixlore.dev>
+In-Reply-To: <34397@nixpkgs.nixlore.dev>
+References: <34397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34397/commits/e9559e6b0916d5e47f710f6f759e1597a36b0618
 X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-awstats has a tools directory with command line helper tools but it was not included in the derivation output. This change simply adds the tools directory to the output.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/awstats/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34397
-base-commit: ec99a3de1be447bae36b2ffd79bd67726e80aa17
+diff --git a/pkgs/tools/system/awstats/default.nix b/pkgs/tools/system/awstats/default.nix
+index 9f0e50642acc..aaf5bf136cb5 100644
+--- a/pkgs/tools/system/awstats/default.nix
++++ b/pkgs/tools/system/awstats/default.nix
+@@ -41,6 +41,9 @@ perlPackages.buildPerlPackage rec {
+     mv wwwroot "$out/wwwroot"
+     rm -r "$out/wwwroot/classes/src/"
+ 
++    mkdir -p "$out/share/awstats"
++    mv tools "$out/share/awstats/tools"
++
+     mkdir -p "$bin/bin"
+     ln -s "$out/wwwroot/cgi-bin/awstats.pl" "$bin/bin/awstats"
+ 
