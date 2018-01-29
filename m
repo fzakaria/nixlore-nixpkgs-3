@@ -1,37 +1,40 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] keybase: 1.0.39 -> 1.0.40
-Date: Mon, 29 Jan 2018 19:19:30 +0000
-Message-ID: <34395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] keybase: 1.0.39 -> 1.0.40
+Date: Mon, 29 Jan 2018 19:19:31 +0000
+Message-ID: <34395.patch.ac1abbf4fcc5@nixpkgs.nixlore.dev>
+In-Reply-To: <34395@nixpkgs.nixlore.dev>
+References: <34395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34395/commits/ac1abbf4fcc56304c65a933427cfa92c86187763
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is a new keybase release available.
-
-Additionally, update `keybase-gui` and `kbfs` to 1.0.40. This is
-necessary to prevent errors in `keybase-gui` when versions are
-mismatched.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34395
-base-commit: 2a2c8eab26ab75b381d3fec32efa412d7344a09e
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index a0fc788a69e9..c221a46d5f96 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "1.0.39";
++  version = "1.0.40";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner  = "keybase";
+     repo   = "client";
+     rev    = "v${version}";
+-    sha256 = "0b64h536xp8r1q7fa23mf1p8ybnh0fz1n468fp56mvh98vmqys5b";
++    sha256 = "05x0h87dinl8zaqikr1sx38bv1n6ymxqp440b384d8y76w66rphi";
+   };
+ 
+   buildFlags = [ "-tags production" ];
