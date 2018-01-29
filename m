@@ -1,29 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] looking-glass-client: init at a10
-Date: Mon, 29 Jan 2018 17:01:30 +0000
-Message-ID: <34386.rc164495089@nixpkgs.nixlore.dev>
-In-Reply-To: <34386.patch.93532b0d3a1a@nixpkgs.nixlore.dev>
-References: <34386@nixpkgs.nixlore.dev> <34386.patch.93532b0d3a1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
+Date: Mon, 29 Jan 2018 17:04:06 +0000
+Message-ID: <34379.rc164495880@nixpkgs.nixlore.dev>
+In-Reply-To: <34379.rc164449783@nixpkgs.nixlore.dev>
+References: <34379@nixpkgs.nixlore.dev> <34379.rc164449783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34386#discussion_r164495089
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164495880
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/tools/profiling/pyprof2calltree/default.nix b/pkgs/development/tools/profiling/pyprof2calltree/default.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +      Looking Glass is an open source application that allows the use of a KVM
-> +      (Kernel-based Virtual Machine) configured for VGA PCI Pass-through
-> +      without an attached physical monitor, keyboard or mouse. This is the final
-> +      step required to move away from dual booting with other operating systems
-> +      for legacy programs that require high performance graphics.
-> +    '';
-> +    homepage = https://looking-glass.hostfission.com/;
-> +    license = licenses.gpl2Plus;
+> +  version = "1.4.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "38a0774f7716d5303d4c57ff89ec24258154942666e4404558f6ac10f8bb1e52";
+> +  };
+> +
+> +  doCheck = false;
 
-Do you have a source for this? The website only seems to talk about GPL 2:
-
-https://looking-glass.hostfission.com/
+Thanks. Not quite there yet though (same result in nix-shell and nixpkgs tree):
+```
+======================================================================
+ERROR: test_integration (unittest.loader.ModuleImportFailure)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_integration
+Traceback (most recent call last):
+  File "/nix/store/87l8l9w3x8saxqz9sfcfw2i3jiilmxfi-python-2.7.14/lib/python2.7/unittest/loader.py", line 254, in _find_tests
+    module = self._get_module_from_name(name)
+  File "/nix/store/87l8l9w3x8saxqz9sfcfw2i3jiilmxfi-python-2.7.14/lib/python2.7/unittest/loader.py", line 232, in _get_module_from_name
+    __import__(name)
+  File "/tmp/nix-build-pyprof2calltree-1.4.3.drv-0/pyprof2calltree-1.4.3/test/test_integration.py", line 5, in <module>
+    from .profile_code import top, expected_output
+ValueError: Attempted relative import in non-package
+```
