@@ -1,34 +1,19 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx -t -c: default configuration configured to write to read-only fs
-Date: Mon, 29 Jan 2018 10:43:12 +0000
-Message-ID: <34378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
+Date: Mon, 29 Jan 2018 10:53:50 +0000
+Message-ID: <34188.c361209384@nixpkgs.nixlore.dev>
+In-Reply-To: <34188@nixpkgs.nixlore.dev>
+References: <34188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34378
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#issuecomment-361209384
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-nginx: [alert] could not open error log file: open() "/nix/store/hb8dy23a4qkkxx3y3m70wqsn2vyfk56n-nginx-1.12.1/logs/error.log" failed (30: Read-only file system)
+@GrahamcOfBorg build home-assistant
+@GrahamcOfBorg test home-assistant
 
-### Steps to reproduce
-
-add nginx to `environment.systemPackages` and run
-
-```
-nginx -t -c /nix/store/kxgbapyyrxg0q4jxbxnnk0kj0cbrvrn8-nginx.conf
-```
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34378
+@FRidh I believe this is ready for merging.
+Remaining ideas like automatically adding dependencies according to the `config` option can be dealt with in further PRs. This way, other people can also contribute.
