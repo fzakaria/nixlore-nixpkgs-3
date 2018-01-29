@@ -1,17 +1,22 @@
-From: "psychon" <psychon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: Remove $LD_LIBRARY_PATH handling
-Date: Mon, 29 Jan 2018 14:22:05 +0000
-Message-ID: <34259.c361260013@nixpkgs.nixlore.dev>
-In-Reply-To: <34259@nixpkgs.nixlore.dev>
-References: <34259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
+Date: Mon, 29 Jan 2018 14:34:26 +0000
+Message-ID: <34379.rc164447278@nixpkgs.nixlore.dev>
+In-Reply-To: <34379.rc164401164@nixpkgs.nixlore.dev>
+References: <34379@nixpkgs.nixlore.dev> <34379.rc164401164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34259#issuecomment-361260013
-X-GitHub-Login: psychon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164447278
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slightly unrelated, but I will just leave this here as a comment:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -316,6 +316,8 @@ in {
+>      callPackage = pkgs.callPackage;
+>    };
+>  
+> +  pyprof2calltree = callPackage ../development/python-modules/pyprof2calltree { };
 
-The only reason why `cmakeFlags = "-DOVERRIDE_VERSION=${version}";` is needed is because awesome is being built from git. In tarballs there is a file called `.version_stamp` that provides this information (but obviously this file should not be in git). Can anyone figure out why this was switched from the release tarballs to building from git in the 4.0 -> 4.1 update?
+:+1:
