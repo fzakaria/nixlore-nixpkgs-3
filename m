@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulp: init at 1.6.0
-Date: Mon, 29 Jan 2018 16:51:30 +0000
-Message-ID: <34382.r92273771@nixpkgs.nixlore.dev>
-In-Reply-To: <34382@nixpkgs.nixlore.dev>
-References: <34382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highlight: 3.41 -> 3.42
+Date: Mon, 29 Jan 2018 16:51:37 +0000
+Message-ID: <34391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34382#pullrequestreview-92273771
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34391
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34382)
+###### Motivation for this change
+[new release](https://github.com/andre-simon/highlight/releases/tag/3.42)
 
-Partial log (click to expand)
-```
-post-installation fixup
-strip is /nix/store/i1zz228nl3bljcbb83fq0rq7lr7nvv4y-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fcki67zjafrnzv075anndaxmpqwh2syw-python2.7-PuLP-1.6.8/lib  /nix/store/fcki67zjafrnzv075anndaxmpqwh2syw-python2.7-PuLP-1.6.8/bin
-wrapping `/nix/store/qvg2f9s42acjx25zisrdpvzjms1vkqcp-python3.6-PuLP-1.6.8/bin/pulptest'...
-wrapping `/nix/store/qvg2f9s42acjx25zisrdpvzjms1vkqcp-python3.6-PuLP-1.6.8/bin/pulpdoctest'...
-patching script interpreter paths in /nix/store/fcki67zjafrnzv075anndaxmpqwh2syw-python2.7-PuLP-1.6.8
-wrapping `/nix/store/fcki67zjafrnzv075anndaxmpqwh2syw-python2.7-PuLP-1.6.8/bin/pulptest'...
-wrapping `/nix/store/fcki67zjafrnzv075anndaxmpqwh2syw-python2.7-PuLP-1.6.8/bin/pulpdoctest'...
-/nix/store/fcki67zjafrnzv075anndaxmpqwh2syw-python2.7-PuLP-1.6.8
-/nix/store/qvg2f9s42acjx25zisrdpvzjms1vkqcp-python3.6-PuLP-1.6.8
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34391
+base-commit: 1716bf749830bfc5868428313ba42f5e56c783e5
