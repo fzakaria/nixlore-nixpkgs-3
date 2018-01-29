@@ -1,27 +1,32 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/less configure less with module
-Date: Mon, 29 Jan 2018 15:05:53 +0000
-Message-ID: <34381.rc164457008@nixpkgs.nixlore.dev>
-In-Reply-To: <34381.rc164414052@nixpkgs.nixlore.dev>
-References: <34381@nixpkgs.nixlore.dev> <34381.rc164414052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 2.9.2 -> 2.9.3
+Date: Mon, 29 Jan 2018 15:20:17 +0000
+Message-ID: <34389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34381#discussion_r164457008
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34389
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/less.nix b/nixos/modules/programs/less.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +  '';
-> +
-> +  lessKey = pkgs.runCommand "lesskey"
-> +            { src = pkgs.writeText "lessconfig" configFile; }
-> +            "${pkgs.less}/bin/lesskey -o $out $src";
-> +
-> +  lessPipe = pkgs.writeScriptBin "lesspipe.sh" ''
-> +    #! /bin/sh
+###### Motivation for this change
 
-Yup, that's a good idea. It's (almost) always better to use something well maintained than to hack a script together yourself.
+See http://lists.gnu.org/archive/html/info-gnu/2018-01/msg00015.html for release announcement
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34389
+base-commit: b05ad671fb75daf1bfd9030c950801e56905e9ca
