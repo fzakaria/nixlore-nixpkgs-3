@@ -1,17 +1,33 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compile kernel with retpoline GCC support
-Date: Mon, 29 Jan 2018 19:20:45 +0000
-Message-ID: <34383.c361355871@nixpkgs.nixlore.dev>
-In-Reply-To: <34383@nixpkgs.nixlore.dev>
-References: <34383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrbk: install to bin
+Date: Mon, 29 Jan 2018 19:24:08 +0000
+Message-ID: <34396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34383#issuecomment-361355871
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34396
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All right, fair enough.
+###### Motivation for this change
 
-I'm not going to argue it. If I were, however, than a counterargument might look like this: There is likely to be mitigations application-side as well as kernel-side, and having a single flag to disable all of them would be useful. On the flip side, I'm having trouble thinking of a single decent reason for doing so in e.g. Chrome.
+The btrbk executable was only installed to the sbin directory. Therefore that it wasn't available in the standard PATH.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34396
+base-commit: f833dd70674e609e6e7296d1ef0481337a630b86
