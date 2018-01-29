@@ -1,15 +1,23 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePass does not work with TLSv1.2
-Date: Mon, 29 Jan 2018 22:07:32 +0000
-Message-ID: <31859.c361403492@nixpkgs.nixlore.dev>
-In-Reply-To: <31859@nixpkgs.nixlore.dev>
-References: <31859@nixpkgs.nixlore.dev>
+Subject: Re: can't load .so/.DLL for: /nix/store .... GLIBC_PRIVATE not defined in file libc.so.6 with link time reference)
+Date: Mon, 29 Jan 2018 23:26:12 +0000
+Message-ID: <31846.c361422643@nixpkgs.nixlore.dev>
+In-Reply-To: <31846@nixpkgs.nixlore.dev>
+References: <31846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31859#issuecomment-361403492
-X-GitHub-Login: joncojonathan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31846#issuecomment-361422643
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lluchs This change was just merged, does it provide the functionality you require?  You may need to be on the unstable channel.
+Hi @domenkozar,
+
+I am currently experiencing this very issue. I saw it first in relation to compiling aeson and now when compiling wreq.. either way the problem is the same:
+```
+<command line>: can't load .so/.DLL for: /nix/store/z0b60y0khix9jb74ka56gw7b7n9s8awx-glibc-2.26-131/lib/libdl.so (/nix/store/z0b60y0khix9jb74ka56gw7b7n9s8awx-glibc-2.26-131/lib/libdl.so: symbol _dl_catch_error, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference)
+```
+I have tried all sort of things.. nuking `~/.stack` , updating to latest nixpkgs, then latest unstable, with and without stack integration. No dice.
+
+Thanks in advance!
