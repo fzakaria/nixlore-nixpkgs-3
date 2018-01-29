@@ -1,24 +1,33 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade kernel compiler to GCC 7.
-Date: Mon, 29 Jan 2018 19:38:28 +0000
-Message-ID: <34385.rc164540793@nixpkgs.nixlore.dev>
-In-Reply-To: <34385.rc164436434@nixpkgs.nixlore.dev>
-References: <34385@nixpkgs.nixlore.dev> <34385.rc164436434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awstats: add tools directory
+Date: Mon, 29 Jan 2018 19:56:07 +0000
+Message-ID: <34397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34385#discussion_r164540793
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34397
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13158,7 +13160,9 @@ with pkgs;
->  
->    # A function to build a manually-configured kernel
->    linuxManualConfig = pkgs.buildLinux;
-> -  buildLinux = makeOverridable (callPackage ../os-specific/linux/kernel/manual-config.nix {});
-> +  buildLinux = makeOverridable (callPackage ../os-specific/linux/kernel/manual-config.nix {
-> +    buildPackages = buildPackages // { stdenv = overrideCC buildPackages.stdenv gcc7; };
+###### Motivation for this change
 
-Added a comment.
+awstats has a tools directory with command line helper tools but it was not included in the derivation output. This change simply adds the tools directory to the output.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34397
+base-commit: ec99a3de1be447bae36b2ffd79bd67726e80aa17
