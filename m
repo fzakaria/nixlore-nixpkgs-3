@@ -1,15 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mono stable backports
-Date: Mon, 29 Jan 2018 18:19:44 +0000
-Message-ID: <34390.merged.1517249984@nixpkgs.nixlore.dev>
-In-Reply-To: <34390@nixpkgs.nixlore.dev>
-References: <34390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
+Date: Mon, 29 Jan 2018 18:30:27 +0000
+Message-ID: <34388.rc164520980@nixpkgs.nixlore.dev>
+In-Reply-To: <34388.rc164451770@nixpkgs.nixlore.dev>
+References: <34388@nixpkgs.nixlore.dev> <34388.rc164451770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34390
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388#discussion_r164520980
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as a4d616b2b21f03377a6527832e2855fb3d740e1e.
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -52,6 +52,36 @@ let
+> [...]
+> +        default = {};
+> +        type = with types; submodule {
+> +          options = {
+> +
+> +            reload = mkOption {
+> +              type = types.listOf types.str;
+> +              default = [];
+> +              example = [ "postfix.service" ];
+
+we could use `dovecot.service` for instance
