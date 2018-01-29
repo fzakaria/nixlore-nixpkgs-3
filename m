@@ -1,34 +1,28 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Mon, 29 Jan 2018 04:05:07 +0000
-Message-ID: <34188.rc164333056@nixpkgs.nixlore.dev>
-In-Reply-To: <34188.patch.bacbc48cfe7d@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev> <34188.patch.bacbc48cfe7d@nixpkgs.nixlore.dev>
+Subject: xautolock service failed to execute locker
+Date: Mon, 29 Jan 2018 04:24:23 +0000
+Message-ID: <34371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r164333056
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34371
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +        mkdir -p ${cfg.configDir}
-> +        chown -R hass:hass ${cfg.configDir}
-> +      '' + lib.optionalString (cfg.config != null) ''
-> +        rm -f ${cfg.configDir}/configuration.yaml
-> +        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
-> +      '';
-> +      serviceConfig = {
-> +        PermissionsStartOnly = true; # preStart must be run as root
+## Issue description
 
-Instead of setting ```PermissionsStartOnly``` and then having to manually ```mkdir``` and ```chown``` the directory, you could use one of the following options:
+Hello, recently I found xautolock service failed to auto lock on my computer. (Not sure how long it has been broken)
 
-a) A ```tmpfiles.d``` fragment via ```systemd.tmpfiles.rules```
-b) Set it as the home directory for the user and then have it created together with the user
+`locker = "slock"` and `locker = "i3lock -i /path/to/img"` do not work anymore because the binary file `slock` (and `i3lock`) cannot be found in the `PATH`. (`PATH` env var used by the xautolock service)
 
-While there is of course nothing technically wrong about your approach it's just nicer to use the declarative tools we have available.
+Use `locker = "${pkgs.i3lock}/bin/i3lock -i /path/to/img"` instead of `locker = "i3lock -i /path/to/img"` and `locker = "/run/wrapper/bin/slock"` instead of `locker = "slock"` can fix the issue.
 
-And thanks for packaging this!!!
+However, I think we should warn our xautolock service users that their xautolock is broken and need to use absolute path to refer to locker. Without the warning, users may keep assuming their computer will auto lock (This is very dangerous).
+
+Or we should find out which commit causes this issue then apply a workaround to make it work again.
+
+@Ma27 @WilliButz any ideas?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34371
