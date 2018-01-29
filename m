@@ -1,27 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.0.8 -> 4.1.1
-Date: Mon, 29 Jan 2018 05:42:12 +0000
-Message-ID: <34367.rc164339839@nixpkgs.nixlore.dev>
-In-Reply-To: <34367.rc164318342@nixpkgs.nixlore.dev>
-References: <34367@nixpkgs.nixlore.dev> <34367.rc164318342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: Fix Darwin build
+Date: Mon, 29 Jan 2018 05:46:08 +0000
+Message-ID: <34373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34367#discussion_r164339839
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34373
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-> @@ -1,28 +1,25 @@
-> [...]
-> +    sha256 = "0srrw726qpwg69v75dwbxab9hk73x1wia4rcnmf7g5qr2k3h7swg";
->    };
->  
->    nativeBuildInputs = [ pkgconfig ];
->    buildInputs = [
->      boost openssl systemd
-> -  ] ++ optional enableLua [ lua luajit ]
-> -    ++ optional enableProtoBuf protobuf;
+###### Motivation for this change
 
-Uh, to me it's suspicious to have *both* lua and luajit, as they're two different implementations of the same language.
+Fix the failure caused in #34198 by a suggested change of mine. @vcunat reported  in https://github.com/NixOS/nixpkgs/pull/34198#issuecomment-361075911.
+
+###### Things done
+
+Restored how flags were before so its bound to work.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34373
+base-commit: e2a54266c411e71bb5e65d9523766782728a1c3f
