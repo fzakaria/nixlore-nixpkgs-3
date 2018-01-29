@@ -1,32 +1,32 @@
-From: "jammerful" <jammerful@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] mono{48,50,54}: Fix libgdiplus path in dll config map
-Date: Mon, 29 Jan 2018 16:44:32 +0000
-Message-ID: <34390.patch.f2bd78e8445c@nixpkgs.nixlore.dev>
-In-Reply-To: <34390@nixpkgs.nixlore.dev>
-References: <34390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
+Date: Mon, 29 Jan 2018 16:45:23 +0000
+Message-ID: <34379.rc164489943@nixpkgs.nixlore.dev>
+In-Reply-To: <34379.rc164449783@nixpkgs.nixlore.dev>
+References: <34379@nixpkgs.nixlore.dev> <34379.rc164449783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34390/commits/f2bd78e8445c7b3dce5f9dc1eff40f57d1705ea1
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164489943
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7ae8d2b5672a4378f252055fbc027e65115dbf13)
----
- pkgs/development/compilers/mono/generic-cmake.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/profiling/pyprof2calltree/default.nix b/pkgs/development/tools/profiling/pyprof2calltree/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  version = "1.4.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "38a0774f7716d5303d4c57ff89ec24258154942666e4404558f6ac10f8bb1e52";
+> +  };
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/compilers/mono/generic-cmake.nix b/pkgs/development/compilers/mono/generic-cmake.nix
-index de19e4b633e7..7621bd56d47b 100644
---- a/pkgs/development/compilers/mono/generic-cmake.nix
-+++ b/pkgs/development/compilers/mono/generic-cmake.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-   postBuild = ''
-     find . -name 'config' -type f | xargs \
-     sed -i -e "s@libX11.so.6@${libX11.out}/lib/libX11.so.6@g" \
--           -e "s@/.*libgdiplus.so@${libgdiplus}/lib/libgdiplus.so@g" \
-+           -e 's#[^"]*libgdiplus[^"]*"#${libgdiplus}/lib/libgdiplus.so"#' \
-   '';
- 
-   # Without this, any Mono application attempting to open an SSL connection will throw with
+I've seen this error before but only seldom. I think the cause is that `setuptools` runs `build_ext` (for I don't know what reason), "building" the module in place, while it actually already exists. I can't think of another reason that `sys.modules` changes.
+
+I think a workaround is to write
+```
+${python.interpreter} -m unittest discover -s test
+```
