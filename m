@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Mon, 29 Jan 2018 09:57:02 +0000
-Message-ID: <34188.rc164380369@nixpkgs.nixlore.dev>
-In-Reply-To: <34188.rc164333056@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev> <34188.rc164333056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlwatch: 2.7 -> 2.8
+Date: Mon, 29 Jan 2018 09:57:15 +0000
+Message-ID: <34374.c361194817@nixpkgs.nixlore.dev>
+In-Reply-To: <34374@nixpkgs.nixlore.dev>
+References: <34374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r164380369
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34374#issuecomment-361194817
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +        mkdir -p ${cfg.configDir}
-> +        chown -R hass:hass ${cfg.configDir}
-> +      '' + lib.optionalString (cfg.config != null) ''
-> +        rm -f ${cfg.configDir}/configuration.yaml
-> +        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
-> +      '';
-> +      serviceConfig = {
-> +        PermissionsStartOnly = true; # preStart must be run as root
-
-I went for option b)
+@GrahamcOfBorg build urlwatch
