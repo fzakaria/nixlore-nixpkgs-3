@@ -1,15 +1,27 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compile kernel with retpoline GCC support
-Date: Mon, 29 Jan 2018 13:57:37 +0000
-Message-ID: <34383.c361252723@nixpkgs.nixlore.dev>
-In-Reply-To: <34383@nixpkgs.nixlore.dev>
-References: <34383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulp: init at 1.6.0
+Date: Mon, 29 Jan 2018 14:07:27 +0000
+Message-ID: <34382.rc164439670@nixpkgs.nixlore.dev>
+In-Reply-To: <34382.patch.04b45828c671@nixpkgs.nixlore.dev>
+References: <34382@nixpkgs.nixlore.dev> <34382.patch.04b45828c671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34383#issuecomment-361252723
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34382#discussion_r164439670
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Baughn: Please see https://www.phoronix.com/scan.php?page=article&item=linux-retpoline-benchmarks&num=1 for performance numbers, thanks to the awesomely hardworking Michael Larabel. The change references in the PR above should be equivalent to switching from the "Retpoline" numbers to the "Retpoline + GCC" numbers. Yes, the impact is significant.
+> diff --git a/pkgs/development/python-modules/pulp/default.nix b/pkgs/development/python-modules/pulp/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  # only one test that requires an extra
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/coin-or/pulp;
+> +    description = "PuLP is an LP modeler written in python";
+> +    license = licenses.mit;
+
+Will you maintain this expression?
