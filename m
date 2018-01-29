@@ -1,70 +1,34 @@
 From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Use kernel compiler for kernel module compilation.
-Date: Mon, 29 Jan 2018 13:50:58 +0000
-Message-ID: <34385.patch.8a690f408952@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Compile kernel with gcc7 to enable redpoline.
+Date: Mon, 29 Jan 2018 13:50:59 +0000
+Message-ID: <34385.patch.f1ffaf589989@nixpkgs.nixlore.dev>
 In-Reply-To: <34385@nixpkgs.nixlore.dev>
 References: <34385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34385/commits/8a690f4089527aadb51e660f37f557059f5d67e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34385/commits/f1ffaf589989c68d742d0beecf7b0cfb15ca56df
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 7 ++++---
- pkgs/top-level/all-packages.nix                 | 1 +
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 9a7e96094107..b826552f06aa 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -41,6 +41,7 @@ let
-   inherit (stdenv.lib)
-     hasAttr getAttr optional optionalString optionalAttrs maintainers platforms;
- 
-+  buildCc = buildPackages.stdenv.cc;
-   # Dependencies that are required to build kernel modules
-   moduleBuildDependencies = stdenv.lib.optional (stdenv.lib.versionAtLeast version "4.14") libelf;
- 
-@@ -80,7 +81,7 @@ let
-         (isModular || (config.isDisabled "FIRMWARE_IN_KERNEL"));
-     in (optionalAttrs isModular { outputs = [ "out" "dev" ]; }) // {
-       passthru = {
--        inherit version modDirVersion config kernelPatches configfile moduleBuildDependencies;
-+        inherit version modDirVersion config kernelPatches configfile moduleBuildDependencies buildCc;
-       };
- 
-       inherit src;
-@@ -236,7 +237,7 @@ stdenv.mkDerivation ((drvAttrs config hostPlatform.platform kernelPatches config
- 
-   enableParallelBuilding = true;
- 
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  depsBuildBuild = [ buildCc ];
-   nativeBuildInputs = [ perl bc nettools openssl gmp libmpc mpfr ]
-       ++ optional (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
-       ++ optional (stdenv.lib.versionAtLeast version "4.14") libelf
-@@ -246,7 +247,7 @@ stdenv.mkDerivation ((drvAttrs config hostPlatform.platform kernelPatches config
-   hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" ];
- 
-   makeFlags = commonMakeFlags ++ [
--    "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}gcc"
-+    "HOSTCC=${buildCc.targetPrefix}gcc"
-     "ARCH=${stdenv.hostPlatform.platform.kernelArch}"
-   ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d89405433a0f..c780c0b7b6f3 100644
+index c780c0b7b6f3..8a23981218de 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12974,6 +12974,7 @@ with pkgs;
-     callPackage = newScope self;
+@@ -13159,7 +13159,10 @@ with pkgs;
  
-     inherit kernel;
-+    stdenv = overrideCC pkgs.stdenv kernel.buildCc;
+   # A function to build a manually-configured kernel
+   linuxManualConfig = pkgs.buildLinux;
+-  buildLinux = makeOverridable (callPackage ../os-specific/linux/kernel/manual-config.nix {});
++  buildLinux = makeOverridable (callPackage ../os-specific/linux/kernel/manual-config.nix {
++    # Build kernel with gcc 7.3.0 (or later) to have a retpoline enabled compiler.
++    buildPackages = buildPackages // { stdenv = overrideCC buildPackages.stdenv gcc7; };
++  });
  
-     acpi_call = callPackage ../os-specific/linux/acpi-call {};
+   keyutils = callPackage ../os-specific/linux/keyutils { };
  
