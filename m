@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.supervise_api: 0.2.0 -> 0.3.0
-Date: Mon, 29 Jan 2018 02:04:47 +0000
-Message-ID: <34359.r92077908@nixpkgs.nixlore.dev>
-In-Reply-To: <34359@nixpkgs.nixlore.dev>
-References: <34359@nixpkgs.nixlore.dev>
+Subject: Re: nautilus use incorrect file associations
+Date: Mon, 29 Jan 2018 02:06:18 +0000
+Message-ID: <34349.c361120769@nixpkgs.nixlore.dev>
+In-Reply-To: <34349@nixpkgs.nixlore.dev>
+References: <34349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34359#pullrequestreview-92077908
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34349#issuecomment-361120769
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this package Linux only? This should probably be specified in `meta`.
+@dywedir installing shared_mime_info seems to fix it ty. I leave the issue open as I am not sure what's the proper fix (make shared_mime_info a propagatedBuilInput of nautilus ?).
