@@ -1,27 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Better use the module type system in platform parsing
-Date: Mon, 29 Jan 2018 23:12:08 +0000
-Message-ID: <34400.rc164594749@nixpkgs.nixlore.dev>
-In-Reply-To: <34400.patch.c5057847443a@nixpkgs.nixlore.dev>
-References: <34400@nixpkgs.nixlore.dev> <34400.patch.c5057847443a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtv: 1.19.0 -> 1.21.0
+Date: Mon, 29 Jan 2018 23:25:36 +0000
+Message-ID: <34401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34400#discussion_r164594749
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34401
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -4,36 +4,69 @@
-> [...]
-> +    name = "significant-byte";
-> +    description = "Endianness";
-> +    merge = mergeOneOption;
-> +  };
-> +
-> +  types.significantByte = enum (attrValues significantBytes);
-> +
-> +  significantBytes = setTypes types.openSignifiantByte {
+###### Motivation for this change
 
-Hmm I supposed unlike the other `{}` whitelists, I'll *never* add a third endianness, so this can just be a `[ "bigEndian" "littleEndian" ]` enum?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34401
+base-commit: 499b3edb306988d9ec91db50174aa85a896e585b
