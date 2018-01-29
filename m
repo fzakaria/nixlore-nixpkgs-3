@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulp: init at 1.6.0
-Date: Mon, 29 Jan 2018 14:57:51 +0000
-Message-ID: <34382.c361271029@nixpkgs.nixlore.dev>
-In-Reply-To: <34382@nixpkgs.nixlore.dev>
-References: <34382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/less configure less with module
+Date: Mon, 29 Jan 2018 15:05:53 +0000
+Message-ID: <34381.rc164457008@nixpkgs.nixlore.dev>
+In-Reply-To: <34381.rc164414052@nixpkgs.nixlore.dev>
+References: <34381@nixpkgs.nixlore.dev> <34381.rc164414052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34382#issuecomment-361271029
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34381#discussion_r164457008
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I force pushed an update with myself as a maintainer. It's a pretty stable package, one release every > 1 year
+> diff --git a/nixos/modules/programs/less.nix b/nixos/modules/programs/less.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +  '';
+> +
+> +  lessKey = pkgs.runCommand "lesskey"
+> +            { src = pkgs.writeText "lessconfig" configFile; }
+> +            "${pkgs.less}/bin/lesskey -o $out $src";
+> +
+> +  lessPipe = pkgs.writeScriptBin "lesspipe.sh" ''
+> +    #! /bin/sh
+
+Yup, that's a good idea. It's (almost) always better to use something well maintained than to hack a script together yourself.
