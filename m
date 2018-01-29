@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight: 3.41 -> 3.42
-Date: Mon, 29 Jan 2018 17:10:06 +0000
-Message-ID: <34391.r92280443@nixpkgs.nixlore.dev>
-In-Reply-To: <34391@nixpkgs.nixlore.dev>
-References: <34391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
+Date: Mon, 29 Jan 2018 17:13:08 +0000
+Message-ID: <34379.rc164498796@nixpkgs.nixlore.dev>
+In-Reply-To: <34379.rc164449783@nixpkgs.nixlore.dev>
+References: <34379@nixpkgs.nixlore.dev> <34379.rc164449783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34391#pullrequestreview-92280443
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164498796
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34391)
+> diff --git a/pkgs/development/tools/profiling/pyprof2calltree/default.nix b/pkgs/development/tools/profiling/pyprof2calltree/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  version = "1.4.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "38a0774f7716d5303d4c57ff89ec24258154942666e4404558f6ac10f8bb1e52";
+> +  };
+> +
+> +  doCheck = false;
 
-Partial log (click to expand)
-```
-Do not hesitate to report problems. Unknown bugs are hard to fix.
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nl0da195c3fy193rdhnvj30ykqjchilr-highlight-3.42
-shrinking /nix/store/nl0da195c3fy193rdhnvj30ykqjchilr-highlight-3.42/bin/highlight
-gzipping man pages under /nix/store/nl0da195c3fy193rdhnvj30ykqjchilr-highlight-3.42/share/man/
-strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nl0da195c3fy193rdhnvj30ykqjchilr-highlight-3.42/bin
-patching script interpreter paths in /nix/store/nl0da195c3fy193rdhnvj30ykqjchilr-highlight-3.42
-checking for references to /build in /nix/store/nl0da195c3fy193rdhnvj30ykqjchilr-highlight-3.42...
-/nix/store/nl0da195c3fy193rdhnvj30ykqjchilr-highlight-3.42
-```
+That's a valid bug in their `sdist`. They forgot to include `__init__.py` (and also `profile_code.py`).
