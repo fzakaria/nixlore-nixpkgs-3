@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_syncthing-gtk:_0.9.2.3_=E2=86=92_0.9.2.7?=
-Date: Mon, 29 Jan 2018 17:01:54 +0000
-Message-ID: <32016.c361312918@nixpkgs.nixlore.dev>
-In-Reply-To: <32016@nixpkgs.nixlore.dev>
-References: <32016@nixpkgs.nixlore.dev>
+Subject: Re: KeePass does not work with TLSv1.2
+Date: Mon, 29 Jan 2018 20:35:20 +0000
+Message-ID: <31859.c361377639@nixpkgs.nixlore.dev>
+In-Reply-To: <31859@nixpkgs.nixlore.dev>
+References: <31859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32016#issuecomment-361312918
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31859#issuecomment-361377639
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For next time, please consider squashing certain commits. In this case it adds quite some noise to the Nixpkgs history.
+PR https://github.com/NixOS/nixpkgs/pull/34358 pointed out there was `mono54`, which is more up to date than the mono50 I initially targeted.  I'd forgotten it existed (I first researched this a month ago).  
+
+I'm looking at building this with `mono54` at the moment.
