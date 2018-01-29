@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Mon, 29 Jan 2018 10:04:26 +0000
-Message-ID: <34188.r92144586@nixpkgs.nixlore.dev>
-In-Reply-To: <34188@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Carnix: 0.6.1 -> 0.6.4
+Date: Mon, 29 Jan 2018 10:07:09 +0000
+Message-ID: <34363.rc164383012@nixpkgs.nixlore.dev>
+In-Reply-To: <34363.patch.3ebcec0f5e16@nixpkgs.nixlore.dev>
+References: <34363@nixpkgs.nixlore.dev> <34363.patch.3ebcec0f5e16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#pullrequestreview-92144586
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34363#discussion_r164383012
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34188)
+> diff --git a/pkgs/build-support/rust/carnix.nix b/pkgs/build-support/rust/carnix.nix
+> @@ -74,9 +69,9 @@ rec {
+> [...]
+>    };
+> -  carnix_0_6_0_ = { dependencies?[], buildDependencies?[], features?[] }: buildRustCrate {
+> +  carnix_0_6_4_ = { dependencies?[], buildDependencies?[], features?[] }: buildRustCrate {
+>      crateName = "carnix";
+> -    version = "0.6.0";
+> +    version = "0.6.4";
+>      authors = [ "pe@pijul.org <pe@pijul.org>" ];
+>      src = include [ "Cargo.toml" "src/main.rs" "src/cache.rs" "src/cfg.rs" "src/krate/mod.rs" "src/krate/prefetch.rs" ] ./.;
 
-Partial log (click to expand)
+I think it should be
 ```
-syncing
-hass: running command: sync
-hass# [   44.534756] hass[718]: INFO:homeassistant.components.http:Serving /api/ to 127.0.0.1 (auth: True)
-hass: exit status 0
-test script finished in 45.67s
-cleaning up
-killing hass (pid 593)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-home-assistant.drv-0/vde1.ctl': Directory not empty
-/nix/store/3h14vh4fjwxfnjhpy08xwdf12dqnas49-vm-test-run-home-assistant
+    sha256 = "0r7vk1xdfdnp4yi4fy3dmjc992ys8qr0mh8wyvwi2h2sdpm2mfbs";
 ```
+insted of 
+```
+    src = ...;
+ ```
