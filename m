@@ -1,15 +1,15 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: Change from mono40 to mono50
-Date: Mon, 29 Jan 2018 20:20:11 +0000
-Message-ID: <34358.closed.1517257211@nixpkgs.nixlore.dev>
-In-Reply-To: <34358@nixpkgs.nixlore.dev>
-References: <34358@nixpkgs.nixlore.dev>
+Subject: Re: stdenv fixupPhase breaks packages for which $out isn't a directory
+Date: Mon, 29 Jan 2018 20:26:59 +0000
+Message-ID: <34366.c361375253@nixpkgs.nixlore.dev>
+In-Reply-To: <34366@nixpkgs.nixlore.dev>
+References: <34366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34358
-X-GitHub-Login: joncojonathan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34366#issuecomment-361375253
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Ericson2314 says that using `stdenvNoCC` in place of `stdenv` will be a reasonable workaround for the time being.
