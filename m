@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.2.4 -> 3.2.5
-Date: Mon, 29 Jan 2018 05:29:06 +0000
-Message-ID: <34369.r92094536@nixpkgs.nixlore.dev>
-In-Reply-To: <34369@nixpkgs.nixlore.dev>
-References: <34369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.0.8 -> 4.1.1
+Date: Mon, 29 Jan 2018 05:42:12 +0000
+Message-ID: <34367.rc164339839@nixpkgs.nixlore.dev>
+In-Reply-To: <34367.rc164318342@nixpkgs.nixlore.dev>
+References: <34367@nixpkgs.nixlore.dev> <34367.rc164318342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34369#pullrequestreview-92094536
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34367#discussion_r164339839
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34369)
+> diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+> @@ -1,28 +1,25 @@
+> [...]
+> +    sha256 = "0srrw726qpwg69v75dwbxab9hk73x1wia4rcnmf7g5qr2k3h7swg";
+>    };
+>  
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [
+>      boost openssl systemd
+> -  ] ++ optional enableLua [ lua luajit ]
+> -    ++ optional enableProtoBuf protobuf;
 
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 18.67s
-cleaning up
-killing machine (pid 593)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-dovecot.drv-0/vde1.ctl': Directory not empty
-/nix/store/mgzsjx1ylbhmcr2awcj3mmc81f4wrpax-vm-test-run-dovecot
-```
+Uh, to me it's suspicious to have *both* lua and luajit, as they're two different implementations of the same language.
