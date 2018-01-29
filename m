@@ -1,85 +1,53 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] guzzle_sphinx_theme: init at 0.7.11
-Date: Mon, 29 Jan 2018 00:55:21 +0000
-Message-ID: <34368.patch.3a17a5815b13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] borgbackup: backport 1.1.4 from nixpkgs-unstable
+Date: Mon, 29 Jan 2018 00:55:22 +0000
+Message-ID: <34368.patch.1b3e0de94d68@nixpkgs.nixlore.dev>
 In-Reply-To: <34368@nixpkgs.nixlore.dev>
 References: <34368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34368/commits/3a17a5815b13dafab14a42045c1113592a68a74c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34368/commits/1b3e0de94d6801cc2acd07e8430df5847e598243
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* maintainers: add flokli
-
-* sphinx_guzzle_theme: init at 0.7.11
-
-This adds sphinx_guzzle_theme, which is used for sphinx documentation in
-various projects, including BorgBackup.
-
-(cherry picked from commit ab2cc75f786c0c29d20a277d2830be36be602424)
+fixes #33053.
 ---
- lib/maintainers.nix                           |  1 +
- .../guzzle_sphinx_theme/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
+ pkgs/tools/backup/borg/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 0809ba1aacf6..a9f6c051fcf2 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -199,6 +199,7 @@
-   fadenb = "Tristan Helmich <tristan.helmich+nixos@gmail.com>";
-   fare = "Francois-Rene Rideau <fahree@gmail.com>";
-   falsifian = "James Cook <james.cook@utoronto.ca>";
-+  flokli = "Florian Klink <flokli@flokli.de>";
-   florianjacob = "Florian Jacob <projects+nixos@florianjacob.de>";
-   flosse = "Markus Kohlhase <mail@markus-kohlhase.de>";
-   fluffynukeit = "Daniel Austin <dan@fluffynukeit.com>";
-diff --git a/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix b/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
-new file mode 100644
-index 000000000000..e0b36de56729
---- /dev/null
-+++ b/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, sphinx, fetchPypi }:
-+
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "guzzle_sphinx_theme";
-+  version = "0.7.11";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1rnkzrrsbnifn3vsb4pfaia3nlvgvw6ndpxp7lzjrh23qcwid34v";
-+  };
-+
-+  doCheck = false; # no tests
-+
-+  propagatedBuildInputs = [ sphinx ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Sphinx theme used by Guzzle: http://guzzlephp.org";
-+    homepage = https://github.com/guzzle/guzzle_sphinx_theme/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ flokli ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4bf6d17f2cf1..d46fcfbae3c6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20765,6 +20765,8 @@ in {
-     };
-   });
+diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
+index b681189a2ed0..9e939ddc566f 100644
+--- a/pkgs/tools/backup/borg/default.nix
++++ b/pkgs/tools/backup/borg/default.nix
+@@ -2,18 +2,18 @@
  
-+  guzzle_sphinx_theme = callPackage ../development/python-modules/guzzle_sphinx_theme { };
-+
-   sphinx-testing = callPackage ../development/python-modules/sphinx-testing { };
+ python3Packages.buildPythonApplication rec {
+   name = "borgbackup-${version}";
+-  version = "1.0.11";
++  version = "1.1.4";
+   namePrefix = "";
  
-   sphinxcontrib-blockdiag = buildPythonPackage (rec {
+   src = fetchurl {
+     url = "https://github.com/borgbackup/borg/releases/download/"
+       + "${version}/${name}.tar.gz";
+-    sha256 = "14fjk5dfwmjkn7nmkbhhbrk3g1wfrn8arvqd5r9jaij534nzsvpw";
++    sha256 = "1cicqwh85wfp65y00qaq6q4i4jcyy9b66qz5gpl80qc880wab912";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
+     # For building documentation:
+-    sphinx sphinx_rtd_theme
++    sphinx guzzle_sphinx_theme
+   ];
+   buildInputs = [
+     lz4 openssl python3Packages.setuptools_scm
+@@ -45,6 +45,6 @@ python3Packages.buildPythonApplication rec {
+     homepage = https://borgbackup.github.io/;
+     license = licenses.bsd3;
+     platforms = platforms.unix; # Darwin and FreeBSD mentioned on homepage
+-    maintainers = with maintainers; [ nckx ];
++    maintainers = with maintainers; [ nckx flokli ];
+   };
+ }
