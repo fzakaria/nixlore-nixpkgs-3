@@ -1,27 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cpupower, pciutils: enable cross compiling
-Date: Mon, 29 Jan 2018 22:59:55 +0000
-Message-ID: <34312.rc164592131@nixpkgs.nixlore.dev>
-In-Reply-To: <34312.patch.84f54b898aaf@nixpkgs.nixlore.dev>
-References: <34312@nixpkgs.nixlore.dev> <34312.patch.84f54b898aaf@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2018 23:01:20 +0000
+Message-ID: <34312.rc164592461@nixpkgs.nixlore.dev>
+In-Reply-To: <34312.patch.259b9ff6b009@nixpkgs.nixlore.dev>
+References: <34312@nixpkgs.nixlore.dev> <34312.patch.259b9ff6b009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34312#discussion_r164592131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34312#discussion_r164592461
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpupower/default.nix b/pkgs/os-specific/linux/cpupower/default.nix
-> @@ -1,22 +1,21 @@
-> [...]
-> +    sed -i 's,/bin/pwd,${buildPackages.coreutils}/bin/pwd,' Makefile
-> +    sed -i 's,/usr/bin/install,${buildPackages.coreutils}/bin/install,' Makefile
->    '';
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [ zlib kmod which ];
 >  
-> -  buildPhase = ''
-> -    make
-> -  '';
-> +  makeFlags = [ "CROSS=${stdenv.cc.targetPrefix}" ];
+> -  makeFlags = "SHARED=yes PREFIX=\${out}";
+> +  makeFlags = [ "SHARED=yes" "PREFIX=\${out}" "STRIP=" "HOST=${stdenv.hostPlatform.system}" "CROSS_COMPILE=${stdenv.cc.targetPrefix}" ];
 
-This shouldn't be `stdenv.hostPlatform.config`, right? (The practical difference is the trailing `-`, the conceptual difference is what I wrote identifies the platform, whereas that is just the disambiguating prefix of the compiler and need not be anything in particular.
+Uh I don't think this alone is enough? @dtzWill and I ran into problems before with `make` running `./lib/Configure` without any arguments.
