@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [RDY] fcitx: fix keyboard not found
-Date: Sun, 28 Jan 2018 14:19:25 +0000
-Message-ID: <29558.c361066444@nixpkgs.nixlore.dev>
-In-Reply-To: <29558@nixpkgs.nixlore.dev>
-References: <29558@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager depends on GNOME wallpapers
+Date: Mon, 29 Jan 2018 02:08:12 +0000
+Message-ID: <29766.closed.1517191692@nixpkgs.nixlore.dev>
+In-Reply-To: <29766@nixpkgs.nixlore.dev>
+References: <29766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29558#issuecomment-361066444
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29766
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good now :) Thanks!
+Closed.
