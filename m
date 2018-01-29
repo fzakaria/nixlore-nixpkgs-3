@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
-Date: Mon, 29 Jan 2018 14:54:08 +0000
-Message-ID: <34388.c361269790@nixpkgs.nixlore.dev>
-In-Reply-To: <34388@nixpkgs.nixlore.dev>
-References: <34388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulp: init at 1.6.0
+Date: Mon, 29 Jan 2018 14:57:51 +0000
+Message-ID: <34382.c361271029@nixpkgs.nixlore.dev>
+In-Reply-To: <34382@nixpkgs.nixlore.dev>
+References: <34382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388#issuecomment-361269790
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34382#issuecomment-361271029
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure no problem
+I force pushed an update with myself as a maintainer. It's a pretty stable package, one release every > 1 year
