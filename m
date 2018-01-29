@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
-Date: Mon, 29 Jan 2018 17:34:40 +0000
-Message-ID: <34379.r92288593@nixpkgs.nixlore.dev>
-In-Reply-To: <34379@nixpkgs.nixlore.dev>
-References: <34379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] looking-glass-client: init at a10
+Date: Mon, 29 Jan 2018 17:35:44 +0000
+Message-ID: <34386.rc164505349@nixpkgs.nixlore.dev>
+In-Reply-To: <34386.rc164495089@nixpkgs.nixlore.dev>
+References: <34386@nixpkgs.nixlore.dev> <34386.rc164495089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#pullrequestreview-92288593
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34386#discussion_r164505349
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34379)
+> diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      Looking Glass is an open source application that allows the use of a KVM
+> +      (Kernel-based Virtual Machine) configured for VGA PCI Pass-through
+> +      without an attached physical monitor, keyboard or mouse. This is the final
+> +      step required to move away from dual booting with other operating systems
+> +      for legacy programs that require high performance graphics.
+> +    '';
+> +    homepage = https://looking-glass.hostfission.com/;
+> +    license = licenses.gpl2Plus;
 
-Partial log (click to expand)
-```
-    from .profile_code import top, expected_output
-ValueError: Attempted relative import in non-package
-
-
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-FAILED (errors=1)
-builder for ‘/nix/store/lrjlma6y1mafk2w130sm4z8ppk5shspw-pyprof2calltree-1.4.3.drv’ failed with exit code 1
-error: build of ‘/nix/store/lrjlma6y1mafk2w130sm4z8ppk5shspw-pyprof2calltree-1.4.3.drv’ failed
-```
+The [main.c file](https://github.com/gnif/LookingGlass/blob/06e38d897d2dfb76afc53070a1bf1833f6924649/client/main.c) of the client says "either version 2 of the License, or (at your option) any later version", so I assumed that meant GPL-2.0+.
