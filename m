@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.hbmqtt: init at 0.9.1
-Date: Mon, 29 Jan 2018 11:51:06 +0000
-Message-ID: <34322.merged.1517226666@nixpkgs.nixlore.dev>
-In-Reply-To: <34322@nixpkgs.nixlore.dev>
-References: <34322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
+Date: Mon, 29 Jan 2018 11:51:16 +0000
+Message-ID: <34379.rc164408417@nixpkgs.nixlore.dev>
+In-Reply-To: <34379.rc164398949@nixpkgs.nixlore.dev>
+References: <34379@nixpkgs.nixlore.dev> <34379.rc164398949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34322
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164408417
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc59ebd30e9465be9581160d5a53454f695c816d.
+> diff --git a/pkgs/development/python-modules/pyprof2calltree/default.nix b/pkgs/development/python-modules/pyprof2calltree/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Help visualize profiling data from cProfile with kcachegrind and qcachegrind";
+> +    homepage = https://pypi.python.org/pypi/pyprof2calltree/;
+> +    license = licenses.mit;
+> +  };
+
+The latter
