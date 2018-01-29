@@ -1,110 +1,31 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "rimmington" <rimmington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add a containerd module
-Date: Mon, 29 Jan 2018 23:53:57 +0000
-Message-ID: <34402.patch.b7796abe288d@nixpkgs.nixlore.dev>
-In-Reply-To: <34402@nixpkgs.nixlore.dev>
-References: <34402@nixpkgs.nixlore.dev>
+Subject: Re: Terminal broken under NixOS-17.09.2826.5141f28405e
+Date: Mon, 29 Jan 2018 23:59:16 +0000
+Message-ID: <34364.c361428893@nixpkgs.nixlore.dev>
+In-Reply-To: <34364@nixpkgs.nixlore.dev>
+References: <34364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34402/commits/b7796abe288ddb2edbdb90b1ffd01f5e52cafed7
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34364#issuecomment-361428893
+X-GitHub-Login: rimmington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This add a containerd module so you can have a containerd systemd service
-running and using it with other tools. One possibility is to make dockerd
-using this containerd service using `--containerd` flag on dockerd
+I've run into this with the current head of channels/17.09, ie. c2b668ee726, in a Vagrant box. I've done a bisect and it seems like the issue was introduced in 0186286433cccbf6faf288c22df03e63e46dd94d. Here's some Bash output while running on 0186286433cccbf6faf288c22df03e63e46dd94d:
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/virtualisation/containerd.nix | 67 +++++++++++++++++++++
- 2 files changed, 68 insertions(+)
- create mode 100644 nixos/modules/virtualisation/containerd.nix
+```
+[vagrant@nixbox:~]$ clear
+'xterm-256color': unknown terminal type.
+[vagrant@nixbox:~]$ ls /etc/terminfo
+1  6  a~nix~case~hack~1  e~nix~case~hack~1  j                  m~nix~case~hack~1  p~nix~case~hack~1  t  x~nix~case~hack~1
+2  7  b                  f                  k                  N                  Q                  u  z
+3  8  c                  g                  L                  n~nix~case~hack~1  q~nix~case~hack~1  v
+4  9  d                  h                  l~nix~case~hack~1  o                  r                  w
+5  A  E                  i                  M                  P                  s                  X
+[vagrant@nixbox:~]$ export TERM=vt100
+[vagrant@nixbox:~]$ clear
+# works now
+```
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 28f536056bf1..2bd429e47c0e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -982,6 +982,7 @@
-   ./testing/service-runner.nix
-   ./virtualisation/anbox.nix
-   ./virtualisation/container-config.nix
-+  ./virtualisation/containerd.nix
-   ./virtualisation/containers.nix
-   ./virtualisation/nixos-containers.nix
-   ./virtualisation/oci-containers.nix
-diff --git a/nixos/modules/virtualisation/containerd.nix b/nixos/modules/virtualisation/containerd.nix
-new file mode 100644
-index 000000000000..f961d18fd288
---- /dev/null
-+++ b/nixos/modules/virtualisation/containerd.nix
-@@ -0,0 +1,67 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+let
-+  cfg = config.virtualisation.containerd;
-+in
-+{
-+  options.virtualisation.containerd = {
-+    enable = mkEnableOption "Containerd container runtime";
-+
-+    listenOptions = mkOption {
-+      type = types.listOf types.str;
-+      default = [ "/run/containerd/containerd.sock" ];
-+      description =
-+        ''
-+          A list of unix and TCP socket containerd should listen to. The format follows
-+          ListenStream as described in systemd.socket(5).
-+        '';
-+    };
-+
-+    packages = mkOption {
-+      type = types.listOf types.package;
-+      default = [ pkgs.runc ];
-+      defaultText = "[ pkgs.runc ]";
-+      description = "List of packages to be added to containerd service path";
-+    };
-+
-+    extraOptions = mkOption {
-+      type = types.separatedString " ";
-+      default = "";
-+      description =
-+        ''
-+          The extra command-line options to pass to
-+          <command>containerd</command> daemon.
-+        '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.containerd ];
-+    systemd.packages = [ pkgs.containerd ];
-+
-+    systemd.services.containerd = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      serviceConfig = {
-+        ExecStart = "${pkgs.containerd}/bin/containerd ${cfg.extraOptions}";
-+      };
-+      path = [ pkgs.containerd ] ++ cfg.packages;
-+    };
-+
-+
-+    systemd.sockets.containerd = {
-+      description = "Containerd Socket for the API";
-+      wantedBy = [ "sockets.target" ];
-+      socketConfig = {
-+        ListenStream = cfg.listenOptions;
-+        SocketMode = "0660";
-+        SocketUser = "root";
-+        SocketGroup = "root";
-+      };
-+    };
-+
-+  };
-+
-+
-+}
+@chisui I'm a bit confused as to why I ran into this but you didn't. I am using the Vagrant box `nixos/nixos-17.09-x86_64`, but I'd be surprised if there were different results between using a fresh image and upgrading from an older version of 17.09.
