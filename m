@@ -1,22 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa_drivers_glvnd: init
-Date: Mon, 29 Jan 2018 06:45:35 +0000
-Message-ID: <34282.c361154091@nixpkgs.nixlore.dev>
-In-Reply-To: <34282@nixpkgs.nixlore.dev>
-References: <34282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Enable Kerberos by default for OpenSSH
+Date: Mon, 29 Jan 2018 07:44:58 +0000
+Message-ID: <34348.c361163715@nixpkgs.nixlore.dev>
+In-Reply-To: <34348@nixpkgs.nixlore.dev>
+References: <34348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34282#issuecomment-361154091
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34348#issuecomment-361163715
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avnik 
-> I feel, better to have libglvnd as "default" libGL provider, used to build all software (it have fewer dependencies, than mesa-nonglu, so will be build faster and earlier, so more packages would be built on CI).
+No worries @grahamc. The two other things I wanted to check were that the top-level `openssh_hpn` package builds, and also to run the `openssh.nix` NixOS test. I ran those both just now with a fresh staging and they both succeeded. Since SSH is critical for remote connectivity, I prefer to be thorough before merging updates.
 
-We discussed this on IRC already:
-> vcunat: ... but it's difficult to find time for larger changes (or more risky ones).
-> gchristensen: it still requires holistic thinking about how it interacts with the rest of the systems
-
-So not now, sorry. The next step is also drop that `LD_LIBRARY_PATH=/run/opengl-driver/lib` hack, once all drivers are ready to by picked by libglvnd.
+I think this could also merit a line or two in the release notes.
