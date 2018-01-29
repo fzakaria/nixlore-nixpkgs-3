@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pyprof2calltree: init at 1.4.3
-Date: Mon, 29 Jan 2018 18:41:42 +0000
-Message-ID: <34379.rc164524273@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2018 18:43:06 +0000
+Message-ID: <34379.rc164524702@nixpkgs.nixlore.dev>
 In-Reply-To: <34379.rc164449783@nixpkgs.nixlore.dev>
 References: <34379@nixpkgs.nixlore.dev> <34379.rc164449783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164524273
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34379#discussion_r164524702
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Is `doCheck = false;` (with a comment) an option then? I can raise an issue upstream, but it's not my package.
+Yes, it is. Raising an issue is a good idea, although I did notice they moved the test files around a bit since the current release.
