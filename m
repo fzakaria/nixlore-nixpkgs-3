@@ -1,50 +1,34 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dropbox will not install when run
-Date: Mon, 29 Jan 2018 03:47:15 +0000
-Message-ID: <34370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
+Date: Mon, 29 Jan 2018 04:05:07 +0000
+Message-ID: <34188.rc164333056@nixpkgs.nixlore.dev>
+In-Reply-To: <34188.patch.bacbc48cfe7d@nixpkgs.nixlore.dev>
+References: <34188@nixpkgs.nixlore.dev> <34188.patch.bacbc48cfe7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34370
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r164333056
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +        mkdir -p ${cfg.configDir}
+> +        chown -R hass:hass ${cfg.configDir}
+> +      '' + lib.optionalString (cfg.config != null) ''
+> +        rm -f ${cfg.configDir}/configuration.yaml
+> +        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
+> +      '';
+> +      serviceConfig = {
+> +        PermissionsStartOnly = true; # preStart must be run as root
 
-Dropbox is added to my nixos configuration. When I run dropbox this is the output:
+Instead of setting ```PermissionsStartOnly``` and then having to manually ```mkdir``` and ```chown``` the directory, you could use one of the following options:
 
-```
-john@n1 ~> dropbox
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 70.5M  100 70.5M    0     0   161k      0  0:07:27  0:07:27 --:--:--  270k
-tar: /etc/user/john: Cannot open: No such file or directory
-tar: Error is not recoverable: exiting now
-```
+a) A ```tmpfiles.d``` fragment via ```systemd.tmpfiles.rules```
+b) Set it as the home directory for the user and then have it created together with the user
 
-My home is in /etc/user/john. I'm wondering if this has anything to do with the error.
+While there is of course nothing technically wrong about your approach it's just nicer to use the declarative tools we have available.
 
-I sort of think it is failing somewhere on this line. https://github.com/NixOS/nixpkgs/blob/dbb774c5e1a9fde65aa6f1010e0e8a8df2b786c9/pkgs/applications/networking/dropbox/default.nix#L71
-
-Update: Downloaded the file and ran the tar command. Even with ~/.dropbox-dist do_install still runs from the dropbox script.
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.15, NixOS, 17.09.2873.4c3c0e824aa (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2873.4c3c0e824aa"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34370
+And thanks for packaging this!!!
