@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Mon, 29 Jan 2018 15:47:06 +0000
-Message-ID: <30429.r92248322@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2018 16:56:48 +0000
+Message-ID: <30429.rc164493616@nixpkgs.nixlore.dev>
 In-Reply-To: <30429@nixpkgs.nixlore.dev>
 References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#pullrequestreview-92248322
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r164493616
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/mailreaders/alot/default.nix b/pkgs/applications/networking/mailreaders/alot/default.nix
+> @@ -0,0 +1,62 @@
+> +{ stdenv, lib
+> +, pythonPackages, fetchFromGitHub, notmuch, file, gpgme
+> +, withManpage ? true }:
+
+This can be removed. It hardly takes any time to produce the manpages so we should.
