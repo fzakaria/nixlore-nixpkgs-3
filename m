@@ -1,15 +1,29 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mono stable backports
-Date: Mon, 29 Jan 2018 17:01:28 +0000
-Message-ID: <34390.c361312755@nixpkgs.nixlore.dev>
-In-Reply-To: <34390@nixpkgs.nixlore.dev>
-References: <34390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] looking-glass-client: init at a10
+Date: Mon, 29 Jan 2018 17:01:30 +0000
+Message-ID: <34386.rc164495089@nixpkgs.nixlore.dev>
+In-Reply-To: <34386.patch.93532b0d3a1a@nixpkgs.nixlore.dev>
+References: <34386@nixpkgs.nixlore.dev> <34386.patch.93532b0d3a1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34390#issuecomment-361312755
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34386#discussion_r164495089
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picking all this junk makes me long for Darcs, since all the diffs depend on earlier diffs and don't apply cleanly unless I bring over all sorts of stuff.
+> diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      Looking Glass is an open source application that allows the use of a KVM
+> +      (Kernel-based Virtual Machine) configured for VGA PCI Pass-through
+> +      without an attached physical monitor, keyboard or mouse. This is the final
+> +      step required to move away from dual booting with other operating systems
+> +      for legacy programs that require high performance graphics.
+> +    '';
+> +    homepage = https://looking-glass.hostfission.com/;
+> +    license = licenses.gpl2Plus;
+
+Do you have a source for this? The website only seems to talk about GPL 2:
+
+https://looking-glass.hostfission.com/
