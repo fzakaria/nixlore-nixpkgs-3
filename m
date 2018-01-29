@@ -1,83 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx NixOS module: generated configuration has many superfluous newlines
-Date: Mon, 29 Jan 2018 20:30:38 +0000
-Message-ID: <34377.c361376302@nixpkgs.nixlore.dev>
-In-Reply-To: <34377@nixpkgs.nixlore.dev>
-References: <34377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepass: change from mono40 to mono54
+Date: Mon, 29 Jan 2018 20:57:41 +0000
+Message-ID: <34398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34377#issuecomment-361376302
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34398
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nginx is particularly bad because the expression is quite complicated but this applies to practically every configuration files NixOS generates. Here's some
+Issue https://github.com/NixOS/nixpkgs/issues/31859 highlighted TLSv1.1 / TLSv1.2 support isn't available with older versions of Mono 4.  This change moves to use Mono 5.4.  Tested as working with Keepass v2.38 for which PR https://github.com/NixOS/nixpkgs/pull/34360 is already open.
 
-xorg.conf
-```conf
+###### Motivation for this change
 
-Section "Device"
-  Identifier "Device-amdgpu[0]"
-  Driver "amdgpu"
-  Option "AccelMethod" "glamor"
-  Option "DRI"      "3"
-Option "TearFree" "true"
+###### Things done
 
-  
-EndSection
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Section "Screen"
-  Identifier "Screen-amdgpu[0]"
-  Device "Device-amdgpu[0]"
-  
+---
 
-  
-
-  
-
-  
-
-EndSection
-
-
-
-
-```
-
-torrc.conf
-```
-GeoIPv6File /nix/store/d12qh0yn9q3qa7xnbsi0bwva1dcvmmmm-tor-0.3.2.9-geoip/share/tor/geoip6
-
-
-
-SOCKSPort 127.0.0.1:9050 IsolateDestAddr
-SOCKSPort 127.0.0.1:9063
-
-
-
-
-
-# Performance
-AvoidDiskWrites      1
-HardwareAccel        1
-
-```
-
-homeserver.yaml
-```
-
-
-
- no_tls: false
-
-
-
-
- pid_file: "/var/run/matrix-synapse.pid"
- web_client: true
-
- listeners: [{port: 8448, bind_address: "", type: http,
-```
-
-Personally I don't care much about the generated files: I'm not going to read it after I tested the module but It would be a nice improvement. If you try to generate clean files the code usually turns into a mess. A possible solution could be to remove empty lines. Not sure about the broken indentation.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34398
+base-commit: 106666365333684cac004e688f2fef5ed3316300
