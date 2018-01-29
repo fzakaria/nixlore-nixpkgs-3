@@ -1,31 +1,39 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtv: 1.19.0 -> 1.21.0
-Date: Mon, 29 Jan 2018 23:25:36 +0000
-Message-ID: <34401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtv: 1.19.0 -> 1.21.0
+Date: Mon, 29 Jan 2018 23:25:37 +0000
+Message-ID: <34401.patch.8baa11d46cf6@nixpkgs.nixlore.dev>
+In-Reply-To: <34401@nixpkgs.nixlore.dev>
+References: <34401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34401/commits/8baa11d46cf6647a06be691ba272814083e59bba
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rtv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34401
-base-commit: 499b3edb306988d9ec91db50174aa85a896e585b
+diff --git a/pkgs/applications/misc/rtv/default.nix b/pkgs/applications/misc/rtv/default.nix
+index 02af4c28d593..c9064d93740c 100644
+--- a/pkgs/applications/misc/rtv/default.nix
++++ b/pkgs/applications/misc/rtv/default.nix
+@@ -2,14 +2,14 @@
+ 
+ with pythonPackages;
+ buildPythonApplication rec {
+-  version = "1.19.0";
++  version = "1.21.0";
+   name = "rtv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "michael-lazar";
+     repo = "rtv";
+     rev = "v${version}";
+-    sha256 = "19rnw9cac06ns10vqn2cj0v61ycrj9g1ysa3hncamwxxibmkycp7";
++    sha256 = "0srm01nrb23hdmj3ripsa9p8nv2cgss3m6and9rdr875qw5ii130";
+   };
+ 
+   # Tests try to access network
