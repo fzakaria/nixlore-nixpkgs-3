@@ -1,15 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: rpl
-Date: Tue, 30 Jan 2018 14:39:18 +0000
-Message-ID: <34413.c361612754@nixpkgs.nixlore.dev>
-In-Reply-To: <34413@nixpkgs.nixlore.dev>
-References: <34413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: 58.0 -> 58.0.1 [security]
+Date: Tue, 30 Jan 2018 15:31:24 +0000
+Message-ID: <34424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34413#issuecomment-361612754
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34424
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it is already packaged :)
+###### Motivation for this change
+
+Update firefox-bin (security update)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34424
+base-commit: 078fc69425787c9ceebfa003add3c1d80e49560c
