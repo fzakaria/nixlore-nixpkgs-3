@@ -1,15 +1,29 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
-Date: Tue, 30 Jan 2018 19:49:17 +0000
-Message-ID: <34387.c361712786@nixpkgs.nixlore.dev>
-In-Reply-To: <34387@nixpkgs.nixlore.dev>
-References: <34387@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_gegl=5F0=5F3:_0.3.26_=E2=86=92_0.3.28?=
+Date: Tue, 30 Jan 2018 19:51:58 +0000
+Message-ID: <34428.r92698389@nixpkgs.nixlore.dev>
+In-Reply-To: <34428@nixpkgs.nixlore.dev>
+References: <34428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-361712786
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428#pullrequestreview-92698389
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @vcunat as the maintainer of texlive, do you have any idea what might be causing this?
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34428)
+
+Partial log (click to expand)
+```
+checking for GNU gettext in libintl... yes
+checking whether to use NLS... yes
+checking where the gettext function comes from... external libintl
+checking how to link with libintl... -lintl -Wl,-framework -Wl,CoreFoundation
+checking for bind_textdomain_codeset... no
+configure: error:
+*** Check for bind_textdomain_codeset() failed!  This is required.
+
+builder for '/nix/store/f9jxg35i3ipyc1yxm0pd0q0p0l52vww9-gegl-0.3.28.drv' failed with exit code 1
+error: build of '/nix/store/f9jxg35i3ipyc1yxm0pd0q0p0l52vww9-gegl-0.3.28.drv' failed
+```
