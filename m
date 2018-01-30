@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 58.0 -> 58.0.1 [security]
-Date: Tue, 30 Jan 2018 23:09:34 +0000
-Message-ID: <34424.merged.1517353774@nixpkgs.nixlore.dev>
-In-Reply-To: <34424@nixpkgs.nixlore.dev>
-References: <34424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rdma-core: fix rxe_cfg and platforms flags
+Date: Tue, 30 Jan 2018 23:10:04 +0000
+Message-ID: <34407.rc164908110@nixpkgs.nixlore.dev>
+In-Reply-To: <34407.rc164683388@nixpkgs.nixlore.dev>
+References: <34407@nixpkgs.nixlore.dev> <34407.rc164683388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34424
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34407#discussion_r164908110
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34758f1d0b89ba400df0567c1fe5e84a0e015e4c.
+> diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
+> @@ -16,16 +16,20 @@ in stdenv.mkDerivation {
+> [...]
+> -  buildInputs = [ libnl ethtool libudev python perl ];
+> +  buildInputs = [ libnl ethtool nettools libudev python perl ];
+>  
+> -  postFixup = ''
+> -    substituteInPlace $out/bin/rxe_cfg --replace ethtool "${ethtool}/bin/ethtool"
+> +  postPatch = ''
+> +    substituteInPlace providers/rxe/rxe_cfg.in \
+> +      --replace '@CMAKE_INSTALL_FULL_SHAREDSTATEDIR@' '/run' \
+
+Also people might want to use it on non-nixos system - does this makes sense?
