@@ -1,42 +1,19 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-glib: fixup darwin install_name
-Date: Tue, 30 Jan 2018 21:06:09 +0000
-Message-ID: <34431.patch.787d371c2857@nixpkgs.nixlore.dev>
-In-Reply-To: <34431@nixpkgs.nixlore.dev>
-References: <34431@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Tue, 30 Jan 2018 21:08:27 +0000
+Message-ID: <34387.c361734684@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34431/commits/787d371c2857121a6dabaee7ec1318d44898e8ac
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-361734684
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couldn't figure out how to fix it durning the build.
----
- pkgs/development/libraries/json-glib/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
-index 73fa1f311bff..bf32f4f8e8bc 100644
---- a/pkgs/development/libraries/json-glib/default.nix
-+++ b/pkgs/development/libraries/json-glib/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchurl, fetchpatch, glib, meson, ninja, pkgconfig, gettext, gobjectIntrospection, dbus, libintlOrEmpty }:
-+{ stdenv, fetchurl, fetchpatch, glib, meson, ninja, pkgconfig, gettext
-+, gobjectIntrospection, dbus, libintlOrEmpty
-+, fixDarwinDylibNames
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "json-glib-${minVer}.2";
-@@ -11,7 +14,8 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [ glib ];
-   nativeBuildInputs = [ meson ninja pkgconfig gettext gobjectIntrospection ];
--  buildInputs = libintlOrEmpty;
-+  buildInputs = libintlOrEmpty
-+    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
- 
+Unsurprisingly, https://hydra.nixos.org/build/68286564 succeeds for me locally (sandboxed NixOS).
+```
+$ nix-hash --type sha256 /nix/store/315gj57l4vi93jm77yx4xgc0bp4qv509-sage-8.1
+1029bbe3b4ddd96f2da00a86c13e9ef7a0bd32b33723e9313e73049401f3fd75
+```
