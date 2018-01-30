@@ -1,70 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski.uu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] uhd: uhd firmware 3.7.3->3.10.3, lock img version to host tools
-Date: Tue, 30 Jan 2018 23:29:27 +0000
-Message-ID: <34434.patch.67b0496e0b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] uhd: revert boost back standard version
+Date: Tue, 30 Jan 2018 23:29:28 +0000
+Message-ID: <34434.patch.d251a4b40b0e@nixpkgs.nixlore.dev>
 In-Reply-To: <34434@nixpkgs.nixlore.dev>
 References: <34434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34434/commits/67b0496e0b54d3e0f57a4de0c3658a59b996232e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34434/commits/d251a4b40b0eeb96007ab2027e7499fde7c217b6
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks to lukeadams for the patch
 ---
- pkgs/development/tools/misc/uhd/default.nix | 26 ++++++++++++---------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/uhd/default.nix b/pkgs/development/tools/misc/uhd/default.nix
-index 8f7ef254cf8b..78195e994c94 100644
---- a/pkgs/development/tools/misc/uhd/default.nix
-+++ b/pkgs/development/tools/misc/uhd/default.nix
-@@ -7,17 +7,28 @@
- #   SUBSYSTEMS=="usb", ATTRS{idVendor}=="fffe", ATTRS{idProduct}=="0002", MODE:="0666"
- #   SUBSYSTEMS=="usb", ATTRS{idVendor}=="2500", ATTRS{idProduct}=="0002", MODE:="0666"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index defd9e93d105..d3933c3eceea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7971,9 +7971,7 @@ with pkgs;
  
--stdenv.mkDerivation rec {
--  name = "uhd-${version}";
--  version = "3.10.3.0";
-+let
-+  uhdVer = "003_010_003_000";
-+  ImgVer = stdenv.lib.replaceStrings ["_"] ["."] uhdVer;
+   tweak = callPackage ../applications/editors/tweak { };
  
-   # UHD seems to use three different version number styles: x.y.z, xxx_yyy_zzz
-   # and xxx.yyy.zzz. Hrmpf...
-+  version = "3.10.3.0";
-+
-+  # Firmware images are downloaded (pre-built) from:
-+  # http://files.ettus.com/binaries/images/
-+  uhdImagesSrc = fetchurl {
-+    url = "http://files.ettus.com/binaries/images/uhd-images_${ImgVer}-release.tar.gz";
-+    sha256 = "198awvw6zsh19ydgx5qry5yc6yahdval9wjrsqbyj51pnr6s5qvy";
-+  };
-+
-+in stdenv.mkDerivation {
-+  name = "uhd-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "EttusResearch";
-     repo = "uhd";
--    rev = "release_003_010_003_000";
-+    rev = "release_${uhdVer}";
-     sha256 = "1aj8qizbyz4shwawj3qlhl6pyyda59hhgm9cwrj7s5kfdi4vdlc3";
-   };
- 
-@@ -31,13 +42,6 @@ stdenv.mkDerivation rec {
-   # Build only the host software
-   preConfigure = "cd host";
- 
--  # Firmware images are downloaded (pre-built)
--  uhdImagesName = "uhd-images_003.007.003-release";
--  uhdImagesSrc = fetchurl {
--    url = "http://files.ettus.com/binaries/maint_images/archive/${uhdImagesName}.tar.gz";
--    sha256 = "1pv5c5902041494z0jfw623ca29pvylrw5klybbhklvn5wwlr6cv";
+-  uhd = callPackage ../development/tools/misc/uhd {
+-    boost = boost165;
 -  };
--
-   postPhases = [ "installFirmware" ];
++  uhd = callPackage ../development/tools/misc/uhd { };
  
-   installFirmware = ''
+   uisp = callPackage ../development/tools/misc/uisp { };
+ 
