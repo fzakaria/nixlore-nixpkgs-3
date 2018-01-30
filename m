@@ -1,35 +1,42 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] json-glib: fixup darwin install_name
-Date: Tue, 30 Jan 2018 21:06:08 +0000
-Message-ID: <34431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] json-glib: fixup darwin install_name
+Date: Tue, 30 Jan 2018 21:06:09 +0000
+Message-ID: <34431.patch.787d371c2857@nixpkgs.nixlore.dev>
+In-Reply-To: <34431@nixpkgs.nixlore.dev>
+References: <34431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34431/commits/787d371c2857121a6dabaee7ec1318d44898e8ac
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Couldn't figure out how to fix it durning the build.
-
-Fixes the rpath issues in #34428
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/json-glib/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34431
-base-commit: ade2840f2045a5d1fdc4dc90ebeeec6415a42697
+diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
+index 73fa1f311bff..bf32f4f8e8bc 100644
+--- a/pkgs/development/libraries/json-glib/default.nix
++++ b/pkgs/development/libraries/json-glib/default.nix
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchurl, fetchpatch, glib, meson, ninja, pkgconfig, gettext, gobjectIntrospection, dbus, libintlOrEmpty }:
++{ stdenv, fetchurl, fetchpatch, glib, meson, ninja, pkgconfig, gettext
++, gobjectIntrospection, dbus, libintlOrEmpty
++, fixDarwinDylibNames
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "json-glib-${minVer}.2";
+@@ -11,7 +14,8 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ glib ];
+   nativeBuildInputs = [ meson ninja pkgconfig gettext gobjectIntrospection ];
+-  buildInputs = libintlOrEmpty;
++  buildInputs = libintlOrEmpty
++    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ 
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
+ 
