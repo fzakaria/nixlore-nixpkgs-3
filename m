@@ -1,47 +1,66 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gegl_0_3: loosen platforms
-Date: Tue, 30 Jan 2018 17:25:31 +0000
-Message-ID: <34428.patch.e621f1727433@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_gnome3.gexiv2:_0.10.6_=E2=86=92_0.10.7?=
+Date: Tue, 30 Jan 2018 17:25:32 +0000
+Message-ID: <34428.patch.effa9e40457e@nixpkgs.nixlore.dev>
 In-Reply-To: <34428@nixpkgs.nixlore.dev>
 References: <34428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428/commits/e621f17274330378a45cad3265124929797d3703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428/commits/effa9e40457e801577b672dadbcc169fd1ad20a3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gegl/3.0.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/misc/gexiv2/default.nix | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gegl/3.0.nix b/pkgs/development/libraries/gegl/3.0.nix
-index 6325efcbc2ac..2bb773a17b8f 100644
---- a/pkgs/development/libraries/gegl/3.0.nix
-+++ b/pkgs/development/libraries/gegl/3.0.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1zr3gmmzjhp2d3d3h51x80r5q7gs9rv67ywx69sif6as99h8fbqm";
+diff --git a/pkgs/desktops/gnome-3/misc/gexiv2/default.nix b/pkgs/desktops/gnome-3/misc/gexiv2/default.nix
+index d0801714a0f9..41040db72ce4 100644
+--- a/pkgs/desktops/gnome-3/misc/gexiv2/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gexiv2/default.nix
+@@ -1,29 +1,37 @@
+-{ stdenv, fetchurl, pkgconfig, exiv2, glib, libtool, m4, gnome3 }:
++{ stdenv, fetchurl, meson, ninja, pkgconfig, exiv2, glib, gnome3 }:
+ 
+ let
+   majorVersion = "0.10";
+ in
+ stdenv.mkDerivation rec {
+   name = "gexiv2-${version}";
+-  version = "${majorVersion}.6";
++  version = "${majorVersion}.7";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gexiv2/${majorVersion}/${name}.tar.xz";
+-    sha256 = "09aqsnpah71p9gx0ap2px2dyanrs7jmkkar6q114n9b7js8qh9qk";
++    sha256 = "1f7312zygw77ml37i5qilhfvmjm59dn753ax71rcb2jm1p76vgcb";
    };
  
-+  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
++  patches = [
++    # https://bugzilla.gnome.org/show_bug.cgi?id=791941
++    (fetchurl {
++      url = https://bugzilla.gnome.org/attachment.cgi?id=365969;
++      sha256 = "06w744acgnz3hym7sm8c245yzlg05ldkmwgiz3yz4pp6h72brizj";
++    })
++  ];
 +
-   hardeningDisable = [ "format" ];
+   preConfigure = ''
+     patchShebangs .
+   '';
  
-   # needs fonts otherwise  don't know how to pass them
-@@ -28,11 +30,11 @@ stdenv.mkDerivation rec {
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ glib libtool m4 ];
++  nativeBuildInputs = [ meson ninja pkgconfig ];
++  buildInputs = [ glib ];
+   propagatedBuildInputs = [ exiv2 ];
  
-   nativeBuildInputs = [ pkgconfig intltool which autoreconfHook ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Graph-based image processing framework";
-     homepage = http://www.gegl.org;
--    license = stdenv.lib.licenses.gpl3;
--    maintainers = with stdenv.lib.maintainers; [ jtojnar ];
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ jtojnar ];
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Projects/gexiv2;
+     description = "GObject wrapper around the Exiv2 photo metadata library";
+-    platforms = platforms.linux;
 +    platforms = platforms.unix;
+     maintainers = gnome3.maintainers;
    };
  }
