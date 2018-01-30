@@ -1,38 +1,37 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Duplicate overlaying unless stdenvOverrides comes last
-Date: Tue, 30 Jan 2018 07:47:14 +0000
-Message-ID: <34332.r92465377@nixpkgs.nixlore.dev>
-In-Reply-To: <34332@nixpkgs.nixlore.dev>
-References: <34332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu-vm: fix script syntax and VM args
+Date: Tue, 30 Jan 2018 08:18:58 +0000
+Message-ID: <34409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34332#pullrequestreview-92465377
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34409
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/issues/34086#issuecomment-360991748:
-> Possibly stdenvOverrides should always be at the end of overlays list in stage.nix. If it is only used to bring packages forward, this could be valid as previous packages will already have the overlays applied to them. I don't know if this is correct, but I'll submit a pull request.
+* The target *vmWithBootLoader* is broken for my configuration. The VM hangs after pivoting to the real rootfs, waiting on boot (/dev/vdb2) forever.
+* An empty line (without \) in between the arguments for qemu will have the remainder arguments ignored
+* The network parameter *vlan* is deprecated, instead qemu suggests to use the `-netdev`
 
-If this work, this means that stdenvOverrides do not take into account the previous overlays applied in the `super` stages, which in it-self should probably be considered as a bug.
+Please let me know if you need me to split into separate commits.
 
-Also, do we want to even apply overlays to stdenv packages? From my understanding, doing so implies that we would be recompiling everything.
+###### Things done
 
-I will approve this commit as this work-around an issue, but be aware that this should not be the definitive solution.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The best solution would be to move stdenvOverrides into all-packages.nix  The fact that we override the previous stages should also move to Nixpkgs, by making stages as a form of nesting.
-```nix
-{
-  stdenvLinux = {
-    prevStage = {
-      prevStage = {
-      };
-    };
-  }
-}
-```
+---
 
-Reviewed-by: nbp <nbp@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34409
+base-commit: 52a1179b6c20e923beddde1dd1e0034aa19176d2
