@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_gegl=5F0=5F3:_0.3.26_=E2=86=92_0.3.28?=
-Date: Tue, 30 Jan 2018 20:01:12 +0000
-Message-ID: <34428.r92701614@nixpkgs.nixlore.dev>
-In-Reply-To: <34428@nixpkgs.nixlore.dev>
-References: <34428@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Tue, 30 Jan 2018 20:04:49 +0000
+Message-ID: <34387.c361717542@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428#pullrequestreview-92701614
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-361717542
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34428)
-
-Partial log (click to expand)
-```
-shrinking /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/lib/gegl-0.3/seamless-clone-compose.so
-shrinking /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/lib/gegl-0.3/webp-save.so
-shrinking /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/lib/gegl-0.3/ppm-save.so
-shrinking /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/lib/gegl-0.3/svg-load.so
-shrinking /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/lib/gegl-0.3/png-load.so
-shrinking /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/lib/gegl-0.3/rgbe-load.so
-strip is /nix/store/mdyy001q67hiks0g24ra53z7ckm4jfr4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/lib  /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28/bin 
-patching script interpreter paths in /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28
-checking for references to /tmp/nix-build-gegl-0.3.28.drv-0 in /nix/store/gbygxg8hhjjylcwn7x9p0l0j1j79n68l-gegl-0.3.28...
-```
+No ideas, off the top of my head.  I have never noticed non-determinism in our texlive packaging.
