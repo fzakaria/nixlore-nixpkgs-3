@@ -1,13 +1,13 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: Add nixpkgs.pkgs option
-Date: Tue, 30 Jan 2018 07:34:36 +0000
-Message-ID: <33700.rc164659581@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jan 2018 12:01:14 +0000
+Message-ID: <33700.rc164720182@nixpkgs.nixlore.dev>
 In-Reply-To: <33700.rc164538542@nixpkgs.nixlore.dev>
 References: <33700@nixpkgs.nixlore.dev> <33700.rc164538542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33700#discussion_r164659581
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33700#discussion_r164720182
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ;
 > +      default = import ../../.. { inherit (cfg) config overlays system; };
 
-Maybe add the rest as part of the documentation attribute, and/or use `<nixos>` instead of `../../..` even if this is not exactly true.
+I've introduced a fake variable nixos in the docs to indicate the relative path. Not bad after all. Thanks for the input.
