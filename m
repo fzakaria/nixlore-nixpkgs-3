@@ -1,37 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rdma-core: set correct RUNDIR and SHAREDSTATEDIR
-Date: Tue, 30 Jan 2018 06:18:14 +0000
-Message-ID: <34407.patch.c208456d3aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <34407@nixpkgs.nixlore.dev>
-References: <34407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beegfs: add beeond, enable RDMA
+Date: Tue, 30 Jan 2018 06:46:19 +0000
+Message-ID: <34408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34407/commits/c208456d3aaf9b290a477c6ba415ef38556f3443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34408
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rdma-core/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+- Enable compilation of beeond feature. BeeOND sets up a beegfs  on demand across as set of nodes and mounts it.
+- Add` rdma-core` to inputs and enable RDMA transport option.
 
-diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
-index 5e697bcbb5f7..77f94e544a07 100644
---- a/pkgs/os-specific/linux/rdma-core/default.nix
-+++ b/pkgs/os-specific/linux/rdma-core/default.nix
-@@ -18,9 +18,13 @@ in stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake pkgconfig ];
-   buildInputs = [ libnl ethtool nettools libudev python perl ];
- 
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_RUNDIR=/run"
-+    "-DCMAKE_INSTALL_SHAREDSTATEDIR=/var/lib"
-+  ];
-+
-   postPatch = ''
-     substituteInPlace providers/rxe/rxe_cfg.in \
--      --replace '@CMAKE_INSTALL_FULL_SHAREDSTATEDIR@' '/run' \
-       --replace ethtool "${ethtool}/bin/ethtool" \
-       --replace ifconfig "${nettools}/bin/ifconfig"
-   '';
+###### Things done
+
+Tested BeeOND setup and tear down in virtualbox environment
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+beegfs test suceeds
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34408
+base-commit: 499b3edb306988d9ec91db50174aa85a896e585b
