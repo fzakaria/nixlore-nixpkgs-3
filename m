@@ -1,15 +1,26 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vanzef" <vanzef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keybase: 1.0.39 -> 1.0.40
-Date: Tue, 30 Jan 2018 18:36:55 +0000
-Message-ID: <34395.c361691009@nixpkgs.nixlore.dev>
-In-Reply-To: <34395@nixpkgs.nixlore.dev>
-References: <34395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ibus-kkc engine support
+Date: Tue, 30 Jan 2018 18:37:01 +0000
+Message-ID: <34416.rc164837921@nixpkgs.nixlore.dev>
+In-Reply-To: <34416.rc164725903@nixpkgs.nixlore.dev>
+References: <34416@nixpkgs.nixlore.dev> <34416.rc164725903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34395#issuecomment-361691009
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34416#discussion_r164837921
+X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A low-tech solution is to rely on the merge object to encode that the commits belong together.
+> diff --git a/pkgs/development/python-modules/marisa-python/default.nix b/pkgs/development/python-modules/marisa-python/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, buildPythonPackage, fetchgit, marisa, swig }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "marisa-python";
+> +  version = "1.3.40";
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchgit {
+
+fixed
