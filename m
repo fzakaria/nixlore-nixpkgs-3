@@ -1,32 +1,44 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] psol, ngx_pagespeed: 1.13.35.1 -> 1.13.35.2
-Date: Tue, 30 Jan 2018 20:55:49 +0000
-Message-ID: <34430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] psol, ngx_pagespeed: 1.13.35.1 -> 1.13.35.2
+Date: Tue, 30 Jan 2018 20:55:50 +0000
+Message-ID: <34430.patch.75068a67702f@nixpkgs.nixlore.dev>
+In-Reply-To: <34430@nixpkgs.nixlore.dev>
+References: <34430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34430/commits/75068a67702f734f254c1f2ebf6e04c86e8a07d0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.modpagespeed.com/doc/release_notes#release_1.13.35.2-beta
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/psol/default.nix | 4 ++--
+ pkgs/servers/http/nginx/modules.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Tested with NixOps deployment using it,
-as well as with functionality and NixOS test added in #33708.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34430
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/libraries/psol/default.nix b/pkgs/development/libraries/psol/default.nix
+index dd6037e68329..263473b8626a 100644
+--- a/pkgs/development/libraries/psol/default.nix
++++ b/pkgs/development/libraries/psol/default.nix
+@@ -1,5 +1,5 @@
+ { callPackage }:
+ callPackage ./generic.nix {} {
+-  version = "1.13.35.1"; # Latest beta, 2017-11-08
+-  sha256  = "126823gpr3rdqakwixmr887rbvwhksr3xg14jnyzlp84q4hg1p0n";
++  version = "1.13.35.2"; # Latest beta, 2018-01-11
++  sha256  = "1z8m0qgvk5gqj37p4kps3y4h7jwaqk0rw0y513nlsb163z4b05f5";
+ }
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 36d0ea6b1e88..4b4818b1f655 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -153,7 +153,7 @@
+         owner  = "pagespeed";
+         repo   = "ngx_pagespeed";
+         rev    = "v${version}-beta";
+-        sha256 = "176skx7zmi7islc1hmdxcynix4lkvgmr78lknn13s9gskc7qi25w";
++        sha256 = "0ry7vmkb2bx0sspl1kgjlrzzz6lbz07313ks2lr80rrdm2zb16wp";
+       };
+ 
+       ngx_pagespeed = pkgs.runCommand
