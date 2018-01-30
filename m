@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/4]_gegl=5F0=5F3:_0.3.26_=E2=86=92_0.3.28?=
-Date: Tue, 30 Jan 2018 19:55:11 +0000
-Message-ID: <34428.c361714679@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jan 2018 19:55:19 +0000
+Message-ID: <34428.r92699531@nixpkgs.nixlore.dev>
 In-Reply-To: <34428@nixpkgs.nixlore.dev>
 References: <34428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428#issuecomment-361714679
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428#pullrequestreview-92699531
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gegl_0_3
+Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34428)
+
+Partial log (click to expand)
+```
+/nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28
+```
