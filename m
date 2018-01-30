@@ -1,19 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "axgfn" <axgfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
-Date: Tue, 30 Jan 2018 21:08:27 +0000
-Message-ID: <34387.c361734684@nixpkgs.nixlore.dev>
-In-Reply-To: <34387@nixpkgs.nixlore.dev>
-References: <34387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mblaze: 0.3 -> 0.3.1
+Date: Tue, 30 Jan 2018 21:11:31 +0000
+Message-ID: <34432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-361734684
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34432
+X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsurprisingly, https://hydra.nixos.org/build/68286564 succeeds for me locally (sandboxed NixOS).
-```
-$ nix-hash --type sha256 /nix/store/315gj57l4vi93jm77yx4xgc0bp4qv509-sage-8.1
-1029bbe3b4ddd96f2da00a86c13e9ef7a0bd32b33723e9313e73049401f3fd75
-```
+###### Motivation for this change
+
+New release was published today.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34432
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
