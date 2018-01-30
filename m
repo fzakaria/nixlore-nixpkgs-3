@@ -1,80 +1,74 @@
 From: "Ivan Solyankin" <vanzef@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libkkc: init at 0.3.5
-Date: Tue, 30 Jan 2018 12:19:28 +0000
-Message-ID: <34416.patch.5e95787de90d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ibus-kkc: init at 1.5.22
+Date: Tue, 30 Jan 2018 12:19:29 +0000
+Message-ID: <34416.patch.c40e0af60cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <34416@nixpkgs.nixlore.dev>
 References: <34416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34416/commits/5e95787de90d35f75a5ca00be6bf730c1025a6a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34416/commits/c40e0af60cfb5e225685b1840622ecfdd7e642cc
 X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/libkkc/default.nix | 39 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 +++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/libkkc/default.nix
+ .../ibus-engines/ibus-kkc/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-kkc/default.nix
 
-diff --git a/pkgs/tools/inputmethods/libkkc/default.nix b/pkgs/tools/inputmethods/libkkc/default.nix
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-kkc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-kkc/default.nix
 new file mode 100644
-index 000000000000..0051be14ee7c
+index 000000000000..19d862e03085
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/libkkc/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-kkc/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv, fetchurl
-+, vala, gobjectIntrospection, intltool, python2Packages, glib
-+, pkgconfig
-+, libgee, json_glib, marisa, libkkc-data
++, vala, intltool, pkgconfig
++, libkkc, ibus, skk-dicts
++, gtk3
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libkkc";
-+  version = "0.3.5";
++  pname = "ibus-kkc";
++  version = "1.5.22";
 +  name = "${pname}-${version}";
 +
 +  src = fetchurl {
 +    url = "${meta.homepage}/releases/download/v${version}/${name}.tar.gz";
-+    sha256 = "89b07b042dae5726d306aaa1296d1695cb75c4516f4b4879bc3781fe52f62aef";
++    sha256 = "1kj74c9zy9yxkjx7pz96mzqc13cf10yfmlgprr8sfd4ay192bzi2";
 +  };
 +
 +  nativeBuildInputs = [
-+    vala gobjectIntrospection
-+    python2Packages.python python2Packages.marisa
-+    intltool glib pkgconfig
++    vala intltool pkgconfig
 +  ];
 +
-+  buildInputs = [ marisa libkkc-data ];
-+  enableParallelBuilding = true;
-+
-+  propagatedBuildInputs = [ libgee json_glib ];
++  buildInputs = [ libkkc ibus skk-dicts gtk3 ];
 +
 +  postInstall = ''
-+    ln -s ${libkkc-data}/lib/libkkc/models $out/share/libkkc/models
++    ln -s ${skk-dicts}/share $out/share/skk
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Japanese Kana Kanji conversion input method library";
-+    homepage    = https://github.com/ueno/libkkc;
-+    license     = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ vanzef ];
-+    platforms   = platforms.linux;
++    isIbusEngine = true;
++    description  = "libkkc (Japanese Kana Kanji input method) engine for ibus";
++    homepage     = https://github.com/ueno/ibus-kkc;
++    license      = licenses.gpl2;
++    platforms    = platforms.linux;
++    maintainers  = with maintainers; [ vanzef ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdca4911c7b2..66e456c88210 100644
+index 66e456c88210..b458347cf0b7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1586,6 +1586,10 @@ with pkgs;
-     inherit (pythonPackages) marisa;
-   };
+@@ -1601,6 +1601,8 @@ with pkgs;
  
-+  libkkc = callPackage ../tools/inputmethods/libkkc {
-+    inherit (gnome3) libgee;
-+  };
+     hangul = callPackage ../tools/inputmethods/ibus-engines/ibus-hangul { };
+ 
++    kkc = callPackage ../tools/inputmethods/ibus-engines/ibus-kkc { };
 +
-   ibus = callPackage ../tools/inputmethods/ibus {
-     inherit (gnome3) dconf gconf glib;
-   };
+     libpinyin = callPackage ../tools/inputmethods/ibus-engines/ibus-libpinyin { };
+ 
+     m17n = callPackage ../tools/inputmethods/ibus-engines/ibus-m17n { };
