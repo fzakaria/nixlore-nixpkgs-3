@@ -1,15 +1,15 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python27Packages.faulthandler fails to build
-Date: Tue, 30 Jan 2018 12:53:40 +0000
-Message-ID: <34415.c361584574@nixpkgs.nixlore.dev>
-In-Reply-To: <34415@nixpkgs.nixlore.dev>
-References: <34415@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox will not install when run
+Date: Tue, 30 Jan 2018 12:56:59 +0000
+Message-ID: <34370.c361585364@nixpkgs.nixlore.dev>
+In-Reply-To: <34370@nixpkgs.nixlore.dev>
+References: <34370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34415#issuecomment-361584574
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34370#issuecomment-361585364
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I missed that :(
+I believe this is related to #31140. `buildFHSUserEnv` may not be adding `/etc/user/john` to the environment.
