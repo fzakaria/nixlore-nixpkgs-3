@@ -1,44 +1,22 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ring-daemon: mark as broken since the patched pjsip fails to build
-Date: Tue, 30 Jan 2018 16:07:47 +0000
-Message-ID: <34426.patch.7c105205add2@nixpkgs.nixlore.dev>
-In-Reply-To: <34426@nixpkgs.nixlore.dev>
-References: <34426@nixpkgs.nixlore.dev>
+Subject: Re: nix-zsh-completions only works when installed in the profile
+Date: Tue, 30 Jan 2018 16:10:09 +0000
+Message-ID: <34333.c361643475@nixpkgs.nixlore.dev>
+In-Reply-To: <34333@nixpkgs.nixlore.dev>
+References: <34333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34426/commits/7c105205add20b650b8604b9c5fac9d3da1739ed
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34333#issuecomment-361643475
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patches do no longer apply on-top of the pjsip version we provice.
-One of the maintainers (@Radvendii @olynch) should have a look what can
-be done about this.
+Yes, that path is in my ``$fpath``.
 
-The build has been failing since 2017-07-31…
----
- .../networking/instant-messengers/ring-daemon/default.nix     | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+```
+ echo $fpath                                                                                                                                                                                                           [17:08:37]
+/home/bart/.zprezto/modules/prompt/functions /home/bart/.zprezto/modules/archive/functions /home/bart/.zprezto/modules/git/functions /home/bart/.zprezto/modules/completion/external/src /home/bart/.zprezto/modules/helper/functions /home/bart/.zprezto/modules/utility/functions /usr/local/share/zsh/site-functions /nix/store/yczxdamr3qjqv7csy68gbfi9ns2a13b9-zsh-5.4.2/share/zsh/site-functions /nix/store/yczxdamr3qjqv7csy68gbfi9ns2a13b9-zsh-5.4.2/share/zsh/5.4.2/functions /run/current-system/sw/share/zsh/site-functions /run/current-system/sw/share/zsh/5.4.2/functions /run/current-system/sw/share/zsh/vendor-completions /nix/var/nix/profiles/default/share/zsh/site-functions /nix/var/nix/profiles/default/share/zsh/5.4.2/functions /nix/var/nix/profiles/default/share/zsh/vendor-completions /home/bart/.nix-profile/share/zsh/site-functions /home/bart/.nix-profile/share/zsh/5.4.2/functions /home/bart/.nix-profile/share/zsh/vendor-completions /etc/profiles/per-user/bart/share/zsh/site-functions /etc/profiles/per-user/bart/share/zsh/5.4.2/functions /etc/profiles/per-user/bart/share/zsh/vendor-completions
+```
 
-diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
-index 0632e787c700..38bc58d8b103 100644
---- a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
-@@ -77,7 +77,7 @@ let
-       "${patchdir}/pjproject/add_dtls_transport.patch"
-     ];
-     CFLAGS = "-g -DPJ_ICE_MAX_CAND=256 -DPJ_ICE_MAX_CHECKS=150 -DPJ_ICE_COMP_BITS=2 -DPJ_ICE_MAX_STUN=3 -DPJSIP_MAX_PKT_LEN=8000";
--  }); 
-+  });
- in
- stdenv.mkDerivation rec {
-   name = "ring-daemon-${version}";
-@@ -145,5 +145,7 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ taeer olynch ];
-     platforms = platforms.linux;
-+    # pjsip' fails to compile with the supplied patch set, see: https://hydra.nixos.org/build/68667921/nixlog/4
-+    broken = true;
-   };
- }
+Anything else I can check?
