@@ -1,29 +1,38 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dunst: 1.3.0 -> 1.3.1
-Date: Tue, 30 Jan 2018 12:48:23 +0000
-Message-ID: <34417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dunst: 1.3.0 -> 1.3.1
+Date: Tue, 30 Jan 2018 12:48:24 +0000
+Message-ID: <34417.patch.aa2e60744c87@nixpkgs.nixlore.dev>
+In-Reply-To: <34417@nixpkgs.nixlore.dev>
+References: <34417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34417/commits/aa2e60744c8783c1d6ddc105379fc1015dffbc1a
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dunst/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34417
-base-commit: af38f1a5e78b2a69e2cc1a95d53102ff8ce74705
+diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
+index bc6ff91a312d..9906b1fd8587 100644
+--- a/pkgs/applications/misc/dunst/default.nix
++++ b/pkgs/applications/misc/dunst/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dunst-${version}";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dunst-project";
+     repo = "dunst";
+     rev = "v${version}";
+-    sha256 = "1085v4193yfj8ksngp4mk5n0nwzr3s5y3cs3c74ymaldfl20x91k";
++    sha256 = "0i518v2z9fklzl5w60gkwwmg30yz3bd0k4rxjrxjabx73pvxm1mz";
+   };
+ 
+   nativeBuildInputs = [ perl pkgconfig which systemd ];
