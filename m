@@ -1,36 +1,46 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rdma-core: fix rxe_cfg and platforms flags
-Date: Tue, 30 Jan 2018 06:18:11 +0000
-Message-ID: <34407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rdma-core: fix paths in rxe_cfg
+Date: Tue, 30 Jan 2018 06:18:12 +0000
+Message-ID: <34407.patch.dcdaea355ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <34407@nixpkgs.nixlore.dev>
+References: <34407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34407/commits/dcdaea355ad5b44dbb0b9929c21d83c247d77ac0
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Fix a path in `rxe_cfg` for persistent config data (script crashes when location in /nix/store)
-- proper path for `ifconfig`
-- Set platform flag to linux
-
-###### Things done
-rxe_cfg can now be used to add RDMA transport to network interface
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/rdma-core/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34407
-base-commit: 499b3edb306988d9ec91db50174aa85a896e585b
+diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
+index 22ce4a10f1c8..a7cf884a854b 100644
+--- a/pkgs/os-specific/linux/rdma-core/default.nix
++++ b/pkgs/os-specific/linux/rdma-core/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig
+-, ethtool, libnl, libudev, python, perl
++, ethtool, nettools, libnl, libudev, python, perl
+ } :
+ 
+ let
+@@ -16,10 +16,13 @@ in stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ libnl ethtool libudev python perl ];
++  buildInputs = [ libnl ethtool nettools libudev python perl ];
+ 
+-  postFixup = ''
+-    substituteInPlace $out/bin/rxe_cfg --replace ethtool "${ethtool}/bin/ethtool"
++  postPatch = ''
++    substituteInPlace providers/rxe/rxe_cfg.in \
++      --replace '@CMAKE_INSTALL_FULL_SHAREDSTATEDIR@' '/run' \
++      --replace ethtool "${ethtool}/bin/ethtool" \
++      --replace ifconfig "${nettools}/bin/ifconfig"
+   '';
+ 
+   meta = with stdenv.lib; {
