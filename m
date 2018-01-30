@@ -1,17 +1,33 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: rpl
-Date: Tue, 30 Jan 2018 15:54:58 +0000
-Message-ID: <34413.c361638095@nixpkgs.nixlore.dev>
-In-Reply-To: <34413@nixpkgs.nixlore.dev>
-References: <34413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libyaml-cpp: 0.5.3 -> 0.6.1
+Date: Tue, 30 Jan 2018 16:07:43 +0000
+Message-ID: <34426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34413#issuecomment-361638095
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34426
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto Thanks, I found it in in `master`. 
+###### Motivation for this change
 
-`ag 'pname = "rpl'` will find it for those wondering.
+Bump to latest upstream version.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34426
+base-commit: 68052b56195715185efed7ccb91733cb4ae5d5f2
