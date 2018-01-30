@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_gegl=5F0=5F3:_0.3.26_=E2=86=92_0.3.28?=
-Date: Tue, 30 Jan 2018 19:24:13 +0000
-Message-ID: <34428.r92688648@nixpkgs.nixlore.dev>
-In-Reply-To: <34428@nixpkgs.nixlore.dev>
-References: <34428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ibus-kkc engine support
+Date: Tue, 30 Jan 2018 19:39:25 +0000
+Message-ID: <34416.rc164855896@nixpkgs.nixlore.dev>
+In-Reply-To: <34416.rc164725912@nixpkgs.nixlore.dev>
+References: <34416@nixpkgs.nixlore.dev> <34416.rc164725912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428#pullrequestreview-92688648
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34416#discussion_r164855896
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34428)
+> diff --git a/pkgs/development/python-modules/marisa-python/default.nix b/pkgs/development/python-modules/marisa-python/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, buildPythonPackage, fetchgit, marisa, swig }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "marisa-python";
+> +  version = "1.3.40";
+> +  name = "${pname}-${version}";
 
-Partial log (click to expand)
-```
-shrinking /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28/lib/gegl-0.3/gegl-common.so
-shrinking /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28/lib/gegl-0.3/gegl-core.so
-shrinking /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28/lib/libgegl-sc-0.3.so
-shrinking /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28/lib/libgegl-npd-0.3.so
-shrinking /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28/lib/libgegl-0.3.so.0.328.0
-strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28/lib  /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28/bin
-patching script interpreter paths in /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28
-checking for references to /build in /nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28...
-/nix/store/v6vcw28n1yfndpb6sbrkd1nv6h14vgid-gegl-0.3.28
-```
+There's no need for `name`. It is generated from `pname` and `version` by `buildPythonPackage`.
