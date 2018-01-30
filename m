@@ -1,15 +1,20 @@
-From: "chisui" <chisui@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Terminal broken under NixOS-17.09.2826.5141f28405e
-Date: Tue, 30 Jan 2018 10:06:06 +0000
-Message-ID: <34364.c361543203@nixpkgs.nixlore.dev>
-In-Reply-To: <34364@nixpkgs.nixlore.dev>
-References: <34364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
+Date: Tue, 30 Jan 2018 10:07:48 +0000
+Message-ID: <34188.c361543751@nixpkgs.nixlore.dev>
+In-Reply-To: <34188@nixpkgs.nixlore.dev>
+References: <34188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34364#issuecomment-361543203
-X-GitHub-Login: chisui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#issuecomment-361543751
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I first encountered this problem with in `nixos-graphical-17.09.2826.5141f28405e-x86_64-linux.iso`. Some time later I tried `nixos-graphical-17.09.2875.c2b668ee726-x86_64-linux.iso` and terminfo was ok.
+Removed from `python-packages.nix` because this should be a *consistent* set of packages.
+Also updated to 0.62.1.
+@FRidh Is there anything left to do?
+
+@GrahamcOfBorg build home-assistant
+@GrahamcOfBorg test home-assistant
