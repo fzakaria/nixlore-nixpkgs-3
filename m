@@ -1,58 +1,44 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] openxcom: 1.0.0 -> 1.0.0.2018.01.28
-Date: Tue, 30 Jan 2018 16:07:46 +0000
-Message-ID: <34426.patch.77dba4865ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ring-daemon: mark as broken since the patched pjsip fails to build
+Date: Tue, 30 Jan 2018 16:07:47 +0000
+Message-ID: <34426.patch.7c105205add2@nixpkgs.nixlore.dev>
 In-Reply-To: <34426@nixpkgs.nixlore.dev>
 References: <34426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34426/commits/77dba4865ffb241840d41163cd35a0230e53efad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34426/commits/7c105205add20b650b8604b9c5fac9d3da1739ed
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to a recent git head since porting more compiler fixes without
-affecting the gameplay/features would require writing custom patches.
+The patches do no longer apply on-top of the pjsip version we provice.
+One of the maintainers (@Radvendii @olynch) should have a look what can
+be done about this.
 
-The current maintainer (@cpages) ack'ed this change via IRC.
+The build has been failing since 2017-07-31…
 ---
- pkgs/games/openxcom/default.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ .../networking/instant-messengers/ring-daemon/default.nix     | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
-index 65c2a42922b2..bf451af9ad73 100644
---- a/pkgs/games/openxcom/default.nix
-+++ b/pkgs/games/openxcom/default.nix
-@@ -1,22 +1,18 @@
--{stdenv, fetchurl, fetchpatch, cmake, mesa, zlib, openssl, libyamlcpp, boost
-+{stdenv, fetchFromGitHub, fetchpatch, cmake, mesa, zlib, openssl, libyamlcpp, boost
- , SDL, SDL_image, SDL_mixer, SDL_gfx }:
- 
--let version = "1.0.0"; in
-+let version = "1.0.0.2018.01.28"; in
- stdenv.mkDerivation {
-   name = "openxcom-${version}";
--  src = fetchurl {
--    url = http://openxcom.org/file/1726/;
--    sha256 = "1rmg10nklvf86ckbbssyvbg5cd4p7in5zq3mas2yyffdjk9i40v6";
--    name = "openxcom-${version}.tar.gz";
-+  src = fetchFromGitHub {
-+    owner = "SupSuper";
-+    repo = "OpenXcom";
-+    rev = "b148916268a6ce104c3b6b7eb4d9e0487cba5487";
-+    sha256 = "1128ip3g4aw59f3f23mvlyhl8xckhwjjw9rd7wn7xv51hxdh191c";
+diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
+index 0632e787c700..38bc58d8b103 100644
+--- a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
+@@ -77,7 +77,7 @@ let
+       "${patchdir}/pjproject/add_dtls_transport.patch"
+     ];
+     CFLAGS = "-g -DPJ_ICE_MAX_CAND=256 -DPJ_ICE_MAX_CHECKS=150 -DPJ_ICE_COMP_BITS=2 -DPJ_ICE_MAX_STUN=3 -DPJSIP_MAX_PKT_LEN=8000";
+-  }); 
++  });
+ in
+ stdenv.mkDerivation rec {
+   name = "ring-daemon-${version}";
+@@ -145,5 +145,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ taeer olynch ];
+     platforms = platforms.linux;
++    # pjsip' fails to compile with the supplied patch set, see: https://hydra.nixos.org/build/68667921/nixlog/4
++    broken = true;
    };
- 
--  buildInputs = [ cmake mesa zlib openssl libyamlcpp boost
--    SDL SDL_image SDL_mixer SDL_gfx ];
--
--  patches = [ (fetchpatch {
--    url = "https://github.com/SupSuper/OpenXcom/commit/49bec0851fc6e5365cac0f71b2c40a80ddf95e77.patch";
--    sha256 = "156fk8wz4qc0nmqq3zjb6kw84qirabads2azr6xvlgb3lcn327v2";
--  }) ];
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ SDL SDL_gfx SDL_image SDL_mixer boost libyamlcpp mesa openssl zlib ];
- 
-   meta = {
-     description = "Open source clone of UFO: Enemy Unknown";
+ }
