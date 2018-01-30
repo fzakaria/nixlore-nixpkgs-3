@@ -1,36 +1,16 @@
-From: "yegle" <yegle@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell cannot find installed dictionaries when using nix-shell
-Date: Tue, 30 Jan 2018 00:12:46 +0000
-Message-ID: <34308.c361431632@nixpkgs.nixlore.dev>
-In-Reply-To: <34308@nixpkgs.nixlore.dev>
-References: <34308@nixpkgs.nixlore.dev>
+Subject: Re: xautolock service failed to execute locker
+Date: Tue, 30 Jan 2018 00:26:06 +0000
+Message-ID: <34371.c361434119@nixpkgs.nixlore.dev>
+In-Reply-To: <34371@nixpkgs.nixlore.dev>
+References: <34371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-361431632
-X-GitHub-Login: yegle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34371#issuecomment-361434119
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I was actually asking an [XY problem](https://meta.stackexchange.com/questions/66377/what-is-the-xy-problem). The actual problem I have is that weechat cannot find aspell dicttionaries: `/aspell listdicts` gave empty result.
-
-I was using the following `shell.nix` file:
-```
-with import <nixpkgs> {};
-
-let
-  aspell_with_dict = aspellWithDicts(ps: [ps.en]);
-in
-stdenv.mkDerivation rec {
-  name = "my-shell";
-  env = buildEnv {
-    name = name;
-    paths = buildInputs;
-  };
-  buildInputs = [
-    aspell_with_dict
-    weechat
-    python
-  ];
-}
-```
+A quick workaround is to add `/run/wrappers/bin:/run/current-system/sw/bin` to `PATH`, right?
+One of the reason that I opened this issue is, I'm curious if `locker = "i3lock -i /path/to/img"` still works for you? If that is the case, there may have something wrong in my NixOS.
