@@ -1,23 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_gegl=5F0=5F3:_0.3.26_=E2=86=92_0.3.28?=
-Date: Tue, 30 Jan 2018 18:17:01 +0000
-Message-ID: <34428.r92666243@nixpkgs.nixlore.dev>
-In-Reply-To: <34428@nixpkgs.nixlore.dev>
-References: <34428@nixpkgs.nixlore.dev>
+Subject: Re: nix-zsh-completions only works when installed in the profile
+Date: Tue, 30 Jan 2018 18:17:16 +0000
+Message-ID: <34333.c361685101@nixpkgs.nixlore.dev>
+In-Reply-To: <34333@nixpkgs.nixlore.dev>
+References: <34333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428#pullrequestreview-92666243
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34333#issuecomment-361685101
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34428)
+@hedning Yup, that was it.  I could have figured that out myself; sorry for wasting your time.
 
-Partial log (click to expand)
-```
-these derivations will be built:
-  /nix/store/ksjrlz3jvrkz2pv15hfvcks4klj1kbfi-gegl-0.3.28.drv
-waiting for locks or build slots...
-/nix/store/26l2sll80n3fkwxv1bwn5fmzjan035mk-gegl-0.3.28
-```
+Thanks!
