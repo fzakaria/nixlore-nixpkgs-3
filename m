@@ -1,41 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SSH does not recognise RemoteCommand directive in config file
-Date: Tue, 30 Jan 2018 16:41:01 +0000
-Message-ID: <34427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libyaml-cpp: 0.5.3 -> 0.6.1
+Date: Tue, 30 Jan 2018 16:50:20 +0000
+Message-ID: <34426.r92635961@nixpkgs.nixlore.dev>
+In-Reply-To: <34426@nixpkgs.nixlore.dev>
+References: <34426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34427
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34426#pullrequestreview-92635961
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-According to [the release notes](https://www.openssh.com/txt/release-7.6) SSH recognises the `RemoteCommand` directive since version 7.5. Using this, however, throws the following error:
+Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34426)
 
-`.ssh/config: line 24: Bad configuration option: remotecommand`
-`.ssh/config: terminating, 1 bad configuration options`
-
-On Arch Linux, using SSH 7.6, this option works fine.
-
-### Steps to reproduce
-
-Add the following to `.ssh/config`:
-
-`RequestTTY Force`
-`RemoteCommand watch "date"`
-
-And then run `ssh localhost`. The expected behaviour is to get an SSH session with the watch command, but on NixOS this gives the aforementioned error.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.15, NixOS, 17.09.2875.c2b668ee726 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2875.c2b668ee726"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34427
+Partial log (click to expand)
+```
+libtool: link: cannot determine absolute directory name of `lib'
+make[3]: *** [Makefile:544: libgeoipbackend.la] Error 1
+make[3]: Leaving directory '/tmp/nix-build-powerdns-4.0.5.drv-0/pdns-4.0.5/modules/geoipbackend'
+make[2]: *** [Makefile:491: all-recursive] Error 1
+make[2]: Leaving directory '/tmp/nix-build-powerdns-4.0.5.drv-0/pdns-4.0.5/modules'
+make[1]: *** [Makefile:539: all-recursive] Error 1
+make[1]: Leaving directory '/tmp/nix-build-powerdns-4.0.5.drv-0/pdns-4.0.5'
+make: *** [Makefile:470: all] Error 2
+builder for ‘/nix/store/y9c1q98c0rxmzkzz30888a4yhwb2pq46-powerdns-4.0.5.drv’ failed with exit code 2
+error: build of ‘/nix/store/y9c1q98c0rxmzkzz30888a4yhwb2pq46-powerdns-4.0.5.drv’, ‘/nix/store/zqnfbclcg58dr3lpn86q5wi3apcanhgg-mongodb-3.4.10.drv’ failed
+```
