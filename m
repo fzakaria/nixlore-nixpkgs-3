@@ -1,46 +1,30 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rdma-core: fix paths in rxe_cfg
-Date: Tue, 30 Jan 2018 06:18:12 +0000
-Message-ID: <34407.patch.dcdaea355ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rdma-core: fix platform flag
+Date: Tue, 30 Jan 2018 06:18:13 +0000
+Message-ID: <34407.patch.7c554c13ee60@nixpkgs.nixlore.dev>
 In-Reply-To: <34407@nixpkgs.nixlore.dev>
 References: <34407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34407/commits/dcdaea355ad5b44dbb0b9929c21d83c247d77ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34407/commits/7c554c13ee6073b035124a5070be0454dbaf4f38
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rdma-core/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/rdma-core/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
-index 22ce4a10f1c8..a7cf884a854b 100644
+index a7cf884a854b..5e697bcbb5f7 100644
 --- a/pkgs/os-specific/linux/rdma-core/default.nix
 +++ b/pkgs/os-specific/linux/rdma-core/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig
--, ethtool, libnl, libudev, python, perl
-+, ethtool, nettools, libnl, libudev, python, perl
- } :
- 
- let
-@@ -16,10 +16,13 @@ in stdenv.mkDerivation {
+@@ -29,6 +29,7 @@ in stdenv.mkDerivation {
+     description = "RDMA Core Userspace Libraries and Daemons";
+     homepage = https://github.com/linux-rdma/rdma-core;
+     license = licenses.gpl2;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ markuskowa ];
    };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ libnl ethtool libudev python perl ];
-+  buildInputs = [ libnl ethtool nettools libudev python perl ];
- 
--  postFixup = ''
--    substituteInPlace $out/bin/rxe_cfg --replace ethtool "${ethtool}/bin/ethtool"
-+  postPatch = ''
-+    substituteInPlace providers/rxe/rxe_cfg.in \
-+      --replace '@CMAKE_INSTALL_FULL_SHAREDSTATEDIR@' '/run' \
-+      --replace ethtool "${ethtool}/bin/ethtool" \
-+      --replace ifconfig "${nettools}/bin/ifconfig"
-   '';
- 
-   meta = with stdenv.lib; {
+ }
