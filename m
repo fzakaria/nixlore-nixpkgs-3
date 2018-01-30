@@ -1,17 +1,29 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-bin: 58.0 -> 58.0.1 [security]
-Date: Tue, 30 Jan 2018 23:08:40 +0000
-Message-ID: <34425.c361765898@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jan 2018 23:08:45 +0000
+Message-ID: <34425.r92755833@nixpkgs.nixlore.dev>
 In-Reply-To: <34425@nixpkgs.nixlore.dev>
 References: <34425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34425#issuecomment-361765898
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34425#pullrequestreview-92755833
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and works locally. Looks good to me.
+Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34425)
 
-@GrahamcOfBorg build firefox-bin
+Partial log (click to expand)
+```
+Package ‘firefox-release-bin-unwrapped-58.0.1’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/applications/networking/browsers/firefox-bin/default.nix:179 has an unfree license (‘unknown’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
