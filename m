@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xz build failure when using custom store location
-Date: Tue, 30 Jan 2018 13:19:44 +0000
-Message-ID: <34419.closed.1517318384@nixpkgs.nixlore.dev>
-In-Reply-To: <34419@nixpkgs.nixlore.dev>
-References: <34419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tensorflow: revert to wheel-based build and update to 1.5.0
+Date: Tue, 30 Jan 2018 13:44:19 +0000
+Message-ID: <34418.closed.1517319859@nixpkgs.nixlore.dev>
+In-Reply-To: <34418@nixpkgs.nixlore.dev>
+References: <34418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34419
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34418
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
