@@ -1,15 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "oleks" <oleks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RFC/RDY] make l2tp work with Strongswan
-Date: Mon, 29 Jan 2018 05:33:54 +0000
-Message-ID: <31019.c361144537@nixpkgs.nixlore.dev>
-In-Reply-To: <31019@nixpkgs.nixlore.dev>
-References: <31019@nixpkgs.nixlore.dev>
+Subject: Re: okular: Unable to open (Drawing|Annotating)Tools XML when being run via nix-shell
+Date: Tue, 30 Jan 2018 10:15:37 +0000
+Message-ID: <30977.c361546241@nixpkgs.nixlore.dev>
+In-Reply-To: <30977@nixpkgs.nixlore.dev>
+References: <30977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31019#issuecomment-361144537
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30977#issuecomment-361546241
+X-GitHub-Login: oleks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed my previous comments by letting systemd create the folders and believe it's (finally) ready.
+I have a similar issue, and unless I also list the package `breeze-icons` in [my `configuration.nix`](https://github.com/oleks/chaika-nixos/blob/master/configuration.nix), I get all of the below errors:
+```
+Unable to open DrawingTools XML definition
+Unable to open AnnotatingTools XML definition
+Icon theme "breeze" not found.
+Icon theme "breeze" not found.
+Error: standard icon theme "breeze" not found!
+Icon theme "breeze" not found.
+Icon theme "breeze" not found.
+Error: standard icon theme "breeze" not found!
+```
