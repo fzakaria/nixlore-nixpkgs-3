@@ -1,35 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moreutils: Fix eval
-Date: Wed, 31 Jan 2018 22:14:49 +0000
-Message-ID: <34474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moreutils: Fix eval
+Date: Wed, 31 Jan 2018 22:14:50 +0000
+Message-ID: <34474.patch.9b55f7b69c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <34474@nixpkgs.nixlore.dev>
+References: <34474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34474/commits/9b55f7b69c8fe0aa96ed84a8c9b8cfd23abb05bd
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Was broken in 561b9ca8ac37509213369797fc56437cda2961ca.
-
-Please use @GrahamcOfBorg everyone!!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/moreutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34474
-base-commit: 700e21d6dac4683ef40f20127a6eb2a74b9bd8c6
+diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
+index 7d40a8207023..a8d08018c747 100644
+--- a/pkgs/tools/misc/moreutils/default.nix
++++ b/pkgs/tools/misc/moreutils/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+   src = fetchgit {
+     url = "git://git.joeyh.name/moreutils";
+     rev = "refs/tags/${version}";
+-    sha256 = "0sk7rgqsqbdwr69mh7y4v9lv4v0nfmsrqgvbpy2gvy82snhfzar"2;
++    sha256 = "0sk7rgqsqbdwr69mh7y4v9lv4v0nfmsrqgvbpy2gvy82snhfzar2";
+   };
+ 
+   preBuild = ''
