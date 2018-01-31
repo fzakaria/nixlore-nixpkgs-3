@@ -1,29 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] buildLinux: Add more overrides
-Date: Wed, 31 Jan 2018 13:45:10 +0000
-Message-ID: <34351.rc165055105@nixpkgs.nixlore.dev>
-In-Reply-To: <34351.rc165018197@nixpkgs.nixlore.dev>
-References: <34351@nixpkgs.nixlore.dev> <34351.rc165018197@nixpkgs.nixlore.dev>
+Subject: Re: Nixos tests fails depending on its name
+Date: Wed, 31 Jan 2018 13:51:02 +0000
+Message-ID: <34393.c361937748@nixpkgs.nixlore.dev>
+In-Reply-To: <34393@nixpkgs.nixlore.dev>
+References: <34393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34351#discussion_r165055105
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34393#issuecomment-361937748
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -151,7 +171,7 @@ let
->          unlink $out/lib/modules/${modDirVersion}/source
->  
->          mkdir -p $dev/lib/modules/${modDirVersion}/build
-> -        cp -dpR ../$sourceRoot $dev/lib/modules/${modDirVersion}/source
-> +        cp -dpR .. $dev/lib/modules/${modDirVersion}/source
+Hmm, at least for me the failure with the long `blah...` name seems to be due to another socket, namely `$builddir/vde1.ctl/ctl`. Since that's shorter than `$builddir/vm-state-machine/monitor` it would make sense a longer name is required to trigger this particular error. But wait, there is more!
 
-This is a problem I realized while testing with nox-review, I moved the build folder to within source (aka someFolder/source/build) so that it looks more like other packages (cmake-based etc). It used to have this architecture:
-someFolder
-|--build
-|--source
-The change just accounts for this folder move.
+> error: cannot bind shell socket: Address already in use
 
-To sum up, it should be exactly the same as before. my nox-review has been running for a day but it still hasn't met any error so I without further comments I consider the PR ready.
+With a right name the monitor and shell socket will be attempted to be created at the same (truncated) path:
+
+```
+27614 lstat("/tmp/nix-build-vm-test-run-234567run-predictableInterfaceNames-predictable-with-networkd.drv-0/vm-state-machine/monitor", 0x7fffffffd010) = -1 ENOENT (No such file or directory)
+27614 socket(AF_UNIX, SOCK_STREAM, 0)   = 8
+27614 ioctl(8, TCGETS, 0x7fffffffce80)  = -1 ENOTTY (Inappropriate ioctl for device)
+27614 lseek(8, 0, SEEK_CUR)             = -1 ESPIPE (Illegal seek)
+27614 ioctl(8, TCGETS, 0x7fffffffce80)  = -1 ENOTTY (Inappropriate ioctl for device)
+27614 lseek(8, 0, SEEK_CUR)             = -1 ESPIPE (Illegal seek)
+27614 fcntl(8, F_SETFD, FD_CLOEXEC)     = 0
+27614 bind(8, {sa_family=AF_UNIX, sun_path="/tmp/nix-build-vm-test-run-234567run-predictableInterfaceNames-predictable-with-networkd.drv-0/vm-state-mach"}, 110) = 0
+27614 listen(8, 1)                      = 0
+27614 lstat("/tmp/nix-build-vm-test-run-234567run-predictableInterfaceNames-predictable-with-networkd.drv-0/vm-state-machine/shell", 0x7fffffffd010) = -1 ENOENT (No such file or directory)
+27614 socket(AF_UNIX, SOCK_STREAM, 0)   = 9
+27614 ioctl(9, TCGETS, 0x7fffffffce80)  = -1 ENOTTY (Inappropriate ioctl for device)
+27614 lseek(9, 0, SEEK_CUR)             = -1 ESPIPE (Illegal seek)
+27614 ioctl(9, TCGETS, 0x7fffffffce80)  = -1 ENOTTY (Inappropriate ioctl for device)                                                                                                                                
+27614 lseek(9, 0, SEEK_CUR)             = -1 ESPIPE (Illegal seek)                                                                                                                                                  
+27614 fcntl(9, F_SETFD, FD_CLOEXEC)     = 0                                                                                                                                                                         
+27614 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/nix-build-vm-test-run-234567run-predictableInterfaceNames-predictable-with-networkd.drv-0/vm-state-mach"}, 110) = -1 EADDRINUSE (Address already in use)           
+```
