@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to enable enableOfficialBranding on Firefox?
-Date: Wed, 31 Jan 2018 17:16:15 +0000
-Message-ID: <31843.c362003820@nixpkgs.nixlore.dev>
-In-Reply-To: <31843@nixpkgs.nixlore.dev>
-References: <31843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Chemistry-related commits, jmol init, bumped pymol, avogadro and tidied up all-packages.nix
+Date: Wed, 31 Jan 2018 17:24:07 +0000
+Message-ID: <31876.c362006247@nixpkgs.nixlore.dev>
+In-Reply-To: <31876@nixpkgs.nixlore.dev>
+References: <31876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-362003820
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31876#issuecomment-362006247
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think that was mentioned clearly in your other comment.
+Thanks for the OpenGL tip. I have tried avogadro 1.2.0, but the segfault problem on NixOS is the same.
