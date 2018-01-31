@@ -1,44 +1,28 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] release-lib: Adapt to work with new meta.platforms
-Date: Wed, 31 Jan 2018 05:56:33 +0000
-Message-ID: <34444.patch.eae19f3c2850@nixpkgs.nixlore.dev>
-In-Reply-To: <34444@nixpkgs.nixlore.dev>
-References: <34444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
+Date: Wed, 31 Jan 2018 06:23:47 +0000
+Message-ID: <34188.rc164961590@nixpkgs.nixlore.dev>
+In-Reply-To: <34188.rc164333056@nixpkgs.nixlore.dev>
+References: <34188@nixpkgs.nixlore.dev> <34188.rc164333056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34444/commits/eae19f3c28503a8623b0fee10bfb0b3322122637
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r164961590
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`packagePlatforms` now filters `supportedSystems` with the new-style
-`meta.platforms`, rather than just plopping it in as is.
----
- pkgs/top-level/release-lib.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +        mkdir -p ${cfg.configDir}
+> +        chown -R hass:hass ${cfg.configDir}
+> +      '' + lib.optionalString (cfg.config != null) ''
+> +        rm -f ${cfg.configDir}/configuration.yaml
+> +        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
+> +      '';
+> +      serviceConfig = {
+> +        PermissionsStartOnly = true; # preStart must be run as root
 
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index 3e842f8b556b..e377ca30f3ac 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -98,7 +98,18 @@ rec {
-   packagePlatforms = mapAttrs (name: value:
-     let res = builtins.tryEval (
-       if isDerivation value then
--        value.meta.hydraPlatforms or (value.meta.platforms or [ "x86_64-linux" ])
-+        # TODO(@Ericson2314) deduplicate with `checkPlatform` in
-+        # `pkgs/stdenv/generic/check-meta.nix`.
-+        value.meta.hydraPlatforms or (let
-+            raw = value.meta.platforms or [ "x86_64-linux" ];
-+            toPattern = x: if builtins.isString x
-+                           then { system = x; }
-+                           else { parsed = x; };
-+            uniform = map toPattern raw;
-+            pred = hostPlatform:
-+              lib.any (pat: lib.matchAttrs pat hostPlatform) uniform;
-+            pred' = system: pred (lib.systems.elaborate { inherit system; });
-+         in lib.filter pred' supportedSystems)
-       else if value.recurseForDerivations or false || value.recurseForRelease or false then
-         packagePlatforms value
-       else
+I thought you wanted to put `configDir` inside `/tmp`. Then it wouldn't make sense do delete `/tmp` at every restart. :)
+With the current restrictions in place, does `PrivateTmp` have an additional benefit? It could even hinder some use cases, e.g. a certain [file sensor](https://home-assistant.io/components/sensor.file/).
