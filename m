@@ -1,31 +1,23 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] qt-3: fix build after libGL transition
-Date: Wed, 31 Jan 2018 15:56:26 +0000
-Message-ID: <34461.patch.25a78f7234ce@nixpkgs.nixlore.dev>
-In-Reply-To: <34461@nixpkgs.nixlore.dev>
-References: <34461@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Wed, 31 Jan 2018 16:07:46 +0000
+Message-ID: <34387.c361980802@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34461/commits/25a78f7234ced8840610178a695078b5b08d9e6b
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-361980802
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+>The change in behavior on hydra vs elsewhere is curious!
 
-diff --git a/pkgs/development/libraries/qt-3/default.nix b/pkgs/development/libraries/qt-3/default.nix
-index 174be6a8f53a..32841c9b9331 100644
---- a/pkgs/development/libraries/qt-3/default.nix
-+++ b/pkgs/development/libraries/qt-3/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation {
-     -qt-gif
-     -I${xextproto}/include
-     ${if openglSupport then "-dlopen-opengl
--      -L${libGLU_combined}/lib -I${mesa}/include
-+      -L${libGLU_combined}/lib -I${libGLU_combined}/include
-       -L${libXmu.out}/lib -I${libXmu.dev}/include" else ""}
-     ${if threadSupport then "-thread" else "-no-thread"}
-     ${if xrenderSupport then "-xrender -L${libXrender.out}/lib -I${libXrender.dev}/include" else "-no-xrender"}
+_Hopefully_ this is just a really unexpected change on master between PR
+and merge…
+
+>Do either of you have a log for the successful build? Would be interesting to see where it finds xcolor.
+
+I do have the log. Of course it never mentions xcolor, and doesn't go in
+too much details about latex…
