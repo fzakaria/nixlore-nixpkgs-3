@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_pigeonhole: 0.4.21 -> 0.5.0.1
-Date: Wed, 31 Jan 2018 13:15:58 +0000
-Message-ID: <34449.r92916250@nixpkgs.nixlore.dev>
-In-Reply-To: <34449@nixpkgs.nixlore.dev>
-References: <34449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox 57.0.4 -> 58.0.1
+Date: Wed, 31 Jan 2018 13:17:48 +0000
+Message-ID: <34436.rc165047960@nixpkgs.nixlore.dev>
+In-Reply-To: <34436.patch.495e2b0343e2@nixpkgs.nixlore.dev>
+References: <34436@nixpkgs.nixlore.dev> <34436.patch.495e2b0343e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34449#pullrequestreview-92916250
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34436#discussion_r165047960
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34449)
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -88,8 +88,18 @@ stdenv.mkDerivation (rec {
+> [...]
+> +    cat >.mozconfig <<END_MOZCONFIG
+> +    ${lib.concatStringsSep "\n" (map (flag: "ac_add_options ${flag}") configureFlags)}
+> +    END_MOZCONFIG
+> +  '' + lib.optionalString googleAPISupport ''
+> +    # Google API key used by Chromium and Firefox.
+> +    # Note: These are for NixOS/nixpkgs use ONLY. For your own distribution,
+> +    # please get your own set of keys.
+> +    echo "AIzaSyDGi15Zwl11UNe6Y-5XW_upsfyw31qwZPI" >/tmp/ga
 
-Partial log (click to expand)
-```
-shrinking /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/lib/dovecot/sieve/lib90_sieve_extprograms_plugin.so
-shrinking /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/lib/dovecot/lib90_sieve_plugin.so
-shrinking /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/lib/dovecot/doveadm/lib10_doveadm_sieve_plugin.so
-shrinking /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/lib/dovecot-2.3-pigeonhole/libdovecot-sieve.so.0.0.0
-gzipping man pages under /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/share/man/
-strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/lib  /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/libexec  /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1/bin
-patching script interpreter paths in /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1
-checking for references to /build in /nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1...
-/nix/store/7b0i2r363v4z3fn0khi3pixn5476lfhn-dovecot-pigeonhole-0.5.0.1
-```
+sure you can just use /tmp here (looking at non-sandboxed builds)? I'd suggest using `mktemp -d` to be on the safe side
