@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Statically link executables for haskell packages by default
-Date: Thu, 21 Dec 2017 18:50:32 +0000
-Message-ID: <29011.c353427889@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2018 16:43:07 +0000
+Message-ID: <29011.c361992781@nixpkgs.nixlore.dev>
 In-Reply-To: <29011@nixpkgs.nixlore.dev>
 References: <29011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29011#issuecomment-353427889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29011#issuecomment-361992781
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I'd be in favor of making this change if we disable shared library builds at the same time, i.e. let's not build dynamic libraries at all if we're not going to use them for our own executables. Developer tools like `stack` and `cabal-install` don't use them by default either, so I suppose we can just drop them from the default configuration entirely.
+I have pushed 0c347f8f0b75a3ce48bfceee1ad32264a027f58a for test building at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. This change will arrive on `master` in the next couple of days.
