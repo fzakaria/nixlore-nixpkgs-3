@@ -1,85 +1,85 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python-canmatrix: init at 0.6
-Date: Wed, 31 Jan 2018 22:13:53 +0000
-Message-ID: <34473.patch.6c52f36468d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python-canopen: init at 0.5.1
+Date: Wed, 31 Jan 2018 22:13:54 +0000
+Message-ID: <34473.patch.305ed7e50bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <34473@nixpkgs.nixlore.dev>
 References: <34473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34473/commits/6c52f36468d2d273397082b60b708cf2693b0897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34473/commits/305ed7e50bd2ee37ddf1b43faf3ea0e8920ea0d3
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/canmatrix/default.nix      | 46 +++++++++++++++++++
+ .../python-modules/canopen/default.nix        | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/canmatrix/default.nix
+ create mode 100644 pkgs/development/python-modules/canopen/default.nix
 
-diff --git a/pkgs/development/python-modules/canmatrix/default.nix b/pkgs/development/python-modules/canmatrix/default.nix
+diff --git a/pkgs/development/python-modules/canopen/default.nix b/pkgs/development/python-modules/canopen/default.nix
 new file mode 100644
-index 000000000000..99ac6c3ec45b
+index 000000000000..08ae54e0b73b
 --- /dev/null
-+++ b/pkgs/development/python-modules/canmatrix/default.nix
++++ b/pkgs/development/python-modules/canopen/default.nix
 @@ -0,0 +1,46 @@
 +{ lib
 +, stdenv
 +, buildPythonPackage
++, fetchPypi
 +, fetchFromGitHub
-+, python
-+, lxml
-+, xlwt
-+, xlrd
-+, XlsxWriter
-+, pyyaml
-+, future }:
++, nose
++, can
++, canmatrix }:
 +
 +buildPythonPackage rec {
-+  pname = "canmatrix";
-+  version = "0.6";
++  pname = "canopen";
++  version = "0.5.1";
 +
-+  # uses fetchFromGitHub as PyPi release misses test/ dir
++  # use fetchFromGitHub until version containing test/sample.eds
++  # is available on PyPi
++  # https://github.com/christiansandberg/canopen/pull/57
++
 +  src = fetchFromGitHub {
-+    owner = "ebroecker";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1lb0krhchja2jqfsh5lsfgmqcchs1pd38akvc407jfmll96f4yqz";
++    owner = "christiansandberg";
++    repo = "canopen";
++    rev = "b20575d84c3aef790fe7c38c5fc77601bade0ea4";
++    sha256 = "1qg47qrkyvyxiwi13sickrkk89jp9s91sly2y90bz0jhws2bxh64";
 +  };
 +
-+  checkPhase = ''
-+    cd test
-+    ${python.interpreter} ./test.py
-+  '';
++  #src = fetchPypi {
++  #  inherit pname version;
++  #  sha256 = "0806cykarpjb9ili3mf82hsd9gdydbks8532nxgz93qzg4zdbv2g";
++  #};
++
++  # test_pdo failure https://github.com/christiansandberg/canopen/issues/58
++  doCheck = false;
 +
 +  propagatedBuildInputs =
-+    [ lxml
-+      xlwt
-+      xlrd
-+      XlsxWriter
-+      pyyaml
-+      future
++    [ can
++      canmatrix
 +    ];
 +
++  checkInputs = [ nose ];
++
 +  meta = with lib; {
-+    homepage = https://github.com/ebroecker/canmatrix;
-+    description = "Support and convert several CAN (Controller Area Network) database formats .arxml .dbc .dbf .kcd .sym fibex xls(x)";
-+    license = licenses.bsd2;
++    homepage = https://github.com/christiansandberg/canopen/;
++    description = "CANopen stack implementation";
++    license = licenses.lgpl3;
 +    maintainers = with maintainers; [ sorki ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aefff25ec596..eaa2054a1145 100644
+index eaa2054a1145..b586a9de0a49 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -2016,6 +2016,8 @@ in {
  
    can = callPackage ../development/python-modules/can {};
  
-+  canmatrix = callPackage ../development/python-modules/canmatrix {};
++  canopen = callPackage ../development/python-modules/canopen {};
 +
-   cairocffi = buildPythonPackage rec {
-     name = "cairocffi-0.7.2";
+   canmatrix = callPackage ../development/python-modules/canmatrix {};
  
+   cairocffi = buildPythonPackage rec {
