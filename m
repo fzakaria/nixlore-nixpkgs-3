@@ -1,33 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Wed, 31 Jan 2018 01:44:10 +0000
-Message-ID: <34188.rc164933805@nixpkgs.nixlore.dev>
-In-Reply-To: <34188.rc164333056@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev> <34188.rc164333056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [17.09] 57.0.4 -> 58.0.1
+Date: Wed, 31 Jan 2018 02:19:35 +0000
+Message-ID: <34437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r164933805
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34437
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +        mkdir -p ${cfg.configDir}
-> +        chown -R hass:hass ${cfg.configDir}
-> +      '' + lib.optionalString (cfg.config != null) ''
-> +        rm -f ${cfg.configDir}/configuration.yaml
-> +        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
-> +      '';
-> +      serviceConfig = {
-> +        PermissionsStartOnly = true; # preStart must be run as root
+###### Motivation for this change
 
-The module looks very nice - and well done on the tests!!
+This is a pretty simple port of #34436. Probably needs some polishing and some of the lib changes might need to be moved into  separated derivations.
 
-Couple of smaller issues:
+###### Things done
 
-1. Please set ```serviceConfig.Restart = "on-failure";``` as we probably want it to restart if it crashes.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-2. Have you looked at all at locking down the service even further with ```ProtectSystem```, ```PrivateTmp```, ```ReadOnlyDirectories``` and so on?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34437
+base-commit: f705efa34c6400f4d343ea905e6cad6cd52aa23b
