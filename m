@@ -1,23 +1,35 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] buildLinux: Add more overrides
-Date: Wed, 31 Jan 2018 10:58:46 +0000
-Message-ID: <34351.rc165018197@nixpkgs.nixlore.dev>
-In-Reply-To: <34351.patch.f620b1b693ec@nixpkgs.nixlore.dev>
-References: <34351@nixpkgs.nixlore.dev> <34351.patch.f620b1b693ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot_pigeonhole: 0.4.21 -> 0.5.0.1
+Date: Wed, 31 Jan 2018 11:18:29 +0000
+Message-ID: <34449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34351#discussion_r165018197
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34449
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -151,7 +171,7 @@ let
->          unlink $out/lib/modules/${modDirVersion}/source
->  
->          mkdir -p $dev/lib/modules/${modDirVersion}/build
-> -        cp -dpR ../$sourceRoot $dev/lib/modules/${modDirVersion}/source
-> +        cp -dpR .. $dev/lib/modules/${modDirVersion}/source
+###### Motivation for this change
 
-Hmm. Does this now copy way too much to `$dev/lib/modules/${modDirVersion}/source`?
+Dovecot was recently updated, this needs to be updated at the same time as Dovecot otherwise it won't build. 😅
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34449
+base-commit: fefa9ef756298e6863ece2e93bd057124b78452f
