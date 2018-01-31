@@ -1,24 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos tests fails depending on its name
-Date: Wed, 31 Jan 2018 01:33:51 +0000
-Message-ID: <34393.c361793803@nixpkgs.nixlore.dev>
-In-Reply-To: <34393@nixpkgs.nixlore.dev>
-References: <34393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dante service: change to network-online.target dep
+Date: Wed, 31 Jan 2018 01:40:13 +0000
+Message-ID: <34435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34393#issuecomment-361793803
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34435
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, I don't get error `Died at /nix/store/...` nor `Failed to connect socket ./monitor`.
-Counting the characters of the output path (/nix/store/...) this is what happens:
+###### Motivation for this change
 
-| count | result |
-|:-------:|:-------|
-| 0<n≤192 | *builds* |
-| 192<n≤226 | `error: getting status of '/nix/store/...'` |
-| \>226 | `error: opening lock file '/nix/store/...'` |
+Fixes dante sometimes failing to start as a result of a race condition around IP assignment (especially during boot-up).
 
-I'm using nixUnstable (1.12pre5849_74f75c85) and NixOS (18.03pre125953.5402412b972).
+###### Things done
+
+- [x] Built on NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+`network-online.target` properly depends on the underlying network
+management tool (e.g. NixOS static configuration scripts, dhcpcd,
+NetworkManager, networkd) signalling that all interfaces are up and
+appropriately configured (to whatever degree possible/required), whereas
+`network.target` only indicates that the network management tool itself
+has started.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34435
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
