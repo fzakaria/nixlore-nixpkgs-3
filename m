@@ -1,31 +1,39 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lambdabot: add Hoogle
-Date: Wed, 31 Jan 2018 11:34:43 +0000
-Message-ID: <34450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lambdabot: add Hoogle
+Date: Wed, 31 Jan 2018 11:34:44 +0000
+Message-ID: <34450.patch.5877cfb9cea3@nixpkgs.nixlore.dev>
+In-Reply-To: <34450@nixpkgs.nixlore.dev>
+References: <34450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34450/commits/5877cfb9cea394f0fc703a8f77de4fd0accc5563
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/haskell/lambdabot/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34450
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/tools/haskell/lambdabot/default.nix b/pkgs/development/tools/haskell/lambdabot/default.nix
+index 7282fb4970ee..edf967f7d110 100644
+--- a/pkgs/development/tools/haskell/lambdabot/default.nix
++++ b/pkgs/development/tools/haskell/lambdabot/default.nix
+@@ -7,15 +7,13 @@
+ , configuration ? "[]"
+ }:
+ 
+-# FIXME: fix hoogle search
+-
+ let allPkgs = pkgs: mueval.defaultPkgs pkgs ++ [ pkgs.lambdabot-trusted ] ++ packages pkgs;
+     mueval' = mueval.override {
+       inherit haskellPackages;
+       packages = allPkgs;
+     };
+     bins = lib.makeBinPath ([ mueval'
+-                              (haskellPackages.ghcWithPackages allPkgs)
++                              (haskellPackages.ghcWithHoogle allPkgs)
+                               haskellPackages.unlambda
+                               haskellPackages.brainfuck
+                             ]
