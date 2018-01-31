@@ -1,54 +1,17 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dafny: 1.9.8 -> 2.1.0
-Date: Wed, 31 Jan 2018 12:59:04 +0000
-Message-ID: <34453.patch.e565dd8f2c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <34453@nixpkgs.nixlore.dev>
-References: <34453@nixpkgs.nixlore.dev>
+Subject: Re: haskell-ide-engine broken
+Date: Wed, 31 Jan 2018 12:59:09 +0000
+Message-ID: <34447.c361924723@nixpkgs.nixlore.dev>
+In-Reply-To: <34447@nixpkgs.nixlore.dev>
+References: <34447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34453/commits/e565dd8f2c7ec453ea8bb0bb2cba3a46b33605a9
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34447#issuecomment-361924723
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/dotnet-packages.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+I'm very much not in favor or how this is implemented. I think it should live outside of nixpkgs, I plan to provide such a repository soon with support for https://github.com/input-output-hk/stack2nix
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 1a37d58c70d1..43182b3f2aaa 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -331,13 +331,20 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
- 
-   Dafny = buildDotnetPackage rec {
-     baseName = "Dafny";
--    version = "1.9.8";
-+    version = "2.1.0";
- 
-     src = fetchurl {
-       url = "https://github.com/Microsoft/dafny/archive/v${version}.tar.gz";
--      sha256 = "0n4pk4cv7d2zsn4xmyjlxvpfl9avq79r06c7kzmrng24p3k4qj6s";
-+      sha256 = "1iyhy0zpi6wvqif7826anzgdipgsy5bk775ds9qqwfw27j7x6fy5";
-     };
- 
-+    postPatch = ''
-+      sed -i \
-+        -e 's/ Visible="False"//' \
-+        -e "s/Exists(\$(CodeContractsInstallDir))/Exists('\$(CodeContractsInstallDir)')/" \
-+        Source/*/*.csproj
-+    '';
-+
-     preBuild = ''
-       ln -s ${pkgs.z3} Binaries/z3
-     '';
-@@ -345,7 +352,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     buildInputs = [ Boogie ];
- 
-     xBuildFiles = [ "Source/Dafny.sln" ];
--    xBuildFlags = [ ];
-+    xBuildFlags = [ "/p:Configuration=Checked" "/p:Platform=Any CPU" "/t:Rebuild" ];
- 
-     outputFiles = [ "Binaries/*" ];
- 
+cc @shlevy for current package
