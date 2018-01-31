@@ -1,26 +1,24 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xautolock: fix default defaults/examples, add assertions
-Date: Wed, 31 Jan 2018 23:12:40 +0000
-Message-ID: <34470.rc165217199@nixpkgs.nixlore.dev>
-In-Reply-To: <34470.rc165214745@nixpkgs.nixlore.dev>
-References: <34470@nixpkgs.nixlore.dev> <34470.rc165214745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Python CAN support
+Date: Wed, 31 Jan 2018 23:12:42 +0000
+Message-ID: <34473.rc165217205@nixpkgs.nixlore.dev>
+In-Reply-To: <34473.patch.305ed7e50bd2@nixpkgs.nixlore.dev>
+References: <34473@nixpkgs.nixlore.dev> <34473.patch.305ed7e50bd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34470#discussion_r165217199
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34473#discussion_r165217205
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xautolock.nix b/nixos/modules/services/x11/xautolock.nix
-> @@ -26,9 +26,9 @@ in
->          };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2012,6 +2012,83 @@ in {
+>      doCheck = false;
+>    });
 >  
->          locker = mkOption {
-> -          default = "xlock"; # default according to `man xautolock`
-> -          example = "i3lock -i /path/to/img";
-> -          type = types.string;
-> +          default = "${pkgs.xlockmore}/bin/xlock"; # default according to `man xautolock`
-> +          example = "${pkgs.i3lock}/bin/i3lock -i /path/to/img";
+> +  can = buildPythonPackage rec {
+> +    rev = "2.0.0";
+> +    name = "can-${rev}";
 
-@Mic92 when I tested this, the expression did not get expanded to a store path in the manpages. (also see #34469)
+No `name`. Specify `pname` and `version` please.
