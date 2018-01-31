@@ -1,15 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dafny: 1.9.8 -> 2.1.0
-Date: Wed, 31 Jan 2018 14:59:52 +0000
-Message-ID: <34453.c361958039@nixpkgs.nixlore.dev>
-In-Reply-To: <34453@nixpkgs.nixlore.dev>
-References: <34453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC 8.4 package overrides
+Date: Wed, 31 Jan 2018 15:00:05 +0000
+Message-ID: <34404.rc165077751@nixpkgs.nixlore.dev>
+In-Reply-To: <34404.rc165005384@nixpkgs.nixlore.dev>
+References: <34404@nixpkgs.nixlore.dev> <34404.rc165005384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34453#issuecomment-361958039
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404#discussion_r165077751
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dafny
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+> @@ -41,4 +41,1041 @@ self: super: {
+> [...]
+> +    ## Upstreamed, awaiting a Hackage release
+> +    ##
+> +    ##     • Could not deduce (Semigroup (IterT m a))
+> +    ##         arising from the superclasses of an instance declaration
+> +    ##       from the context: (Monad m, Monoid a)
+> +    src = pkgs.fetchgit {
+> +      url    = "https://github.com/ekmett/free";
+> +      rev    = "fcefc71ed302f2eaf60f020046bad392338b3109";
+
+OK, if you've automated these things, then that's a pretty good solution. :-) It would be great if you could provide a brief step-by-step write-up of how to run those scripts of yours so that I know how to run them, too.
