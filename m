@@ -1,15 +1,29 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dovecot_pigeonhole: 0.4.21 -> 0.5.0.1
-Date: Wed, 31 Jan 2018 13:14:04 +0000
-Message-ID: <34449.c361928262@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2018 13:14:49 +0000
+Message-ID: <34449.r92915941@nixpkgs.nixlore.dev>
 In-Reply-To: <34449@nixpkgs.nixlore.dev>
 References: <34449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34449#issuecomment-361928262
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34449#pullrequestreview-92915941
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dovecot_pigeonhole
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34449)
+
+Partial log (click to expand)
+```
+Package ‘dovecot-pigeonhole-0.5.0.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix:33 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
