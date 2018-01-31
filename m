@@ -1,58 +1,94 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [WIP] Proof of concept: Provide default libGL aliases
-Date: Wed, 31 Jan 2018 15:56:14 +0000
-Message-ID: <34461@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] mesa: provide default aliases for libGL/GLU
+Date: Wed, 31 Jan 2018 15:56:15 +0000
+Message-ID: <34461.patch.8da9b485ec00@nixpkgs.nixlore.dev>
+In-Reply-To: <34461@nixpkgs.nixlore.dev>
+References: <34461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34461/commits/8da9b485ec008c9c7c4adcfa604a289b3050c2c6
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Provide default aliases libGL, libGLU for using as default build time
+providers.
 
-Alternative attempt to resolve libGL hell, via smooth transition to libglvnd
-(this is first step, where no hashes shoudl be changes (or at least minimise rebuild as possible).
-
-(second commit to chromium/default.nix) marked as `treewide` is just placeholder, I plan to have 3 commits replacing mesa-* with libGL* everywhere.
-
-So next step will provide function to make derivation for `/run/opengl-drivers`, something, which can be useed as:
-```
-mkOpenglDriversSet {
-    libGL_provider = mesa_drivers;
-    libGLvnd_drivers = [];
-    vulcan_drivers = [];
-    opencl_drivers = [];
-}
-```
-or
-```
-mkOpenglDriverSet {
-    libGL_provider = libglvnd;
-    libGLvnd_drivers = [ mesa_drivers_glvnd nvidia_drivers ...];
-    vulcan_drivers = [ some_package_providing_icd_file ];
-    opencl_drivers = [ some_package_providing_icd_file ];
-}
-```
-At some moment, we can swtich default `libGL` alias (introduced in first commit) to libglvnd, and it will be single mass-rebuild.  Folks, who have runtime issues with libglvnd, can use first of examples above to use old-style `libGL.so.`
-
-@vcunat @gnidorah  Any thoughts?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This change shouldn't invalidate any hashes.
 ---
+ pkgs/top-level/all-packages.nix | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34461
-base-commit: cdd1b8bc02a7913028cb72949c0bb2ffaf2a35a2
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e208b9c08c6..54666152c87c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10371,9 +10371,28 @@ with pkgs;
+ 
+   mergerfs = callPackage ../tools/filesystems/mergerfs { };
+ 
++  ## libGL/libGLU/Mesa stuff
++
++  # Default libGL implementation, should provide headers and libGL.so/libEGL.so/... to link agains them
++  # Default implementation is `mesa`, but can be eventually replaced with `libglvnd`, 
++  # or other runtime dispatcher
++  libGL = mesa_noglu;
++
++  # Default libGLU
++  libGLU = mesa_glu;
++
++  # Combined derivation, contains both libGL and libGLU
++  # Please, avoid using this attribute.  It was meant as transitional hack
++  # for packages that assume that libGLU and libGL live in the same prefix.
++  # libGLU_combined propagates both libGL and libGLU
++  libGLU_combined = mesa;
++
++  # Default derivation with libGL.so.1 to link into /run/opengl-drivers (if need)
++  libGL_driver = mesa_drivers;
++
+   mesaSupported = lib.elem system lib.platforms.mesaPlatforms;
+ 
+-  mesaDarwinOr = alternative: if stdenv.isDarwin
++  libGLDarwinOr = alternative: if stdenv.isDarwin
+     then callPackage ../development/libraries/mesa-darwin {
+       inherit (darwin.apple_sdk.frameworks) OpenGL;
+       inherit (darwin.apple_sdk.libs) Xplugin;
+@@ -10381,14 +10400,16 @@ with pkgs;
+     }
+     else alternative;
+ 
+-  mesa_noglu = mesaDarwinOr (callPackage ../development/libraries/mesa {
++  # FIXME: should be `libGL = libGLDarwinOr mesa_nonglu` but this change cause mass rebuild,
++  # until all packages will refer to libGL/GLU/GLU combined
++  mesa_noglu = libGLDarwinOr (callPackage ../development/libraries/mesa {
+     # makes it slower, but during runtime we link against just mesa_drivers
+     # through /run/opengl-driver*, which is overriden according to config.grsecurity
+     # grsecEnabled = true; # no more support in nixpkgs ATM
+   });
+ 
+-  mesa_glu =  mesaDarwinOr (callPackage ../development/libraries/mesa-glu { });
+-  mesa_drivers = mesaDarwinOr (
++  mesa_glu =  libGLDarwinOr (callPackage ../development/libraries/mesa-glu { });
++  mesa_drivers = libGLDarwinOr (
+     let mo = mesa_noglu.override {
+       grsecEnabled = config.grsecurity or false;
+       enableTextureFloats = true;
+@@ -10400,7 +10421,7 @@ with pkgs;
+   # for packages that assume that libGLU and libGL live in the same prefix.
+   # Otherwise it's better to use mesa_glu or mesa_noglu, depending on whether
+   # you need libGLU or not (_glu propagates _noglu).
+-  mesa = mesaDarwinOr (buildEnv {
++  mesa = libGLDarwinOr (buildEnv {
+     name = "mesa-${mesa_noglu.version}";
+     paths = [ mesa_noglu.dev mesa_noglu.out mesa_glu mesa_glu.dev ];
+     meta = {
+@@ -10408,6 +10429,8 @@ with pkgs;
+     };
+   });
+ 
++  ## End libGL/libGLU/Mesa stuff
++
+   meterbridge = callPackage ../applications/audio/meterbridge { };
+ 
+   mhddfs = callPackage ../tools/filesystems/mhddfs { };
