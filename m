@@ -1,17 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop failed to run
+Subject: Re: [PATCH 0/1] llvm-5: add extra 'python' output for opt-viewer tool
 Date: Wed, 31 Jan 2018 18:29:41 +0000
-Message-ID: <33729.c362025997@nixpkgs.nixlore.dev>
-In-Reply-To: <33729@nixpkgs.nixlore.dev>
-References: <33729@nixpkgs.nixlore.dev>
+Message-ID: <33871.r93032130@nixpkgs.nixlore.dev>
+In-Reply-To: <33871@nixpkgs.nixlore.dev>
+References: <33871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33729#issuecomment-362025997
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33871#pullrequestreview-93032130
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegle Just realized I was checking the wrong channel... Of course `nixpkgs-unstable` makes more sense than `nixos-unstable` in your case.
+Approved.
 
-There are actually [multiple daily builds](https://hydra.nixos.org/jobset/nixpkgs/trunk) but all channel-critical tests have to pass before these builds get released to [nixpkgs-channels](https://github.com/NixOS/nixpkgs-channels) (e.g. the [tested](https://hydra.nixos.org/job/nixos/trunk-combined/tested) job for `nixos-unstable`). It is a bit strange though that `nixpkgs-unstable` is currently behind `nixos-unstable` (AFAIK it should normally be the other way around).
+Looks good in principle, testing if this helps with the stdenv references.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
