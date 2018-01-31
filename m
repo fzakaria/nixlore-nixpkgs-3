@@ -1,309 +1,360 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] treewide: transition from mesa_noglu to libGL
-Date: Wed, 31 Jan 2018 15:56:16 +0000
-Message-ID: <34461.patch.8f2a22935c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] treewide: transition from mesa_glu to libGLU
+Date: Wed, 31 Jan 2018 15:56:17 +0000
+Message-ID: <34461.patch.1bc1909e5b89@nixpkgs.nixlore.dev>
 In-Reply-To: <34461@nixpkgs.nixlore.dev>
 References: <34461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34461/commits/8f2a22935c31140891591ed3bb3e6baf230bc4f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34461/commits/1bc1909e5b89ec8d0e4ecadcbb5c66de0cb4fb5a
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mozilla-plugins/google-talk-plugin/default.nix        | 4 ++--
- .../networking/instant-messengers/hipchat/default.nix     | 4 ++--
- pkgs/applications/video/natron/default.nix                | 6 +++---
- pkgs/applications/window-managers/compton/default.nix     | 4 ++--
- pkgs/desktops/maxx/default.nix                            | 4 ++--
- pkgs/development/compilers/jetbrains-jdk/default.nix      | 4 ++--
- pkgs/development/compilers/oraclejdk/jdk-linux-base.nix   | 4 ++--
- pkgs/development/compilers/oraclejdk/jdk9-linux.nix       | 4 ++--
- pkgs/development/compilers/zulu/8.nix                     | 4 ++--
- pkgs/development/compilers/zulu/default.nix               | 4 ++--
- pkgs/development/haskell-modules/configuration-nix.nix    | 2 +-
- pkgs/development/libraries/SDL/default.nix                | 4 ++--
- pkgs/development/libraries/SDL2/default.nix               | 6 +++---
- pkgs/development/libraries/SDL2_ttf/default.nix           | 4 ++--
- pkgs/development/libraries/beignet/default.nix            | 4 ++--
- pkgs/development/libraries/cairo/default.nix              | 6 +++---
- pkgs/development/libraries/cogl/default.nix               | 4 ++--
- pkgs/development/libraries/freeglut/default.nix           | 8 ++++----
- pkgs/development/libraries/glfw/2.x.nix                   | 4 ++--
- pkgs/development/libraries/glfw/3.x.nix                   | 4 ++--
- pkgs/development/libraries/libdevil/default.nix           | 4 ++--
- pkgs/development/libraries/libva/default.nix              | 6 +++---
- pkgs/development/libraries/libvdpau/default.nix           | 4 ++--
- pkgs/development/libraries/ocl-icd/default.nix            | 4 ++--
- pkgs/development/libraries/opensubdiv/default.nix         | 4 ++--
- pkgs/development/libraries/pangolin/default.nix           | 4 ++--
- pkgs/development/libraries/vaapi-intel/default.nix        | 4 ++--
- pkgs/development/libraries/vulkan-loader/default.nix      | 4 ++--
- pkgs/development/libraries/wlc/default.nix                | 4 ++--
- pkgs/development/libraries/wlroots/default.nix            | 4 ++--
- pkgs/development/libraries/wxwidgets/2.8/default.nix      | 6 +++---
- pkgs/development/libraries/wxwidgets/2.9/default.nix      | 6 +++---
- pkgs/development/libraries/wxwidgets/3.0/default.nix      | 6 +++---
- pkgs/development/mobile/genymotion/default.nix            | 4 ++--
- pkgs/games/commandergenius/default.nix                    | 4 ++--
- pkgs/games/dwarf-fortress/unfuck.nix                      | 4 ++--
- pkgs/games/eternity-engine/default.nix                    | 4 ++--
- pkgs/games/factorio/default.nix                           | 4 ++--
- pkgs/games/gzdoom/default.nix                             | 4 ++--
- pkgs/games/neverball/default.nix                          | 4 ++--
- pkgs/games/openjk/default.nix                             | 4 ++--
- pkgs/games/openmw/tes3mp.nix                              | 4 ++--
- pkgs/games/openspades/default.nix                         | 4 ++--
- pkgs/games/quake3/wrapper/default.nix                     | 4 ++--
- pkgs/misc/emulators/openmsx/default.nix                   | 4 ++--
- pkgs/misc/emulators/wine/base.nix                         | 2 +-
- pkgs/os-specific/linux/amdgpu-pro/default.nix             | 4 ++--
- pkgs/os-specific/linux/kmscube/default.nix                | 4 ++--
- pkgs/tools/graphics/asymptote/default.nix                 | 4 ++--
- pkgs/tools/graphics/glxinfo/default.nix                   | 4 ++--
- 50 files changed, 107 insertions(+), 107 deletions(-)
+ pkgs/applications/audio/fmit/default.nix               | 2 +-
+ pkgs/applications/audio/x42-plugins/default.nix        | 4 ++--
+ pkgs/applications/graphics/meshlab/default.nix         | 4 ++--
+ pkgs/applications/graphics/rapcad/default.nix          | 4 ++--
+ pkgs/applications/graphics/solvespace/default.nix      | 4 ++--
+ pkgs/applications/misc/houdini/runtime.nix             | 4 ++--
+ pkgs/applications/misc/mupdf/default.nix               | 6 +++---
+ pkgs/applications/misc/slic3r-prusa3d/default.nix      | 4 ++--
+ pkgs/applications/science/chemistry/molden/default.nix | 4 ++--
+ pkgs/applications/science/math/gmsh/default.nix        | 4 ++--
+ pkgs/applications/video/lightworks/default.nix         | 4 ++--
+ pkgs/desktops/enlightenment/enlightenment.nix          | 2 +-
+ pkgs/desktops/plasma-5/kinfocenter.nix                 | 4 ++--
+ pkgs/development/compilers/factor-lang/default.nix     | 8 ++++----
+ pkgs/development/libraries/SDL/default.nix             | 4 ++--
+ pkgs/development/libraries/freeglut/default.nix        | 6 +++---
+ pkgs/development/libraries/glew/1.10.nix               | 4 ++--
+ pkgs/development/libraries/glew/default.nix            | 4 ++--
+ pkgs/development/libraries/glfw/2.x.nix                | 4 ++--
+ pkgs/development/libraries/libvdpau-va-gl/default.nix  | 4 ++--
+ pkgs/development/libraries/opensubdiv/default.nix      | 4 ++--
+ pkgs/development/libraries/wxwidgets/2.8/default.nix   | 8 ++++----
+ pkgs/development/libraries/wxwidgets/2.9/default.nix   | 8 ++++----
+ pkgs/development/libraries/wxwidgets/3.0/default.nix   | 8 ++++----
+ pkgs/development/tools/glslviewer/default.nix          | 4 ++--
+ pkgs/development/tools/godot/default.nix               | 4 ++--
+ pkgs/development/tools/unity3d/default.nix             | 4 ++--
+ pkgs/development/tools/vogl/default.nix                | 4 ++--
+ pkgs/games/amoeba/default.nix                          | 4 ++--
+ pkgs/games/mar1d/default.nix                           | 4 ++--
+ pkgs/games/megaglest/default.nix                       | 6 +++---
+ pkgs/games/openrct2/default.nix                        | 4 ++--
+ pkgs/games/scrolls/default.nix                         | 4 ++--
+ pkgs/games/steam/runtime-wrapped.nix                   | 2 +-
+ pkgs/games/teeworlds/default.nix                       | 4 ++--
+ pkgs/games/tome4/default.nix                           | 4 ++--
+ pkgs/games/torcs/default.nix                           | 4 ++--
+ pkgs/misc/emulators/desmume/default.nix                | 4 ++--
+ pkgs/misc/emulators/nestopia/default.nix               | 4 ++--
+ pkgs/os-specific/linux/v4l-utils/default.nix           | 4 ++--
+ pkgs/tools/admin/tigervnc/default.nix                  | 4 ++--
+ pkgs/tools/graphics/asymptote/default.nix              | 4 ++--
+ 42 files changed, 92 insertions(+), 92 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix
-index 461db272b12e..f3c58725a7a9 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/google-talk-plugin/default.nix
+diff --git a/pkgs/applications/audio/fmit/default.nix b/pkgs/applications/audio/fmit/default.nix
+index ba3f31d05014..e238f8831421 100644
+--- a/pkgs/applications/audio/fmit/default.nix
++++ b/pkgs/applications/audio/fmit/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, rpm, cpio, mesa_noglu, xorg, cairo
-+{ stdenv, fetchurl, rpm, cpio, libGL, xorg, cairo
- , libpng, gtk2, glib, gdk_pixbuf, fontconfig, freetype, curl
- , dbus_glib, alsaLib, libpulseaudio, systemd, pango
- }:
-@@ -10,7 +10,7 @@ let
-   baseURL = "http://dl.google.com/linux/talkplugin/deb/pool/main/g/google-talkplugin";
- 
-   rpathPlugin = makeLibraryPath
--    [ mesa_noglu
-+    [ libGL
-       xorg.libXt
-       xorg.libX11
-       xorg.libXrender
-diff --git a/pkgs/applications/networking/instant-messengers/hipchat/default.nix b/pkgs/applications/networking/instant-messengers/hipchat/default.nix
-index 3caa75acb070..e24ea5e6fb37 100644
---- a/pkgs/applications/networking/instant-messengers/hipchat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/hipchat/default.nix
+-{ stdenv, fetchFromGitHub, fftw, freeglut, mesa_glu, qtbase, qtmultimedia, qmake
++{ stdenv, fetchFromGitHub, fftw, freeglut, libGLU, qtbase, qtmultimedia, qmake
+ , alsaSupport ? true, alsaLib ? null
+ , jackSupport ? false, libjack2 ? null
+ , portaudioSupport ? false, portaudio ? null }:
+diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
+index 0c151697e897..4c4f958ec493 100644
+--- a/pkgs/applications/audio/x42-plugins/default.nix
++++ b/pkgs/applications/audio/x42-plugins/default.nix
 @@ -1,6 +1,6 @@
- { stdenv, fetchurl, xorg, freetype, fontconfig, openssl, glib, nss, nspr, expat
- , alsaLib, dbus, zlib, libxml2, libxslt, makeWrapper, xkeyboard_config, systemd
--, mesa_noglu, xcbutilkeysyms, xdg_utils, libtool }:
-+, libGL, xcbutilkeysyms, xdg_utils, libtool }:
- 
- let
- 
-@@ -37,7 +37,7 @@ let
-     expat
-     xcbutilkeysyms
-     systemd
--    mesa_noglu
-+    libGL
-   ] + ":${stdenv.cc.cc.lib}/lib64";
- 
-   src =
-diff --git a/pkgs/applications/video/natron/default.nix b/pkgs/applications/video/natron/default.nix
-index 518cd3d94bac..1eb725d10bbc 100644
---- a/pkgs/applications/video/natron/default.nix
-+++ b/pkgs/applications/video/natron/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, qt4, pkgconfig, boost, expat, cairo, python2Packages,
-   cmake, flex, bison, pango, librsvg, librevenge, libxml2, libcdr, libzip,
-   poppler, imagemagick, glew, openexr, ffmpeg, opencolorio, openimageio,
--  qmake4Hook, libpng, mesa_noglu, lndir }:
-+  qmake4Hook, libpng, libGL, lndir }:
- 
- let
-   minorVersion = "2.1";
-@@ -68,7 +68,7 @@ let
-       sha256 = "0s196i9fkgr9iw92c94mxgs1lkxbhynkf83vmsgrldflmf0xjky7";
-       nativeBuildInputs = [ pkgconfig ];
-       buildInputs = [
--        libpng ffmpeg openexr opencolorio openimageio boost mesa_noglu
-+        libpng ffmpeg openexr opencolorio openimageio boost libGL
-         seexpr
-       ];
-     })
-@@ -76,7 +76,7 @@ let
-       pluginName = "misc";
-       sha256 = "02h79jrll0c17azxj16as1mks3lmypm4m3da4mms9sg31l3n82qi";
-       buildInputs = [
--        mesa_noglu
-+        libGL
-       ];
-       preConfigure = ''
-         cp ${CImgh} CImg/CImg.h
-diff --git a/pkgs/applications/window-managers/compton/default.nix b/pkgs/applications/window-managers/compton/default.nix
-index 17baffbe8c73..d79d8c3325d7 100644
---- a/pkgs/applications/window-managers/compton/default.nix
-+++ b/pkgs/applications/window-managers/compton/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, pkgconfig, asciidoc, docbook_xml_dtd_45
- , docbook_xsl, libxslt, libxml2, makeWrapper
--, dbus, libconfig, libdrm, mesa_noglu, pcre, libX11, libXcomposite, libXdamage
-+, dbus, libconfig, libdrm, libGL, pcre, libX11, libXcomposite, libXdamage
- , libXinerama, libXrandr, libXrender, libXext, xwininfo }:
+ { stdenv, fetchurl, pkgconfig
+ , libltc, libsndfile, libsamplerate, ftgl, freefont_ttf, libjack2
+-, mesa_glu, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
++, libGLU, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
  
  stdenv.mkDerivation rec {
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     pcre
-     libconfig
-     dbus
--    mesa_noglu
-+    libGL
-   ];
+   version = "20170428";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/desktops/maxx/default.nix b/pkgs/desktops/maxx/default.nix
-index 4a404b89ff6d..69d16c9b20a1 100644
---- a/pkgs/desktops/maxx/default.nix
-+++ b/pkgs/desktops/maxx/default.nix
-@@ -2,7 +2,7 @@
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ mesa_glu ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 gtk2 cairo pango fftwFloat zita-convolver ];
++  buildInputs = [ libGLU ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 gtk2 cairo pango fftwFloat zita-convolver ];
  
- , libX11, libXext, libXi, libXau, libXrender, libXft, libXmu, libSM, libXcomposite, libXfixes, libXpm
- , libXinerama, libXdamage, libICE, libXtst, libXaw, fontconfig, pango, cairo, glib, libxml2, atk, gtk2
--, gdk_pixbuf, mesa_noglu, ncurses
-+, gdk_pixbuf, libGL, ncurses
+   # Don't remove this. The default fails with 'do not know how to unpack source archive'
+   # every now and then on Hydra. No idea why.
+diff --git a/pkgs/applications/graphics/meshlab/default.nix b/pkgs/applications/graphics/meshlab/default.nix
+index 1e76743eccf4..adb1ec29237e 100644
+--- a/pkgs/applications/graphics/meshlab/default.nix
++++ b/pkgs/applications/graphics/meshlab/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, mesa_glu, qtbase, qtscript, qtxmlpatterns }:
++{ stdenv, fetchFromGitHub, libGLU, qtbase, qtscript, qtxmlpatterns }:
  
- , xclock, xsettingsd }:
- 
-@@ -12,7 +12,7 @@ let
-   deps = [
-     stdenv.cc.cc libX11 libXext libXi libXau libXrender libXft libXmu libSM libXcomposite libXfixes libXpm
-     libXinerama libXdamage libICE libXtst libXaw fontconfig pango cairo glib libxml2 atk gtk2
--    gdk_pixbuf mesa_noglu ncurses
-+    gdk_pixbuf libGL ncurses
-   ];
-   runtime_deps = [
-     xclock xsettingsd
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 7f23a4d507e7..604474e01fe9 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, file, glib, libxml2, libav_0_8, ffmpeg, libxslt
--, mesa_noglu , xorg, alsaLib, fontconfig, freetype, pango, gtk2, cairo
-+, libGL , xorg, alsaLib, fontconfig, freetype, pango, gtk2, cairo
- , gdk_pixbuf, atk }:
- 
- # TODO: Investigate building from source instead of patching binaries.
-@@ -51,7 +51,7 @@ let drv = stdenv.mkDerivation rec {
+ let
+   meshlabRev = "5700f5474c8f90696a8925e2a209a0a8ab506662";
+@@ -53,7 +53,7 @@ in stdenv.mkDerivation {
+     ln -s $out/opt/meshlab/meshlabserver $out/bin/meshlabserver
    '';
  
-   rpath = lib.makeLibraryPath ([
--    stdenv.cc.cc stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt mesa_noglu
-+    stdenv.cc.cc stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt libGL
-     alsaLib fontconfig freetype pango gtk2 cairo gdk_pixbuf atk
-   ] ++ (with xorg; [
-     libX11 libXext libXtst libXi libXp libXt libXrender libXxf86vm
-diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-index 04fe377fab3b..baa136b798d9 100644
---- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-@@ -22,7 +22,7 @@
- , libav_0_8
- , ffmpeg
- , libxslt
--, mesa_noglu
-+, libGL
- , freetype
- , fontconfig
- , gtk2
-@@ -177,7 +177,7 @@ let result = stdenv.mkDerivation rec {
-    * libXt is only needed on amd64
-    */
-   libraries =
--    [stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt mesa_noglu xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk_pixbuf atk] ++
-+    [stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk_pixbuf atk] ++
-     (if swingSupport then [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc] else []);
+-  buildInputs = [ mesa_glu qtbase qtscript qtxmlpatterns ];
++  buildInputs = [ libGLU qtbase qtscript qtxmlpatterns ];
  
-   rpath = stdenv.lib.strings.makeLibraryPath libraries;
-diff --git a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
-index f9b48f239fa7..87f2e49b4431 100644
---- a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
-@@ -11,7 +11,7 @@
- , libxml2
- , ffmpeg_2
- , libxslt
--, mesa_noglu
-+, libGL
- , freetype
- , fontconfig
- , gtk2
-@@ -136,7 +136,7 @@ let result = stdenv.mkDerivation rec {
-    * libXt is only needed on amd64
-    */
-   libraries =
--    [stdenv.cc.libc glib libxml2 ffmpeg_2 libxslt mesa_noglu xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk_pixbuf atk zlib elfutils] ++
-+    [stdenv.cc.libc glib libxml2 ffmpeg_2 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk_pixbuf atk zlib elfutils] ++
-     (if swingSupport then [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc] else []);
- 
-   rpath = stdenv.lib.strings.makeLibraryPath libraries;
-diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
-index 1be0247c5ec3..23ae8ba06bb5 100644
---- a/pkgs/development/compilers/zulu/8.nix
-+++ b/pkgs/development/compilers/zulu/8.nix
+   meta = {
+     description = "A system for processing and editing 3D triangular meshes.";
+diff --git a/pkgs/applications/graphics/rapcad/default.nix b/pkgs/applications/graphics/rapcad/default.nix
+index 451eaae79b2e..c8327b9bca19 100644
+--- a/pkgs/applications/graphics/rapcad/default.nix
++++ b/pkgs/applications/graphics/rapcad/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, unzip, makeWrapper, setJavaClassPath
--, zulu, glib, libxml2, libav_0_8, ffmpeg, libxslt, mesa_noglu, alsaLib
-+, zulu, glib, libxml2, libav_0_8, ffmpeg, libxslt, libGL, alsaLib
- , fontconfig, freetype, gnome2, cairo, gdk_pixbuf, atk, xorg
- , swingSupport ? true }:
+ { stdenv, fetchFromGitHub, fetchurl, cgal, boost, gmp, mpfr, flex, bison, dxflib, readline
+-, qtbase, qmake, mesa_glu
++, qtbase, qmake, libGLU
+ }:
  
-@@ -15,7 +15,7 @@ let
-   extension = if stdenv.isDarwin then "zip" else "tar.gz";
+ stdenv.mkDerivation rec {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   ];
  
-   libraries = [
--    stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt mesa_noglu
-+    stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt libGL
-     xorg.libXxf86vm alsaLib fontconfig freetype gnome2.pango
-     gnome2.gtk cairo gdk_pixbuf atk
-   ] ++ (lib.optionals swingSupport (with xorg; [
-diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
-index 63551d282475..040af83ece20 100644
---- a/pkgs/development/compilers/zulu/default.nix
-+++ b/pkgs/development/compilers/zulu/default.nix
+   nativeBuildInputs = [ qmake ];
+-  buildInputs = [ qtbase cgal boost gmp mpfr flex bison dxflib readline mesa_glu ];
++  buildInputs = [ qtbase cgal boost gmp mpfr flex bison dxflib readline libGLU ];
+ 
+   meta = with stdenv.lib; {
+     license = licenses.gpl3;
+diff --git a/pkgs/applications/graphics/solvespace/default.nix b/pkgs/applications/graphics/solvespace/default.nix
+index be1a799a9ecf..08ce9c1fc2e4 100644
+--- a/pkgs/applications/graphics/solvespace/default.nix
++++ b/pkgs/applications/graphics/solvespace/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, unzip, makeWrapper, setJavaClassPath
--, zulu, glib, libxml2, libav_0_8, ffmpeg, libxslt, mesa_noglu, alsaLib
-+, zulu, glib, libxml2, libav_0_8, ffmpeg, libxslt, libGL, alsaLib
- , fontconfig, freetype, gnome2, cairo, gdk_pixbuf, atk, xorg, zlib
- , swingSupport ? true }:
+ { stdenv, fetchgit, cmake, pkgconfig, zlib, libpng, cairo, freetype
+-, json_c, fontconfig, gtkmm3, pangomm, glew, mesa_glu, xlibs, pcre
++, json_c, fontconfig, gtkmm3, pangomm, glew, libGLU, xlibs, pcre
+ , wrapGAppsHook
+ }:
+ stdenv.mkDerivation rec {
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     zlib libpng cairo freetype
+-    json_c fontconfig gtkmm3 pangomm glew mesa_glu
++    json_c fontconfig gtkmm3 pangomm glew libGLU
+     xlibs.libpthreadstubs xlibs.libXdmcp pcre
+   ];
+   enableParallelBuilding = true;
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+index b3ce98895e6f..e58ff06b29cb 100644
+--- a/pkgs/applications/misc/houdini/runtime.nix
++++ b/pkgs/applications/misc/houdini/runtime.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, mesa_glu, alsaLib, dbus, xkeyboardconfig, bc }:
++{ stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, libGLU, alsaLib, dbus, xkeyboardconfig, bc }:
  
-@@ -15,7 +15,7 @@ let
-   extension = if stdenv.isDarwin then "zip" else "tar.gz";
+ let
+   ld_library_path = builtins.concatStringsSep ":" [
+     "${stdenv.cc.cc.lib}/lib64"
+     "/run/opengl-driver/lib"
+     (stdenv.lib.makeLibraryPath [
+-      mesa_glu
++      libGLU
+       xorg.libXmu
+       xorg.libXi
+       xorg.libXext
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 5326f948d894..b0d8ba3bb08e 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -2,7 +2,7 @@
+ , jbig2dec, libjpeg , darwin
+ , enableX11 ? true, libX11, libXext, libXi, libXrandr
+ , enableCurl ? true, curl, openssl
+-, enableGL ? true, freeglut, mesa_glu
++, enableGL ? true, freeglut, libGLU
+ }:
  
-   libraries = [
--    stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt mesa_noglu
-+    stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg libxslt libGL
-     xorg.libXxf86vm alsaLib fontconfig freetype gnome2.pango
-     gnome2.gtk cairo gdk_pixbuf atk zlib
-   ] ++ (lib.optionals swingSupport (with xorg; [
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index edec2724d84d..03299d775f4f 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -350,7 +350,7 @@ self: super: builtins.intersectAttrs super {
-   # https://github.com/deech/fltkhs/issues/16
-   fltkhs = overrideCabal super.fltkhs (drv: {
-     libraryToolDepends = (drv.libraryToolDepends or []) ++ [pkgs.autoconf];
--    librarySystemDepends = (drv.librarySystemDepends or []) ++ [pkgs.fltk13 pkgs.mesa_noglu pkgs.libjpeg];
-+    librarySystemDepends = (drv.librarySystemDepends or []) ++ [pkgs.fltk13 pkgs.libGL pkgs.libjpeg];
-   });
+ let
+@@ -53,14 +53,14 @@ in stdenv.mkDerivation rec {
  
-   # https://github.com/skogsbaer/hscurses/pull/26
+   makeFlags = [ "prefix=$(out)" ];
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg freeglut mesa_glu ]
++  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg freeglut libGLU ]
+                 ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
+                 ++ lib.optionals enableCurl [ curl openssl ]
+                 ++ lib.optionals enableGL (
+                   if stdenv.isDarwin then
+                     with darwin.apple_sdk.frameworks; [ GLUT OpenGL ]
+                   else
+-                    [ freeglut mesa_glu ])
++                    [ freeglut libGLU ])
+                 ;
+   outputs = [ "bin" "dev" "out" "man" "doc" ];
+ 
+diff --git a/pkgs/applications/misc/slic3r-prusa3d/default.nix b/pkgs/applications/misc/slic3r-prusa3d/default.nix
+index a4ac924cfae0..88cb42e3f5c8 100644
+--- a/pkgs/applications/misc/slic3r-prusa3d/default.nix
++++ b/pkgs/applications/misc/slic3r-prusa3d/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, makeWrapper, which, cmake, perl, perlPackages,
+-  boost, tbb, wxGTK30, pkgconfig, gtk3, fetchurl, gtk2, bash, mesa_glu,
++  boost, tbb, wxGTK30, pkgconfig, gtk3, fetchurl, gtk2, bash, libGLU,
+   glew, eigen }:
+ let
+   AlienWxWidgets = perlPackages.buildPerlPackage rec {
+@@ -27,7 +27,7 @@ let
+       url = "mirror://cpan/authors/id/M/MB/MBARBON/${name}.tar.gz";
+       sha256 = "1q4gvj4gdx4l8k4mkgiix24p9mdfy1miv7abidf0my3gy2gw5lka";
+     };
+-    propagatedBuildInputs = [ Wx perlPackages.OpenGL mesa_glu ];
++    propagatedBuildInputs = [ Wx perlPackages.OpenGL libGLU ];
+     doCheck = false;
+   };
+ in
+diff --git a/pkgs/applications/science/chemistry/molden/default.nix b/pkgs/applications/science/chemistry/molden/default.nix
+index 98499ca009af..1472b4b2af9e 100644
+--- a/pkgs/applications/science/chemistry/molden/default.nix
++++ b/pkgs/applications/science/chemistry/molden/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, which, gfortran, mesa_glu, xorg } :
++{ stdenv, fetchurl, which, gfortran, libGLU, xorg } :
+ 
+ stdenv.mkDerivation rec {
+   version = "5.7";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ which ];
+-  buildInputs = [ gfortran mesa_glu xorg.libX11 xorg.libXmu ];
++  buildInputs = [ gfortran libGLU xorg.libX11 xorg.libXmu ];
+ 
+   postPatch = ''
+      substituteInPlace ./makefile --replace '-L/usr/X11R6/lib'  "" \
+diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
+index bb24ac9bd499..31c4fe984770 100644
+--- a/pkgs/applications/science/math/gmsh/default.nix
++++ b/pkgs/applications/science/math/gmsh/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, cmake, blas, liblapack, gfortran, gmm, fltk, libjpeg
+-, zlib, mesa, mesa_glu, xorg }:
++, zlib, mesa, libGLU, xorg }:
+ 
+ let version = "3.0.5"; in
+ 
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+   patches = [ ./CMakeLists.txt.patch ];
+ 
+   buildInputs = [ cmake blas liblapack gfortran gmm fltk libjpeg zlib mesa
+-    mesa_glu xorg.libXrender xorg.libXcursor xorg.libXfixes xorg.libXext
++    libGLU xorg.libXrender xorg.libXcursor xorg.libXfixes xorg.libXext
+     xorg.libXft xorg.libXinerama xorg.libX11 xorg.libSM xorg.libICE
+   ];
+ 
+diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
+index 9c6a49c55136..d0376ca7e3de 100644
+--- a/pkgs/applications/video/lightworks/default.nix
++++ b/pkgs/applications/video/lightworks/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, dpkg, makeWrapper, patchelf, buildFHSUserEnv
+-, gtk3, gnome3, gdk_pixbuf, cairo, libjpeg_original, glib, gnome2, mesa_glu
++, gtk3, gnome3, gdk_pixbuf, cairo, libjpeg_original, glib, gnome2, libGLU
+ , nvidia_cg_toolkit, zlib, openssl, portaudio
+ }:
+ let
+@@ -11,7 +11,7 @@ let
+     libjpeg_original
+     glib
+     gnome2.pango
+-    mesa_glu
++    libGLU
+     nvidia_cg_toolkit
+     zlib
+     openssl
+diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
+index cb479f062d62..58fff802080f 100644
+--- a/pkgs/desktops/enlightenment/enlightenment.nix
++++ b/pkgs/desktops/enlightenment/enlightenment.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, meson, ninja, pkgconfig, gettext, efl,
+   xcbutilkeysyms, libXrandr, libXdmcp, libxcb, libffi, pam, alsaLib,
+-  luajit, bzip2, libpthreadstubs, gdbm, libcap, mesa_glu,
++  luajit, bzip2, libpthreadstubs, gdbm, libcap, libGLU,
+   xkeyboard_config, pcre
+ }:
+ 
+diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
+index d366aa4b36e4..b35493929ff3 100644
+--- a/pkgs/desktops/plasma-5/kinfocenter.nix
++++ b/pkgs/desktops/plasma-5/kinfocenter.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules, kdoctools,
+   kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
+   kdeclarative, kdelibs4support, ki18n, kiconthemes, kio, kpackage, kservice,
+-  kwayland, kwidgetsaddons, kxmlgui, libraw1394, mesa_glu, pciutils, solid
++  kwayland, kwidgetsaddons, kxmlgui, libraw1394, libGLU, pciutils, solid
+ }:
+ 
+ mkDerivation {
+@@ -12,6 +12,6 @@ mkDerivation {
+   buildInputs = [
+     kcmutils kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
+     kdeclarative kdelibs4support ki18n kiconthemes kio kpackage kservice
+-    kwayland kwidgetsaddons kxmlgui libraw1394 mesa_glu pciutils solid
++    kwayland kwidgetsaddons kxmlgui libraw1394 libGLU pciutils solid
+   ];
+ }
+diff --git a/pkgs/development/compilers/factor-lang/default.nix b/pkgs/development/compilers/factor-lang/default.nix
+index ae2d39d604a6..ce1987866007 100644
+--- a/pkgs/development/compilers/factor-lang/default.nix
++++ b/pkgs/development/compilers/factor-lang/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, fetchFromGitHub, glib, glibc, git,
+   rlwrap, curl, pkgconfig, perl, makeWrapper, tzdata, ncurses,
+   libX11, pango, cairo, gtk2, gdk_pixbuf, gtkglext,
+-  mesa_glu, libXmu, libXt, libICE, libSM }:
++  libGLU, libXmu, libXt, libICE, libSM }:
+ 
+ stdenv.mkDerivation rec {
+   name = "factor-lang-${version}";
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ git rlwrap curl perl makeWrapper
+     libX11 pango cairo gtk2 gdk_pixbuf gtkglext
+-    mesa_glu libXmu libXt libICE libSM ];
++    libGLU libXmu libXt libICE libSM ];
+ 
+   buildPhase = ''
+     make $(bash ./build-support/factor.sh make-target) GIT_LABEL=heads/master-${rev}
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+     # to be a generic solution here.
+     find $(echo ${stdenv.lib.makeLibraryPath [
+         glib libX11 pango cairo gtk2 gdk_pixbuf gtkglext
+-        mesa_glu libXmu libXt libICE libSM ]} | sed -e 's#:# #g') -name \*.so.\* > $TMPDIR/so.lst
++        libGLU libXmu libXt libICE libSM ]} | sed -e 's#:# #g') -name \*.so.\* > $TMPDIR/so.lst
+ 
+     (echo $(cat $TMPDIR/so.lst | wc -l) "libs found in cache \`/etc/ld.so.cache'";
+     for l in $(<$TMPDIR/so.lst);
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+     wrapProgram $out/bin/factor --prefix LD_LIBRARY_PATH : \
+       "${stdenv.lib.makeLibraryPath [ glib
+         libX11 pango cairo gtk2 gdk_pixbuf gtkglext
+-        mesa_glu libXmu libXt libICE libSM ]}"
++        libGLU libXmu libXt libICE libSM ]}"
+ 
+     sed -ie 's#/bin/.factor-wrapped#/lib/factor/factor#g' $out/bin/factor
+     mv $out/bin/.factor-wrapped $out/lib/factor/factor
 diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index 82051854799c..c1b1f244941a 100644
+index c1b1f244941a..a752fbcbcdd5 100644
 --- a/pkgs/development/libraries/SDL/default.nix
 +++ b/pkgs/development/libraries/SDL/default.nix
 @@ -1,5 +1,5 @@
  { stdenv, fetchurl, fetchpatch, pkgconfig, audiofile, libcap, libiconv
--, openglSupport ? false, mesa_noglu, mesa_glu
-+, openglSupport ? false, libGL, mesa_glu
+-, openglSupport ? false, libGL, mesa_glu
++, openglSupport ? false, libGL, libGLU
  , alsaSupport ? true, alsaLib
  , x11Support ? hostPlatform == buildPlatform, libXext, libICE, libXrandr
  , pulseaudioSupport ? true, libpulseaudio
@@ -311,160 +362,81 @@ index 82051854799c..c1b1f244941a 100644
      optionals x11Support [ libXext libICE libXrandr ] ++
      optional alsaSupport alsaLib ++
      optional stdenv.isLinux libcap ++
--    optionals openglSupport [ mesa_noglu mesa_glu ] ++
-+    optionals openglSupport [ libGL mesa_glu ] ++
+-    optionals openglSupport [ libGL mesa_glu ] ++
++    optionals openglSupport [ libGL libGLU ] ++
      optional pulseaudioSupport libpulseaudio ++
      optional stdenv.isDarwin Cocoa;
  
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 6b6c9599c282..f87e1d5067da 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, pkgconfig, audiofile
--, openglSupport ? false, mesa_noglu
-+, openglSupport ? false, libGL
- , alsaSupport ? true, alsaLib
- , x11Support ? true, libICE, libXi, libXScrnSaver, libXcursor, libXinerama, libXext, libXxf86vm, libXrandr
- , waylandSupport ? true, wayland, wayland-protocols, libxkbcommon
-@@ -15,7 +15,7 @@
- # PulseAudio.
- assert !stdenv.isDarwin -> alsaSupport || pulseaudioSupport;
- 
--assert openglSupport -> (stdenv.isDarwin || mesa_noglu != null && x11Support);
-+assert openglSupport -> (stdenv.isDarwin || libGL != null && x11Support);
- 
- let
-   configureFlagsFun = attrs: [
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     ++ [ libiconv ];
- 
-   buildInputs = [ audiofile ] ++
--    lib.optional openglSupport mesa_noglu ++
-+    lib.optional openglSupport libGL ++
-     lib.optional alsaSupport alsaLib ++
-     lib.optional dbusSupport dbus ++
-     lib.optional udevSupport udev ++
-diff --git a/pkgs/development/libraries/SDL2_ttf/default.nix b/pkgs/development/libraries/SDL2_ttf/default.nix
-index 87436119ef47..4558317ce3e3 100644
---- a/pkgs/development/libraries/SDL2_ttf/default.nix
-+++ b/pkgs/development/libraries/SDL2_ttf/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, darwin, fetchurl, SDL2, freetype, mesa_noglu }:
-+{ stdenv, darwin, fetchurl, SDL2, freetype, libGL }:
- 
- stdenv.mkDerivation rec {
-   name = "SDL2_ttf-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0xljwcpvd2knrjdfag5b257xqayplz55mqlszrqp0kpnphh5xnrl";
-   };
- 
--  buildInputs = [ SDL2 freetype mesa_noglu ]
-+  buildInputs = [ SDL2 freetype libGL ]
-     ++ stdenv.lib.optional stdenv.isDarwin darwin.libobjc;
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/libraries/beignet/default.nix b/pkgs/development/libraries/beignet/default.nix
-index 2484e287016b..02c67d7dbf8b 100644
---- a/pkgs/development/libraries/beignet/default.nix
-+++ b/pkgs/development/libraries/beignet/default.nix
-@@ -12,7 +12,7 @@
- , libXext
- , python3
- , ocl-icd
--, mesa_noglu
-+, libGL
- , makeWrapper
- , beignet
- }:
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     libXdmcp
-     libXdamage
-     ocl-icd
--    mesa_noglu
-+    libGL
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 7c0e36d40689..64b86d66913c 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -2,12 +2,12 @@
- , libintlOrEmpty, expat, zlib, libpng, pixman, fontconfig, freetype, xorg
- , gobjectSupport ? true, glib
- , xcbSupport ? true # no longer experimental since 1.12
--, glSupport ? true, mesa_noglu ? null # mesa is no longer a big dependency
-+, glSupport ? true, libGL ? null # mesa is no longer a big dependency
- , pdfSupport ? true
- , darwin
- }:
- 
--assert glSupport -> mesa_noglu != null;
-+assert glSupport -> libGL != null;
- 
- let inherit (stdenv.lib) optional optionals; in
- 
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     with xorg; [ libXext fontconfig expat freetype pixman zlib libpng libXrender ]
-     ++ optionals xcbSupport [ libxcb xcbutil ]
-     ++ optional gobjectSupport glib
--    ++ optional glSupport mesa_noglu
-+    ++ optional glSupport libGL
-     ; # TODO: maybe liblzo but what would it be for here?
- 
-   configureFlags = if stdenv.isDarwin then [
-diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
-index 1ac34f7608bc..08d208fa1fe3 100644
---- a/pkgs/development/libraries/cogl/default.nix
-+++ b/pkgs/development/libraries/cogl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, mesa_noglu, glib, gdk_pixbuf, xorg, libintlOrEmpty
-+{ stdenv, fetchurl, pkgconfig, libGL, glib, gdk_pixbuf, xorg, libintlOrEmpty
- , pangoSupport ? true, pango, cairo, gobjectIntrospection, wayland
- , gstreamerSupport ? true, gst_all_1 }:
- 
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = with xorg; [
-       glib gdk_pixbuf gobjectIntrospection wayland
--      mesa_noglu libXrandr libXfixes libXcomposite libXdamage
-+      libGL libXrandr libXfixes libXcomposite libXdamage
-     ]
-     ++ libintlOrEmpty
-     ++ stdenv.lib.optionals gstreamerSupport [ gst_all_1.gstreamer
 diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
-index 6737e059b212..954af72f9c15 100644
+index 954af72f9c15..c34d9591d386 100644
 --- a/pkgs/development/libraries/freeglut/default.nix
 +++ b/pkgs/development/libraries/freeglut/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libXi, libXrandr, libXxf86vm, mesa_noglu, mesa_glu, xlibsWrapper, cmake }:
-+{ stdenv, fetchurl, libXi, libXrandr, libXxf86vm, libGL, mesa_glu, xlibsWrapper, cmake }:
+-{ stdenv, fetchurl, libXi, libXrandr, libXxf86vm, libGL, mesa_glu, xlibsWrapper, cmake }:
++{ stdenv, fetchurl, libXi, libXrandr, libXxf86vm, libGL, libGLU, xlibsWrapper, cmake }:
  
  let version = "3.0.0";
  in stdenv.mkDerivation {
-@@ -11,11 +11,11 @@ in stdenv.mkDerivation {
+@@ -11,12 +11,12 @@ in stdenv.mkDerivation {
  
    outputs = [ "out" "dev" ];
  
--  buildInputs = [ libXi libXrandr libXxf86vm mesa_noglu mesa_glu xlibsWrapper cmake ];
-+  buildInputs = [ libXi libXrandr libXxf86vm libGL mesa_glu xlibsWrapper cmake ];
+-  buildInputs = [ libXi libXrandr libXxf86vm libGL mesa_glu xlibsWrapper cmake ];
++  buildInputs = [ libXi libXrandr libXxf86vm libGL libGLU xlibsWrapper cmake ];
  
    cmakeFlags = stdenv.lib.optionals stdenv.isDarwin [
--                 "-DOPENGL_INCLUDE_DIR=${mesa_noglu}/include"
--                 "-DOPENGL_gl_LIBRARY:FILEPATH=${mesa_noglu}/lib/libGL.dylib"
-+                 "-DOPENGL_INCLUDE_DIR=${libGL}/include"
-+                 "-DOPENGL_gl_LIBRARY:FILEPATH=${libGL}/lib/libGL.dylib"
-                  "-DOPENGL_glu_LIBRARY:FILEPATH=${mesa_glu}/lib/libGLU.dylib"
+                  "-DOPENGL_INCLUDE_DIR=${libGL}/include"
+                  "-DOPENGL_gl_LIBRARY:FILEPATH=${libGL}/lib/libGL.dylib"
+-                 "-DOPENGL_glu_LIBRARY:FILEPATH=${mesa_glu}/lib/libGLU.dylib"
++                 "-DOPENGL_glu_LIBRARY:FILEPATH=${libGLU}/lib/libGLU.dylib"
                   "-DFREEGLUT_BUILD_DEMOS:BOOL=OFF"
                   "-DFREEGLUT_BUILD_STATIC:BOOL=OFF"
+                ];
+diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
+index 3f8119d36d65..fafcf82258ab 100644
+--- a/pkgs/development/libraries/glew/1.10.nix
++++ b/pkgs/development/libraries/glew/1.10.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, mesa_glu, x11, libXmu, libXi
++{ stdenv, fetchurl, libGLU, x11, libXmu, libXi
+ , buildPlatform, hostPlatform
+ , AGL ? null
+ }:
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ x11 libXmu libXi ] ++ optionals stdenv.isDarwin [ AGL ];
+-  propagatedBuildInputs = [ mesa_glu ]; # GL/glew.h includes GL/glu.h
++  propagatedBuildInputs = [ libGLU ]; # GL/glew.h includes GL/glu.h
+ 
+   patchPhase = ''
+     sed -i 's|lib64|lib|' config/Makefile.linux
+diff --git a/pkgs/development/libraries/glew/default.nix b/pkgs/development/libraries/glew/default.nix
+index 38b303bde856..eebf4dded4ad 100644
+--- a/pkgs/development/libraries/glew/default.nix
++++ b/pkgs/development/libraries/glew/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, mesa_glu, xlibsWrapper, libXmu, libXi
++{ stdenv, fetchurl, libGLU, xlibsWrapper, libXmu, libXi
+ , buildPlatform, hostPlatform
+ }:
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "bin" "out" "dev" "doc" ];
+ 
+   buildInputs = [ xlibsWrapper libXmu libXi ];
+-  propagatedBuildInputs = [ mesa_glu ]; # GL/glew.h includes GL/glu.h
++  propagatedBuildInputs = [ libGLU ]; # GL/glew.h includes GL/glu.h
+ 
+   patchPhase = ''
+     sed -i 's|lib64|lib|' config/Makefile.linux
 diff --git a/pkgs/development/libraries/glfw/2.x.nix b/pkgs/development/libraries/glfw/2.x.nix
-index a017ff3d988c..a4f14c9a0147 100644
+index a4f14c9a0147..b1118b473b6f 100644
 --- a/pkgs/development/libraries/glfw/2.x.nix
 +++ b/pkgs/development/libraries/glfw/2.x.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, mesa_glu, mesa_noglu, libX11, libXext }:
-+{ stdenv, fetchurl, mesa_glu, libGL, libX11, libXext }:
+-{ stdenv, fetchurl, mesa_glu, libGL, libX11, libXext }:
++{ stdenv, fetchurl, libGLU, libGL, libX11, libXext }:
  
  stdenv.mkDerivation rec {
    name = "glfw-2.7.9";
@@ -472,298 +444,131 @@ index a017ff3d988c..a4f14c9a0147 100644
      sha256 = "17c2msdcb7pn3p8f83805h1c216bmdqnbn9hgzr1j8wnwjcpxx6i";
    };
  
--  buildInputs = [ mesa_glu mesa_noglu libX11 libXext ];
-+  buildInputs = [ mesa_glu libGL libX11 libXext ];
+-  buildInputs = [ mesa_glu libGL libX11 libXext ];
++  buildInputs = [ libGLU libGL libX11 libXext ];
  
    buildPhase = ''
      make x11
-diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-index c10b3c05986a..8d4d4d10038a 100644
---- a/pkgs/development/libraries/glfw/3.x.nix
-+++ b/pkgs/development/libraries/glfw/3.x.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, cmake, mesa_noglu, libXrandr, libXinerama, libXcursor, libX11
-+{ stdenv, lib, fetchFromGitHub, cmake, libGL, libXrandr, libXinerama, libXcursor, libX11
- , darwin, fixDarwinDylibNames
- }:
- 
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  propagatedBuildInputs = [ mesa_noglu ];
-+  propagatedBuildInputs = [ libGL ];
- 
-   nativeBuildInputs = [ cmake ];
- 
-diff --git a/pkgs/development/libraries/libdevil/default.nix b/pkgs/development/libraries/libdevil/default.nix
-index 20e74cdc1517..f88d20bee703 100644
---- a/pkgs/development/libraries/libdevil/default.nix
-+++ b/pkgs/development/libraries/libdevil/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libjpeg, libpng, libmng, lcms1, libtiff, openexr, mesa_noglu
-+{ stdenv, fetchurl, libjpeg, libpng, libmng, lcms1, libtiff, openexr, libGL
- , libX11, pkgconfig, OpenGL
- }:
- 
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
--  buildInputs = [ libjpeg libpng libmng lcms1 libtiff openexr mesa_noglu libX11 ]
-+  buildInputs = [ libjpeg libpng libmng lcms1 libtiff openexr libGL libX11 ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ OpenGL ];
-   nativeBuildInputs = [ pkgconfig ];
- 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index dca548a6f9d0..7979eaec7742 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig
- , libXext, libdrm, libXfixes, wayland, libffi, libX11
--, mesa_noglu
-+, libGL
- , minimal ? true, libva
- }:
- 
-@@ -20,13 +20,13 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
- 
-   buildInputs = [ libdrm ]
--    ++ lib.optionals (!minimal) [ libva libX11 libXext libXfixes wayland libffi mesa_noglu ];
-+    ++ lib.optionals (!minimal) [ libva libX11 libXext libXfixes wayland libffi libGL ];
-   # TODO: share libs between minimal and !minimal - perhaps just symlink them
- 
-   enableParallelBuilding = true;
- 
-   configureFlags = [
--    "--with-drivers-path=${mesa_noglu.driverLink}/lib/dri"
-+    "--with-drivers-path=${libGL.driverLink}/lib/dri"
-   ] ++ lib.optionals (!minimal) [ "--enable-glx" ];
- 
-   installFlags = [
-diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
-index eccee83fa85e..eebdc2941974 100644
---- a/pkgs/development/libraries/libvdpau/default.nix
-+++ b/pkgs/development/libraries/libvdpau/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, xorg, mesa_noglu }:
-+{ stdenv, fetchurl, pkgconfig, xorg, libGL }:
+diff --git a/pkgs/development/libraries/libvdpau-va-gl/default.nix b/pkgs/development/libraries/libvdpau-va-gl/default.nix
+index 4285b05a6250..3ea0155b4f42 100644
+--- a/pkgs/development/libraries/libvdpau-va-gl/default.nix
++++ b/pkgs/development/libraries/libvdpau-va-gl/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, libX11, libpthreadstubs, libXau, libXdmcp
+-, libXext, libvdpau, glib, libva, ffmpeg, mesa_glu }:
++, libXext, libvdpau, glib, libva, ffmpeg, libGLU }:
  
  stdenv.mkDerivation rec {
-   name = "libvdpau-1.1.1";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ xorg.libX11 ];
+   name = "libvdpau-va-gl-${version}";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   };
  
-   configureFlags = stdenv.lib.optional stdenv.isLinux
--    "--with-module-dir=${mesa_noglu.driverLink}/lib/vdpau";
-+    "--with-module-dir=${libGL.driverLink}/lib/vdpau";
- 
-   installFlags = [ "moduledir=$(out)/lib/vdpau" ];
- 
-diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
-index 75dda07494d9..afd2a7b12dfa 100644
---- a/pkgs/development/libraries/ocl-icd/default.nix
-+++ b/pkgs/development/libraries/ocl-icd/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, ruby, opencl-headers, mesa_noglu }:
-+{stdenv, fetchurl, ruby, opencl-headers, libGL }:
- 
- stdenv.mkDerivation rec {
-   name = "ocl-icd-${version}";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ opencl-headers ];
- 
-   postPatch = ''
--    sed -i 's,"/etc/OpenCL/vendors","${mesa_noglu.driverLink}/etc/OpenCL/vendors",g' ocl_icd_loader.c
-+    sed -i 's,"/etc/OpenCL/vendors","${libGL.driverLink}/etc/OpenCL/vendors",g' ocl_icd_loader.c
-   '';
+   nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ libX11 libpthreadstubs libXau libXdmcp libXext libvdpau glib libva ffmpeg mesa_glu ];
++  buildInputs = [ libX11 libpthreadstubs libXau libXdmcp libXext libvdpau glib libva ffmpeg libGLU ];
  
    meta = with stdenv.lib; {
+     homepage = https://github.com/i-rinat/libvdpau-va-gl;
 diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
-index 91899ad8da43..e79c0e4e436d 100644
+index e79c0e4e436d..2e63d0a8e883 100644
 --- a/pkgs/development/libraries/opensubdiv/default.nix
 +++ b/pkgs/development/libraries/opensubdiv/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, xorg, mesa_glu
--, mesa_noglu, glew, ocl-icd, python3
-+, libGL, glew, ocl-icd, python3
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, xorg, mesa_glu
++{ lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, xorg, libGLU
+ , libGL, glew, ocl-icd, python3
  , cudaSupport ? false, cudatoolkit
  }:
- 
 @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
    outputs = [ "out" "dev" ];
  
    buildInputs =
--    [ cmake pkgconfig mesa_glu mesa_noglu ocl-icd python3
-+    [ cmake pkgconfig mesa_glu libGL ocl-icd python3
+-    [ cmake pkgconfig mesa_glu libGL ocl-icd python3
++    [ cmake pkgconfig libGLU libGL ocl-icd python3
        # FIXME: these are not actually needed, but the configure script wants them.
        glew xorg.libX11 xorg.libXrandr xorg.libXxf86vm xorg.libXcursor
        xorg.libXinerama xorg.libXi
-diff --git a/pkgs/development/libraries/pangolin/default.nix b/pkgs/development/libraries/pangolin/default.nix
-index 09cbd86eb92b..6fb123f50949 100644
---- a/pkgs/development/libraries/pangolin/default.nix
-+++ b/pkgs/development/libraries/pangolin/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig, doxygen, mesa_noglu, glew
-+{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig, doxygen, libGL, glew
- , xorg , ffmpeg, python3 , libjpeg, libpng, libtiff, eigen
- , Carbon ? null, Cocoa ? null
- }:
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig doxygen ]; 
- 
-   buildInputs = [ 
--    mesa_noglu 
-+    libGL 
-     glew 
-     xorg.libX11 
-     ffmpeg 
-diff --git a/pkgs/development/libraries/vaapi-intel/default.nix b/pkgs/development/libraries/vaapi-intel/default.nix
-index 7bd036cf2e5a..a784461c96bc 100644
---- a/pkgs/development/libraries/vaapi-intel/default.nix
-+++ b/pkgs/development/libraries/vaapi-intel/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, autoreconfHook, gnum4, pkgconfig, python2
--, intel-gpu-tools, libdrm, libva, libX11, mesa_noglu, wayland, libXext
-+, intel-gpu-tools, libdrm, libva, libX11, libGL, wayland, libXext
- }:
- 
- stdenv.mkDerivation rec {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook gnum4 pkgconfig python2 ];
- 
--  buildInputs = [ intel-gpu-tools libdrm libva libX11 libXext mesa_noglu wayland ];
-+  buildInputs = [ intel-gpu-tools libdrm libva libX11 libXext libGL wayland ];
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index 5110dd1db647..4bc642030517 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchgit, fetchFromGitHub, cmake, pkgconfig, git, python3,
-   python3Packages, glslang, spirv-tools, x11, libxcb, libXrandr,
--  libXext, wayland, mesa_noglu, makeWrapper }:
-+  libXext, wayland, libGL, makeWrapper }:
- 
- let
-   version = "1.0.61.1";
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DBUILD_WSI_MIR_SUPPORT=OFF"
--    "-DFALLBACK_DATA_DIRS=${mesa_noglu.driverLink}/share:/usr/local/share:/usr/share"
-+    "-DFALLBACK_DATA_DIRS=${libGL.driverLink}/share:/usr/local/share:/usr/share"
-   ];
- 
-   outputs = [ "out" "dev" "demos" ];
-diff --git a/pkgs/development/libraries/wlc/default.nix b/pkgs/development/libraries/wlc/default.nix
-index 02066253d0f9..846e710b0a48 100644
---- a/pkgs/development/libraries/wlc/default.nix
-+++ b/pkgs/development/libraries/wlc/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, fetchpatch, cmake, pkgconfig
--, wayland, pixman, libxkbcommon, libinput, xcbutilwm, xcbutilimage, mesa_noglu
-+, wayland, pixman, libxkbcommon, libinput, xcbutilwm, xcbutilimage, libGL
- , libX11, dbus_libs, wayland-protocols
- , libpthreadstubs, libXdmcp, libXext
- , withOptionalPackages ? true, zlib, valgrind, doxygen
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-   buildInputs = [
--    wayland pixman libxkbcommon libinput xcbutilwm xcbutilimage mesa_noglu
-+    wayland pixman libxkbcommon libinput xcbutilwm xcbutilimage libGL
-     libX11 dbus_libs wayland-protocols
-     libpthreadstubs libXdmcp libXext ]
-     ++ stdenv.lib.optionals withOptionalPackages [ zlib valgrind doxygen ];
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index c32f0a3b9384..a5ec872c3602 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, meson, ninja, pkgconfig
--, wayland, mesa_noglu, wayland-protocols, libinput, libxkbcommon, pixman
-+, wayland, libGL, wayland-protocols, libinput, libxkbcommon, pixman
- , xcbutilwm, libX11, libcap, xcbutilimage
- }:
- 
-@@ -24,7 +24,7 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [ meson ninja pkgconfig ];
- 
-   buildInputs = [
--    wayland mesa_noglu wayland-protocols libinput libxkbcommon pixman
-+    wayland libGL wayland-protocols libinput libxkbcommon pixman
-     xcbutilwm libX11 libcap xcbutilimage
-   ];
- 
 diff --git a/pkgs/development/libraries/wxwidgets/2.8/default.nix b/pkgs/development/libraries/wxwidgets/2.8/default.nix
-index 9ce8e95d9e94..35fc07b249b6 100644
+index 35fc07b249b6..bbb3b0faf347 100644
 --- a/pkgs/development/libraries/wxwidgets/2.8/default.nix
 +++ b/pkgs/development/libraries/wxwidgets/2.8/default.nix
 @@ -1,10 +1,10 @@
  { stdenv, fetchurl, pkgconfig, gtk2, libXinerama, libSM, libXxf86vm, xf86vidmodeproto
  , gstreamer, gst-plugins-base, GConf, libX11, cairo
--, withMesa ? true, mesa_glu ? null, mesa_noglu ? null
-+, withMesa ? true, mesa_glu ? null, libGL ? null
+-, withMesa ? true, mesa_glu ? null, libGL ? null
++, withMesa ? true, libGLU ? null, libGL ? null
  , compat24 ? false, compat26 ? true, unicode ? true,
  }:
  
--assert withMesa -> mesa_glu != null && mesa_noglu != null;
-+assert withMesa -> mesa_glu != null && libGL != null;
+-assert withMesa -> mesa_glu != null && libGL != null;
++assert withMesa -> libGLU != null && libGL != null;
  
  with stdenv.lib;
+ 
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ gtk2 libXinerama libSM libXxf86vm xf86vidmodeproto gstreamer gst-plugins-base GConf libX11 cairo ]
+-    ++ optional withMesa mesa_glu;
++    ++ optional withMesa libGLU;
+ 
+   nativeBuildInputs = [ pkgconfig ];
  
 @@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
      "${libXinerama.dev}/include ${libSM.dev}/include ${libXxf86vm.dev}/include";
    SEARCH_LIB =
      "${libXinerama.out}/lib ${libSM.out}/lib ${libXxf86vm.out}/lib "
--    + optionalString withMesa "${mesa_glu.out}/lib ${mesa_noglu.out}/lib ";
-+    + optionalString withMesa "${mesa_glu.out}/lib ${libGL.out}/lib ";
+-    + optionalString withMesa "${mesa_glu.out}/lib ${libGL.out}/lib ";
++    + optionalString withMesa "${libGLU.out}/lib ${libGL.out}/lib ";
  
    # Work around a bug in configure.
    NIX_CFLAGS_COMPILE = [ "-DHAVE_X11_XLIB_H=1" "-lX11" "-lcairo" "-Wno-narrowing" ];
 diff --git a/pkgs/development/libraries/wxwidgets/2.9/default.nix b/pkgs/development/libraries/wxwidgets/2.9/default.nix
-index 6230536b33ab..64c486819cc9 100644
+index 64c486819cc9..19c3ca307c5e 100644
 --- a/pkgs/development/libraries/wxwidgets/2.9/default.nix
 +++ b/pkgs/development/libraries/wxwidgets/2.9/default.nix
 @@ -1,11 +1,11 @@
  { stdenv, fetchurl, pkgconfig, gtk2, libXinerama, libSM, libXxf86vm, xf86vidmodeproto
  , gstreamer, gst-plugins-base, GConf, setfile
--, withMesa ? true, mesa_glu ? null, mesa_noglu ? null
-+, withMesa ? true, mesa_glu ? null, libGL ? null
+-, withMesa ? true, mesa_glu ? null, libGL ? null
++, withMesa ? true, libGLU ? null, libGL ? null
  , compat24 ? false, compat26 ? true, unicode ? true
  , Carbon ? null, Cocoa ? null, Kernel ? null, QuickTime ? null, AGL ? null
  }:
  
--assert withMesa -> mesa_glu != null && mesa_noglu != null;
-+assert withMesa -> mesa_glu != null && libGL != null;
+-assert withMesa -> mesa_glu != null && libGL != null;
++assert withMesa -> libGLU != null && libGL != null;
  
  with stdenv.lib;
  
+@@ -31,7 +31,7 @@ stdenv.mkDerivation {
+   buildInputs =
+     [ gtk2 libXinerama libSM libXxf86vm xf86vidmodeproto gstreamer
+       gst-plugins-base GConf ]
+-    ++ optional withMesa mesa_glu
++    ++ optional withMesa libGLU
+     ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QuickTime ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
 @@ -48,7 +48,7 @@ stdenv.mkDerivation {
        # allow building on 64-bit
        [ "--with-cocoa" "--enable-universal-binaries" "--with-macosx-version-min=10.7" ];
  
--  SEARCH_LIB = "${mesa_glu.out}/lib ${mesa_noglu.out}/lib ";
-+  SEARCH_LIB = "${mesa_glu.out}/lib ${libGL.out}/lib ";
+-  SEARCH_LIB = "${mesa_glu.out}/lib ${libGL.out}/lib ";
++  SEARCH_LIB = "${libGLU.out}/lib ${libGL.out}/lib ";
  
    preConfigure = "
      substituteInPlace configure --replace 'SEARCH_INCLUDE=' 'DUMMY_SEARCH_INCLUDE='
 diff --git a/pkgs/development/libraries/wxwidgets/3.0/default.nix b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-index 951f27f7d547..c96d2eb8661a 100644
+index c96d2eb8661a..98621bb781e8 100644
 --- a/pkgs/development/libraries/wxwidgets/3.0/default.nix
 +++ b/pkgs/development/libraries/wxwidgets/3.0/default.nix
 @@ -1,7 +1,7 @@
  { stdenv, fetchFromGitHub, fetchurl, fetchpatch, pkgconfig
  , gtk2, gtk3, libXinerama, libSM, libXxf86vm
  , xf86vidmodeproto , gstreamer, gst-plugins-base, GConf, setfile
--, withMesa ? true, mesa_glu ? null, mesa_noglu ? null
-+, withMesa ? true, mesa_glu ? null, libGL ? null
+-, withMesa ? true, mesa_glu ? null, libGL ? null
++, withMesa ? true, libGLU ? null, libGL ? null
  , compat24 ? false, compat26 ? true, unicode ? true
  , withGtk2 ? true
  , withWebKit ? false, webkitgtk24x-gtk2 ? null, webkitgtk218x ? null
@@ -771,313 +576,390 @@ index 951f27f7d547..c96d2eb8661a 100644
  }:
  
  
--assert withMesa -> mesa_glu != null && mesa_noglu != null;
-+assert withMesa -> mesa_glu != null && libGL != null;
+-assert withMesa -> mesa_glu != null && libGL != null;
++assert withMesa -> libGLU != null && libGL != null;
  assert withWebKit -> (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk218x) != null;
  
  with stdenv.lib;
+@@ -30,7 +30,7 @@ stdenv.mkDerivation {
+   buildInputs =
+     [ (if withGtk2 then gtk2 else gtk3) libXinerama libSM libXxf86vm xf86vidmodeproto gstreamer
+       gst-plugins-base GConf ]
+-    ++ optional withMesa mesa_glu
++    ++ optional withMesa libGLU
+     ++ optional withWebKit (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk218x)
+     ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QTKit ];
+ 
 @@ -62,7 +62,7 @@ stdenv.mkDerivation {
      ++ optionals withWebKit
        ["--enable-webview" "--enable-webview-webkit"];
  
--  SEARCH_LIB = "${mesa_glu.out}/lib ${mesa_noglu.out}/lib ";
-+  SEARCH_LIB = "${mesa_glu.out}/lib ${libGL.out}/lib ";
+-  SEARCH_LIB = "${mesa_glu.out}/lib ${libGL.out}/lib ";
++  SEARCH_LIB = "${libGLU.out}/lib ${libGL.out}/lib ";
  
    preConfigure = "
      substituteInPlace configure --replace 'SEARCH_INCLUDE=' 'DUMMY_SEARCH_INCLUDE='
-diff --git a/pkgs/development/mobile/genymotion/default.nix b/pkgs/development/mobile/genymotion/default.nix
-index 745111171bb6..db3cb07765b9 100644
---- a/pkgs/development/mobile/genymotion/default.nix
-+++ b/pkgs/development/mobile/genymotion/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, requireFile, makeWrapper, which, zlib, mesa_noglu, glib, xorg, libxkbcommon
-+{ stdenv, requireFile, makeWrapper, which, zlib, libGL, glib, xorg, libxkbcommon
- , xdg_utils
- # For glewinfo
- , libXmu, libXi, libXext }:
-@@ -7,7 +7,7 @@ let
-   packages = [
-     stdenv.cc.cc zlib glib xorg.libX11 libxkbcommon libXmu libXi libXext
-   ];
--  libPath = "${stdenv.lib.makeLibraryPath packages}:${mesa_noglu.driverLink}/lib";
-+  libPath = "${stdenv.lib.makeLibraryPath packages}:${libGL.driverLink}/lib";
- in
- stdenv.mkDerivation rec {
-   name = "genymotion-${version}";
-diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
-index b2a0b2884254..f77dfe8ba945 100644
---- a/pkgs/games/commandergenius/default.nix
-+++ b/pkgs/games/commandergenius/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, SDL2, SDL2_image, pkgconfig
--, libvorbis, mesa_noglu, boost, cmake }:
-+, libvorbis, libGL, boost, cmake }:
- 
- 
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "07vxg8p1dnnkajzs5nifxpwn4mdd1hxsw05jl25gvaimpl9p2qc8";
-   };
- 
--  buildInputs = [ SDL2 SDL2_image mesa_noglu boost libvorbis ];
-+  buildInputs = [ SDL2 SDL2_image libGL boost libvorbis ];
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-diff --git a/pkgs/games/dwarf-fortress/unfuck.nix b/pkgs/games/dwarf-fortress/unfuck.nix
-index 8d7a5a0d1a9d..89e98f4b4518 100644
---- a/pkgs/games/dwarf-fortress/unfuck.nix
-+++ b/pkgs/games/dwarf-fortress/unfuck.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, cmake
--, mesa_noglu, libSM, SDL, SDL_image, SDL_ttf, glew, openalSoft
-+, libGL, libSM, SDL, SDL_image, SDL_ttf, glew, openalSoft
- , ncurses, glib, gtk2, libsndfile, zlib
+diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
+index 86f78891b2fc..7a28f86562f6 100644
+--- a/pkgs/development/tools/glslviewer/default.nix
++++ b/pkgs/development/tools/glslviewer/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, glfw, pkgconfig, libXrandr, libXdamage
+ , libXext, libXrender, libXinerama, libXcursor, libXxf86vm, libXi
+-, libX11, mesa_glu, Cocoa
++, libX11, libGLU, Cocoa
  }:
  
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake ];
+ stdenv.mkDerivation rec {
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig ];
    buildInputs = [
-     libSM SDL SDL_image SDL_ttf glew openalSoft
--    ncurses gtk2 libsndfile zlib mesa_noglu
-+    ncurses gtk2 libsndfile zlib libGL
+-    glfw mesa_glu glfw libXrandr libXdamage
++    glfw libGLU glfw libXrandr libXdamage
+     libXext libXrender libXinerama libXcursor libXxf86vm
+     libXi libX11
+   ] ++ stdenv.lib.optional stdenv.isDarwin Cocoa;
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index 54e0c53d692c..1ea4d160b4cb 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, gcc5, scons, pkgconfig, libX11, libXcursor
+ , libXinerama, libXrandr, libXrender, freetype, openssl, alsaLib
+-, libpulseaudio, mesa_glu, zlib }:
++, libpulseaudio, libGLU, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   name    = "godot-${version}";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+     gcc5 scons libX11 libXcursor libXinerama libXrandr libXrender
+-    freetype openssl alsaLib libpulseaudio mesa_glu zlib
++    freetype openssl alsaLib libpulseaudio libGLU zlib
    ];
+ 
+   patches = [ ./pkg_config_additions.patch ];
+diff --git a/pkgs/development/tools/unity3d/default.nix b/pkgs/development/tools/unity3d/default.nix
+index c7ba985d0f75..e507e3898c38 100644
+--- a/pkgs/development/tools/unity3d/default.nix
++++ b/pkgs/development/tools/unity3d/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, makeWrapper, fakeroot, file, getopt
+-, gtk2, gdk_pixbuf, glib, mesa_glu, postgresql, nss, nspr, udev
++, gtk2, gdk_pixbuf, glib, libGLU, postgresql, nss, nspr, udev
+ , alsaLib, GConf, cups, libcap, fontconfig, freetype, pango
+ , cairo, dbus, expat, zlib, libpng12, nodejs, gnutar, gcc, gcc_32bit
+ , libX11, libXcursor, libXdamage, libXfixes, libXrender, libXi
+@@ -9,7 +9,7 @@
+ 
+ let
+   libPath64 = lib.makeLibraryPath [
+-    gcc.cc gtk2 gdk_pixbuf glib mesa_glu postgresql nss nspr
++    gcc.cc gtk2 gdk_pixbuf glib libGLU postgresql nss nspr
+     alsaLib GConf cups libcap fontconfig freetype pango
+     cairo dbus expat zlib libpng12 udev
+     libX11 libXcursor libXdamage libXfixes libXrender libXi
+diff --git a/pkgs/development/tools/vogl/default.nix b/pkgs/development/tools/vogl/default.nix
+index 9230d99efcc7..e87ba2b52c14 100644
+--- a/pkgs/development/tools/vogl/default.nix
++++ b/pkgs/development/tools/vogl/default.nix
+@@ -3,7 +3,7 @@
+ , qtbase, qtx11extras
+ , libdwarf, libjpeg_turbo, libunwind, lzma, tinyxml, libX11
+ , SDL2, SDL2_gfx, SDL2_image, SDL2_ttf
+-, freeglut, mesa_glu
++, freeglut, libGLU
+ , fetchpatch
+ }:
+ 
+@@ -33,7 +33,7 @@ mkDerivation rec {
+     qtbase qtx11extras
+     libdwarf libjpeg_turbo libunwind lzma tinyxml libX11
+     SDL2 SDL2_gfx SDL2_image SDL2_ttf
+-    freeglut mesa_glu
++    freeglut libGLU
+   ];
+ 
+   dontUseCmakeBuildDir = true;
+diff --git a/pkgs/games/amoeba/default.nix b/pkgs/games/amoeba/default.nix
+index 4e5f85f7d5ae..491b20d99690 100644
+--- a/pkgs/games/amoeba/default.nix
++++ b/pkgs/games/amoeba/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, amoeba-data, alsaLib, expat, freetype, gtk2, libvorbis, mesa_glu, pkgconfig }:
++{ stdenv, fetchurl, amoeba-data, alsaLib, expat, freetype, gtk2, libvorbis, libGLU, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+   name = "amoeba-${version}-${debver}";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ alsaLib expat freetype gtk2 libvorbis mesa_glu ];
++  buildInputs = [ alsaLib expat freetype gtk2 libvorbis libGLU ];
  
    installPhase = ''
-diff --git a/pkgs/games/eternity-engine/default.nix b/pkgs/games/eternity-engine/default.nix
-index 453afe9e985b..911308a078a5 100644
---- a/pkgs/games/eternity-engine/default.nix
-+++ b/pkgs/games/eternity-engine/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, cmake, mesa_noglu, SDL, SDL_mixer, SDL_net, fetchFromGitHub, makeWrapper }:
-+{ stdenv, cmake, libGL, SDL, SDL_mixer, SDL_net, fetchFromGitHub, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "eternity-engine-${version}";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
--  buildInputs = [ mesa_noglu SDL SDL_mixer SDL_net ];
-+  buildInputs = [ libGL SDL SDL_mixer SDL_net ];
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index 6a5cea0634da..b3319bae9733 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, callPackage, fetchurl, makeWrapper
--, alsaLib, libX11, libXcursor, libXinerama, libXrandr, libXi, mesa_noglu
-+, alsaLib, libX11, libXcursor, libXinerama, libXrandr, libXi, libGL
- , factorio-utils
- , releaseType
- , mods ? []
-@@ -140,7 +140,7 @@ let
-         libXinerama
-         libXrandr
-         libXi
--        mesa_noglu
-+        libGL
-       ];
- 
-       installPhase = base.installPhase + ''
-diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
-index 2110dfee11ef..459c75ac290e 100644
---- a/pkgs/games/gzdoom/default.nix
-+++ b/pkgs/games/gzdoom/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, cmake, zdoom, makeWrapper
--, openal, fluidsynth, soundfont-fluid, mesa_noglu, SDL2
-+, openal, fluidsynth, soundfont-fluid, libGL, SDL2
- , bzip2, zlib, libjpeg, libsndfile, mpg123, game-music-emu }:
- 
- stdenv.mkDerivation rec {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
-   buildInputs = [
--    SDL2 mesa_noglu openal fluidsynth bzip2 zlib libjpeg libsndfile mpg123
-+    SDL2 libGL openal fluidsynth bzip2 zlib libjpeg libsndfile mpg123
-     game-music-emu
-   ];
- 
-diff --git a/pkgs/games/neverball/default.nix b/pkgs/games/neverball/default.nix
-index 62d89c7c31e5..50f96a7ee2c8 100644
---- a/pkgs/games/neverball/default.nix
-+++ b/pkgs/games/neverball/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, SDL2, mesa_noglu, libpng, libjpeg, SDL2_ttf, libvorbis, gettext
-+{ stdenv, fetchurl, SDL2, libGL, libpng, libjpeg, SDL2_ttf, libvorbis, gettext
- , physfs }:
- 
- stdenv.mkDerivation rec {
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "184gm36c6p6vaa6gwrfzmfh86klhnb03pl40ahsjsvprlk667zkk";
-   };
- 
--  buildInputs = [ libpng SDL2 mesa_noglu libjpeg SDL2_ttf libvorbis gettext physfs ];
-+  buildInputs = [ libpng SDL2 libGL libjpeg SDL2_ttf libvorbis gettext physfs ];
- 
-   dontPatchElf = true;
- 
-diff --git a/pkgs/games/openjk/default.nix b/pkgs/games/openjk/default.nix
-index c65dad7bd4fa..fd662fe9743e 100644
---- a/pkgs/games/openjk/default.nix
-+++ b/pkgs/games/openjk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, makeDesktopItem, makeWrapper, cmake, libjpeg, zlib, libpng, mesa_noglu, SDL2 }:
-+{ stdenv, fetchFromGitHub, makeDesktopItem, makeWrapper, cmake, libjpeg, zlib, libpng, libGL, SDL2 }:
- 
+     mkdir -p $out/bin $out/share/man/man1/
+diff --git a/pkgs/games/mar1d/default.nix b/pkgs/games/mar1d/default.nix
+index 5494e32b16b6..9e1e512d711e 100644
+--- a/pkgs/games/mar1d/default.nix
++++ b/pkgs/games/mar1d/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , fetchFromGitHub
+ , cmake
+-, mesa_glu
++, libGLU
+ , x11
+ , xorg
+ , xinput_calibrator
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+       doxygen
+       libao
+       libpthreadstubs
+-      mesa_glu
++      libGLU
+       x11
+       xinput_calibrator
+       xorg.libXrandr
+diff --git a/pkgs/games/megaglest/default.nix b/pkgs/games/megaglest/default.nix
+index d43904bca6ca..de67afe45a94 100644
+--- a/pkgs/games/megaglest/default.nix
++++ b/pkgs/games/megaglest/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, cmake, pkgconfig, git, curl, SDL2, xercesc, openal, lua, vlc
+ , libjpeg, wxGTK, cppunit, ftgl, glew, libogg, libvorbis, buildEnv, libpng
+-, fontconfig, freetype, xorg, makeWrapper, bash, which, gnome3, mesa_glu, glib
++, fontconfig, freetype, xorg, makeWrapper, bash, which, gnome3, libGLU, glib
+ , fetchFromGitHub
+ }:
  let
-   jamp = makeDesktopItem rec {
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+@@ -9,7 +9,7 @@ let
+     name = "megaglest-lib-env";
+     paths = [ SDL2 xorg.libSM xorg.libICE xorg.libX11 xorg.libXext
+       xercesc openal libvorbis lua libjpeg libpng curl fontconfig ftgl freetype
+-      stdenv.cc.cc glew mesa_glu wxGTK ];
++      stdenv.cc.cc glew libGLU wxGTK ];
+   };
+   path-env = buildEnv {
+     name = "megaglest-path-env";
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
  
-   nativeBuildInputs = [ makeWrapper cmake ];
--  buildInputs = [ libjpeg zlib libpng mesa_noglu SDL2 ];
-+  buildInputs = [ libjpeg zlib libpng libGL SDL2 ];
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ cmake git curl SDL2 xercesc openal lua libpng libjpeg vlc wxGTK
+-    glib cppunit fontconfig freetype ftgl glew libogg libvorbis makeWrapper mesa_glu ];
++    glib cppunit fontconfig freetype ftgl glew libogg libvorbis makeWrapper libGLU ];
  
-   # move from $out/JediAcademy to $out/opt/JediAcademy
-   preConfigure = ''
-diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
-index cb9e296cdd4f..aba92ac087e8 100644
---- a/pkgs/games/openmw/tes3mp.nix
-+++ b/pkgs/games/openmw/tes3mp.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, qtbase, openscenegraph, mygui, bullet, ffmpeg, boost, cmake, SDL2, unshield, openal
--, libXt, writeScriptBin, makeWrapper, symlinkJoin, ncurses, mesa_noglu, terra }:
-+, libXt, writeScriptBin, makeWrapper, symlinkJoin, ncurses, libGL, terra }:
- 
- let
-   mygui_ = mygui.override {
-@@ -58,7 +58,7 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake makeWrapper fakegit ];
-   buildInputs = [ boost ffmpeg qtbase bullet mygui_ openscenegraph SDL2 unshield openal libXt
--    ncurses mesa_noglu ];
-+    ncurses libGL ];
- 
-   buildPhase = ''
-     mkdir dependencies keepers
-diff --git a/pkgs/games/openspades/default.nix b/pkgs/games/openspades/default.nix
-index 02e4e9c608f0..0da2b24b3a20 100644
---- a/pkgs/games/openspades/default.nix
-+++ b/pkgs/games/openspades/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, fetchFromGitHub, cmake, unzip, zip, file
--, curl, glew , mesa_noglu, SDL2, SDL2_image, zlib, freetype, imagemagick
-+, curl, glew , libGL, SDL2, SDL2_image, zlib, freetype, imagemagick
- , openal , opusfile, libogg
+   configurePhase = ''
+     cmake -DCMAKE_INSTALL_PREFIX=$out \
+diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
+index 6881767cbb90..03d296d30053 100644
+--- a/pkgs/games/openrct2/default.nix
++++ b/pkgs/games/openrct2/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, fetchFromGitHub,
+   SDL2, cmake, curl, fontconfig, freetype, jansson, libiconv, libpng,
+-  libpthreadstubs, libzip, mesa_glu, openssl, pkgconfig, speexdsp, zlib
++  libpthreadstubs, libzip, libGLU, openssl, pkgconfig, speexdsp, zlib
  }:
  
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake imagemagick unzip zip file ];
- 
-   buildInputs = [
--    freetype SDL2 SDL2_image mesa_noglu zlib curl glew opusfile openal libogg
-+    freetype SDL2 SDL2_image libGL zlib curl glew opusfile openal libogg
-   ];
- 
-   cmakeFlags = [
-diff --git a/pkgs/games/quake3/wrapper/default.nix b/pkgs/games/quake3/wrapper/default.nix
-index 5f65d26140c8..69b166664be4 100644
---- a/pkgs/games/quake3/wrapper/default.nix
-+++ b/pkgs/games/quake3/wrapper/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, buildEnv, lib, fetchurl, mesa_noglu, ioquake3, makeWrapper }:
-+{ stdenv, buildEnv, lib, fetchurl, libGL, ioquake3, makeWrapper }:
- 
- { paks, name ? (stdenv.lib.head paks).name, description ? "" }:
- 
  let
--  libPath = lib.makeLibraryPath [ mesa_noglu stdenv.cc.cc ];
-+  libPath = lib.makeLibraryPath [ libGL stdenv.cc.cc ];
-   env = buildEnv {
-     name = "quake3-env";
-     paths = [ ioquake3 ] ++ paks;
-diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
-index bb954582de5d..d2539cbc8171 100644
---- a/pkgs/misc/emulators/openmsx/default.nix
-+++ b/pkgs/misc/emulators/openmsx/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig
- , python
--, alsaLib, glew, mesa_noglu, libpng
-+, alsaLib, glew, libGL, libpng
- , libogg, libtheora, libvorbis
- , SDL, SDL_image, SDL_ttf
- , freetype, tcl, zlib
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     libpng
+     libpthreadstubs
+     libzip
+-    mesa_glu
++    libGLU
+     openssl
+     pkgconfig
+     speexdsp
+diff --git a/pkgs/games/scrolls/default.nix b/pkgs/games/scrolls/default.nix
+index c2beeb13cadf..5f1e1a17553b 100644
+--- a/pkgs/games/scrolls/default.nix
++++ b/pkgs/games/scrolls/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, gcc
+-, mesa_glu, libX11, libXext, libXcursor, libpulseaudio
++, libGLU, libX11, libXext, libXcursor, libpulseaudio
+ }:
+ stdenv.mkDerivation {
+   name = "scrolls-2015-10-13";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation {
  
-   nativeBuildInputs = [ pkgconfig python ];
- 
--  buildInputs = [ alsaLib glew mesa_noglu libpng
-+  buildInputs = [ alsaLib glew libGL libpng
-     libogg libtheora libvorbis freetype
-     SDL SDL_image SDL_ttf tcl zlib ];
- 
-diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
-index 82e2384cf0bd..a09274804440 100644
---- a/pkgs/misc/emulators/wine/base.nix
-+++ b/pkgs/misc/emulators/wine/base.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
-   ++ lib.optionals openclSupport [ pkgs.opencl-headers pkgs.ocl-icd ]
-   ++ lib.optionals xmlSupport    [ pkgs.libxml2 pkgs.libxslt ]
-   ++ lib.optionals tlsSupport    [ pkgs.openssl pkgs.gnutls ]
--  ++ lib.optionals openglSupport [ pkgs.mesa pkgs.mesa_noglu.osmesa pkgs.libdrm ]
-+  ++ lib.optionals openglSupport [ pkgs.mesa pkgs.libGL.osmesa pkgs.libdrm ]
-   ++ (with pkgs.xorg; [
-     libX11  libXi libXcursor libXrandr libXrender libXxf86vm libXcomposite libXext
-   ])));
-diff --git a/pkgs/os-specific/linux/amdgpu-pro/default.nix b/pkgs/os-specific/linux/amdgpu-pro/default.nix
-index e7825a0ebd69..0272eccd800e 100644
---- a/pkgs/os-specific/linux/amdgpu-pro/default.nix
-+++ b/pkgs/os-specific/linux/amdgpu-pro/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, elfutils, mesa_noglu
-+{ stdenv, fetchurl, elfutils, libGL
- , xorg, patchelf, openssl, libdrm, libudev
- , libxcb, libxshmfence, epoxy, perl, zlib
- , fetchFromGitHub, ncurses
-@@ -13,7 +13,7 @@ let
- 
-   kernelDir = if libsOnly then null else kernel.dev;
- 
--  inherit (mesa_noglu) driverLink;
-+  inherit (libGL) driverLink;
- 
-   bitness = if stdenv.is64bit then "64" else "32";
- 
-diff --git a/pkgs/os-specific/linux/kmscube/default.nix b/pkgs/os-specific/linux/kmscube/default.nix
-index c1389f30b059..6c16803b5090 100644
---- a/pkgs/os-specific/linux/kmscube/default.nix
-+++ b/pkgs/os-specific/linux/kmscube/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, autoreconfHook, libdrm, libX11, mesa_noglu, pkgconfig }:
-+{ stdenv, fetchgit, autoreconfHook, libdrm, libX11, libGL, pkgconfig }:
+   libPath = stdenv.lib.makeLibraryPath [
+     gcc
+-    mesa_glu
++    libGLU
+     libX11
+     libXext
+     libXcursor
+diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
+index c5e5e525f365..525ea8eeec81 100644
+--- a/pkgs/games/steam/runtime-wrapped.nix
++++ b/pkgs/games/steam/runtime-wrapped.nix
+@@ -48,7 +48,7 @@ let
+     # Verified games requirements
+     xlibs.libXmu
+     xlibs.libxcb
+-    mesa_glu
++    libGLU
+     libuuid
+     libogg
+     libvorbis
+diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+index bd37ba0f01fb..7c5074c07085 100644
+--- a/pkgs/games/teeworlds/default.nix
++++ b/pkgs/games/teeworlds/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, makeWrapper, python, alsaLib
+-, libX11, mesa_glu, SDL, lua5, zlib, bam, freetype
++, libX11, libGLU, SDL, lua5, zlib, bam, freetype
+ }:
  
  stdenv.mkDerivation rec {
-   name = "kmscube-2017-03-19";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   postPatch = "rm -r other/{freetype,sdl}/{include,lib32,lib64}";
+ 
+   buildInputs = [
+-    python makeWrapper alsaLib libX11 mesa_glu SDL lua5 zlib bam freetype
++    python makeWrapper alsaLib libX11 libGLU SDL lua5 zlib bam freetype
+   ];
+ 
+   buildPhase = ''
+diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
+index f07fd88fbaf3..390ab1eefd18 100644
+--- a/pkgs/games/tome4/default.nix
++++ b/pkgs/games/tome4/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, openal, libpng, libvorbis, mesa_glu, premake4, SDL2, SDL2_image, SDL2_ttf }:
++{stdenv, fetchurl, openal, libpng, libvorbis, libGLU, premake4, SDL2, SDL2_image, SDL2_ttf }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.4.9";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
    };
+   nativeBuildInputs = [ premake4 ];
+   buildInputs = [
+-    mesa_glu openal libpng libvorbis SDL2 SDL2_ttf SDL2_image
++    libGLU openal libpng libvorbis SDL2 SDL2_ttf SDL2_image
+   ];
+   NIX_CFLAGS_COMPILE = [
+     "-I${SDL2_image}/include/SDL2"
+diff --git a/pkgs/games/torcs/default.nix b/pkgs/games/torcs/default.nix
+index 26f0fe534f3f..522a1a2857d5 100644
+--- a/pkgs/games/torcs/default.nix
++++ b/pkgs/games/torcs/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchpatch, fetchurl, stdenv, mesa_glu, freeglut, libX11, plib, openal, freealut, libXrandr, xproto,
++{ fetchpatch, fetchurl, stdenv, libGLU, freeglut, libX11, plib, openal, freealut, libXrandr, xproto,
+ libXext, libSM, libICE, libXi, libXt, libXrender, libXxf86vm, libvorbis,
+ libpng, zlib, bash, makeWrapper }:
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ libdrm libX11 mesa_noglu ];
-+  buildInputs = [ libdrm libX11 libGL ];
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     sed -i -e s,/bin/bash,`type -P bash`, src/linux/torcs.in
+   '';
  
-   meta = with stdenv.lib; {
-     description = "Example OpenGL app using KMS/GBM";
+-  buildInputs = [ mesa_glu freeglut libX11 plib openal freealut libXrandr xproto
++  buildInputs = [ libGLU freeglut libX11 plib openal freealut libXrandr xproto
+     libXext libSM libICE libXi libXt libXrender libXxf86vm libpng zlib libvorbis makeWrapper ];
+ 
+   installTargets = "install datainstall";
+diff --git a/pkgs/misc/emulators/desmume/default.nix b/pkgs/misc/emulators/desmume/default.nix
+index 3e7b033b5788..54ad4bee3cd4 100644
+--- a/pkgs/misc/emulators/desmume/default.nix
++++ b/pkgs/misc/emulators/desmume/default.nix
+@@ -5,7 +5,7 @@
+ , agg, alsaLib, soundtouch, openal
+ , desktop_file_utils
+ , gtk2, gtkglext, libglade, pangox_compat
+-, mesa_glu, libpcap, SDL, zziplib }:
++, libGLU, libpcap, SDL, zziplib }:
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+   [ pkgconfig libtool intltool libXmu lua agg alsaLib soundtouch
+     openal desktop_file_utils gtk2 gtkglext libglade pangox_compat
+-    mesa_glu libpcap SDL zziplib ];
++    libGLU libpcap SDL zziplib ];
+ 
+   configureFlags = [
+     "--disable-glade"  # Failing on compile step
+diff --git a/pkgs/misc/emulators/nestopia/default.nix b/pkgs/misc/emulators/nestopia/default.nix
+index ef4485ef33fa..6cec834e985f 100644
+--- a/pkgs/misc/emulators/nestopia/default.nix
++++ b/pkgs/misc/emulators/nestopia/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, SDL2, alsaLib, gtk3, mesa_glu
++{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, SDL2, alsaLib, gtk3, libGLU
+ , makeWrapper, mesa, libarchive, libao, unzip, xdg_utils, gsettings_desktop_schemas
+ , epoxy, gdk_pixbuf, gnome3, wrapGAppsHook
+ }:
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     epoxy
+     gtk3
+     gdk_pixbuf
+-    mesa_glu
++    libGLU
+     mesa
+     libarchive
+     libao
+diff --git a/pkgs/os-specific/linux/v4l-utils/default.nix b/pkgs/os-specific/linux/v4l-utils/default.nix
+index 3adedf8c1dd1..84b31d4d516b 100644
+--- a/pkgs/os-specific/linux/v4l-utils/default.nix
++++ b/pkgs/os-specific/linux/v4l-utils/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, pkgconfig, perl
+ , libjpeg, udev
+ , withUtils ? true
+-, withGUI ? true, alsaLib, libX11, qtbase, mesa_glu
++, withGUI ? true, alsaLib, libX11, qtbase, libGLU
+ }:
+ 
+ # See libv4l in all-packages.nix for the libs only (overrides alsa, libX11 & QT)
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig perl ];
+ 
+-  buildInputs = [ udev ] ++ lib.optionals (withUtils && withGUI) [ alsaLib libX11 qtbase mesa_glu ];
++  buildInputs = [ udev ] ++ lib.optionals (withUtils && withGUI) [ alsaLib libX11 qtbase libGLU ];
+ 
+   propagatedBuildInputs = [ libjpeg ];
+ 
+diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
+index e4b206f54488..3818f361cb53 100644
+--- a/pkgs/tools/admin/tigervnc/default.nix
++++ b/pkgs/tools/admin/tigervnc/default.nix
+@@ -3,7 +3,7 @@
+ , libjpeg_turbo, pixman, fltk
+ , fontDirectories
+ , cmake, gettext, libtool
+-, glproto, mesa_glu
++, glproto, libGLU
+ , gnutls, pam, nettle
+ , xterm, openssh }:
+ 
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+     fontsproto videoproto scrnsaverproto resourceproto presentproto
+     utilmacros libXtst libXext libX11 libXext libICE libXi libSM libXft
+     libxkbfile libXfont2 libpciaccess xineramaproto
+-    glproto mesa_glu
++    glproto libGLU
+   ] ++ xorgserver.buildInputs;
+ 
+   nativeBuildInputs = with xorg; [ cmake zlib gettext libtool utilmacros fontutil ]
 diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
-index 6c6a93dc73ac..40f4dc89366e 100644
+index 40f4dc89366e..ec0508d1a62c 100644
 --- a/pkgs/tools/graphics/asymptote/default.nix
 +++ b/pkgs/tools/graphics/asymptote/default.nix
 @@ -1,6 +1,6 @@
  {stdenv, fetchurl
    , freeglut, ghostscriptX, imagemagick, fftw 
--  , boehmgc, mesa_glu, mesa_noglu, ncurses, readline, gsl, libsigsegv
-+  , boehmgc, mesa_glu, libGL, ncurses, readline, gsl, libsigsegv
+-  , boehmgc, mesa_glu, libGL, ncurses, readline, gsl, libsigsegv
++  , boehmgc, libGLU, libGL, ncurses, readline, gsl, libsigsegv
    , python, zlib, perl, texLive, texinfo, xz
  , darwin
  }:
@@ -1085,27 +967,8 @@ index 6c6a93dc73ac..40f4dc89366e 100644
     boehmgc ncurses readline gsl libsigsegv
     python zlib perl texLive texinfo xz ]
     ++ stdenv.lib.optionals stdenv.isLinux
--     [ freeglut mesa_glu mesa_noglu mesa_noglu.osmesa ]
-+     [ freeglut mesa_glu libGL mesa_noglu.osmesa ]
+-     [ freeglut mesa_glu libGL mesa_noglu.osmesa ]
++     [ freeglut libGLU libGL mesa_noglu.osmesa ]
     ++ stdenv.lib.optionals stdenv.isDarwin
       (with darwin.apple_sdk.frameworks; [ OpenGL GLUT Cocoa ])
     ;
-diff --git a/pkgs/tools/graphics/glxinfo/default.nix b/pkgs/tools/graphics/glxinfo/default.nix
-index 03be1e909307..5960b8b6f047 100644
---- a/pkgs/tools/graphics/glxinfo/default.nix
-+++ b/pkgs/tools/graphics/glxinfo/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, xlibsWrapper, mesa_noglu }:
-+{ stdenv, fetchurl, xlibsWrapper, libGL }:
- 
- let version = "8.3.0"; in
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
-     sha256 = "1vqb7s5m3fcg2csbiz45mha1pys2xx6rhw94fcyvapqdpm5iawy1";
-   };
- 
--  buildInputs = [ xlibsWrapper mesa_noglu ];
-+  buildInputs = [ xlibsWrapper libGL ];
- 
-   configurePhase = "true";
- 
