@@ -1,15 +1,32 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 58.0 -> 58.0.1 [Critical security fix]
-Date: Wed, 31 Jan 2018 15:37:32 +0000
-Message-ID: <34438.c361970157@nixpkgs.nixlore.dev>
-In-Reply-To: <34438@nixpkgs.nixlore.dev>
-References: <34438@nixpkgs.nixlore.dev>
+Subject: 4.15 breakage tracking
+Date: Wed, 31 Jan 2018 15:38:49 +0000
+Message-ID: <34459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34438#issuecomment-361970157
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34459
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already done for firefox-bin in #34425 for release-17.09 and #34424 for master.
+Mostly to track / ensure folks are aware of the issue.  Haven't tried chasing down patches/fixes/updates for these yet.
+
+* [ ] linuxPackages_4_15.nvidiaPackages.beta
+* [ ] linuxPackages_4_15.nvidiaPackages.legacy_340
+* [ ] linuxPackages_4_15.nvidiaPackages.legacy_304
+* [ ] linuxPackages_4_15.nvidiaPackages.legacy_173
+* [x] linuxPackages_4_15.nvidiaPackages.stable
+* [x] linuxPackages_4_15.spl (ZFS!)
+* [x] linuxPackages_4_15.virtualbox
+* [ ] linuxPackages_4_15.virtualboxGuestAdditions
+
+-------
+
+Test command:
+```
+$ nix build '(with (import ./. {}).linuxPackages_4_15; [ nvidiaPackages spl virtualbox virtualboxGuestAdditions zfs zfsUnstable ])'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34459
