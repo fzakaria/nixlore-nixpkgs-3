@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
-Date: Wed, 31 Jan 2018 11:38:13 +0000
-Message-ID: <34188.rc165026802@nixpkgs.nixlore.dev>
-In-Reply-To: <34188.rc164333056@nixpkgs.nixlore.dev>
-References: <34188@nixpkgs.nixlore.dev> <34188.rc164333056@nixpkgs.nixlore.dev>
+Subject: Re: security.acme
+Date: Wed, 31 Jan 2018 12:28:02 +0000
+Message-ID: <34422.c361917819@nixpkgs.nixlore.dev>
+In-Reply-To: <34422@nixpkgs.nixlore.dev>
+References: <34422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r165026802
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34422#issuecomment-361917819
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +        mkdir -p ${cfg.configDir}
-> +        chown -R hass:hass ${cfg.configDir}
-> +      '' + lib.optionalString (cfg.config != null) ''
-> +        rm -f ${cfg.configDir}/configuration.yaml
-> +        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
-> +      '';
-> +      serviceConfig = {
-> +        PermissionsStartOnly = true; # preStart must be run as root
-
-Okay, I implemented it. I however had to move the test's `configDir` out of `/tmp`.
+@zimbatm thanks for your insight. (just wanted to point this out and see if i was right or missed something).
