@@ -1,33 +1,33 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: Avoid double import
-Date: Wed, 31 Jan 2018 03:23:20 +0000
-Message-ID: <34439.patch.8a29e705b56a@nixpkgs.nixlore.dev>
-In-Reply-To: <34439@nixpkgs.nixlore.dev>
-References: <34439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-shell-extension-icon-hider: init at v19
+Date: Wed, 31 Jan 2018 03:28:37 +0000
+Message-ID: <34440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34439/commits/8a29e705b56a01c39386fb61333f74db19660e72
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34440
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/doubles.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 0cae8ec56fdf..f39bfff13dec 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -1,8 +1,8 @@
- { lib }:
- let
-   inherit (lib) lists;
--  parse = import ./parse.nix { inherit lib; };
--  inherit (import ./inspect.nix { inherit lib; }) predicates;
-+  inherit (lib.systems) parse;
-+  inherit (lib.systems.inspect) predicates;
-   inherit (lib.attrsets) matchAttrs;
- 
-   all = [
+Add the Icon Hider GNOME Shell extension.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34440
+base-commit: a39fb2483b34029457c8ad5ed10a8344a24e5340
