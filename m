@@ -1,65 +1,85 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python-can: init at 2.0.0
-Date: Wed, 31 Jan 2018 22:13:52 +0000
-Message-ID: <34473.patch.096a07f5e274@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python-canmatrix: init at 0.6
+Date: Wed, 31 Jan 2018 22:13:53 +0000
+Message-ID: <34473.patch.6c52f36468d2@nixpkgs.nixlore.dev>
 In-Reply-To: <34473@nixpkgs.nixlore.dev>
 References: <34473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34473/commits/096a07f5e274c2cfdcdb5c9b26d347517d5419ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34473/commits/6c52f36468d2d273397082b60b708cf2693b0897
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/can/default.nix            | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/can/default.nix
+ .../python-modules/canmatrix/default.nix      | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/canmatrix/default.nix
 
-diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
+diff --git a/pkgs/development/python-modules/canmatrix/default.nix b/pkgs/development/python-modules/canmatrix/default.nix
 new file mode 100644
-index 000000000000..fbb53828d2af
+index 000000000000..99ac6c3ec45b
 --- /dev/null
-+++ b/pkgs/development/python-modules/can/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/canmatrix/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, pyserial
-+, nose
-+, mock }:
++, fetchFromGitHub
++, python
++, lxml
++, xlwt
++, xlrd
++, XlsxWriter
++, pyyaml
++, future }:
 +
 +buildPythonPackage rec {
-+  pname = "python-can";
-+  version = "2.0.0";
++  pname = "canmatrix";
++  version = "0.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1c6zfd29ck9ffdklfb5xgxvfl52xdaqd89isykkypm1ll97yk2fs";
++  # uses fetchFromGitHub as PyPi release misses test/ dir
++  src = fetchFromGitHub {
++    owner = "ebroecker";
++    repo = pname;
++    rev = version;
++    sha256 = "1lb0krhchja2jqfsh5lsfgmqcchs1pd38akvc407jfmll96f4yqz";
 +  };
 +
-+  propagatedBuildInputs = [ pyserial ];
-+  checkInputs = [ nose mock ];
++  checkPhase = ''
++    cd test
++    ${python.interpreter} ./test.py
++  '';
++
++  propagatedBuildInputs =
++    [ lxml
++      xlwt
++      xlrd
++      XlsxWriter
++      pyyaml
++      future
++    ];
 +
 +  meta = with lib; {
-+    homepage = https://github.com/hardbyte/python-can;
-+    description = "CAN support for Python";
-+    license = licenses.lgpl3;
++    homepage = https://github.com/ebroecker/canmatrix;
++    description = "Support and convert several CAN (Controller Area Network) database formats .arxml .dbc .dbf .kcd .sym fibex xls(x)";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ sorki ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cabc5f5796c7..aefff25ec596 100644
+index aefff25ec596..eaa2054a1145 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2014,6 +2014,7 @@ in {
-     doCheck = false;
-   });
+@@ -2016,6 +2016,8 @@ in {
  
-+  can = callPackage ../development/python-modules/can {};
+   can = callPackage ../development/python-modules/can {};
  
++  canmatrix = callPackage ../development/python-modules/canmatrix {};
++
    cairocffi = buildPythonPackage rec {
      name = "cairocffi-0.7.2";
+ 
