@@ -1,36 +1,37 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-filters: 1.16.0 -> 1.20.0
-Date: Wed, 31 Jan 2018 13:03:26 +0000
-Message-ID: <34454.patch.c70c9649eaca@nixpkgs.nixlore.dev>
-In-Reply-To: <34454@nixpkgs.nixlore.dev>
-References: <34454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC 8.4 package overrides
+Date: Wed, 31 Jan 2018 13:11:13 +0000
+Message-ID: <34404.rc165046518@nixpkgs.nixlore.dev>
+In-Reply-To: <34404.rc165005384@nixpkgs.nixlore.dev>
+References: <34404@nixpkgs.nixlore.dev> <34404.rc165005384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34454/commits/c70c9649eaca0409b7104a02193cd81ee8e5103a
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404#discussion_r165046518
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/filters.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+> @@ -41,4 +41,1041 @@ self: super: {
+> [...]
+> +    ## Upstreamed, awaiting a Hackage release
+> +    ##
+> +    ##     • Could not deduce (Semigroup (IterT m a))
+> +    ##         arising from the superclasses of an instance declaration
+> +    ##       from the context: (Monad m, Monoid a)
+> +    src = pkgs.fetchgit {
+> +      url    = "https://github.com/ekmett/free";
+> +      rev    = "fcefc71ed302f2eaf60f020046bad392338b3109";
 
-diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
-index be788f9add46..f80f2ddf03e0 100644
---- a/pkgs/misc/cups/filters.nix
-+++ b/pkgs/misc/cups/filters.nix
-@@ -9,11 +9,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "cups-filters-${version}";
--  version = "1.16.0";
-+  version = "1.20.0";
- 
-   src = fetchurl {
-     url = "http://openprinting.org/download/cups-filters/${name}.tar.xz";
--    sha256 = "1kcndzpbbcaxafnz1wa6acy3p3r5likfqmf057i5q0q6i176lz5k";
-+    sha256 = "0g6npicm1cwmxqi6ymfvf9wkplp4z2rzvjjl9v4yfvqdjq85gxnp";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
+Good question! -- I've added automation to the audit script to catch the override version lagging behind upstream to the update script.  I'll update the override set tonight.
+
+So the full answer is -- there are scripts that:
+1. automatically generate set trimming proposals, and
+2. audit the current override set for various invariants, like:
+- Nixpkgs-supplied packages lagging behind the Hackage-based overrides 
+- Upstreamed-overridden version not lagging behind upstream `master`, in terms of Cabal version number
+- User-overridden version having a PR supplied and the PR _not_ being merged
+- User-overridden version having the same Cabal version as upstream `master`
+
+When I run the audit script and see any warnings, that means actions need to be taken.
