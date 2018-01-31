@@ -1,40 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] lld: Add dep on libxml2
-Date: Wed, 31 Jan 2018 14:22:03 +0000
-Message-ID: <34457.patch.a192c9d67ae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] llvm6: no need to patch on aarch64, already applied
+Date: Wed, 31 Jan 2018 14:22:04 +0000
+Message-ID: <34457.patch.0d90539cdab3@nixpkgs.nixlore.dev>
 In-Reply-To: <34457@nixpkgs.nixlore.dev>
 References: <34457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34457/commits/a192c9d67ae605041421e5a26b53618798ba6cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34457/commits/0d90539cdab37069361e248daa97cc4c6a8fe3f3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/6/lld.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/6/llvm.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/6/lld.nix b/pkgs/development/compilers/llvm/6/lld.nix
-index 2b3d6aadd7f2..79bdacbf90cb 100644
---- a/pkgs/development/compilers/llvm/6/lld.nix
-+++ b/pkgs/development/compilers/llvm/6/lld.nix
-@@ -1,7 +1,7 @@
- { stdenv
- , fetch
- , cmake
--, zlib
-+, libxml2
- , llvm
- , python
- , version
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-   src = fetch "lld" "1yzq762bh375sskjgkcr0vqlhlii2br86z8wi2jbxmml0pj0xn99";
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+index 4aba455c4c9f..072fa9a11cc7 100644
+--- a/pkgs/development/compilers/llvm/6/llvm.nix
++++ b/pkgs/development/compilers/llvm/6/llvm.nix
+@@ -74,8 +74,6 @@ in stdenv.mkDerivation (rec {
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ llvm ];
-+  buildInputs = [ llvm libxml2 ];
+     # Revert compiler-rt commit that makes codesign mandatory
+     patch -p1 -i ${./compiler-rt-codesign.patch} -d projects/compiler-rt
+-  '' + stdenv.lib.optionalString stdenv.isAarch64 ''
+-    patch -p0 < ${../aarch64.patch}
+   '';
  
-   outputs = [ "out" "dev" ];
- 
+   # hacky fix: created binaries need to be run before installation
