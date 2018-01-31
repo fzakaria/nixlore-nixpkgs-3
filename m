@@ -1,15 +1,25 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "mboisson" <mboisson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terraform_0_11-full@unstable: can't init providers if version = "> 0"
-Date: Wed, 31 Jan 2018 21:39:56 +0000
-Message-ID: <34423.c362079744@nixpkgs.nixlore.dev>
-In-Reply-To: <34423@nixpkgs.nixlore.dev>
-References: <34423@nixpkgs.nixlore.dev>
+Subject: ncurses recursive symlink
+Date: Wed, 31 Jan 2018 22:05:35 +0000
+Message-ID: <34472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34423#issuecomment-362079744
-X-GitHub-Login: siers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34472
+X-GitHub-Login: mboisson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that this doesn't happen when using `terraform_0_11` — only with `-full`.
+## Issue description
+
+The ncurses recipe creates symlinks to the parent directory for "include/ncurses" and "include/ncursesw". This is to ensure that one can include header files using `ncurses/<header>`, `ncursesw/<header>` or just `<header>`. The problem is that when you try to install both ncurses5 and ncurses, using nixos 16.09, these symlinks send `nix-env --preserve-installed -i` into an infinite loop. This seems to be fixed in 17.09, but we run 16.09.
+
+In our fork of nixpkgs, I have this commit:
+https://github.com/ComputeCanada/nixpkgs/commit/040fa5b27c2f1b0222693ae36b92e87efa377063
+
+This replaces the symlink of the directory by symlinks of each header file. This is the strategy used on CentOS and Fedora, and it prevents the problem I ran into.
+
+My question: Do people care and should I open a PR upstream for this commit (and if so against which branch, 16.09 ? 17.09 ? other ?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34472
