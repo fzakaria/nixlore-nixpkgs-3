@@ -1,93 +1,72 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/networking-interfaces: set default value for virtualType
-Date: Wed, 31 Jan 2018 05:00:45 +0000
-Message-ID: <34442.patch.46c158a32f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests: add test for virtual interfaces
+Date: Wed, 31 Jan 2018 05:00:46 +0000
+Message-ID: <34442.patch.f1cacaf97c40@nixpkgs.nixlore.dev>
 In-Reply-To: <34442@nixpkgs.nixlore.dev>
 References: <34442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34442/commits/46c158a32f1b920fe0280c7aea3f42670ece7473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34442/commits/f1cacaf97c4057997a2b4c62be1696650f53203d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tasks/network-interfaces-scripted.nix     |  4 +---
- .../tasks/network-interfaces-systemd.nix      | 24 ++++++++-----------
- nixos/modules/tasks/network-interfaces.nix    | 10 ++++----
- 3 files changed, 17 insertions(+), 21 deletions(-)
+ nixos/tests/networking.nix | 43 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 1f424f84c6e0..63d07832d105 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -230,9 +230,7 @@ let
-               RemainAfterExit = true;
-             };
-             script = ''
--              ip tuntap add dev "${i.name}" \
--              ${optionalString (i.virtualType != null) "mode ${i.virtualType}"} \
--              user "${i.virtualOwner}"
-+              ip tuntap add dev "${i.name}" mode "${i.virtualType}" user "${i.virtualOwner}"
-             '';
-             postStop = ''
-               ip link del ${i.name} || true
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index a365a01bfb1e..5d72ad0f1bde 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -74,21 +74,17 @@ in
-         networks."99-main" = genericNetwork mkDefault;
-       }
-       (mkMerge (flip map interfaces (i: {
--        netdevs = mkIf i.virtual (
--          let
--            devType = if i.virtualType != null then i.virtualType
--              else (if hasPrefix "tun" i.name then "tun" else "tap");
--          in {
--            "40-${i.name}" = {
--              netdevConfig = {
--                Name = i.name;
--                Kind = devType;
--              };
--              "${devType}Config" = optionalAttrs (i.virtualOwner != null) {
--                User = i.virtualOwner;
--              };
-+        netdevs = mkIf i.virtual ({
-+          "40-${i.name}" = {
-+            netdevConfig = {
-+              Name = i.name;
-+              Kind = i.virtualType;
-             };
--          });
-+            "${i.virtualType}Config" = optionalAttrs (i.virtualOwner != null) {
-+              User = i.virtualOwner;
-+            };
-+          };
-+        });
-         networks."40-${i.name}" = mkMerge [ (genericNetwork mkDefault) {
-           name = mkDefault i.name;
-           DHCP = mkForce (dhcpStr
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index b7e85e402aa9..2a17ae934f8a 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -273,11 +273,13 @@ let
-       };
- 
-       virtualType = mkOption {
--        default = null;
--        type = with types; nullOr (enum [ "tun" "tap" ]);
-+        default = if hasPrefix "tun" name then "tun" else "tap";
-+        defaultText = ''if hasPrefix "tun" name then "tun" else "tap"'';
-+        type = with types; enum [ "tun" "tap" ];
-         description = ''
--          The explicit type of interface to create. Accepts tun or tap strings.
--          Also accepts null to implicitly detect the type of device.
-+          The type of interface to create.
-+          The default is TUN for an interface name starting
-+          with "tun", otherwise TAP.
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index 7708775f73f3..182328b32962 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -433,6 +433,49 @@ let
+           $client2->succeed("ip addr show dev vlan >&2");
          '';
-       };
+     };
++    virtual = {
++      name = "Virtual";
++      machine = {
++        networking.interfaces."tap0" = {
++          ip4 = [ { address = "192.168.1.1"; prefixLength = 24; } ];
++          ip6 = [ { address = "2001:1470:fffd:2096::"; prefixLength = 64; } ];
++          virtual = true;
++        };
++        networking.interfaces."tun0" = {
++          ip4 = [ { address = "192.168.1.2"; prefixLength = 24; } ];
++          ip6 = [ { address = "2001:1470:fffd:2097::"; prefixLength = 64; } ];
++          virtual = true;
++        };
++      };
++
++      testScript = ''
++        my $targetList = <<'END';
++        tap0: tap UNKNOWN_FLAGS:800 user 0
++        tun0: tun UNKNOWN_FLAGS:800 user 0
++        END
++
++        # Wait for networking to come up
++        $machine->start;
++        $machine->waitForUnit("network.target");
++
++        # Test interfaces set up
++        my $list = $machine->succeed("ip tuntap list | sort");
++        "$list" eq "$targetList" or die(
++          "The list of virtual interfaces does not match the expected one:\n",
++          "Result:\n", "$list\n",
++          "Expected:\n", "$targetList\n"
++        );
++
++        # Test interfaces clean up
++        $machine->succeed("systemctl stop network-addresses-tap0");
++        $machine->succeed("systemctl stop network-addresses-tun0");
++        my $residue = $machine->succeed("ip tuntap list");
++        $residue eq "" or die(
++          "Some virtual interface has not been properly cleaned:\n",
++          "$residue\n"
++        );
++      '';
++    };
+   };
  
+ in mapAttrs (const (attrs: makeTest (attrs // {
