@@ -1,19 +1,35 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "nonsequitur" <nonsequitur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default.nix: Provide correct instructions how to upgrade Nix
-Date: Thu, 11 Jan 2018 11:00:30 +0000
-Message-ID: <24017.c356900839@nixpkgs.nixlore.dev>
-In-Reply-To: <24017@nixpkgs.nixlore.dev>
-References: <24017@nixpkgs.nixlore.dev>
+Subject: Re: Updating GRUB menu [?] takes far longer on 17.09ish (on EC2) than I remember
+Date: Wed, 31 Jan 2018 16:09:48 +0000
+Message-ID: <23878.c361981509@nixpkgs.nixlore.dev>
+In-Reply-To: <23878@nixpkgs.nixlore.dev>
+References: <23878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24017#issuecomment-356900839
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23878#issuecomment-361981509
+X-GitHub-Login: nonsequitur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contrary to these instructions, the script outputs
+Same issue here, the activation scripts always hangs for about 15 minutes (!)
+at step `updating GRUB 2 menu...`
 
-> Nix already appears to be installed, and this tool assumes it is _not_ yet installed.
+#### Hardware
+Desktop home server
+Mainboard: Gigabyte Z68MA-D2H-B3
+CPU: Intel Core i5-2500K, 3.30GHz
 
-Does this mean I need to manually uninstall nix before upgrading?
+
+#### nix-info
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.60, NixOS, 17.09pre-git (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixpkgs-git-66b4de7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+Is there anything I can do to help debugging this?
