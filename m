@@ -1,31 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fix
-Date: Wed, 31 Jan 2018 05:00:47 +0000
-Message-ID: <34442.patch.e28ecd55285a@nixpkgs.nixlore.dev>
-In-Reply-To: <34442@nixpkgs.nixlore.dev>
-References: <34442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supervise: 1.1.0 -> 1.2.0
+Date: Wed, 31 Jan 2018 05:09:37 +0000
+Message-ID: <34443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34442/commits/e28ecd55285aa1d08b46c57396c21b85c428d083
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34443
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 2a17ae934f8a..f4851988d63d 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -274,7 +274,7 @@ let
- 
-       virtualType = mkOption {
-         default = if hasPrefix "tun" name then "tun" else "tap";
--        defaultText = ''if hasPrefix "tun" name then "tun" else "tap"'';
-+        defaultText = literalExample ''if hasPrefix "tun" name then "tun" else "tap"'';
-         type = with types; enum [ "tun" "tap" ];
-         description = ''
-           The type of interface to create.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34443
+base-commit: 2e4aded366914d625a2f31208e8ac8548cb43a7e
