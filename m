@@ -1,19 +1,31 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: Correct license
-Date: Wed, 31 Jan 2018 23:28:37 +0000
-Message-ID: <34414.r93122513@nixpkgs.nixlore.dev>
-In-Reply-To: <34414@nixpkgs.nixlore.dev>
-References: <34414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spectre-meltdown-checker: 0.33 -> 0.34
+Date: Wed, 31 Jan 2018 23:29:14 +0000
+Message-ID: <34478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34414#pullrequestreview-93122513
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34478
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Thanks for catching this! We should probably bump postfix in 17.09 anyway because these are bugfix releases.
+###### Things done
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34478
+base-commit: 65187722ec07fec21b2c8c53019255c6a9a5c4f8
