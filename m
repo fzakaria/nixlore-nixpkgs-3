@@ -1,39 +1,27 @@
-From: "Brian McKenna" <brian@brianmckenna.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lambdabot: add Hoogle
-Date: Wed, 31 Jan 2018 11:34:44 +0000
-Message-ID: <34450.patch.5877cfb9cea3@nixpkgs.nixlore.dev>
-In-Reply-To: <34450@nixpkgs.nixlore.dev>
-References: <34450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
+Date: Wed, 31 Jan 2018 11:38:13 +0000
+Message-ID: <34188.rc165026802@nixpkgs.nixlore.dev>
+In-Reply-To: <34188.rc164333056@nixpkgs.nixlore.dev>
+References: <34188@nixpkgs.nixlore.dev> <34188.rc164333056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34450/commits/5877cfb9cea394f0fc703a8f77de4fd0accc5563
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#discussion_r165026802
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/haskell/lambdabot/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +        mkdir -p ${cfg.configDir}
+> +        chown -R hass:hass ${cfg.configDir}
+> +      '' + lib.optionalString (cfg.config != null) ''
+> +        rm -f ${cfg.configDir}/configuration.yaml
+> +        ln -s ${configFile} ${cfg.configDir}/configuration.yaml
+> +      '';
+> +      serviceConfig = {
+> +        PermissionsStartOnly = true; # preStart must be run as root
 
-diff --git a/pkgs/development/tools/haskell/lambdabot/default.nix b/pkgs/development/tools/haskell/lambdabot/default.nix
-index 7282fb4970ee..edf967f7d110 100644
---- a/pkgs/development/tools/haskell/lambdabot/default.nix
-+++ b/pkgs/development/tools/haskell/lambdabot/default.nix
-@@ -7,15 +7,13 @@
- , configuration ? "[]"
- }:
- 
--# FIXME: fix hoogle search
--
- let allPkgs = pkgs: mueval.defaultPkgs pkgs ++ [ pkgs.lambdabot-trusted ] ++ packages pkgs;
-     mueval' = mueval.override {
-       inherit haskellPackages;
-       packages = allPkgs;
-     };
-     bins = lib.makeBinPath ([ mueval'
--                              (haskellPackages.ghcWithPackages allPkgs)
-+                              (haskellPackages.ghcWithHoogle allPkgs)
-                               haskellPackages.unlambda
-                               haskellPackages.brainfuck
-                             ]
+Okay, I implemented it. I however had to move the test's `configDir` out of `/tmp`.
