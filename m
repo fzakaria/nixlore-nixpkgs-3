@@ -1,43 +1,43 @@
 From: "Andrew Scott" <3648487+ayyjayess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sacad: expose compression option
-Date: Wed, 31 Jan 2018 15:04:15 +0000
-Message-ID: <34458.patch.f900bde9bacd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sacad, web_cache: explain disabled tests
+Date: Wed, 31 Jan 2018 15:04:16 +0000
+Message-ID: <34458.patch.6dbfec433ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <34458@nixpkgs.nixlore.dev>
 References: <34458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34458/commits/f900bde9bacd65aea2244506a8c29ceaaea2099c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34458/commits/6dbfec433ae443452c697f9630d1abdda40dcb81
 X-GitHub-Login: ayyess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/sacad/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/web_cache/default.nix | 1 +
+ pkgs/tools/misc/sacad/default.nix                     | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/sacad/default.nix b/pkgs/tools/misc/sacad/default.nix
-index 726ff282950f..5fb6fc0013ca 100644
---- a/pkgs/tools/misc/sacad/default.nix
-+++ b/pkgs/tools/misc/sacad/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, python3, jpegoptim, optipng }:
-+{ stdenv, python3, enableCompression ? true, jpegoptim, optipng }:
-+
-+assert enableCompression -> jpegoptim != null && optipng != null;
-+
- with python3.pkgs;
- let
-   inherit (python3.pkgs) buildPythonApplication fetchPypi;
-@@ -22,9 +25,8 @@ buildPythonApplication rec {
-     pillow
-     tqdm
-     web_cache
--    jpegoptim
--    optipng
--  ];
-+  ]
-+  ++ stdenv.lib.optional enableCompression [ jpegoptim optipng ];
+diff --git a/pkgs/development/python-modules/web_cache/default.nix b/pkgs/development/python-modules/web_cache/default.nix
+index 1d01cb9966b0..77bf0a2b8a08 100644
+--- a/pkgs/development/python-modules/web_cache/default.nix
++++ b/pkgs/development/python-modules/web_cache/default.nix
+@@ -12,6 +12,7 @@ buildPythonPackage rec {
+     sha256 = "05mmxf5f312mi9g417zad20f8v76wjm36b0v75x96diffccaafp0";
+   };
  
++  # ModuleNotFoundError: No module named 'tests'
    doCheck = false;
  
+   meta = with stdenv.lib; {
+diff --git a/pkgs/tools/misc/sacad/default.nix b/pkgs/tools/misc/sacad/default.nix
+index 5fb6fc0013ca..d34d56511d41 100644
+--- a/pkgs/tools/misc/sacad/default.nix
++++ b/pkgs/tools/misc/sacad/default.nix
+@@ -28,6 +28,7 @@ buildPythonApplication rec {
+   ]
+   ++ stdenv.lib.optional enableCompression [ jpegoptim optipng ];
+ 
++  # ModuleNotFoundError: No module named 'tests'
+   doCheck = false;
+ 
+   meta = {
