@@ -1,31 +1,36 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supervise: 1.1.0 -> 1.2.0
-Date: Wed, 31 Jan 2018 05:09:37 +0000
-Message-ID: <34443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supervise: 1.1.0 -> 1.2.0
+Date: Wed, 31 Jan 2018 05:09:38 +0000
+Message-ID: <34443.patch.729cf93ffb5f@nixpkgs.nixlore.dev>
+In-Reply-To: <34443@nixpkgs.nixlore.dev>
+References: <34443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34443/commits/729cf93ffb5f2c419f2ba3b8b0131775020e0256
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/supervise/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34443
-base-commit: 2e4aded366914d625a2f31208e8ac8548cb43a7e
+diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
+index b6e0700e47f9..c264b73b5023 100644
+--- a/pkgs/tools/system/supervise/default.nix
++++ b/pkgs/tools/system/supervise/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "supervise-${version}";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/catern/supervise/releases/download/v${version}/supervise-${version}.tar.gz";
+-    sha256 = "0i20znchvydk8ww31ka4b0wjkaizz38racwgvqj32idwhqgar5x2";
++    sha256 = "07v3197nf3jbx2w6jxzyk9b8p5qjj9irpr4jvv5lkfbi7s6rav3k";
+   };
+ 
+   meta = with stdenv.lib; {
