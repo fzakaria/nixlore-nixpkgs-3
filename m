@@ -1,27 +1,17 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GHC 8.4 package overrides
-Date: Wed, 31 Jan 2018 12:43:31 +0000
-Message-ID: <34404.rc165040272@nixpkgs.nixlore.dev>
-In-Reply-To: <34404.rc165004238@nixpkgs.nixlore.dev>
-References: <34404@nixpkgs.nixlore.dev> <34404.rc165004238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
+Date: Wed, 31 Jan 2018 12:50:20 +0000
+Message-ID: <34388.c361922676@nixpkgs.nixlore.dev>
+In-Reply-To: <34388@nixpkgs.nixlore.dev>
+References: <34388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404#discussion_r165040272
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388#issuecomment-361922676
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-> @@ -41,4 +41,1041 @@ self: super: {
-> [...]
-> +
-> +  # Undo the override in `configuration-common.nix`
-> +  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal; }; #pkgs.haskell.packages.ghc822.jailbreak-cabal;
-> +
-> +  ## On Hackage:
-> +
-> +  blaze-markup = overrideCabal super.blaze-markup (drv: {
-> +    ## On Hackage, awaiting for import
+another thing i don't understand is `security.acme.certs.<name>.webroot`. in nixcloud-webservices i'm using a constant here, which points to `/var/lib/acme/acme-challenges` for all my `security.acme.certs`.
 
-I think that's also automatable to a sufficient extent -- will do!
+i assume this value is closely coupled with the vhost abstraction in nginx you guys wrote, is that correct? i'd like to add a example value and a better description to it, any ideas what that could be?
