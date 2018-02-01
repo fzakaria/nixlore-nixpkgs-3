@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Headphone audio doesn't work anymore
-Date: Thu, 01 Feb 2018 13:35:56 +0000
-Message-ID: <34460.c362267528@nixpkgs.nixlore.dev>
-In-Reply-To: <34460@nixpkgs.nixlore.dev>
-References: <34460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncurses6: 20171125 -> 6.1
+Date: Thu, 01 Feb 2018 13:40:19 +0000
+Message-ID: <34477.c362268591@nixpkgs.nixlore.dev>
+In-Reply-To: <34477@nixpkgs.nixlore.dev>
+References: <34477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34460#issuecomment-362267528
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34477#issuecomment-362268591
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I though you meant bluetooth headphones. I actually have a problem with bluetooth audio, not with headphones connected via the headphone jack. Great. \o/
+(Darwin failure seems rather unrelated AFAICT)
