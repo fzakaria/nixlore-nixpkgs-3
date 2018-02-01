@@ -1,22 +1,26 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade kernel compiler to GCC 7.
-Date: Thu, 01 Feb 2018 08:24:49 +0000
-Message-ID: <34385.rc165284587@nixpkgs.nixlore.dev>
-In-Reply-To: <34385.patch.f1ffaf589989@nixpkgs.nixlore.dev>
-References: <34385@nixpkgs.nixlore.dev> <34385.patch.f1ffaf589989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xautolock: fix default defaults/examples, add assertions
+Date: Thu, 01 Feb 2018 08:31:43 +0000
+Message-ID: <34470.rc165285838@nixpkgs.nixlore.dev>
+In-Reply-To: <34470.rc165242380@nixpkgs.nixlore.dev>
+References: <34470@nixpkgs.nixlore.dev> <34470.rc165242380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34385#discussion_r165284587
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34470#discussion_r165285838
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12974,6 +12974,7 @@ with pkgs;
->      callPackage = newScope self;
->  
->      inherit kernel;
-> +    stdenv = overrideCC pkgs.stdenv kernel.buildCc;
+> diff --git a/nixos/modules/services/x11/xautolock.nix b/nixos/modules/services/x11/xautolock.nix
+> @@ -131,6 +129,12 @@ in
+>            assertion = cfg.killer != null -> cfg.killtime >= 10;
+>            message = "killtime has to be at least 10 minutes according to `man xautolock`";
+>          }
+> -      ];
+> +      ] ++ (lib.flip map [ "locker" "notifier" "nowlocker" "killer" ]
+> +        (option:
+> +        {
+> +          assertion = cfg."${option}" != null -> builtins.substring 0 1 cfg."${option}" == "/";
 
-@aszlig: I switched to the form you suggested. I also squashed commit 1+2 together as commit 2 became trivial.
+Yes, I think this should be done using a shell script.
