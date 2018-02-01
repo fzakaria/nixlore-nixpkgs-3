@@ -1,18 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Shady urls in texlive
-Date: Thu, 01 Feb 2018 11:45:26 +0000
-Message-ID: <34490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: enable official branding
+Date: Thu, 01 Feb 2018 11:53:29 +0000
+Message-ID: <34463.r93255046@nixpkgs.nixlore.dev>
+In-Reply-To: <34463@nixpkgs.nixlore.dev>
+References: <34463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34490
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34463#pullrequestreview-93255046
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat 
+Approved.
 
-Is there an explanation somewhere about these urls?: https://github.com/NixOS/nixpkgs/blob/eefa8d4191c113e8c325ff799bd2ac04e93a7e09/pkgs/tools/typesetting/tex/texlive/default.nix#L115
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34490
+Reviewed-by: garbas <garbas@users.noreply.github.com>
