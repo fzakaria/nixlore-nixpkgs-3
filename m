@@ -1,45 +1,33 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dovecot: fix CVE-2017-15132
+Subject: [PATCH 0/2] dovecot: fix CVE-2017-15132
 Date: Thu, 01 Feb 2018 03:05:36 +0000
-Message-ID: <34482.patch.7c34d16a3d74@nixpkgs.nixlore.dev>
-In-Reply-To: <34482@nixpkgs.nixlore.dev>
-References: <34482@nixpkgs.nixlore.dev>
+Message-ID: <34483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34482/commits/7c34d16a3d742552d961ab4819dbcdca97c77c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34483
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index ab1808c06477..98fae7e89919 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, perl, pkgconfig, systemd, openssl
-+{ stdenv, lib, fetchurl, fetchpatch, perl, pkgconfig, systemd, openssl
- , bzip2, zlib, inotify-tools, pam, libcap
- , clucene_core_2, icu, openldap
- # Auth modules
-@@ -46,6 +46,16 @@ stdenv.mkDerivation rec {
-     # so we can symlink plugins from several packages there.
-     # The symlinking needs to be done in NixOS.
-     ./2.2.x-module_dir.patch
-+    (fetchpatch {
-+      name = "CVE-2017-14132_part1.patch";
-+      url = https://github.com/dovecot/core/commit/1a29ed2f96da1be22fa5a4d96c7583aa81b8b060.patch;
-+      sha256 = "1pcfzxr8xlwbpa7z19grp7mlvdnan6ln8zw74dj4pdmynmlk4aw9";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2017-14132_part2.patch";
-+      url = https://github.com/dovecot/core/commit/a9b135760aea6d1790d447d351c56b78889dac22.patch;
-+      sha256 = "0082iid5rvjmh003xi9s09jld2rb31hbvni0yai1h1ggbmd5zf8l";
-+    })
-   ];
- 
-   configureFlags = [
+fixes CVE-2017-15132
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34483
+base-commit: be4c6311f3bc808cacff94e5e11240a7c37cbf9c
