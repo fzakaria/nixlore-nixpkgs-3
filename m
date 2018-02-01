@@ -1,17 +1,15 @@
-From: "rcherrueau" <rcherrueau@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: Make bsdtar available to extract boxes
-Date: Thu, 01 Feb 2018 09:36:09 +0000
-Message-ID: <34347.c362210370@nixpkgs.nixlore.dev>
-In-Reply-To: <34347@nixpkgs.nixlore.dev>
-References: <34347@nixpkgs.nixlore.dev>
+Subject: Re: vagrant: Adding image failed with "The executable 'bsdtar' was not found"
+Date: Thu, 01 Feb 2018 09:36:35 +0000
+Message-ID: <34264.closed.1517477795@nixpkgs.nixlore.dev>
+In-Reply-To: <34264@nixpkgs.nixlore.dev>
+References: <34264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34347#issuecomment-362210370
-X-GitHub-Login: rcherrueau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34264
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and it works. Thanks @aneeshusa.
-
-Fix #34264.
+Closed.
