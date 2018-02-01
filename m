@@ -1,31 +1,38 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlp: 1.0 -> 1.1
-Date: Thu, 01 Feb 2018 21:11:25 +0000
-Message-ID: <34504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlp: 1.0 -> 1.1
+Date: Thu, 01 Feb 2018 21:11:26 +0000
+Message-ID: <34504.patch.4311bebd45de@nixpkgs.nixlore.dev>
+In-Reply-To: <34504@nixpkgs.nixlore.dev>
+References: <34504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34504/commits/4311bebd45dea329914953a8dcc3a45ca2cf7bb9
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linrunner/TLP/blob/1.1/changelog
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/tlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34504
-base-commit: 51e188034cb32e37cfdffb46e60cdb12889746dc
+diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
+index 3614ec3bc68a..91eeb6b0a511 100644
+--- a/pkgs/tools/misc/tlp/default.nix
++++ b/pkgs/tools/misc/tlp/default.nix
+@@ -14,13 +14,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "tlp-${version}";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+         owner = "linrunner";
+         repo = "TLP";
+         rev = "${version}";
+-        sha256 = "0gq1y1qnzwyv7cw32g4ymlfssi2ayrbnd04y4l242k6n41d05bij";
++        sha256 = "01bhb9hdsck1g2s5jvafr3ywml9k2qz7x2cf42a3z8g5d23pdfpy";
+       };
+ 
+   makeFlags = [ "DESTDIR=$(out)"
