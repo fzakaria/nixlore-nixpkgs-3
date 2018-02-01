@@ -1,24 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] buildLinux: Add more overrides
-Date: Thu, 01 Feb 2018 19:00:54 +0000
-Message-ID: <34351.rc165454720@nixpkgs.nixlore.dev>
-In-Reply-To: <34351.rc164481367@nixpkgs.nixlore.dev>
-References: <34351@nixpkgs.nixlore.dev> <34351.rc164481367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libuv: 1.18.0 -> 1.19.1
+Date: Thu, 01 Feb 2018 19:05:57 +0000
+Message-ID: <34500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34351#discussion_r165454720
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34500
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -27,8 +35,13 @@
->                         hostPlatform != stdenv.buildPlatform
->  , extraMeta ? {}
->  , hostPlatform
-> +
-> +# easy overrides to hostPlatform.platform members
-> +, autoModules ? hostPlatform.platform.kernelAutoModules
+###### Motivation for this change
 
-Well conversely, could we just not add the extra parameters then? It looks like this PR does other things which are good/useful on their own.
+[Changelog](https://github.com/libuv/libuv/blob/fdf7c2ad1ddcd915cc9d8786b412f82427a6b12e/ChangeLog)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34500
+base-commit: 2fb4606f38deefa76da5d853645739f2faa315de
