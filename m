@@ -1,29 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_gegl=5F0=5F3:_0.3.26_=E2=86=92_0.3.28?=
-Date: Thu, 01 Feb 2018 22:14:03 +0000
-Message-ID: <34428.c362419997@nixpkgs.nixlore.dev>
-In-Reply-To: <34428@nixpkgs.nixlore.dev>
-References: <34428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] setup-hooks: Add autoPatchelfHook
+Date: Thu, 01 Feb 2018 22:22:10 +0000
+Message-ID: <34506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34428#issuecomment-362419997
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34506
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34428&attempt_id=none)
+I originally wrote this for packaging proprietary games in [Vuizvui](https://github.com/openlab-aux/vuizvui) but I thought it would be generally useful as we have a fair amount of proprietary software lurking around in nixpkgs, which are a bit tedious to maintain, especially when the library dependencies change after an update.
 
-Partial log (click to expand)
+So this setup hook searches for all ELF executables and libraries in the resulting output paths after install phase and uses `patchelf` to set the RPATH and interpreter according to what dependencies are available
+inside the builder.
+
+For example consider something like this:
+
+```nix
+stdenv.mkDerivation {
+  # ...
+  nativeBuildInputs = [ autoPatchelfHook ];
+  buildInputs = [ mesa zlib ];
+  # ...
+}
 ```
-shrinking /nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42/lib/babl-0.1/CIE.so
-shrinking /nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42/lib/babl-0.1/cairo.so
-shrinking /nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42/lib/babl-0.1/16bit.so
-shrinking /nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42/lib/libbabl-0.1.so.0.141.1
-strip is /nix/store/jwz859pxqj7sl2dbwvmxkx68jp774izb-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42/lib
-patching script interpreter paths in /nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42
-checking for references to /build in /nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42...
-/nix/store/bm6p9wxharvl821qwr2mcws393friss0-babl-0.1.42
-/nix/store/8sjp85647fjqy0hn3xfy4lwpbbgi3b4k-gexiv2-0.10.7
-```
+
+Whenever for example an executable requires `mesa` or `zlib`, the RPATH will automatically be set to the lib directory of the corresponding dependency.
+
+If the library dependency is required at runtime, an attribute called `runtimeDependencies` can be used to list dependencies that are added to all executables that are discovered unconditionally.
+
+Beside this, it also makes initial packaging of proprietary software easier, because one no longer has to manually figure out the dependencies in the first place.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34506
+base-commit: 78a17f5765f24ae24ee87224dad16862451295d2
