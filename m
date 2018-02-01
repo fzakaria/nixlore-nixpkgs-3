@@ -1,21 +1,28 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shady urls in texlive
-Date: Thu, 01 Feb 2018 16:44:46 +0000
-Message-ID: <34490.c362326328@nixpkgs.nixlore.dev>
-In-Reply-To: <34490@nixpkgs.nixlore.dev>
-References: <34490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: compute extraComponents from config
+Date: Thu, 01 Feb 2018 16:45:10 +0000
+Message-ID: <34494.rc165415710@nixpkgs.nixlore.dev>
+In-Reply-To: <34494.rc165397318@nixpkgs.nixlore.dev>
+References: <34494@nixpkgs.nixlore.dev> <34494.rc165397318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34490#issuecomment-362326328
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34494#discussion_r165415710
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@22459 As far as I understand we use same tarballs that are intended to be used by tlmgr and those are rolling-release only. There are also source files that doesn't seem to be updated [1] or you could probably fetch them from SVN [2]. This will probably require some major change to how our texlive is built.
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -0,0 +1,428 @@
+> [...]
+> +  "doorbird" = ps: with ps; [  ];
+> +  "isy994" = ps: with ps; [  ];
+> +  "notify.html5" = ps: with ps; [  ];
+> +  "sensor.mvglive" = ps: with ps; [  ];
+> +  "arduino" = ps: with ps; [  ];
+> +  "xiaomi_aqara" = ps: with ps; [  ];
+> +  "rpi_gpio" = ps: with ps; [  ];
+> +  "remember_the_milk" = ps: with ps; [ httplib2 ];
 
-As far as URL's go, they, indeed, don't point to any of the official sources. On the other hand, nix checks all the hashes for downloads so one can possibly audit those downloads for specific version of nixpkgs. I'm not sure if anybody does that, so de-facto, it seems, we are just trusting our maintainer (who, in this instance, is me) that they mirrored texlive packages as they were at the time. If you don't want to rely on trusting a maintainer you could: locally bump texlive version to use upstream rolling-release (there is a script [3] to bump the hashes), or you could work on changing texlive infrastructure in nixpkgs to use the official mirrors.
-
-[1] http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2017/
-[2] https://tug.org/texlive/svn/
-[3] https://github.com/NixOS/nixpkgs/blob/eefa8d4191c113e8c325ff799bd2ac04e93a7e09/pkgs/tools/typesetting/tex/texlive/default.nix#L39-L40
+The names on the left are component names, no need to normalize them.
+However, normalization is indeed important for finding the appropriate package. Is it the case that all `pname`s inside Nixpkgs should be normalized?
