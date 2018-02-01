@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: compute extraComponents from config
-Date: Thu, 01 Feb 2018 16:02:55 +0000
-Message-ID: <34494.rc165401742@nixpkgs.nixlore.dev>
-In-Reply-To: <34494.rc165396492@nixpkgs.nixlore.dev>
-References: <34494@nixpkgs.nixlore.dev> <34494.rc165396492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
+Date: Thu, 01 Feb 2018 16:29:51 +0000
+Message-ID: <34388.c362321265@nixpkgs.nixlore.dev>
+In-Reply-To: <34388@nixpkgs.nixlore.dev>
+References: <34388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34494#discussion_r165401742
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388#issuecomment-362321265
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-> @@ -17,13 +17,16 @@ in {
->              homeassistant = {
->                name = "Home";
->                time_zone = "UTC";
-> +              latitude = "0.0";
-> +              longitude = "0.0";
-
-I had to put something because this is a required part of the config. If you happen to know Atlantis' coordinates, I'd be happy to take them instead :)
+@zimbatm if you like it, please merge it. i didn't test 'our' work in production yet, so merge with care. and thanks for your effort, very much appreciated!
