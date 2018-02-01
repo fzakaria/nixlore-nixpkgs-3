@@ -1,15 +1,21 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udocker: init at 1.1.1
-Date: Thu, 01 Feb 2018 15:37:50 +0000
-Message-ID: <34493.c362303925@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2018 15:45:15 +0000
+Message-ID: <34493.rc165395744@nixpkgs.nixlore.dev>
 In-Reply-To: <34493@nixpkgs.nixlore.dev>
 References: <34493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34493#issuecomment-362303925
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34493#discussion_r165395744
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda : thank you for your advices! I think that I fixed everything...
+> diff --git a/pkgs/applications/virtualization/udocker/default.nix b/pkgs/applications/virtualization/udocker/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchFromGitHub, proot, patchelf, fakechroot, runc, python, pythonPackages, coreutils }:
+> +
+> +with pythonPackages;
+
+Better put `buildPythonApplication`, `simplejson`, etc. in the argument set.
