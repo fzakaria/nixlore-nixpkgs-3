@@ -1,15 +1,30 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtile: 0.10.4 -> 0.10.7
-Date: Thu, 01 Feb 2018 09:25:01 +0000
-Message-ID: <34465.c362207350@nixpkgs.nixlore.dev>
-In-Reply-To: <34465@nixpkgs.nixlore.dev>
-References: <34465@nixpkgs.nixlore.dev>
+Subject: Rewriting mk/build.mk in GHC HEAD derivation breaks developer workflow
+Date: Thu, 01 Feb 2018 09:35:06 +0000
+Message-ID: <34485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34465#issuecomment-362207350
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34485
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @adisbladis for jumping in with the xcffib bump. I've been running this successfully for a few hours now without encountering issues. Finally we have the power of the *Columns* layout :-)
+## Issue description
+
+I have a `shell.nix` file which inherits the build logic from the HEAD derivation along with additional development dependencies which I use to work on GHC. The motivation for doing this is so that all
+the configure flags are set correctly and in one place rather than having to duplicate the logic locally. 
+
+Some recent changes by @Ericson2314 broke this workflow as now running `configurePhase` overwrites my local `mk/build.mk`. I don't think the script should modify this file at all and instead directly set the necessary vars when running the commands which need them.
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34485
