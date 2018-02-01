@@ -1,23 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udocker: init at 1.1.1
-Date: Thu, 01 Feb 2018 12:56:41 +0000
-Message-ID: <34493.rc165347649@nixpkgs.nixlore.dev>
-In-Reply-To: <34493.patch.b2cf8cff7d43@nixpkgs.nixlore.dev>
-References: <34493@nixpkgs.nixlore.dev> <34493.patch.b2cf8cff7d43@nixpkgs.nixlore.dev>
+Subject: Re: Shady urls in texlive
+Date: Thu, 01 Feb 2018 13:12:02 +0000
+Message-ID: <34490.c362261427@nixpkgs.nixlore.dev>
+In-Reply-To: <34490@nixpkgs.nixlore.dev>
+References: <34490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34493#discussion_r165347649
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34490#issuecomment-362261427
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17453,6 +17453,8 @@ with pkgs;
->    testssl = callPackage ../applications/networking/testssl { };
->  
->    umurmur = callPackage ../applications/networking/umurmur { };
-> +  
-> +  udocker = callPackage ../applications/virtualization/udocker { };
+> Well it's shady if you don't have a legitimate source corroborating the hash no? :P
+> I don't actually see offhand where any hashes one could check are defined here...
 
-You can use `pythonPackages.callPackage` here
+Ah.  Fair enough.
+
+> Well, I can try submitting a PR but you know your way around this a lot better than I do.
+
+Haha, okay I understand --we've all been where you are before :).  If you think you might stick around, something like this can be a good way to gain familiarity and close the gap that prevents contributions next time something bugs ya.  For everyone's benefit.
+
+But I wouldn't mind, just LMK (here or on IRC since we're chatting there...)
