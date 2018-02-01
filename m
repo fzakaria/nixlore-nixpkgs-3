@@ -1,64 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnome3.mutter: add remote desktop support
-Date: Thu, 01 Feb 2018 22:44:42 +0000
-Message-ID: <34507.patch.7784e829343d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/pipewire: init
+Date: Thu, 01 Feb 2018 22:44:43 +0000
+Message-ID: <34507.patch.dfe7a54d1991@nixpkgs.nixlore.dev>
 In-Reply-To: <34507@nixpkgs.nixlore.dev>
 References: <34507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34507/commits/7784e829343da84e84c0a5f0e1811a18d7588a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34507/commits/dfe7a54d199173c1fc5037a28ac921049089b9f3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/mutter/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/services/desktops/pipewire.nix | 23 ++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 nixos/modules/services/desktops/pipewire.nix
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 39b2438a8f02..e1343d9977d7 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, stdenv, pkgconfig, gnome3, intltool, gobjectIntrospection, upower, cairo
- , pango, cogl, clutter, libstartup_notification, zenity, libcanberra_gtk3
- , libtool, makeWrapper, xkeyboard_config, libxkbfile, libxkbcommon, libXtst, libinput
--, libgudev, libwacom, xwayland, autoreconfHook }:
-+, pipewire, libgudev, libwacom, xwayland, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
-@@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--with-x"
-     "--disable-static"
-+    "--enable-remote-desktop"
-     "--enable-shape"
-     "--enable-sm"
-     "--enable-startup-notification"
-@@ -18,6 +19,15 @@ stdenv.mkDerivation rec {
-     "--with-xwayland-path=${xwayland}/bin/Xwayland"
-   ];
- 
-+  patches = [
-+    # Pipewire 0.1.8 compatibility
-+    (fetchurl {
-+      name = "mutter-pipewire-0.1.8-compat.patch";
-+      url = https://bugzilla.gnome.org/attachment.cgi?id=367356;
-+      sha256 = "10bx5zf11wwhhy686w11ggikk56pbxydpbk9fbd947ir385x92cz";
-+    })
-+  ];
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1942cca23d6e..6bb12378b3e9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -200,6 +200,7 @@
+   ./services/desktops/dleyna-renderer.nix
+   ./services/desktops/dleyna-server.nix
+   ./services/desktops/geoclue2.nix
++  ./services/desktops/pipewire.nix
+   ./services/desktops/gnome3/at-spi2-core.nix
+   ./services/desktops/gnome3/chrome-gnome-shell.nix
+   ./services/desktops/gnome3/evolution-data-server.nix
+diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+new file mode 100644
+index 000000000000..263a06156f84
+--- /dev/null
++++ b/nixos/modules/services/desktops/pipewire.nix
+@@ -0,0 +1,23 @@
++# pipewire service.
++{ config, lib, pkgs, ... }:
 +
-   propagatedBuildInputs = [
-     # required for pkgconfig to detect mutter-clutter
-     libXtst
-@@ -30,7 +40,7 @@ stdenv.mkDerivation rec {
-     gnome_desktop cairo pango cogl clutter zenity libstartup_notification
-     gnome3.geocode_glib libinput libgudev libwacom
-     libcanberra_gtk3 zenity xkeyboard_config libxkbfile
--    libxkbcommon
-+    libxkbcommon pipewire
-   ];
- 
-   preFixup = ''
++with lib;
++
++{
++  ###### interface
++  options = {
++    services.pipewire = {
++      enable = mkEnableOption "pipewire service";
++    };
++  };
++
++
++  ###### implementation
++  config = mkIf config.services.pipewire.enable {
++    environment.systemPackages = [ pkgs.pipewire ];
++
++    systemd.packages = [ pkgs.pipewire ];
++  };
++
++  meta.maintainers = with lib.maintainers; [ jtojnar ];
++}
