@@ -1,27 +1,18 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "throwup" <throwup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixuser: declarative user environments
-Date: Sat, 27 Jan 2018 12:28:08 +0000
-Message-ID: <9250.rc164270846@nixpkgs.nixlore.dev>
-In-Reply-To: <9250.patch.585aa6fb5242@nixpkgs.nixlore.dev>
-References: <9250@nixpkgs.nixlore.dev> <9250.patch.585aa6fb5242@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2018 23:08:59 +0000
+Message-ID: <9250.c362432678@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#discussion_r164270846
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-362432678
+X-GitHub-Login: throwup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nix__-rebuild.sh b/nixos/modules/installer/tools/nix__-rebuild.sh
-> @@ -19,73 +31,80 @@ fast=
-> [...]
-> -    case "$i" in
-> -      --help)
-> +    case "$i"_@flavour@ in
-> +      --help_*)
->          showSyntax
->          ;;
-> -      switch|boot|test|build|dry-build|dry-run|dry-activate|build-vm|build-vm-with-bootloader)
-> +      switch_*|boot_nixos|login_nixup|test_nixos|build_*|dry-build_nixos|dry-run_*|dry-activate_nixos|build-vm_nixos|build-vm-with-bootloader_nixos|edit_nixos)
+Sorry if I am asking something that should already be clear but is this:
+> @bjornfor Thanks for your interest! Indeed, it is planed to make all NixUP options that are available under "~/.nixup/profile.nix" also available in the NixOS configuration, probably under "users.extraUsers..profile". However, I'm just not so sure how to merge the options defined in NixOS and NixUP, yet. Should they just be added up? Should the options defined in NixOS be defaults that can be overwritten with NixUP, or should that be prohibited? If you have any suggestions or ideas that would be great! :)
 
-Doesn't this (and changes of commandline flags below) break the existing usage of `nixos-rebuild`?
+still a feature you intend to add? I like to define my system using a single git repository and would rather not link stuff to home directories manually. I read in another message, that this, based on how it's implemented, might "automatically" work, but I am not proficient enough at nix to judge that.
