@@ -1,33 +1,39 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: 1.18.0 -> 1.19.1
-Date: Thu, 01 Feb 2018 19:05:57 +0000
-Message-ID: <34500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: 1.18.0 -> 1.19.1
+Date: Thu, 01 Feb 2018 19:05:58 +0000
+Message-ID: <34500.patch.87cbb9ca8be7@nixpkgs.nixlore.dev>
+In-Reply-To: <34500@nixpkgs.nixlore.dev>
+References: <34500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34500/commits/87cbb9ca8be72dfbd741edeb300a62116f434a25
 X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Changelog](https://github.com/libuv/libuv/blob/fdf7c2ad1ddcd915cc9d8786b412f82427a6b12e/ChangeLog)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34500
-base-commit: 2fb4606f38deefa76da5d853645739f2faa315de
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 4075505f8dd8..59fd95eefeee 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -2,14 +2,14 @@
+ , ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.18.0";
++  version = "1.19.1";
+   name = "libuv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "0s71c2y4ll3vp463hsdk74q4hr7wprkxc2a4agw3za2hhzcb95pd";
++    sha256 = "020jap4xvjns1rgb2kvpf1nib3f2d5fyqh04afgkk32hiag0kn66";
+   };
+ 
+   postPatch = let
