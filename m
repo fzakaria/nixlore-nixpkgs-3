@@ -1,12 +1,12 @@
 From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] GHC 8.4 package overrides
-Date: Thu, 01 Feb 2018 18:11:47 +0000
-Message-ID: <34404.rc165441446@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2018 18:15:23 +0000
+Message-ID: <34404.rc165442348@nixpkgs.nixlore.dev>
 In-Reply-To: <34404.rc165004238@nixpkgs.nixlore.dev>
 References: <34404@nixpkgs.nixlore.dev> <34404.rc165004238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404#discussion_r165441446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404#discussion_r165442348
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,16 @@ Content-Transfer-Encoding: 8bit
 > +  blaze-markup = overrideCabal super.blaze-markup (drv: {
 > +    ## On Hackage, awaiting for import
 
-My guess is that `overrideCabal` cannot be used for those shadow attributes for some reason.. although I'm somewhat surprised, given how they are defined (same as normal, non-version-suffixed ones).
+For a bit more context -- the construction I'm using is:
+```
+ghcOrig.override (oldArgs: {
+    overrides = self: super:
+    with haskellLib; with self; {
+       ...
+        hspec-core = overrideCabal super.hspec-core_2_4_7 (drv: {
+            editedCabalFile = null;
+        });
+       ...
+    };
+}
+```
