@@ -1,31 +1,38 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <manuel@enigmage.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: 1.1.0 -> 1.3.0
-Date: Thu, 01 Feb 2018 12:09:45 +0000
-Message-ID: <34491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 1.1.0 -> 1.3.0
+Date: Thu, 01 Feb 2018 12:09:46 +0000
+Message-ID: <34491.patch.50ad91342007@nixpkgs.nixlore.dev>
+In-Reply-To: <34491@nixpkgs.nixlore.dev>
+References: <34491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34491/commits/50ad913420070468d1d30489dfc7176c48742fee
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34491
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 373adc42d229..f79d708ec5d7 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -40,13 +40,13 @@ in
+   stdenv.mkDerivation rec {
+     name = "signal-desktop-${version}";
+ 
+-    version = "1.1.0";
++    version = "1.3.0";
+ 
+     src =
+       if stdenv.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-          sha256 = "1v0ydfdgcnkh6rk7gmqbjrzpz56mw2gjmakz58gpn167ln7l1vkl";
++          sha256 = "047l3yyqvzyi5969r0n9cwdarsxfbssj415ysh57w7vkdp01axsr";
+         }
+       else
+         throw "Signal for Desktop is not currently supported on ${stdenv.system}";
