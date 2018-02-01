@@ -1,12 +1,12 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: fix CVE-2017-15132
-Date: Thu, 01 Feb 2018 03:31:55 +0000
-Message-ID: <34483.c362147990@nixpkgs.nixlore.dev>
-In-Reply-To: <34483@nixpkgs.nixlore.dev>
-References: <34483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [17.09] dovecot: fix CVE-2017-15132
+Date: Thu, 01 Feb 2018 03:32:16 +0000
+Message-ID: <34482.c362148043@nixpkgs.nixlore.dev>
+In-Reply-To: <34482@nixpkgs.nixlore.dev>
+References: <34482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34483#issuecomment-362147990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34482#issuecomment-362148043
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
