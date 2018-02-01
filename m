@@ -1,46 +1,70 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GHC 8.4 package overrides
-Date: Thu, 01 Feb 2018 18:00:01 +0000
-Message-ID: <34404.rc165438447@nixpkgs.nixlore.dev>
-In-Reply-To: <34404.rc165004238@nixpkgs.nixlore.dev>
-References: <34404@nixpkgs.nixlore.dev> <34404.rc165004238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uhd: 3.10.2.0 -> 3.10.3.0
+Date: Thu, 01 Feb 2018 18:04:52 +0000
+Message-ID: <34434.c362351582@nixpkgs.nixlore.dev>
+In-Reply-To: <34434@nixpkgs.nixlore.dev>
+References: <34434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404#discussion_r165438447
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34434#issuecomment-362351582
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-> @@ -41,4 +41,1041 @@ self: super: {
-> [...]
-> +
-> +  # Undo the override in `configuration-common.nix`
-> +  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal; }; #pkgs.haskell.packages.ghc822.jailbreak-cabal;
-> +
-> +  ## On Hackage:
-> +
-> +  blaze-markup = overrideCabal super.blaze-markup (drv: {
-> +    ## On Hackage, awaiting for import
+Looks good! Only thing is the `uhdImagesName` wasn't bumped:
+```diff
+From e42c827e2a7bb212ee0ac17e2d082734806a92f5 Mon Sep 17 00:00:00 2001
+From: Luke Adams <luke.adams@belljar.io>
+Date: Thu, 1 Feb 2018 11:52:16 -0600
+Subject: [PATCH] bump uhd images version
 
-@peti, I'm trying to replace the src-based override with these "shadow" attributes:
+---
+ pkgs/development/tools/misc/uhd/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/uhd/default.nix b/pkgs/development/tools/misc/uhd/default.nix
+index 8f7ef254cf8..25796561f71 100644
+--- a/pkgs/development/tools/misc/uhd/default.nix
++++ b/pkgs/development/tools/misc/uhd/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "EttusResearch";
+     repo = "uhd";
+-    rev = "release_003_010_003_000";
++    rev = "release_003_010_003_000"; # Also bump `uhdImagesName` below
+     sha256 = "1aj8qizbyz4shwawj3qlhl6pyyda59hhgm9cwrj7s5kfdi4vdlc3";
+   };
+ 
+@@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
+   # Build only the host software
+   preConfigure = "cd host";
+ 
+-  # Firmware images are downloaded (pre-built)
+-  uhdImagesName = "uhd-images_003.007.003-release";
++  # Firmware images are downloaded (pre-built) from:
++  # http://files.ettus.com/binaries/images/
++  uhdImagesName = "uhd-images_003.010.003.000-release";
+   uhdImagesSrc = fetchurl {
+-    url = "http://files.ettus.com/binaries/maint_images/archive/${uhdImagesName}.tar.gz";
+-    sha256 = "1pv5c5902041494z0jfw623ca29pvylrw5klybbhklvn5wwlr6cv";
++    url = "http://files.ettus.com/binaries/images/${uhdImagesName}.tar.gz";
++    sha256 = "198awvw6zsh19ydgx5qry5yc6yahdval9wjrsqbyj51pnr6s5qvy";
+   };
+ 
+   postPhases = [ "installFirmware" ];
+-- 
+2.15.1
 ```
-  hspec-core = overrideCabal super.hspec-core_2_4_7 (drv: {
-    editedCabalFile = null;
-  });
+May be helpful to add the following to prevent this issue in the future:
+```nix
+let
+  uhdVer = "003_010_003_000";
+in
+...
+  src = fetchFromGitHub {
+    rev = "release_${uhdVer}";
+  ...
+  uhdImagesName = "uhd-images_${lib.replaceStrings ["_"] ["."] uhdVer}-release";
 ```
-..and I'm getting:
-```
-FATAL:  failed to instantiate text-lens:  nix-instantiate packages.nix -A text-lens --argstr compiler ghc841 --show-trace
-error: while evaluating the attribute ‘propagatedBuildInputs’ of the derivation ‘text-lens-0.1.1’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute ‘propagatedBuildInputs’ of the derivation ‘lens-4.15.4’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘base-orphans-0.6’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute ‘propagatedBuildInputs’ of the derivation ‘hspec-2.4.7’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘hspec-core-2.4.7’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘silently-1.2.5’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘temporary-1.2.1.1’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘base-compat-0.9.3’ at /home/deepfire/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-infinite recursion encountered, at undefined position
-```
-Am I doing something obviously wrong?
+Or wherabouts
