@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: fix CVE-2017-15132
-Date: Thu, 01 Feb 2018 04:36:38 +0000
-Message-ID: <34483.c362156077@nixpkgs.nixlore.dev>
-In-Reply-To: <34483@nixpkgs.nixlore.dev>
-References: <34483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postfix: 3.2.3 -> 3.2.5 and correct license
+Date: Thu, 01 Feb 2018 04:44:26 +0000
+Message-ID: <34479.c362156991@nixpkgs.nixlore.dev>
+In-Reply-To: <34479@nixpkgs.nixlore.dev>
+References: <34479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34483#issuecomment-362156077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34479#issuecomment-362156991
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34483&attempt_id=none)
+Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34479&attempt_id=none)
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/mxji31xfx63iak66h09l8nn29yjlnay4-system-units.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ld14c9swgnd7zlsw07i15dskn2kkjwrs-user-units.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/i1k7bz9r2vmnhsk62rpydr759rjl3li2-etc.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/ffw64ivlasmjbxawzx4gsh0w3c51659h-nixos-system-machine-18.03.git.e27e026.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/80qa8nslrlnjppq67k7xjgsz80hsn7l7-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vkkinhgsm58nmjqb87dc9jdjyjv3n52p-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/i2bj9l32lympy6v8wly2gkkycra9gx0m-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/wwcn0hi9wkn8xgzb5x505pw3xjkbh46q-nixos-test-driver-dovecot.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7cawlmqrwjaaz138msl0b7f3a9fgk1a9-vm-test-run-dovecot.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/7cawlmqrwjaaz138msl0b7f3a9fgk1a9-vm-test-run-dovecot.drv' failed
+  CC      aarch64-softmmu/hw/arm/xlnx-ep108.o
+  CC      aarch64-softmmu/hw/arm/fsl-imx25.o
+  CC      aarch64-softmmu/hw/arm/imx25_pdk.o
+  LINK    ppc64abi32-linux-user/qemu-ppc64abi32
+  CC      arm-softmmu/gdbstub-xml.o
+building of '/nix/store/8ajd7n9qp21ljy10y92qnfczmq0ygx52-qemu-2.9.1.drv' timed out after 3200 seconds
+cannot build derivation '/nix/store/ivqw2q2jgzjvfps1gmxxp7qzhznr1ypg-nixos-test-driver.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7fmx995f2zxph3nqwjnscrq9ykp1z8b9-nixos-test-driver-dovecot.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/wznx42fnfhif5b3n6n9vfp96randw8jf-vm-test-run-dovecot.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/wznx42fnfhif5b3n6n9vfp96randw8jf-vm-test-run-dovecot.drv' failed
 ```
