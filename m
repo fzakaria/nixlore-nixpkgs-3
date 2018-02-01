@@ -1,28 +1,27 @@
-From: "aborsu" <aborsu@users.noreply.github.com>
+From: "ajarara" <ajarara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/jupyter: init service
-Date: Wed, 31 Jan 2018 20:55:03 +0000
-Message-ID: <33673.rc165183615@nixpkgs.nixlore.dev>
-In-Reply-To: <33673.patch.22ef965da38c@nixpkgs.nixlore.dev>
-References: <33673@nixpkgs.nixlore.dev> <33673.patch.22ef965da38c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] piwik is now matomo
+Date: Thu, 01 Feb 2018 02:13:48 +0000
+Message-ID: <34028.rc165243649@nixpkgs.nixlore.dev>
+In-Reply-To: <34028.patch.d431aed997ee@nixpkgs.nixlore.dev>
+References: <34028@nixpkgs.nixlore.dev> <34028.patch.d431aed997ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#discussion_r165183615
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34028#discussion_r165243649
+X-GitHub-Login: ajarara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
-> @@ -0,0 +1,179 @@
+> diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
+> +  nativeBuildInputs = [ makeWrapper ];
 > +
-> +let
-> +
-> +  cfg = config.services.jupyter;
-> +
-> +
-> +  kernels = (pkgs.jupyterKernels.create  {
-> +    kernelDefinitions = if cfg.kernels != null
+> +  # make-localhost-default-database-server.patch:
+> +  #   This changes the default value of the database server field
+> +  #   from 127.0.0.1 to localhost.
+> +  #   unix socket authentication only works with localhost,
+> +  #   but password-based SQL authentication works with both.
+> +  # TODO: is upstream interested in this?
 
-I've basically had to move the null check here now.
-I though of passing the `pkgs.jupyterKernels.defaultKernelConfig` as the default value for `jupyter.kernels`, but the it complains that it contains a reference to a derivation. (I can understand that having to build a derivation to create the doc is not the greatest).
+I would think so :)
