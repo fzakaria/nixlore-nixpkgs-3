@@ -1,26 +1,31 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xautolock: fix default defaults/examples, add assertions
-Date: Thu, 01 Feb 2018 14:09:28 +0000
-Message-ID: <34470.rc165365080@nixpkgs.nixlore.dev>
-In-Reply-To: <34470.rc165242380@nixpkgs.nixlore.dev>
-References: <34470@nixpkgs.nixlore.dev> <34470.rc165242380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php: 7.2.1 -> 7.2.2, xdebug: 2.6.0beta1 -> 2.6.0
+Date: Thu, 01 Feb 2018 14:10:14 +0000
+Message-ID: <34496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34470#discussion_r165365080
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34496
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xautolock.nix b/nixos/modules/services/x11/xautolock.nix
-> @@ -131,6 +129,12 @@ in
->            assertion = cfg.killer != null -> cfg.killtime >= 10;
->            message = "killtime has to be at least 10 minutes according to `man xautolock`";
->          }
-> -      ];
-> +      ] ++ (lib.flip map [ "locker" "notifier" "nowlocker" "killer" ]
-> +        (option:
-> +        {
-> +          assertion = cfg."${option}" != null -> builtins.substring 0 1 cfg."${option}" == "/";
+###### Motivation for this change
 
-Oh you are definitely right. Anyway, thank you for your great works!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34496
+base-commit: 9261f3b34391af21fe059ad13d27a009d4430b89
