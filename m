@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postfix: 3.2.3 -> 3.2.5 and correct license
-Date: Thu, 01 Feb 2018 08:35:22 +0000
-Message-ID: <34479.merged.1517474122@nixpkgs.nixlore.dev>
-In-Reply-To: <34479@nixpkgs.nixlore.dev>
-References: <34479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: init at 0.62.1
+Date: Thu, 01 Feb 2018 08:42:06 +0000
+Message-ID: <34188.c362196669@nixpkgs.nixlore.dev>
+In-Reply-To: <34188@nixpkgs.nixlore.dev>
+References: <34188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34479
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34188#issuecomment-362196669
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as 711f506e6a741868786e49c741ffb7600ffb7b18.
+@GrahamcOfBorg build home-assistant
+@GrahamcOfBorg test home-assistant
+
+@FRidh Please merge :)
+I will then create another PR with a suggestion for computing the necessary component dependencies from the config in the next days.
