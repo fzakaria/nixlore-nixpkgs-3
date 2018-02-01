@@ -1,15 +1,15 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox will not install when run
-Date: Thu, 01 Feb 2018 02:33:15 +0000
-Message-ID: <34370.c362139231@nixpkgs.nixlore.dev>
-In-Reply-To: <34370@nixpkgs.nixlore.dev>
-References: <34370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add setFunctionArgs lib function.
+Date: Thu, 01 Feb 2018 02:38:16 +0000
+Message-ID: <34466.c362140037@nixpkgs.nixlore.dev>
+In-Reply-To: <34466@nixpkgs.nixlore.dev>
+References: <34466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34370#issuecomment-362139231
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34466#issuecomment-362140037
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be nice if `pkgs/build-support/build-fhs-userenv/chroot-user.rb` were changed to mount `users.extraUsers.john.home` to `/home`. Just not sure how to get that value into the script.
+I'd also like to use it for my soon-to-be-public setupcfg2nix. It's silly to produce a function from plain data, and we're not getting rid of callPackage any time soon as far as I know...
