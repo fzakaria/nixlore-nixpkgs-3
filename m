@@ -1,41 +1,32 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rust: update jobserver-rs for rust platform builds
-Date: Thu, 01 Feb 2018 21:49:23 +0000
-Message-ID: <34505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustc: don't disable locked deps
+Date: Thu, 01 Feb 2018 21:49:24 +0000
+Message-ID: <34505.patch.ec1848bb7ee4@nixpkgs.nixlore.dev>
+In-Reply-To: <34505@nixpkgs.nixlore.dev>
+References: <34505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34505/commits/ec1848bb7ee482e703fef20fe8b65cfda5f7e013
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the following error that sometimes occurred during rust builds with nix:
-```
-thread '<unnamed>' panicked at 'failed to acquire jobserver token: Resource temporarily unavailable (os error 11)', src/librustc_trans/back/write.rs:1619:28
-note: Run with `RUST_BACKTRACE=1` for a backtrace.
-error: failed to acquire jobserver token: Resource temporarily unavailable (os error 11)
-```
-I can cleanup the changes to cargo / rust build support before merging if the general idea for these changes is accepted.
-
-Cargo is now built from the rust source tarball as that's the way upstream recommends, see https://github.com/rust-lang/cargo/commit/5c9665f41c6b4d3b99d3b9f8b48a286f5f154692#commitcomment-27271420 and it also needs the patch so it was easiest to just make it use the same source tree.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Use upstream deps.
 ---
+ pkgs/development/compilers/rust/rustc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34505
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 9d6f641bc46c..5bbedc951a13 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation {
+   # We need rust to build rust. If we don't provide it, configure will try to download it.
+   configureFlags = configureFlags
+                 ++ [ "--enable-local-rust" "--local-rust-root=${rustPlatform.rust.rustc}" "--enable-rpath" ]
+-                ++ [ "--enable-vendor" "--disable-locked-deps" ]
++                ++ [ "--enable-vendor" ]
+                 # ++ [ "--jemalloc-root=${jemalloc}/lib"
+                 ++ [ "--default-linker=${targetPackages.stdenv.cc}/bin/cc" "--default-ar=${targetPackages.stdenv.cc.bintools}/bin/ar" ]
+                 ++ optional (!forceBundledLLVM) [ "--enable-llvm-link-shared" ]
