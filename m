@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Chemistry-related commits, jmol init, bumped pymol, avogadro and tidied up all-packages.nix
-Date: Wed, 31 Jan 2018 17:24:07 +0000
-Message-ID: <31876.c362006247@nixpkgs.nixlore.dev>
-In-Reply-To: <31876@nixpkgs.nixlore.dev>
-References: <31876@nixpkgs.nixlore.dev>
+Subject: Re: Fix fallout from GCC 7
+Date: Thu, 01 Feb 2018 13:39:20 +0000
+Message-ID: <31747.c362268350@nixpkgs.nixlore.dev>
+In-Reply-To: <31747@nixpkgs.nixlore.dev>
+References: <31747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31876#issuecomment-362006247
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747#issuecomment-362268350
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the OpenGL tip. I have tried avogadro 1.2.0, but the segfault problem on NixOS is the same.
+@dezgeg Do you know why the `nixos:gcc-7` job on Hydra is configured to evaluate `pkgs/top-level/release.nix` instead of `nixos/release.nix`. I'd like to change that to see if how the nixos tests are doing.
