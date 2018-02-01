@@ -1,24 +1,29 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 4.15 breakage tracking
-Date: Thu, 01 Feb 2018 13:16:10 +0000
-Message-ID: <34459.c362262562@nixpkgs.nixlore.dev>
-In-Reply-To: <34459@nixpkgs.nixlore.dev>
-References: <34459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: 8.0.1428 -> 8.0.1451
+Date: Thu, 01 Feb 2018 13:34:32 +0000
+Message-ID: <34495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34459#issuecomment-362262562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34495
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay so nvidia failure may be fixed by simply updating versions.  Unfortunately it appears mapping the descriptions from the download page to our naming (stable/beta/etc.) is beyond me :P.
+https://github.com/vim/vim/compare/v8.0.1428...v8.0.1451
 
-Particularly, should we use the "long-term" branch for stable, or....?
-(related: while short-term is still at 387.34, the archive shows 387.111 has come... which is what Debian uses presently?)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Anyway hopefully the versions make more sense to someone else :).
+---
 
-cc @MP2E @vcunat @andersk can you help putting together an update for the nvidia driver? (cc'ing sampling of folks from recent issues re:4.14 problems and commit history)
-
-Testing with 390.25 (LTS) fixes the build, but not sure if this is right (or how to reasonably trigger evaluation involving all of the hashes).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34495
+base-commit: 42b9b8f7c8687cb26e69c3559e0e1346fb0e680f
