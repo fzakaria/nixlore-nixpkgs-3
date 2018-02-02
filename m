@@ -1,33 +1,37 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rofi: 1.4.2 -> 1.5.0
-Date: Fri, 02 Feb 2018 08:40:32 +0000
-Message-ID: <34519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rofi: 1.4.2 -> 1.5.0
+Date: Fri, 02 Feb 2018 08:40:33 +0000
+Message-ID: <34519.patch.d4258c563749@nixpkgs.nixlore.dev>
+In-Reply-To: <34519@nixpkgs.nixlore.dev>
+References: <34519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519/commits/d4258c5637490629ad0e9d7ec5975e83a030ee6f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rofi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Does not build on my machine... though I have no time to investigate right now.
-
-Feel free to reuse this patch.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34519
-base-commit: 8c7a1b4cf59a83faa383340fa1659515ab74c2c1
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index bdf14c03bcc2..03414375d9bf 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -4,12 +4,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.4.2";
++  version = "1.5.0";
+   name = "rofi-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/DaveDavenport/rofi/releases/download/${version}/${name}.tar.gz";
+-    sha256 = "0ys7grazqz5hw3nx2393df54ykcd5gw0zn66kik5fvzijpg3qfcx";
++    sha256 = "0h068wqf0n6gmil2g3lh263pm7spkp4k5rxbnfp52n8izqgyf7al";
+   };
+ 
+   preConfigure = ''
