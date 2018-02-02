@@ -1,15 +1,15 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lisp-modules shell.nix broken?
-Date: Tue, 30 Jan 2018 20:41:26 +0000
-Message-ID: <32395.closed.1517344886@nixpkgs.nixlore.dev>
-In-Reply-To: <32395@nixpkgs.nixlore.dev>
-References: <32395@nixpkgs.nixlore.dev>
+Subject: Re: lisp-modules generation broke/flaky?
+Date: Fri, 02 Feb 2018 02:31:36 +0000
+Message-ID: <32344.c362467388@nixpkgs.nixlore.dev>
+In-Reply-To: <32344@nixpkgs.nixlore.dev>
+References: <32344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32395
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32344#issuecomment-362467388
+X-GitHub-Login: SquircleSpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Pgloader’s circular dependency is resolved in the latest quicklisp dist. I’m going to just try updating the quicklisp distinfo and reruning quicklisp-to-nix.
