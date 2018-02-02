@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: fix build
-Date: Fri, 02 Feb 2018 18:49:54 +0000
-Message-ID: <34537.rc165727328@nixpkgs.nixlore.dev>
-In-Reply-To: <34537.patch.d834ae3cbbda@nixpkgs.nixlore.dev>
-References: <34537@nixpkgs.nixlore.dev> <34537.patch.d834ae3cbbda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-packages.json-diff: init at 0.5.2
+Date: Fri, 02 Feb 2018 19:01:17 +0000
+Message-ID: <34327.r93721856@nixpkgs.nixlore.dev>
+In-Reply-To: <34327@nixpkgs.nixlore.dev>
+References: <34327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34537#discussion_r165727328
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34327#pullrequestreview-93721856
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-> @@ -14,11 +14,14 @@ buildPythonPackage rec {
-> [...]
-> -  propagatedBuildInputs = [ Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pypandoc pyserial dateutil requests tox pandoc unicorn intervaltree ];
-> +  propagatedBuildInputs = [ Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pyserial dateutil requests tox unicorn intervaltree ];
->  
->    disabled = isPy3k;
->    doCheck = false; # no setuptools tests for the package
->  
-> +  # Can be removed when 3.12.0 is released
-> +  patches = [ ./remove-pypandoc.patch ];
+Approved.
 
-Better use `fetchPatch` with https://github.com/Gallopsled/pwntools/pull/1098.patch.
+Built and tested this, works without problems
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
