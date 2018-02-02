@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udocker: init at 1.1.1
-Date: Fri, 02 Feb 2018 11:27:21 +0000
-Message-ID: <34493.c362561663@nixpkgs.nixlore.dev>
-In-Reply-To: <34493@nixpkgs.nixlore.dev>
-References: <34493@nixpkgs.nixlore.dev>
+Subject: Re: haskell-ide-engine broken
+Date: Fri, 02 Feb 2018 11:37:39 +0000
+Message-ID: <34447.c362563627@nixpkgs.nixlore.dev>
+In-Reply-To: <34447@nixpkgs.nixlore.dev>
+References: <34447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34493#issuecomment-362561663
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34447#issuecomment-362563627
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But according to https://github.com/indigo-dc/udocker/blob/master/tox.ini, tox should simply call `python -m unittest discover --pattern='*_tests.py'` I believe.
-I think it is generally not advised to use tox inside Nixpkgs, but @FRidh can certainly clarify this.
+I have to say, the fact that almost all those HIE packages were broken within 2 weeks after their addition and that nobody seems to bother fixing them does suggest that this code should probably not be in Nixpkgs.
