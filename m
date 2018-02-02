@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tlp: 1.0 -> 1.1
-Date: Fri, 02 Feb 2018 04:27:34 +0000
-Message-ID: <34504.c362483033@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2018 04:28:19 +0000
+Message-ID: <34504.merged.1517545699@nixpkgs.nixlore.dev>
 In-Reply-To: <34504@nixpkgs.nixlore.dev>
 References: <34504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34504#issuecomment-362483033
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34504
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34504&attempt_id=none)
-
-Partial log (click to expand)
-```
-Package ‘tlp-1.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/tools/misc/tlp/default.nix:63 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Merged into master as 65170e9404c4253b04a54ede419c5d99975344ee.
