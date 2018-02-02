@@ -1,45 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_poppler=5Fdata:_0.4.7_=E2=86=92_0.4.8?=
-Date: Fri, 02 Feb 2018 23:21:58 +0000
-Message-ID: <34541.patch.a711891a831e@nixpkgs.nixlore.dev>
-In-Reply-To: <34541@nixpkgs.nixlore.dev>
-References: <34541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bonfire: bump arrow dependency (fixes build)
+Date: Fri, 02 Feb 2018 23:39:12 +0000
+Message-ID: <34542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34541/commits/a711891a831e853f54d86878d0065ba6aba37f47
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34542
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/poppler-data/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/misc/poppler-data/default.nix b/pkgs/data/misc/poppler-data/default.nix
-index f0f6505cb247..5c8e0970518b 100644
---- a/pkgs/data/misc/poppler-data/default.nix
-+++ b/pkgs/data/misc/poppler-data/default.nix
-@@ -1,18 +1,14 @@
--{ fetchurl, stdenv }:
-+{ fetchurl, stdenv, cmake, ninja }:
- 
- stdenv.mkDerivation rec {
--  name = "poppler-data-0.4.7";
-+  name = "poppler-data-0.4.8";
- 
-   src = fetchurl {
-     url = "http://poppler.freedesktop.org/${name}.tar.gz";
--    sha256 = "1pm7wg6xqj4sppb5az4pa7psfdk4yxxkw52j85bm9fksibcb0lp7";
-+    sha256 = "0wi8yyynladny51r4q53z7ygh7y491ayp8nqqv6wqqzjc60s35hh";
-   };
- 
--  postPatch = ''
--    sed -i 's,$(datadir)/pkgconfig,$(prefix)/lib/pkgconfig,g' Makefile
--  '';
--
--  installFlags = [ "prefix=$(out)" ];
-+  nativeBuildInputs = [ cmake ninja ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://poppler.freedesktop.org/;
+package on master is broken due to a newer arrow package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34542
+base-commit: c70c9649eaca0409b7104a02193cd81ee8e5103a
