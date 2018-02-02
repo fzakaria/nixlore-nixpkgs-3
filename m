@@ -1,20 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.aiohttp: 2.3.9 -> 2.3.10
-Date: Fri, 02 Feb 2018 15:14:07 +0000
-Message-ID: <34528.c362613423@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2018 15:14:09 +0000
+Message-ID: <34528.c362613431@nixpkgs.nixlore.dev>
 In-Reply-To: <34528@nixpkgs.nixlore.dev>
 References: <34528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34528#issuecomment-362613423
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34528#issuecomment-362613431
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34528&attempt_id=none)
-
-Partial log (click to expand)
-```
-error: attribute 'aiohttp' in selection path 'aiohttp' not found
-```
+@GrahamcOfBorg build python3.pkgs.aiohttp
