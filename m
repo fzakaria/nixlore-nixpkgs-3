@@ -1,46 +1,33 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: 1.1.1 -> 1.1.2
-Date: Fri, 02 Feb 2018 08:10:56 +0000
-Message-ID: <34516.patch.490ae6a50e82@nixpkgs.nixlore.dev>
-In-Reply-To: <34516@nixpkgs.nixlore.dev>
-References: <34516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doxygen: 1.8.11 -> 1.8.14
+Date: Fri, 02 Feb 2018 08:11:31 +0000
+Message-ID: <34517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34516/commits/490ae6a50e829224defa9ab19ae2b092414f82c7
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34517
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index 1c5767d17f4b..438ae26f06f3 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "tiled-${version}";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "bjorn";
-     repo = "tiled";
-     rev = "v${version}";
--    sha256 = "1c6n5xshadxv5qwv8kfrj1kbfnkvx6nyxc9p4mpzkjrkxw1b1qf1";
-+    sha256 = "1bzp89914rlrwf2whky3fx10rwxqiwbw9acyqllvam3l4hmv4nlz";
-   };
- 
-   nativeBuildInputs = [ pkgconfig qmake ];
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
-       bsd2	# libtiled and tmxviewer
-       gpl2Plus	# all the rest
-     ];
-+    maintainers = with maintainers; [ dywedir ];
-     platforms = platforms.linux;
-   };
- }
+Update doxygen version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34517
+base-commit: 65170e9404c4253b04a54ede419c5d99975344ee
