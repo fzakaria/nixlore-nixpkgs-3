@@ -1,15 +1,19 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] digitalbitbox: init at 2.2.2
-Date: Thu, 01 Feb 2018 15:25:51 +0000
-Message-ID: <33787.r93313293@nixpkgs.nixlore.dev>
-In-Reply-To: <33787@nixpkgs.nixlore.dev>
-References: <33787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyxml-2: 4.0.1 -> 6.0.0
+Date: Fri, 02 Feb 2018 02:58:41 +0000
+Message-ID: <33950.r93507919@nixpkgs.nixlore.dev>
+In-Reply-To: <33950@nixpkgs.nixlore.dev>
+References: <33950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33787#pullrequestreview-93313293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33950#pullrequestreview-93507919
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Can confirm that this builds. Also the only (non-broken) package dependent on this library (lgogdownloader) builds as well.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
