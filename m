@@ -1,17 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhd: 3.10.2.0 -> 3.10.3.0
-Date: Fri, 02 Feb 2018 19:49:10 +0000
-Message-ID: <34434.c362687999@nixpkgs.nixlore.dev>
-In-Reply-To: <34434@nixpkgs.nixlore.dev>
-References: <34434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendropy: init at 4.3.0
+Date: Fri, 02 Feb 2018 19:50:47 +0000
+Message-ID: <34533.rc165742718@nixpkgs.nixlore.dev>
+In-Reply-To: <34533.rc165730770@nixpkgs.nixlore.dev>
+References: <34533@nixpkgs.nixlore.dev> <34533.rc165730770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34434#issuecomment-362687999
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34533#discussion_r165742718
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra can build gnuradio again with pinning boost to 1.65 (https://hydra.nixos.org/build/68382505). I will rebase this PR and revert it back to default boost version (1.66), since nox-review could build it successfully.
+> diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  name    = "${pname}-${version}";
 
-CC @fpletz
+There shouldn't be any. Did you rebase on latest master?
+Btw, `name` is optional only for `buildPythonPackage` and `buildPythonApplication`.
