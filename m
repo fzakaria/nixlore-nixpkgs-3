@@ -1,41 +1,25 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/plasma5: Fix font style names in kdeglobals
-Date: Fri, 02 Feb 2018 13:54:06 +0000
-Message-ID: <34526.patch.77a607aa88d5@nixpkgs.nixlore.dev>
-In-Reply-To: <34526@nixpkgs.nixlore.dev>
-References: <34526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
+Date: Fri, 02 Feb 2018 13:54:11 +0000
+Message-ID: <34388.c362592344@nixpkgs.nixlore.dev>
+In-Reply-To: <34388@nixpkgs.nixlore.dev>
+References: <34388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34526/commits/77a607aa88d505f5ad54624ebeea83b320792e4a
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388#issuecomment-362592344
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/desktop-managers/plasma5.nix        | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+@zimbatm @fpletz 
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 17a2cde3a65d..4c76ce0bb195 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -47,6 +47,18 @@ in
-             ${getBin config.hardware.pulseaudio.package}/bin/pactl load-module module-device-manager "do_routing=1"
-           ''}
- 
-+          if [ -f "$HOME/.config/kdeglobals" ]
-+          then
-+              # Remove extraneous font style names.
-+              # See also: https://phabricator.kde.org/D9070
-+              ${getBin pkgs.gnused}/bin/sed -i "$HOME/.config/kdeglobals" \
-+                  -e '/^fixed=/ s/,Regular$//' \
-+                  -e '/^font=/ s/,Regular$//' \
-+                  -e '/^menuFont=/ s/,Regular$//' \
-+                  -e '/^smallestReadableFont=/ s/,Regular$//' \
-+                  -e '/^toolBarFont=/ s/,Regular$//'
-+          fi
-+
-           exec "${getBin plasma5.plasma-workspace}/bin/startkde"
-         '';
-       };
+# regarding default values
+at the moment this is the most important patch so that domain is always assigned to a resonable value (not null but a string) by default. this is an important patch, since i want to read the certificates directly and don't have to check if they are null and then "otherwise" use the attrName.
+
+# regarding restart/reload
+creating the new `reload` and `restart` targets was motivated by the idea that one can merge the different configs for a single domain so `nixcloud.email` could use the same TLS certificates as `nixcloud.webservices` but since merging does not work our current solution is to use seperate certs for these two use-cases.
+
+this usage still does not exceed the quota of weekly certs of 4. 
+
+we could basically drop this from the PR and maybe create a new abstraction: `security.TLS` which uses `security.acme` as a backend.
