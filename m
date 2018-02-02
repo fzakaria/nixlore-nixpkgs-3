@@ -1,17 +1,25 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhd: 3.10.2.0 -> 3.10.3.0
-Date: Fri, 02 Feb 2018 19:07:30 +0000
-Message-ID: <34434.c362676647@nixpkgs.nixlore.dev>
-In-Reply-To: <34434@nixpkgs.nixlore.dev>
-References: <34434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendropy: init at 4.3.0
+Date: Fri, 02 Feb 2018 19:10:06 +0000
+Message-ID: <34533.rc165732804@nixpkgs.nixlore.dev>
+In-Reply-To: <34533.rc165730770@nixpkgs.nixlore.dev>
+References: <34533@nixpkgs.nixlore.dev> <34533.rc165730770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34434#issuecomment-362676647
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34533#discussion_r165732804
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome!
+> diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  name    = "${pname}-${version}";
 
-I got emailed about 9c6a17c5243d785c345a681ada4f0a4e9227953d since you referenced it in your issue. I need to test this weekend but pinning the boost version may cause gnuradio building to fail as it uses latest boost. If so this pr may want to revert that commit?
+I tried omitting name but that resulted in a failure when I tried locally
