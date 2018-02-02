@@ -1,16 +1,18 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] samtools-old: init at 0.1.19
-Date: Fri, 02 Feb 2018 20:22:33 +0000
-Message-ID: <34530.c362696437@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2018 20:36:50 +0000
+Message-ID: <34530.c362699883@nixpkgs.nixlore.dev>
 In-Reply-To: <34530@nixpkgs.nixlore.dev>
 References: <34530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34530#issuecomment-362696437
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34530#issuecomment-362699883
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know enough about nix yet to follow your suggestion. However, from what I gathered I'd have to override almost every attribute in the existing samtools derivation.
-Diferent url and homepage, different dependencies, checks, and installation. The only thing in common is the description, license and `zlib` dependency.
+Then it doesn't make much sense, you're right.
+You might however want to rename the attribute to `samtools_0_1_19` as this is more common in Nixpkgs and put the derivation in the same folder as samtools.
+
+To learn more about `overrideAttrs`, look [here](https://nixos.org/nixpkgs/manual/#sec-overrides).
