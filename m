@@ -1,15 +1,18 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiofile: Update Patch File Location
-Date: Fri, 02 Feb 2018 18:17:37 +0000
-Message-ID: <34535.merged.1517595457@nixpkgs.nixlore.dev>
-In-Reply-To: <34535@nixpkgs.nixlore.dev>
-References: <34535@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Fri, 02 Feb 2018 18:21:29 +0000
+Message-ID: <34387.c362664141@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34535
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-362664141
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6fb8e3c094f48e0812a3cc5b9033f8e453e6276.
+That's our best theory for the failure, right? Haha I thought I was joking... :grin: 
+
+Since it takes forever to build, can either of you post a working log?
+Comparing with failed build might tease out its secrets...
