@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: fix build
-Date: Fri, 02 Feb 2018 19:51:54 +0000
-Message-ID: <34537.c362688746@nixpkgs.nixlore.dev>
-In-Reply-To: <34537@nixpkgs.nixlore.dev>
-References: <34537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-aiohttp: disable tests
+Date: Fri, 02 Feb 2018 19:52:18 +0000
+Message-ID: <34529.c362688868@nixpkgs.nixlore.dev>
+In-Reply-To: <34529@nixpkgs.nixlore.dev>
+References: <34529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34537#issuecomment-362688746
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34529#issuecomment-362688868
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34537&attempt_id=none)
-
-Partial log (click to expand)
-```
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/hex'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/disablenx'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/shellcraft'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/errno'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/cyclic'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/template'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/constgrep'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/elfpatch'...
-wrapping `/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0/bin/scramble'...
-/nix/store/196aivvnsmshjriszrsfbprh2y896wss-python2.7-pwntools-3.11.0
-```
+@FRidh is quite picky about that. I don't know why :)
