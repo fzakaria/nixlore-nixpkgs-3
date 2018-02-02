@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysam: init at 0.13
-Date: Fri, 02 Feb 2018 20:45:06 +0000
-Message-ID: <34532.c362702161@nixpkgs.nixlore.dev>
-In-Reply-To: <34532@nixpkgs.nixlore.dev>
-References: <34532@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Fri, 02 Feb 2018 20:45:24 +0000
+Message-ID: <34387.c362702236@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34532#issuecomment-362702161
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-362702236
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.pysam python3.pkgs.pysam
+
+[my9pnv0yd9wdblk0lzjk0w49rik53jax-sage-8.1.drv.bz2.log](https://github.com/NixOS/nixpkgs/files/1690779/my9pnv0yd9wdblk0lzjk0w49rik53jax-sage-8.1.drv.bz2.log)
