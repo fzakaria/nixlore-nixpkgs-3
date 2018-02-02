@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "A1ve5" <A1ve5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-ide-engine broken
-Date: Fri, 02 Feb 2018 11:37:39 +0000
-Message-ID: <34447.c362563627@nixpkgs.nixlore.dev>
-In-Reply-To: <34447@nixpkgs.nixlore.dev>
-References: <34447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udocker: init at 1.1.1
+Date: Fri, 02 Feb 2018 11:43:48 +0000
+Message-ID: <34493.c362564836@nixpkgs.nixlore.dev>
+In-Reply-To: <34493@nixpkgs.nixlore.dev>
+References: <34493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34447#issuecomment-362563627
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34493#issuecomment-362564836
+X-GitHub-Login: A1ve5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have to say, the fact that almost all those HIE packages were broken within 2 weeks after their addition and that nobody seems to bother fixing them does suggest that this code should probably not be in Nixpkgs.
+@dotlambda our jenkins is running: nosetests -v tests/unit_tests.py --with-xcoverage --cover-package=udocker
