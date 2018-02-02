@@ -1,33 +1,36 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "Venkateswara Rao Mandela" <venkat.mandela@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doxygen: 1.8.11 -> 1.8.14
-Date: Fri, 02 Feb 2018 08:11:31 +0000
-Message-ID: <34517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doxygen: 1.8.11 -> 1.8.14
+Date: Fri, 02 Feb 2018 08:11:32 +0000
+Message-ID: <34517.patch.4d67e663aea9@nixpkgs.nixlore.dev>
+In-Reply-To: <34517@nixpkgs.nixlore.dev>
+References: <34517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34517/commits/4d67e663aea9105128e287f2ee8b94c6ae284e5b
 X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update doxygen version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/documentation/doxygen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34517
-base-commit: 65170e9404c4253b04a54ede419c5d99975344ee
+diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+index c803de9e0247..05418aa39a8c 100644
+--- a/pkgs/development/tools/documentation/doxygen/default.nix
++++ b/pkgs/development/tools/documentation/doxygen/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+ 
+-  name = "doxygen-1.8.11";
++  name = "doxygen-1.8.14";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.stack.nl/pub/users/dimitri/${name}.src.tar.gz";
+-    sha256 = "0ja02pm3fpfhc5dkry00kq8mn141cqvdqqpmms373ncbwi38pl35";
++    sha256 = "d1757e02755ef6f56fd45f1f4398598b920381948d6fcfa58f5ca6aa56f59d4d";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
