@@ -1,42 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openafs: Refactor and introduce server module
-Date: Fri, 02 Feb 2018 09:24:38 +0000
-Message-ID: <17106.c362532226@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2018 09:38:08 +0000
+Message-ID: <17106.c362535497@nixpkgs.nixlore.dev>
 In-Reply-To: <17106@nixpkgs.nixlore.dev>
 References: <17106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17106#issuecomment-362532226
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17106#issuecomment-362535497
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it with:
+Setting up an AFS server is much more complicated than just enabling a nixos module. You need a running Kerberos 5 server setup, to start with. You have to create a kerberos principal (i.e. account) with a special name ("afs/your-chosen-cell-name") and export that to the specific keytab ("/etc/openafs/server/rxkad.keytab").
 
-```nix
-{
-  services.openafsServer = {
-    enable = true;
-    cellServDB = [{
-      ip = "127.0.0.1"; dnsname = "localhost";
-    }];
-    cellName = "localhost";
-  };
-  services.kerberos_server.enable = true;
-}
-```
+This is really involved and way beyond the scope of the option description. It is documented in the Quick Start Guide, which, now, gets installed with the openafs package. But generally speaking, somebody who wants to setup an AFS server knows that this guide exists and is already following it while setting up the nixos service.
 
-However I need still need a keytab:
-```console
-$ sudo systemctl status openafs-server.service
-● openafs-server.service - OpenAFS server
-   Loaded: loaded (/nix/store/ghlkq2hnkv8pcyxiam9sjl7mb9jclllx-unit-openafs-server.service/openafs-server.service; enabled; vendor preset: enabled)
-   Active: inactive (dead)
-Condition: start condition failed at Fri 2018-02-02 09:17:45 GMT; 4min 39s ago
-           └─ ConditionPathExists=/etc/openafs/server/rxkad.keytab was not met
-```
-
-How can I get a keytab for my local kerberos service?
-Ideally the `enable` option should also mention that. 
-At the moment the user is left in the dark.
+To make a long story short: What do you suggest on where to put the pointer to the documentation? I'd be happy to fix that.
