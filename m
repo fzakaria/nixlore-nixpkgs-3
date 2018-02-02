@@ -1,21 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: game dev tycoon doesn't work
-Date: Fri, 02 Feb 2018 19:29:28 +0000
-Message-ID: <33218.c362682665@nixpkgs.nixlore.dev>
-In-Reply-To: <33218@nixpkgs.nixlore.dev>
-References: <33218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Flatpak
+Date: Fri, 02 Feb 2018 19:33:46 +0000
+Message-ID: <33371.c362683926@nixpkgs.nixlore.dev>
+In-Reply-To: <33371@nixpkgs.nixlore.dev>
+References: <33371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33218#issuecomment-362682665
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33371#issuecomment-362683926
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Recent nixpkgs got libva library updated from version 1.7.3 to version 2.0.0 [...]
-
-This doesn't seem to be some systematic issue with the way we package Steam.
-
-I think major version bumps that point to the same attribute should be made very carefully, but unfortunately, almost every time something breaks.
-
-I don't think that libva is included in Steam runtime, but it's rather common for games to rely on packages outside of Steam runtime.
+I used to be able to run flatpak flawlessly with your commits (not sure whether there was an update to them since, I usually just use current trunk with some cherry-picked commits, like yours) but for quite some time now I only get `error: Failed to execute child process ?bwrap? (No such file or directory)` when I try to do `flatpak run` with any package (install, remote-add works just fine). I've even tried deleting the whole flatpak directory in /var but it didn't help either. Can I help somehow, any useful logs I'm supposed to post?
