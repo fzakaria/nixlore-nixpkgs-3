@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-filters: 1.16.0 -> 1.20.0
-Date: Fri, 02 Feb 2018 22:55:28 +0000
-Message-ID: <34454.c362732829@nixpkgs.nixlore.dev>
-In-Reply-To: <34454@nixpkgs.nixlore.dev>
-References: <34454@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Fri, 02 Feb 2018 22:55:31 +0000
+Message-ID: <34387.c362732849@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34454#issuecomment-362732829
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-362732849
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34454&attempt_id=6d812599-c29b-449a-8117-66db1172fa4e)
+Apologies if I confuse things further but for some reason I can't build this package locally at all. I'm trying to build from a local checkout @ 57b01b1bcf77fc86b82f84e3c0d4904e2464a1b1 as per https://hydra.nixos.org/build/68286564#tabs-buildinputs
 
-Partial log (click to expand)
-```
-Package ‘cups-filters-1.20.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/misc/cups/filters.nix:62 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+It's not deterministic but so far I triggered:
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+- the error from Hydra
+- [giac-1.2.3.47.p0.log](https://github.com/NixOS/nixpkgs/files/1691029/giac-1.2.3.47.p0.log)
+- [giac-1.2.3.47.p0.log](https://github.com/NixOS/nixpkgs/files/1691030/giac-1.2.3.47.p0.log)
+- [singular-4.1.0p3.p0.log](https://github.com/NixOS/nixpkgs/files/1691032/singular-4.1.0p3.p0.log)
+- [singular-4.1.0p3.p0.log](https://github.com/NixOS/nixpkgs/files/1691033/singular-4.1.0p3.p0.log)
+- [singular-4.1.0p3.p0.log](https://github.com/NixOS/nixpkgs/files/1691034/singular-4.1.0p3.p0.log)
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Sadly I have no idea what is it about my system that triggers those or what are the steps to reproduce. But perhaps someone can discern a common pattern that would relate to the error on Hydra?
+Also please let me know if I can provide any further information to help debug this (or if I'm doing something dumb and/or it might be completely separate issue).
