@@ -1,26 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendropy: init at 4.3.0
-Date: Fri, 02 Feb 2018 19:50:47 +0000
-Message-ID: <34533.rc165742718@nixpkgs.nixlore.dev>
-In-Reply-To: <34533.rc165730770@nixpkgs.nixlore.dev>
-References: <34533@nixpkgs.nixlore.dev> <34533.rc165730770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pwntools: fix build
+Date: Fri, 02 Feb 2018 19:51:28 +0000
+Message-ID: <34537.c362688626@nixpkgs.nixlore.dev>
+In-Reply-To: <34537@nixpkgs.nixlore.dev>
+References: <34537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34533#discussion_r165742718
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34537#issuecomment-362688626
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  name    = "${pname}-${version}";
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34537&attempt_id=c91b4232-4deb-454d-a74d-e9c735dea8c4)
 
-There shouldn't be any. Did you rebase on latest master?
-Btw, `name` is optional only for `buildPythonPackage` and `buildPythonApplication`.
+Partial log (click to expand)
+```
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/pwn'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/elfdiff'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/common'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/phd'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/checksec'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/debug'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/main'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/unhex'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/pwnstrip'...
+wrapping `/nix/store/iw5c163q16fk7qpzq5b11r2yrzmqpq60-python2.7-pwntools-3.11.0/bin/asm'...
+```
