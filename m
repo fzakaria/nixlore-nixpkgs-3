@@ -1,28 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "savorocks" <savorocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nixops-dns: init
-Date: Fri, 02 Feb 2018 12:25:33 +0000
-Message-ID: <34511.rc165631718@nixpkgs.nixlore.dev>
-In-Reply-To: <34511.patch.56b6a52c8859@nixpkgs.nixlore.dev>
-References: <34511@nixpkgs.nixlore.dev> <34511.patch.56b6a52c8859@nixpkgs.nixlore.dev>
+Subject: Re: NixOS fails to install
+Date: Fri, 02 Feb 2018 12:25:58 +0000
+Message-ID: <34508.c362572997@nixpkgs.nixlore.dev>
+In-Reply-To: <34508@nixpkgs.nixlore.dev>
+References: <34508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34511#discussion_r165631718
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34508#issuecomment-362572997
+X-GitHub-Login: savorocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nixops-dns.nix b/nixos/modules/services/networking/nixops-dns.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +with lib;
-> +let
-> +  pkg = pkgs.nixops-dns;
-> +  cfg = config.services.nixops-dns;
-> +in
-> +
-> +{
-> +  options = {
+I somehow managed to install default nixos generated config (without the kde desktop environment) from the 17.09 live cd (i previously tried with the older live cd 16.09). When I tried to install with the older live cd, I of course added a new nixos channel (either unstable or 17.03, from the current nixos manual) and then run nix-channel --update, but it failed every time. 
 
-One more thing that needs to be considered - nixops database location. Current nixops-dns implementation will always look into current user home dir https://github.com/kamilchm/nixops-dns/blob/f6c3f79a09e649033b49e9403d654bdc1308612f/main.go#L20-L28
-Do you have an idea how to make it usable in a system service?
+When I did that, I managed to boot into the installed system and ran nixos-rebuild switch without problems. So I guess this is kind of an ad-hoc solution...
