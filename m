@@ -1,29 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendropy: init at 4.3.0
-Date: Fri, 02 Feb 2018 20:52:53 +0000
-Message-ID: <34533.c362703992@nixpkgs.nixlore.dev>
-In-Reply-To: <34533@nixpkgs.nixlore.dev>
-References: <34533@nixpkgs.nixlore.dev>
+Subject: Re: Latest AMI doesn't resize root partition to match volume size
+Date: Fri, 02 Feb 2018 20:54:28 +0000
+Message-ID: <34538.c362704368@nixpkgs.nixlore.dev>
+In-Reply-To: <34538@nixpkgs.nixlore.dev>
+References: <34538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34533#issuecomment-362703992
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34538#issuecomment-362704368
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34533&attempt_id=466cb06f-94b7-43e5-bd2a-3184d0cde877)
+Ah yeah, this is the issue:
 
-Partial log (click to expand)
-```
-test_colless_tree_imbalance2 (dendropy.test.test_tree_calculations_and_metrics.TreeUnaryMetricsTest) ... ok
-test_gamma2 (dendropy.test.test_tree_calculations_and_metrics.TreeUnaryMetricsTest) ... ok
-test_sackin_index (dendropy.test.test_tree_calculations_and_metrics.TreeUnaryMetricsTest) ... ok
-test_treeness (dendropy.test.test_tree_calculations_and_metrics.TreeUnaryMetricsTest) ... ok
+https://github.com/NixOS/nixpkgs/blob/eddf30cc93e1b778b6bc10d0eb1bb175385d034f/nixos/modules/virtualisation/amazon-image.nix#L92-L96
 
-----------------------------------------------------------------------
-Ran 829 tests in 538.029s
-
-OK
-error: build of ‘/nix/store/x0iqrgf8i4z931y69dmvzjps53r9yvx8-python3.6-DendroPy-4.3.0.drv’ failed
-```
+Probably just needs to expand the pattern, or use a more robust heuristic to talk about devices.
