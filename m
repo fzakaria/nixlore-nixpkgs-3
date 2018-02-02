@@ -1,31 +1,31 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fixup! rofi: 1.4.2 -> 1.5.0
-Date: Fri, 02 Feb 2018 08:40:34 +0000
-Message-ID: <34519.patch.ec1d92b1a5c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fixup! rofi: 1.4.2 -> 1.5.0
+Date: Fri, 02 Feb 2018 08:40:35 +0000
+Message-ID: <34519.patch.7e5fd98818db@nixpkgs.nixlore.dev>
 In-Reply-To: <34519@nixpkgs.nixlore.dev>
 References: <34519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519/commits/ec1d92b1a5c84fcb36654bb11e7c0eff98a03e86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519/commits/7e5fd98818db1fd22e6c7aec195c73ee3b3ad221
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rofi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/misc/rofi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index 03414375d9bf..b265ae8a9bbb 100644
+index b265ae8a9bbb..4d198432fcca 100644
 --- a/pkgs/applications/misc/rofi/default.nix
 +++ b/pkgs/applications/misc/rofi/default.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
-     patchShebangs "script"
-     # root not present in build /etc/passwd
-     sed -i 's/~root/~nobody/g' test/helper-expand.c
-+
-+    export HOME="$(mktemp -d)"
-   '';
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   meta = with stdenv.lib; {
+     description = "Window switcher, run dialog and dmenu replacement";
+-    homepage = https://davedavenport.github.io/rofi;
++    homepage = https://github.com/DaveDavenport/rofi/;
+     license = licenses.mit;
+     maintainers = with maintainers; [ mbakke garbas ];
+     platforms = with platforms; unix;
