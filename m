@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
-Date: Fri, 02 Feb 2018 20:48:45 +0000
-Message-ID: <34387.c362703023@nixpkgs.nixlore.dev>
-In-Reply-To: <34387@nixpkgs.nixlore.dev>
-References: <34387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pysam: init at 0.13
+Date: Fri, 02 Feb 2018 20:50:03 +0000
+Message-ID: <34532.c362703326@nixpkgs.nixlore.dev>
+In-Reply-To: <34532@nixpkgs.nixlore.dev>
+References: <34532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-362703023
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34532#issuecomment-362703326
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill well, technically you said that this is a parallelism bug — but this hypothesis has been tested and experimentally rejected (Hydra doesn't do massive build parallelism, so non-parallel local build should be the same situation). Timestamp races are a different source of FUN (Urist McPackager confirms).
+Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34532&attempt_id=none)
+
+Partial log (click to expand)
+```
+    self.run_command(cmd)
+  File "/nix/store/53dyjh7xjhnbibqllr7j27lk2h98n7j7-python3-3.6.4/lib/python3.6/distutils/dist.py", line 974, in run_command
+    cmd_obj.run()
+  File "/nix/store/514aqfsmhlmf4lw4vg6k2sj1dgh3zd62-python3.6-bootstrapped-pip-9.0.1/lib/python3.6/site-packages/setuptools/command/test.py", line 226, in run
+    self.run_tests()
+  File "/nix/store/514aqfsmhlmf4lw4vg6k2sj1dgh3zd62-python3.6-bootstrapped-pip-9.0.1/lib/python3.6/site-packages/setuptools/command/test.py", line 233, in run_tests
+    module = self.test_suite.split('.')[0]
+AttributeError: 'NoneType' object has no attribute 'split'
+builder for ‘/nix/store/xiavzdlf0fj7jafhglyn5l29s5zrsvfg-python3.6-pysam-0.13.drv’ failed with exit code 1
+error: build of ‘/nix/store/xiavzdlf0fj7jafhglyn5l29s5zrsvfg-python3.6-pysam-0.13.drv’ failed
+```
