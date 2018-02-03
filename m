@@ -1,81 +1,82 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/77] python.pkgs.quantities: 0.10.1 -> 0.12.1
-Date: Sat, 03 Feb 2018 11:46:09 +0000
-Message-ID: <34553.patch.4bd9faf2886a@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/77] python: typing: 3.5.3.0 -> 3.6.4
+Date: Sat, 03 Feb 2018 11:46:10 +0000
+Message-ID: <34553.patch.66dc266530d5@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/4bd9faf2886a1b0e5a2669ff7248a2471511c101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/66dc266530d5094b86699a25dde8959259c8de84
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/quantities/default.nix     | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 15 +---------
- 2 files changed, 29 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/python-modules/quantities/default.nix
+ .../python-modules/typing/default.nix         | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +---------
+ 2 files changed, 30 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/typing/default.nix
 
-diff --git a/pkgs/development/python-modules/quantities/default.nix b/pkgs/development/python-modules/quantities/default.nix
+diff --git a/pkgs/development/python-modules/typing/default.nix b/pkgs/development/python-modules/typing/default.nix
 new file mode 100644
-index 000000000000..e65329c1b695
+index 000000000000..d1a9185d5a14
 --- /dev/null
-+++ b/pkgs/development/python-modules/quantities/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, numpy
-+, python
-+}:
++++ b/pkgs/development/python-modules/typing/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, python }:
 +
-+buildPythonPackage rec {
-+  pname = "quantities";
-+  version = "0.12.1";
++let
++  testDir = if isPy3k then "src" else "python2";
++
++in buildPythonPackage rec {
++  pname = "typing";
++  version = "3.6.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0a03e8511db603c57ca80dee851c43f08d0457f4d592bcac2e154570756cb934";
++    sha256 = "d400a9344254803a2368533e4533a4200d21eb7b6b729c173bc38201a74db3f2";
 +  };
 +
-+  propagatedBuildInputs = [ numpy ];
++  # Error for Python3.6: ImportError: cannot import name 'ann_module'
++  # See https://github.com/python/typing/pull/280
++  doCheck = pythonOlder "3.6";
 +
 +  checkPhase = ''
-+    ${python.interpreter} setup.py test -V 1
++    cd ${testDir}
++    ${python.interpreter} -m unittest discover
 +  '';
 +
-+  meta = {
-+    description = "Quantities is designed to handle arithmetic and";
-+    homepage = http://python-quantities.readthedocs.io/;
-+    license = lib.licenses.bsd2;
++  meta = with lib; {
++    description = "Backport of typing module to Python versions older than 3.5";
++    homepage = https://docs.python.org/3/library/typing.html;
++    license = licenses.psfl;
 +  };
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e24cff2e9dc6..dc9289b83e81 100644
+index dc9289b83e81..fb7718a0c07e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15086,20 +15086,7 @@ in {
+@@ -15565,21 +15565,7 @@ in {
+     };
+   };
  
-   qtpy = callPackage ../development/python-modules/qtpy { };
- 
--  quantities = buildPythonPackage rec {
--    name = "quantities-0.10.1";
+-  typing = buildPythonPackage rec {
+-    name = "typing-${version}";
+-    version = "3.5.3.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/q/quantities/quantities-0.10.1.tar.gz";
--      sha256 = "2d27caf31a5e0c37130ac0c14bfa8f9412a5ff1fbf3378a1d6085594776c4315";
+-      url = "mirror://pypi/t/typing/${name}.tar.gz";
+-      sha256 = "08gz3grrh3vph5ib1w5x1ssnpzvj077x030lx63fxs4kwg3slbfa";
 -    };
 -
--    meta = with pkgs.stdenv.lib; {
--      description = "Quantities is designed to handle arithmetic and";
--      homepage = http://packages.python.org/quantities;
--      license = licenses.bsd2;
+-    meta = {
+-      description = "Backport of typing module to Python versions older than 3.5";
+-      homepage = "https://docs.python.org/3.5/library/typing.html";
+-      license = licenses.psfl;
 -    };
 -  };
-+  quantities = callPackage ../development/python-modules/quantities { };
++  typing = callPackage ../development/python-modules/typing { };
  
-   qutip = buildPythonPackage rec {
-     name = "qutip-2.2.0";
+   typeguard = callPackage ../development/python-modules/typeguard { };
+ 
