@@ -1,15 +1,17 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Chemistry-related commits, jmol init, bumped pymol, avogadro and tidied up all-packages.nix
-Date: Fri, 02 Feb 2018 20:50:39 +0000
-Message-ID: <31876.c362703478@nixpkgs.nixlore.dev>
-In-Reply-To: <31876@nixpkgs.nixlore.dev>
-References: <31876@nixpkgs.nixlore.dev>
+Subject: Re: buildStackProject: fails downloading resolver
+Date: Sat, 03 Feb 2018 01:08:11 +0000
+Message-ID: <32005.c362757498@nixpkgs.nixlore.dev>
+In-Reply-To: <32005@nixpkgs.nixlore.dev>
+References: <32005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31876#issuecomment-362703478
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32005#issuecomment-362757498
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange thing is that it builds for me without trouble (although I didn't try with sandbox yet), and I can run it even on current master.. Did you fork this branch and built that, or did you just cherry-pick my commits? Maybe try the latter one once more, I really don't know what could be the problem..
+@peti So newer resolvers do pin revisions, but older ones do not. Also I believe that `extra-deps` never have their revisions pinned
+
+Nevertheless, I think we can fix all of this by pinning the Hackage DB version that stack looks at.
