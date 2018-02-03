@@ -1,37 +1,46 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/77] python: ipywidgets: 7.1.0 -> 7.1.1
-Date: Sat, 03 Feb 2018 11:45:20 +0000
-Message-ID: <34553.patch.6c280dad4877@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/77] python: jupyter_client: 5.2.1 -> 5.2.2
+Date: Sat, 03 Feb 2018 11:45:21 +0000
+Message-ID: <34553.patch.74e6c1eea45d@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/6c280dad4877f93b4f3b6a240c243411f57290db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/74e6c1eea45d0c88190ad3cfa9fcc1526dc1ce55
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jupyter_client/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
-index f77c3570c02f..b41f70c073c0 100644
---- a/pkgs/development/python-modules/ipywidgets/default.nix
-+++ b/pkgs/development/python-modules/ipywidgets/default.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
+index 42d7752eda3b..d94842ade126 100644
+--- a/pkgs/development/python-modules/jupyter_client/default.nix
++++ b/pkgs/development/python-modules/jupyter_client/default.nix
+@@ -11,19 +11,20 @@
+ , ipython
+ , mock
+ , pytest
++, tornado
+ }:
  
  buildPythonPackage rec {
-   pname = "ipywidgets";
--  version = "7.1.0";
-+  version = "7.1.1";
-   name = "${pname}-${version}";
+   pname = "jupyter_client";
+-  version = "5.2.1";
++  version = "5.2.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3e2be7dea4f97c9a4df71ef065cad9f2e420dd901127bf7cb690fb56d2b34ea3";
-+    sha256 = "69e8c444e99601e6f9b9e9e596c87c19665fc73c2dd05cd507c94f35fba2959d";
+-    sha256 = "462790d46b244f0a631ea5e3cd5cdbad6874d5d24cc0ff512deb7c16cdf8653d";
++    sha256 = "83d5e23132f0d8f79ccd3939f53fb9fa97f88a896a85114dc48d0e86909b06c4";
    };
  
-   # Tests are not distributed
+   checkInputs = [ ipykernel ipython mock pytest ];
+-  propagatedBuildInputs = [traitlets jupyter_core pyzmq dateutil] ++ lib.optional isPyPy py;
++  propagatedBuildInputs = [traitlets jupyter_core pyzmq dateutil tornado ] ++ lib.optional isPyPy py;
+ 
+   checkPhase = ''
+     py.test
