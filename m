@@ -1,82 +1,77 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/77] python.pkgs.webcolors: 1.4 -> 1.7
-Date: Sat, 03 Feb 2018 11:46:04 +0000
-Message-ID: <34553.patch.6fee9079aac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/77] python.pkgs.dicttoxml: 1.6.4 -> 1.7.4
+Date: Sat, 03 Feb 2018 11:46:05 +0000
+Message-ID: <34553.patch.f875b1083ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/6fee9079aac8a9f7505fae69db9ff2171d458ced
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/f875b1083ab5b25a19e88cbfd23c155e9ddafb24
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/webcolors/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-------------
- 2 files changed, 26 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/webcolors/default.nix
+ .../python-modules/dicttoxml/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +------------
+ 2 files changed, 24 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dicttoxml/default.nix
 
-diff --git a/pkgs/development/python-modules/webcolors/default.nix b/pkgs/development/python-modules/webcolors/default.nix
+diff --git a/pkgs/development/python-modules/dicttoxml/default.nix b/pkgs/development/python-modules/dicttoxml/default.nix
 new file mode 100644
-index 000000000000..c23bffaf142f
+index 000000000000..7d30aad69c45
 --- /dev/null
-+++ b/pkgs/development/python-modules/webcolors/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/dicttoxml/default.nix
+@@ -0,0 +1,23 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "webcolors";
-+  version = "1.7";
++  pname = "dicttoxml";
++  version = "1.7.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "e47e68644d41c0b1f1e4d939cfe4039bdf1ab31234df63c7a4f59d4766487206";
++    sha256 = "ea44cc4ec6c0f85098c57a431a1ee891b3549347b07b7414c8a24611ecf37e45";
 +  };
 +
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s tests
-+  '';
++  # No tests in archive
++  doCheck = false;
 +
 +  meta = {
-+    description = "Library for working with color names/values defined by the HTML and CSS specifications";
-+    homepage = https://bitbucket.org/ubernostrum/webcolors/overview/;
-+    license = lib.licenses.bsd3;
++    description = "Converts a Python dictionary or other native data type into a valid XML string";
++    homepage = https://github.com/quandyfactory/dicttoxml;
++    license = lib.licenses.gpl2;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1556ea17b460..5f31c45848a3 100644
+index 5f31c45848a3..78e104951d6c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18164,24 +18164,7 @@ EOF
+@@ -20370,21 +20370,7 @@ EOF
      };
    };
  
--  webcolors = buildPythonPackage rec {
--    name = "webcolors-1.4";
+-  dicttoxml = buildPythonPackage rec {
+-    name = "dicttoxml-1.6.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/w/webcolors/${name}.tar.gz";
--      sha256 = "304fc95dab2848c7bf64f378356766e692c2f8b4a8b15fa3509544e6412936e8";
+-      url = "mirror://pypi/d/dicttoxml/dicttoxml-1.6.4.tar.gz";
+-      sha256 = "5f29e95fec56680823dc41911c04c2af08727ee53c1b60e83c489212bab71161";
 -    };
 -
--    # error: invalid command 'test'
--    doCheck = false;
+-    propagatedBuildInputs = with self; [  ];
 -
 -    meta = {
--      description = "Library for working with color names/values defined by the HTML and CSS specifications";
--      homepage = https://bitbucket.org/ubernostrum/webcolors/overview/;
--      license = licenses.bsd3;
--      platforms = platforms.unix;
+-      description = "Summary";
+-      homepage = https://github.com/quandyfactory/dicttoxml;
 -    };
 -  };
-+  webcolors = callPackage ../development/python-modules/webcolors { };
++  dicttoxml = callPackage ../development/python-modules/dicttoxml { };
  
-   webencodings = callPackage ../development/python-modules/webencodings { };
+   markdown2 = callPackage ../development/python-modules/markdown2 { };
  
