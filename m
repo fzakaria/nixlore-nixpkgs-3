@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.6.0 -> 0.7.1
-Date: Sat, 03 Feb 2018 10:12:08 +0000
-Message-ID: <34550.c362795555@nixpkgs.nixlore.dev>
-In-Reply-To: <34550@nixpkgs.nixlore.dev>
-References: <34550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infamousPlugins: init at 0.2.03
+Date: Sat, 03 Feb 2018 10:12:12 +0000
+Message-ID: <34522.r93812844@nixpkgs.nixlore.dev>
+In-Reply-To: <34522@nixpkgs.nixlore.dev>
+References: <34522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34550#issuecomment-362795555
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34522#pullrequestreview-93812844
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc maintainer @tex
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
