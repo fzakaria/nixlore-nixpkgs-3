@@ -1,15 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AntTweakBar: init at 1.16
-Date: Sat, 03 Feb 2018 10:03:48 +0000
-Message-ID: <34540.r93812652@nixpkgs.nixlore.dev>
-In-Reply-To: <34540@nixpkgs.nixlore.dev>
-References: <34540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.6.0 -> 0.7.1
+Date: Sat, 03 Feb 2018 10:07:32 +0000
+Message-ID: <34550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34540#pullrequestreview-93812652
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34550
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Upstream updated.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34550
+base-commit: 9261f3b34391af21fe059ad13d27a009d4430b89
