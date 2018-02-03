@@ -1,35 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jinja2: 2.9.6 -> 2.10
-Date: Sat, 03 Feb 2018 00:58:58 +0000
-Message-ID: <34544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jinja2: 2.9.6 -> 2.10
+Date: Sat, 03 Feb 2018 00:58:59 +0000
+Message-ID: <34544.patch.838783642898@nixpkgs.nixlore.dev>
+In-Reply-To: <34544@nixpkgs.nixlore.dev>
+References: <34544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34544/commits/838783642898b6acea6b7253f30f2bc5ac36732f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed for upcoming homeassistant==0.63.0 (will be released in about a week)
-See https://github.com/home-assistant/home-assistant/pull/12118
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/jinja2/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-/cc maintainers @nbp @garbas @sjourdois
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34544
-base-commit: 55e0f12761f024582b26254ba3ad91ee2e5ee12a
+diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+index cb0eb130a2f2..7432b3bb99c5 100644
+--- a/pkgs/development/python-modules/jinja2/default.nix
++++ b/pkgs/development/python-modules/jinja2/default.nix
+@@ -1,16 +1,13 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub
++{ stdenv, buildPythonPackage, fetchPypi
+ , pytest, markupsafe }:
+ 
+ buildPythonPackage rec {
+   pname = "Jinja2";
+-  version = "2.9.6";
+-  name = "${pname}-${version}";
++  version = "2.10";
+ 
+-  src = fetchFromGitHub {
+-    owner = "pallets";
+-    repo = "jinja";
+-    rev = version;
+-    sha256 = "1xxc5vdhz214aawmllv0fi4ak6d7zac662yb7gn1xfgqfz392pg5";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "f84be1bb0040caca4cea721fcbbbbd61f9be9464ca236387158b0feea01914a4";
+   };
+ 
+   checkInputs = [ pytest ];
+@@ -29,7 +26,6 @@ buildPythonPackage rec {
+       Django inspired non-XML syntax but supports inline expressions and
+       an optional sandboxed environment.
+     '';
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ pierron garbas sjourdois ];
+   };
+ }
