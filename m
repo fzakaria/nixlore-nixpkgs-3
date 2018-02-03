@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] way-cooler: 0.6.2 -> 0.8.0
-Date: Sat, 03 Feb 2018 23:03:02 +0000
-Message-ID: <34549.c362863067@nixpkgs.nixlore.dev>
-In-Reply-To: <34549@nixpkgs.nixlore.dev>
-References: <34549@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Sat, 03 Feb 2018 23:04:31 +0000
+Message-ID: <34387.c362863201@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34549#issuecomment-362863067
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-362863201
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebuild `carnix v0.6.5`, which was just uploaded.
+It seems like unpacking is setting the modified timestamp, and as far as I know make uses that to determine wether to rebuild something or not:
+
+```
+[giac-1.2.3.47.p0] ./doc/en/cascmd_en.tex 2018-02-03 21:51:27.6741589580 +0000
+[giac-1.2.3.47.p0] ./doc/en/cascmd_en.dvi 2018-02-03 21:51:28.6191604780 +0000
+```
+
+So for me the `dvi` file is newer than the `tex` file, therefore make doesn't rebuild it. For you its probably the opposite.
+
+But that seems like it should be random -- depending on the order in which the files are unpacked. But it consistently works for me and some others here. Why could that be?
