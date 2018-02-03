@@ -1,49 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/77] python.pkgs.pybrain: remove broken and unmaintained package
-Date: Sat, 03 Feb 2018 11:46:07 +0000
-Message-ID: <34553.patch.6a87242aebcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/77] python.pkgs.pygments_2_0: remove unused expression
+Date: Sat, 03 Feb 2018 11:46:08 +0000
+Message-ID: <34553.patch.7765bd928a60@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/6a87242aebcdfeaa3933a9185114f485707077c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/7765bd928a60209747f520f6b74eda9bae85c6cd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 20 --------------------
- 1 file changed, 20 deletions(-)
+ pkgs/top-level/python-packages.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ce3dccb7c34..5f65f0129031 100644
+index 5f65f0129031..e24cff2e9dc6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21547,26 +21547,6 @@ EOF
-     };
-   };
+@@ -13728,17 +13728,6 @@ in {
  
--  pybrain = buildPythonPackage rec {
--    name = "pybrain-${version}";
--    version = "0.3.3";
+   pygments = callPackage ../development/python-modules/Pygments { };
+ 
+-  # For Pelican 3.6.3
+-  pygments_2_0 = self.pygments.overrideAttrs( oldAttrs: rec {
+-    version = "2.0.2";
+-    name = "Pygments-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/pybrain/pybrain/archive/${version}.tar.gz";
--      sha256 = "114m99vsrps2gjqfm3i3kxx4nibjhjdzphsy2bhrxa5q3h2q14dz";
+-      url = "mirror://pypi/P/Pygments/${name}.tar.gz";
+-      sha256 = "7320919084e6dac8f4540638a46447a3bd730fca172afc17d2c03eed22cf4f51";
 -    };
+-  });
 -
--    propagatedBuildInputs = with self; [ scipy ];
--
--    meta = {
--      homepage = "http://pybrain.org/";
--      description = "Modular Machine Learning Library for Python";
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ NikolaMandic ];
--      broken = true; # See https://github.com/NixOS/nixpkgs/pull/29198
--    };
--  };
--
-   threadpool = buildPythonPackage rec {
-     name = "threadpool-${version}";
-     version = "1.3.2";
+   pygpgme = callPackage ../development/python-modules/pygpgme { };
+ 
+   pylint = callPackage ../development/python-modules/pylint { };
