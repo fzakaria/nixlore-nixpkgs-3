@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/77] spyder: 3.2.4 -> 3.2.6
-Date: Sat, 03 Feb 2018 11:45:51 +0000
-Message-ID: <34553.patch.c7f535c82df7@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/77] python.pkgs.pyqt5: 5.9.2 -> 5.10
+Date: Sat, 03 Feb 2018 11:45:52 +0000
+Message-ID: <34553.patch.e375e77bcf87@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/c7f535c82df7127000cebc2307e3b5fdefc56c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/e375e77bcf8763d64087e10259dbf36e46542202
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/spyder/default.nix | 4 ++--
+ pkgs/development/python-modules/pyqt/5.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/spyder/default.nix b/pkgs/applications/science/spyder/default.nix
-index 0952b61551e3..3163c7cb40f5 100644
---- a/pkgs/applications/science/spyder/default.nix
-+++ b/pkgs/applications/science/spyder/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index 053824ef8e95..54471f64e306 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -6,7 +6,7 @@
  
- buildPythonApplication rec {
-   pname = "spyder";
--  version = "3.2.4";
-+  version = "3.2.6";
-   namePrefix = "";
+ let
+   pname = "PyQt";
+-  version = "5.9.2";
++  version = "5.10";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "028hg71gfq2yrplwhhl7hl4rbwji1l0zxzghblwmb0i443ki10v3";
-+    sha256 = "87d6a4f5ee1aac4284461ee3584c3ade50cb53feb3fe35abebfdfb9be18c526a";
+   inherit (pythonPackages) buildPythonPackage python dbus-python sip;
+ in buildPythonPackage {
+@@ -25,7 +25,7 @@ in buildPythonPackage {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pyqt/PyQt5/PyQt-${version}/PyQt5_gpl-${version}.tar.gz";
+-    sha256 = "15439gxari6azbfql20ksz8h4gv23k3kfyjyr89h2yy9k32xm461";
++    sha256 = "0l2zy6b7bfjxmg4bb8yikg6i8iy2xdwmvk7knfmrzfpqbmkycbrl";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ pkgconfig makeWrapper qmake ];
