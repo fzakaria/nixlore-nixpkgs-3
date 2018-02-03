@@ -1,30 +1,72 @@
 From: "Stijn DW" <stijndw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add StijnDW to maintainers list
-Date: Sat, 03 Feb 2018 20:31:45 +0000
-Message-ID: <34564.patch.71d1f053b760@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ncpamixer: init at version 1.2
+Date: Sat, 03 Feb 2018 20:31:46 +0000
+Message-ID: <34564.patch.22df03f39e0b@nixpkgs.nixlore.dev>
 In-Reply-To: <34564@nixpkgs.nixlore.dev>
 References: <34564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34564/commits/71d1f053b7607ec735892a6f8e9077a5b81bb953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34564/commits/22df03f39e0b7e4054672e84147c1a788cb0d22d
 X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/audio/ncpamixer/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/audio/ncpamixer/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 9ff2d53b4668..c24709f94889 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -656,6 +656,7 @@
-   sternenseemann = "Lukas Epple <post@lukasepple.de>";
-   stesie = "Stefan Siegl <stesie@brokenpipe.de>";
-   steveej = "Stefan Junker <mail@stefanjunker.de>";
-+  StijnDW = "Stijn DW <stekke@airmail.cc>";
-   StillerHarpo = "Florian Engel <florianengel39@gmail.com>";
-   stumoss = "Stuart Moss <samoss@gmail.com>";
-   SuprDewd = "Bjarki Ágúst Guðmundsson <suprdewd@gmail.com>";
+diff --git a/pkgs/applications/audio/ncpamixer/default.nix b/pkgs/applications/audio/ncpamixer/default.nix
+new file mode 100644
+index 000000000000..c3449ed3a4f4
+--- /dev/null
++++ b/pkgs/applications/audio/ncpamixer/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, cmake, ncurses, libpulseaudio, pkgconfig }:
++
++stdenv.mkDerivation rec {
++
++  name = "ncpamixer-${version}";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    owner = "fulhax";
++    repo = "ncpamixer";
++    rev = version;
++    sha256 = "01kvd0pg5yraymlln5xdzqj1r6adxfvvza84wxn2481kcxfral54";
++  };
++
++  buildInputs = [ ncurses libpulseaudio ];
++  nativeBuildInputs = [ cmake pkgconfig ];
++
++  configurePhase = ''
++    make PREFIX=$out build/Makefile
++  '';
++
++  buildPhase = ''
++    make build
++  '';
++
++  meta = with stdenv.lib; {
++    description = "An ncurses mixer for PulseAudio inspired by pavucontrol";
++    homepage = https://github.com/fulhax/ncpamixer;
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ StijnDW ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3462be10bfec..334fee6aa860 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16568,6 +16568,8 @@ with pkgs;
+ 
+   pamixer = callPackage ../applications/audio/pamixer { };
+ 
++  ncpamixer = callPackage ../applications/audio/ncpamixer { };
++
+   pan = callPackage ../applications/networking/newsreaders/pan {
+     spellChecking = false;
+   };
