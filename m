@@ -1,34 +1,30 @@
-From: "Stekke" <Stekke@users.noreply.github.com>
+From: "Stijn DW" <stijndw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add new package "ncpamixer"
-Date: Sat, 03 Feb 2018 20:31:44 +0000
-Message-ID: <34564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add StijnDW to maintainers list
+Date: Sat, 03 Feb 2018 20:31:45 +0000
+Message-ID: <34564.patch.71d1f053b760@nixpkgs.nixlore.dev>
+In-Reply-To: <34564@nixpkgs.nixlore.dev>
+References: <34564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34564/commits/71d1f053b7607ec735892a6f8e9077a5b81bb953
 X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The only package I know of that has user a user friendly way to adjust pulse audio volume from a command line interface.
-It works the same way as alsamixer but mimics the user interface from pavucontrol.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34564
-base-commit: 2db1b59028330be1a1f31d4fb836b2f29a0fea99
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 9ff2d53b4668..c24709f94889 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -656,6 +656,7 @@
+   sternenseemann = "Lukas Epple <post@lukasepple.de>";
+   stesie = "Stefan Siegl <stesie@brokenpipe.de>";
+   steveej = "Stefan Junker <mail@stefanjunker.de>";
++  StijnDW = "Stijn DW <stekke@airmail.cc>";
+   StillerHarpo = "Florian Engel <florianengel39@gmail.com>";
+   stumoss = "Stuart Moss <samoss@gmail.com>";
+   SuprDewd = "Bjarki Ágúst Guðmundsson <suprdewd@gmail.com>";
