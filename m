@@ -1,33 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] way-cooler: 0.6.2 -> 0.8.0
-Date: Sat, 03 Feb 2018 08:57:55 +0000
-Message-ID: <34549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] way-cooler: 0.6.2 -> 0.8.0
+Date: Sat, 03 Feb 2018 08:57:56 +0000
+Message-ID: <34549.patch.810a19bab31e@nixpkgs.nixlore.dev>
+In-Reply-To: <34549@nixpkgs.nixlore.dev>
+References: <34549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34549/commits/810a19bab31eb78b2b78f7dc293dda4171b6ee54
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cc maintainer @miltador
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../window-managers/way-cooler/default.nix    |   53 +-
+ .../window-managers/way-cooler/way-cooler.nix | 2780 +++++++++++------
+ .../window-managers/way-cooler/wc-bg.nix      | 2321 ++++++++------
+ .../window-managers/way-cooler/wc-grab.nix    | 1343 ++++----
+ .../window-managers/way-cooler/wc-lock.nix    | 2091 +++++++++----
+ .../rust/default-crate-overrides.nix          |   26 +-
+ 6 files changed, 5530 insertions(+), 3084 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34549
-base-commit: 8c280d3ad520fd604f154b863aede0929df5f870
+[nixlore: this patch is 449755 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/window-managers/way-cooler/default.nix b/pkgs/applications/window-managers/way-cooler/default.nix
+diff --git a/pkgs/applications/window-managers/way-cooler/way-cooler.nix b/pkgs/applications/window-managers/way-cooler/way-cooler.nix
+diff --git a/pkgs/applications/window-managers/way-cooler/wc-bg.nix b/pkgs/applications/window-managers/way-cooler/wc-bg.nix
+diff --git a/pkgs/applications/window-managers/way-cooler/wc-grab.nix b/pkgs/applications/window-managers/way-cooler/wc-grab.nix
+diff --git a/pkgs/applications/window-managers/way-cooler/wc-lock.nix b/pkgs/applications/window-managers/way-cooler/wc-lock.nix
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/810a19bab31eb78b2b78f7dc293dda4171b6ee54.patch
