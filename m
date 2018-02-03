@@ -1,19 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AntTweakBar: init at 1.16
-Date: Sat, 03 Feb 2018 11:42:23 +0000
-Message-ID: <34540.rc165812556@nixpkgs.nixlore.dev>
-In-Reply-To: <34540.patch.4a7ae5c6b79b@nixpkgs.nixlore.dev>
-References: <34540@nixpkgs.nixlore.dev> <34540.patch.4a7ae5c6b79b@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/77] Python package updates
+Date: Sat, 03 Feb 2018 11:44:55 +0000
+Message-ID: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34540#discussion_r165812556
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/AntTweakBar/default.nix b/pkgs/development/libraries/AntTweakBar/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchurl, unzip, xlibs, mesa }:
+###### Motivation for this change
 
-By the way, in general you can ask for `libX11` and `callPackage` will find it in `xlibs` for you. Top-level `callPackage` is configured to search top-level and `xlibs` (but nowhere else)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+https://hydra.nixos.org/jobset/nixpkgs/python-unstable
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34553
+base-commit: fac78c878c2a0b5f8efec2862f78ce5adc9aa077
