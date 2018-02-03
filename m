@@ -1,54 +1,82 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/77] python.pkgs.packet-python: 1.33 -> 1.37.1
-Date: Sat, 03 Feb 2018 11:46:03 +0000
-Message-ID: <34553.patch.7afd65aed4e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/77] python.pkgs.webcolors: 1.4 -> 1.7
+Date: Sat, 03 Feb 2018 11:46:04 +0000
+Message-ID: <34553.patch.6fee9079aac8@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/7afd65aed4e6cec482e0f536e1fdb7a88bfe4646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/6fee9079aac8a9f7505fae69db9ff2171d458ced
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/packet-python/default.nix         | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../python-modules/webcolors/default.nix      | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-------------
+ 2 files changed, 26 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/webcolors/default.nix
 
-diff --git a/pkgs/development/python-modules/packet-python/default.nix b/pkgs/development/python-modules/packet-python/default.nix
-index 6d2d7f368b37..5811d510dff9 100644
---- a/pkgs/development/python-modules/packet-python/default.nix
-+++ b/pkgs/development/python-modules/packet-python/default.nix
-@@ -3,14 +3,15 @@
- , fetchPypi
- , requests
- , python
-+, fetchpatch
- }:
- 
- buildPythonPackage rec {
-   pname = "packet-python";
--  version = "1.33";
-+  version = "1.37.1";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0bmvfmvjm8jx0y8sv0jf5mhv0h3v8idx0sc5myxs7ig200584dd3";
-+    sha256 = "316941d2473c0f42ac17ac89e9aa63a023bb96f35cf8eafe9e091ea424892778";
-   };
-   propagatedBuildInputs = [ requests ];
- 
-@@ -18,6 +19,13 @@ buildPythonPackage rec {
-     ${python.interpreter} -m unittest discover -s test
-   '';
- 
-+  patches = [
-+    (fetchpatch {
-+      url = https://github.com/packethost/packet-python/commit/361ad0c60d0bfce2a992eefd17e917f9dcf36400.patch;
-+      sha256 = "1cmzyq0302y4cqmim6arnvn8n620qysq458g2w5aq4zj1vz1q9g1";
-+    })
-+  ];
+diff --git a/pkgs/development/python-modules/webcolors/default.nix b/pkgs/development/python-modules/webcolors/default.nix
+new file mode 100644
+index 000000000000..c23bffaf142f
+--- /dev/null
++++ b/pkgs/development/python-modules/webcolors/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python
++}:
 +
-   # Not all test files are included in archive
-   doCheck = false;
++buildPythonPackage rec {
++  pname = "webcolors";
++  version = "1.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "e47e68644d41c0b1f1e4d939cfe4039bdf1ab31234df63c7a4f59d4766487206";
++  };
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover -s tests
++  '';
++
++  meta = {
++    description = "Library for working with color names/values defined by the HTML and CSS specifications";
++    homepage = https://bitbucket.org/ubernostrum/webcolors/overview/;
++    license = lib.licenses.bsd3;
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1556ea17b460..5f31c45848a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18164,24 +18164,7 @@ EOF
+     };
+   };
+ 
+-  webcolors = buildPythonPackage rec {
+-    name = "webcolors-1.4";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/w/webcolors/${name}.tar.gz";
+-      sha256 = "304fc95dab2848c7bf64f378356766e692c2f8b4a8b15fa3509544e6412936e8";
+-    };
+-
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
+-    meta = {
+-      description = "Library for working with color names/values defined by the HTML and CSS specifications";
+-      homepage = https://bitbucket.org/ubernostrum/webcolors/overview/;
+-      license = licenses.bsd3;
+-      platforms = platforms.unix;
+-    };
+-  };
++  webcolors = callPackage ../development/python-modules/webcolors { };
+ 
+   webencodings = callPackage ../development/python-modules/webencodings { };
  
