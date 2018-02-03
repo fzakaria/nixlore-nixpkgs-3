@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/77] python: pytzdata: 2017.3.1 -> 2018.3
-Date: Sat, 03 Feb 2018 11:45:40 +0000
-Message-ID: <34553.patch.ac0193639f13@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/77] python: requestsexceptions: 1.3.0 -> 1.4.0
+Date: Sat, 03 Feb 2018 11:45:41 +0000
+Message-ID: <34553.patch.66672ced1007@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/ac0193639f13886de2610e6514b9c5032262023f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/66672ced1007e1ac21cd2cc8b5ee1699dfad08e0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytzdata/default.nix | 4 ++--
+ .../development/python-modules/requestsexceptions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytzdata/default.nix b/pkgs/development/python-modules/pytzdata/default.nix
-index 6de0431edb36..a7c6b6db6b25 100644
---- a/pkgs/development/python-modules/pytzdata/default.nix
-+++ b/pkgs/development/python-modules/pytzdata/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/requestsexceptions/default.nix b/pkgs/development/python-modules/requestsexceptions/default.nix
+index 0321f9abec2c..87af0e78b183 100644
+--- a/pkgs/development/python-modules/requestsexceptions/default.nix
++++ b/pkgs/development/python-modules/requestsexceptions/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "pytzdata";
--  version = "2017.3.1";
-+  version = "2018.3";
+   pname = "requestsexceptions";
+-  version = "1.3.0";
++  version = "1.4.0";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1wi3jh39zsa9iiyyhynhj7w5b2p9wdyd0ppavpsrmf3wxvr7cwz8";
-+    sha256 = "4e2cceb54335cd6c28caea46b15cd592e2aec5e8b05b0241cbccfb1b23c02ae7";
+-    sha256 = "0gim00vi7vfq16y8b9m1vpy01grqvrdrbh88jb98qx6n6sk1n54g";
++    sha256 = "b095cbc77618f066d459a02b137b020c37da9f46d9b057704019c9f77dba3065";
    };
  
-   # No tests
+   propagatedBuildInputs = [ pbr ];
