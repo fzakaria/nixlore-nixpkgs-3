@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs as a service: set EDITOR in tty and set VISUAL
-Date: Sat, 03 Feb 2018 22:56:53 +0000
-Message-ID: <34467.c362862511@nixpkgs.nixlore.dev>
-In-Reply-To: <34467@nixpkgs.nixlore.dev>
-References: <34467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] way-cooler: 0.6.2 -> 0.8.0
+Date: Sat, 03 Feb 2018 23:03:02 +0000
+Message-ID: <34549.c362863067@nixpkgs.nixlore.dev>
+In-Reply-To: <34549@nixpkgs.nixlore.dev>
+References: <34549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34467#issuecomment-362862511
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34549#issuecomment-362863067
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, the variable is being reset or the not picked up. What shell are you using?
+Please rebuild `carnix v0.6.5`, which was just uploaded.
