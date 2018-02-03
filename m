@@ -1,31 +1,30 @@
 From: =?utf-8?q?Ertugrul_S=C3=B6ylemez?= <esz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] doom-bcc-git: Attribute naming convention
-Date: Sat, 03 Feb 2018 23:13:45 +0000
-Message-ID: <34572.patch.1394c852e253@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doom-bcc-git: CC=cc (for Darwin)
+Date: Sat, 03 Feb 2018 23:13:46 +0000
+Message-ID: <34572.patch.a5f91d1f15be@nixpkgs.nixlore.dev>
 In-Reply-To: <34572@nixpkgs.nixlore.dev>
 References: <34572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34572/commits/1394c852e253e81e9a1112fd8347508bbe8c2c79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34572/commits/a5f91d1f15be06c066b04ec08fa1ab60ad44e9c2
 X-GitHub-Login: esoeylemez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/zdoom/bcc-git.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09e4d0c85c9f..73be98fbb41f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1893,7 +1893,7 @@ with pkgs;
+diff --git a/pkgs/games/zdoom/bcc-git.nix b/pkgs/games/zdoom/bcc-git.nix
+index ce531e854edf..2a1219e66ea0 100644
+--- a/pkgs/games/zdoom/bcc-git.nix
++++ b/pkgs/games/zdoom/bcc-git.nix
+@@ -11,6 +11,7 @@ stdenv.mkDerivation {
    };
-   doomseeker = callPackage ../applications/misc/doomseeker { };
  
--  doom-bcc-git = callPackage ../games/zdoom/bcc-git.nix { };
-+  doom-bcc = callPackage ../games/zdoom/bcc-git.nix { };
+   enableParallelBuilding = true;
++  makeFlags = ["CC=cc"];
  
-   slade = callPackage ../applications/misc/slade {
-     wxGTK = wxGTK30;
+   patches = [ ./bcc-warning-fix.patch ];
+ 
