@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 2.05.1 -> 3.1
-Date: Sat, 03 Feb 2018 20:23:04 +0000
-Message-ID: <34563.c362851269@nixpkgs.nixlore.dev>
-In-Reply-To: <34563@nixpkgs.nixlore.dev>
-References: <34563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add new package "ncpamixer"
+Date: Sat, 03 Feb 2018 20:31:44 +0000
+Message-ID: <34564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34563#issuecomment-362851269
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34564
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34563&attempt_id=none)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-install -m 755 -d $out/bin
-install -m 755 -d $out/share/doc/astyle
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9ka3xvnnia8czh9hg8x3qqjrrbvp3pac-astyle-3.1
-shrinking /nix/store/9ka3xvnnia8czh9hg8x3qqjrrbvp3pac-astyle-3.1/bin/astyle
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9ka3xvnnia8czh9hg8x3qqjrrbvp3pac-astyle-3.1/bin 
-patching script interpreter paths in /nix/store/9ka3xvnnia8czh9hg8x3qqjrrbvp3pac-astyle-3.1
-checking for references to /tmp/nix-build-astyle-3.1.drv-0 in /nix/store/9ka3xvnnia8czh9hg8x3qqjrrbvp3pac-astyle-3.1...
-/nix/store/9ka3xvnnia8czh9hg8x3qqjrrbvp3pac-astyle-3.1
-```
+The only package I know of that has user a user friendly way to adjust pulse audio volume from a command line interface.
+It works the same way as alsamixer but mimics the user interface from pavucontrol.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34564
+base-commit: 2db1b59028330be1a1f31d4fb836b2f29a0fea99
