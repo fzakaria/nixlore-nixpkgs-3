@@ -1,67 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cups-filters seem to be configured incorrectly
-Date: Sat, 03 Feb 2018 00:23:44 +0000
-Message-ID: <34543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.jinja2: 2.9.6 -> 2.10
+Date: Sat, 03 Feb 2018 00:58:58 +0000
+Message-ID: <34544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34543
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34544
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Needed for upcoming homeassistant==0.63.0 (will be released in about a week)
+See https://github.com/home-assistant/home-assistant/pull/12118
 
-Configuration summary shows several incorrect paths:
+###### Things done
 
-```
-Environment settings:
-	CFLAGS:          -g -O2 -Wall -std=gnu11 -D_GNU_SOURCE
-	CXXFLAGS:        -g -O2 -Wall  -D_GNU_SOURCE
-	LDFLAGS:
-Build configuration:
-	cups-config:     system
-	font directory:  /nix/store/za2vchb2m76r21q2wshsbyv2wja38b66-cups-filters-1.20.0/etc/fonts/conf.d
-	foomatic:        yes
-	init directory:
-	cups dom socket: /nix/store/za2vchb2m76r21q2wshsbyv2wja38b66-cups-filters-1.20.0/var/run/cups/cups.sock
-	poppler:         yes
-	ghostscript:     yes
-	gs-path:         system
-	mutool:          yes
-	mutool-path:     system
-	ippfind-path:    system
-	imagefilters:    yes
-	jpeg:            yes
-	pdftocairo-path: system
-	pdftops:         pdftops
-	pdftops-path:    /nix/store/kdw74f3b8g20vc3m7kwlnd56170prjjz-poppler-utils-0.62.0/bin/pdftops
-	png:             yes
-	php:             no
-	php-config:      system
-	shell:           /nix/store/i0ay05pqkbnvpfijm52mmlrp6kmkl80c-bash-4.4-p12/bin/bash
-	test-font:       /path-does-not-exist
-	tiff:            yes
-	avahi:           yes
-	dbus:            yes
-	browsing:        dnssd cups
-	werror:          no
-	braille:	 yes
-	braille tables:  /usr/share/liblouis/tables
-	driverless:      yes
-	apple-raster:    rastertopdf
-	pclm:            yes
-	driverless auto-setup: no
-	ijs:             no
-	opvp:            no
-```
-
-liblouis tables can probably be easily corrected, not sure what to do about cups dom socket and font directory.
-
-## Technical details
-nixpkgs: c70c9649eaca0409b7104a02193cd81ee8e5103a
-
-cc @layus
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34543
+
+/cc maintainers @nbp @garbas @sjourdois
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34544
+base-commit: 55e0f12761f024582b26254ba3ad91ee2e5ee12a
