@@ -1,31 +1,35 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bump {fnotify,fork,power,smem}stat to latest upstream
-Date: Sat, 03 Feb 2018 12:13:01 +0000
-Message-ID: <34555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] forkstat: 0.02.00 -> 0.02.02
+Date: Sat, 03 Feb 2018 12:13:02 +0000
+Message-ID: <34555.patch.2b2254637b32@nixpkgs.nixlore.dev>
+In-Reply-To: <34555@nixpkgs.nixlore.dev>
+References: <34555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34555/commits/2b2254637b320fc6e5669bb14c23196c2e7a889b
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump to latest upstream versions
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34555
-base-commit: fa71b1ab2f7114a4ac49d647d4c50c0b0759278c
+ pkgs/os-specific/linux/forkstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/forkstat/default.nix b/pkgs/os-specific/linux/forkstat/default.nix
+index d69d54af96c3..bf7bc8a4546a 100644
+--- a/pkgs/os-specific/linux/forkstat/default.nix
++++ b/pkgs/os-specific/linux/forkstat/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "forkstat-${version}";
+-  version = "0.02.00";
++  version = "0.02.02";
+   src = fetchurl {
+     url = "http://kernel.ubuntu.com/~cking/tarballs/forkstat/forkstat-${version}.tar.gz";
+-    sha256 = "07df2lb32lbr2ggi84h9pjy6ig18n2961ksji4x1hhb4cvc175dg";
++    sha256 = "02iqi4xjg2hl4paw88fz9jb88a9p4zprvq3g56cd7jwfx3vmw5a4";
+   };
+   installFlags = [ "DESTDIR=$(out)" ];
+   postInstall = ''
