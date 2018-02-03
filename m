@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udocker: init at 1.1.1
-Date: Sat, 03 Feb 2018 08:04:11 +0000
-Message-ID: <34493.c362788634@nixpkgs.nixlore.dev>
-In-Reply-To: <34493@nixpkgs.nixlore.dev>
-References: <34493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sacad: init at 2.0.6
+Date: Sat, 03 Feb 2018 08:05:16 +0000
+Message-ID: <34458.rc165808421@nixpkgs.nixlore.dev>
+In-Reply-To: <34458.patch.6dbfec433ae4@nixpkgs.nixlore.dev>
+References: <34458@nixpkgs.nixlore.dev> <34458.patch.6dbfec433ae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34493#issuecomment-362788634
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34458#discussion_r165808421
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34493&attempt_id=aa4431c6-ef2a-4d46-8966-1e16b378f7af)
+> diff --git a/pkgs/development/python-modules/web_cache/default.nix b/pkgs/development/python-modules/web_cache/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, fetchPypi, buildPythonPackage, isPy3k }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "web_cache";
+> +  version = "1.0.2";
+> +  name = "${pname}-${version}";
 
-Partial log (click to expand)
-```
-Test Unique.filename(). ... ok
-Test _check_output(). ... ok
-Test check_output(). ... ok
-Test get_output(). ... ok
-Test get_output(). ... ok
-
-----------------------------------------------------------------------
-Ran 308 tests in 1.134s
-
-OK
-```
+The `name` attribute is added by `buildPython*` and should therefore be removed.
