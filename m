@@ -1,57 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/77] python: pytest: 3.3.2 -> 3.4.0
-Date: Sat, 03 Feb 2018 11:45:39 +0000
-Message-ID: <34553.patch.20d883917a34@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/77] python: pytzdata: 2017.3.1 -> 2018.3
+Date: Sat, 03 Feb 2018 11:45:40 +0000
+Message-ID: <34553.patch.ac0193639f13@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/20d883917a34d35a086eabf70c3eb63a02736bd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/ac0193639f13886de2610e6514b9c5032262023f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix                 | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytzdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 91e22baa4ad1..9b7f5cc12de0 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -2,7 +2,7 @@
- , setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k
- }:
- buildPythonPackage rec {
--  version = "3.3.2";
-+  version = "3.4.0";
-   pname = "pytest";
+diff --git a/pkgs/development/python-modules/pytzdata/default.nix b/pkgs/development/python-modules/pytzdata/default.nix
+index 6de0431edb36..a7c6b6db6b25 100644
+--- a/pkgs/development/python-modules/pytzdata/default.nix
++++ b/pkgs/development/python-modules/pytzdata/default.nix
+@@ -2,11 +2,11 @@
  
-   preCheck = ''
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "pytzdata";
+-  version = "2017.3.1";
++  version = "2018.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "53548280ede7818f4dc2ad96608b9f08ae2cc2ca3874f2ceb6f97e3583f25bc4";
-+    sha256 = "6074ea3b9c999bd6d0df5fa9d12dd95ccd23550df2a582f5f5b848331d2e82ca";
+-    sha256 = "1wi3jh39zsa9iiyyhynhj7w5b2p9wdyd0ppavpsrmf3wxvr7cwz8";
++    sha256 = "4e2cceb54335cd6c28caea46b15cd592e2aec5e8b05b0241cbccfb1b23c02ae7";
    };
  
-   checkInputs = [ hypothesis ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5c6ba0b0b829..87c96d56e9b3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3217,9 +3217,9 @@ in {
-     };
-   };
- 
--  pytest = self.pytest_33;
-+  pytest = self.pytest_34;
- 
--  pytest_33 = callPackage ../development/python-modules/pytest/default.nix{
-+  pytest_34 = callPackage ../development/python-modules/pytest/default.nix{
-     hypothesis = self.hypothesis.override {
-       # hypothesis requires pytest that causes dependency cycle
-       doCheck = false;
+   # No tests
