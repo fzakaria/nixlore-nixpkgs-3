@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add presentation app Spice Up
-Date: Sat, 03 Feb 2018 03:13:04 +0000
-Message-ID: <34546.rc165803161@nixpkgs.nixlore.dev>
-In-Reply-To: <34546.patch.8a7fd9d41f06@nixpkgs.nixlore.dev>
-References: <34546@nixpkgs.nixlore.dev> <34546.patch.8a7fd9d41f06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixops-dns: init
+Date: Sat, 03 Feb 2018 03:32:09 +0000
+Message-ID: <34511.rc165803564@nixpkgs.nixlore.dev>
+In-Reply-To: <34511.rc165631718@nixpkgs.nixlore.dev>
+References: <34511@nixpkgs.nixlore.dev> <34511.rc165631718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34546#discussion_r165803161
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34511#discussion_r165803564
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/spice-up/default.nix b/pkgs/applications/office/spice-up/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/nixos/modules/services/networking/nixops-dns.nix b/nixos/modules/services/networking/nixops-dns.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +  '';
+> +with lib;
+> +let
+> +  pkg = pkgs.nixops-dns;
+> +  cfg = config.services.nixops-dns;
+> +in
 > +
-> +  nativeBuildInputs = [
-> +    intltool
-> +    pkgconfig
-> +    wrapGAppsHook
-> +    vala
-> +    cmake
+> +{
+> +  options = {
 
-`cmake` should be used along with `ninja` for faster builds.
+I've tried to address this via user option (The user the nixops-dns daemon should run as.) which propagates to serviceConfig `User = cfg.user;` bellow. Not sure about the group tho.
