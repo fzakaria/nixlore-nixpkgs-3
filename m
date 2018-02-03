@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/77] python: grpcio: 1.8.4 -> 1.9.0
-Date: Sat, 03 Feb 2018 11:45:18 +0000
-Message-ID: <34553.patch.6d6cef6329d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/77] python: python-hglib: 2.4 -> 2.5
+Date: Sat, 03 Feb 2018 11:45:19 +0000
+Message-ID: <34553.patch.5ce76d041fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/6d6cef6329d8977e9e0ed12dc5dfc5c7aa0ff8cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/5ce76d041fe87e564048ff30e85f14896da01d43
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio/default.nix | 4 ++--
+ pkgs/development/python-modules/hglib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index c22f2c2f4d7b..ea59bedc0359 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/hglib/default.nix b/pkgs/development/python-modules/hglib/default.nix
+index 4e96f9389918..8acaf9f06376 100644
+--- a/pkgs/development/python-modules/hglib/default.nix
++++ b/pkgs/development/python-modules/hglib/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "grpcio";
--  version = "1.8.4";
-+  version = "1.9.0";
+   pname = "python-hglib";
+-  version = "2.4";
++  version = "2.5";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "88d87aab9c7889b3ab29dd74aac1a5493ed78b9bf5afba1c069c9dd5531f951d";
-+    sha256 = "b61d3a7c45aa08f15dfa735a6a8282b5097be91ff36ad347594d3945ffc12181";
+-    sha256 = "0qll9cc9ndqizby00gxdcf6d0cysdhjkr8670a4ffrk55bcnwgb9";
++    sha256 = "fee180bb6796e5d2d25158b2d3c9f048648e427dd28b23a58d369adb14dd67cb";
    };
  
-   propagatedBuildInputs = [ six protobuf ]
+   checkInputs = [ nose ];
