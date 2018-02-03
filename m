@@ -1,36 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/emacs: set VISUAL along with EDITOR
-Date: Sat, 03 Feb 2018 22:50:17 +0000
-Message-ID: <34570.patch.a1f5e8124b74@nixpkgs.nixlore.dev>
-In-Reply-To: <34570@nixpkgs.nixlore.dev>
-References: <34570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carnix: 0.6.0 -> 0.6.5
+Date: Sat, 03 Feb 2018 22:58:20 +0000
+Message-ID: <34568.c362862652@nixpkgs.nixlore.dev>
+In-Reply-To: <34568@nixpkgs.nixlore.dev>
+References: <34568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34570/commits/a1f5e8124b741b31f1d5d17856c90e9f1014f9e5
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34568#issuecomment-362862652
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/editors/emacs.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34568&attempt_id=f05a3c89-ccc4-4152-ab32-cb1c2f83e850)
 
-diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
-index 2c5a0c4849ef..35fbdd918a09 100644
---- a/nixos/modules/services/editors/emacs.nix
-+++ b/nixos/modules/services/editors/emacs.nix
-@@ -80,9 +80,10 @@ in {
-       # This is required so that GTK applications launched from Emacs
-       # get properly themed:
-       GTK_DATA_PREFIX = "${config.system.path}";
--    } // (if cfg.defaultEditor then {
--        EDITOR = mkOverride 900 "${editorScript}/bin/emacseditor";
--      } else {});
-+    } // mkIf cfg.defaultEditor {
-+      EDITOR = mkOverride 900 "${editorScript}/bin/emacseditor";
-+      VISUAL = mkOverride 900 "${editorScript}/bin/emacseditor";
-+    };
-   };
- 
-   meta.doc = ./emacs.xml;
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dnl2blxc0h3mxcas06fqvqwagc5ivcg0-rust_cargo-vendor-0.1.13
+shrinking /nix/store/dnl2blxc0h3mxcas06fqvqwagc5ivcg0-rust_cargo-vendor-0.1.13/bin/cargo-vendor
+strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dnl2blxc0h3mxcas06fqvqwagc5ivcg0-rust_cargo-vendor-0.1.13/lib  /nix/store/dnl2blxc0h3mxcas06fqvqwagc5ivcg0-rust_cargo-vendor-0.1.13/bin
+patching script interpreter paths in /nix/store/dnl2blxc0h3mxcas06fqvqwagc5ivcg0-rust_cargo-vendor-0.1.13
+checking for references to /build in /nix/store/dnl2blxc0h3mxcas06fqvqwagc5ivcg0-rust_cargo-vendor-0.1.13...
+/nix/store/5ysv6iccjksfrv565vrmalffy7r2xcck-rust_carnix-0.6.5
+/nix/store/dnl2blxc0h3mxcas06fqvqwagc5ivcg0-rust_cargo-vendor-0.1.13
+```
