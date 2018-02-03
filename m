@@ -1,40 +1,35 @@
-From: "Jens Binkert" <jensbin@protonmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: 0.6.0 -> 0.7.1
-Date: Sat, 03 Feb 2018 10:07:33 +0000
-Message-ID: <34550.patch.3ad34f942473@nixpkgs.nixlore.dev>
-In-Reply-To: <34550@nixpkgs.nixlore.dev>
-References: <34550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.oauthenticator & dependencies
+Date: Sat, 03 Feb 2018 10:11:22 +0000
+Message-ID: <34079.rc165810790@nixpkgs.nixlore.dev>
+In-Reply-To: <34079.patch.e4718a81bf8b@nixpkgs.nixlore.dev>
+References: <34079@nixpkgs.nixlore.dev> <34079.patch.e4718a81bf8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34550/commits/3ad34f942473cf9a8cec067cd1e1381bda4f3122
-X-GitHub-Login: jensbin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34079#discussion_r165810790
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kitty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pname = "oauthenticator";
+> +  version = "0.7.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0rlg63ii7sxj1xad2nx6wk1xgv3a8dm0az0q9g2v6hdv9cnc4b55";
+> +  };
+> +
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index bd671a6c90de..9e955860bfc4 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -2,7 +2,7 @@
- 
- with python3Packages;
- buildPythonApplication rec {
--  version = "0.6.0";
-+  version = "0.7.1";
-   name = "kitty-${version}";
-   format = "other";
- 
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "1p86gry91m4kicy79fc1qfr0hcsd5xnvxzmm4q956x883h6h766r";
-+    sha256 = "0c02xy5psb7v7xfncz4bflrbinifpcm1yn8hvh0zaf7p4vr837p7";
-   };
- 
-   buildInputs = [ fontconfig glfw ncurses libunistring harfbuzz libX11 libXrandr libXinerama libXcursor libxkbcommon libXi libXext ];
+```nix
+  checkPhase = ''
+    py.test oauthenticator/tests
+  '';
+
+  # No tests in archive
+  doCheck = false;
+```
+The tests folder does exist on GitHub.
