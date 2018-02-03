@@ -1,27 +1,62 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AntTweakBar: init at 1.16
-Date: Sat, 03 Feb 2018 11:40:09 +0000
-Message-ID: <34540.rc165812518@nixpkgs.nixlore.dev>
-In-Reply-To: <34540.rc165810627@nixpkgs.nixlore.dev>
-References: <34540@nixpkgs.nixlore.dev> <34540.rc165810627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] qcachegrind: fix build
+Date: Sat, 03 Feb 2018 11:42:17 +0000
+Message-ID: <34552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34540#discussion_r165812518
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34552
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/AntTweakBar/default.nix b/pkgs/development/libraries/AntTweakBar/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +      A small and easy-to-use C/C++ library that allows to quickly add a light
-> +      and intuitive graphical user interface into graphic applications based on OpenGL
-> +      (compatibility and core profiles), DirectX 9, DirectX 10 or DirectX 11
-> +      to interactively tweak parameters on-screen
-> +    '';
-> +    homepage = http://anttweakbar.sourceforge.net/;
-> +    license = stdenv.lib.licenses.zlib;
-> +    maintainers = stdenv.lib.maintainers.razvan;
+###### Motivation for this change
+qcachegrind doesn't build with anything newer than Qt5.9 with error:
 
-They do; but Linux is not a single platform, it is a list of at least three different ones for practical purposes (`i686`, `x86_64`, `aarch64`), and then there are a few 32-bit ARM ones and a 64-bit MIPS one.
+Project ERROR: QCachegrind requires Qt 5.3 or greater
+
+###### Things to do
+The actual program still crashes, but the build works.
+
+The build broke with 617c4f4220b6266e5b21341c8cef83431a217d4f, but the program did crash for the same reasons back then as well.
+
+Now it crashes with error:
+```
+This application failed to start because it could not find or load the Qt platform plugin "xcb"
+in "".
+
+Reinstalling the application may fix this problem.
+fish: “./result/bin/qcachegrind --help” terminated by signal SIGABRT (Abort)
+```
+It seems to try to open the xcb plugin in loads of places except the right one:
+```
+stat("/home/etu/lib/qt-5.9/plugins/platforms/.", 0x7ffe04285880) = -1 ENOENT (No such file or directory)
+stat("/run/wrappers/lib/qt-5.9/plugins/platforms/.", 0x7ffe04285880) = -1 ENOENT (No such file or directory)
+stat("/etc/profiles/per-user/etu/lib/qt-5.9/plugins/platforms/.", 0x7ffe04285880) = -1 ENOENT (No such file or directory)
+stat("/home/etu/.nix-profile/lib/qt-5.9/plugins/platforms/.", 0x7ffe04285880) = -1 ENOENT (No such file or directory)
+stat("/nix/var/nix/profiles/default/lib/qt-5.9/plugins/platforms/.", 0x7ffe04285880) = -1 ENOENT (No such file or directory)
+stat("/run/current-system/sw/lib/qt-5.9/plugins/platforms/.", 0x7ffe04285880) = -1 ENOENT (No such file or directory)
+stat("/nix/store/vhy8wlpbbn18a0pvy98qw7dzvyab9q2b-qcachegrind-17.12.1/bin/platforms/.", 0x7ffe04285880) = -1 ENOENT (No such file or directory)
+```
+The right one would probably be one of the following:
+```
+/nix/store/3z2n4f5gs6vjyqxf4xxjjah9gai5vnjd-qtbase-5.9.3-bin/lib/qt-5.9/plugins/platforms/libqxcb.so
+/nix/store/s4zphdm9ancaj0c7n0sdmfgk9xbgmpf3-qtbase-5.9.3-bin/lib/qt-5.9/plugins/platforms/libqxcb.so
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34552
+base-commit: 8ee54334e9815637c0fe11de5da061acf0c4feae
