@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Carnix: 0.6.1 -> 0.6.4
-Date: Sat, 03 Feb 2018 10:59:02 +0000
-Message-ID: <34363.c362797976@nixpkgs.nixlore.dev>
-In-Reply-To: <34363@nixpkgs.nixlore.dev>
-References: <34363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Upgrade kernel compiler to GCC 7.
+Date: Sat, 03 Feb 2018 11:04:16 +0000
+Message-ID: <34385.c362798256@nixpkgs.nixlore.dev>
+In-Reply-To: <34385@nixpkgs.nixlore.dev>
+References: <34385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34363#issuecomment-362797976
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34385#issuecomment-362798256
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@P-E-Meunier I see. It also looks a more readable then older versions.
+Yes, I agree, do this now and revert later.  The gcc7 branch will probably need some additional work (I see ~1.5k build regressions on Linux platforms ATM), and this PR is relatively cheap rebuild-wise.
+
+Last call!
