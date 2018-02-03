@@ -1,17 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [WIP] Proof of concept: Provide default libGL aliases
-Date: Sat, 03 Feb 2018 16:52:31 +0000
-Message-ID: <34461.c362832874@nixpkgs.nixlore.dev>
-In-Reply-To: <34461@nixpkgs.nixlore.dev>
-References: <34461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/77] Python package updates
+Date: Sat, 03 Feb 2018 16:55:15 +0000
+Message-ID: <34553.c362833235@nixpkgs.nixlore.dev>
+In-Reply-To: <34553@nixpkgs.nixlore.dev>
+References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34461#issuecomment-362832874
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553#issuecomment-362833235
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, OK, I like the `libGL` name, and it will finally fit even on Darwin;  now it's close before release, so that's the ideal time for larger renames.  This PR should be verified to rebuild zero packages &ndash; I can do that easily by `./maintainers/scripts/rebuild-amount.sh`.  I suppose we should keep the old names in `./aliases.nix` for now (one release cycle?).
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34553&attempt_id=ccf31e53-057c-4bdd-bc0c-884127450be8)
 
-Any other ideas/opinions before creating the mass-renaming commit?
+Partial log (click to expand)
+```
+Package ‘spyder-3.2.6’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/science/spyder/default.nix:47 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
