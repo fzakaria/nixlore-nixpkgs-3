@@ -1,34 +1,27 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcachegrind: fix build
-Date: Sat, 03 Feb 2018 11:42:18 +0000
-Message-ID: <34552.patch.8339ef54fee7@nixpkgs.nixlore.dev>
-In-Reply-To: <34552@nixpkgs.nixlore.dev>
-References: <34552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AntTweakBar: init at 1.16
+Date: Sat, 03 Feb 2018 11:42:20 +0000
+Message-ID: <34540.rc165812554@nixpkgs.nixlore.dev>
+In-Reply-To: <34540.rc165810627@nixpkgs.nixlore.dev>
+References: <34540@nixpkgs.nixlore.dev> <34540.rc165810627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34552/commits/8339ef54fee7d5eca23572471d84a99465a5a353
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34540#discussion_r165812554
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qcachegrind doesn't build with anything newer than Qt5.9 with error:
+> diff --git a/pkgs/development/libraries/AntTweakBar/default.nix b/pkgs/development/libraries/AntTweakBar/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +      A small and easy-to-use C/C++ library that allows to quickly add a light
+> +      and intuitive graphical user interface into graphic applications based on OpenGL
+> +      (compatibility and core profiles), DirectX 9, DirectX 10 or DirectX 11
+> +      to interactively tweak parameters on-screen
+> +    '';
+> +    homepage = http://anttweakbar.sourceforge.net/;
+> +    license = stdenv.lib.licenses.zlib;
+> +    maintainers = stdenv.lib.maintainers.razvan;
 
-Project ERROR: QCachegrind requires Qt 5.3 or greater
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7a6bfd3ce4a..f22aecee95f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8004,7 +8004,7 @@ with pkgs;
- 
-   valkyrie = callPackage ../development/tools/analysis/valkyrie { };
- 
--  qcachegrind = libsForQt5.callPackage ../development/tools/analysis/qcachegrind {};
-+  qcachegrind = libsForQt59.callPackage ../development/tools/analysis/qcachegrind {};
- 
-   verasco = ocaml-ng.ocamlPackages_4_02.verasco.override {
-     coq = coq_8_4;
+@7c6f434c So it is ok the way it is now, right?
