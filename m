@@ -1,15 +1,31 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python CAN support
-Date: Sat, 03 Feb 2018 06:34:10 +0000
-Message-ID: <34473.c362784849@nixpkgs.nixlore.dev>
-In-Reply-To: <34473@nixpkgs.nixlore.dev>
-References: <34473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 0.11.1 -> 0.11.3
+Date: Sat, 03 Feb 2018 06:44:08 +0000
+Message-ID: <34547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34473#issuecomment-362784849
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34547
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to disable doCheck in `canopen` now, rest looks fine, I would let `canmatrix` run its test even if they only ouput diffs if they ever decide to return exit code according to that.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34547
+base-commit: 27a4a5511dc2cf9756943458d7a752617e4ad6e3
