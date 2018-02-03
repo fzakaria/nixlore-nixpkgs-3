@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to install
-Date: Sat, 03 Feb 2018 20:02:39 +0000
-Message-ID: <34508.c362849869@nixpkgs.nixlore.dev>
-In-Reply-To: <34508@nixpkgs.nixlore.dev>
-References: <34508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ditaa: 0.9 -> 0.11 (adds --svg support)
+Date: Sat, 03 Feb 2018 20:04:30 +0000
+Message-ID: <34411.c362849997@nixpkgs.nixlore.dev>
+In-Reply-To: <34411@nixpkgs.nixlore.dev>
+References: <34411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34508#issuecomment-362849869
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34411#issuecomment-362849997
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct, the issue I referenced hasn't been fixed as of yet, and AFAICT is present in both 17.09 and unstable ISO's..
+Applied to master (0ef512fe7a24d12af7312b4877c5730ff89f2e2f). Thanks!
