@@ -1,27 +1,31 @@
-From: "freeman42x" <freeman42x@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AntTweakBar: init at 1.16
-Date: Sat, 03 Feb 2018 11:22:04 +0000
-Message-ID: <34540.rc165812168@nixpkgs.nixlore.dev>
-In-Reply-To: <34540.rc165810627@nixpkgs.nixlore.dev>
-References: <34540@nixpkgs.nixlore.dev> <34540.rc165810627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Carnix: 0.6.1 -> 0.6.4
+Date: Sat, 03 Feb 2018 11:22:24 +0000
+Message-ID: <34363.rc165812171@nixpkgs.nixlore.dev>
+In-Reply-To: <34363.rc165811499@nixpkgs.nixlore.dev>
+References: <34363@nixpkgs.nixlore.dev> <34363.rc165811499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34540#discussion_r165812168
-X-GitHub-Login: freeman42x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34363#discussion_r165812171
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/AntTweakBar/default.nix b/pkgs/development/libraries/AntTweakBar/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/build-support/rust/carnix.nix b/pkgs/build-support/rust/carnix.nix
+> @@ -461,690 +456,1053 @@ rec {
 > [...]
-> +      A small and easy-to-use C/C++ library that allows to quickly add a light
-> +      and intuitive graphical user interface into graphic applications based on OpenGL
-> +      (compatibility and core profiles), DirectX 9, DirectX 10 or DirectX 11
-> +      to interactively tweak parameters on-screen
-> +    '';
-> +    homepage = http://anttweakbar.sourceforge.net/;
-> +    license = stdenv.lib.licenses.zlib;
-> +    maintainers = stdenv.lib.maintainers.razvan;
+> +      ++ (if features.backtrace_0_3_4."kernel32-sys" or false then [(kernel32_sys_0_2_2 { features = features; })] else [])
+> +      ++ (if features.backtrace_0_3_4."winapi" or false then [(winapi_0_2_8 { features = features; })] else []) else []);
+> +    features = mkFeatures (features.backtrace_0_3_4 or {});
+> +  };
+> +  backtrace_0_3_4_features = f:
+> +    builtins.deepSeq f (lib.lists.foldl' (features: fun: fun features)
+> +      (lib.attrsets.recursiveUpdate f (rec {
+> +        backtrace_0_3_4."addr2line" =
 
-@7c6f434c Darn, and I thought I was being smart about it by making it non-list :( Makes sense though to be a list
+It would be great, but it doesn't look like it's equivalent:
+```
+nix-repl> { a = false; }.a or { a = true; }.a
+false
+```
