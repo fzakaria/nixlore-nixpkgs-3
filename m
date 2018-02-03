@@ -1,82 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/77] python: typing: 3.5.3.0 -> 3.6.4
-Date: Sat, 03 Feb 2018 11:46:10 +0000
-Message-ID: <34553.patch.66dc266530d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/77] python.pkgs.pyqt5: minor improvements
+Date: Sat, 03 Feb 2018 11:46:11 +0000
+Message-ID: <34553.patch.be964d00ea05@nixpkgs.nixlore.dev>
 In-Reply-To: <34553@nixpkgs.nixlore.dev>
 References: <34553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/66dc266530d5094b86699a25dde8959259c8de84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34553/commits/be964d00ea05aeba33cb45ec29a6662d263cfd71
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typing/default.nix         | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +---------
- 2 files changed, 30 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/typing/default.nix
+ pkgs/development/python-modules/pyqt/5.x.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typing/default.nix b/pkgs/development/python-modules/typing/default.nix
-new file mode 100644
-index 000000000000..d1a9185d5a14
---- /dev/null
-+++ b/pkgs/development/python-modules/typing/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, python }:
-+
-+let
-+  testDir = if isPy3k then "src" else "python2";
-+
-+in buildPythonPackage rec {
-+  pname = "typing";
-+  version = "3.6.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "d400a9344254803a2368533e4533a4200d21eb7b6b729c173bc38201a74db3f2";
-+  };
-+
-+  # Error for Python3.6: ImportError: cannot import name 'ann_module'
-+  # See https://github.com/python/typing/pull/280
-+  doCheck = pythonOlder "3.6";
-+
-+  checkPhase = ''
-+    cd ${testDir}
-+    ${python.interpreter} -m unittest discover
-+  '';
-+
-+  meta = with lib; {
-+    description = "Backport of typing module to Python versions older than 3.5";
-+    homepage = https://docs.python.org/3/library/typing.html;
-+    license = licenses.psfl;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dc9289b83e81..fb7718a0c07e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15565,21 +15565,7 @@ in {
-     };
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index 54471f64e306..225da204e21a 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -13,7 +13,6 @@ in buildPythonPackage {
+   pname = pname;
+   version = version;
+   format = "other";
+-  name = pname + "-" + version;
+ 
+   meta = with lib; {
+     description = "Python bindings for Qt5";
+@@ -28,7 +27,7 @@ in buildPythonPackage {
+     sha256 = "0l2zy6b7bfjxmg4bb8yikg6i8iy2xdwmvk7knfmrzfpqbmkycbrl";
    };
  
--  typing = buildPythonPackage rec {
--    name = "typing-${version}";
--    version = "3.5.3.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/typing/${name}.tar.gz";
--      sha256 = "08gz3grrh3vph5ib1w5x1ssnpzvj077x030lx63fxs4kwg3slbfa";
--    };
--
--    meta = {
--      description = "Backport of typing module to Python versions older than 3.5";
--      homepage = "https://docs.python.org/3.5/library/typing.html";
--      license = licenses.psfl;
--    };
--  };
-+  typing = callPackage ../development/python-modules/typing { };
+-  nativeBuildInputs = [ pkgconfig makeWrapper qmake ];
++  nativeBuildInputs = [ pkgconfig qmake ];
  
-   typeguard = callPackage ../development/python-modules/typeguard { };
+   buildInputs = [
+     lndir qtbase qtsvg qtwebkit qtwebengine dbus_libs
+@@ -43,10 +42,10 @@ in buildPythonPackage {
+     lndir ${dbus-python} $out
+     rm -rf "$out/nix-support"
  
+-    export PYTHONPATH=$PYTHONPATH:$out/lib/${python.libPrefix}/site-packages
++    export PYTHONPATH=$PYTHONPATH:$out/${python.sitePackages}
+ 
+     substituteInPlace configure.py \
+-      --replace 'install_dir=pydbusmoddir' "install_dir='$out/lib/${python.libPrefix}/site-packages/dbus/mainloop'" \
++      --replace 'install_dir=pydbusmoddir' "install_dir='$out/${python.sitePackages}/dbus/mainloop'" \
+       --replace "ModuleMetadata(qmake_QT=['webkitwidgets'])" "ModuleMetadata(qmake_QT=['webkitwidgets', 'printsupport'])"
+ 
+     ${python.executable} configure.py  -w \
