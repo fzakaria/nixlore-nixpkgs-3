@@ -1,27 +1,27 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Carnix: 0.6.1 -> 0.6.4
-Date: Sat, 03 Feb 2018 11:22:53 +0000
-Message-ID: <34363.rc165812184@nixpkgs.nixlore.dev>
-In-Reply-To: <34363.rc165811566@nixpkgs.nixlore.dev>
-References: <34363@nixpkgs.nixlore.dev> <34363.rc165811566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AntTweakBar: init at 1.16
+Date: Sat, 03 Feb 2018 11:30:57 +0000
+Message-ID: <34540.rc165812361@nixpkgs.nixlore.dev>
+In-Reply-To: <34540.rc165810627@nixpkgs.nixlore.dev>
+References: <34540@nixpkgs.nixlore.dev> <34540.rc165810627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34363#discussion_r165812184
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34540#discussion_r165812361
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/carnix.nix b/pkgs/build-support/rust/carnix.nix
-> @@ -461,690 +456,1053 @@ rec {
+> diff --git a/pkgs/development/libraries/AntTweakBar/default.nix b/pkgs/development/libraries/AntTweakBar/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +        memchr_1_0_2.default = true;
-> +      })
-> +    )
-> +    [ memchr_1_0_2_features ]);
-> +  ansi_term_0_10_2 = { features?(ansi_term_0_10_2_features {}) }: ansi_term_0_10_2_ {};
-> +  ansi_term_0_10_2_features = f:
-> +    builtins.deepSeq f (lib.lists.foldl' (features: fun: fun features)
-> +      (lib.attrsets.recursiveUpdate f (rec {
+> +      A small and easy-to-use C/C++ library that allows to quickly add a light
+> +      and intuitive graphical user interface into graphic applications based on OpenGL
+> +      (compatibility and core profiles), DirectX 9, DirectX 10 or DirectX 11
+> +      to interactively tweak parameters on-screen
+> +    '';
+> +    homepage = http://anttweakbar.sourceforge.net/;
+> +    license = stdenv.lib.licenses.zlib;
+> +    maintainers = stdenv.lib.maintainers.razvan;
 
-Good idea. I'll do it now.
+@7c6f434c Ironically platforms does not have to be a list haha
