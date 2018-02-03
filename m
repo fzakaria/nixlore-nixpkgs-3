@@ -1,29 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_poppler:_0.56.0_=E2=86=92_0.62.0?=
-Date: Sat, 03 Feb 2018 15:27:03 +0000
-Message-ID: <34541.c362821958@nixpkgs.nixlore.dev>
-In-Reply-To: <34541@nixpkgs.nixlore.dev>
-References: <34541@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Sat, 03 Feb 2018 15:40:28 +0000
+Message-ID: <34387.c362823557@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34541#issuecomment-362821958
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-362823557
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34541&attempt_id=1c866616-563d-43e1-b60d-622832e402f7)
+> Apologies if I confuse things further but for some reason I can't build this package locally at all.
 
-Partial log (click to expand)
-```
-clang++ -c -pipe -stdlib=libc++ -mmacosx-version-min=10.7 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -W -DQT_UIC_CPP_GENERATOR -DQT_COMPAT -DQT_UIC3 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_QT3SUPPORT_LIB -DQT3_SUPPORT -DQT_XML_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_HAVE_MMX -DQT_HAVE_3DNOW -DQT_HAVE_SSE -DQT_HAVE_MMXEXT -DQT_HAVE_SSE2 -DQT_HAVE_SSE3 -DQT_HAVE_SSSE3 -DQT_HAVE_SSE4_1 -DQT_HAVE_SSE4_2 -DQT_HAVE_AVX -DQT_SHARED -I../../../mkspecs/unsupported/macx-clang-libc++ -I. -I../../../lib/QtCore.framework/Versions/4/Headers -I../../../include/QtCore -I../../../lib/QtGui.framework/Versions/4/Headers -I../../../include/QtGui -I../../../lib/QtXml.framework/Versions/4/Headers -I../../../include/QtXml -I../../../lib/Qt3Support.framework/Versions/4/Headers -I../../../include/Qt3Support -I../../../include -I../uic -I../uic/cpp -I../uic -I. -I.moc/release-shared -F/private/tmp/nix-build-qt-4.8.7.drv-0/qt-everywhere-opensource-src-4.8.7/lib -o .obj/release-shared/widgetinfo.o widgetinfo.cpp
-clang++ -c -pipe -stdlib=libc++ -mmacosx-version-min=10.7 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -W -DQT_UIC_CPP_GENERATOR -DQT_COMPAT -DQT_UIC3 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_QT3SUPPORT_LIB -DQT3_SUPPORT -DQT_XML_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_HAVE_MMX -DQT_HAVE_3DNOW -DQT_HAVE_SSE -DQT_HAVE_MMXEXT -DQT_HAVE_SSE2 -DQT_HAVE_SSE3 -DQT_HAVE_SSSE3 -DQT_HAVE_SSE4_1 -DQT_HAVE_SSE4_2 -DQT_HAVE_AVX -DQT_SHARED -I../../../mkspecs/unsupported/macx-clang-libc++ -I. -I../../../lib/QtCore.framework/Versions/4/Headers -I../../../include/QtCore -I../../../lib/QtGui.framework/Versions/4/Headers -I../../../include/QtGui -I../../../lib/QtXml.framework/Versions/4/Headers -I../../../include/QtXml -I../../../lib/Qt3Support.framework/Versions/4/Headers -I../../../include/Qt3Support -I../../../include -I../uic -I../uic/cpp -I../uic -I. -I.moc/release-shared -F/private/tmp/nix-build-qt-4.8.7.drv-0/qt-everywhere-opensource-src-4.8.7/lib -o .obj/release-shared/embed.o embed.cpp
-clang++ -c -pipe -stdlib=libc++ -mmacosx-version-min=10.7 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -W -DQT_UIC_CPP_GENERATOR -DQT_COMPAT -DQT_UIC3 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_QT3SUPPORT_LIB -DQT3_SUPPORT -DQT_XML_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_HAVE_MMX -DQT_HAVE_3DNOW -DQT_HAVE_SSE -DQT_HAVE_MMXEXT -DQT_HAVE_SSE2 -DQT_HAVE_SSE3 -DQT_HAVE_SSSE3 -DQT_HAVE_SSE4_1 -DQT_HAVE_SSE4_2 -DQT_HAVE_AVX -DQT_SHARED -I../../../mkspecs/unsupported/macx-clang-libc++ -I. -I../../../lib/QtCore.framework/Versions/4/Headers -I../../../include/QtCore -I../../../lib/QtGui.framework/Versions/4/Headers -I../../../include/QtGui -I../../../lib/QtXml.framework/Versions/4/Headers -I../../../include/QtXml -I../../../lib/Qt3Support.framework/Versions/4/Headers -I../../../include/Qt3Support -I../../../include -I../uic -I../uic/cpp -I../uic -I. -I.moc/release-shared -F/private/tmp/nix-build-qt-4.8.7.drv-0/qt-everywhere-opensource-src-4.8.7/lib -o .obj/release-shared/qt3to4.o qt3to4.cpp
-clang++ -c -pipe -stdlib=libc++ -mmacosx-version-min=10.7 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -W -DQT_UIC_CPP_GENERATOR -DQT_COMPAT -DQT_UIC3 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_QT3SUPPORT_LIB -DQT3_SUPPORT -DQT_XML_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_HAVE_MMX -DQT_HAVE_3DNOW -DQT_HAVE_SSE -DQT_HAVE_MMXEXT -DQT_HAVE_SSE2 -DQT_HAVE_SSE3 -DQT_HAVE_SSSE3 -DQT_HAVE_SSE4_1 -DQT_HAVE_SSE4_2 -DQT_HAVE_AVX -DQT_SHARED -I../../../mkspecs/unsupported/macx-clang-libc++ -I. -I../../../lib/QtCore.framework/Versions/4/Headers -I../../../include/QtCore -I../../../lib/QtGui.framework/Versions/4/Headers -I../../../include/QtGui -I../../../lib/QtXml.framework/Versions/4/Headers -I../../../include/QtXml -I../../../lib/Qt3Support.framework/Versions/4/Headers -I../../../include/Qt3Support -I../../../include -I../uic -I../uic/cpp -I../uic -I. -I.moc/release-shared -F/private/tmp/nix-build-qt-4.8.7.drv-0/qt-everywhere-opensource-src-4.8.7/lib -o .obj/release-shared/deps.o deps.cpp
-clang++ -c -pipe -stdlib=libc++ -mmacosx-version-min=10.7 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -W -DQT_UIC_CPP_GENERATOR -DQT_COMPAT -DQT_UIC3 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_QT3SUPPORT_LIB -DQT3_SUPPORT -DQT_XML_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_HAVE_MMX -DQT_HAVE_3DNOW -DQT_HAVE_SSE -DQT_HAVE_MMXEXT -DQT_HAVE_SSE2 -DQT_HAVE_SSE3 -DQT_HAVE_SSSE3 -DQT_HAVE_SSE4_1 -DQT_HAVE_SSE4_2 -DQT_HAVE_AVX -DQT_SHARED -I../../../mkspecs/unsupported/macx-clang-libc++ -I. -I../../../lib/QtCore.framework/Versions/4/Headers -I../../../include/QtCore -I../../../lib/QtGui.framework/Versions/4/Headers -I../../../include/QtGui -I../../../lib/QtXml.framework/Versions/4/Headers -I../../../include/QtXml -I../../../lib/Qt3Support.framework/Versions/4/Headers -I../../../include/Qt3Support -I../../../include -I../uic -I../uic/cpp -I../uic -I. -I.moc/release-shared -F/private/tmp/nix-build-qt-4.8.7.drv-0/qt-everywhere-opensource-src-4.8.7/lib -o .obj/release-shared/uic.o uic.cpp
-clang++ -c -pipe -stdlib=libc++ -mmacosx-version-min=10.7 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -W -DQT_UIC_CPP_GENERATOR -DQT_COMPAT -DQT_UIC3 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_QT3SUPPORT_LIB -DQT3_SUPPORT -DQT_XML_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_HAVE_MMX -DQT_HAVE_3DNOW -DQT_HAVE_SSE -DQT_HAVE_MMXEXT -DQT_HAVE_SSE2 -DQT_HAVE_SSE3 -DQT_HAVE_SSSE3 -DQT_HAVE_SSE4_1 -DQT_HAVE_SSE4_2 -DQT_HAVE_AVX -DQT_SHARED -I../../../mkspecs/unsupported/macx-clang-libc++ -I. -I../../../lib/QtCore.framework/Versions/4/Headers -I../../../include/QtCore -I../../../lib/QtGui.framework/Versions/4/Headers -I../../../include/QtGui -I../../../lib/QtXml.framework/Versions/4/Headers -I../../../include/QtXml -I../../../lib/Qt3Support.framework/Versions/4/Headers -I../../../include/Qt3Support -I../../../include -I../uic -I../uic/cpp -I../uic -I. -I.moc/release-shared -F/private/tmp/nix-build-qt-4.8.7.drv-0/qt-everywhere-opensource-src-4.8.7/lib -o .obj/release-shared/ui3reader.o ui3reader.cpp
-clang++ -c -pipe -stdlib=libc++ -mmacosx-version-min=10.7 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -W -DQT_UIC_CPP_GENERATOR -DQT_COMPAT -DQT_UIC3 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -DQT_QT3SUPPORT_LIB -DQT3_SUPPORT -DQT_XML_LIB -DQT_GUI_LIB -DQT_CORE_LIB -DQT_HAVE_MMX -DQT_HAVE_3DNOW -DQT_HAVE_SSE -DQT_HAVE_MMXEXT -DQT_HAVE_SSE2 -DQT_HAVE_SSE3 -DQT_HAVE_SSSE3 -DQT_HAVE_SSE4_1 -DQT_HAVE_SSE4_2 -DQT_HAVE_AVX -DQT_SHARED -I../../../mkspecs/unsupported/macx-clang-libc++ -I. -I../../../lib/QtCore.framework/Versions/4/Headers -I../../../include/QtCore -I../../../lib/QtGui.framework/Versions/4/Headers -I../../../include/QtGui -I../../../lib/QtXml.framework/Versions/4/Headers -I../../../include/QtXml -I../../../lib/Qt3Support.framework/Versions/4/Headers -I../../../include/Qt3Support -I../../../include -I../uic -I../uic/cpp -I../uic -I. -I.moc/release-shared -F/private/tmp/nix-build-qt-4.8.7.drv-0/qt-everywhere-opensource-src-4.8.7/lib -o .obj/release-shared/main.o main.cpp
-building of '/nix/store/flwz29yx1ldry902a1rksylgqzvvwdi8-qt-4.8.7.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/z7829w98hls0n0dsma8bsl86b9836hlj-poppler-qt4-0.61.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/xr51wa4yb1z0sa0cs28j5sqsv09x1xip-poppler-glib-0.62.0.drv', '/nix/store/z7829w98hls0n0dsma8bsl86b9836hlj-poppler-qt4-0.61.1.drv' failed
-```
+Thats very helpful, thanks for testing! At least it shows that its not hydra specific and maybe you can run some tests instead of having to push it to hydra.
+
+> My build had succeeded on tmpfs for /tmp and btrfs for /nix/store.
+
+Same for me.
+
+--
+
+I've compared build logs of my successful build against the hydra one. The failure occurs while building the file `cascmd_en.tex`. The successful build never touches that file -- instead it builds `cascmd_el.tex` (without issues).
+
+So it seems to me like sage / giac somehow detects / guesses the system language (even though my system is set to english and I don't even know what language `el` stands for) and builds different files based on that. Any ideas how the language might leak into the sandbox? @pbogdan, what is your system language? Can you upload your logs from the build where you hit the same error as hydra? Did the error occur while building `cascmd_en.tex`?
+
+**Edit**: Also, I patched the sage build to try to build @dtzWill's test document right before building giac. That failed, so the issue doesn't seem to be xcolor leaking into the sandbox.
