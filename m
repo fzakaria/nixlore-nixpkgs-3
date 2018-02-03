@@ -1,33 +1,27 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] way-cooler: 0.6.2 -> 0.8.0
-Date: Sat, 03 Feb 2018 08:57:56 +0000
-Message-ID: <34549.patch.810a19bab31e@nixpkgs.nixlore.dev>
-In-Reply-To: <34549@nixpkgs.nixlore.dev>
-References: <34549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: compute extraComponents from config
+Date: Sat, 03 Feb 2018 09:00:06 +0000
+Message-ID: <34494.rc165809345@nixpkgs.nixlore.dev>
+In-Reply-To: <34494.rc165809294@nixpkgs.nixlore.dev>
+References: <34494@nixpkgs.nixlore.dev> <34494.rc165809294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34549/commits/810a19bab31eb78b2b78f7dc293dda4171b6ee54
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34494#discussion_r165809345
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/way-cooler/default.nix    |   53 +-
- .../window-managers/way-cooler/way-cooler.nix | 2780 +++++++++++------
- .../window-managers/way-cooler/wc-bg.nix      | 2321 ++++++++------
- .../window-managers/way-cooler/wc-grab.nix    | 1343 ++++----
- .../window-managers/way-cooler/wc-lock.nix    | 2091 +++++++++----
- .../rust/default-crate-overrides.nix          |   26 +-
- 6 files changed, 5530 insertions(+), 3084 deletions(-)
+> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+> @@ -48,10 +62,22 @@ in {
+> [...]
+> +      '';
+> +    };
+> +
+> +    autoExtraComponents = mkOption {
+> +      default = true;
+> +      type = types.bool;
+> +      description = ''
+> +        If set to <literal>true</literal>, the components used in <literal>config</config>
 
-[nixlore: this patch is 449755 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/window-managers/way-cooler/default.nix b/pkgs/applications/window-managers/way-cooler/default.nix
-diff --git a/pkgs/applications/window-managers/way-cooler/way-cooler.nix b/pkgs/applications/window-managers/way-cooler/way-cooler.nix
-diff --git a/pkgs/applications/window-managers/way-cooler/wc-bg.nix b/pkgs/applications/window-managers/way-cooler/wc-bg.nix
-diff --git a/pkgs/applications/window-managers/way-cooler/wc-grab.nix b/pkgs/applications/window-managers/way-cooler/wc-grab.nix
-diff --git a/pkgs/applications/window-managers/way-cooler/wc-lock.nix b/pkgs/applications/window-managers/way-cooler/wc-lock.nix
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/810a19bab31eb78b2b78f7dc293dda4171b6ee54.patch
+Sorry. Thanks for fixing!
