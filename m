@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.2.1 -> 7.2.2, xdebug: 2.6.0beta1 -> 2.6.0
-Date: Sat, 03 Feb 2018 14:32:48 +0000
-Message-ID: <34496.c362814362@nixpkgs.nixlore.dev>
-In-Reply-To: <34496@nixpkgs.nixlore.dev>
-References: <34496@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_poppler:_0.56.0_=E2=86=92_0.62.0?=
+Date: Sat, 03 Feb 2018 14:49:12 +0000
+Message-ID: <34541.c362816933@nixpkgs.nixlore.dev>
+In-Reply-To: <34541@nixpkgs.nixlore.dev>
+References: <34541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34496#issuecomment-362814362
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34541#issuecomment-362816933
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg eval
