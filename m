@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Squid fix CVE-2018-1000024 & CVE-2018-1000027
-Date: Sun, 04 Feb 2018 09:13:21 +0000
-Message-ID: <34581.c362892380@nixpkgs.nixlore.dev>
-In-Reply-To: <34581@nixpkgs.nixlore.dev>
-References: <34581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] src: 1.13 -> 1.17
+Date: Sun, 04 Feb 2018 09:15:11 +0000
+Message-ID: <34583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34581#issuecomment-362892380
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34583
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34581&attempt_id=none)
+###### Motivation for this change
+Version bump.
 
-Partial log (click to expand)
-```
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/libexec  /nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/bin  /nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/sbin 
-patching script interpreter paths in /nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27
-/nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/libexec/helper-mux.pl: interpreter directive changed from "/usr/bin/perl" to "/nix/store/yxqymnn0m0a4wzx49qxsq6782pw5rppd-perl-5.24.3/bin/perl"
-/nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/libexec/basic_smb_auth.sh: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/libexec/cert_valid.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/yxqymnn0m0a4wzx49qxsq6782pw5rppd-perl-5.24.3/bin/perl -w"
-/nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/libexec/url_fake_rewrite.sh: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-squid-3.5.27.drv-0 in /nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27...
-moving /nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/sbin/* to /nix/store/v7hh4cj6g3c1l7l22vvdsmj0ch78hxm8-squid-3.5.27/bin
-error: build of ‘/nix/store/y4ysggr9cvb58j0jnaf65ws4f21fjd5z-squid-4.0.23.drv’ failed
-```
+Includes a number of bugfixes, including for fast-export and command-line parsing.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34583
+base-commit: 7e0b231b5386ce8c2b88f204621e318a361b8fa2
