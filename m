@@ -1,34 +1,40 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "Victor Calvert" <calvertvl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] loccount: 1.1 -> 1.2
-Date: Sun, 04 Feb 2018 09:51:45 +0000
-Message-ID: <34585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] loccount: 1.1 -> 1.2
+Date: Sun, 04 Feb 2018 09:51:46 +0000
+Message-ID: <34585.patch.d6e1c7bd945c@nixpkgs.nixlore.dev>
+In-Reply-To: <34585@nixpkgs.nixlore.dev>
+References: <34585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34585/commits/d6e1c7bd945c26120365a4f3816b6d76ca4eb0b8
 X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-Fixes a bug with relative paths.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/loccount/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34585
-base-commit: 7e0b231b5386ce8c2b88f204621e318a361b8fa2
+diff --git a/pkgs/development/tools/misc/loccount/default.nix b/pkgs/development/tools/misc/loccount/default.nix
+index ad4e5d112d1e..9205f6caf0dc 100644
+--- a/pkgs/development/tools/misc/loccount/default.nix
++++ b/pkgs/development/tools/misc/loccount/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, buildGoPackage, fetchFromGitLab }:
+ buildGoPackage rec {
+   name = "loccount-${version}";
+-  version = "1.1";
++  version = "1.2";
+ 
+   goPackagePath = "gitlab.com/esr/loccount";
+   excludedPackages = "tests";
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "esr";
+     repo = "loccount";
+     rev = version;
+-    sha256 = "1wx31hraxics8x8w42jy5b10wdx1368zp2p6gplcfmpjssf9pacr";
++    sha256 = "18z7ai7wy2k9yd3w65d37apfqs3h9bc2c15y7v1bydppi44zfsdk";
+   };
+ 
+   meta = with stdenv.lib; {
