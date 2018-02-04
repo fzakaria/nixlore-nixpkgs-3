@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
-Date: Sun, 04 Feb 2018 22:55:16 +0000
-Message-ID: <34387.c362947499@nixpkgs.nixlore.dev>
-In-Reply-To: <34387@nixpkgs.nixlore.dev>
-References: <34387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-integration: Fix font style name bug with Qt >= 5.8
+Date: Sun, 04 Feb 2018 23:41:50 +0000
+Message-ID: <34526.merged.1517787710@nixpkgs.nixlore.dev>
+In-Reply-To: <34526@nixpkgs.nixlore.dev>
+References: <34526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-362947499
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34526
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For completeness sake - I'm also on an SSD although I use ZFS' lz4 compression which introduces _some_ additional latency for FS operations. Possibly worse under a CPU heavy build..?
+Merged into master as 4688dd0cf5909f74daac1777bda41acd1b2b5fe1.
