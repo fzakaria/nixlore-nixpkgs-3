@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 1.1.0 -> 1.3.0
-Date: Sun, 04 Feb 2018 12:37:37 +0000
-Message-ID: <34491.c362903675@nixpkgs.nixlore.dev>
-In-Reply-To: <34491@nixpkgs.nixlore.dev>
-References: <34491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler app: add support for man pages
+Date: Sun, 04 Feb 2018 12:41:59 +0000
+Message-ID: <34548.c362903909@nixpkgs.nixlore.dev>
+In-Reply-To: <34548@nixpkgs.nixlore.dev>
+References: <34548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34491#issuecomment-362903675
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34548#issuecomment-362903909
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ixmatus
+@sorki sounds good. could you also upgrade one package to it just to test it out?
