@@ -1,35 +1,22 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: fix config for echo/test on newer busybox
-Date: Sun, 04 Feb 2018 22:06:08 +0000
-Message-ID: <34597.patch.e5c0122279f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: fix config for echo/test on newer busybox
+Date: Sun, 04 Feb 2018 22:11:17 +0000
+Message-ID: <34597.c362944411@nixpkgs.nixlore.dev>
 In-Reply-To: <34597@nixpkgs.nixlore.dev>
 References: <34597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34597/commits/e5c0122279f1840cafeeaf6c6e56b94cf717877c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34597#issuecomment-362944411
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Matches
-https://github.com/NixOS/nix/commit/2f1a1c5a49b50594a4aa9d4729a5b64255dd0932
----
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Okay, so this is interesting:
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 81031c0a547c..f733be5fd008 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -16,8 +16,8 @@ let
-     enableMinimal = true;
-     extraConfig = ''
-       CONFIG_ASH y
--      CONFIG_ASH_BUILTIN_ECHO y
--      CONFIG_ASH_BUILTIN_TEST y
-+      CONFIG_ASH_ECHO y
-+      CONFIG_ASH_TEST y
-       CONFIG_ASH_OPTIMIZE_FOR_SIZE y
-     '';
-   };
+Setting these properly (this PR) causes the sort of breakage behind #34592 
+So maybe we shouldn't?
+
+But if so we should remove the flags since they don't do anything as-is :).
+
+The busybox breakage happens either way, for that we need to enable arith support-- see https://github.com/NixOS/nix/issues/1832 .
