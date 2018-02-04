@@ -1,31 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/freeradius : init - Added freeradius service
-Date: Sun, 04 Feb 2018 22:12:02 +0000
-Message-ID: <34587.rc165860166@nixpkgs.nixlore.dev>
-In-Reply-To: <34587.rc165840409@nixpkgs.nixlore.dev>
-References: <34587@nixpkgs.nixlore.dev> <34587.rc165840409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: fix config for echo/test on newer busybox
+Date: Sun, 04 Feb 2018 22:12:34 +0000
+Message-ID: <34597.c362944489@nixpkgs.nixlore.dev>
+In-Reply-To: <34597@nixpkgs.nixlore.dev>
+References: <34597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587#discussion_r165860166
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34597#issuecomment-362944489
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/freeradius.nix b/nixos/modules/services/networking/freeradius.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +      description = ''
-> +        Whether to enable the freeradius server.
-> +      '';
-> +    };
-> +
-> +    configDir = mkOption {
-> +      type = types.nullOr types.path;
-> +      default = null;
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34597&attempt_id=7c2426de-c4c1-4c6a-a606-c00d5a14da18)
 
-Probably yes. I believe freeradius never writes to this directory, does it? If it doesn't, `/etc` makes sense.
-It's always good to find inspiration in other distros: https://git.archlinux.org/svntogit/community.git/tree/trunk/freeradius.service?h=packages/freeradius
-Depending on whether freeradius needs write access to the filesystem, you should consider `ProtectSystem=strict` and `ReadWritePaths`: https://www.freedesktop.org/software/systemd/man/systemd.exec.html
+Partial log (click to expand)
+```
 
-Btw, please amend/squash the commit(s) instead of adding new ones.
+100  547k  100  547k    0     0   547k      0  0:00:01 --:--:--  0:00:01 1513k
+
+fetching path ‘/nix/store/7i72xnpnk9w2saqcj3s0wma3wvgfgv3y-nix-1.11.16’...
+
+*** Downloading ‘https://cache.nixos.org/nar/0qwdbj6zd0b7rl6flk3958isj7aicj436avfjnajf4ymayr9lqck.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/7i72xnpnk9w2saqcj3s0wma3wvgfgv3y-nix-1.11.16’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 61  725k   61  447k    0     0   447k      0  0:00:01 --:--:--  0:00:01 1281k
+100  725k  100  725k    0     0   725k      0  0:00:01 --:--:--  0:00:01 1960k
+
+/nix/store/7i72xnpnk9w2saqcj3s0wma3wvgfgv3y-nix-1.11.16
+```
