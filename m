@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
-Date: Sun, 04 Feb 2018 18:08:15 +0000
-Message-ID: <33990.c362926645@nixpkgs.nixlore.dev>
-In-Reply-To: <33990@nixpkgs.nixlore.dev>
-References: <33990@nixpkgs.nixlore.dev>
+Subject: Re: [emacs] No longer able to use melpaUnstable from nixos-unstable in a stable Emacs
+Date: Sun, 04 Feb 2018 18:23:19 +0000
+Message-ID: <33777.c362927802@nixpkgs.nixlore.dev>
+In-Reply-To: <33777@nixpkgs.nixlore.dev>
+References: <33777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-362926645
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33777#issuecomment-362927802
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure, the error message originates from https://github.com/NixOS/nix/blob/84722d67d2b09b5c28e1c2d9dd438ba592df2296/src/libstore/local-fs-store.cc#L83, so cc @edolstra as well
+Don't have time to look myself, but probably https://github.com/NixOS/nixpkgs/commit/0f925943fdeafd7f6813488aac587e9c989e6e91 needs to be cherry-picked to 17.09
