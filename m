@@ -1,18 +1,31 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
-Date: Sun, 04 Feb 2018 14:36:45 +0000
-Message-ID: <34388.c362911146@nixpkgs.nixlore.dev>
-In-Reply-To: <34388@nixpkgs.nixlore.dev>
-References: <34388@nixpkgs.nixlore.dev>
+Subject: Re: 4.15 breakage tracking
+Date: Sun, 04 Feb 2018 14:51:34 +0000
+Message-ID: <34459.c362912140@nixpkgs.nixlore.dev>
+In-Reply-To: <34459@nixpkgs.nixlore.dev>
+References: <34459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388#issuecomment-362911146
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34459#issuecomment-362912140
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm 
-
-* please check this latest patch and squash merge it. 
-* after your merge into master i would like to cherry-pick this into 17.09 later on, agreed?
+spl is broken, so anyone running ZFS is currently SOL:
+```
+/tmp/nix-build-spl-0.7.5-4.15.drv-0/source/module/spl/spl-taskq.c: In function 'taskq_dispatch':
+/tmp/nix-build-spl-0.7.5-4.15.drv-0/source/module/spl/spl-taskq.c:593:16: error: 'struct timer_list' has no member named 'data'
+  t->tqent_timer.data = 0;
+                ^
+/tmp/nix-build-spl-0.7.5-4.15.drv-0/source/module/spl/spl-taskq.c: In function 'taskq_dispatch_delay':
+/tmp/nix-build-spl-0.7.5-4.15.drv-0/source/module/spl/spl-taskq.c:643:16: error: 'struct timer_list' has no member named 'data'
+  t->tqent_timer.data = (unsigned long)t;
+                ^
+/tmp/nix-build-spl-0.7.5-4.15.drv-0/source/module/spl/spl-taskq.c:644:26: error: assignment from incompatible pointer type [-Werror=incompatible-pointer-types]
+  t->tqent_timer.function = task_expire;
+                          ^
+/tmp/nix-build-spl-0.7.5-4.15.drv-0/source/module/spl/spl-taskq.c: In function 'taskq_init_ent':
+/tmp/nix-build-spl-0.7.5-4.15.drv-0/source/module/spl/spl-taskq.c:735:2: error: implicit declaration of function 'init_timer' [-Werror=implicit-function-declaration]
+  init_timer(&t->tqent_timer);
+```
