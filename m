@@ -1,72 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.asynctest: init at 0.11.1
-Date: Sun, 04 Feb 2018 21:55:39 +0000
-Message-ID: <34596.patch.988bec8774ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.imaplib2: init at 2.45.0
+Date: Sun, 04 Feb 2018 21:55:40 +0000
+Message-ID: <34596.patch.0cef410c08d0@nixpkgs.nixlore.dev>
 In-Reply-To: <34596@nixpkgs.nixlore.dev>
 References: <34596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34596/commits/988bec8774bac1a47b7e68bf20cb21436a28574b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34596/commits/0cef410c08d00f2d6f774651947d8137a97935ba
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asynctest/default.nix      | 33 +++++++++++++++++++
+ .../python-modules/imaplib2/default.nix       | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/asynctest/default.nix
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imaplib2/default.nix
 
-diff --git a/pkgs/development/python-modules/asynctest/default.nix b/pkgs/development/python-modules/asynctest/default.nix
+diff --git a/pkgs/development/python-modules/imaplib2/default.nix b/pkgs/development/python-modules/imaplib2/default.nix
 new file mode 100644
-index 000000000000..2b0348a87581
+index 000000000000..0ceff353f9a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/asynctest/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonPackage, fetchPypi, fetchFromGitHub, pythonOlder, python }:
++++ b/pkgs/development/python-modules/imaplib2/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "asynctest";
-+  version = "0.11.1";
++  pname = "imaplib2";
++  version = "2.45.0";
 +
-+  disabled = pythonOlder "3.4";
-+
-+  # PyPI tarball doesn't ship test/__init__.py
-+  src = fetchFromGitHub {
-+    owner = "Martiusweb";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1vvh5vbq2fbz6426figs85z8779r7svb4dp2v3xynhhv05nh2y6v";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "a35b6d88258696e80aabecfb784e08730b8558fcaaa3061ff2c7f8637afbd0b3";
 +  };
 +
-+  postPatch = ''
-+    # Skip failing test, probably caused by file system access
-+    substituteInPlace test/test_selector.py \
-+      --replace "test_events_watched_outside_test_are_ignored" "xtest_events_watched_outside_test_are_ignored"
-+  '';
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest test
-+  '';
++  # No tests on PyPI and no tags on GitHub :(
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Enhance the standard unittest package with features for testing asyncio libraries";
-+    homepage = https://github.com/Martiusweb/asynctest;
-+    license = licenses.asl20;
++    description = "A threaded Python IMAP4 client";
++    homepage = https://github.com/bcoe/imaplib2;
++    # See https://github.com/bcoe/imaplib2/issues/25
++    license = licenses.psfl;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 681b390ac1d0..c655d1e8f520 100644
+index c655d1e8f520..e1ffcb8b4f0e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -623,6 +623,8 @@ in {
+@@ -5285,6 +5285,8 @@ in {
      };
    };
  
-+  asynctest = callPackage ../development/python-modules/asynctest { };
++  imaplib2 = callPackage ../development/python-modules/imaplib2 { };
 +
-   async-timeout = callPackage ../development/python-modules/async_timeout { };
- 
-   asn1ate = callPackage ../development/python-modules/asn1ate { };
+   ipfsapi = buildPythonPackage rec {
+     name = "ipfsapi-${version}";
+     version = "0.4.2.post1";
