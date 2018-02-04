@@ -1,19 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] digitalbitbox: init at 2.2.2
-Date: Sun, 04 Feb 2018 19:17:11 +0000
-Message-ID: <33787.c362931747@nixpkgs.nixlore.dev>
-In-Reply-To: <33787@nixpkgs.nixlore.dev>
-References: <33787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kubernetes: 1.7.9 -> 1.9.1
+Date: Sun, 04 Feb 2018 20:29:47 +0000
+Message-ID: <33954.c362936932@nixpkgs.nixlore.dev>
+In-Reply-To: <33954@nixpkgs.nixlore.dev>
+References: <33954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33787#issuecomment-362931747
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33954#issuecomment-362936932
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that was a bad example on my part. A better one is the Emacs chapter.
+How about something like [this?](https://github.com/srhb/nixpkgs/commit/bf58890a5ae74ed64983f15f61e6aa8e7ccbe515)
 
-My reasoning behind suggesting that you add instructions to the NixOS documentation is that your package requires an abnormal install process. You're right, the documentation should not contain usage details for every package. But documentation is ideal for installs that require something other than the common `environment.systemPackages` or `nix-env` due to the current discover-ability limitations. An experienced NixOS user will probably check the Nix expression and see your comments, and intermediate user may see the long description, but new users don't know to look in those places. 
+The issue with the current tests is that there is no longer a default ClusterRoleBinding that confers registration access for kubelets with users in the `system:nodes` group. To alleviate this, I've enabled the Node authorizer, which requires the username (CN) `be system:node:<nodename>`. I've also thrown in the NodeRestriction admission controller, which should furthermore limit the kubelets' access drastically.
 
-My goal is to make the NixOS learning curve shallower (that sounds awful, I know) to encourage more talent to saddle up and become contributors, just like you and I.
+We could just add them both to the tests, but I think they're sane defaults and match up well with what the k8s community is doing.
