@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [17.09] squid: fix CVE-2018-1000024 & CVE-2018-1000027
-Date: Sun, 04 Feb 2018 08:46:52 +0000
-Message-ID: <34582.c362890874@nixpkgs.nixlore.dev>
-In-Reply-To: <34582@nixpkgs.nixlore.dev>
-References: <34582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Squid fix CVE-2018-1000024 & CVE-2018-1000027
+Date: Sun, 04 Feb 2018 08:51:29 +0000
+Message-ID: <34581.c362891110@nixpkgs.nixlore.dev>
+In-Reply-To: <34581@nixpkgs.nixlore.dev>
+References: <34581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34582#issuecomment-362890874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34581#issuecomment-362891110
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34582&attempt_id=9930931a-3fcf-41c4-b91f-f9d5eec030b0)
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34581&attempt_id=e8e58699-15ed-40e2-b225-88023a34f164)
 
 Partial log (click to expand)
 ```
-Package ‘squid-3.5.27’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/servers/squid/default.nix:43 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Package ‘squid-3.5.27’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/servers/squid/default.nix:44 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
