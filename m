@@ -1,31 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greybird: 3.22.5 -> 3.22.6
-Date: Sun, 04 Feb 2018 11:09:39 +0000
-Message-ID: <34588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] greybird: 3.22.5 -> 3.22.6
+Date: Sun, 04 Feb 2018 11:09:40 +0000
+Message-ID: <34588.patch.7bf36a8a9a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <34588@nixpkgs.nixlore.dev>
+References: <34588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34588/commits/7bf36a8a9a7d4c49cbe11913ecfb47594a60e740
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [3.22.6](https://github.com/shimmerproject/Greybird/releases/tag/v3.22.6)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34588
-base-commit: cc0f942aec8d79c79cea81d81b29fdd3fd5781e1
+ pkgs/misc/themes/greybird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/greybird/default.nix b/pkgs/misc/themes/greybird/default.nix
+index c1de0856dcea..26c371716427 100644
+--- a/pkgs/misc/themes/greybird/default.nix
++++ b/pkgs/misc/themes/greybird/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "greybird";
+-  version = "3.22.5";
++  version = "3.22.6";
+ 
+   src = fetchFromGitHub {
+     owner = "shimmerproject";
+     repo = "${pname}";
+     rev = "v${version}";
+-    sha256 = "0l107q9fcbgp73r4p4fmyy3a7pmc4mi4km5hgp67fm2a4dna7rkd";
++    sha256 = "16rifkyy8l4v03rx85j7m6rfdal99l1xdmghysh95r6lx4y6r01i";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook sass glib libxml2 gdk_pixbuf librsvg ];
