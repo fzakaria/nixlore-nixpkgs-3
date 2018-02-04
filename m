@@ -1,15 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.luftdaten: init at 0.1.4
-Date: Sun, 04 Feb 2018 12:35:01 +0000
-Message-ID: <34573.merged.1517747701@nixpkgs.nixlore.dev>
-In-Reply-To: <34573@nixpkgs.nixlore.dev>
-References: <34573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pybase64: init at 0.2.1
+Date: Sun, 04 Feb 2018 13:12:52 +0000
+Message-ID: <34589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34573
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34589
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cb79ee66e6cfcc8c5f4ff9e3a2dce5bb2b8b5ba.
+###### Motivation for this change
+
+Adds the `pybase64` package, a simple python-based `libbase64` wrapper.
+Please have a look at the commit messages for further reference.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34589
+base-commit: 39172792c6ef2717bf7a2b6788aa87fe0598229b
