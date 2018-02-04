@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/freeradius : init - Added freeradius service
-Date: Sun, 04 Feb 2018 10:46:16 +0000
-Message-ID: <34587.rc165840288@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2018 10:48:31 +0000
+Message-ID: <34587.rc165840409@nixpkgs.nixlore.dev>
 In-Reply-To: <34587.patch.2a2e885cd0cd@nixpkgs.nixlore.dev>
 References: <34587@nixpkgs.nixlore.dev> <34587.patch.2a2e885cd0cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587#discussion_r165840288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587#discussion_r165840409
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/freeradius.nix b/nixos/modules/services/networking/freeradius.nix
 > @@ -0,0 +1,77 @@
 > [...]
-> +          User = "radius";
-> +      };
+> +      description = ''
+> +        Whether to enable the freeradius server.
+> +      '';
 > +    };
-> +  };
 > +
-> +  freeradiusConfig = {
-> +
-> +    enable = mkOption {
+> +    configDir = mkOption {
+> +      type = types.nullOr types.path;
+> +      default = null;
 
-Use `mkEnableOption`
+Why is this allowed to be null? This could default to `/var/lib/freeradius`.
