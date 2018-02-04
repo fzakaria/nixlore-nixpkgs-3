@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lgi: Fix cairo bindings search path
-Date: Sun, 04 Feb 2018 10:55:18 +0000
-Message-ID: <34584.merged.1517741718@nixpkgs.nixlore.dev>
-In-Reply-To: <34584@nixpkgs.nixlore.dev>
-References: <34584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doom-bcc-git: init at 2018.01.04
+Date: Sun, 04 Feb 2018 10:57:10 +0000
+Message-ID: <34572.c362898237@nixpkgs.nixlore.dev>
+In-Reply-To: <34572@nixpkgs.nixlore.dev>
+References: <34572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34584
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34572#issuecomment-362898237
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 718552eca4196dcc9d20bd2c24a7f1e2857e6518.
+@GrahamcOfBorg build doom-bcc
