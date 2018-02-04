@@ -1,22 +1,27 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [emacs] No longer able to use melpaUnstable from nixos-unstable in a stable Emacs
-Date: Sun, 04 Feb 2018 17:55:16 +0000
-Message-ID: <33777.c362925733@nixpkgs.nixlore.dev>
-In-Reply-To: <33777@nixpkgs.nixlore.dev>
-References: <33777@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
+Date: Sun, 04 Feb 2018 17:56:08 +0000
+Message-ID: <33990.c362925791@nixpkgs.nixlore.dev>
+In-Reply-To: <33990@nixpkgs.nixlore.dev>
+References: <33990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33777#issuecomment-362925733
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-362925791
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mattbillenstein, no, this still happens with Emacs from the newest 17.09.2905 c1d9aff56e0 and MELPA Unstable from the newest nixos-unstable 2e4aded366914d625a2f31208e8ac8548cb43a7e:
+I'm getting this error as well, when trying to use nixos-install from a recent git checkout:
+`error: path ‘/nix/store/xryr9g56h8yjddp89d6dw12anyb4ch7c-nix-1.10’ is not valid` 
 
+I can reproduce this with `nixos-install --root /tmp/sys` with the config:
+```nix
+{ config, pkgs, ... }: {
+  boot.isContainer = true;
+  boot.loader.grub.enable = false;
+  networking.hostId = "cafebabe";
+  system.stateVersion = "18.03";
+}
 ```
-building path(s) ‘/nix/store/1nj6lchp5wjhsv4y9kda07h67sxncf18-emacs-packages-deps’
-/nix/store/2l3kdnzvavyzdzyr3pz5spsqkrxi92lk-emacs-ensime-20171217.1730/nix-support/setup-hook: line 10: addEnvHooks: command not found
-builder for ‘/nix/store/v42za5qxfjd1w11m44hjawarjiryg9sa-emacs-packages-deps.drv’ failed with exit code 127
-cannot build derivation ‘/nix/store/7a6mfk6za3iwn6r307bqq80m6spl2n91-emacs-with-packages-25.3.drv’: 1 dependencies couldn't be built
-```
+cc @copumpkin
