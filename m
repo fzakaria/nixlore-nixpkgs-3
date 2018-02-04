@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notmuch: fix version wildcard
-Date: Sun, 04 Feb 2018 02:26:37 +0000
-Message-ID: <34577.c362875040@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2018 02:28:55 +0000
+Message-ID: <34577.c362875151@nixpkgs.nixlore.dev>
 In-Reply-To: <34577@nixpkgs.nixlore.dev>
 References: <34577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34577#issuecomment-362875040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34577#issuecomment-362875151
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34577&attempt_id=f15588cb-b7ba-4265-baa4-db35f415fb48)
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34577&attempt_id=none)
 
 Partial log (click to expand)
 ```
-  /nix/store/r4j40rjw1bd7flimr584dpqg074i8m47-notmuch-0.26
-  /nix/store/rf0xn0247dzrr09nw1q784m3ksi80dql-xapian-1.4.5
-  /nix/store/v37zalvjzm7nvml7hm2qdl2nqcs3z9mg-libidn-1.33
-copying path '/nix/store/9vb414ad6c53v9cgij273bhybk302d75-talloc-2.1.11' from 'https://cache.nixos.org'...
-copying path '/nix/store/rf0xn0247dzrr09nw1q784m3ksi80dql-xapian-1.4.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/gc3ffmq3vwpkq4cj015yvvmnb22s86xv-gpgme-1.10.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/v37zalvjzm7nvml7hm2qdl2nqcs3z9mg-libidn-1.33' from 'https://cache.nixos.org'...
-copying path '/nix/store/l4cfvl0p7z34djvldbykscy34lzd02i2-gmime-3.0.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/r4j40rjw1bd7flimr584dpqg074i8m47-notmuch-0.26' from 'https://cache.nixos.org'...
-/nix/store/r4j40rjw1bd7flimr584dpqg074i8m47-notmuch-0.26
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26
+shrinking /nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26/bin/notmuch
+shrinking /nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26/lib/libnotmuch.so.5.0.0
+strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26/lib  /nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26/bin 
+patching script interpreter paths in /nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26
+/nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26/bin/notmuch-emacs-mua: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-notmuch-0.26.drv-0 in /nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26...
+/nix/store/9zmd5dpax42a13ly2q1g3p6ki9s60ihj-notmuch-0.26
 ```
