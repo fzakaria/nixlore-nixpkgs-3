@@ -1,29 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Justin Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: fix version wildcard
-Date: Sun, 04 Feb 2018 02:19:59 +0000
-Message-ID: <34577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: fix version wildcard
+Date: Sun, 04 Feb 2018 02:20:00 +0000
+Message-ID: <34577.patch.ac4ffde5ab88@nixpkgs.nixlore.dev>
+In-Reply-To: <34577@nixpkgs.nixlore.dev>
+References: <34577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34577/commits/ac4ffde5ab88c62b01c6e5c0bfc010e861b38f93
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 talloc is now 2.1.11 and the find '?' only matches one digit so it fails on 11. This switches it to use the '*' wildcard.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34577
-base-commit: 8c280d3ad520fd604f154b863aede0929df5f870
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 0c0f55e63370..c23c264559f8 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+     [[ -s "$lib" ]] || die "couldn't find libnotmuch"
+ 
+     badname="$(otool -L "$prg" | awk '$1 ~ /libtalloc/ { print $1 }')"
+-    goodname="$(find "${talloc}/lib" -name 'libtalloc.?.?.?.dylib')"
++    goodname="$(find "${talloc}/lib" -name 'libtalloc.*.*.*.dylib')"
+ 
+     [[ -n "$badname" ]]  || die "couldn't find libtalloc reference in binary"
+     [[ -n "$goodname" ]] || die "couldn't find libtalloc in nix store"
