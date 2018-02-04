@@ -1,33 +1,49 @@
-From: "eschnett" <eschnett@users.noreply.github.com>
+From: "Erik Schnetter" <schnetter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmpi: 1.10.7 -> 3.0.0
-Date: Sun, 04 Feb 2018 03:30:56 +0000
-Message-ID: <34578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update OpenMPI to 3.0.0
+Date: Sun, 04 Feb 2018 03:30:57 +0000
+Message-ID: <34578.patch.e2c8aa91a4fe@nixpkgs.nixlore.dev>
+In-Reply-To: <34578@nixpkgs.nixlore.dev>
+References: <34578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34578/commits/e2c8aa91a4feca4bb08bdeb5ebf7783d1eb2dbdf
 X-GitHub-Login: eschnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update version. Previous version didn't build for me on aarch64, current version does.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (aarch64)
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openmpi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34578
-base-commit: 8c280d3ad520fd604f154b863aede0929df5f870
+diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+index c2f79753bd19..250b5a51869f 100644
+--- a/pkgs/development/libraries/openmpi/default.nix
++++ b/pkgs/development/libraries/openmpi/default.nix
+@@ -10,14 +10,14 @@
+ with stdenv.lib;
+ 
+ let
+-  majorVersion = "1.10";
++  majorVersion = "3.0";
+ 
+ in stdenv.mkDerivation rec {
+-  name = "openmpi-${majorVersion}.7";
++  name = "openmpi-${majorVersion}.0";
+ 
+   src = fetchurl {
+     url = "http://www.open-mpi.org/software/ompi/v${majorVersion}/downloads/${name}.tar.bz2";
+-    sha256 = "142s1vny9gllkq336yafxayjgcirj2jv0ddabj879jgya7hyr2d0";
++    sha256 = "1mw2d94k6mp4scg1wnkj50vdh734fy5m2ygyrj65s4mh3prbz6gn";
+   };
+ 
+   buildInputs = [ gfortran ]
+@@ -43,7 +43,7 @@ in stdenv.mkDerivation rec {
+   meta = {
+     homepage = http://www.open-mpi.org/;
+     description = "Open source MPI-2 implementation";
+-    longDescription = "The Open MPI Project is an open source MPI-2 implementation that is developed and maintained by a consortium of academic, research, and industry partners. Open MPI is therefore able to combine the expertise, technologies, and resources from all across the High Performance Computing community in order to build the best MPI library available. Open MPI offers advantages for system and software vendors, application developers and computer science researchers.";
++    longDescription = "The Open MPI Project is an open source Message Passing Interface implementation that is developed and maintained by a consortium of academic, research, and industry partners. Open MPI is therefore able to combine the expertise, technologies, and resources from all across the High Performance Computing community in order to build the best MPI library available. Open MPI offers advantages for system and software vendors, application developers and computer science researchers.";
+     maintainers = [ ];
+     platforms = platforms.unix;
+   };
