@@ -1,40 +1,17 @@
-From: "Victor Calvert" <calvertvl@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] loccount: 1.1 -> 1.2
-Date: Sun, 04 Feb 2018 09:51:46 +0000
-Message-ID: <34585.patch.d6e1c7bd945c@nixpkgs.nixlore.dev>
-In-Reply-To: <34585@nixpkgs.nixlore.dev>
-References: <34585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgi: Fix cairo bindings search path
+Date: Sun, 04 Feb 2018 09:57:13 +0000
+Message-ID: <34584.c362894978@nixpkgs.nixlore.dev>
+In-Reply-To: <34584@nixpkgs.nixlore.dev>
+References: <34584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34585/commits/d6e1c7bd945c26120365a4f3816b6d76ca4eb0b8
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34584#issuecomment-362894978
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/loccount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Any suggestions how to make this change nicely? I feel like dropping a patch file into pkgs/top-level is not a good idea.
 
-diff --git a/pkgs/development/tools/misc/loccount/default.nix b/pkgs/development/tools/misc/loccount/default.nix
-index ad4e5d112d1e..9205f6caf0dc 100644
---- a/pkgs/development/tools/misc/loccount/default.nix
-+++ b/pkgs/development/tools/misc/loccount/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, buildGoPackage, fetchFromGitLab }:
- buildGoPackage rec {
-   name = "loccount-${version}";
--  version = "1.1";
-+  version = "1.2";
- 
-   goPackagePath = "gitlab.com/esr/loccount";
-   excludedPackages = "tests";
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "esr";
-     repo = "loccount";
-     rev = version;
--    sha256 = "1wx31hraxics8x8w42jy5b10wdx1368zp2p6gplcfmpjssf9pacr";
-+    sha256 = "18z7ai7wy2k9yd3w65d37apfqs3h9bc2c15y7v1bydppi44zfsdk";
-   };
- 
-   meta = with stdenv.lib; {
+It would be best if this or similar fix is acceptable/accepted upstream, and in the meantime we can e.g. apply `fetchpatch` from the pull request.
