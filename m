@@ -1,21 +1,19 @@
 From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Standard gentoo-like "use" flags across nixpkgs
-Date: Sun, 04 Feb 2018 15:45:18 +0000
-Message-ID: <12877.c362916572@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2018 16:07:59 +0000
+Message-ID: <12877.c362918209@nixpkgs.nixlore.dev>
 In-Reply-To: <12877@nixpkgs.nixlore.dev>
 References: <12877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-362916572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-362918209
 X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could technically add common flags to the top level `callPackage` namespace (see [_pkgs/top-level/splice.nix_](../blob/master/pkgs/top-level/splice.nix#L120)).  This way they would automatically become available to satisfy the arguments of all packages.
+One way to test this would be to extend the current [`nixpkgs` NixOS module](../blob/master/nixos/modules/misc/nixpkgs.nix) to provide a verified `config` attribute set to `nixpkgs` (i.e., one constructed using the NixOS option machinery) instead of just the current anything goes `nixpkgs.config` option.
 
-I think the real key, however, would be to take the [NixOS option declaration and checking machinery](https://nixos.org/nixos/manual/index.html#sec-writing-modules) and apply it to defining and declaring these options.  This way they would be documented, defaulted, checked, and ideally automatically extracted and made available on a website to lookup as with NixOS options.
+Ultimately you could imagine `nixpkgs` itself being changed to not default the `config` attribute to just importing  _~/.nixpkgs/config.nix_, but rather to use the NixOS module system to treat _~/.config/nixpkgs/config,nix_ as a module config  declaration for `nixpkgs.config` to be merged with the system declared one from _/etc/nixos/configuration.nix_ to generate the actual `config`  attribute in a verified manner.
 
-Imagine if the top-level `config` attribute was not just sucked in blindly from _~/.config/nixpkgs/config.nix_, but rather generated from this file in the manner of the NixOS machine configuration.  That is, verified against a declaration of valid options, which itself is declared in a modular manner.
-
-Packages could also have the option of extending the config with package specific options by providing an optional  `options` attribute (or perhaps `meta.options`?).  This would functions in the same manner as the [NixOS modules options attribute](https://nixos.org/nixos/manual/index.html#sec-option-declarations).  So, for example, a `config.emacs` entry _~/.config/nixpkgs/config.nix_ would be matched up and checked against an `emacs.options` declaration.
+Note also how this is nicely orthogonal to the use of overlaying and overriding which provide a nice modular way for the user to actually make changes to nixpkgs itself without having to fork it.
