@@ -1,10 +1,12 @@
-From: "psychon" <psychon@users.noreply.github.com>
+From: "Uli Schlachter" <psychon@znc.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lgi: Fix cairo bindings search path
-Date: Sun, 04 Feb 2018 09:23:50 +0000
-Message-ID: <34584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lgi: Fix cairo bindings search path
+Date: Sun, 04 Feb 2018 09:23:51 +0000
+Message-ID: <34584.patch.718552eca419@nixpkgs.nixlore.dev>
+In-Reply-To: <34584@nixpkgs.nixlore.dev>
+References: <34584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34584/commits/718552eca4196dcc9d20bd2c24a7f1e2857e6518
 X-GitHub-Login: psychon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,28 +30,35 @@ enums first. This part of the code goes through gobject-introspection
 and causes libcairo to be loaded.
 
 Signed-off-by: Uli Schlachter <psychon@znc.in>
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This fixes https://github.com/NixOS/nixpkgs/pull/34259#issuecomment-362863738. I tested this via `nix-shell -A awesome` and running `lua -e "print(require('lgi').cairo)"`. Previously this errored out, but with this patch this worked.
+ pkgs/top-level/lua-packages.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Any suggestions how to make this change nicely? I feel like dropping a patch file into `pkgs/top-level` is not a good idea.
-
-CC @dtzWill @vcunat @makefu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34584
-base-commit: af884f5607e90b898e66fe9d5e74252bdbdaf0a6
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index b91f9dae9f04..d80c43b03f52 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -9,7 +9,7 @@
+ , pcre, oniguruma, gnulib, tre, glibc, sqlite, openssl, expat, cairo
+ , perl, gtk2, python, glib, gobjectIntrospection, libevent, zlib, autoreconfHook
+ , mysql, postgresql, cyrus_sasl
+-, fetchFromGitHub, libmpack, which
++, fetchFromGitHub, libmpack, which, fetchpatch
+ }:
+ 
+ let
+@@ -671,6 +671,14 @@ let
+       sed -i "s|/usr/local|$out|" lgi/Makefile
+     '';
+ 
++    patches = [
++        (fetchpatch {
++            name = "lgi-find-cairo-through-typelib.patch";
++            url = "https://github.com/psychon/lgi/commit/46a163d9925e7877faf8a4f73996a20d7cf9202a.patch";
++            sha256 = "0gfvvbri9kyzhvq3bvdbj2l6mwvlz040dk4mrd5m9gz79f7w109c";
++        })
++    ];
++
+     meta = with stdenv.lib; {
+       description = "GObject-introspection based dynamic Lua binding to GObject based libraries";
+       homepage    = https://github.com/pavouk/lgi;
