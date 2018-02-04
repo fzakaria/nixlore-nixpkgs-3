@@ -1,24 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "psychon" <psychon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs as a service: set EDITOR in tty and set VISUAL
-Date: Sun, 04 Feb 2018 08:51:52 +0000
-Message-ID: <34467.c362891127@nixpkgs.nixlore.dev>
-In-Reply-To: <34467@nixpkgs.nixlore.dev>
-References: <34467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: Remove $LD_LIBRARY_PATH handling
+Date: Sun, 04 Feb 2018 09:00:56 +0000
+Message-ID: <34259.c362891619@nixpkgs.nixlore.dev>
+In-Reply-To: <34259@nixpkgs.nixlore.dev>
+References: <34259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34467#issuecomment-362891127
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34259#issuecomment-362891619
+X-GitHub-Login: psychon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl
+Sigh. It worked because awesome is linked against `libcairo.so.2`, so the full path into the store is embedded into the binary. While building awesome, when trying to use cairo through lgi, the library is not yet loaded and due to the way lgi currently works, it falls back to `dlopen("libcairo.so.2")`, i.e. without an absolute path. This only works if the library is already loaded.
 
-1: I just renamed my .zshrc and logged in to a tty; problem remains.
-
-2: I mostly use magit, but when I occasionally use git on the cli and commit, it drops me in nano.
-Setting VISUAL fixes this.
-
-The sources you cite mostly say to set VISUAL, and optionally set EDITOR to the same thing.
-They also say that officially ``The EDITOR editor should be able to work without use of "advanced" terminal functionality (like old ed or ex mode of vi).``.
-I won't go as far as advocating we actually do this...
+Pull request coming in that reorders some code in lgi to make this work....
