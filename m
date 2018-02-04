@@ -1,42 +1,105 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: =?utf-8?b?TmV0aXggKEVzcGluZXQgRnJhbmPMp29pcyk=?= <dev.espinetfrancois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/freeradius : init - Added freeradius service
-Date: Sun, 04 Feb 2018 10:36:24 +0000
-Message-ID: <34587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/freeradius : init - Added freeradius service
+Date: Sun, 04 Feb 2018 10:36:25 +0000
+Message-ID: <34587.patch.2a2e885cd0cd@nixpkgs.nixlore.dev>
+In-Reply-To: <34587@nixpkgs.nixlore.dev>
+References: <34587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587/commits/2a2e885cd0cdb2ee1a1b1b37b3e33d58a935b462
 X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resubmit because of branch mixup
-
 Inspired from the dhcpd service implementation
 Only 2 configurations options at the moment:
-enabled and path to configfile
+- enabled
+- path to config directory (defaults to /etc/raddb)
 
-folder networking has been chosen because radius is mainly used for network device and network authentication (e.g. WPA2 Entreprise)
-
-###### Motivation for this change
-Freeradius package is already supported by nix, but no service exists for nixos. This patch adds basic support to start the freeradius service.
-
-###### Things done
-
-I tested the service configuration in my personal nix installation successfully.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Implementation was also inspired from ArchLinux
+systemd file and corrected with @dotlambda and
+@fpletz help.
 ---
+ .../services/networking/freeradius.nix        | 72 +++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 nixos/modules/services/networking/freeradius.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34587
-base-commit: 08d140081660885320d630ff9d90d888f816f558
+diff --git a/nixos/modules/services/networking/freeradius.nix b/nixos/modules/services/networking/freeradius.nix
+new file mode 100644
+index 000000000000..45cba1ce2770
+--- /dev/null
++++ b/nixos/modules/services/networking/freeradius.nix
+@@ -0,0 +1,72 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.freeradius;
++
++  freeradiusService = cfg:
++  {
++    description = "FreeRadius server";
++    wantedBy = ["multi-user.target"];
++    after = ["network-online.target"];
++    wants = ["network-online.target"];
++    preStart = ''
++      ${pkgs.freeradius}/bin/radiusd -C -d ${cfg.configDir} -l stdout
++    '';
++
++    serviceConfig = {
++        ExecStart = "${pkgs.freeradius}/bin/radiusd -f -d ${cfg.configDir} -l stdout -xx";
++        ExecReload = [
++          "${pkgs.freeradius}/bin/radiusd -C -d ${cfg.configDir} -l stdout"
++          "${pkgs.coreutils}/bin/kill -HUP $MAINPID"
++        ];
++        User = "radius";
++        ProtectSystem = "full";
++        ProtectHome = "on";
++        Restart = "on-failure";
++        RestartSec = 2;
++    };
++  };
++
++  freeradiusConfig = {
++    enable = mkEnableOption "the freeradius server";
++
++    configDir = mkOption {
++      type = types.path;
++      default = "/etc/raddb";
++      description = ''
++        The path of the freeradius server configuration directory.
++      '';
++    };
++
++  };
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++    services.freeradius = freeradiusConfig;
++  };
++
++
++  ###### implementation
++
++  config = mkIf (cfg.enable) {
++
++    users = {
++      extraUsers.radius = {
++        /*uid = config.ids.uids.radius;*/
++        description = "Radius daemon user";
++      };
++    };
++
++    systemd.services.freeradius = freeradiusService cfg;
++
++  };
++
++}
