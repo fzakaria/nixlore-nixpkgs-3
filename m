@@ -1,38 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/home-assistant: support platform=... scheme for autoExtraComponents
-Date: Sun, 04 Feb 2018 00:38:16 +0000
-Message-ID: <34574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/home-assistant: support platform=... scheme for autoExtraComponents
+Date: Sun, 04 Feb 2018 00:38:17 +0000
+Message-ID: <34574.patch.59eb19224b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <34574@nixpkgs.nixlore.dev>
+References: <34574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34574/commits/59eb19224b9aebf3b2f86915ab8e85e4024e9b24
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://home-assistant.io/components/sensor.luftdaten/ for an example component using that scheme.
-
-There might still be other quirks of the configuration I'm not aware of. Please tell me if you come across a case where the component is not detected.
-
-###### Motivation for this change
-For some components the `path.to.component` will never appear in the config.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/misc/home-assistant.nix  | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-/cc @FRidh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34574
-base-commit: af884f5607e90b898e66fe9d5e74252bdbdaf0a6
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index 666fa68b01ce..cc60a143fa6c 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -9,8 +9,27 @@ let
+ 
+   availableComponents = pkgs.home-assistant.availableComponents;
+ 
++  # Given component "parentConfig.platform", returns whether config.parentConfig
++  # is a list containing a set with set.platform == "platform".
++  #
++  # For example, the component sensor.luftdaten is used as follows:
++  # config.sensor = [ {
++  #   platform = "luftdaten";
++  #   ...
++  # } ];
++  useComponentPlatform = component:
++    let
++      path = splitString "." component;
++      parentConfig = attrByPath (init path) null cfg.config;
++      platform = last path;
++    in isList parentConfig && any
++      (item: item.platform or null == platform)
++      parentConfig;
++
+   # Returns whether component is used in config
+-  useComponent = component: hasAttrByPath (splitString "." component) cfg.config;
++  useComponent = component:
++    hasAttrByPath (splitString "." component) cfg.config
++    || useComponentPlatform component;
+ 
+   # List of components used in config
+   extraComponents = filter useComponent availableComponents;
