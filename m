@@ -1,18 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.github-cli: removed
-Date: Mon, 05 Feb 2018 00:56:51 +0000
-Message-ID: <34602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.github-cli: removed since upstream declared project non-functional
+Date: Mon, 05 Feb 2018 00:56:52 +0000
+Message-ID: <34602.patch.b51454eb5430@nixpkgs.nixlore.dev>
+In-Reply-To: <34602@nixpkgs.nixlore.dev>
+References: <34602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34602/commits/b51454eb54305a446fc8be82eea218d054dbc286
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-since upstream declared the project non-functional there isn't much use for this package anymore. re-adding it would be trivial.
 
 also does not work on python3 even thought we provide it there…
 
@@ -22,21 +20,38 @@ Note on the upstream repo [1]:
 > API v3 is Stephen Celis' [ghi](https://github.com/stephencelis/ghi)
 
 [1] https://github.com/jsmits/github-cli
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34602
-base-commit: 4688dd0cf5909f74daac1777bda41acd1b2b5fe1
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 681b390ac1d0..6ff71bd216c8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2129,26 +2129,6 @@ in {
+     };
+   };
+ 
+-  github-cli = buildPythonPackage rec {
+-    version = "1.0.0";
+-    name = "github-cli-${version}";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "jsmits";
+-      repo = "github-cli";
+-      rev = version;
+-      sha256 = "16bwn42wqd76zs97v8p6mqk79p5i2mb06ljk67lf8gy6kvqc1x8y";
+-    };
+-
+-    buildInputs = with self; [ nose pkgs.git ];
+-    propagatedBuildInputs = with self; [ simplejson ];
+-
+-    # skipping test_issues_cli.py since it requires access to the github.com
+-    patchPhase = "rm tests/test_issues_cli.py";
+-    checkPhase = "nosetests tests/";
+-
+-    meta.maintainers = with maintainers; [ garbas ];
+-  };
+-
+   case = buildPythonPackage rec {
+     name = "case-${version}";
+     version = "1.5.2";
