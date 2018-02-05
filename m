@@ -1,35 +1,37 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/49] facter: 3.9.0 -> 3.9.3
-Date: Mon, 05 Feb 2018 05:17:45 +0000
-Message-ID: <34609.patch.99aab3dd56f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/49] fim: 0.5rc3 -> 0.6
+Date: Mon, 05 Feb 2018 05:17:46 +0000
+Message-ID: <34609.patch.4db7c04160d7@nixpkgs.nixlore.dev>
 In-Reply-To: <34609@nixpkgs.nixlore.dev>
 References: <34609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/99aab3dd56f3e9a0ffaf812d0bc84ab336e2c839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/4db7c04160d784e7bbfe612d74cf5b98b4891393
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/facter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/fim/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
-index b74f99484184..57cbb44cebff 100644
---- a/pkgs/tools/system/facter/default.nix
-+++ b/pkgs/tools/system/facter/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/tools/graphics/fim/default.nix b/pkgs/tools/graphics/fim/default.nix
+index c7a22f00dce7..066c181f53c2 100644
+--- a/pkgs/tools/graphics/fim/default.nix
++++ b/pkgs/tools/graphics/fim/default.nix
+@@ -11,11 +11,11 @@
  
  stdenv.mkDerivation rec {
-   name = "facter-${version}";
--  version = "3.9.0";
-+  version = "3.9.3";
+   name = "fim-${version}";
+-  version = "0.5rc3";
++  version = "0.6";
  
-   src = fetchFromGitHub {
--    sha256 = "1picxrmvka57ph4zqgwqdsqvz3mqppg41wkj8dx37hscwwlbdw0s";
-+    sha256 = "1qd0xsw49nbj22czddxk90di31gx43hacvnmh08gp3001a8g0qcj";
-     rev = version;
-     repo = "facter";
-     owner = "puppetlabs";
+   src = fetchurl {
+-    url = mirror://savannah/fbi-improved/fim-0.5-rc3.tar.gz;
+-    sha256 = "12aka85h469zfj0zcx3xdpan70gq8nf5rackgb1ldcl9mqjn50c2";
++    url = "mirror://savannah/fbi-improved/${name}-trunk.tar.gz";
++    sha256 = "124b7c4flx5ygmy5sqq0gpvxqzafnknbcj6f45ddnbdxik9lazzp";
+   };
+ 
+   postPatch = ''
