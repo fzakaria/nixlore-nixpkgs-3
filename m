@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/49] icestorm: 2018.01.10 -> 2018.02.04
-Date: Mon, 05 Feb 2018 05:17:48 +0000
-Message-ID: <34609.patch.f610a780e45f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/49] arachne-pnr: 2018.01.10 -> 2018.02.04
+Date: Mon, 05 Feb 2018 05:17:49 +0000
+Message-ID: <34609.patch.2b5a665bc1ce@nixpkgs.nixlore.dev>
 In-Reply-To: <34609@nixpkgs.nixlore.dev>
 References: <34609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/f610a780e45f0951bd9b0f4a1303c09fd86ddc15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/2b5a665bc1ce8f3476c7cd0e54f0eab176071259
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/tools/icestorm/default.nix | 6 +++---
+ pkgs/development/compilers/arachne-pnr/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/icestorm/default.nix b/pkgs/development/tools/icestorm/default.nix
-index efd4265443b6..8b3cd17a7b27 100644
---- a/pkgs/development/tools/icestorm/default.nix
-+++ b/pkgs/development/tools/icestorm/default.nix
+diff --git a/pkgs/development/compilers/arachne-pnr/default.nix b/pkgs/development/compilers/arachne-pnr/default.nix
+index 9629d4eface1..8dcebbf442b1 100644
+--- a/pkgs/development/compilers/arachne-pnr/default.nix
++++ b/pkgs/development/compilers/arachne-pnr/default.nix
 @@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   name = "icestorm-${version}";
+   name = "arachne-pnr-${version}";
 -  version = "2018.01.10";
 +  version = "2018.02.04";
  
    src = fetchFromGitHub {
-     owner  = "cliffordwolf";
-     repo   = "icestorm";
--    rev    = "bca8c3c88f5707213a6cc55ec7b06b576ab98809";
--    sha256 = "00g1xd70dlgvyfyk5ivj71dpk0vzx3xka60f6x3hm4frl9ahyhj7";
-+    rev    = "722790ad3cdb497e1b13cd1b4368d8380371eb37";
-+    sha256 = "0l04c6dshhhdcgqg1bdlw215wbn52fsg2fm2cvavhvf64c18lwd1";
+     owner  = "cseed";
+     repo   = "arachne-pnr";
+-    rev    = "24f6b9c341910f6aaca1498872fe2e99ff8210cf";
+-    sha256 = "0jd91hx16jx0p0jiqhgh1kbh59k82i4979f4xp4wzc249br7lxlv";
++    rev    = "c21df0062c6ee13e8c8280cefbb7c017823336c0";
++    sha256 = "1ah1gn07av3ff5lnay4p7dahaacbyj0mfakbx7g5fs3p1m1m8p1k";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   enableParallelBuilding = true;
