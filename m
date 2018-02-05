@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhash: cleanup, 1.3.3 -> 1.3.5
-Date: Mon, 05 Feb 2018 14:49:46 +0000
-Message-ID: <34214.closed.1517842186@nixpkgs.nixlore.dev>
-In-Reply-To: <34214@nixpkgs.nixlore.dev>
-References: <34214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Modern RabbitMQ
+Date: Mon, 05 Feb 2018 15:17:35 +0000
+Message-ID: <34265.c363115140@nixpkgs.nixlore.dev>
+In-Reply-To: <34265@nixpkgs.nixlore.dev>
+References: <34265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34214
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34265#issuecomment-363115140
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bumped rabbit to recently released 3.7.3, moved elixir version selection to all-packages.nix as suggested.
