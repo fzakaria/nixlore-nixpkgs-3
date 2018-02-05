@@ -1,15 +1,20 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nginx: Add option for enabling pagespeed, option for additional modules
-Date: Mon, 05 Feb 2018 12:57:38 +0000
-Message-ID: <33708.c363077158@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2018 12:57:46 +0000
+Message-ID: <33708.c363077192@nixpkgs.nixlore.dev>
 In-Reply-To: <33708@nixpkgs.nixlore.dev>
 References: <33708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33708#issuecomment-363077158
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33708#issuecomment-363077192
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg test nginx-pagespeed
+Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.33708&attempt_id=b407a35d-4851-405b-8d85-f0c54d1e2bfd)
+
+Partial log (click to expand)
+```
+error: attribute ‘nginx-pagespeed’ in selection path ‘tests.nginx-pagespeed’ not found
+```
