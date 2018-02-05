@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: fix wrapper
-Date: Mon, 05 Feb 2018 13:52:49 +0000
-Message-ID: <34593.merged.1517838769@nixpkgs.nixlore.dev>
-In-Reply-To: <34593@nixpkgs.nixlore.dev>
-References: <34593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] assaultcube: init at official master branch , rev = "9f537b0876a39d7686e773040469fbb1417de18b"
+Date: Mon, 05 Feb 2018 13:54:00 +0000
+Message-ID: <34623.c363090794@nixpkgs.nixlore.dev>
+In-Reply-To: <34623@nixpkgs.nixlore.dev>
+References: <34623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34593
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34623#issuecomment-363090794
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bff46d193b92abbdcf903643389e7d715502d0d.
+@GrahamcOfBorg build assaultcube
