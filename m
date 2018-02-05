@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
-Date: Mon, 05 Feb 2018 22:55:12 +0000
-Message-ID: <34642.rc166139010@nixpkgs.nixlore.dev>
-In-Reply-To: <34642.patch.c9366518fa71@nixpkgs.nixlore.dev>
-References: <34642@nixpkgs.nixlore.dev> <34642.patch.c9366518fa71@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2018 22:57:33 +0000
+Message-ID: <34642.rc166139508@nixpkgs.nixlore.dev>
+In-Reply-To: <34642.patch.0725d666d6ee@nixpkgs.nixlore.dev>
+References: <34642@nixpkgs.nixlore.dev> <34642.patch.0725d666d6ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#discussion_r166139010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#discussion_r166139508
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cx_oracle/default.nix b/pkgs/development/python-modules/cx_oracle/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/patator/default.nix b/pkgs/development/python-modules/patator/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
+> +  disabled = !(isPy3k);
 > +
 > +  src = fetchPypi {
 > +    inherit pname version;
-> +    sha256 = "80545fc7acbdda917dd2b1604c938141256bdfed3ad464a44586c9c2f09c3004";
+> +    sha256 = "335e432e6cc591437e316ba8c1da935484ca39fc79e595ccf60ccd9166e965f1";
 > +  };
-> +  
-> +  checkPhase = ''
-> +    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/oracle/12.2/client64/lib
+> +
+> +  propagatedBuildInputs = with python3Packages; [
 
-:question:
+Please add the dependencies as arguments instead of `python3Packages`.
