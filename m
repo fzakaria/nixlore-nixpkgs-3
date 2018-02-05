@@ -1,47 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add new package "ncpamixer"
-Date: Mon, 05 Feb 2018 15:23:13 +0000
-Message-ID: <34564.rc166003749@nixpkgs.nixlore.dev>
-In-Reply-To: <34564.patch.22df03f39e0b@nixpkgs.nixlore.dev>
-References: <34564@nixpkgs.nixlore.dev> <34564.patch.22df03f39e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix busybox shell: fix config and enable expected features
+Date: Mon, 05 Feb 2018 15:24:33 +0000
+Message-ID: <34628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34564#discussion_r166003749
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34628
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ncpamixer/default.nix b/pkgs/applications/audio/ncpamixer/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "01kvd0pg5yraymlln5xdzqj1r6adxfvvza84wxn2481kcxfral54";
-> +  };
-> +
-> +  buildInputs = [ ncurses libpulseaudio ];
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-> +
-> +  configurePhase = ''
-> +    make PREFIX=$out
+Fixes known build failures stemming from /bin/sh not
+having expected features.
 
-While this works I think the proper approach would be:
+Most of these are enabling POSIX features, but not all.
 
-```patch
---- a/pkgs/applications/audio/ncpamixer/default.nix
-+++ b/pkgs/applications/audio/ncpamixer/default.nix
-@@ -16,7 +16,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig ];
+Resulting busybox grows from 120K -> 140K which seems reasonable.
 
-   configurePhase = ''
--    make PREFIX=$out
-+    make PREFIX=$out build/Makefile
-+  '';
-+
-+  buildPhase = ''
-+    make build
-   '';
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-   meta = with stdenv.lib; {
-```
+---
 
-Otherwise you are building the project in the configure phase.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34628
+base-commit: de243f244fe28d9bde396990dbbfc5fda5742819
