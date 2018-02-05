@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update firefox.syncserver and its dependencies
-Date: Sat, 03 Feb 2018 08:53:41 +0000
-Message-ID: <30594.c362791595@nixpkgs.nixlore.dev>
-In-Reply-To: <30594@nixpkgs.nixlore.dev>
-References: <30594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: unstable 2017-09-02 -> 2017-10-17
+Date: Mon, 05 Feb 2018 22:15:57 +0000
+Message-ID: <30560.c363239879@nixpkgs.nixlore.dev>
+In-Reply-To: <30560@nixpkgs.nixlore.dev>
+References: <30560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30594#issuecomment-362791595
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30560#issuecomment-363239879
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some other expressions should have actually been moved as well...but..well that's for next time.
+Any chance for an update? I need a newer alacritty for the faux scroll config option.
