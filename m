@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_gdal_binary_not_built_correctly_for_Mac_OS_X_(dyld:_?= =?utf-8?q?=E2=80=A6_image_not_found)?=
-Date: Mon, 05 Feb 2018 20:05:20 +0000
-Message-ID: <34216.closed.1517861120@nixpkgs.nixlore.dev>
-In-Reply-To: <34216@nixpkgs.nixlore.dev>
-References: <34216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixie: 1356 -> 1367
+Date: Mon, 05 Feb 2018 20:21:17 +0000
+Message-ID: <34118.c363209298@nixpkgs.nixlore.dev>
+In-Reply-To: <34118@nixpkgs.nixlore.dev>
+References: <34118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34216
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34118#issuecomment-363209298
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+committed the latest working version https://github.com/NixOS/nixpkgs/commit/d5bc23c45c825edb2e2be5b7ffb7da9362f628fa
