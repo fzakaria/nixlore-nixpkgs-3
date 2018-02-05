@@ -1,19 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs as a service: set EDITOR in tty and set VISUAL
-Date: Mon, 05 Feb 2018 06:18:46 +0000
-Message-ID: <34467.c362991863@nixpkgs.nixlore.dev>
-In-Reply-To: <34467@nixpkgs.nixlore.dev>
-References: <34467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add presentation app Spice Up
+Date: Mon, 05 Feb 2018 06:32:49 +0000
+Message-ID: <34546.rc165890370@nixpkgs.nixlore.dev>
+In-Reply-To: <34546.patch.197d9a8d901e@nixpkgs.nixlore.dev>
+References: <34546@nixpkgs.nixlore.dev> <34546.patch.197d9a8d901e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34467#issuecomment-362991863
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34546#discussion_r165890370
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @rnhmjoj.
+> diff --git a/pkgs/development/libraries/granite/default.nix b/pkgs/development/libraries/granite/default.nix
+> @@ -1,22 +1,41 @@
+> [...]
+> +    "-DINTROSPECTION_GIRDIR=share/gir-1.0/"
+> +    "-DINTROSPECTION_TYPELIBDIR=lib/girepository-1.0"
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    vala
+> +    pkgconfig
+> +    cmake
 
-@magnetophon, try checking all zsh config files listed on [the ArchWiki zsh page](https://wiki.archlinux.org/index.php/zsh#Startup.2FShutdown_files), and the files that they source. The list was written for Arch Linux but also applies to NixOS.
-
-Also, by default, things should work without needing to set the `VISUAL` variable.
+Ninja here as well.
