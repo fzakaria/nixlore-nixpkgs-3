@@ -1,31 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: racket broken since 6.10 introduced back in August
-Date: Mon, 05 Feb 2018 07:42:00 +0000
-Message-ID: <34576.c363004246@nixpkgs.nixlore.dev>
-In-Reply-To: <34576@nixpkgs.nixlore.dev>
-References: <34576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastlane: 2.75.1 -> 2.80.0
+Date: Mon, 05 Feb 2018 07:42:04 +0000
+Message-ID: <34612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34576#issuecomment-363004246
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34612
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI. This is the patch I used to get past the gcc error, gccStdenv could be used but isn't necessary here.
+###### Motivation for this change
 
-```diff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 92f81ee2861..5a48bcfc3d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6987,7 +6987,7 @@ with pkgs;
-     # racket 6.11 doesn't build with gcc6 + recent glibc:
-     # https://github.com/racket/racket/pull/1886
-     # https://github.com/NixOS/nixpkgs/pull/31017#issuecomment-343574769
--    stdenv = overrideCC stdenv gcc7;
-+    stdenv = if stdenv.cc.isGNU then overrideCC stdenv gcc7 else stdenv;
-   };
- 
-   rakudo = callPackage ../development/interpreters/rakudo {
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34612
+base-commit: d80057f245e65e5ef07ec7e488941ac3d4fc3ee3
