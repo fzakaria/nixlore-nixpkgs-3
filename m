@@ -1,39 +1,34 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/38] Create /home with the right permissions
-Date: Mon, 05 Feb 2018 19:09:03 +0000
-Message-ID: <34636.patch.9fc786c3a44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/38] Don't try hashed mirrors in the installer test
+Date: Mon, 05 Feb 2018 19:09:04 +0000
+Message-ID: <34636.patch.ceb0a28e8c2d@nixpkgs.nixlore.dev>
 In-Reply-To: <34636@nixpkgs.nixlore.dev>
 References: <34636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/9fc786c3a44cf660adaf67e3d4950ff051cb6418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/ceb0a28e8c2d3f3bd0f57dda74f185a570522ecf
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, it will be created with 700 permissions.
 ---
- nixos/modules/config/users-groups.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/tests/installer.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 92670ba31f50..11e969b760e0 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -529,12 +529,13 @@ in {
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 3e49c5b96682..c12919540a30 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -243,6 +243,11 @@ let
+               ++ optionals (bootLoader == "grub" && grubVersion == 2) [ pkgs.grub2 pkgs.grub2_efi ];
  
-     system.activationScripts.users = stringAfter [ "stdio" ]
-       ''
-+        install -m 0700 -d /root
-+        install -m 0755 -d /home
-+
-         ${pkgs.perl}/bin/perl -w \
-           -I${pkgs.perlPackages.FileSlurp}/lib/perl5/site_perl \
-           -I${pkgs.perlPackages.JSON}/lib/perl5/site_perl \
-           ${./update-users-groups.pl} ${spec}
--
--        install -m 0700 -d /root
-       '';
+             nix.binaryCaches = mkForce [ ];
++            nix.extraOptions =
++              ''
++                hashed-mirrors =
++                connect-timeout = 1
++              '';
+           };
  
-     # for backwards compatibility
+       };
