@@ -1,17 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/38] Switch to Nix 2.0
-Date: Mon, 05 Feb 2018 19:08:28 +0000
-Message-ID: <34636@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/38] Use nixUnstable as the default temporarily
+Date: Mon, 05 Feb 2018 19:08:29 +0000
+Message-ID: <34636.patch.294a4e6ea524@nixpkgs.nixlore.dev>
+In-Reply-To: <34636@nixpkgs.nixlore.dev>
+References: <34636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/294a4e6ea5245a7dede7932383813fa7272f277b
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully we can switch to Nix 2.0 for NixOS 18.03. Nix 2.0 should be released in the next few weeks. This PR makes 2.0 the default (by temporarily pointing `nix` to `nixUnstable`) and updates `nixos-install` to work with it. It also adds a command `nixos-enter` that factors out the functionality of `nixos-install --chroot`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34636
-base-commit: ac3b53707c7edf238b297ba4ce3799cecf2ee72d
+ pkgs/tools/package-management/nix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 81031c0a547c..ea4b6bfdb38a 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -149,7 +149,7 @@ let
+ 
+ in rec {
+ 
+-  nix = nixStable;
++  nix = nixUnstable;
+ 
+   nixStable = (common rec {
+     name = "nix-1.11.16";
