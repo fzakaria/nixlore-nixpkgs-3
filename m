@@ -1,25 +1,29 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 2.02 -> 2.1.0
-Date: Mon, 05 Feb 2018 13:55:27 +0000
-Message-ID: <34625.rc165977340@nixpkgs.nixlore.dev>
-In-Reply-To: <34625.patch.8a72d2a3227f@nixpkgs.nixlore.dev>
-References: <34625@nixpkgs.nixlore.dev> <34625.patch.8a72d2a3227f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] assaultcube: init at official master branch , rev = "9f537b0876a39d7686e773040469fbb1417de18b"
+Date: Mon, 05 Feb 2018 13:55:49 +0000
+Message-ID: <34623.c363091241@nixpkgs.nixlore.dev>
+In-Reply-To: <34623@nixpkgs.nixlore.dev>
+References: <34623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34625#discussion_r165977340
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34623#issuecomment-363091241
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-> @@ -1,19 +1,23 @@
->  { lib, fetchurl, stdenv, ncurses,
-> -IOKit }:
-> +IOKit, python }:
->  
->  stdenv.mkDerivation rec {
->    name = "htop-${version}";
-> -  version = "2.0.2";
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34623&attempt_id=a1c350b9-0146-4157-bfba-36605c4fa85a)
 
-Your commit message states `2.02`. Can you please change that to 2.0.2?
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mk02swyblq43wy6lx8yvdh0n1b6zvcz4-assaultcube
+shrinking /nix/store/mk02swyblq43wy6lx8yvdh0n1b6zvcz4-assaultcube/bin/ac_server
+shrinking /nix/store/mk02swyblq43wy6lx8yvdh0n1b6zvcz4-assaultcube/bin/ac_client
+strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mk02swyblq43wy6lx8yvdh0n1b6zvcz4-assaultcube/bin 
+patching script interpreter paths in /nix/store/mk02swyblq43wy6lx8yvdh0n1b6zvcz4-assaultcube
+checking for references to /tmp/nix-build-assaultcube.drv-0 in /nix/store/mk02swyblq43wy6lx8yvdh0n1b6zvcz4-assaultcube...
+/nix/store/mk02swyblq43wy6lx8yvdh0n1b6zvcz4-assaultcube
+```
