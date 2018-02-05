@@ -1,49 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: racket broken since 6.10 introduced back in August
-Date: Sun, 04 Feb 2018 23:05:15 +0000
-Message-ID: <34576.c362948132@nixpkgs.nixlore.dev>
-In-Reply-To: <34576@nixpkgs.nixlore.dev>
-References: <34576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpich2: 3.2 -> 3.2.1, update meta data
+Date: Mon, 05 Feb 2018 00:02:07 +0000
+Message-ID: <34601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34576#issuecomment-362948132
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34601
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the actual build problem that got introduced a few versions back.
+###### Motivation for this change
 
-```
-clang -o racketcgc main.o  libracket.a libmzgc.a ../rktio/librktio.a  -ldl -lm
-ld: warning: could not create compact unwind for _ffi_call_unix64: does not use RBP or RSP based frame
-Undefined symbols for architecture x86_64:
-  "_CFLocaleCopyCurrent", referenced from:
-      _rktio_system_language_country in librktio.a(rktio_convert.o)
-  "_CFLocaleGetIdentifier", referenced from:
-      _rktio_system_language_country in librktio.a(rktio_convert.o)
-  "_CFRelease", referenced from:
-      _rktio_system_language_country in librktio.a(rktio_convert.o)
-      _rktio_recase_utf16 in librktio.a(rktio_convert.o)
-      _rktio_strcoll_utf16 in librktio.a(rktio_convert.o)
-  "_CFStringCompare", referenced from:
-      _rktio_strcoll_utf16 in librktio.a(rktio_convert.o)
-  "_CFStringCreateMutableCopy", referenced from:
-      _rktio_recase_utf16 in librktio.a(rktio_convert.o)
-  "_CFStringCreateWithBytes", referenced from:
-      _rktio_recase_utf16 in librktio.a(rktio_convert.o)
-      _rktio_strcoll_utf16 in librktio.a(rktio_convert.o)
-  "_CFStringGetCString", referenced from:
-      _rktio_system_language_country in librktio.a(rktio_convert.o)
-  "_CFStringGetCharacters", referenced from:
-      _rktio_recase_utf16 in librktio.a(rktio_convert.o)
-  "_CFStringGetLength", referenced from:
-      _rktio_system_language_country in librktio.a(rktio_convert.o)
-      _rktio_recase_utf16 in librktio.a(rktio_convert.o)
-  "_CFStringLowercase", referenced from:
-      _rktio_recase_utf16 in librktio.a(rktio_convert.o)
-  "_CFStringUppercase", referenced from:
-      _rktio_recase_utf16 in librktio.a(rktio_convert.o)
-ld: symbol(s) not found for architecture x86_64
-clang-4.0: error: linker command failed with exit code 1 (use -v to see invocation)
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34601
+base-commit: 4688dd0cf5909f74daac1777bda41acd1b2b5fe1
