@@ -1,41 +1,68 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/38] Fix comments
-Date: Mon, 05 Feb 2018 19:08:44 +0000
-Message-ID: <34636.patch.f64a4af32864@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/38] nixos-install: Accept --substituters
+Date: Mon, 05 Feb 2018 19:08:45 +0000
+Message-ID: <34636.patch.5d8860b919fe@nixpkgs.nixlore.dev>
 In-Reply-To: <34636@nixpkgs.nixlore.dev>
 References: <34636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/f64a4af32864ade24784718d64d8cbdc7fc18fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/5d8860b919fec1db38298a305f6526476453bf25
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is useful in tests where we don't have network access. Passing
+--substituters "" prevents wasting time by checking cache.nixos.org.
 ---
- nixos/tests/installer.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ nixos/modules/installer/tools/nixos-install.sh | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 637cbb45709d..c2b573dd1c34 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -145,7 +145,7 @@ let
-       # Check that the daemon works, and that non-root users can run builds (this will build a new profile generation through the daemon)
-       $machine->succeed("su alice -l -c 'nix-env -iA nixos.procps' >&2");
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 40ec491a65f3..87bc2785f907 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -16,7 +16,7 @@ mountPoint=/mnt
+ while [ "$#" -gt 0 ]; do
+     i="$1"; shift 1
+     case "$i" in
+-        --max-jobs|-j|--cores|-I)
++        --max-jobs|-j|--cores|-I|--substituters)
+             j="$1"; shift 1
+             extraBuildFlags+=("$i" "$j")
+             ;;
+@@ -82,14 +82,14 @@ fi
+ trap "rm -rf $tmpdir" EXIT
+ tmpdir="$(mktemp -d)"
  
--      # We need to a writable nix-store on next boot.
-+      # We need a writable Nix store on next boot.
-       $machine->copyFileFromHost(
-           "${ makeConfig { inherit bootLoader grubVersion grubDevice grubIdentifier grubUseEfi extraConfig; forceGrubReinstallCount = 1; } }",
-           "/etc/nixos/configuration.nix");
-@@ -195,8 +195,7 @@ let
-       };
-       nodes = {
+-subs="auto?trusted=1 https://cache.nixos.org/"
++sub="auto?trusted=1"
  
--        # The configuration of the machine used to run "nixos-install". It
--        # also has a web server that simulates cache.nixos.org.
-+        # The configuration of the machine used to run "nixos-install".
-         machine =
-           { config, lib, pkgs, ... }:
+ # Build the system configuration in the target filesystem.
+ if [[ -z $system ]]; then
+     echo "building the configuration in $NIXOS_CONFIG..."
+     outLink="$tmpdir/system"
+     nix build --out-link "$outLink" --store "$mountPoint" "${extraBuildFlags[@]}" \
+-        --substituters "$subs" \
++        --extra-substituters "$sub" \
+         -f '<nixpkgs/nixos>' system -I "nixos-config=$NIXOS_CONFIG"
+     system=$(readlink -f $outLink)
+ fi
+@@ -98,7 +98,7 @@ fi
+ # this with the previous step once we have a nix-env replacement with
+ # a progress bar.
+ nix-env --store "$mountPoint" "${extraBuildFlags[@]}" \
+-        --substituters "$subs" \
++        --extra-substituters "$sub" \
+         -p $mountPoint/nix/var/nix/profiles/system --set "$system"
  
+ # Copy the NixOS/Nixpkgs sources to the target as the initial contents
+@@ -108,7 +108,7 @@ if [[ -z $noChannelCopy ]]; then
+     if [[ -n $channelPath ]]; then
+         echo "copying channel..."
+         mkdir -p $mountPoint/nix/var/nix/profiles/per-user/root
+-        nix-env --store "$mountPoint" --substituters 'auto?trusted=1' "${extraBuildFlags[@]}" \
++        nix-env --store "$mountPoint" "${extraBuildFlags[@]}" --extra-substituters "$sub" \
+                 -p $mountPoint/nix/var/nix/profiles/per-user/root/channels --set "$channelPath" --quiet
+     fi
+ fi
