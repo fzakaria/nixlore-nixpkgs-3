@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add predictable-interface-names.nix
-Date: Mon, 05 Feb 2018 08:06:03 +0000
-Message-ID: <34305.c363008743@nixpkgs.nixlore.dev>
-In-Reply-To: <34305@nixpkgs.nixlore.dev>
-References: <34305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 1.1.0 -> 1.3.0
+Date: Mon, 05 Feb 2018 09:07:09 +0000
+Message-ID: <34491.merged.1517821629@nixpkgs.nixlore.dev>
+In-Reply-To: <34491@nixpkgs.nixlore.dev>
+References: <34491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34305#issuecomment-363008743
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34491
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @fpletz @globin
+Merged into master as cdb8debfba7ee296f4d2bdb5d5da9aefb24fa2d7.
