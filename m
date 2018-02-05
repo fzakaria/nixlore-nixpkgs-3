@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
-Date: Mon, 05 Feb 2018 22:53:53 +0000
-Message-ID: <34642.rc166138717@nixpkgs.nixlore.dev>
-In-Reply-To: <34642.patch.0725d666d6ee@nixpkgs.nixlore.dev>
-References: <34642@nixpkgs.nixlore.dev> <34642.patch.0725d666d6ee@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2018 22:55:12 +0000
+Message-ID: <34642.rc166139010@nixpkgs.nixlore.dev>
+In-Reply-To: <34642.patch.c9366518fa71@nixpkgs.nixlore.dev>
+References: <34642@nixpkgs.nixlore.dev> <34642.patch.c9366518fa71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#discussion_r166138717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#discussion_r166139010
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -9183,24 +9187,9 @@ in {
+> diff --git a/pkgs/development/python-modules/cx_oracle/default.nix b/pkgs/development/python-modules/cx_oracle/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> -    meta = {
-> -      description = "Class and tools for handling of IPv4 and IPv6 addresses and networks";
-> -      homepage = https://pypi.python.org/pypi/IPy;
-> -    };
-> -  };
-> +  IPy = callPackage ../development/python-modules/IPy { };
-> +  # Alias to remove 
-> +  ipy = callPackage ../development/python-modules/IPy { };
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "80545fc7acbdda917dd2b1604c938141256bdfed3ad464a44586c9c2f09c3004";
+> +  };
+> +  
+> +  checkPhase = ''
+> +    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/oracle/12.2/client64/lib
 
-What's wrong with the old name? Most attributes in Nixpkgs are lowercase.
+:question:
