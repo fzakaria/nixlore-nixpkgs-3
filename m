@@ -1,17 +1,15 @@
-From: "4e6" <4e6@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell modules: Make 17.09 forwards compatible
-Date: Mon, 05 Feb 2018 11:59:32 +0000
-Message-ID: <34557.c363064565@nixpkgs.nixlore.dev>
-In-Reply-To: <34557@nixpkgs.nixlore.dev>
-References: <34557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: 1.7.5 -> 1.7.11
+Date: Mon, 05 Feb 2018 12:06:23 +0000
+Message-ID: <34619.merged.1517832383@nixpkgs.nixlore.dev>
+In-Reply-To: <34619@nixpkgs.nixlore.dev>
+References: <34619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34557#issuecomment-363064565
-X-GitHub-Login: 4e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34619
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the comments. and addressed @peti remark
-
-Ellipsis is added to create (some kind of) backward compatibility. With ellipsis, when argument list is extended in _master_, we can still support both _master_ and _release_ just by passing extra arguments.
+Merged into release-17.09 as fb235c98d839ae37a639695ad088d19ef8382608.
