@@ -1,38 +1,77 @@
-From: "Tristan Carel" <tristan.carel@epfl.ch>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numpy: 1.13.3 -> 1.14.0
-Date: Mon, 05 Feb 2018 09:34:29 +0000
-Message-ID: <34614.patch.fafd3687f6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <34614@nixpkgs.nixlore.dev>
-References: <34614@nixpkgs.nixlore.dev>
+Subject: R cannot find 'cstdlib' header on Darwin
+Date: Mon, 05 Feb 2018 09:36:04 +0000
+Message-ID: <34615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34614/commits/fafd3687f6ca0f922352f5d017b9db0d72046428
-X-GitHub-Login: tristan0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34615
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 2d575d8742aa..d96ab5856582 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "numpy";
--  version = "1.13.3";
-+  version = "1.14.0";
-   name = "${pname}-${version}";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "36ee86d5adbabc4fa2643a073f93d5504bdfed37a149a3a49f4dde259f35a750";
-+    sha256 = "1ywrq31sy8hkgis1sv9kgac53v2478r1i01442s0f8r1bf9l7rix";
-   };
- 
-   disabled = isPyPy;
+On Darwin, clang executed inside R cannot find a C++ header 'cstdlib'. This problem can be solved by installing `libcxx` and putting
+```
+LDFLAGS += -L${HOME}/.nix-profile/lib
+CPPFLAGS += -I${HOME}/.nix-profile/include/c++/v1
+```
+in `~/.R/Makevars`. However, it would be better if R does find 'cstdlib' without this hack.
+
+### Steps to reproduce
+
+1. Install R with rstan, which uses 'StanHeaders' including cstdlib:
+```nix
+rWrapper.override { packages = [ rPackages.rstan ]; }                   
+```
+2. Compile a Stan model, for example, this `example.stan`:
+```stan
+data {
+    int<lower=0> N;
+    real X[N];
+}
+
+parameters {
+    real Mu;
+    real<lower=0> Sigma;
+}
+
+model {
+    Mu ~ cauchy(0, 5);
+    Sigma ~ cauchy(0, 5);
+    X ~ normal(Mu, Sigma);
+}
+```
+Then, 'cstdlib' is missing:
+```R
+> library(rstan); stan_model("example.stan")
+Loading required package: ggplot2
+Loading required package: StanHeaders
+rstan (Version 2.16.2, packaged: 2017-07-03 09:24:58 UTC, GitRev: 2e1f913d3ca3)
+For execution on a local, multicore CPU with excess RAM we recommend calling
+rstan_options(auto_write = TRUE)
+options(mc.cores = parallel::detectCores())
+In file included from file164ca24ec5966.cpp:8:
+In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
+In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math.hpp:4:
+In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
+In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/rev/core.hpp:4:
+In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/rev/core/autodiffstackstorage.hpp:4:
+/nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/memory/stack_alloc.hpp:8:10: fatal error: 'cstdlib' file not found
+#include <cstdlib>
+         ^~~~~~~~~
+1 error generated.
+```
+## Technical details
+
+- system: `"x86_64-darwin"`
+- host os: `Darwin 17.5.0, macOS 10.13.4`
+- multi-user?: `no`
+- sandbox: `no`
+- version: `nix-env (Nix) 1.12pre5849_74f75c85`
+- channels(mnacamura): `"darwin, nixpkgs-18.03pre126020.931a0b8be80"`
+- nixpkgs: `/Users/mnacamura/Repos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34615
