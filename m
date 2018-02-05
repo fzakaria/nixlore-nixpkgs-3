@@ -1,53 +1,31 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.targets-vim: init at 2017-12-03
-Date: Mon, 05 Feb 2018 17:44:06 +0000
-Message-ID: <34631.patch.9d5cce6767b1@nixpkgs.nixlore.dev>
-In-Reply-To: <34631@nixpkgs.nixlore.dev>
-References: <34631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-9_x: update version to 9.5.0
+Date: Mon, 05 Feb 2018 17:50:21 +0000
+Message-ID: <34632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34631/commits/9d5cce6767b1384d40189fb1d4dc18db64b501df
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34632
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix      | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index d041d6de4f6f..0172faaea3d2 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -2035,6 +2035,17 @@ rec {
-     buildInputs = [ python ];
-   };
- 
-+  targets-vim = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "targets-vim-2017-12-03";
-+    src = fetchgit {
-+      url = "https://github.com/wellle/targets.vim";
-+      rev = "6f809397526797f8f419a5d2b86d90e5aff68e66";
-+      sha256 = "0djjm7b41kgrkz447br7qi3w96ayz9lyxd164gyp082qqxxpz63q";
-+    };
-+    dependencies = [];
-+
-+  };
-+
-   command-t = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "command-t-2017-11-16";
-     src = fetchgit {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 661917c955be..a0906e4f3b4a 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -165,6 +165,7 @@
- "github:vim-scripts/wombat256.vim"
- "github:w0rp/ale"
- "github:wakatime/vim-wakatime"
-+"github:wellle/targets.vim"
- "github:wincent/command-t"
- "github:will133/vim-dirdiff"
- "github:xolox/vim-easytags"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34632
+base-commit: 65f90f9c67027586d554e9098cfc540386791bcd
