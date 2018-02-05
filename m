@@ -1,38 +1,41 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/49] greybird: 3.22.5 -> 3.22.6
-Date: Mon, 05 Feb 2018 05:17:35 +0000
-Message-ID: <34609.patch.7bf36a8a9a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/49] normalize: enable libmad to add support mp3 files
+Date: Mon, 05 Feb 2018 05:17:36 +0000
+Message-ID: <34609.patch.645743f1d869@nixpkgs.nixlore.dev>
 In-Reply-To: <34609@nixpkgs.nixlore.dev>
 References: <34609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/7bf36a8a9a7d4c49cbe11913ecfb47594a60e740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/645743f1d869d3d1bc1b8202f2729c49f12189a2
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/themes/greybird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/normalize/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/themes/greybird/default.nix b/pkgs/misc/themes/greybird/default.nix
-index c1de0856dcea..26c371716427 100644
---- a/pkgs/misc/themes/greybird/default.nix
-+++ b/pkgs/misc/themes/greybird/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "greybird";
--  version = "3.22.5";
-+  version = "3.22.6";
+diff --git a/pkgs/applications/audio/normalize/default.nix b/pkgs/applications/audio/normalize/default.nix
+index ad4a06cff994..a727160ff299 100644
+--- a/pkgs/applications/audio/normalize/default.nix
++++ b/pkgs/applications/audio/normalize/default.nix
+@@ -1,14 +1,16 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, libmad }:
  
-   src = fetchFromGitHub {
-     owner = "shimmerproject";
-     repo = "${pname}";
-     rev = "v${version}";
--    sha256 = "0l107q9fcbgp73r4p4fmyy3a7pmc4mi4km5hgp67fm2a4dna7rkd";
-+    sha256 = "16rifkyy8l4v03rx85j7m6rfdal99l1xdmghysh95r6lx4y6r01i";
+ stdenv.mkDerivation rec {
+   name = "normalize-${version}";
+   version = "0.7.7";
+ 
+   src = fetchurl {
+-    url = "mirror://savannah/normalize/normalize-0.7.7.tar.gz";
++    url = "mirror://savannah/normalize/${name}.tar.gz";
+     sha256 = "1n5khss10vjjp6w69q9qcl4kqfkd0pr555lgqghrchn6rjms4mb0";
    };
  
-   nativeBuildInputs = [ autoreconfHook sass glib libxml2 gdk_pixbuf librsvg ];
++  buildInputs = [ libmad ];
++
+   meta = with stdenv.lib; {
+     homepage = http://normalize.nongnu.org/;
+     description = "Audio file normalizer";
