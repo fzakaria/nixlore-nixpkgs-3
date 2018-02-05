@@ -1,31 +1,29 @@
-From: "Bignaux Ronan" <ronan@aimao.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] remove platforms.darwin
-Date: Mon, 05 Feb 2018 12:51:03 +0000
-Message-ID: <34623.patch.6eee29004195@nixpkgs.nixlore.dev>
-In-Reply-To: <34623@nixpkgs.nixlore.dev>
-References: <34623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: 0.0.20180118 -> 0.0.20180202
+Date: Mon, 05 Feb 2018 12:53:48 +0000
+Message-ID: <34621.c363076225@nixpkgs.nixlore.dev>
+In-Reply-To: <34621@nixpkgs.nixlore.dev>
+References: <34621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34623/commits/6eee290041953de4bdabe71c54f70183719bddf3
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34621#issuecomment-363076225
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/assaultcube/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34621&attempt_id=452750ba-6b19-4f8e-aa12-7a6992b28f69)
 
-diff --git a/pkgs/games/assaultcube/default.nix b/pkgs/games/assaultcube/default.nix
-index 8fec56fa1b99..cef48978b6d0 100644
---- a/pkgs/games/assaultcube/default.nix
-+++ b/pkgs/games/assaultcube/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     description = "Fast and fun first-person-shooter based on the Cube fps";
-     homepage = http://assault.cubers.net;
-     maintainers = [ maintainers.genesis ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.linux; # should work on darwin with a little effort.
-     license = stdenv.lib.licenses.zlib;
-   };
- 
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/kjz8djrzljcjq7vdks9yj55mk5ff4i1h-wireguard-0.0.20180202
+strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kjz8djrzljcjq7vdks9yj55mk5ff4i1h-wireguard-0.0.20180202/lib
+patching script interpreter paths in /nix/store/kjz8djrzljcjq7vdks9yj55mk5ff4i1h-wireguard-0.0.20180202
+checking for references to /build in /nix/store/kjz8djrzljcjq7vdks9yj55mk5ff4i1h-wireguard-0.0.20180202...
+/nix/store/kjz8djrzljcjq7vdks9yj55mk5ff4i1h-wireguard-0.0.20180202
+/nix/store/mjhxz0hl0bpl3dnnp21f14jyxq84a54f-wireguard-0.0.20180202
+/nix/store/5imc1b20y2vpcgiadw4n6plafg71b22f-wireguard-0.0.20180202
+/nix/store/mjhxz0hl0bpl3dnnp21f14jyxq84a54f-wireguard-0.0.20180202
+/nix/store/5vm3p11azpfc9zh74d6i09zrkmb6ikj5-wireguard-0.0.20180202
+```
