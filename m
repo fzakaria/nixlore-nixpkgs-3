@@ -1,77 +1,127 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: R cannot find 'cstdlib' header on Darwin
-Date: Mon, 05 Feb 2018 09:36:04 +0000
-Message-ID: <34615@nixpkgs.nixlore.dev>
+Subject: ZFS umount errors during shutdown
+Date: Mon, 05 Feb 2018 09:53:01 +0000
+Message-ID: <34616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34615
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34616
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Hi.
 
-On Darwin, clang executed inside R cannot find a C++ header 'cstdlib'. This problem can be solved by installing `libcxx` and putting
+I'm trying to use separate mountpoints for MySQL in nixos, like this:
+
 ```
-LDFLAGS += -L${HOME}/.nix-profile/lib
-CPPFLAGS += -I${HOME}/.nix-profile/include/c++/v1
+/ = ztank/nixos/root1
+/nix = ztank/nixos/nix
+/tmp = ztank/nixos/tmp
+/var/tmp = ztank/nixos/tmp_var
+/home/user = ztank/home/user
+/var/lib/mysql = ztank/data/mysql
+/var/lib/mysql/ibdata = ztank/data/mysql/ibdata
+/var/lib/mysql/iblogs = ztank/data/mysql/iblogs
 ```
-in `~/.R/Makevars`. However, it would be better if R does find 'cstdlib' without this hack.
 
-### Steps to reproduce
-
-1. Install R with rstan, which uses 'StanHeaders' including cstdlib:
-```nix
-rWrapper.override { packages = [ rPackages.rstan ]; }                   
+As result, I observe the following errors during system shutdown:
 ```
-2. Compile a Stan model, for example, this `example.stan`:
-```stan
-data {
-    int<lower=0> N;
-    real X[N];
-}
-
-parameters {
-    real Mu;
-    real<lower=0> Sigma;
-}
-
-model {
-    Mu ~ cauchy(0, 5);
-    Sigma ~ cauchy(0, 5);
-    X ~ normal(Mu, Sigma);
-}
+Feb 05 12:09:39 nixos-vmware systemd[1]: ^[[0;1;39mvar-lib-mysql-iblogs.mount: Mount process exited, code=exited status=32
+Feb 05 12:09:39 nixos-vmware systemd[1]: Failed unmounting /var/lib/mysql/iblogs.
+Feb 05 12:09:39 nixos-vmware systemd[1]: ^[[0;1;39mrun-user-1000.mount: Mount process exited, code=exited status=32
+Feb 05 12:09:39 nixos-vmware systemd[1]: Failed unmounting /run/user/1000.
+Feb 05 12:09:40 nixos-vmware systemd[1]: ^[[0;1;39mvar-lib-mysql.mount: Mount process exited, code=exited status=32
+Feb 05 12:09:40 nixos-vmware systemd[1]: Failed unmounting /var/lib/mysql.
 ```
-Then, 'cstdlib' is missing:
-```R
-> library(rstan); stan_model("example.stan")
-Loading required package: ggplot2
-Loading required package: StanHeaders
-rstan (Version 2.16.2, packaged: 2017-07-03 09:24:58 UTC, GitRev: 2e1f913d3ca3)
-For execution on a local, multicore CPU with excess RAM we recommend calling
-rstan_options(auto_write = TRUE)
-options(mc.cores = parallel::detectCores())
-In file included from file164ca24ec5966.cpp:8:
-In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math.hpp:4:
-In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/rev/core.hpp:4:
-In file included from /nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/rev/core/autodiffstackstorage.hpp:4:
-/nix/store/vmlv8fccwzykmrqahv8qm8qzy752a4zx-r-StanHeaders-2.16.0-1/library/StanHeaders/include/stan/math/memory/stack_alloc.hpp:8:10: fatal error: 'cstdlib' file not found
-#include <cstdlib>
-         ^~~~~~~~~
-1 error generated.
+Filesystem mount options in hardware-configuration.nix:
 ```
-## Technical details
+  fileSystems."/" = {
+    device = "ztank/nixos/root1";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
 
-- system: `"x86_64-darwin"`
-- host os: `Darwin 17.5.0, macOS 10.13.4`
-- multi-user?: `no`
-- sandbox: `no`
-- version: `nix-env (Nix) 1.12pre5849_74f75c85`
-- channels(mnacamura): `"darwin, nixpkgs-18.03pre126020.931a0b8be80"`
-- nixpkgs: `/Users/mnacamura/Repos/nixpkgs`
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-uuid/4046e960-93b6-4f13-a5d5-70ae52932573";
+    fsType = "ext3";
+    options = [ "relatime" ];
+  };
+
+  fileSystems."/nix" = {
+    device = "ztank/nixos/nix";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
+
+  fileSystems."/etc/nixos" = {
+    device = "ztank/nixos/cfg";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
+
+  fileSystems."/tmp" = {
+    device = "ztank/nixos/tmp";
+    fsType = "zfs";
+    options = [ "nosuid" "nodev" "noatime" ];
+  };
+
+  fileSystems."/var/tmp" = {
+    device = "ztank/nixos/tmp_var";
+    fsType = "zfs";
+    options = [ "nosuid" "nodev" "noatime" "noexec" ];
+  };
+
+  fileSystems."/home/user" = {
+    device = "ztank/home/user";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
+
+  fileSystems."/root" = {
+    device = "ztank/home/root";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
+
+  fileSystems."/var/lib/mysql" = {
+    device = "ztank/data/mysql";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
+
+  fileSystems."/var/lib/mysql/ibdata" = {
+    device = "ztank/data/mysql/ibdata";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
+
+  fileSystems."/var/lib/mysql/iblogs" = {
+    device = "ztank/data/mysql/iblogs";
+    fsType = "zfs";
+    options = [ "relatime" "xattr" "posixacl" ];
+  };
+```
+I also tried the following:
+```
+zfs set mountpoint=/var/lib/mysql /var/lib/mysql
+zfs set mountpoint=/var/lib/mysql/ibdata ztank/data/mysql/ibdata
+zfs set mountpoint=/var/lib/mysql/iblogs ztank/data/mysql/iblogs
+```
+
+But it did not help. Unmounting is done by systemd, and the same errors occur.
+
+Method, recommended in the following comment, does not help either:  https://github.com/NixOS/nixpkgs/issues/21928#issuecomment-274155848
+
+How can I ensure that unmounting of filesystems is done correctly? Where/how can I configure systemd to wait for full stop of MySQL before unmounting ZFS file systems?
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0, NixOS, 18.03pre126729.2e4aded3669 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre126729.2e4aded3669"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34615
+GitHub: https://github.com/NixOS/nixpkgs/issues/34616
