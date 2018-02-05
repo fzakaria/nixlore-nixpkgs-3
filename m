@@ -1,31 +1,30 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/38] nixos-install: Fix --closure
-Date: Mon, 05 Feb 2018 19:08:41 +0000
-Message-ID: <34636.patch.6daad9b3c564@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/38] nixos-install: Create /etc
+Date: Mon, 05 Feb 2018 19:08:42 +0000
+Message-ID: <34636.patch.598a3f5b30c3@nixpkgs.nixlore.dev>
 In-Reply-To: <34636@nixpkgs.nixlore.dev>
 References: <34636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/6daad9b3c564ada1900d7be4bf8b3888de1ec197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/598a3f5b30c39aa923ab5d85234fc263796b8b6c
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-install.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/installer/tools/nixos-install.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 222211df2789..4f1b234b0e0f 100644
+index 4f1b234b0e0f..40ec491a65f3 100644
 --- a/nixos/modules/installer/tools/nixos-install.sh
 +++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -73,7 +73,7 @@ if [[ ${NIXOS_CONFIG:0:1} != / ]]; then
-     exit 1
+@@ -114,6 +114,7 @@ if [[ -z $noChannelCopy ]]; then
  fi
  
--if [ ! -e "$NIXOS_CONFIG" ] && [ -z "$closure" ]; then
-+if [[ ! -e $NIXOS_CONFIG && -z $system ]]; then
-     echo "configuration file $NIXOS_CONFIG doesn't exist"
-     exit 1
- fi
+ # Mark the target as a NixOS installation, otherwise switch-to-configuration will chicken out.
++mkdir -m 0755 "$mountPoint/etc"
+ touch "$mountPoint/etc/NIXOS"
+ 
+ # Switch to the new system configuration.  This will install Grub with
