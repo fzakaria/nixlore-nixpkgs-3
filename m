@@ -1,27 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tristan0x" <tristan0x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pybase64: init at 0.2.1
-Date: Mon, 05 Feb 2018 09:08:56 +0000
-Message-ID: <34589.rc165913380@nixpkgs.nixlore.dev>
-In-Reply-To: <34589.patch.9d188f908ca4@nixpkgs.nixlore.dev>
-References: <34589@nixpkgs.nixlore.dev> <34589.patch.9d188f908ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numpy: 1.13.3 -> 1.14.0
+Date: Mon, 05 Feb 2018 09:34:28 +0000
+Message-ID: <34614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34589#discussion_r165913380
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34614
+X-GitHub-Login: tristan0x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/parameterized/default.nix b/pkgs/development/python-modules/parameterized/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "1qj1939shm48d9ql6fm1nrdy4p7sdyj8clz1szh5swwpf1qqxxfa";
-> +  };
-> +
-> +  # Tests require some python3-isms but code works without.
-> +  doCheck = isPy3k;
-> +
-> +  buildInputs = [ nose glibcLocales ];
+###### Motivation for this change
 
-checkInputs
+Bump numpy Python package to the latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34614
+base-commit: de243f244fe28d9bde396990dbbfc5fda5742819
