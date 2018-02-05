@@ -1,32 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Slow rstudio build
-Date: Mon, 05 Feb 2018 03:49:00 +0000
-Message-ID: <34606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/rdma-core: add module for soft RoCE and test
+Date: Mon, 05 Feb 2018 03:53:06 +0000
+Message-ID: <34607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34606
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34607
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ehmry
+###### Motivation for this change
+This PR adds a nixos module that manages RDMA over converged ethernet (RoCE) interfaces. The test runs the basic test programs from `rmda-core` to ensure that RDMA communication between two nodes works properly.
 
-It seems to me that even though enableParallelBuild is set to true for rstudio, At least for the rstudio-core component it still only seems to build on one cpu core?
+###### Things done
 
-I'm building it with this subexpression that I pass to buildInputs:
-```
-rstudio =
-    let
-        config = { packageOverrides = pkgs: { rstudio = pkgs.libsForQt5.callPackage <unstable/pkgs/applications/editors/rstudio> { boost = nixos.boost163; };};};
-    in
-        #cannibalizing the call from all-packages to mix versions
-        (import <nixos> { inherit config; }).callPackage <unstable/pkgs/development/r-modules/wrapper-rstudio.nix> {
-           packages = rpackages;
-           recommendedPackages = with pkgs.rPackages; [ boot class cluster codetools foreign KernSmooth lattice MASS Matrix mgcv nlme nnet rpart spatial survival ];
-           };
-```
-Unstable is head, nixos is 17.09 .
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34606
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34607
+base-commit: 9861064f35923250991a523bc8c274fad3a100d8
