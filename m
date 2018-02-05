@@ -1,21 +1,15 @@
-From: "concatime" <concatime@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CPU frequency is always pushed at max on NixOS
-Date: Wed, 10 Jan 2018 19:35:27 +0000
-Message-ID: <19757.c356712349@nixpkgs.nixlore.dev>
-In-Reply-To: <19757@nixpkgs.nixlore.dev>
-References: <19757@nixpkgs.nixlore.dev>
+Subject: Re: Maven builds are not documented in nixpgs manual
+Date: Mon, 05 Feb 2018 01:46:52 +0000
+Message-ID: <19741.c362960489@nixpkgs.nixlore.dev>
+In-Reply-To: <19741@nixpkgs.nixlore.dev>
+References: <19741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19757#issuecomment-356712349
-X-GitHub-Login: concatime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19741#issuecomment-362960489
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Depending on the scaling driver, one of these governors will be loaded by default:
-ondemand: for AMD and older Intel CPU.
-powersave: for Intel CPUs using the intel_pstate driver (Sandy Bridge and newer).
-
-https://wiki.archlinux.org/index.php/CPU_frequency_scaling#Scaling_governors
-
-But this issue is now resolved with https://github.com/NixOS/nixpkgs/pull/21423
+Noting @icetan's https://github.com/icetan/mavenix as another approach to investigate.  Cursory glance looks like it's built on top of `dependency:go-offline`, but I don't claim to have grokked it completely.
