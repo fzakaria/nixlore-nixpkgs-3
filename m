@@ -1,32 +1,31 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/38] nixos-install: Create /root/.nix-defexpr
-Date: Mon, 05 Feb 2018 19:09:01 +0000
-Message-ID: <34636.patch.84f93dd07ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/38] nixos/tests/installer.nix: Don't use a writable store
+Date: Mon, 05 Feb 2018 19:09:02 +0000
+Message-ID: <34636.patch.9e8cf40c7e92@nixpkgs.nixlore.dev>
 In-Reply-To: <34636@nixpkgs.nixlore.dev>
 References: <34636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/84f93dd07ab91a4089de2eb329e1bc080fc5a294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/9e8cf40c7e9220900888fa898da11062ffe4f657
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was previously done by nixos-prepare-root.
+This is no longer needed.
 ---
- nixos/modules/installer/tools/nixos-install.sh | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/installer.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 87013dc8f977..22c1e0fe9a34 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -115,6 +115,8 @@ if [[ -z $noChannelCopy ]]; then
-         mkdir -p $mountPoint/nix/var/nix/profiles/per-user/root
-         nix-env --store "$mountPoint" "${extraBuildFlags[@]}" --extra-substituters "$sub" \
-                 -p $mountPoint/nix/var/nix/profiles/per-user/root/channels --set "$channelPath" --quiet
-+        install -m 0700 -d $mountPoint/root/.nix-defexpr
-+        ln -sfn /nix/var/nix/profiles/per-user/root/channels $mountPoint/root/.nix-defexpr/channels
-     fi
- fi
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index c2b573dd1c34..3e49c5b96682 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -207,7 +207,6 @@ let
  
+             virtualisation.diskSize = 8 * 1024;
+             virtualisation.memorySize = 1024;
+-            virtualisation.writableStore = true;
+ 
+             # Use a small /dev/vdb as the root disk for the
+             # installer. This ensures the target disk (/dev/vda) is
