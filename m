@@ -1,17 +1,36 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Victor Calvert" <calvertvl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/49] boehmgc: 7.6.2 -> 7.6.4
-Date: Mon, 05 Feb 2018 05:17:20 +0000
-Message-ID: <34609@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/49] src: 1.13 -> 1.17
+Date: Mon, 05 Feb 2018 05:17:21 +0000
+Message-ID: <34609.patch.9a8306457e73@nixpkgs.nixlore.dev>
+In-Reply-To: <34609@nixpkgs.nixlore.dev>
+References: <34609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/9a8306457e73d8aa66c5b981acedab12603152c4
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on NixOS with nixpkgs/master
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34609
-base-commit: de243f244fe28d9bde396990dbbfc5fda5742819
+ pkgs/applications/version-management/src/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/src/default.nix b/pkgs/applications/version-management/src/default.nix
+index e75223c6c363..2bde0a68480e 100644
+--- a/pkgs/applications/version-management/src/default.nix
++++ b/pkgs/applications/version-management/src/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "src-${version}";
+-  version = "1.13";
++  version = "1.17";
+ 
+   src = fetchurl {
+     url = "http://www.catb.org/~esr/src/${name}.tar.gz";
+-    sha256 = "0l13ld8nxm1c720ns22lyx3q1bq2c2zn78vi5w92b7nl6p2nncy8";
++    sha256 = "17885hpq8nxhqzwl50nrgdk1q9dq4cxjxldgkk8shdf08s5hcqhk";
+   };
+ 
+   buildInputs = [ python rcs git makeWrapper ];
