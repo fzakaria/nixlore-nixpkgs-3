@@ -1,21 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snapper: Doesn't take snapshots
-Date: Mon, 05 Feb 2018 04:57:30 +0000
-Message-ID: <34595.c362981714@nixpkgs.nixlore.dev>
-In-Reply-To: <34595@nixpkgs.nixlore.dev>
-References: <34595@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/49] boehmgc: 7.6.2 -> 7.6.4
+Date: Mon, 05 Feb 2018 05:17:20 +0000
+Message-ID: <34609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34595#issuecomment-362981714
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try adding the following to your config:  
-```
-services.snapper.configs.root.extraConfig = ''
-  TIMELINE_CREATE="yes"
-'';
-```
-According to the man page (snapper-configs) the default is `no` for time line snapshots.
+Built on NixOS with nixpkgs/master
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34609
+base-commit: de243f244fe28d9bde396990dbbfc5fda5742819
