@@ -1,31 +1,62 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpich2: 3.2 -> 3.2.1, update meta data
-Date: Mon, 05 Feb 2018 00:02:07 +0000
-Message-ID: <34601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpich2: 3.2 -> 3.2.1
+Date: Mon, 05 Feb 2018 00:02:08 +0000
+Message-ID: <34601.patch.ff8b077071d5@nixpkgs.nixlore.dev>
+In-Reply-To: <34601@nixpkgs.nixlore.dev>
+References: <34601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34601/commits/ff8b077071d50198e82f2a9c11eb6a7aa0df339f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mpich2/default.nix | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34601
-base-commit: 4688dd0cf5909f74daac1777bda41acd1b2b5fe1
+diff --git a/pkgs/development/libraries/mpich2/default.nix b/pkgs/development/libraries/mpich2/default.nix
+index d400712a6f9b..b7ea23d73bff 100644
+--- a/pkgs/development/libraries/mpich2/default.nix
++++ b/pkgs/development/libraries/mpich2/default.nix
+@@ -1,17 +1,33 @@
+-{ stdenv, fetchurl, python, perl, gfortran }:
++{ stdenv, fetchurl, python, perl, gfortran
++, slurm, openssh, hwloc
++} :
+ 
+ stdenv.mkDerivation  rec {
+   name = "mpich-${version}";
+-  version = "3.2";
++  version = "3.2.1";
+ 
+   src = fetchurl {
+-    url = "http://www.mpich.org/static/downloads/3.2/mpich-3.2.tar.gz";
+-    sha256 = "0bvvk4n9g4rmrncrgs9jnkcfh142i65wli5qp1akn9kwab1q80z6";
++    url = "http://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
++    sha256 = "1w9h4g7d46d9l5jbcyfxpaqzpjrc5hyvr9d0ns7278psxpr3pdax";
+   };
+ 
+-  configureFlags = "--enable-shared --enable-sharedlib";
++  configureFlags = [
++    "--enable-shared"
++    "--enable-sharedlib"
++  ];
++
++  buildInputs = [ perl gfortran slurm openssh hwloc ];
++
++  doCheck = true;
++
++  preFixup = ''
++    # /tmp/nix-build... ends up in the RPATH, fix it manually
++    for entry in $out/bin/mpichversion $out/bin/mpivars; do
++      echo "fix rpath: $entry"
++      patchelf --set-rpath "$out/lib" $entry
++    done
++  '';
+ 
+-  buildInputs = [ perl gfortran ];
+ 
+   meta = {
+     description = "Implementation of the Message Passing Interface (MPI) standard";
