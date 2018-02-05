@@ -1,37 +1,45 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/38] nixos-enter: Don't mount special filesystems
-Date: Mon, 05 Feb 2018 19:08:33 +0000
-Message-ID: <34636.patch.f9e64dbe7647@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/38] Move creation of /root to the activation script
+Date: Mon, 05 Feb 2018 19:08:34 +0000
+Message-ID: <34636.patch.cc0caac098b5@nixpkgs.nixlore.dev>
 In-Reply-To: <34636@nixpkgs.nixlore.dev>
 References: <34636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/f9e64dbe764745f05ccf5ac458e804044196f571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/cc0caac098b56b67300778c8a1738f8a16e08442
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The activation script already does this.
+...so it appears in a new installation before rebooting the system.
 ---
- nixos/modules/installer/tools/nixos-enter.sh | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ nixos/modules/config/users-groups.nix     | 2 ++
+ nixos/modules/system/boot/stage-2-init.sh | 1 -
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
-index c5c7963b29f3..96b6a017b810 100644
---- a/nixos/modules/installer/tools/nixos-enter.sh
-+++ b/nixos/modules/installer/tools/nixos-enter.sh
-@@ -45,12 +45,8 @@ while [ "$#" -gt 0 ]; do
-     esac
- done
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index c1102d558101..92670ba31f50 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -533,6 +533,8 @@ in {
+           -I${pkgs.perlPackages.FileSlurp}/lib/perl5/site_perl \
+           -I${pkgs.perlPackages.JSON}/lib/perl5/site_perl \
+           ${./update-users-groups.pl} ${spec}
++
++        install -m 0700 -d /root
+       '';
  
--# Set up some bind mounts we'll want regardless of chroot or not
--mkdir -m 0755 -p "$mountPoint/dev" "$mountPoint/proc" "$mountPoint/sys" "$mountPoint/run"
-+mkdir -m 0755 -p "$mountPoint/dev"
- mount --rbind /dev "$mountPoint/dev"
--mount -t proc none "$mountPoint/proc"
--mount -t sysfs none "$mountPoint/sys"
--mount -t tmpfs none "$mountPoint/run"
+     # for backwards compatibility
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index 46aed44bf10f..9d2c580d62a7 100644
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -82,7 +82,6 @@ ln -s /proc/mounts /etc/mtab
+ mkdir -m 01777 -p /tmp
+ mkdir -m 0755 -p /var/{log,lib,db} /nix/var /etc/nixos/ \
+     /run/lock /home /bin # for the /bin/sh symlink
+-install -m 0700 -d /root
  
- # Run the activation script. Set $LOCALE_ARCHIVE to supress some Perl locale warnings.
- LOCALE_ARCHIVE=$system/sw/lib/locale/locale-archive chroot "$mountPoint" "$system/activate" >&2
+ 
+ # Miscellaneous boot time cleanup.
