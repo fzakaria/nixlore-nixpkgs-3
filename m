@@ -1,45 +1,34 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/38] nixos-install: Don't require root
-Date: Mon, 05 Feb 2018 19:08:37 +0000
-Message-ID: <34636.patch.f0979ca30e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/38] nixos-enter: Check whether --root denotes a NixOS installation
+Date: Mon, 05 Feb 2018 19:08:38 +0000
+Message-ID: <34636.patch.bb030ece3b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <34636@nixpkgs.nixlore.dev>
 References: <34636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/f0979ca30e657b16a840fe8977fb833c762d53c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636/commits/bb030ece3b4dc6ca892907927345e8d109e42678
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g.
-
-  nixos-install --root /tmp/mnt/ --no-bootloader --no-root-passwd
-
-now works for non-root users.
 ---
- nixos/modules/installer/tools/nixos-install.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/installer/tools/nixos-enter.sh | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 69371f3e4132..222211df2789 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -82,7 +82,7 @@ fi
- trap "rm -rf $tmpdir" EXIT
- tmpdir="$(mktemp -d)"
+diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
+index 96b6a017b810..fcd0c54f5db9 100644
+--- a/nixos/modules/installer/tools/nixos-enter.sh
++++ b/nixos/modules/installer/tools/nixos-enter.sh
+@@ -45,6 +45,11 @@ while [ "$#" -gt 0 ]; do
+     esac
+ done
  
--subs="local?trusted=1 https://cache.nixos.org/"
-+subs="auto?trusted=1 https://cache.nixos.org/"
++if [[ ! -e $mountPoint/etc/NIXOS ]]; then
++    echo "$0: '$mountPoint' is not a NixOS installation" >&2
++    exit 126
++fi
++
+ mkdir -m 0755 -p "$mountPoint/dev"
+ mount --rbind /dev "$mountPoint/dev"
  
- # Build the system configuration in the target filesystem.
- if [[ -z $system ]]; then
-@@ -108,7 +108,7 @@ if [[ -z $noChannelCopy ]]; then
-     if [[ -n $channelPath ]]; then
-         echo "copying channel..."
-         mkdir -p $mountPoint/nix/var/nix/profiles/per-user/root
--        nix-env --store "$mountPoint" --substituters 'local?trusted=1' "${extraBuildFlags[@]}" \
-+        nix-env --store "$mountPoint" --substituters 'auto?trusted=1' "${extraBuildFlags[@]}" \
-                 -p $mountPoint/nix/var/nix/profiles/per-user/root/channels --set "$channelPath" --quiet
-     fi
- fi
