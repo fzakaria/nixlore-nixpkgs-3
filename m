@@ -1,45 +1,72 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] descent 1 & 2: use assets from gog.com with the dxx-rebirth project
-Date: Mon, 05 Feb 2018 05:45:51 +0000
-Message-ID: <34611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perl.FileRename: init at 0.20
+Date: Mon, 05 Feb 2018 05:45:52 +0000
+Message-ID: <34611.patch.646abe9b29ee@nixpkgs.nixlore.dev>
+In-Reply-To: <34611@nixpkgs.nixlore.dev>
+References: <34611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34611/commits/646abe9b29ee7900c7942a25125861c4291db4eb
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This contains a few items:
-
-1. Package the Perl "File-Rename" utility for downcasing all the file names
-2. A hook for GOG games that unpacks and downcases
-3. A set of asset derivations
-4. Launchers
-
-A couple of questions:
-
-a. Should the "downcase the file names" logic be separated out into its own build-support tool?
-b. Any better suggestions than adding "-full" for the combined assets/binary derivation?
-
-Cc: @viric
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/filesystems/file-rename/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/filesystems/file-rename/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34611
-base-commit: 8a60770f6b31211ba3d68b812a285fdf619a544f
+diff --git a/pkgs/tools/filesystems/file-rename/default.nix b/pkgs/tools/filesystems/file-rename/default.nix
+new file mode 100644
+index 000000000000..b5e9b8c5e44d
+--- /dev/null
++++ b/pkgs/tools/filesystems/file-rename/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, perlPackages, makeWrapper }:
++
++perlPackages.buildPerlPackage rec {
++  name = "File-Rename-0.20";
++
++  src = fetchurl {
++    url = "mirror://cpan/authors/id/R/RM/RMBARKER/${name}.tar.gz";
++    sha256 = "1cf6xx2hiy1xalp35fh8g73j67r0w0g66jpcbc6971x9jbm7bvjy";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/rename \
++      --prefix PERL5LIB : $out/lib/perl5/site_perl
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Perl extension for renaming multiple files";
++    homepage = http://search.cpan.org/~rmbarker;
++    license = licenses.artistic1;
++    maintainer = with maintainers; [ peterhoeg ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d89ab305966f..934c7388bccb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3212,6 +3212,8 @@ with pkgs;
+ 
+   npm2nix = nodePackages.npm2nix;
+ 
++  file-rename = callPackage ../tools/filesystems/file-rename { };
++
+   kea = callPackage ../tools/networking/kea {
+     boost = boost165;
+   };
+@@ -15009,7 +15011,7 @@ with pkgs;
+   inherit (gnome3) evince;
+   evolution_data_server = gnome3.evolution_data_server;
+ 
+-  keepass = callPackage ../applications/misc/keepass { 
++  keepass = callPackage ../applications/misc/keepass {
+     buildDotnetPackage = buildDotnetPackage.override { mono = mono54; };
+   };
+ 
