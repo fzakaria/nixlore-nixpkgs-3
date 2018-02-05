@@ -1,85 +1,64 @@
-From: "Richard Marko" <srk@48.io>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/49] python-canopen: init at 0.5.1
-Date: Mon, 05 Feb 2018 05:17:24 +0000
-Message-ID: <34609.patch.305ed7e50bd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/49] python3Packages.luftdaten: init at 0.1.4
+Date: Mon, 05 Feb 2018 05:17:25 +0000
+Message-ID: <34609.patch.411cd15e5958@nixpkgs.nixlore.dev>
 In-Reply-To: <34609@nixpkgs.nixlore.dev>
 References: <34609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/305ed7e50bd2ee37ddf1b43faf3ea0e8920ea0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34609/commits/411cd15e59583dd6f1519ae9848f11f43ed5bd89
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/canopen/default.nix        | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/canopen/default.nix
+ .../python-modules/luftdaten/default.nix      | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/luftdaten/default.nix
 
-diff --git a/pkgs/development/python-modules/canopen/default.nix b/pkgs/development/python-modules/canopen/default.nix
+diff --git a/pkgs/development/python-modules/luftdaten/default.nix b/pkgs/development/python-modules/luftdaten/default.nix
 new file mode 100644
-index 000000000000..08ae54e0b73b
+index 000000000000..dc40101284c0
 --- /dev/null
-+++ b/pkgs/development/python-modules/canopen/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, fetchFromGitHub
-+, nose
-+, can
-+, canmatrix }:
++++ b/pkgs/development/python-modules/luftdaten/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, isPy3k, fetchPypi, aiohttp, async-timeout }:
 +
 +buildPythonPackage rec {
-+  pname = "canopen";
-+  version = "0.5.1";
++  pname = "luftdaten";
++  version = "0.1.4";
 +
-+  # use fetchFromGitHub until version containing test/sample.eds
-+  # is available on PyPi
-+  # https://github.com/christiansandberg/canopen/pull/57
++  disabled = !isPy3k;
 +
-+  src = fetchFromGitHub {
-+    owner = "christiansandberg";
-+    repo = "canopen";
-+    rev = "b20575d84c3aef790fe7c38c5fc77601bade0ea4";
-+    sha256 = "1qg47qrkyvyxiwi13sickrkk89jp9s91sly2y90bz0jhws2bxh64";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "d3e3af830ad2b731c36af223bbb5d47d68aa3786b2965411216917a7381e1179";
 +  };
 +
-+  #src = fetchPypi {
-+  #  inherit pname version;
-+  #  sha256 = "0806cykarpjb9ili3mf82hsd9gdydbks8532nxgz93qzg4zdbv2g";
-+  #};
++  propagatedBuildInputs = [ aiohttp async-timeout ];
 +
-+  # test_pdo failure https://github.com/christiansandberg/canopen/issues/58
++  # No tests implemented
 +  doCheck = false;
 +
-+  propagatedBuildInputs =
-+    [ can
-+      canmatrix
-+    ];
-+
-+  checkInputs = [ nose ];
-+
 +  meta = with lib; {
-+    homepage = https://github.com/christiansandberg/canopen/;
-+    description = "CANopen stack implementation";
-+    license = licenses.lgpl3;
-+    maintainers = with maintainers; [ sorki ];
++    description = "Python API for interacting with luftdaten.info";
++    homepage = https://github.com/fabaff/python-luftdaten;
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eaa2054a1145..b586a9de0a49 100644
+index c697f3449d4a..ef7dc591352f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2016,6 +2016,8 @@ in {
+@@ -5624,6 +5624,8 @@ in {
+     };
+   };
  
-   can = callPackage ../development/python-modules/can {};
- 
-+  canopen = callPackage ../development/python-modules/canopen {};
++  luftdaten = callPackage ../development/python-modules/luftdaten { };
 +
-   canmatrix = callPackage ../development/python-modules/canmatrix {};
+   m2r = callPackage ../development/python-modules/m2r { };
  
-   cairocffi = buildPythonPackage rec {
+   mailchimp = buildPythonPackage rec {
