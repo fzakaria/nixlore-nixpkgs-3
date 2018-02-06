@@ -1,31 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: Fix xml
-Date: Tue, 06 Feb 2018 21:35:05 +0000
-Message-ID: <34683.patch.868c9a8d7c00@nixpkgs.nixlore.dev>
-In-Reply-To: <34683@nixpkgs.nixlore.dev>
-References: <34683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitAndTools.svn_all_fast_export: init at 1.0.11
+Date: Tue, 06 Feb 2018 22:02:57 +0000
+Message-ID: <34684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34683/commits/868c9a8d7c00aa7521ecad124a0e8679a221ce37
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34684
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/acme.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+This removes `svn2git_kde` and adds `svn_all_fast_export` instead, which seems to be more maintained, and actually builds :-)
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index aacdcbdd53d6..0736239ed2cf 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -49,7 +49,7 @@ let
-         default = false;
-         description = ''
-           Give read permissions to the specified group
--          (<option>security.acme.cert.<name>.group</option>) to read SSL private certificates.
-+          (<option>security.acme.cert.&lt;name&gt;.group</option>) to read SSL private certificates.
-         '';
-       };
- 
+Upstream PR: https://github.com/svn-all-fast-export/svn2git/pull/40
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34684
+base-commit: 24ab5d9ca75cc271002c8ad98ae24272229086a9
