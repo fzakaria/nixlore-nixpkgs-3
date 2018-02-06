@@ -1,27 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
-Date: Tue, 06 Feb 2018 13:44:25 +0000
-Message-ID: <34645.rc166302749@nixpkgs.nixlore.dev>
-In-Reply-To: <34645.rc166192596@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev> <34645.rc166192596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocksdb: 5.1.2 to 5.10.2
+Date: Tue, 06 Feb 2018 13:48:56 +0000
+Message-ID: <34662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r166302749
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34662
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-> @@ -1,11 +1,33 @@
-> [...]
-> +    sha256 = "12qm82id7zys92a1qh2l1qf2wqgq6jr4qlbjmqyfffz3s3nhfd61";
-> +  };
-> +  tree_h = fetchurl {
-> +    url = "http://git.alpinelinux.org/cgit/aports/plain/main/libc-dev/sys-tree.h";
-> +    sha256 = "14igk6k00bnpfw660qhswagyhvr0gfqg4q55dxvaaq7ikfkrir71";
-> +  };
->  
-> +  cross = if buildPlatform != hostPlatform then hostPlatform else null;
+- Update rocksdb to last version
+- Also enable RTTI support for rocksdb, required for Ceph
 
-xD.  Turns out it's only needed for adding the cross suffix... O:).
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34662
+base-commit: d4df7aadf9a992b153928534499af1408da9730a
