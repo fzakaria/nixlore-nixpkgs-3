@@ -1,67 +1,81 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] svn2git_kde: remove
-Date: Tue, 06 Feb 2018 22:02:58 +0000
-Message-ID: <34684.patch.44dd0b6adb9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitAndTools.svn_all_fast_export: init at 1.0.11
+Date: Tue, 06 Feb 2018 22:02:59 +0000
+Message-ID: <34684.patch.469d49718ed1@nixpkgs.nixlore.dev>
 In-Reply-To: <34684@nixpkgs.nixlore.dev>
 References: <34684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34684/commits/44dd0b6adb9d1894eacf48b6eb6bef092d246ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34684/commits/469d49718ed128d520e36cc7ec682f0eb74b6049
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-marked as broken anyways
 ---
- .../git-and-tools/default.nix                 |  1 -
- .../git-and-tools/svn2git-kde/default.nix     | 28 -------------------
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix
+ .../git-and-tools/default.nix                 |  1 +
+ .../svn-all-fast-export/default.nix           | 43 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/svn-all-fast-export/default.nix
 
 diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 96e2220f5827..33a055e624e0 100644
+index 33a055e624e0..e5e36e998ace 100644
 --- a/pkgs/applications/version-management/git-and-tools/default.nix
 +++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -117,7 +117,6 @@ rec {
+@@ -117,6 +117,7 @@ rec {
      git = gitSVN;
    };
  
--  svn2git_kde = callPackage ./svn2git-kde { };
++  svn_all_fast_export = libsForQt5.callPackage ./svn-all-fast-export { };
  
    tig = callPackage ./tig { };
  
-diff --git a/pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix b/pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix
-deleted file mode 100644
-index e52fdb6375bf..000000000000
---- a/pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ stdenv, fetchgit, qt4, qmake4Hook, subversion, apr }:
--
--stdenv.mkDerivation rec {
--  name = "svn2git-kde-1.0.5";
--
--  src = fetchgit {
--    url = http://git.gitorious.org/svn2git/svn2git.git;
--    rev = "149d6c6e14a1724c96999328683a9264fc508264";
--    sha256 = "0gjxhnraizlwyidn66rczwc01f6sfx4ndmsj86ssqml3p0d4sl6q";
--  };
--
--  NIX_CFLAGS_COMPILE = [ "-I${apr.dev}/include/apr-1" "-I${subversion.dev}/include/subversion-1" "-DVER=\"${src.rev}\"" ];
--
--  patchPhase = ''
--    sed -i 's|/bin/cat|cat|' ./src/repository.cpp
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp svn-all-fast-export $out/bin
--  '';
--
--  buildInputs = [ subversion apr qt4 ];
--
--  nativeBuildInputs = [ qmake4Hook ];
--
--  meta.broken = true;
--}
+diff --git a/pkgs/applications/version-management/git-and-tools/svn-all-fast-export/default.nix b/pkgs/applications/version-management/git-and-tools/svn-all-fast-export/default.nix
+new file mode 100644
+index 000000000000..fbafc5257d7b
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/svn-all-fast-export/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchFromGitHub, fetchpatch, qmake, qtbase, qttools, subversion, apr }:
++
++let
++  version = "1.0.11";
++in
++stdenv.mkDerivation {
++  name = "svn-all-fast-export-${version}";
++
++  src = fetchFromGitHub {
++    owner = "svn-all-fast-export";
++    repo = "svn2git";
++    rev = version;
++    sha256 = "0lhnw8f15j4wkpswhrjd7bp9xkhbk32zmszaxayzfhbdl0g7pzwj";
++  };
++
++  # https://github.com/svn-all-fast-export/svn2git/pull/40
++  patches = [
++    (fetchpatch {
++      name = "pr40.patch";
++      sha256 = "1qndhk5csf7kddk3giailx7r0cdipq46lj73nkcws43n4n93synk";
++      url = https://github.com/svn-all-fast-export/svn2git/pull/40.diff;
++    })
++  ];
++
++  nativeBuildInputs = [ qmake qttools ];
++  buildInputs = [ apr.dev subversion.dev qtbase ];
++
++  qmakeFlags = [
++    "VERSION=${version}"
++    "APR_INCLUDE=${apr.dev}/include/apr-1"
++    "SVN_INCLUDE=${subversion.dev}/include/subversion-1"
++  ];
++
++  installPhase = "make install INSTALL_ROOT=$out";
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/svn-all-fast-export/svn2git;
++    description = "A fast-import based converter for an svn repo to git repos";
++    license = licenses.gpl3;
++    platforms = platforms.all;
++    maintainers = [ maintainers.flokli ];
++  };
++}
