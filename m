@@ -1,27 +1,23 @@
-From: "y0no" <y0no@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
-Date: Tue, 06 Feb 2018 08:46:10 +0000
-Message-ID: <34642.rc166220443@nixpkgs.nixlore.dev>
-In-Reply-To: <34642.rc166139010@nixpkgs.nixlore.dev>
-References: <34642@nixpkgs.nixlore.dev> <34642.rc166139010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonnet: Init at 2.3.0
+Date: Tue, 06 Feb 2018 08:46:17 +0000
+Message-ID: <34647.rc166220463@nixpkgs.nixlore.dev>
+In-Reply-To: <34647.patch.1d1209381a04@nixpkgs.nixlore.dev>
+References: <34647@nixpkgs.nixlore.dev> <34647.patch.1d1209381a04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#discussion_r166220443
-X-GitHub-Login: y0no
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34647#discussion_r166220463
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cx_oracle/default.nix b/pkgs/development/python-modules/cx_oracle/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "80545fc7acbdda917dd2b1604c938141256bdfed3ad464a44586c9c2f09c3004";
-> +  };
-> +  
-> +  checkPhase = ''
-> +    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/oracle/12.2/client64/lib
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -14941,6 +14941,72 @@ in {
+>      };
+>    };
+>  
+> +  pythonnet = buildPythonPackage rec {
+> +    name = "pythonnet-${version}";
 
-Okay, Is there a good way to handle the path?
+`name` is generated automatically. `pname` should be provided instead
