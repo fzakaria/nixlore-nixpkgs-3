@@ -1,31 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] unbound: don't build twice w/musl, second time fails :(
-Date: Tue, 06 Feb 2018 02:24:13 +0000
-Message-ID: <34645.patch.5d3af4225074@nixpkgs.nixlore.dev>
-In-Reply-To: <34645@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hledger: build correctly on darwin
+Date: Tue, 06 Feb 2018 02:56:23 +0000
+Message-ID: <34646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645/commits/5d3af4225074cecbf43fc70740e616ee03406f02
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34646
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 614447cd5ecf..cc2f994d0d54 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
- 
--  preFixup = stdenv.lib.optionalString stdenv.isLinux
-+  preFixup = stdenv.lib.optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl) # XXX: revisit
-     # Build libunbound again, but only against nettle instead of openssl.
-     # This avoids gnutls.out -> unbound.lib -> openssl.out.
-     # There was some problem with this on Darwin; let's not complicate non-Linux.
+hledger was failing to build on darwin
+
+###### Things done
+
+- [✓] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [✓] macOS
+   - [✓] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [✓] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [✓] Tested execution of all binary files (usually in `./result/bin/`)
+- [✓] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34646
+base-commit: d4df7aadf9a992b153928534499af1408da9730a
