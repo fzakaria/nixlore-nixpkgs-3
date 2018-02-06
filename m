@@ -1,32 +1,36 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coq native_compute not working under NixOS
-Date: Tue, 06 Feb 2018 13:22:19 +0000
-Message-ID: <34657.c363420343@nixpkgs.nixlore.dev>
-In-Reply-To: <34657@nixpkgs.nixlore.dev>
-References: <34657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lttng-ust: refactor
+Date: Tue, 06 Feb 2018 13:35:17 +0000
+Message-ID: <34661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34657#issuecomment-363420343
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34661
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could reproduce your problem using the `default.nix` provided in the master branch of the Coq repository:
-```
-$(nix-build --arg pkgs "import <unstable> {}" --arg doCheck false --no-out-link)/bin/coqc test.v
-```
-gives:
-```
-File "/tmp/Coq_native4d641c.native", line 1:
-Error: /nix/store/zm1nwr84j07wbldsshbfmc3ikrf6kp7n-coq/lib/coq/kernel/nativevalues.cmi
-is not a compiled interface for this version of OCaml.
-It seems to be for an older version of OCaml.
-File "test.v", line 1, characters 0-29:
-Warning: Native compiler exited with status 2
-[native-compiler-failed,native-compiler]
-File "test.v", line 1, characters 0-29:
-Error: Anomaly "Compilation failure."
-Please report at http://coq.inria.fr/bugs/.
-```
-EDIT: and in this case, moving `ocaml` and `findlib` from `buildInputs` to `propagatedBuildInputs` doesn't fix it.
+
+###### Motivation for this change
+liburcu appears in the public API of LTTNG: it should be a
+propagatedBuildInputs.
+
+This was causing a compilation error with a recent ceph build, depending on LTTNG.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34661
+base-commit: a9268dd694c27700c78b2f14136493a935b738aa
