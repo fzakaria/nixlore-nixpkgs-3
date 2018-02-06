@@ -1,34 +1,67 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitAndTools.svn_all_fast_export: init at 1.0.11
-Date: Tue, 06 Feb 2018 22:02:57 +0000
-Message-ID: <34684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] svn2git_kde: remove
+Date: Tue, 06 Feb 2018 22:02:58 +0000
+Message-ID: <34684.patch.44dd0b6adb9d@nixpkgs.nixlore.dev>
+In-Reply-To: <34684@nixpkgs.nixlore.dev>
+References: <34684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34684/commits/44dd0b6adb9d1894eacf48b6eb6bef092d246ff5
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This removes `svn2git_kde` and adds `svn_all_fast_export` instead, which seems to be more maintained, and actually builds :-)
-
-Upstream PR: https://github.com/svn-all-fast-export/svn2git/pull/40
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+marked as broken anyways
 ---
+ .../git-and-tools/default.nix                 |  1 -
+ .../git-and-tools/svn2git-kde/default.nix     | 28 -------------------
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34684
-base-commit: 24ab5d9ca75cc271002c8ad98ae24272229086a9
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 96e2220f5827..33a055e624e0 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -117,7 +117,6 @@ rec {
+     git = gitSVN;
+   };
+ 
+-  svn2git_kde = callPackage ./svn2git-kde { };
+ 
+   tig = callPackage ./tig { };
+ 
+diff --git a/pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix b/pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix
+deleted file mode 100644
+index e52fdb6375bf..000000000000
+--- a/pkgs/applications/version-management/git-and-tools/svn2git-kde/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ stdenv, fetchgit, qt4, qmake4Hook, subversion, apr }:
+-
+-stdenv.mkDerivation rec {
+-  name = "svn2git-kde-1.0.5";
+-
+-  src = fetchgit {
+-    url = http://git.gitorious.org/svn2git/svn2git.git;
+-    rev = "149d6c6e14a1724c96999328683a9264fc508264";
+-    sha256 = "0gjxhnraizlwyidn66rczwc01f6sfx4ndmsj86ssqml3p0d4sl6q";
+-  };
+-
+-  NIX_CFLAGS_COMPILE = [ "-I${apr.dev}/include/apr-1" "-I${subversion.dev}/include/subversion-1" "-DVER=\"${src.rev}\"" ];
+-
+-  patchPhase = ''
+-    sed -i 's|/bin/cat|cat|' ./src/repository.cpp
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp svn-all-fast-export $out/bin
+-  '';
+-
+-  buildInputs = [ subversion apr qt4 ];
+-
+-  nativeBuildInputs = [ qmake4Hook ];
+-
+-  meta.broken = true;
+-}
