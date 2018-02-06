@@ -1,29 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfg-repo-cleaner: 1.12.15 -> 1.13.0
-Date: Tue, 06 Feb 2018 20:03:22 +0000
-Message-ID: <34679.c363547709@nixpkgs.nixlore.dev>
-In-Reply-To: <34679@nixpkgs.nixlore.dev>
-References: <34679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/freeradius : init - Added freeradius service
+Date: Tue, 06 Feb 2018 20:04:23 +0000
+Message-ID: <34587.c363547973@nixpkgs.nixlore.dev>
+In-Reply-To: <34587@nixpkgs.nixlore.dev>
+References: <34587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34679#issuecomment-363547709
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587#issuecomment-363547973
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34679&attempt_id=9869e4df-455f-4daa-a66b-97ebeca0cb4c)
+Yes, nothing super fancy just ensuring the service gets up and answers on
+simple requests.
 
-Partial log (click to expand)
-```
-building '/nix/store/bm8qf51rfhgw65bizz1gdyq1y3c70z7s-bfg-1.13.0.jar.drv'...
-copying path '/nix/store/90r7jf2mp3b5p49ia1n472y9qm0nqp22-zulu1.8.0_121-8.20.0.5' from 'https://cache.nixos.org'...
+On Feb 6, 2018 9:01 PM, "netixx" <notifications@github.com> wrote:
 
-trying http://central.maven.org/maven2/com/madgag/bfg/1.13.0/bfg-1.13.0.jar
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 12.8M  100 12.8M    0     0  4806k      0  0:00:02  0:00:02 --:--:-- 4804k
-building '/nix/store/zmhj3lljsqsaqybn6cxjrz65rir13qfh-bfg-repo-cleaner.drv'...
-installing
-/nix/store/ww5gqh0azyafmgb8bg8cxy6363vf0i1q-bfg-repo-cleaner
-```
+> What would the test consist on ? Doing an end to end test with a radius
+> client ?
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/34587#issuecomment-363547185>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAm_dJrujY8QPPriVjydtm2zgHvQTASEks5tSK-pgaJpZM4R4hZ0>
+> .
+>
