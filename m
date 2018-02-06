@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] buildLinux: Add more overrides
-Date: Tue, 06 Feb 2018 15:47:57 +0000
-Message-ID: <34351.c363464404@nixpkgs.nixlore.dev>
-In-Reply-To: <34351@nixpkgs.nixlore.dev>
-References: <34351@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Tue, 06 Feb 2018 16:22:22 +0000
+Message-ID: <34387.c363477304@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34351#issuecomment-363464404
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-363477304
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto Assuming @dezgeg approves, which seems to be the case (?), if you can *temporarily* remove the new overrides as per what I said in https://github.com/NixOS/nixpkgs/pull/34351#discussion_r166345033, I'll go ahead and merge this. Then you can make another one with just the overrides, and I'll do my best to ensure that goes faster than this. Thanks for your work.
+Yes, this is a global Nix setting.
