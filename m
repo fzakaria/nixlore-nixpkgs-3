@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonnet: Init at 2.3.0
-Date: Tue, 06 Feb 2018 08:49:44 +0000
-Message-ID: <34647.rc166221269@nixpkgs.nixlore.dev>
-In-Reply-To: <34647.patch.1d1209381a04@nixpkgs.nixlore.dev>
-References: <34647@nixpkgs.nixlore.dev> <34647.patch.1d1209381a04@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 08:50:34 +0000
+Message-ID: <34647.rc166221459@nixpkgs.nixlore.dev>
+In-Reply-To: <34647.r94260847@nixpkgs.nixlore.dev>
+References: <34647@nixpkgs.nixlore.dev> <34647.r94260847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34647#discussion_r166221269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34647#discussion_r166221459
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -14941,6 +14941,72 @@ in {
+> diff --git a/pkgs/development/python-modules/pythonnet_remove_nuget_install_step.patch b/pkgs/development/python-modules/pythonnet_remove_nuget_install_step.patch
+> @@ -0,0 +1,13 @@
 > [...]
-> +      ${python.interpreter} -m pytest
-> +    '';
-> +
-> +    meta = {
-> +      description = ".Net and Mono integration for Python";
-> +      homepage = https://pythonnet.github.io;
-> +      license = licenses.mit;
-> +    };
+> +--- a/setup.py
+> ++++ b/setup.py
+> +@@ -136,7 +136,7 @@ class BuildExtPythonnet(build_ext.build_ext):
+> +             return build_ext.build_ext.build_extension(self, ext)
+> + 
+> +         # install packages using nuget
+> +-        self._install_packages()
+> ++        #self._install_packages()
 
-Would you mind adding yourself as a maintainer?
+This patch is so simple that it is probably wiser to use `sed` or `substituteInPlace`.
