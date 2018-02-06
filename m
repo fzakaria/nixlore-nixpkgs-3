@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: 0.9.18 -> 1.0
-Date: Tue, 06 Feb 2018 21:33:59 +0000
-Message-ID: <34633.c363572037@nixpkgs.nixlore.dev>
-In-Reply-To: <34633@nixpkgs.nixlore.dev>
-References: <34633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: Fix xml
+Date: Tue, 06 Feb 2018 21:35:04 +0000
+Message-ID: <34683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34633#issuecomment-363572037
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34683
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34633&attempt_id=69f2c4ef-c6d2-4ea2-b2d7-43d8a2c7ab55)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hbygqw2d0wcbijb1dgq61bfqgfky5c18-mu-1.0
-shrinking /nix/store/hbygqw2d0wcbijb1dgq61bfqgfky5c18-mu-1.0/bin/mu
-gzipping man pages under /nix/store/hbygqw2d0wcbijb1dgq61bfqgfky5c18-mu-1.0/share/man/
-strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hbygqw2d0wcbijb1dgq61bfqgfky5c18-mu-1.0/bin
-patching script interpreter paths in /nix/store/hbygqw2d0wcbijb1dgq61bfqgfky5c18-mu-1.0
-checking for references to /build in /nix/store/hbygqw2d0wcbijb1dgq61bfqgfky5c18-mu-1.0...
-/nix/store/hbygqw2d0wcbijb1dgq61bfqgfky5c18-mu-1.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34683
+base-commit: 718de7c2e425c7d67fa0df834937626e1b063517
