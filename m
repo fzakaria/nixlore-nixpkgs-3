@@ -1,25 +1,21 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
-Date: Tue, 06 Feb 2018 14:49:26 +0000
-Message-ID: <34645.rc166325878@nixpkgs.nixlore.dev>
-In-Reply-To: <34645.rc166188460@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev> <34645.rc166188460@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 14:53:06 +0000
+Message-ID: <34645.rc166327007@nixpkgs.nixlore.dev>
+In-Reply-To: <34645.rc166192744@nixpkgs.nixlore.dev>
+References: <34645@nixpkgs.nixlore.dev> <34645.rc166192744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r166325878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r166327007
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -26,7 +26,9 @@ rec {
->        libc =
->          /**/ if final.isDarwin then "libSystem"
->          else if final.isMinGW  then "msvcrt"
-> -        else if final.isLinux  then "glibc"
-> +        else if final.isLinux && final.isGlibc then "glibc"
+> diff --git a/pkgs/servers/monitoring/net-snmp/CVE-2015-5621.patch b/pkgs/servers/monitoring/net-snmp/CVE-2015-5621.patch
+> @@ -0,0 +1,132 @@
+> +From 3714c5be3212d2af61545439eeb432e5d84a8d39 Mon Sep 17 00:00:00 2001
 
-I'm not sure.  Related: It seems "abi" dictates the libc to be used, at least if it's not "unknown"... 
+I'll check.  In general I preferred, mostly for convenience, to make local copies of patches.
 
-Hmm, I trust you on this but happy to give feedback on your thoughts.
+This isn't the "Nixpkgs Way", I'll see what can be fetchpatch'd here and elsewhere.
