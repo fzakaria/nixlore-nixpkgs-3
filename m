@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 4.15 breakage tracking
-Date: Tue, 06 Feb 2018 09:46:57 +0000
-Message-ID: <34459.c363367766@nixpkgs.nixlore.dev>
-In-Reply-To: <34459@nixpkgs.nixlore.dev>
-References: <34459@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Tue, 06 Feb 2018 12:12:40 +0000
+Message-ID: <34387.c363404261@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34459#issuecomment-363367766
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-363404261
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Zfs](https://github.com/zfsonlinux/zfs/releases/tag/zfs-0.7.6) and [spl 0.7.6](https://github.com/zfsonlinux/spl/releases/tag/spl-0.7.6) seem to have been released.
+So what gets linked as `/bin/sh` doesn't depend on the `buildInputs` at all?
