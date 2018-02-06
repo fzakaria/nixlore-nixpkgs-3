@@ -1,36 +1,39 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "Adrien Devresse" <adrien.devresse@epfl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lttng-ust: refactor
-Date: Tue, 06 Feb 2018 13:35:17 +0000
-Message-ID: <34661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lttng-ust: refactor
+Date: Tue, 06 Feb 2018 13:35:18 +0000
+Message-ID: <34661.patch.5119b53446d2@nixpkgs.nixlore.dev>
+In-Reply-To: <34661@nixpkgs.nixlore.dev>
+References: <34661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34661/commits/5119b53446d2bba4b77e875154bb7d88fa718212
 X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 liburcu appears in the public API of LTTNG: it should be a
 propagatedBuildInputs.
-
-This was causing a compilation error with a recent ceph build, depending on LTTNG.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/lttng-ust/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34661
-base-commit: a9268dd694c27700c78b2f14136493a935b738aa
+diff --git a/pkgs/development/tools/misc/lttng-ust/default.nix b/pkgs/development/tools/misc/lttng-ust/default.nix
+index 827ddedaee32..bfdebec154ad 100644
+--- a/pkgs/development/tools/misc/lttng-ust/default.nix
++++ b/pkgs/development/tools/misc/lttng-ust/default.nix
+@@ -20,11 +20,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1avx4p71g9m3zvynhhhysxnpkqyhhlv42xiv9502bvp3nwfkgnqs";
+   };
+ 
+-  buildInputs = [ liburcu python ];
++  buildInputs = [ python ];
+ 
+   preConfigure = ''
+     patchShebangs .
+   '';
++  
++  propagatedBuildInputs = [ liburcu ];
+ 
+   meta = with stdenv.lib; {
+     description = "LTTng Userspace Tracer libraries";
