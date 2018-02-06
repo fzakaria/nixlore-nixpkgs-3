@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
-Date: Tue, 06 Feb 2018 21:08:58 +0000
-Message-ID: <34388.merged.1517951338@nixpkgs.nixlore.dev>
-In-Reply-To: <34388@nixpkgs.nixlore.dev>
-References: <34388@nixpkgs.nixlore.dev>
+Subject: Re: terraform_0_11-full@unstable: can't init providers if version = "> 0"
+Date: Tue, 06 Feb 2018 21:09:22 +0000
+Message-ID: <34423.closed.1517951362@nixpkgs.nixlore.dev>
+In-Reply-To: <34423@nixpkgs.nixlore.dev>
+References: <34423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34423
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edeacd00ada72c70661c4f421146134b42feb815.
+Closed.
