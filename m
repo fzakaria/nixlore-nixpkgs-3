@@ -1,29 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmapsi4: init at 0.5-alpha1
-Date: Tue, 06 Feb 2018 11:23:33 +0000
-Message-ID: <34659.c363393459@nixpkgs.nixlore.dev>
-In-Reply-To: <34659@nixpkgs.nixlore.dev>
-References: <34659@nixpkgs.nixlore.dev>
+Subject: Enabling virtualbox guest addition breaks multi-monitor setup
+Date: Tue, 06 Feb 2018 11:27:35 +0000
+Message-ID: <34660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34659#issuecomment-363393459
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34660
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34659&attempt_id=none)
+## Issue description
+Setting `virtualisation.virtualbox.guest.enable` to `true` breaks dual-monitor setup for me. The output is "duplicated". Every X window is shown on 2 monitors at the same time. Panel is stretched across them.
 
-Partial log (click to expand)
+
+### Steps to reproduce
+Set `virtualisation.virtualbox.guest.enable` to `true` and attach 2 monitors.
+
+
+## Technical details
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/f6cgvhzxzp2s0q2fa7llc1yf4wd21g7d-nmapsi4-0.5-alpha1
-shrinking /nix/store/f6cgvhzxzp2s0q2fa7llc1yf4wd21g7d-nmapsi4-0.5-alpha1/bin/nmapsi4
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f6cgvhzxzp2s0q2fa7llc1yf4wd21g7d-nmapsi4-0.5-alpha1/bin 
-patching script interpreter paths in /nix/store/f6cgvhzxzp2s0q2fa7llc1yf4wd21g7d-nmapsi4-0.5-alpha1
-checking for references to /tmp/nix-build-nmapsi4-0.5-alpha1.drv-0 in /nix/store/f6cgvhzxzp2s0q2fa7llc1yf4wd21g7d-nmapsi4-0.5-alpha1...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/f6cgvhzxzp2s0q2fa7llc1yf4wd21g7d-nmapsi4-0.5-alpha1
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.78, NixOS, 17.09.git.3e97d0c (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.2875.c2b668ee726, nixpkgs-18.03pre126020.931a0b8be80"`
+ - channels(rvolosatovs): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
+
+Setup in `configuration.nix` additionally:
+```
+  services.xserver.xrandrHeads = [ "DP1" "eDP1" ];
+  services.xserver.resolutions = [ { x = 3840; y = 2160; } { x = 1920; y = 1080; } ];
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34660
