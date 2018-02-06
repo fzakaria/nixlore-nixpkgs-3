@@ -1,35 +1,21 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] squashfuse: init at 0.1.101
-Date: Tue, 06 Feb 2018 18:16:16 +0000
-Message-ID: <34663.rc166394599@nixpkgs.nixlore.dev>
-In-Reply-To: <34663.patch.e2bf162f04b8@nixpkgs.nixlore.dev>
-References: <34663@nixpkgs.nixlore.dev> <34663.patch.e2bf162f04b8@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 18:19:40 +0000
+Message-ID: <34663.r94444307@nixpkgs.nixlore.dev>
+In-Reply-To: <34663@nixpkgs.nixlore.dev>
+References: <34663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34663#discussion_r166394599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34663#pullrequestreview-94444307
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/squashfuse/default.nix b/pkgs/tools/filesystems/squashfuse/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ automake autoconf libtool pkgconfig];
-> +  buildInputs = [ optLz4 optLzma optZlib optLzo optZstd fuse ];
-> +
-> +	# We can do it far better i guess, ignoring -with option
-> +	# but it should be safer like that.
-> +	# TODO: Improve writing nix expression mkWithLib.
-> +  configureFlags = [
+Changes requested.
 
-```nix
-let compressionAlgorithmFlags =
-      let mkFlag = libname:
-        assert compressionAlgorithms ? libname; # your compression is not supported, see compressionAlgorithms
-        "${libname}=${stdenv.lib.getLib compressionAlgorithms.libname}/lib";
-      in stdenv.lib.map mkFlag compressionAlgorithmSupport;
-```
+Instead of playing with `null` everywhere, just import all possible libraries (which won’t get used if they are not needed, nix is lazy) and a list of which compression algorithms should be supported.
 
-(written from muscle memory, something along that line)
+Then assign each supported algorithm string to its package and when actually setting `configureFlags`, map everything over the list of strings and use the `compressionAlgorithm` map to construct the flag string (erroring out, if a given string is not supported).
+
+Please comment if the code is not clear. I have written it from the top of my head and not actually evaluated.
