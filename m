@@ -1,35 +1,30 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: =?utf-8?q?Teo_Klestrup_R=C3=B6ijezon?= <teo@nullable.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libinput-gestures: init at 2.32
-Date: Tue, 06 Feb 2018 23:53:39 +0000
-Message-ID: <34687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add teozkr
+Date: Tue, 06 Feb 2018 23:53:40 +0000
+Message-ID: <34687.patch.c4bd96ee171d@nixpkgs.nixlore.dev>
+In-Reply-To: <34687@nixpkgs.nixlore.dev>
+References: <34687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687/commits/c4bd96ee171d600a730be6939ff25363f7d94a66
 X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-xf86-input-synaptics is unmaintained, and touchegg doesn't work with
-the latest synaptics driver or libinput. Ideally DEs would implement this
-themselves, but at least KDE/Plasma doesn't (yet)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34687
-base-commit: 9bf653c06c4c0f6c40e78b8b74704d39ddd7c51f
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index d2daf244d5a2..a2aa88a807de 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -691,6 +691,7 @@
+   TealG = "Teal Gaure <~@Teal.Gr>";
+   teh = "Tom Hunger <tehunger@gmail.com>";
+   telotortium = "Robert Irelan <rirelan@gmail.com>";
++  teozkr = "Teo Klestrup Röijezon <teo@nullable.se>";
+   teto = "Matthieu Coudron <mcoudron@hotmail.com>";
+   tex = "Milan Svoboda <milan.svoboda@centrum.cz>";
+   thall = "Niclas Thall <niclas.thall@gmail.com>";
