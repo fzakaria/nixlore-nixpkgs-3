@@ -1,26 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] buildLinux: Add more overrides
-Date: Tue, 06 Feb 2018 17:23:53 +0000
-Message-ID: <34351.rc166379192@nixpkgs.nixlore.dev>
-In-Reply-To: <34351.rc166376149@nixpkgs.nixlore.dev>
-References: <34351@nixpkgs.nixlore.dev> <34351.rc166376149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init libdmg-hfsplus, use instead of xpwn to fix Linux xcode extraction
+Date: Tue, 06 Feb 2018 18:42:06 +0000
+Message-ID: <34503.r94458664@nixpkgs.nixlore.dev>
+In-Reply-To: <34503@nixpkgs.nixlore.dev>
+References: <34503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34351#discussion_r166379192
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34503#pullrequestreview-94458664
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -45,8 +53,10 @@ let
->    } // features) kernelPatches;
->  
->    config = import ./common-config.nix {
-> -    inherit stdenv version extraConfig;
-> -    kernelPlatform = hostPlatform;
-> +    inherit stdenv version ;
-> +    # append extraConfig for backwards compatibility but also means the user can't override the kernelExtraConfig part
-> +    extraConfig = extraConfig + lib.optionalString (hostPlatform ? kernelExtraConfig ) hostPlatform.kernelExtraConfig;
+Approved.
 
-Oh wait, my grep was bad, nevermind.
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
