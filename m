@@ -1,37 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bfg-repo-cleaner: 1.12.15 -> 1.13.0
-Date: Tue, 06 Feb 2018 20:02:59 +0000
-Message-ID: <34679.c363547596@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 20:03:22 +0000
+Message-ID: <34679.c363547709@nixpkgs.nixlore.dev>
 In-Reply-To: <34679@nixpkgs.nixlore.dev>
 References: <34679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34679#issuecomment-363547596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34679#issuecomment-363547709
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34679&attempt_id=630a1209-3376-4fdf-9fdd-172e0a18cdfc)
+Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34679&attempt_id=9869e4df-455f-4daa-a66b-97ebeca0cb4c)
 
 Partial log (click to expand)
 ```
+building '/nix/store/bm8qf51rfhgw65bizz1gdyq1y3c70z7s-bfg-1.13.0.jar.drv'...
+copying path '/nix/store/90r7jf2mp3b5p49ia1n472y9qm0nqp22-zulu1.8.0_121-8.20.0.5' from 'https://cache.nixos.org'...
 
-*** Downloading ‘https://cache.nixos.org/nar/0k1vsvgdyffrf4s7xhqik45qax6z696d0d3zibi44xi75cf39qad.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/bnapr61ca7izb3wpa0mdmd5j049a2l5q-openjdk-8u172b02-jre’...
+trying http://central.maven.org/maven2/com/madgag/bfg/1.13.0/bfg-1.13.0.jar
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
- 37 12.8M   37 4960k    0     0  7824k      0  0:00:01 --:--:--  0:00:01 7811k
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 12.8M  100 12.8M    0     0  10.5M      0  0:00:01  0:00:01 --:--:-- 10.5M
-
-  3 25.9M    3  991k    0     0   991k      0  0:00:26  0:00:01  0:00:25  832k
- 24 25.9M   24 6490k    0     0  3245k      0  0:00:08  0:00:02  0:00:06 2965k
- 70 25.9M   70 18.2M    0     0  6213k      0  0:00:04  0:00:03  0:00:01 5740k
-100 25.9M  100 25.9M    0     0  8857k      0  0:00:03  0:00:03 --:--:-- 6773k
-
-building path(s) ‘/nix/store/6id0dj2yiyzhqq66gc78z226lrnggvy1-bfg-repo-cleaner’
+100 12.8M  100 12.8M    0     0  4806k      0  0:00:02  0:00:02 --:--:-- 4804k
+building '/nix/store/zmhj3lljsqsaqybn6cxjrz65rir13qfh-bfg-repo-cleaner.drv'...
 installing
-/nix/store/6id0dj2yiyzhqq66gc78z226lrnggvy1-bfg-repo-cleaner
+/nix/store/ww5gqh0azyafmgb8bg8cxy6363vf0i1q-bfg-repo-cleaner
 ```
