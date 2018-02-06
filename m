@@ -1,43 +1,29 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pytest-cram: 0.1.1 -> 0.2.0
-Date: Tue, 06 Feb 2018 19:26:10 +0000
-Message-ID: <34678.patch.44509195e5b9@nixpkgs.nixlore.dev>
-In-Reply-To: <34678@nixpkgs.nixlore.dev>
-References: <34678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 5.1.2 to 5.10.2
+Date: Tue, 06 Feb 2018 19:27:06 +0000
+Message-ID: <34662.c363536738@nixpkgs.nixlore.dev>
+In-Reply-To: <34662@nixpkgs.nixlore.dev>
+References: <34662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34678/commits/44509195e5b9c21c6a1185703dc31724e36ddc05
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34662#issuecomment-363536738
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes pytest-cram after the recent pytest upgrading broke it.
----
- pkgs/development/python-modules/pytest-cram/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34662&attempt_id=fd9cc4a4-5abb-4ec8-aaa0-fe6b8977960a)
 
-diff --git a/pkgs/development/python-modules/pytest-cram/default.nix b/pkgs/development/python-modules/pytest-cram/default.nix
-index fdd2b2316e29..4555479af43e 100644
---- a/pkgs/development/python-modules/pytest-cram/default.nix
-+++ b/pkgs/development/python-modules/pytest-cram/default.nix
-@@ -1,8 +1,7 @@
- {lib, buildPythonPackage, fetchPypi, pytest, cram, bash, writeText}:
- 
- buildPythonPackage rec {
--  name = "${pname}-${version}";
--  version = "0.1.1";
-+  version = "0.2.0";
-   pname = "pytest-cram";
- 
-   buildInputs = [ pytest ];
-@@ -10,7 +9,8 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ad05999iqzyjay9y5lc0cnd3jv8qxqlzsvxzp76shslmhrv0c4f";
-+    sha256 = "006p5dr3q794sbwwmxmdls3nwq0fvnyrxxmc03pgq8n74chl71qn";
-+    extension = "zip";
-   };
- 
-   postPatch = ''
+Partial log (click to expand)
+```
+WITH_JEMALLOC_FLAG=1
+LUA_PATH=
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vcvg781fsj3xsqn34rm1rci1p63isr81-rocksdb-5.10.2
+shrinking /nix/store/vcvg781fsj3xsqn34rm1rci1p63isr81-rocksdb-5.10.2/lib/librocksdb.so.5.10.2
+strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vcvg781fsj3xsqn34rm1rci1p63isr81-rocksdb-5.10.2/lib 
+patching script interpreter paths in /nix/store/vcvg781fsj3xsqn34rm1rci1p63isr81-rocksdb-5.10.2
+checking for references to /tmp/nix-build-rocksdb-5.10.2.drv-0 in /nix/store/vcvg781fsj3xsqn34rm1rci1p63isr81-rocksdb-5.10.2...
+/nix/store/vcvg781fsj3xsqn34rm1rci1p63isr81-rocksdb-5.10.2
+```
