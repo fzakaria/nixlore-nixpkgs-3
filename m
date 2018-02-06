@@ -1,21 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
-Date: Tue, 06 Feb 2018 12:05:07 +0000
-Message-ID: <34642.c363402659@nixpkgs.nixlore.dev>
-In-Reply-To: <34642@nixpkgs.nixlore.dev>
-References: <34642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger: build correctly on darwin
+Date: Tue, 06 Feb 2018 12:08:52 +0000
+Message-ID: <34646.rc166276473@nixpkgs.nixlore.dev>
+In-Reply-To: <34646.rc166222772@nixpkgs.nixlore.dev>
+References: <34646@nixpkgs.nixlore.dev> <34646.rc166222772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#issuecomment-363402659
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34646#discussion_r166276473
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ran 0 tests in 0.000s
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -965,37 +969,43 @@ self: super: {
+>    hledger = overrideCabal super.hledger (drv: {
+>      postInstall = ''
+>        for i in $(seq 1 9); do
+> -        for j in $data/share/${self.ghc.name}/${pkgs.stdenv.system}-${self.ghc.name}/*/*.$i $data/share/${self.ghc.name}/${pkgs.stdenv.system}-${self.ghc.name}/*/.otherdocs/*.$i; do
+> +        for j in $data/share/${self.ghc.name}/${ghc_system}-${self.ghc.name}/*/*.$i $data/share/${self.ghc.name}/${ghc_system}-${self.ghc.name}/*/.otherdocs/*.$i; do
 
-Do ajpy and mysqlclient provide tests? If so, you should specify the appropriate `checkPhase`. Otherwise, please set `doCheck = false` and add a comment that there are no tests.
-
-Regarding ipy, the tests don't seem to run there as well. Do you have an idea why?
-Maybe use `nosetests` in the `checkPhase`? See https://github.com/autocracy/python-ipy/blob/master/.travis.yml
-Another idea would be to use `make -B`.
+Maybe we shouldn't even try to match the name literally? Is `*-${self.ghc...` good enough? It's not like there are going to be several systems in play at once.
