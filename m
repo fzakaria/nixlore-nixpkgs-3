@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] security.acme: added reload and restart lists for sytemd targets
-Date: Tue, 06 Feb 2018 21:36:02 +0000
-Message-ID: <34388.c363572630@nixpkgs.nixlore.dev>
-In-Reply-To: <34388@nixpkgs.nixlore.dev>
-References: <34388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: Fix #30902
+Date: Tue, 06 Feb 2018 23:58:22 +0000
+Message-ID: <34444.c363607751@nixpkgs.nixlore.dev>
+In-Reply-To: <34444@nixpkgs.nixlore.dev>
+References: <34444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34388#issuecomment-363572630
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34444#issuecomment-363607751
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed XML in #34683
+The message is from Boehm GC, to be clear.
