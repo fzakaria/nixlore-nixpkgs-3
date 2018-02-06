@@ -1,15 +1,15 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samtools-old: init at 0.1.19
-Date: Tue, 06 Feb 2018 08:42:34 +0000
-Message-ID: <34530.c363350370@nixpkgs.nixlore.dev>
-In-Reply-To: <34530@nixpkgs.nixlore.dev>
-References: <34530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC 8.4 package overrides
+Date: Tue, 06 Feb 2018 09:01:16 +0000
+Message-ID: <34404.merged.1517907676@nixpkgs.nixlore.dev>
+In-Reply-To: <34404@nixpkgs.nixlore.dev>
+References: <34404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34530#issuecomment-363350370
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@unode Awesome, thanks a lot. I think it's ok now to be merged
+Merged into master as a9268dd694c27700c78b2f14136493a935b738aa.
