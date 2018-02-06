@@ -1,12 +1,12 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hledger: build correctly on darwin
-Date: Tue, 06 Feb 2018 04:11:12 +0000
-Message-ID: <34646.rc166183359@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 04:11:20 +0000
+Message-ID: <34646.rc166183376@nixpkgs.nixlore.dev>
 In-Reply-To: <34646.patch.cc2c594a9bfb@nixpkgs.nixlore.dev>
 References: <34646@nixpkgs.nixlore.dev> <34646.patch.cc2c594a9bfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34646#discussion_r166183359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34646#discussion_r166183376
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
