@@ -1,52 +1,49 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: add libcxx to default LDFLAGS and CPPFLAGS on Darwin
-Date: Tue, 06 Feb 2018 07:04:26 +0000
-Message-ID: <34651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: add libcxx to default LDFLAGS and CPPFLAGS on Darwin
+Date: Tue, 06 Feb 2018 07:04:27 +0000
+Message-ID: <34651.patch.f4a031c63f36@nixpkgs.nixlore.dev>
+In-Reply-To: <34651@nixpkgs.nixlore.dev>
+References: <34651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34651/commits/f4a031c63f3684544cdb08da1df5d9a6d8cb40e8
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am not sure this is the best solution for #34615 but it is sufficient to change LDFLAGS and CPPFLAGS in `lib/R/etc/Makeconf`:
-```diff
-@@ -15,7 +15,7 @@
- CC = /nix/store/cslvigh4a1656g9z9j1ndvzalx7v2s4k-clang-wrapper-4.0.1/bin/cc
- CFLAGS = -g -O2 $(LTO)
- CPICFLAGS = -fPIC
--CPPFLAGS = 
-+CPPFLAGS = -isystem /nix/store/942hw6bhnppjqy7szdyfrr0fiiaj7818-libc++-4.0.1/include/c++/v1
- CXX = /nix/store/cslvigh4a1656g9z9j1ndvzalx7v2s4k-clang-wrapper-4.0.1/bin/c++ 
- CXXCPP = $(CXX) -E
- CXXFLAGS = -g -O2 $(LTO)
-@@ -78,7 +78,7 @@
- ## needed by R CMD config
- LIBnn = lib
- LIBTOOL = $(SHELL) "$(R_HOME)/bin/libtool"
--LDFLAGS = 
-+LDFLAGS = -L/nix/store/942hw6bhnppjqy7szdyfrr0fiiaj7818-libc++-4.0.1/lib
- LTO = 
- ## needed to build applications linking to static libR
- MAIN_LD = $(CC)
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/R/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34651
-base-commit: a9268dd694c27700c78b2f14136493a935b738aa
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 725b3f342c3e..7bd19cfc520e 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, bzip2, gfortran, libX11, libXmu, libXt, libjpeg, libpng
+ , libtiff, ncurses, pango, pcre, perl, readline, tcl, texLive, tk, xz, zlib
+ , less, texinfo, graphviz, icu, pkgconfig, bison, imake, which, jdk, openblas
+-, curl, Cocoa, Foundation, cf-private, libobjc, tzdata, fetchpatch
++, curl, Cocoa, Foundation, cf-private, libobjc, libcxx, tzdata, fetchpatch
+ , withRecommendedPackages ? true
+ , enableStrictBarrier ? false
+ }:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     pango pcre perl readline texLive xz zlib less texinfo graphviz icu
+     pkgconfig bison imake which jdk openblas curl
+   ] ++ stdenv.lib.optionals (!stdenv.isDarwin) [ tcl tk ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc ];
++    ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ];
+ 
+   patches = [ ./no-usr-local-search-paths.patch ];
+ 
+@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
+       --without-aqua
+       --disable-R-framework
+       OBJC="clang"
++      CPPFLAGS="-isystem ${libcxx}/include/c++/v1"
++      LDFLAGS="-L${libcxx}/lib"
+   '' + ''
+     )
+     echo >>etc/Renviron.in "TCLLIBPATH=${tk}/lib"
