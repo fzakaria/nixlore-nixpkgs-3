@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
-Date: Tue, 06 Feb 2018 11:57:23 +0000
-Message-ID: <34642.c363400994@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 11:57:25 +0000
+Message-ID: <34642.c363401011@nixpkgs.nixlore.dev>
 In-Reply-To: <34642@nixpkgs.nixlore.dev>
 References: <34642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#issuecomment-363400994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#issuecomment-363401011
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34642&attempt_id=d8fb9ff6-adf3-43ff-abdb-d41faa2e6f21)
+Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34642&attempt_id=665dfe5d-020d-4641-9c46-7df2003b2cca)
 
 Partial log (click to expand)
 ```
-Package ‘oracle-instantclient-12.2.0.1.0’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/development/libraries/oracle-instantclient/default.nix:80 has an unfree license (‘unfree’), refusing to evaluate.
+writing manifest file 'mysqlclient.egg-info/SOURCES.txt'
+running build_ext
+copying build/lib.linux-aarch64-3.6/_mysql.cpython-36m-aarch64-linux-gnu.so ->
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
+OK
+/nix/store/g6mknw0053ila77sfid4vcb4qvb891m0-python2.7-mysqlclient-1.3.12
+/nix/store/j0mp03yghzw1dhwdw71x8qnnyqxnqy5m-python3.6-mysqlclient-1.3.12
 ```
