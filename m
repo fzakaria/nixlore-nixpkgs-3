@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf-archive: 2017.03.21 -> 2017.09.28
-Date: Tue, 06 Feb 2018 15:36:29 +0000
-Message-ID: <34664.c363460309@nixpkgs.nixlore.dev>
-In-Reply-To: <34664@nixpkgs.nixlore.dev>
-References: <34664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
+Date: Tue, 06 Feb 2018 15:42:04 +0000
+Message-ID: <34645.rc166343479@nixpkgs.nixlore.dev>
+In-Reply-To: <34645.rc166188340@nixpkgs.nixlore.dev>
+References: <34645@nixpkgs.nixlore.dev> <34645.rc166188340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34664#issuecomment-363460309
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r166343479
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis fixed; thanks!
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -6,16 +6,26 @@
+> [...]
+> -    "armv6l-linux" = import ./bootstrap-files/armv6l.nix;
+> -    "armv7l-linux" = import ./bootstrap-files/armv7l.nix;
+> -    "aarch64-linux" = import ./bootstrap-files/aarch64.nix;
+> -    "mips64el-linux" = import ./bootstrap-files/loongson2f.nix;
+> -  }.${localSystem.system}
+> -    or (abort "unsupported platform for the pure Linux stdenv")
+> +, bootstrapFiles ?
+> +  let table = {
+
+Yeah makes sense.
