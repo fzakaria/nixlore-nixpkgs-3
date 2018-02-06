@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diff-pdf: init at 2017-12-30.
-Date: Tue, 06 Feb 2018 18:08:48 +0000
-Message-ID: <34674.c363512683@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 18:08:51 +0000
+Message-ID: <34674.c363512691@nixpkgs.nixlore.dev>
 In-Reply-To: <34674@nixpkgs.nixlore.dev>
 References: <34674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34674#issuecomment-363512683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34674#issuecomment-363512691
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34674&attempt_id=f52572fc-9b72-40c4-89aa-aa07dd15a62b)
+Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34674&attempt_id=22d60288-5282-41ab-a050-e64a89eca301)
 
 Partial log (click to expand)
 ```
-build flags: SHELL=/nix/store/s8mff1kmnc63b21ybdid2ni0fw7mzy7r-bash-4.4-p12/bin/bash
-  CXX      diff_pdf-diff-pdf.o
-  CXX      diff_pdf-bmpviewer.o
-  CXX      diff_pdf-gutter.o
-  CXXLD    diff-pdf
-ld: framework not found Cocoa
-clang-4.0: error: linker command failed with exit code 1 (use -v to see invocation)
-make: *** [Makefile:413: diff-pdf] Error 1
-builder for '/nix/store/bh68sz2lr6yn0hkzq386jh8biayj07az-diff-pdf-2017-12-30.drv' failed with exit code 2
-error: build of '/nix/store/bh68sz2lr6yn0hkzq386jh8biayj07az-diff-pdf-2017-12-30.drv' failed
+make[1]: Leaving directory '/build/source'
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/38r9l9mgw5x42mj29sgpjii9qsrzpcc6-diff-pdf-2017-12-30
+shrinking /nix/store/38r9l9mgw5x42mj29sgpjii9qsrzpcc6-diff-pdf-2017-12-30/bin/diff-pdf
+strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/38r9l9mgw5x42mj29sgpjii9qsrzpcc6-diff-pdf-2017-12-30/bin
+patching script interpreter paths in /nix/store/38r9l9mgw5x42mj29sgpjii9qsrzpcc6-diff-pdf-2017-12-30
+checking for references to /build in /nix/store/38r9l9mgw5x42mj29sgpjii9qsrzpcc6-diff-pdf-2017-12-30...
+/nix/store/38r9l9mgw5x42mj29sgpjii9qsrzpcc6-diff-pdf-2017-12-30
 ```
