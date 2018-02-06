@@ -1,15 +1,15 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antimony: 0.9.2 -> 0.9.3
-Date: Tue, 06 Feb 2018 15:11:39 +0000
-Message-ID: <34670.c363451945@nixpkgs.nixlore.dev>
-In-Reply-To: <34670@nixpkgs.nixlore.dev>
-References: <34670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcunit: 3.0 -> 3.0.2
+Date: Tue, 06 Feb 2018 15:11:53 +0000
+Message-ID: <34669.c363452020@nixpkgs.nixlore.dev>
+In-Reply-To: <34669@nixpkgs.nixlore.dev>
+References: <34669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34670#issuecomment-363451945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34669#issuecomment-363452020
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build antimony
+@GrahamcOfBorg build bcunit
