@@ -1,39 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] archivemount: 0.8.3 -> 0.8.7
-Date: Tue, 06 Feb 2018 14:28:37 +0000
-Message-ID: <34667.patch.94e449b6996b@nixpkgs.nixlore.dev>
-In-Reply-To: <34667@nixpkgs.nixlore.dev>
-References: <34667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 5.1.2 to 5.10.2
+Date: Tue, 06 Feb 2018 14:29:29 +0000
+Message-ID: <34662.c363438645@nixpkgs.nixlore.dev>
+In-Reply-To: <34662@nixpkgs.nixlore.dev>
+References: <34662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34667/commits/94e449b6996b152a59bba97df1e1dbecd89e733c
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34662#issuecomment-363438645
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/archivemount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34662&attempt_id=67a81f28-5e0b-4125-8425-b61e9d71aac2)
 
-diff --git a/pkgs/tools/filesystems/archivemount/default.nix b/pkgs/tools/filesystems/archivemount/default.nix
-index f4133f12541f..72403bd3dc0c 100644
---- a/pkgs/tools/filesystems/archivemount/default.nix
-+++ b/pkgs/tools/filesystems/archivemount/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, pkgconfig, fuse, libarchive }:
- 
- let
--  name = "archivemount-0.8.3";
-+  name = "archivemount-0.8.7";
- in
- stdenv.mkDerivation {
-   inherit name;
- 
-   src = fetchurl {
-     url = "http://www.cybernoia.de/software/archivemount/${name}.tar.gz";
--    sha256 = "1zv1fvik76kpp1q5f2dz01f4fwg1m5a8rl168px47jy9nyl9k277";
-+    sha256 = "1diiw6pnlnrnikn6l5ld92dx59lhrxjlqms8885vwbynsjl5q127";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Partial log (click to expand)
+```
+ ^
+./util/coding.h: In function 'uint64_t rocksdb::DecodeFixed64(const char*)':
+./util/coding.h:114:1: error: control reaches end of non-void function [-Werror=return-type]
+ }
+ ^
+cc1plus: all warnings being treated as errors
+make: *** [Makefile:1835: table/block_based_table_reader.o] Error 1
+make: *** [Makefile:1835: db/db_impl.o] Error 1
+builder for '/nix/store/07mk6cb6vmb4dki5cp252jzm1c0160zx-rocksdb-5.10.2.drv' failed with exit code 2
+error: build of '/nix/store/07mk6cb6vmb4dki5cp252jzm1c0160zx-rocksdb-5.10.2.drv' failed
+```
