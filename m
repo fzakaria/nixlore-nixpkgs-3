@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
-Date: Tue, 06 Feb 2018 02:29:51 +0000
-Message-ID: <34387.c363290171@nixpkgs.nixlore.dev>
-In-Reply-To: <34387@nixpkgs.nixlore.dev>
-References: <34387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC 8.4 package overrides
+Date: Tue, 06 Feb 2018 02:34:48 +0000
+Message-ID: <34404.rc166172990@nixpkgs.nixlore.dev>
+In-Reply-To: <34404.rc165004238@nixpkgs.nixlore.dev>
+References: <34404@nixpkgs.nixlore.dev> <34404.rc165004238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-363290171
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34404#discussion_r166172990
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 1.11 we bind-mount bash + closure, on 2.0 we use a slimmer busybox-based shell (single binary) instead.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+> @@ -41,4 +41,1041 @@ self: super: {
+> [...]
+> +
+> +  # Undo the override in `configuration-common.nix`
+> +  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal; }; #pkgs.haskell.packages.ghc822.jailbreak-cabal;
+> +
+> +  ## On Hackage:
+> +
+> +  blaze-markup = overrideCabal super.blaze-markup (drv: {
+> +    ## On Hackage, awaiting for import
+
+Done -- the use of versioned attributes is now automatic.
