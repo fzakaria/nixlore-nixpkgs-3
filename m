@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.dateparser: switch to parameterized and thereby fix Hydra test
-Date: Tue, 06 Feb 2018 12:22:49 +0000
-Message-ID: <34643.c363406392@nixpkgs.nixlore.dev>
-In-Reply-To: <34643@nixpkgs.nixlore.dev>
-References: <34643@nixpkgs.nixlore.dev>
+Subject: Re: Coq native_compute not working under NixOS
+Date: Tue, 06 Feb 2018 12:40:36 +0000
+Message-ID: <34657.c363410239@nixpkgs.nixlore.dev>
+In-Reply-To: <34657@nixpkgs.nixlore.dev>
+References: <34657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34643#issuecomment-363406392
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34657#issuecomment-363410239
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `nix-build nixos/release-combined.nix -A nixpkgs.tarball` again. No errors as expected.
+strace and find out what tools/libs it wants but can't find?
