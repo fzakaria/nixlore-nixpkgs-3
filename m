@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: add libcxx to default LDFLAGS and CPPFLAGS on Darwin
-Date: Tue, 06 Feb 2018 22:39:12 +0000
-Message-ID: <34651.c363589665@nixpkgs.nixlore.dev>
-In-Reply-To: <34651@nixpkgs.nixlore.dev>
-References: <34651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v8_3_16_14: fix on darwin
+Date: Tue, 06 Feb 2018 23:02:36 +0000
+Message-ID: <34685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34651#issuecomment-363589665
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34685
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34651&attempt_id=4ade9973-c009-45d8-bf4c-0f957a8349b4)
+###### Motivation for this change
+v8_3_16_14 has been broken for quite a while under Darwin and have some development needs to have it work across Darwin and Linux hosts.
 
-Partial log (click to expand)
-```
-*** copying figures
-** building package indices
-** installing vignettes
-** testing if installed package can be loaded
-* DONE (rstan)
-post-installation fixup
-strip is /nix/store/5a88zk3jgimdmzg8rfhvm93kxib3njf9-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/c3x239xfbsfiwjk3ajj5ffnns9qjp6qz-r-rstan-2.16.2
-/nix/store/9pyb74nhgsii2z1mzicclbs15lr27nzm-R-3.4.3
-/nix/store/c3x239xfbsfiwjk3ajj5ffnns9qjp6qz-r-rstan-2.16.2
-```
+###### Things done
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34685
+base-commit: 91eb41b13830a7dd75e900d1bae2a27305b0a517
