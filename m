@@ -1,30 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/freeradius : init - Added freeradius service
-Date: Tue, 06 Feb 2018 20:04:23 +0000
-Message-ID: <34587.c363547973@nixpkgs.nixlore.dev>
-In-Reply-To: <34587@nixpkgs.nixlore.dev>
-References: <34587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burp 2.0.54 -> 2.1.28 (current stable)
+Date: Tue, 06 Feb 2018 20:23:33 +0000
+Message-ID: <34680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587#issuecomment-363547973
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34680
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, nothing super fancy just ensuring the service gets up and answers on
-simple requests.
+###### Motivation for this change
 
-On Feb 6, 2018 9:01 PM, "netixx" <notifications@github.com> wrote:
+burp has a new stable version
 
-> What would the test consist on ? Doing an end to end test with a radius
-> client ?
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/34587#issuecomment-363547185>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAm_dJrujY8QPPriVjydtm2zgHvQTASEks5tSK-pgaJpZM4R4hZ0>
-> .
->
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34680
+base-commit: c9d1bf3e7663bf5486cbb7332d748085594247e0
