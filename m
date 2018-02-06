@@ -1,33 +1,35 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "Casey Ransom" <casey@dailykos.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v8_3_16_14: fix on darwin
-Date: Tue, 06 Feb 2018 23:02:36 +0000
-Message-ID: <34685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v8_3_16_14: fix on darwin
+Date: Tue, 06 Feb 2018 23:02:37 +0000
+Message-ID: <34685.patch.72cd8c09ce17@nixpkgs.nixlore.dev>
+In-Reply-To: <34685@nixpkgs.nixlore.dev>
+References: <34685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34685/commits/72cd8c09ce17397b66da455381a371bf6d4bd436
 X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-v8_3_16_14 has been broken for quite a while under Darwin and have some development needs to have it work across Darwin and Linux hosts.
-
-###### Things done
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This was switched to use gcc5 for all platforms due to a mkSnapshot
+error, which fixes Linux but currently fails for Darwin. I'm unsure if
+there are other runtime failures, but this hasn't been building for
+quite some time.
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34685
-base-commit: 91eb41b13830a7dd75e900d1bae2a27305b0a517
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 18717a3780ad..45f976c54046 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11310,7 +11310,7 @@ with pkgs;
+   v8_3_16_14 = callPackage ../development/libraries/v8/3.16.14.nix {
+     inherit (python2Packages) python gyp;
+     cctools = darwin.cctools;
+-    stdenv = overrideCC stdenv gcc5;
++    stdenv = if stdenv.isDarwin then stdenv else overrideCC stdenv gcc5;
+   };
+ 
+   v8_6_x = callPackage ../development/libraries/v8/6_x.nix {
