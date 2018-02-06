@@ -1,27 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
-Date: Tue, 06 Feb 2018 05:05:02 +0000
-Message-ID: <34645.rc166188340@nixpkgs.nixlore.dev>
-In-Reply-To: <34645.patch.4b6b83f159e1@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev> <34645.patch.4b6b83f159e1@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2018 05:06:25 +0000
+Message-ID: <34645.rc166188460@nixpkgs.nixlore.dev>
+In-Reply-To: <34645.r94226720@nixpkgs.nixlore.dev>
+References: <34645@nixpkgs.nixlore.dev> <34645.r94226720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r166188340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r166188460
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -6,16 +6,26 @@
-> [...]
-> -    "armv6l-linux" = import ./bootstrap-files/armv6l.nix;
-> -    "armv7l-linux" = import ./bootstrap-files/armv7l.nix;
-> -    "aarch64-linux" = import ./bootstrap-files/aarch64.nix;
-> -    "mips64el-linux" = import ./bootstrap-files/loongson2f.nix;
-> -  }.${localSystem.system}
-> -    or (abort "unsupported platform for the pure Linux stdenv")
-> +, bootstrapFiles ?
-> +  let table = {
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -26,7 +26,9 @@ rec {
+>        libc =
+>          /**/ if final.isDarwin then "libSystem"
+>          else if final.isMinGW  then "msvcrt"
+> -        else if final.isLinux  then "glibc"
+> +        else if final.isLinux && final.isGlibc then "glibc"
 
-Maybe we should just use config?
+I'm not wild about how `libc` and the new `is*` predicates are somewhat disconnected. But I see its the best choice given how things are today. Maybe the solution is to move `libc` into `parsed`?
