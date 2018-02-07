@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: default to 8.7
-Date: Wed, 07 Feb 2018 22:36:40 +0000
-Message-ID: <34714.c363934947@nixpkgs.nixlore.dev>
-In-Reply-To: <34714@nixpkgs.nixlore.dev>
-References: <34714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.19.3 -> 1.20.0
+Date: Wed, 07 Feb 2018 22:36:53 +0000
+Message-ID: <34715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34714#issuecomment-363934947
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34715
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34714&attempt_id=371a8bb6-968e-4130-85a5-bf7bffa36103)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-copying path '/nix/store/8dw67jf8hgc0y481kpq9wjy1i1409i8b-libart_lgpl-2.3.21' from 'https://cache.nixos.org'...
-copying path '/nix/store/i4rvkdinpk56n9nmgxhyh53bl85s9bxf-x11env' from 'https://cache.nixos.org'...
-copying path '/nix/store/03f1fddnfbfpr524is91bxrpq4rjh4g0-ocaml-4.04.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/378px69wvyyq6w98gmxghhhlcswz29l9-csdp-6.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/mfxnyqdfx4853a2d5yk57ivkpb16aghw-libgnomecanvas-2.30.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/gs75lpcgny9xdi8h71bgv6k9szqjnsak-camlp5-7.03' from 'https://cache.nixos.org'...
-copying path '/nix/store/cpw72y0bqbb504zqprg3cbs0584sy50a-lablgtk-2.18.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/fk2f0k4wzz6jmz9w2n40f936pz2k0hb8-ocaml-findlib-1.7.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/i69rd22jmj2krjwav706jbw7qhmy79q7-coq-8.7.1' from 'https://cache.nixos.org'...
-/nix/store/i69rd22jmj2krjwav706jbw7qhmy79q7-coq-8.7.1
-```
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34715
+base-commit: dc8975215406b255de7926bf41098151192f73ce
