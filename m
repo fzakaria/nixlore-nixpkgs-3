@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: set configureFlags and checkFlags at nix level, also fix cross
-Date: Wed, 07 Feb 2018 02:30:52 +0000
-Message-ID: <34689.c363635927@nixpkgs.nixlore.dev>
-In-Reply-To: <34689@nixpkgs.nixlore.dev>
-References: <34689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tor: add hiddenServices.<name>.authorizeClient
+Date: Wed, 07 Feb 2018 02:31:46 +0000
+Message-ID: <34690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34689#issuecomment-363635927
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34690
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34689&attempt_id=9b7c10b7-c0d3-4169-af12-a5f5cc287d5e)
+###### Motivation for this change
+This is useful for restricting access to a hidden service, preventing DOS, ...
+See https://tor.stackexchange.com/a/13418 for a nice explanation.
+I initially discovered this over at the Home Assistant documentation: https://home-assistant.io/docs/ecosystem/tor/
+The official documentation for `HiddenServiceAuthorizeClient` can be found here: https://www.torproject.org/docs/tor-manual.html.en
 
-Partial log (click to expand)
-```
-shrinking /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2/lib/zsh/5.4.2/zsh/rlimits.so
-shrinking /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2/bin/zsh
-shrinking /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2/bin/zsh-5.4.2
-gzipping man pages under /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2/share/man/
-strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2/lib  /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2/bin
-patching script interpreter paths in /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2
-/nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2/share/zsh/5.4.2/functions/harden: interpreter directive changed from "/bin/sh" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2...
-/nix/store/9qbdqjxnqfx4hccdabkxakvh13f85a0z-zsh-5.4.2
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) Sadly, there is no Tor test rigt now. Maybe I'll add one in the future.
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34690
+base-commit: e860b651d6e297658e960c165fd231dbc0de1f9b
