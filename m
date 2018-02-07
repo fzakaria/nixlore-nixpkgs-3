@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could Hydra build haskell packages for the latest compiler on release branches?
-Date: Wed, 07 Feb 2018 13:36:02 +0000
-Message-ID: <34666.c363770438@nixpkgs.nixlore.dev>
-In-Reply-To: <34666@nixpkgs.nixlore.dev>
-References: <34666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
+Date: Wed, 07 Feb 2018 14:12:06 +0000
+Message-ID: <34687.rc166627818@nixpkgs.nixlore.dev>
+In-Reply-To: <34687.rc166567728@nixpkgs.nixlore.dev>
+References: <34687@nixpkgs.nixlore.dev> <34687.rc166567728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34666#issuecomment-363770438
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#discussion_r166627818
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering stable is not rebuild as often as unstable is I suppose it could be fine for stable?
+> diff --git a/pkgs/tools/inputmethods/libinput-gestures/default.nix b/pkgs/tools/inputmethods/libinput-gestures/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ bash fakeroot makeWrapper ];
+> +
+> +  installPhase =
+> +    ''
+> +      mkdir -p $out
+> +      fakeroot -- bash libinput-gestures-setup -d "$out" install
+
+I would probably just patch that out.
