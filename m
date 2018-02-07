@@ -1,15 +1,29 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [17.09] mpv: fix CVE-2018-6460
-Date: Wed, 07 Feb 2018 09:16:09 +0000
-Message-ID: <34693.c363705500@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2018 09:16:28 +0000
+Message-ID: <34693.c363705589@nixpkgs.nixlore.dev>
 In-Reply-To: <34693@nixpkgs.nixlore.dev>
 References: <34693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34693#issuecomment-363705500
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34693#issuecomment-363705589
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mpv
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34693&attempt_id=11c54536-dcfc-469c-842d-c39c8d9d9bd2)
+
+Partial log (click to expand)
+```
+Package ‘wayland-1.12.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/wayland/default.nix:25 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
