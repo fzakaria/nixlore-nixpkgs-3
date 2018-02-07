@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs, spl: 0.7.5 -> 0.7.6
-Date: Wed, 07 Feb 2018 22:27:16 +0000
-Message-ID: <34713.c363932513@nixpkgs.nixlore.dev>
-In-Reply-To: <34713@nixpkgs.nixlore.dev>
-References: <34713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coq: default to 8.7
+Date: Wed, 07 Feb 2018 22:27:46 +0000
+Message-ID: <34714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34713#issuecomment-363932513
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34714
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34713&attempt_id=a18a244d-c3a9-4369-98be-dea47ecdc790)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
- /nix/store/jcbv749iz8fbkyaykfd1brfhzr4mb393-coreutils-8.29/bin/install -c -m 644 zfs.release zfs_config.h module/Module.symvers '/nix/store/zj06s905kw7b4kdz4kiqj7hfv74lmhbs-zfs-kernel-0.7.6-4.15.1/zfs-0.7.6/4.15.1'
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zj06s905kw7b4kdz4kiqj7hfv74lmhbs-zfs-kernel-0.7.6-4.15.1
-strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zj06s905kw7b4kdz4kiqj7hfv74lmhbs-zfs-kernel-0.7.6-4.15.1/lib  /nix/store/zj06s905kw7b4kdz4kiqj7hfv74lmhbs-zfs-kernel-0.7.6-4.15.1/libexec
-patching script interpreter paths in /nix/store/zj06s905kw7b4kdz4kiqj7hfv74lmhbs-zfs-kernel-0.7.6-4.15.1
-checking for references to /build in /nix/store/zj06s905kw7b4kdz4kiqj7hfv74lmhbs-zfs-kernel-0.7.6-4.15.1...
-/nix/store/zj06s905kw7b4kdz4kiqj7hfv74lmhbs-zfs-kernel-0.7.6-4.15.1
-```
+Coq 8.7 has been out for a few months now.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34714
+base-commit: dc8975215406b255de7926bf41098151192f73ce
