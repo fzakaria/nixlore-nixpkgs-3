@@ -1,29 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: 7.1.14 -> 7.2.2
-Date: Wed, 07 Feb 2018 22:56:08 +0000
-Message-ID: <34705.c363939655@nixpkgs.nixlore.dev>
-In-Reply-To: <34705@nixpkgs.nixlore.dev>
-References: <34705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Xjump: init at 2.9.3
+Date: Wed, 07 Feb 2018 22:59:11 +0000
+Message-ID: <34706.rc166784446@nixpkgs.nixlore.dev>
+In-Reply-To: <34706.rc166723625@nixpkgs.nixlore.dev>
+References: <34706@nixpkgs.nixlore.dev> <34706.rc166723625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34705#issuecomment-363939655
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#discussion_r166784446
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34705&attempt_id=892e2754-babd-413a-8e85-58787cd70457)
+> diff --git a/pkgs/games/xjump/default.nix b/pkgs/games/xjump/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchFromGitHub, gcc, autoconf, automake, xorg, ... }:
 
-Partial log (click to expand)
-```
-web: exit status 1
-syncing
-web: running command: sync
-web: exit status 0
-test script finished in 173.50s
-cleaning up
-killing web (pid 596)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-wordpress.drv-0/vde1.ctl': Directory not empty
-/nix/store/q6k3grb27yv01nrs2h6zmjyrq9fwk9vv-vm-test-run-wordpress
-```
+Also, `callPackage` automatically searches `xorg`, so it might be better to have `libX11`, `libXt`, `libXpm` and `libXaw` as expression arguments.
