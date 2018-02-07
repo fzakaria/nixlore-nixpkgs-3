@@ -1,33 +1,97 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.vobject: 0.9.3 -> 0.9.5
-Date: Wed, 07 Feb 2018 12:23:57 +0000
-Message-ID: <34696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.vobject: 0.9.3 -> 0.9.5
+Date: Wed, 07 Feb 2018 12:23:58 +0000
+Message-ID: <34696.patch.940eafde9862@nixpkgs.nixlore.dev>
+In-Reply-To: <34696@nixpkgs.nixlore.dev>
+References: <34696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34696/commits/940eafde9862c345d7cee6df887fd1743bb6c6b4
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I ran nox-review but it failed. Not sure if it's because of this change or whether those packages were broken anyway.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/vobject/default.nix        | 24 +++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 ++-----------------
+ 2 files changed, 26 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/vobject/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34696
-base-commit: 90c0341ca59563864dbfea2d3d751c96ce518332
+diff --git a/pkgs/development/python-modules/vobject/default.nix b/pkgs/development/python-modules/vobject/default.nix
+new file mode 100644
+index 000000000000..f1d625b9c808
+--- /dev/null
++++ b/pkgs/development/python-modules/vobject/default.nix
+@@ -0,0 +1,24 @@
++{lib, buildPythonPackage, fetchPypi, isPyPy, dateutil}:
++
++buildPythonPackage rec {
++  pname = "vobject";
++  version = "0.9.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0hqjgf3ay1m5w1c0k00g5yfpdz1zni5qnr5rh9b8fg9hjvhwlmhg";
++  };
++
++  disabled = isPyPy;
++
++  propagatedBuildInputs = [ dateutil ];
++
++  checkPhase = "python tests.py";
++
++  meta = {
++    description = "Module for reading vCard and vCalendar files";
++    homepage = http://eventable.github.io/vobject/;
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1820125b0a58..946a471418bc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13302,33 +13302,6 @@ in {
+     };
+   };
+ 
+-
+-
+-  vobject = buildPythonPackage rec {
+-    version = "0.9.3";
+-    name = "vobject-${version}";
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "eventable";
+-      repo = "vobject";
+-      sha256 = "00vbii5awwqwfh5hfklj1q79w7d85gjigvf2imgyb71g03sb8cjv";
+-      rev = version;
+-    };
+-
+-    disabled = isPyPy;
+-
+-    propagatedBuildInputs = with self; [ dateutil ];
+-
+-    checkPhase = "${python.interpreter} tests.py";
+-
+-    meta = {
+-      description = "Module for reading vCard and vCalendar files";
+-      homepage = http://eventable.github.io/vobject/;
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ ];
+-    };
+-  };
+-
+   pycarddav = buildPythonPackage rec {
+     version = "0.7.0";
+     name = "pycarddav-${version}";
+@@ -22248,6 +22221,8 @@ EOF
+ 
+   vine = callPackage ../development/python-modules/vine { };
+ 
++  vobject = callPackage ../development/python-modules/vobject { };
++
+   whitenoise = callPackage ../development/python-modules/whitenoise { };
+ 
+   wp_export_parser = buildPythonPackage rec {
