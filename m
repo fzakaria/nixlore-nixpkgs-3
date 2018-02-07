@@ -1,46 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mnemosyne: 2.3.2 -> 2.6
-Date: Wed, 07 Feb 2018 08:06:50 +0000
-Message-ID: <32799.c363688343@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2018 08:08:15 +0000
+Message-ID: <32799.c363688731@nixpkgs.nixlore.dev>
 In-Reply-To: <32799@nixpkgs.nixlore.dev>
 References: <32799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32799#issuecomment-363688343
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32799#issuecomment-363688731
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I didn't express myself very well :)
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.32799&attempt_id=dc8fd04b-4f7c-4094-8762-1c617c949ef3)
 
-The current status in master is: Mnemosyne builds fine but doesn't run, at least for me:
+Partial log (click to expand)
 ```
-An unexpected error has occurred.
-Please forward the following info to the developers:
-
-Traceback (innermost last):
-  File "/nix/store/jh87lab7xyxry771ja996sps7j6glwxj-mnemosyne-2.3.2/bin/.mnemosyne-wrapped", line 192, in <module>
-    debug_file=options.debug_file)
-  File "/nix/store/jh87lab7xyxry771ja996sps7j6glwxj-mnemosyne-2.3.2/lib/python2.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 174, in initialise
-    self.register_components()
-  File "/nix/store/jh87lab7xyxry771ja996sps7j6glwxj-mnemosyne-2.3.2/lib/python2.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 244, in register_components
-    exec("from %s import %s" % (module_name, class_name))
-  File "<string>", line 1, in <module>
-  File "/nix/store/jh87lab7xyxry771ja996sps7j6glwxj-mnemosyne-2.3.2/lib/python2.7/site-packages/mnemosyne/pyqt_ui/qt_web_server.py", line 13, in <module>
-    from mnemosyne.web_server.web_server import WebServer
-  File "/nix/store/jh87lab7xyxry771ja996sps7j6glwxj-mnemosyne-2.3.2/lib/python2.7/site-packages/mnemosyne/web_server/web_server.py", line 16, in <module>
-    from cherrypy import wsgiserver
- ImportError: cannot import name wsgiserver
+Installing collected packages: Mnemosyne
+Successfully installed Mnemosyne-2.6
+/tmp/nix-build-mnemosyne-2.6.drv-0/Mnemosyne-2.6
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qaijf5q79k77kldjk2nwcp5chddgna35-mnemosyne-2.6
+strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qaijf5q79k77kldjk2nwcp5chddgna35-mnemosyne-2.6/lib  /nix/store/qaijf5q79k77kldjk2nwcp5chddgna35-mnemosyne-2.6/bin 
+patching script interpreter paths in /nix/store/qaijf5q79k77kldjk2nwcp5chddgna35-mnemosyne-2.6
+checking for references to /tmp/nix-build-mnemosyne-2.6.drv-0 in /nix/store/qaijf5q79k77kldjk2nwcp5chddgna35-mnemosyne-2.6...
+wrapping `/nix/store/qaijf5q79k77kldjk2nwcp5chddgna35-mnemosyne-2.6/bin/mnemosyne'...
 ```
-Regarding this PR: Mnemosyne does build AND run. I however wasn't able to make the tests run.
-
-I had another look at the tests and I think we won't be able to enable them:
-1. They are not distributed in the tarball.
-2. GitHub doesn't provide version tags.
-3. GitHub is missing locales etc.
-So, we can't use GitHub and therfore we need to diable the tests.
-
-My proposal would be merge this one, since it IS in a working state and I don't see any problem with the disabled tests.
-
-@GrahamcOfBorg build mnemosyne
