@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove cruft from platform descriptions
-Date: Wed, 07 Feb 2018 17:07:58 +0000
-Message-ID: <34274.c363839145@nixpkgs.nixlore.dev>
-In-Reply-To: <34274@nixpkgs.nixlore.dev>
-References: <34274@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Wed, 07 Feb 2018 17:16:40 +0000
+Message-ID: <34387.c363842056@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34274#issuecomment-363839145
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-363842056
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Maybe we can get `--argstr crossSystem.config` to work for 1.12? Though I feel bad asking for new features for that release, I'm hesitant to add any more sugar as the platform stuff is already *far* too complicated.
+I searched through the issues a bit. I think https://lists.gnu.org/archive/html/bug-guix/2013-01/msg00041.html is a good summary.
 
-made issue: https://github.com/NixOS/nix/issues/1850
+However I still don't get why `nix` doesn't simply link `stdenv.shell` to `/bin/sh` -- it probably has something to do with bootstrapping?
+
+Back to the issue: before the error, the shebang of `generate-cmdlist.sh` is patched to `/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh`. Doesn't that indicate that normal bash is used here, not busybox?
