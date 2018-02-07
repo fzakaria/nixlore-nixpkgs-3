@@ -1,15 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: fix version wildcard
-Date: Wed, 07 Feb 2018 19:09:32 +0000
-Message-ID: <34577.c363876628@nixpkgs.nixlore.dev>
-In-Reply-To: <34577@nixpkgs.nixlore.dev>
-References: <34577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Xjump: init at 2.9.3
+Date: Wed, 07 Feb 2018 19:11:10 +0000
+Message-ID: <34706.rc166723625@nixpkgs.nixlore.dev>
+In-Reply-To: <34706.patch.8e16019d139e@nixpkgs.nixlore.dev>
+References: <34706@nixpkgs.nixlore.dev> <34706.patch.8e16019d139e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34577#issuecomment-363876628
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#discussion_r166723625
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @LnL7
+> diff --git a/pkgs/games/xjump/default.nix b/pkgs/games/xjump/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchFromGitHub, gcc, autoconf, automake, xorg, ... }:
+
+I don't know that it's problematic, but the "..." is certainly not idiomatic unless needed or extra arguments expected.
+
+Please remove or explain :).
