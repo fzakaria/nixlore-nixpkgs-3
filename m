@@ -1,38 +1,57 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bossa: 2014-08-18 -> 1.8
-Date: Wed, 07 Feb 2018 16:00:20 +0000
-Message-ID: <34702.patch.84ea1ba8902f@nixpkgs.nixlore.dev>
-In-Reply-To: <34702@nixpkgs.nixlore.dev>
-References: <34702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim_configurable: enable overrides
+Date: Wed, 07 Feb 2018 16:02:29 +0000
+Message-ID: <34703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34702/commits/84ea1ba8902fb1e9d72de94245343dd35c350737
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34703
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/bossa/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/bossa/default.nix b/pkgs/development/tools/misc/bossa/default.nix
-index 8035388c5f06..bb81a461188a 100644
---- a/pkgs/development/tools/misc/bossa/default.nix
-+++ b/pkgs/development/tools/misc/bossa/default.nix
-@@ -14,12 +14,12 @@ let
- 
- in
- stdenv.mkDerivation rec {
--  name = "bossa-2014-08-18";
-+  name = "bossa-1.8";
- 
-   src = fetchgit {
-     url = https://github.com/shumatech/BOSSA;
--    rev = "0f0a41cb1c3a65e909c5c744d8ae664e896a08ac"; /* arduino branch */
--    sha256 = "0xg79kli1ypw9zyl90mm6vfk909jinmk3lnl8sim6v2yn8shs9cn";
-+    rev = "3be622ca0aa6214a2fc51c1ec682c4a58a423d62";
-+    sha256 = "19ik86qbffcb04cgmi4mnascbkck4ynfj87ha65qdk6fmp5q35vm";
-   };
- 
-   patches = [ ./bossa-no-applet-build.patch ];
+Sometimes it's needed to override parts of `vim_configurable`, for
+instance when using ENSIME (http://ensime.github.io/), in this case you
+need a Python interpreter and the modules `sexpdata` and
+`websocket_client`.
+
+However overriding `vim_configurable` is quite hard as we run
+`vimUtils.makeCustomizable` over the default comming from
+`configurable.nix`. Therefore it's necessary to copy the code from
+`all-packages.nix` and alter the parts you need: https://nixos.org/nix-dev/2017-April/023364.html
+
+In order to simplify overriding `vim_configurable` I added an
+`override` and an `overrideAttrs` function to `vimutils.makeCustomizable`
+to ensure that the customization capabilities won't be lost after
+altering the derivation.
+
+Now it's possible to write expressions like this without evaluation
+failures:
+```
+with pkgs;
+
+let
+  vimPy3 = vim_configurable.override {
+    python = python3;
+  };
+in vimPy3.customize { ... }
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34703
+base-commit: ad9fbd93abaabecf9938bffe17203e696410c201
