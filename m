@@ -1,27 +1,20 @@
-From: "bluetech" <bluetech@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxkbcommon:_0.7.2_=E2=86=92_0.8.0?=
-Date: Wed, 07 Feb 2018 09:12:13 +0000
-Message-ID: <34429.rc166555706@nixpkgs.nixlore.dev>
-In-Reply-To: <34429.patch.2c59b40de4cd@nixpkgs.nixlore.dev>
-References: <34429@nixpkgs.nixlore.dev> <34429.patch.2c59b40de4cd@nixpkgs.nixlore.dev>
+Subject: Re: Remove cruft from platform descriptions
+Date: Wed, 07 Feb 2018 12:35:18 +0000
+Message-ID: <34274.c363755672@nixpkgs.nixlore.dev>
+In-Reply-To: <34274@nixpkgs.nixlore.dev>
+References: <34274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34429#discussion_r166555706
-X-GitHub-Login: bluetech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34274#issuecomment-363755672
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-> @@ -1,30 +1,27 @@
-> [...]
-> +{ stdenv, fetchurl, meson, ninja, pkgconfig, yacc, xkeyboard_config, libxcb, libX11, doxygen }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "libxkbcommon-0.7.2";
-> +  name = "libxkbcommon-0.8.0";
->  
->    src = fetchurl {
->      url = "http://xkbcommon.org/download/${name}.tar.xz";
+For what it's worth, I've started using just the "config" in my cross specifications and so far so good!
 
-This can be changed to https also.
+I don't cross-build kernels as part of my work or testing, and I note that is the remaining TODO item :).  Just wanted to chime in that the rest is in a good place!
+
+Minor convenience thing: it's annoying to specify `--arg crossSystem '{ config = "x"; }'` instead of something like `--argstr crossConfig x`, especially as the good work on this issue makes anything other than config unnecessary (at least usually).  Is there a simple way we could allow the shorter syntax without compromising abstractions?
+(similar to how we handle "system" today, minus special nix support)
