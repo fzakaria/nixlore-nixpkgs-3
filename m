@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lsusb for OSX
-Date: Wed, 07 Feb 2018 17:33:14 +0000
-Message-ID: <34630.c363847113@nixpkgs.nixlore.dev>
-In-Reply-To: <34630@nixpkgs.nixlore.dev>
-References: <34630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: 7.1.14 -> 7.2.2
+Date: Wed, 07 Feb 2018 17:33:18 +0000
+Message-ID: <34705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34630#issuecomment-363847113
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34705
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34630&attempt_id=6615fbe7-8cc1-401f-935e-c7f9474bacca)
+###### Motivation for this change
+PHP 7.2 has now gotten two patch releases which is usually good enough for sensible people to actually start using it.
 
-Partial log (click to expand)
-```
-Package ‘lsusb-1.0’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/os-specific/darwin/lsusb/default.nix:23 is not supported on ‘aarch64-linux’, refusing to evaluate.
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34705
+base-commit: 5704888065cd0915b542a4c4d6110be145cfc9d4
