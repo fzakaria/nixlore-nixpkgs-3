@@ -1,20 +1,25 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove cruft from platform descriptions
-Date: Wed, 07 Feb 2018 12:35:18 +0000
-Message-ID: <34274.c363755672@nixpkgs.nixlore.dev>
-In-Reply-To: <34274@nixpkgs.nixlore.dev>
-References: <34274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: Fix #30902
+Date: Wed, 07 Feb 2018 12:44:05 +0000
+Message-ID: <34444.c363757615@nixpkgs.nixlore.dev>
+In-Reply-To: <34444@nixpkgs.nixlore.dev>
+References: <34444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34274#issuecomment-363755672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34444#issuecomment-363757615
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth, I've started using just the "config" in my cross specifications and so far so good!
+I could be wrong but I think evaluating all of nixpkgs is beyond our Borg friend's limits currently.
 
-I don't cross-build kernels as part of my work or testing, and I note that is the remaining TODO item :).  Just wanted to chime in that the rest is in a good place!
+Large hydra evaluations specifically strip out a bunch of stuff to reduce memory, so it's not without precedent to find evaluating all the things a large task :).
 
-Minor convenience thing: it's annoying to specify `--arg crossSystem '{ config = "x"; }'` instead of something like `--argstr crossConfig x`, especially as the good work on this issue makes anything other than config unnecessary (at least usually).  Is there a simple way we could allow the shorter syntax without compromising abstractions?
-(similar to how we handle "system" today, minus special nix support)
+That said, it may be worth quickly testing time/memory of a large evaluation before and after this change -- regressing too badly on this will negatively impact almost everyone and probably summon an angry mob.  But just be sure this doesn't 2x evaluation time or something :P.
+
+Borg may want to use a larger heap, which I think is the usual way to workaround that error. I forget the environment variable name O:).
+
+Not sure where previous discussion of this ended up, for example: https://github.com/NixOS/nixpkgs/pull/33747#issuecomment-357058857
+
+Ideally of course we'd be constantly making evaluation faster using less memory :D.
