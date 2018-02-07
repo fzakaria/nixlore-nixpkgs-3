@@ -1,27 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
-Date: Wed, 07 Feb 2018 12:20:45 +0000
-Message-ID: <34687.rc166601036@nixpkgs.nixlore.dev>
-In-Reply-To: <34687.rc166568048@nixpkgs.nixlore.dev>
-References: <34687@nixpkgs.nixlore.dev> <34687.rc166568048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.vobject: 0.9.3 -> 0.9.5
+Date: Wed, 07 Feb 2018 12:23:57 +0000
+Message-ID: <34696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#discussion_r166601036
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34696
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/libinput-gestures/default.nix b/pkgs/tools/inputmethods/libinput-gestures/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  buildInputs = [ bash fakeroot makeWrapper ];
-> +
-> +  installPhase =
-> +    ''
-> +      mkdir -p $out
-> +      fakeroot -- bash libinput-gestures-setup -d "$out" install
-> +      mv $out/usr/bin $out/bin-unwrapped
+###### Motivation for this change
 
-```wrapProgram``` takes an ```--argv SOME_NAME``` argument that should deal with that.
+I ran nox-review but it failed. Not sure if it's because of this change or whether those packages were broken anyway.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34696
+base-commit: 90c0341ca59563864dbfea2d3d751c96ce518332
