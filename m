@@ -1,15 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.svn_all_fast_export: init at 1.0.11
-Date: Wed, 07 Feb 2018 23:39:26 +0000
-Message-ID: <34684.c363949855@nixpkgs.nixlore.dev>
-In-Reply-To: <34684@nixpkgs.nixlore.dev>
-References: <34684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.64.0 -> 0.65.0
+Date: Wed, 07 Feb 2018 23:40:01 +0000
+Message-ID: <34718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34684#issuecomment-363949855
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34718
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gitAndTools.svn_all_fast_export
+###### Motivation for this change
+
+Upstream version bump
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34718
+base-commit: 24ab5d9ca75cc271002c8ad98ae24272229086a9
