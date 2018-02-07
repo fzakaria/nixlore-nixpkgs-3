@@ -1,15 +1,15 @@
-From: "f--t" <f--t@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] supercollider: added alsaLib as dependency, req. for MIDI on Linux
-Date: Wed, 07 Feb 2018 01:38:26 +0000
-Message-ID: <33262.r94568067@nixpkgs.nixlore.dev>
-In-Reply-To: <33262@nixpkgs.nixlore.dev>
-References: <33262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diskrsync: init at 20170927
+Date: Wed, 07 Feb 2018 13:15:21 +0000
+Message-ID: <33237.merged.1518009321@nixpkgs.nixlore.dev>
+In-Reply-To: <33237@nixpkgs.nixlore.dev>
+References: <33237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33262#pullrequestreview-94568067
-X-GitHub-Login: f--t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33237
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes has been submitted, please let me know if further action is required.
+Merged into master as c46c2e281bb1e895b206ed98ddc97f0ecd7052b5.
