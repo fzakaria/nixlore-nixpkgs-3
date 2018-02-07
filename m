@@ -1,25 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [17.09] squid: fix CVE-2018-1000024 & CVE-2018-1000027
-Date: Wed, 07 Feb 2018 11:42:45 +0000
-Message-ID: <34582.c363743993@nixpkgs.nixlore.dev>
-In-Reply-To: <34582@nixpkgs.nixlore.dev>
-References: <34582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
+Date: Wed, 07 Feb 2018 11:42:48 +0000
+Message-ID: <34687.rc166593302@nixpkgs.nixlore.dev>
+In-Reply-To: <34687.rc166568593@nixpkgs.nixlore.dev>
+References: <34687@nixpkgs.nixlore.dev> <34687.rc166568593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34582#issuecomment-363743993
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#discussion_r166593302
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34582&attempt_id=b87165d9-bdb8-4b3e-8c90-edb8d864bc0d)
+> diff --git a/pkgs/tools/inputmethods/libinput-gestures/default.nix b/pkgs/tools/inputmethods/libinput-gestures/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    ''
+> +      mkdir -p $out
+> +      fakeroot -- bash libinput-gestures-setup -d "$out" install
+> +      mv $out/usr/bin $out/bin-unwrapped
+> +      mv $out/usr/share $out/share
+> +      rmdir $out/usr
+> +      mkdir $out/bin
+> +      sed -i "s,/usr/bin/,,g" $out/share/applications/*.desktop
 
-Partial log (click to expand)
-```
-these derivations will be built:
-  /nix/store/p3r4q2367d3y1kpndmsp5yj6xwix7wpw-squid-3.5.27.drv
-  /nix/store/zbz015y8yrjmy2nby2zz20cxbmayns7k-squid-4.0.23.drv
-waiting for locks or build slots...
-/nix/store/jcbz76j9wa23mwsww8m5blr19rg2gyws-squid-3.5.27
-/nix/store/8p9ld4vhflx4vyiia3m8652s5mp1r6sd-squid-4.0.23
-```
+Regarding 2: I was unsure about this, but Firefox and others seemed to just provide the name. Fixing it now.
