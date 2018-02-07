@@ -1,63 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] theharvester: nitpicks
-Date: Wed, 07 Feb 2018 17:30:03 +0000
-Message-ID: <34704.patch.6985127bf0fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] theharvester: no need to copy main script
+Date: Wed, 07 Feb 2018 17:30:04 +0000
+Message-ID: <34704.patch.df611eebe92b@nixpkgs.nixlore.dev>
 In-Reply-To: <34704@nixpkgs.nixlore.dev>
 References: <34704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34704/commits/6985127bf0fe2ea72c0b13e0dffc68249342196c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34704/commits/df611eebe92b186ebf668ead35ab8f8704fb8a9d
 X-GitHub-Login: treemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/theharvester/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/tools/security/theharvester/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/theharvester/default.nix b/pkgs/tools/security/theharvester/default.nix
-index 754ce1171b64..6a340bdacd0f 100644
+index 6a340bdacd0f..f1bac7adba10 100644
 --- a/pkgs/tools/security/theharvester/default.nix
 +++ b/pkgs/tools/security/theharvester/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, makeWrapper, python27Packages, fetchFromGitHub, python2 }:
-+{ stdenv, makeWrapper, python2Packages, fetchFromGitHub, python2 }:
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "theHarvester";
-@@ -12,16 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0gnm598y6paz0knwvdv1cx0w6ngdbbpzkdark3q5vs66yajv24w4";
-   };
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   # add dependencies
--  propagatedBuildInputs = [
--    makeWrapper
--    python27Packages.requests
--  ];
-+  propagatedBuildInputs = [ python2Packages.requests ];
- 
-   installPhase = ''
-     # create dirs
--    mkdir -p $out/share/${pname}
--    mkdir -p $out/bin
-+    mkdir -p $out/share/${pname} $out/bin
- 
-     # move project code
-     mv * $out/share/${pname}/
-@@ -29,11 +27,12 @@ stdenv.mkDerivation rec {
      # make project runnable
      chmod +x $out/share/${pname}/theHarvester.py
-     cp -a $out/share/${pname}/theHarvester.py $out/bin
-+
+-    cp -a $out/share/${pname}/theHarvester.py $out/bin
++    ln -s $out/share/${pname}/theHarvester.py $out/bin
+ 
      wrapProgram "$out/bin/theHarvester.py" --prefix PYTHONPATH : $out/share/${pname}:$PYTHONPATH
    '';
- 
-   meta = with stdenv.lib; {
--    description = "E-mails, subdomains and names Harvester - OSINT";
-+    description = "Gather E-mails, subdomains and names from different public sources";
-     homepage = "https://github.com/laramies/theHarvester";
-     platforms = platforms.all;
-     maintainers = with maintainers; [ treemo ];
