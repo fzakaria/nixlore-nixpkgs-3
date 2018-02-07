@@ -1,19 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Xjump: init at 2.9.3
-Date: Wed, 07 Feb 2018 22:59:11 +0000
-Message-ID: <34706.rc166784446@nixpkgs.nixlore.dev>
-In-Reply-To: <34706.rc166723625@nixpkgs.nixlore.dev>
-References: <34706@nixpkgs.nixlore.dev> <34706.rc166723625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs, spl: 0.7.5 -> 0.7.6
+Date: Wed, 07 Feb 2018 23:00:24 +0000
+Message-ID: <34713.c363940728@nixpkgs.nixlore.dev>
+In-Reply-To: <34713@nixpkgs.nixlore.dev>
+References: <34713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#discussion_r166784446
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34713#issuecomment-363940728
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xjump/default.nix b/pkgs/games/xjump/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, fetchFromGitHub, gcc, autoconf, automake, xorg, ... }:
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34713&attempt_id=9f8c1d90-136a-4f69-8706-db8460c0edeb)
 
-Also, `callPackage` automatically searches `xorg`, so it might be better to have `libX11`, `libXt`, `libXpm` and `libXaw` as expression arguments.
+Partial log (click to expand)
+```
+machine# [   45.472521] systemd-shutdown[1]: Deactivating swaps.
+machine# [   45.473653] systemd-shutdown[1]: All swaps deactivated.
+machine# [   45.476629] ACPI: Preparing to enter system sleep state S5
+machine# [   45.477794] reboot: Power down
+collecting coverage data
+syncing
+test script finished in 2235.21s
+vde_switch: EOF on stdin, cleaning up and exiting
+cleaning up
+/nix/store/mjz807z8ibvq3qxry022anhf2qp0is3j-vm-test-run-installer-zfs-root
+```
