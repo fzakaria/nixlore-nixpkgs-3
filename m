@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "varunpatro" <varunpatro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rspamd: worker configuration, socket activation and tests
-Date: Wed, 07 Feb 2018 09:32:18 +0000
-Message-ID: <34562.c363709748@nixpkgs.nixlore.dev>
-In-Reply-To: <34562@nixpkgs.nixlore.dev>
-References: <34562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lsusb for OSX
+Date: Wed, 07 Feb 2018 09:54:01 +0000
+Message-ID: <34630.c363715657@nixpkgs.nixlore.dev>
+In-Reply-To: <34630@nixpkgs.nixlore.dev>
+References: <34630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34562#issuecomment-363709748
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34630#issuecomment-363715657
+X-GitHub-Login: varunpatro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34562&attempt_id=a686bdd0-95c4-4c53-8ea2-836f807a6c72)
-
-Partial log (click to expand)
-```
-trace: warning: The option `services.rspamd.bindUISocket' defined in `<unknown-file>' has been renamed to `services.rspamd.workers.controller.bindSockets'.
-trace: warning: The option `services.rspamd.bindSocket' defined in `<unknown-file>' has been renamed to `services.rspamd.workers.normal.bindSockets'.
-error: attribute 'socketActivated' in selection path 'tests.rspamd.socketActivated' not found
-```
+@matthewbauer what's the merging policy in `nixpkgs`? (how long on avg for PRs to get merged?) It's my first time doing this.
