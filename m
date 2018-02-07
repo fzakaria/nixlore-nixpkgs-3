@@ -1,68 +1,29 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: 7.1.14 -> 7.2.2
-Date: Wed, 07 Feb 2018 17:33:19 +0000
-Message-ID: <34705.patch.9bbe112dc570@nixpkgs.nixlore.dev>
-In-Reply-To: <34705@nixpkgs.nixlore.dev>
-References: <34705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lsusb for OSX
+Date: Wed, 07 Feb 2018 17:33:37 +0000
+Message-ID: <34630.c363847240@nixpkgs.nixlore.dev>
+In-Reply-To: <34630@nixpkgs.nixlore.dev>
+References: <34630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34705/commits/9bbe112dc5701846bad55c0f468196130e579cc7
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34630#issuecomment-363847240
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1803.xml |  4 ++++
- pkgs/top-level/all-packages.nix            | 10 +++++++---
- 2 files changed, 11 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34630&attempt_id=abe1ef60-db36-4338-a7bc-be0f544dbac3)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-index 8391c550afab..886124b49aa6 100644
---- a/nixos/doc/manual/release-notes/rl-1803.xml
-+++ b/nixos/doc/manual/release-notes/rl-1803.xml
-@@ -38,6 +38,10 @@ has the following highlights: </para>
-       </itemizedlist>
-     </para>
-   </listitem>
-+
-+  <listitem>
-+    <para>PHP now defaults to PHP 7.2</para>
-+  </listitem>
- </itemizedlist>
- 
- </section>
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 22ce05089f85..a9b1f04058c5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6861,8 +6861,8 @@ with pkgs;
- 
-   pachyderm = callPackage ../applications/networking/cluster/pachyderm { };
- 
--  php = php71;
--  phpPackages = php71Packages;
-+  php = php72;
-+  phpPackages = php72Packages;
- 
-   php56Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
-     php = php56;
-@@ -6887,13 +6887,17 @@ with pkgs;
-     php71
-     php72;
- 
--  php-embed = php71-embed;
-+  php-embed = php72-embed;
- 
-   php71-embed = php71.override {
-     config.php.embed = true;
-     config.php.apxs2 = false;
-   };
- 
-+  php72-embed = php72.override {
-+    config.php.embed = true;
-+    config.php.apxs2 = false;
-+  };
- 
-   picoc = callPackage ../development/interpreters/picoc {};
- 
+Partial log (click to expand)
+```
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+gzipping man pages under /nix/store/z5v2129ylhdpy7l5rrk1xpf40sp740ip-lsusb-1.0/share/man/
+strip is /nix/store/5a88zk3jgimdmzg8rfhvm93kxib3njf9-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z5v2129ylhdpy7l5rrk1xpf40sp740ip-lsusb-1.0/bin
+patching script interpreter paths in /nix/store/z5v2129ylhdpy7l5rrk1xpf40sp740ip-lsusb-1.0
+/nix/store/z5v2129ylhdpy7l5rrk1xpf40sp740ip-lsusb-1.0/bin/lsusb: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/s8mff1kmnc63b21ybdid2ni0fw7mzy7r-bash-4.4-p12/bin/bash"
+/nix/store/z5v2129ylhdpy7l5rrk1xpf40sp740ip-lsusb-1.0
+```
