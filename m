@@ -1,31 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coq: default to 8.7
-Date: Wed, 07 Feb 2018 22:27:47 +0000
-Message-ID: <34714.patch.202fb6faeabc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: default to 8.7
+Date: Wed, 07 Feb 2018 22:36:40 +0000
+Message-ID: <34714.c363934947@nixpkgs.nixlore.dev>
 In-Reply-To: <34714@nixpkgs.nixlore.dev>
 References: <34714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34714/commits/202fb6faeabcb6f78e711ac0dd48002e0f776c53
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34714#issuecomment-363934947
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/coq-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34714&attempt_id=371a8bb6-968e-4130-85a5-bf7bffa36103)
 
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index c27a2e7d39d8..12a62ba3851b 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -75,7 +75,7 @@ in rec {
-   coqPackages_8_5 = mkCoqPackages coq_8_5;
-   coqPackages_8_6 = mkCoqPackages coq_8_6;
-   coqPackages_8_7 = mkCoqPackages coq_8_7;
--  coqPackages = coqPackages_8_6;
-+  coqPackages = coqPackages_8_7;
-   coq = coqPackages.coq;
- 
- }
+Partial log (click to expand)
+```
+copying path '/nix/store/8dw67jf8hgc0y481kpq9wjy1i1409i8b-libart_lgpl-2.3.21' from 'https://cache.nixos.org'...
+copying path '/nix/store/i4rvkdinpk56n9nmgxhyh53bl85s9bxf-x11env' from 'https://cache.nixos.org'...
+copying path '/nix/store/03f1fddnfbfpr524is91bxrpq4rjh4g0-ocaml-4.04.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/378px69wvyyq6w98gmxghhhlcswz29l9-csdp-6.1.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/mfxnyqdfx4853a2d5yk57ivkpb16aghw-libgnomecanvas-2.30.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/gs75lpcgny9xdi8h71bgv6k9szqjnsak-camlp5-7.03' from 'https://cache.nixos.org'...
+copying path '/nix/store/cpw72y0bqbb504zqprg3cbs0584sy50a-lablgtk-2.18.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/fk2f0k4wzz6jmz9w2n40f936pz2k0hb8-ocaml-findlib-1.7.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/i69rd22jmj2krjwav706jbw7qhmy79q7-coq-8.7.1' from 'https://cache.nixos.org'...
+/nix/store/i69rd22jmj2krjwav706jbw7qhmy79q7-coq-8.7.1
+```
