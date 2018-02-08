@@ -1,20 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs, spl: 0.7.5 -> 0.7.6
-Date: Thu, 08 Feb 2018 00:56:39 +0000
-Message-ID: <34713.c363965861@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2018 00:56:46 +0000
+Message-ID: <34713.c363965882@nixpkgs.nixlore.dev>
 In-Reply-To: <34713@nixpkgs.nixlore.dev>
 References: <34713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34713#issuecomment-363965861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34713#issuecomment-363965882
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34713&attempt_id=d343bf10-a8b2-4793-bcb3-e85652cc2ca2)
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34713&attempt_id=10f84741-e5f4-44b3-9970-444b9bc02b7e)
 
 Partial log (click to expand)
 ```
-/nix/store/971c16d41sz96bpyr58sp9zj8r2cp6x2-zfs-user-0.7.6
+Package ‘zfs-user-0.7.6’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/zfs/default.nix:124 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
