@@ -1,29 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] heaptrack: 2017-10-30 -> 2018-01-28, enable chart goodness
-Date: Thu, 08 Feb 2018 02:58:34 +0000
-Message-ID: <34723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] heaptrack: 2017-10-30 -> 2018-01-28
+Date: Thu, 08 Feb 2018 02:58:35 +0000
+Message-ID: <34723.patch.11d9f3aae1cd@nixpkgs.nixlore.dev>
+In-Reply-To: <34723@nixpkgs.nixlore.dev>
+References: <34723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34723/commits/11d9f3aae1cd3f33db0937b7c6dae403bf532ec0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade, but mostly enable charting goodness by adding kdiagram dep.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/profiling/heaptrack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34723
-base-commit: c21625023e2c9e54124559c55598ea911915e8ac
+diff --git a/pkgs/development/tools/profiling/heaptrack/default.nix b/pkgs/development/tools/profiling/heaptrack/default.nix
+index e97ff61a0dc0..c8ae900630b9 100644
+--- a/pkgs/development/tools/profiling/heaptrack/default.nix
++++ b/pkgs/development/tools/profiling/heaptrack/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "heaptrack-${version}";
+-  version = "2017-10-30";
++  version = "2018-01-28";
+ 
+   src = fetchFromGitHub {
+     owner = "KDE";
+     repo = "heaptrack";
+-    rev = "2bf49bc4fed144e004a9cabd40580a0f0889758f";
+-    sha256 = "0sqxk5cc8r2vsj5k2dj9jkd1f2x2yj3mxgsp65g7ls01bgga0i4d";
++    rev = "a4534d52788ab9814efca1232d402b2eb319342c";
++    sha256 = "00xfv51kavvcmwgfmcixx0k5vhd06gkj5q0mm8rwxiw6215xp41a";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
