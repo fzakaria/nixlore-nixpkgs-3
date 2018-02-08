@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dhcpcd broken
-Date: Thu, 08 Feb 2018 16:36:30 +0000
-Message-ID: <34740.c364169970@nixpkgs.nixlore.dev>
-In-Reply-To: <34740@nixpkgs.nixlore.dev>
-References: <34740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] singular: run autoreconfHook
+Date: Thu, 08 Feb 2018 16:50:16 +0000
+Message-ID: <34724.c364174567@nixpkgs.nixlore.dev>
+In-Reply-To: <34724@nixpkgs.nixlore.dev>
+References: <34724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34740#issuecomment-364169970
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724#issuecomment-364174567
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is fixed. I get the issue on both, master and staging.
+Looking at https://github.com/cschwan/sage-on-gentoo/blob/master/sci-mathematics/sage/sage-8.1-r2.ebuild shows that one needs to patch the sage script (that's baaad).
+I am adding a `hostSingular ? false` parameter to build with host singular.
+And a shellHook to export out=/tmp into sage otherwise the nix-shell tries to write in the store.
