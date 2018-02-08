@@ -1,60 +1,61 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] singular: 3.7 -> 4.1.0
-Date: Thu, 08 Feb 2018 05:10:41 +0000
-Message-ID: <34724.patch.b8f51adf5a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] added withSingular
+Date: Thu, 08 Feb 2018 05:10:42 +0000
+Message-ID: <34724.patch.5d9cdedfe778@nixpkgs.nixlore.dev>
 In-Reply-To: <34724@nixpkgs.nixlore.dev>
 References: <34724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724/commits/b8f51adf5a91ce749b72b07fd0c9c26717b5632b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724/commits/5d9cdedfe7780254f4bb5d56f04a0556e97a326d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/science/math/singular/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/applications/science/math/sage/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
-index 401e8968fd68..aeceba75dea3 100644
---- a/pkgs/applications/science/math/singular/default.nix
-+++ b/pkgs/applications/science/math/singular/default.nix
-@@ -5,20 +5,24 @@
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index b74bcc3d6377..81167ea29573 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -16,6 +16,8 @@
+ # - https://wiki.debian.org/DebianScience/Sage
+ # - https://github.com/cschwan/sage-on-gentoo
+ # - https://git.archlinux.org/svntogit/community.git/tree/trunk?h=packages/sagemath
++# Look here to see how to use host libraries instead of sage ones
++# - https://github.com/cschwan/sage-on-gentoo/blob/master/sci-mathematics/sage/sage-8.1-r2.ebuild
+ 
+ { stdenv
+ , bash
+@@ -31,6 +33,7 @@
+ , hevea
+ , buildDocs ? false
+ , optimize ? false # optimize sage to the current system (obviously impure)
++, hostSingular ? true, singular ? null
+ }:
  
  stdenv.mkDerivation rec {
-   name = "singular-${version}";
--  version="3-1-7";
-+  version="4-1-0";
- 
-   src = fetchurl {
--    url = "http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/${version}/Singular-${version}.tar.gz";
--    sha256 = "1j4mcpnwzdp3h4qspk6ww0m67rmx4s11cy17pvzbpf70lm0jzzh2";
-+    url = "http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/${version}/singular-4.1.0p3.tar.gz";
-+    sha256 = "105zs3zk46b1cps403ap9423rl48824ap5gyrdgmg8fma34680a4";
-   };
- 
-   buildInputs = [ autoreconfHook gmp perl ncurses readline ];
-   nativeBuildInputs = [ bison pkgconfig ];
- 
-+  postPatch=''
-+    patchShebangs libpolys/tests/cxxtestgen.pl
-+    patchShebangs git-version-gen
-+  '';
-+
-   preConfigure = ''
-     find . -type f -exec sed -e 's@/bin/rm@${coreutils}&@g' -i '{}' ';'
-     find . -type f -exec sed -e 's@/bin/uname@${coreutils}&@g' -i '{}' ';'
--    ${stdenv.lib.optionalString asLibsingular ''NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DLIBSINGULAR"''}
+@@ -83,6 +86,11 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteAllInPlace src/bin/sage-env
+     bash=${bash} substituteAllInPlace build/bin/sage-spkg
++  '' +
++  # sed -i "s:lib/libSingular:$(get_libdir)/libSingular:" \
++   stdenv.lib.optionalString hostSingular ''
++    # fix library path of libSingular
++    substituteInPlace src/sage/env.py --replace lib/libSingular ${singular}/lib
    '';
  
-   hardeningDisable = stdenv.lib.optional stdenv.isi686 "stackprotector";
-@@ -29,7 +33,7 @@ stdenv.mkDerivation rec {
    installPhase = ''
-     mkdir -p "$out"
-     cp -r Singular/LIB "$out/LIB"
--    make install${stdenv.lib.optionalString asLibsingular "-libsingular"}
-+    make install
+@@ -110,7 +118,8 @@ stdenv.mkDerivation rec {
+       babel-greek # optional for giac, otherwise throws a bunch of latex command not founds
+       ;
+     })
+-  ];
++  ] ++ stdenv.lib.optional hostSingular singular
++  ;
  
-     binaries="$(find "$out"/* \( -type f -o -type l \) -perm -111 \! -name '*.so' -maxdepth 1)"
-     ln -s "$out"/*/{include,lib} "$out"
+   nativeBuildInputs = [ gfortran6 perl which ];
+ 
