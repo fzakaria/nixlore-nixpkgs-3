@@ -1,48 +1,53 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ataripp: 1.73 -> 1.81
-Date: Thu, 08 Feb 2018 15:46:04 +0000
-Message-ID: <34739.patch.64fbc476b7dc@nixpkgs.nixlore.dev>
-In-Reply-To: <34739@nixpkgs.nixlore.dev>
-References: <34739@nixpkgs.nixlore.dev>
+Subject: dhcpcd broken
+Date: Thu, 08 Feb 2018 15:50:50 +0000
+Message-ID: <34740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34739/commits/64fbc476b7dcccfffb66d2f46f20c45d15d29359
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34740
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #34725
----
- pkgs/misc/emulators/atari++/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## Issue description
+dhcpcd is broken on master
 
-diff --git a/pkgs/misc/emulators/atari++/default.nix b/pkgs/misc/emulators/atari++/default.nix
-index d669233e7593..5a37b1b32c5b 100644
---- a/pkgs/misc/emulators/atari++/default.nix
-+++ b/pkgs/misc/emulators/atari++/default.nix
-@@ -1,16 +1,20 @@
--{ stdenv, fetchurl, libSM, libX11, SDL }:
-+{ stdenv, fetchurl, libSM, libX11, libICE, SDL, alsaLib, gcc-unwrapped, libXext }:
- 
- with stdenv.lib;
- stdenv.mkDerivation rec{
-   name = "atari++-${version}";
--  version = "1.73";
-+  version = "1.81";
- 
-   src = fetchurl {
-     url = "http://www.xl-project.com/download/atari++_${version}.tar.gz";
--    sha256 = "1y5kwh08717jsa5agxrvxnggnwxq36irrid9rzfhca1nnvp9a45l";
-+    sha256 = "1sv268dsjddirhx47zaqgqiahy6zjxj7xaiiksd1gjvs4lvf3cdg";
-   };
- 
--  buildInputs = [ libSM libX11 SDL ];
-+  buildInputs = [ libSM libX11 SDL libICE alsaLib gcc-unwrapped libXext ];
-+
-+  postFixup = ''
-+    patchelf --set-rpath ${stdenv.lib.makeLibraryPath buildInputs} "$out/bin/atari++"
-+  '';
- 
-   meta = {
-     homepage = http://www.xl-project.com/;
+See also https://hydra.nixos.org/build/68820765
+
+### Steps to reproduce
+```
+$ nix-build -A dhcpcd
+these derivations will be built:
+  /nix/store/kkg2xrly7hlfccm539q7zypnpg9qmjx9-dhcpcd-6.11.5.drv
+building '/nix/store/kkg2xrly7hlfccm539q7zypnpg9qmjx9-dhcpcd-6.11.5.drv'...
+unpacking sources
+unpacking source archive /nix/store/2f173jk2hwsbl8mhc5xsf1i3rciy01hx-dhcpcd-6.11.5.tar.xz
+source root is dhcpcd-6.11.5
+setting SOURCE_DATE_EPOCH to timestamp 1476000437 of file dhcpcd-6.11.5/test/test_hmac_md5.c
+patching sources
+configuring
+configure flags: --disable-static --disable-dependency-tracking --prefix=/nix/store/cz3mn469fw248idhf0wlk7vq9z1xgd54-dhcpcd-6.11.5 --sysconfdir=/etc --localstatedir=/var
+configure args: --disable-static --disable-dependency-tracking --prefix=/nix/store/cz3mn469fw248idhf0wlk7vq9z1xgd54-dhcpcd-6.11.5 --sysconfdir=/etc --localstatedir=/var
+Deriving operating system from ... x86_64-unknown-linux
+Configuring dhcpcd for ... linux
+./configure: line 259: syntax error: support for $((arith)) is disabled
+builder for '/nix/store/kkg2xrly7hlfccm539q7zypnpg9qmjx9-dhcpcd-6.11.5.drv' failed with exit code 2
+error: build of '/nix/store/kkg2xrly7hlfccm539q7zypnpg9qmjx9-dhcpcd-6.11.5.drv' failed
+```
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.1, NixOS, 18.03.git.355de06 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0pre5889_c287d731`
+ - channels(root): `"nixos-18.03pre126729.2e4aded3669"`
+ - channels(rschuetz): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs
+
+/cc @edolstra @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34740
