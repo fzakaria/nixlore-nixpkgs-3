@@ -1,19 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [WIP] singular: run autoreconfHook
-Date: Thu, 08 Feb 2018 05:10:39 +0000
-Message-ID: <34724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] singular: run autoreconfHook
+Date: Thu, 08 Feb 2018 05:10:40 +0000
+Message-ID: <34724.patch.9d57d8e97faa@nixpkgs.nixlore.dev>
+In-Reply-To: <34724@nixpkgs.nixlore.dev>
+References: <34724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724/commits/9d57d8e97faa82f93fd376ded8f295f767871815
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-I was trying to install sage on nixos-unstable but the current singular package complains if you use a different version of automake:
-```
+Current package complains if you use a different version of automake:
 aclocal.m4:70: AM_PROG_AR is expanded from...
 configure.ac:25: the top level
 configure.ac:23: error: version mismatch.  This is Automake 1.15.1,
@@ -29,46 +28,39 @@ WARNING: 'automake-1.15' is probably too old.
          <http://www.gnu.org/software/autoconf>
          <http://www.gnu.org/software/m4/>
          <http://www.perl.org/>
-```
+
 run autoreconfHook allows for more flexibility.
-
-Using it ends up with this problem currently.
-```
-prompt> nix-build -A singular ~/nixpkgs                                                                             
-these derivations will be built:
-  /nix/store/x25q7qjygyyl02w1p7lz3agp52m98c4x-singular-3-1-7.drv
-building path(s) ‘/nix/store/vjsfmv8a7a2xfa2dfmlnl94lcqnwiv4i-singular-3-1-7’
-unpacking sources
-unpacking source archive /nix/store/rafrq97i4wmpnks005jb1dnsifhrjk8s-Singular-3-1-7.tar.gz
-source root is Singular-3-1-7
-setting SOURCE_DATE_EPOCH to timestamp 1407340755 of file Singular-3-1-7/warn_not_found.sh
-patching sources
-autoreconfPhase
-autoreconf: Entering directory `.'
-autoreconf: configure.in: not using Gettext
-autoreconf: running: aclocal --force 
-aclocal: warning: autoconf input should be named 'configure.ac', not 'configure.in'
-configure.in:425: error: m4_defn: undefined macro: _AC_LANG
-../../lib/autoconf/lang.m4:107: AC_LANG_POP is expanded from...
-../../lib/autoconf/lang.m4:134: AC_LANG_RESTORE is expanded from...
-configure.in:425: the top level
-```
-Should I propose to rename the file upstream @raskin ?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/singular/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34724
-base-commit: 5cb20780157c40d8ae6e4a63bf5cb8835e2eb094
+diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
+index 8cd9355a0f63..401e8968fd68 100644
+--- a/pkgs/applications/science/math/singular/default.nix
++++ b/pkgs/applications/science/math/singular/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, gmp, bison, perl, autoconf, ncurses, readline, coreutils, pkgconfig
+ , asLibsingular ? false
++, autoreconfHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,8 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1j4mcpnwzdp3h4qspk6ww0m67rmx4s11cy17pvzbpf70lm0jzzh2";
+   };
+ 
+-  buildInputs = [ gmp perl ncurses readline ];
+-  nativeBuildInputs = [ autoconf bison pkgconfig ];
++  buildInputs = [ autoreconfHook gmp perl ncurses readline ];
++  nativeBuildInputs = [ bison pkgconfig ];
+ 
+   preConfigure = ''
+     find . -type f -exec sed -e 's@/bin/rm@${coreutils}&@g' -i '{}' ';'
+@@ -48,6 +49,6 @@ stdenv.mkDerivation rec {
+     platforms = subtractLists platforms.i686 platforms.linux;
+     license = licenses.gpl3; # Or GPLv2 at your option - but not GPLv4
+     homepage = http://www.singular.uni-kl.de/index.php;
+-    downloadPage = "http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/";
++    downloadPage = http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/;
+   };
+ }
