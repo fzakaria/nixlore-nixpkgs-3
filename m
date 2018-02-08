@@ -1,17 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] singular: run autoreconfHook
-Date: Thu, 08 Feb 2018 16:50:16 +0000
-Message-ID: <34724.c364174567@nixpkgs.nixlore.dev>
-In-Reply-To: <34724@nixpkgs.nixlore.dev>
-References: <34724@nixpkgs.nixlore.dev>
+Subject: Re: Could Hydra build haskell packages for the latest compiler on release branches?
+Date: Thu, 08 Feb 2018 16:57:05 +0000
+Message-ID: <34666.c364176920@nixpkgs.nixlore.dev>
+In-Reply-To: <34666@nixpkgs.nixlore.dev>
+References: <34666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724#issuecomment-364174567
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34666#issuecomment-364176920
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at https://github.com/cschwan/sage-on-gentoo/blob/master/sci-mathematics/sage/sage-8.1-r2.ebuild shows that one needs to patch the sage script (that's baaad).
-I am adding a `hostSingular ? false` parameter to build with host singular.
-And a shellHook to export out=/tmp into sage otherwise the nix-shell tries to write in the store.
+> Considering stable is not rebuild as often as unstable is I suppose it could be fine for stable?
+
+That would certainly satisfy my needs, as far as I can tell.
