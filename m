@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: Fix #30902
-Date: Thu, 08 Feb 2018 16:14:47 +0000
-Message-ID: <34444.c364162512@nixpkgs.nixlore.dev>
-In-Reply-To: <34444@nixpkgs.nixlore.dev>
-References: <34444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skopeo: remove the patch by setting a variable at build time
+Date: Thu, 08 Feb 2018 16:18:03 +0000
+Message-ID: <34446.c364163546@nixpkgs.nixlore.dev>
+In-Reply-To: <34446@nixpkgs.nixlore.dev>
+References: <34446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34444#issuecomment-364162512
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34446#issuecomment-364163546
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat have time to luck at this? I'll track down the rebuilds cause, but I think the basic concept isn't going to change to much from this.
+@GrahamcOfBorg build skopeo
