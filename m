@@ -1,19 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpdf: init at 1.7.2
-Date: Thu, 08 Feb 2018 12:45:44 +0000
-Message-ID: <34733.rc166922257@nixpkgs.nixlore.dev>
-In-Reply-To: <34733.rc166921357@nixpkgs.nixlore.dev>
-References: <34733@nixpkgs.nixlore.dev> <34733.rc166921357@nixpkgs.nixlore.dev>
+Subject: Should INSTALL_BASE be used instead of PREFIX for buildPerlPackage?
+Date: Thu, 08 Feb 2018 12:51:55 +0000
+Message-ID: <34735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34733#discussion_r166922257
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34735
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fpdf/default.nix b/pkgs/development/python-modules/fpdf/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, lib, writeText, buildPythonPackage, fetchPypi }:
+I'm not too familiar with the perl ecosystem but as far as I can tell, things that have a Makefile.PL use MakeMaker, and the documentation says INSTALL_BASE is the more "PREFIX" of the two?:
+http://search.cpan.org/~bingos/ExtUtils-MakeMaker-7.30/lib/ExtUtils/MakeMaker.pm#INSTALL_BASE
 
-Just make sure to remove them with the next update. Not important right now.
+https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/development/perl-modules/generic/builder.sh#L28
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34735
