@@ -1,15 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildLinux: add overrides for modules
-Date: Thu, 08 Feb 2018 13:13:11 +0000
-Message-ID: <34672.c364107521@nixpkgs.nixlore.dev>
-In-Reply-To: <34672@nixpkgs.nixlore.dev>
-References: <34672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aioimaplib: init at 0.7.13
+Date: Thu, 08 Feb 2018 13:35:29 +0000
+Message-ID: <34596.c364112810@nixpkgs.nixlore.dev>
+In-Reply-To: <34596@nixpkgs.nixlore.dev>
+References: <34596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34672#issuecomment-364107521
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34596#issuecomment-364112810
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 @dezgeg follow up of the previous kernel patch. Seems like changing the base branch against which to evaluate the PR confused the bot.
+It seems like this package is broken on Darwin and on aarch64.
+I have opened an upstream issue: https://github.com/bamthomas/aioimaplib/issues/32
+
+@GrahamcOfBorg build python3.pkgs.aioimaplib
