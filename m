@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mysql: properly quote database.name
-Date: Thu, 08 Feb 2018 05:56:48 +0000
-Message-ID: <33821.c364010855@nixpkgs.nixlore.dev>
-In-Reply-To: <33821@nixpkgs.nixlore.dev>
-References: <33821@nixpkgs.nixlore.dev>
+Subject: Re: wildmidi: Outdated & open issues (CVE-2017-11661, CVE-2017-11662, CVE-2017-11663, CVE-2017-11664)
+Date: Thu, 08 Feb 2018 11:17:44 +0000
+Message-ID: <33877.closed.1518088664@nixpkgs.nixlore.dev>
+In-Reply-To: <33877@nixpkgs.nixlore.dev>
+References: <33877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33821#issuecomment-364010855
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33877
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone please merge?
+Closed.
