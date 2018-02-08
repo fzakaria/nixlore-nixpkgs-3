@@ -1,15 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pecan: remove superfluous patch
-Date: Thu, 08 Feb 2018 14:16:19 +0000
-Message-ID: <34736.merged.1518099379@nixpkgs.nixlore.dev>
-In-Reply-To: <34736@nixpkgs.nixlore.dev>
-References: <34736@nixpkgs.nixlore.dev>
+Subject: Re: gradle dist - Failed to load native library 'libnative-platform.so' for Linux amd64
+Date: Thu, 08 Feb 2018 14:17:52 +0000
+Message-ID: <34707.c364124663@nixpkgs.nixlore.dev>
+In-Reply-To: <34707@nixpkgs.nixlore.dev>
+References: <34707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34736
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34707#issuecomment-364124663
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec506fdfbce811ad50037316dd4d19af1d4e3bdd.
+@NeQuissimus Your suggestion worked in the end by setting `GRADLE_USER_HOME` I just did not apply at the right place, had to go before `gradle dist`:
+
+```
+  buildPhase = ''
+    export GRADLE_USER_HOME="/tmp"
+    gradle dist
+  '';
+```
+
+Thank you. I think the issue can be closed now.
