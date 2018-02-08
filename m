@@ -1,17 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could Hydra build haskell packages for the latest compiler on release branches?
-Date: Thu, 08 Feb 2018 16:57:05 +0000
-Message-ID: <34666.c364176920@nixpkgs.nixlore.dev>
-In-Reply-To: <34666@nixpkgs.nixlore.dev>
-References: <34666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [WIP] Doxygen Docs for Nixpkgs Internals
+Date: Thu, 08 Feb 2018 16:57:29 +0000
+Message-ID: <34558.c364177056@nixpkgs.nixlore.dev>
+In-Reply-To: <34558@nixpkgs.nixlore.dev>
+References: <34558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34666#issuecomment-364176920
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34558#issuecomment-364177056
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Considering stable is not rebuild as often as unstable is I suppose it could be fine for stable?
+@FRidh With that option enabled, I just have to add Doxygen generation to doc/default.nix and tell the docstring builder to look at its output.
 
-That would certainly satisfy my needs, as far as I can tell.
+I've now labelled strings.nix as a member of `lib` so it shows up [here](http://people.tamu.edu/~luke.adams/doxygen-nixpkgs/modules.html). All functions in other files will show up there as long as they are marked as members of lib. I'm not sure how to get Doxygen to generate docs from .sh files, but it would be trivial to create a markdown file for each one and document it that way
