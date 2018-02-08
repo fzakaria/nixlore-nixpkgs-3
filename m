@@ -1,19 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Overlays: allow overlays to be specified as a file
-Date: Wed, 24 Jan 2018 11:26:43 +0000
-Message-ID: <28228.c360101893@nixpkgs.nixlore.dev>
-In-Reply-To: <28228@nixpkgs.nixlore.dev>
-References: <28228@nixpkgs.nixlore.dev>
+Subject: Re: Package 'yi' is broken
+Date: Thu, 08 Feb 2018 18:50:27 +0000
+Message-ID: <28248.c364211002@nixpkgs.nixlore.dev>
+In-Reply-To: <28248@nixpkgs.nixlore.dev>
+References: <28248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28228#issuecomment-360101893
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28248#issuecomment-364211002
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> - Overlay: function with `self: super:`
-
-~~I would like to see this in. Typically, my expressions are pure; that is, I fetch a version of Nixpkgs with `fetchTarball` and a hash, and when I want to modify Nixpkgs I want to provide an overlay, but not necessarily as a different file. Therefore, I think it should be possible to just pass in a `self: super:` directly as well.~~
-
-Nevermind, the documentation is confusing. When passing directly one needs to pass in the functions, not the files.
+/cc @chris-martin 
+I think this has been fixed in latest unstable
