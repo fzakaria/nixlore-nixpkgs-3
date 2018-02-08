@@ -1,66 +1,60 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] singular: run autoreconfHook
-Date: Thu, 08 Feb 2018 05:10:40 +0000
-Message-ID: <34724.patch.9d57d8e97faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] singular: 3.7 -> 4.1.0
+Date: Thu, 08 Feb 2018 05:10:41 +0000
+Message-ID: <34724.patch.b8f51adf5a91@nixpkgs.nixlore.dev>
 In-Reply-To: <34724@nixpkgs.nixlore.dev>
 References: <34724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724/commits/9d57d8e97faa82f93fd376ded8f295f767871815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724/commits/b8f51adf5a91ce749b72b07fd0c9c26717b5632b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current package complains if you use a different version of automake:
-aclocal.m4:70: AM_PROG_AR is expanded from...
-configure.ac:25: the top level
-configure.ac:23: error: version mismatch.  This is Automake 1.15.1,
-configure.ac:23: but the definition used by this AM_INIT_AUTOMAKE
-configure.ac:23: comes from Automake 1.15.  You should recreate
-configure.ac:23: aclocal.m4 with aclocal and run automake again.
-WARNING: 'automake-1.15' is probably too old.
-         You should only need it if you modified 'Makefile.am' or
-         'configure.ac' or m4 files included by 'configure.ac'.
-         The 'automake' program is part of the GNU Automake package:
-         <http://www.gnu.org/software/automake>
-         It also requires GNU Autoconf, GNU m4 and Perl in order to run:
-         <http://www.gnu.org/software/autoconf>
-         <http://www.gnu.org/software/m4/>
-         <http://www.perl.org/>
-
-run autoreconfHook allows for more flexibility.
 ---
- pkgs/applications/science/math/singular/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../applications/science/math/singular/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
-index 8cd9355a0f63..401e8968fd68 100644
+index 401e8968fd68..aeceba75dea3 100644
 --- a/pkgs/applications/science/math/singular/default.nix
 +++ b/pkgs/applications/science/math/singular/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, gmp, bison, perl, autoconf, ncurses, readline, coreutils, pkgconfig
- , asLibsingular ? false
-+, autoreconfHook
- }:
+@@ -5,20 +5,24 @@
  
  stdenv.mkDerivation rec {
-@@ -11,8 +12,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1j4mcpnwzdp3h4qspk6ww0m67rmx4s11cy17pvzbpf70lm0jzzh2";
+   name = "singular-${version}";
+-  version="3-1-7";
++  version="4-1-0";
+ 
+   src = fetchurl {
+-    url = "http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/${version}/Singular-${version}.tar.gz";
+-    sha256 = "1j4mcpnwzdp3h4qspk6ww0m67rmx4s11cy17pvzbpf70lm0jzzh2";
++    url = "http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/${version}/singular-4.1.0p3.tar.gz";
++    sha256 = "105zs3zk46b1cps403ap9423rl48824ap5gyrdgmg8fma34680a4";
    };
  
--  buildInputs = [ gmp perl ncurses readline ];
--  nativeBuildInputs = [ autoconf bison pkgconfig ];
-+  buildInputs = [ autoreconfHook gmp perl ncurses readline ];
-+  nativeBuildInputs = [ bison pkgconfig ];
+   buildInputs = [ autoreconfHook gmp perl ncurses readline ];
+   nativeBuildInputs = [ bison pkgconfig ];
  
++  postPatch=''
++    patchShebangs libpolys/tests/cxxtestgen.pl
++    patchShebangs git-version-gen
++  '';
++
    preConfigure = ''
      find . -type f -exec sed -e 's@/bin/rm@${coreutils}&@g' -i '{}' ';'
-@@ -48,6 +49,6 @@ stdenv.mkDerivation rec {
-     platforms = subtractLists platforms.i686 platforms.linux;
-     license = licenses.gpl3; # Or GPLv2 at your option - but not GPLv4
-     homepage = http://www.singular.uni-kl.de/index.php;
--    downloadPage = "http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/";
-+    downloadPage = http://www.mathematik.uni-kl.de/ftp/pub/Math/Singular/SOURCES/;
-   };
- }
+     find . -type f -exec sed -e 's@/bin/uname@${coreutils}&@g' -i '{}' ';'
+-    ${stdenv.lib.optionalString asLibsingular ''NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DLIBSINGULAR"''}
+   '';
+ 
+   hardeningDisable = stdenv.lib.optional stdenv.isi686 "stackprotector";
+@@ -29,7 +33,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p "$out"
+     cp -r Singular/LIB "$out/LIB"
+-    make install${stdenv.lib.optionalString asLibsingular "-libsingular"}
++    make install
+ 
+     binaries="$(find "$out"/* \( -type f -o -type l \) -perm -111 \! -name '*.so' -maxdepth 1)"
+     ln -s "$out"/*/{include,lib} "$out"
