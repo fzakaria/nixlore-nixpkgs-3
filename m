@@ -1,43 +1,66 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] cataclysm-dda{,-git}: miscellaneous updates
-Date: Thu, 08 Feb 2018 08:36:44 +0000
-Message-ID: <34729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] cataclysm-dda{,-git}: clean up
+Date: Thu, 08 Feb 2018 08:36:45 +0000
+Message-ID: <34729.patch.27ec2df59eb0@nixpkgs.nixlore.dev>
+In-Reply-To: <34729@nixpkgs.nixlore.dev>
+References: <34729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34729/commits/27ec2df59eb0d69883f696b217994157f837cd3f
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Basically maintenances of cataclysm-dda{,-git} packages.
-
-###### Things done
-
-- Maintenance things
-    - Update homepage
-    - Clean up old codes
-    - Fix the stable version's dependency to ncurses5
-    - Change the git version's version display in the title, as it was still 0.C
-
-- Minor enhancements
-    - Add Linux desktop launcher
-    - Add option to install the console version (no tiles): e.g., `cataclysm-dda.override { tiles = false; }`
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Remove cmath include (introduced by 97c484a) since the current gcc/clang
+  works fine without it.
+- Suppress known compiler warnings instead of removing -Werror flag.
 ---
+ pkgs/games/cataclysm-dda/default.nix | 10 +++++-----
+ pkgs/games/cataclysm-dda/git.nix     |  5 -----
+ 2 files changed, 5 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34729
-base-commit: 1307ffdcd28d3c0d2a38e734dd3c7e267b44dc6a
+diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
+index be6f32654305..541b174cc6a9 100644
+--- a/pkgs/games/cataclysm-dda/default.nix
++++ b/pkgs/games/cataclysm-dda/default.nix
+@@ -22,11 +22,6 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs .
+-    sed -i Makefile \
+-      -e 's,-Werror,,g'
+-
+-    sed '1i#include <cmath>' \
+-      -i src/{crafting,skill,weather_data,melee,vehicle,overmap,iuse_actor}.cpp
+   '';
+ 
+   makeFlags = [
+@@ -35,6 +30,11 @@ stdenv.mkDerivation rec {
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [
+     "NATIVE=osx CLANG=1"
+     "OSX_MIN=10.6"  # SDL for macOS only supports deploying on 10.6 and above
++  ] ++ stdenv.lib.optionals stdenv.cc.isGNU [
++    "WARNINGS+=-Wno-deprecated-declarations"
++    "WARNINGS+=-Wno-ignored-attributes"
++  ] ++ stdenv.lib.optionals stdenv.cc.isClang [
++    "WARNINGS+=-Wno-inconsistent-missing-override"
+   ];
+ 
+   postBuild = stdenv.lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
+index 3d8ec7d68448..ac2c1f9fdb16 100644
+--- a/pkgs/games/cataclysm-dda/git.nix
++++ b/pkgs/games/cataclysm-dda/git.nix
+@@ -21,11 +21,6 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs .
+-    sed -i Makefile \
+-      -e 's,-Werror,,g'
+-
+-    sed '1i#include <cmath>' \
+-      -i src/{crafting,skill,weather_data,melee,vehicle,overmap,iuse_actor}.cpp
+   '';
+ 
+   makeFlags = [
