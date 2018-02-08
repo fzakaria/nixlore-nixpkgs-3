@@ -1,41 +1,21 @@
-From: "Florian Baumann" <flo@noqqe.de>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Multiple users with hashedPassword is broken in mosquitto
-Date: Thu, 08 Feb 2018 21:46:34 +0000
-Message-ID: <34753.patch.7e76b127cd36@nixpkgs.nixlore.dev>
-In-Reply-To: <34753@nixpkgs.nixlore.dev>
-References: <34753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: s/pkgs.fedoraproject.org/src.fedoraproject.org/
+Date: Thu, 08 Feb 2018 21:50:18 +0000
+Message-ID: <34754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34753/commits/7e76b127cd36d0310fdf98afd66e1999b4fc0d35
-X-GitHub-Login: noqqe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34754
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have more than 1 User with hasedPassword Option set it generates
+Upstream killed the pkgs server but src continues to serve up the exact same content, so we can just point there and all hashes should be unchanged.
 
-```
-rm -f /var/lib/mosquitto/passwd
-touch /var/lib/mosquitto/passwd
-echo 'user1:$6$xxx' > /var/lib/mosquitto/passwd
-echo 'user2:$6$xxx' > /var/lib/mosquitto/passwd
-```
+see also #34750 
 
-Which ends up in only having 1 user.
+(morally a cherry-pick of dfd300c81dfb7292d26cfbce3df9717ea408e410)
+
 ---
- nixos/modules/services/networking/mosquitto.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
-index 273ca797b98d..d8135f4d0ffa 100644
---- a/nixos/modules/services/networking/mosquitto.nix
-+++ b/nixos/modules/services/networking/mosquitto.nix
-@@ -212,7 +212,7 @@ in
-       '' + concatStringsSep "\n" (
-         mapAttrsToList (n: c:
-           if c.hashedPassword != null then
--            "echo '${n}:${c.hashedPassword}' > ${cfg.dataDir}/passwd"
-+            "echo '${n}:${c.hashedPassword}' >> ${cfg.dataDir}/passwd"
-           else optionalString (c.password != null)
-             "${pkgs.mosquitto}/bin/mosquitto_passwd -b ${cfg.dataDir}/passwd ${n} ${c.password}"
-         ) cfg.users);
+GitHub: https://github.com/NixOS/nixpkgs/pull/34754
+base-commit: 8f08cc48a900edc2557abc04041fe0092163d1d9
