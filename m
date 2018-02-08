@@ -1,50 +1,50 @@
 From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] elpa-packages: 2018-02-07
-Date: Thu, 08 Feb 2018 01:00:53 +0000
-Message-ID: <34721.patch.4dda0dbc3d82@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] org-packages: 2018-02-07
+Date: Thu, 08 Feb 2018 01:00:54 +0000
+Message-ID: <34721.patch.7e9d21414dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <34721@nixpkgs.nixlore.dev>
 References: <34721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34721/commits/4dda0dbc3d8268bd3b986133e5e193fb82253b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34721/commits/7e9d21414dc6b9d8850f72a4f5584dcb19366410
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/elpa-generated.nix           | 12 ++++++------
+ .../editors/emacs-modes/org-generated.nix            | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
-index 9d37287d84a7..233520f8fc62 100644
---- a/pkgs/applications/editors/emacs-modes/elpa-generated.nix
-+++ b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
-@@ -768,10 +768,10 @@
-     el-search = callPackage ({ cl-print, elpaBuild, emacs, fetchurl, lib, stream }:
-     elpaBuild {
-         pname = "el-search";
--        version = "1.5.3";
-+        version = "1.5.4";
+diff --git a/pkgs/applications/editors/emacs-modes/org-generated.nix b/pkgs/applications/editors/emacs-modes/org-generated.nix
+index f74ae6ab3811..f011d361cbcb 100644
+--- a/pkgs/applications/editors/emacs-modes/org-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/org-generated.nix
+@@ -1,10 +1,10 @@
+ { callPackage }: {
+     org = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
+         pname = "org";
+-        version = "20180129";
++        version = "20180205";
          src = fetchurl {
--          url = "https://elpa.gnu.org/packages/el-search-1.5.3.tar";
--          sha256 = "095gpanpf88j65cbf4r6c787qxi07kqpvdsh0dsdpg9m3ivmxbra";
-+          url = "https://elpa.gnu.org/packages/el-search-1.5.4.tar";
-+          sha256 = "1k0makrk3p6hknpnr3kbiszqzw3rpw18gnx2m8scr9vv0wif4qmk";
+-          url = "https://orgmode.org/elpa/org-20180129.tar";
+-          sha256 = "0cwxqr34c77qmv7flcpd46qwkn0nzli21s3m9km00mwc8xy308n4";
++          url = "https://orgmode.org/elpa/org-20180205.tar";
++          sha256 = "03045w9pr45byrj7wqzkb6i56d4r7xykfr066qmywspk764wmfyh";
          };
-         packageRequires = [ cl-print emacs stream ];
+         packageRequires = [];
          meta = {
-@@ -1637,10 +1637,10 @@
+@@ -14,10 +14,10 @@
        }) {};
-     paced = callPackage ({ async, elpaBuild, emacs, fetchurl, lib }: elpaBuild {
-         pname = "paced";
--        version = "1.0.1";
-+        version = "1.1.2";
+     org-plus-contrib = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
+         pname = "org-plus-contrib";
+-        version = "20180129";
++        version = "20180205";
          src = fetchurl {
--          url = "https://elpa.gnu.org/packages/paced-1.0.1.tar";
--          sha256 = "1y2sl3iqz2vjgkbc859sm3h9jhnrgla9ynazy9d5rql0nsb6sn8p";
-+          url = "https://elpa.gnu.org/packages/paced-1.1.2.tar";
-+          sha256 = "1hxbzlzmlndj2gs9n741whi7rj6vbcnxdn89lg2l0997pqmsx58y";
+-          url = "https://orgmode.org/elpa/org-plus-contrib-20180129.tar";
+-          sha256 = "1bk7jmizlvfbq2bbis3kal8nllxj752a8dkq7j68q6kfbc6w1z24";
++          url = "https://orgmode.org/elpa/org-plus-contrib-20180205.tar";
++          sha256 = "0pbs3b0miqmpjw3d6mcw61dqyy6gnpdq6m18xmkbfvk5nn9lv7i6";
          };
-         packageRequires = [ async emacs ];
+         packageRequires = [];
          meta = {
