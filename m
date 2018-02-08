@@ -1,27 +1,27 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma: 5.11.5 -> 5.12.1
-Date: Thu, 08 Feb 2018 07:54:56 +0000
-Message-ID: <34726.rc166853562@nixpkgs.nixlore.dev>
-In-Reply-To: <34726.rc166845549@nixpkgs.nixlore.dev>
-References: <34726@nixpkgs.nixlore.dev> <34726.rc166845549@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2018 07:55:04 +0000
+Message-ID: <34726.rc166853580@nixpkgs.nixlore.dev>
+In-Reply-To: <34726.rc166845455@nixpkgs.nixlore.dev>
+References: <34726@nixpkgs.nixlore.dev> <34726.rc166845455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34726#discussion_r166853562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34726#discussion_r166853580
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
-> @@ -21,24 +21,18 @@ mkDerivation {
+> diff --git a/pkgs/desktops/plasma-5/kde-gtk-config/default.nix b/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
+> @@ -2,19 +2,20 @@
 > [...]
-> -        url = "https://github.com/KDE/kwin/commit/cd544890ced4192.diff";
-> -        sha256 = "0z5nbcg712v10mskb7r9v0jcx5h8q4ixb7fjbb0kicmzsc266yd5";
-> -    })]
-> -    ;
-> +  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
->    CXXFLAGS = [
->      ''-DNIXPKGS_XWAYLAND=\"${lib.getBin xwayland}/bin/Xwayland\"''
-> +    "-I${lib.getDev kwayland}/include/KF5"
+>  
+>  mkDerivation {
+>    name = "kde-gtk-config";
+>    nativeBuildInputs = [ extra-cmake-modules ];
+>    buildInputs = [
+>      ki18n kio glib gtk2 gtk3 karchive kcmutils kconfigwidgets kiconthemes
+> -    knewstuff
+> +    knewstuff gsettings_desktop_schemas gsettings_desktop_schemas
 
-This is a much better fix. Changed to your patch :)
+Just a mistake. Fixed!
