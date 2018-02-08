@@ -1,56 +1,141 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] google-app-engine-go-sdk: use fetchSources
-Date: Thu, 08 Feb 2018 21:51:41 +0000
-Message-ID: <34755.patch.aa8f71dd3235@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] thanks to guillaume maudoux for the original idea
+Date: Thu, 08 Feb 2018 21:51:42 +0000
+Message-ID: <34755.patch.7ad69976f433@nixpkgs.nixlore.dev>
 In-Reply-To: <34755@nixpkgs.nixlore.dev>
 References: <34755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755/commits/aa8f71dd323548cf9852fdbdc85a98c7b9e55f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755/commits/7ad69976f433cecad866f0e0b41b8cb9736f6ef8
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-app-engine-go-sdk/default.nix      | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+nix-prefetch-url, but that directly replaces the sha256 in the file
 
-diff --git a/pkgs/development/tools/google-app-engine-go-sdk/default.nix b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
-index c85186e1c0b2..b9c30d746c90 100644
---- a/pkgs/development/tools/google-app-engine-go-sdk/default.nix
-+++ b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
-@@ -1,21 +1,21 @@
--{ stdenv, fetchzip, python27, python27Packages, makeWrapper }:
-+{ stdenv, fetchzip, fetchSources, python27, python27Packages, makeWrapper }:
- 
- with python27Packages;
- 
- stdenv.mkDerivation rec {
-   name = "google-app-engine-go-sdk-${version}";
-   version = "1.9.61";
--  src =
--    if stdenv.system == "x86_64-linux" then
--      fetchzip {
--        url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_linux_amd64-${version}.zip";
--        sha256 = "1i2j9ympl1218akwsmm7yb31v0gibgpzlb657bcravi1irfv1hhs";
--      }
--    else
--      fetchzip {
--        url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_darwin_amd64-${version}.zip";
--        sha256 = "0s8sqyc72lnc7dxd4cl559gyfx83x71jjpsld3i3nbp3mwwamczp";
--      };
-+  src = fetchSources {
-+    x86_64-linux = fetchzip {
-+      url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_linux_amd64-${version}.zip";
-+      sha256 = "1i2j9ympl1218akwsmm7yb31v0gibgpzlb657bcravi1irfv1hhs";
-+    };
-+    x86_64-darwin = fetchzip {
-+      url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_darwin_amd64-${version}.zip";
-+      sha256 = "0s8sqyc72lnc7dxd4cl559gyfx83x71jjpsld3i3nbp3mwwamczp";
-+    };
-+  } stdenv.system;
+nix edit
+
+supports fetchSources
+
+TODO: support all the `nix edit` options
+---
+ nix-update-src.sh | 109 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+ create mode 100755 nix-update-src.sh
+
+diff --git a/nix-update-src.sh b/nix-update-src.sh
+new file mode 100755
+index 000000000000..d193901ec99d
+--- /dev/null
++++ b/nix-update-src.sh
+@@ -0,0 +1,109 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p jshon diffutils
++#
++# TODO: copy usage from `nix edit`
++# Usage: nix-update-sha [-f <file>]<INSTALLABLE>
++#
++# Example: nix-update-src.sh nixpkgs.hello
 +
- 
-   buildInputs = [python27 makeWrapper];
- 
++# FIXME: find a nix replacement for nix-prefetch-url
++
++set -euo pipefail
++
++usage() {
++  echo "Usage: $0 [-f <file>] <INSTALLABLE>" >&2
++  exit 1
++}
++
++main () {
++  set -eu
++
++  ### command-line parsing
++  local nix_args=()
++  while getopts ":f:" o; do
++    case "${o}" in
++      f)
++        nix_args+=(-f "${OPTARG}")
++        ;;
++      *)
++        usage
++        ;;
++    esac
++  done
++  shift $((OPTIND-1))
++
++  local drvAttr=$1
++  [[ -z $drvAttr ]] && usage
++
++  ### drvAttr heuristics
++
++  # add the .src attribute if it exists
++  if nixFile "$drvAttr.src" "${nix_args[@]}" &>/dev/null; then
++    log "switching from $drvAttr to $drvAttr.src"
++    drvAttr=$drvAttr.src
++  fi
++
++  # look if the derivation has multiple sources
++  if nixFile "$drvAttr.sources" "${nix_args[@]}" 2>/dev/null; then
++    nixKeys "$drvAttr.sources" "${nix_args[@]}"
++    for key in $(nixKeys "$drvAttr.sources" "${nix_args[@]}"); do
++      updateSha "$drvAttr.sources.$key" "${nix_args[@]}"
++    done
++  else
++    updateSha "$drvAttr" "${nix_args[@]}"
++  fi
++}
++
++updateSha() {
++  set -eu
++  local drvAttr=$1
++  local oldHash newHash hashMethod hashFile
++  shift
++
++  log "Updating $drvAttr"
++
++  # Get the old hash
++  oldHash=$(nixEval "$drvAttr.outputHash" "$@" --raw)
++
++  log "Fetching source..."
++  newHash=$(nix-prefetch-url -A "$drvAttr")
++
++  if [[ "$oldHash" = "$newHash" ]]; then
++    log "Hash unchanged. All good."
++    return 0
++  fi
++
++  log "Looking for file to update"
++  hashMethod=$(nixEval "$drvAttr.outputHashAlgo" "$@" --raw)
++  hashFile=$(nixFile "$drvAttr.$hashMethod" "$@")
++  if [[ ! -f "$hashFile" ]]; then
++    log "ERROR: file '$hashFile' with method '$hashMethod' not found"
++    return 1
++  fi
++
++  log "Rewriting hash $oldHash to $newHash"
++  replaceSha "$hashFile" "$oldHash" "$newHash"
++}
++
++replaceSha () {
++  local file=$1 old=$2 new=$3
++  diff -U3 "$file" <(sed -e "s/$old/$new/" "$file") --color || true
++  sed -e "s/$old/$new/" -i "$file"
++}
++
++nixKeys () {
++  nixEval "$@" --json | jshon -k
++}
++
++nixEval () {
++  nix eval "$@"
++}
++
++nixFile () {
++  EDITOR=echo nix edit "$@"
++}
++
++log () { echo >&2; echo "$@" >&2; }
++
++# Run the stuff!
++main "$@"
