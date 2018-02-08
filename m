@@ -1,19 +1,32 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: init at 1.3.0
-Date: Thu, 08 Feb 2018 09:25:00 +0000
-Message-ID: <34635.r95002361@nixpkgs.nixlore.dev>
-In-Reply-To: <34635@nixpkgs.nixlore.dev>
-References: <34635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotty: 0.4.0 -> 0.6.0
+Date: Thu, 08 Feb 2018 09:26:27 +0000
+Message-ID: <34730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34635#pullrequestreview-95002361
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34730
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+New version of dotty : https://github.com/lampepfl/dotty/releases/tag/0.6.0-RC1
 
-Built and executed.
+###### Things done
 
-Reviewed-by: nlewo <nlewo@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34730
+base-commit: 7876f667b8c97885396d5a404c91ac87e5555e7a
