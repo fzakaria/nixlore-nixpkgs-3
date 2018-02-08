@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Phase out/deprecate polipo caching proxy from nixpkgs and nixos
-Date: Thu, 08 Feb 2018 17:55:10 +0000
-Message-ID: <33709.c364194666@nixpkgs.nixlore.dev>
-In-Reply-To: <33709@nixpkgs.nixlore.dev>
-References: <33709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.mysql: properly quote database.name
+Date: Thu, 08 Feb 2018 22:58:26 +0000
+Message-ID: <33821.c364277890@nixpkgs.nixlore.dev>
+In-Reply-To: <33821@nixpkgs.nixlore.dev>
+References: <33821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33709#issuecomment-364194666
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33821#issuecomment-364277890
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc: @Phreedom, @ehmry again, to be sure.  https://github.com/NixOS/nixpkgs/commit/9d5ab32f012c2169ca131f01b9163b5878ef01a1
+Thank you!
