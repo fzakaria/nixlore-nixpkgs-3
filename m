@@ -1,17 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [WIP] Doxygen Docs for Nixpkgs Internals
-Date: Thu, 08 Feb 2018 16:57:29 +0000
-Message-ID: <34558.c364177056@nixpkgs.nixlore.dev>
-In-Reply-To: <34558@nixpkgs.nixlore.dev>
-References: <34558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tor: add hiddenServices.<name>.authorizeClient
+Date: Thu, 08 Feb 2018 17:08:45 +0000
+Message-ID: <34690.merged.1518109725@nixpkgs.nixlore.dev>
+In-Reply-To: <34690@nixpkgs.nixlore.dev>
+References: <34690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34558#issuecomment-364177056
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34690
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh With that option enabled, I just have to add Doxygen generation to doc/default.nix and tell the docstring builder to look at its output.
-
-I've now labelled strings.nix as a member of `lib` so it shows up [here](http://people.tamu.edu/~luke.adams/doxygen-nixpkgs/modules.html). All functions in other files will show up there as long as they are marked as members of lib. I'm not sure how to get Doxygen to generate docs from .sh files, but it would be trivial to create a markdown file for each one and document it that way
+Merged into master as 65e6fbf2b5c4c7b2dba0d02369f65870496b7197.
