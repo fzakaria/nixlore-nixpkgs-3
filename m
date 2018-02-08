@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] v8_3_16_14: fix on darwin
-Date: Thu, 08 Feb 2018 20:20:39 +0000
-Message-ID: <34685.c364236258@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2018 20:22:19 +0000
+Message-ID: <34685.c364236691@nixpkgs.nixlore.dev>
 In-Reply-To: <34685@nixpkgs.nixlore.dev>
 References: <34685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34685#issuecomment-364236258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34685#issuecomment-364236691
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34685&attempt_id=d4ed2dcf-1863-47ea-8e28-93dc470d959f)
+Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34685&attempt_id=a52ff8eb-8209-436f-96be-b876d8eebd45)
 
 Partial log (click to expand)
 ```
-../src/x64/assembler-x64.h:468:40: error: 'V8_UINT64_C' was not declared in this scope
-     return (supported_ & (V8_UINT64_C(1) << f)) != 0;
-                                        ^
-make: *** [tools/gyp/v8_base.target.mk:225: /build/v8-3.16.14.11/out/Release/obj.target/v8_base/src/hydrogen.o] Error 1
-make: *** [tools/gyp/v8_base.target.mk:225: /build/v8-3.16.14.11/out/Release/obj.target/v8_base/src/codegen.o] Error 1
-make: *** [tools/gyp/v8_base.target.mk:225: /build/v8-3.16.14.11/out/Release/obj.target/v8_base/src/jsregexp.o] Error 1
-make: *** [tools/gyp/v8_base.target.mk:225: /build/v8-3.16.14.11/out/Release/obj.target/v8_base/src/lithium-allocator.o] Error 1
-make: Leaving directory '/build/v8-3.16.14.11/out'
-builder for '/nix/store/aqfpq4vrw87l23clgvwdni61p1m8l9as-v8-3.16.14.11.drv' failed with exit code 2
-error: build of '/nix/store/aqfpq4vrw87l23clgvwdni61p1m8l9as-v8-3.16.14.11.drv' failed
+'include/v8-testing.h' -> '/nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11/include/v8-testing.h'
+'include/v8.h' -> '/nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11/include/v8.h'
+'include/v8stdint.h' -> '/nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11/include/v8stdint.h'
+'include/v8-debug.h' -> '/nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11/include/v8-debug.h'
+'include/v8-profiler.h' -> '/nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11/include/v8-profiler.h'
+post-installation fixup
+strip is /nix/store/5a88zk3jgimdmzg8rfhvm93kxib3njf9-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11/lib  /nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11/bin
+patching script interpreter paths in /nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11
+/nix/store/bsibdfvx0pmhh9bi9k6fc83s3byg89hp-v8-3.16.14.11
 ```
