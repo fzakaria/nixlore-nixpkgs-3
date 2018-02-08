@@ -1,37 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "oblivia-simplex" <oblivia-simplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] rename: nitpicks
-Date: Thu, 08 Feb 2018 00:16:58 +0000
-Message-ID: <34719.patch.d6904dddc346@nixpkgs.nixlore.dev>
-In-Reply-To: <34719@nixpkgs.nixlore.dev>
-References: <34719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated Electrum-Dash Wallet Package
+Date: Thu, 08 Feb 2018 00:50:07 +0000
+Message-ID: <34720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34719/commits/d6904dddc346bf0774e4d4ac44e7a5b45fbb5964
-X-GitHub-Login: mkgvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34720
+X-GitHub-Login: oblivia-simplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rename/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
+The existing electrum-dash package is quite a few version numbers behind (2.4.1 vs 2.9.3.1). The list of default servers it provides are no longer active, and there are, I believe, at least one or two security vulnerabilities in the old code.
 
-diff --git a/pkgs/tools/misc/rename/default.nix b/pkgs/tools/misc/rename/default.nix
-index 5762ae7c780d..e30c2e89349d 100644
---- a/pkgs/tools/misc/rename/default.nix
-+++ b/pkgs/tools/misc/rename/default.nix
-@@ -9,11 +9,10 @@ buildPerlPackage rec {
-     rev = "d46f1d0ced25dc5849acb5d5974a3e2e9d97d536";
-     sha256 = "0qahs1cqfaci2hdf1xncrz4k0z5skkfr43apnm3kybs7za33apzw";
-   };
--  outputs = [ "out" ];
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Rename files according to a Perl rewrite expression";
-     homepage = http://search.cpan.org/~pederst/rename-1.9/bin/rename.PL;
--    maintainers = with stdenv.lib.maintainers; [ mkg ];
--    license = with stdenv.lib.licenses; [ gpl1Plus ];
-+    maintainers = with maintainers; [ mkg ];
-+    license = with licenses; [ gpl1Plus ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34720
+base-commit: c46a833e6c91d50ef1adbd9ca0eec444b8300604
