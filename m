@@ -1,63 +1,56 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mlton: use fetchSources
-Date: Thu, 08 Feb 2018 21:51:40 +0000
-Message-ID: <34755.patch.3517bfa77f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] google-app-engine-go-sdk: use fetchSources
+Date: Thu, 08 Feb 2018 21:51:41 +0000
+Message-ID: <34755.patch.aa8f71dd3235@nixpkgs.nixlore.dev>
 In-Reply-To: <34755@nixpkgs.nixlore.dev>
 References: <34755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755/commits/3517bfa77f02319508be9823225e37ae824ab44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755/commits/aa8f71dd323548cf9852fdbdc85a98c7b9e55f2d
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mlton/default.nix | 28 +++++++++++---------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+ .../google-app-engine-go-sdk/default.nix      | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/compilers/mlton/default.nix b/pkgs/development/compilers/mlton/default.nix
-index 583f6f80137f..0ad5e5cce55e 100644
---- a/pkgs/development/compilers/mlton/default.nix
-+++ b/pkgs/development/compilers/mlton/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, patchelf, gmp }:
-+{ stdenv, fetchurl, fetchSources, patchelf, gmp }:
+diff --git a/pkgs/development/tools/google-app-engine-go-sdk/default.nix b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
+index c85186e1c0b2..b9c30d746c90 100644
+--- a/pkgs/development/tools/google-app-engine-go-sdk/default.nix
++++ b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
+@@ -1,21 +1,21 @@
+-{ stdenv, fetchzip, python27, python27Packages, makeWrapper }:
++{ stdenv, fetchzip, fetchSources, python27, python27Packages, makeWrapper }:
  
- let
-   version = "20130715";
-@@ -13,20 +13,22 @@ in
+ with python27Packages;
+ 
  stdenv.mkDerivation rec {
-   name = "mlton-${version}";
- 
--  binSrc =
--    if stdenv.system == "i686-linux" then (fetchurl {
-+  binSrc = fetchSources {
-+    i686-linux = fetchurl {
-       url = "mirror://sourceforge/project/mlton/mlton/${version}/${name}-1.x86-linux.tgz";
-       sha256 = "1kxjjmnw4xk2d9hpvz43w9dvyhb3025k4zvjx785c33nrwkrdn4j";
--    })
--    else if stdenv.system == "x86_64-linux" then (fetchurl {
--        url = "mirror://sourceforge/project/mlton/mlton/${version}/${name}-1.amd64-linux.tgz";
--        sha256 = "0fyhwxb4nmpirjbjcvk9f6w67gmn2gkz7xcgz0xbfih9kc015ygn";
--    })
--    else if stdenv.system == "x86_64-darwin" then (fetchurl {
--        url = "mirror://sourceforge/project/mlton/mlton/${version}/${name}-1.amd64-darwin.gmp-macports.tgz";
--        sha256 = "044wnh9hhg6if886xy805683k0as347xd37r0r1yi4x7qlxzzgx9";
--    })
--    else throw "Architecture not supported";
+   name = "google-app-engine-go-sdk-${version}";
+   version = "1.9.61";
+-  src =
+-    if stdenv.system == "x86_64-linux" then
+-      fetchzip {
+-        url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_linux_amd64-${version}.zip";
+-        sha256 = "1i2j9ympl1218akwsmm7yb31v0gibgpzlb657bcravi1irfv1hhs";
+-      }
+-    else
+-      fetchzip {
+-        url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_darwin_amd64-${version}.zip";
+-        sha256 = "0s8sqyc72lnc7dxd4cl559gyfx83x71jjpsld3i3nbp3mwwamczp";
+-      };
++  src = fetchSources {
++    x86_64-linux = fetchzip {
++      url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_linux_amd64-${version}.zip";
++      sha256 = "1i2j9ympl1218akwsmm7yb31v0gibgpzlb657bcravi1irfv1hhs";
 +    };
-+
-+    x86_64-linux = fetchurl {
-+      url = "mirror://sourceforge/project/mlton/mlton/${version}/${name}-1.amd64-linux.tgz";
-+      sha256 = "0fyhwxb4nmpirjbjcvk9f6w67gmn2gkz7xcgz0xbfih9kc015ygn";
-+    };
-+
-+    x86_64-darwin = fetchurl {
-+      url = "mirror://sourceforge/project/mlton/mlton/${version}/${name}-1.amd64-darwin.gmp-macports.tgz";
-+      sha256 = "044wnh9hhg6if886xy805683k0as347xd37r0r1yi4x7qlxzzgx9";
++    x86_64-darwin = fetchzip {
++      url = "https://storage.googleapis.com/appengine-sdks/featured/go_appengine_sdk_darwin_amd64-${version}.zip";
++      sha256 = "0s8sqyc72lnc7dxd4cl559gyfx83x71jjpsld3i3nbp3mwwamczp";
 +    };
 +  } stdenv.system;
++
  
-   codeSrc =
-     fetchurl {
+   buildInputs = [python27 makeWrapper];
+ 
