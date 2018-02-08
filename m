@@ -1,73 +1,59 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] fetchSources: introduce new fetcher
-Date: Thu, 08 Feb 2018 21:51:38 +0000
-Message-ID: <34755.patch.eb77c083f284@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mplayer: use fetchSources
+Date: Thu, 08 Feb 2018 21:51:39 +0000
+Message-ID: <34755.patch.d1d03e5fe2b5@nixpkgs.nixlore.dev>
 In-Reply-To: <34755@nixpkgs.nixlore.dev>
 References: <34755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755/commits/eb77c083f28494c1d8e2e0da4f6a4eed60042f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755/commits/d1d03e5fe2b5633ca14b13c874776fce067794eb
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-easy multi-arch support
 ---
- pkgs/build-support/fetchsources/default.nix | 33 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/build-support/fetchsources/default.nix
+ pkgs/applications/video/mplayer/default.nix | 26 ++++++++++++---------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/build-support/fetchsources/default.nix b/pkgs/build-support/fetchsources/default.nix
-new file mode 100644
-index 000000000000..8598349fba5a
---- /dev/null
-+++ b/pkgs/build-support/fetchsources/default.nix
-@@ -0,0 +1,33 @@
-+{ system }:
-+# fetchSources is useful when multiple sources are available for a package,
-+# usually for binary releases.
-+#
-+# Since all the sources are being exposed back in the "sources" attribute,
-+# it allows for hash-updating scripts to update all of them.
-+#
-+# This effectively reserves the "sources" attribute on all the fetchers.
-+#
-+# Example usage:
-+#
-+#    stdenv.mkDerivation {
-+#      name = "foo";
-+#      version = "1.0.0";
-+#
-+#      src = fetchSources {
-+#        x86_64-linux = fetchurl {
-+#          url = "https://foo.com/foo-amd64-${version}.tar.gz";
-+#          sha256 = "...";
-+#        };
-+#
-+#        x86_64-darwin = fetchurl {
-+#          url = "https://foo.com/foo-darwin-${version}.tar.gz";
-+#          sha256 = "...";
-+#        };
-+#      } pkgs.system;
-+#    };
-+#
-+sources: key:
-+  let
-+    fetcher = sources."${key}" or (throw "fetcher for key '${key}' not supported");
-+  in
-+    fetcher // { inherit sources; }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6064c87a251e..ad2ce82b3021 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -281,6 +281,8 @@ with pkgs;
+diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
+index fe6090c3230e..1c054bb884b7 100644
+--- a/pkgs/applications/video/mplayer/default.nix
++++ b/pkgs/applications/video/mplayer/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchpatch, pkgconfig, freetype, yasm, ffmpeg
++{ stdenv, fetchurl, fetchSources, fetchpatch, pkgconfig, freetype, yasm, ffmpeg
+ , aalibSupport ? true, aalib ? null
+ , fontconfigSupport ? true, fontconfig ? null, freefont_ttf ? null
+ , fribidiSupport ? true, fribidi ? null
+@@ -60,16 +60,20 @@ let
+     let
+       dir = http://www.mplayerhq.hu/MPlayer/releases/codecs/;
+     in
+-    if stdenv.system == "i686-linux" then fetchurl {
+-      url = "${dir}/essential-20071007.tar.bz2";
+-      sha256 = "18vls12n12rjw0mzw4pkp9vpcfmd1c21rzha19d7zil4hn7fs2ic";
+-    } else if stdenv.system == "x86_64-linux" then fetchurl {
+-      url = "${dir}/essential-amd64-20071007.tar.bz2";
+-      sha256 = "13xf5b92w1ra5hw00ck151lypbmnylrnznq9hhb0sj36z5wz290x";
+-    } else if stdenv.system == "powerpc-linux" then fetchurl {
+-      url = "${dir}/essential-ppc-20071007.tar.bz2";
+-      sha256 = "18mlj8dp4wnz42xbhdk1jlz2ygra6fbln9wyrcyvynxh96g1871z";
+-    } else null;
++    fetchSources {
++      i686-linux = fetchurl {
++        url = "${dir}/essential-20071007.tar.bz2";
++        sha256 = "18vls12n12rjw0mzw4pkp9vpcfmd1c21rzha19d7zil4hn7fs2ic";
++      };
++      x86_64-linux = fetchurl {
++        url = "${dir}/essential-amd64-20071007.tar.bz2";
++        sha256 = "13xf5b92w1ra5hw00ck151lypbmnylrnznq9hhb0sj36z5wz290x";
++      };
++      powerpc-linux = fetchurl {
++        url = "${dir}/essential-ppc-20071007.tar.bz2";
++        sha256 = "18mlj8dp4wnz42xbhdk1jlz2ygra6fbln9wyrcyvynxh96g1871z";
++      };
++    } stdenv.system;
  
-   fetchgx = callPackage ../build-support/fetchgx { };
- 
-+  fetchSources = callPackage ../build-support/fetchsources { };
-+
-   resolveMirrorURLs = {url}: fetchurl {
-     showURLs = true;
-     inherit url;
+   codecs = if codecs_src != null then stdenv.mkDerivation {
+     name = "MPlayer-codecs-essential-20071007";
