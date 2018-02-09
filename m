@@ -1,27 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
-Date: Fri, 09 Feb 2018 14:47:48 +0000
-Message-ID: <34761.rc167246098@nixpkgs.nixlore.dev>
-In-Reply-To: <34761.rc167243660@nixpkgs.nixlore.dev>
-References: <34761@nixpkgs.nixlore.dev> <34761.rc167243660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor: expose all the bins
+Date: Fri, 09 Feb 2018 14:49:16 +0000
+Message-ID: <34763.c364454121@nixpkgs.nixlore.dev>
+In-Reply-To: <34763@nixpkgs.nixlore.dev>
+References: <34763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167246098
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34763#issuecomment-364454121
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyparser/default.nix b/pkgs/development/python-modules/pyparser/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    owner = "rw_grim";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0aplb4zdpgbpmaw9qj0vr7qip9q5w7sl1m1lp1nc9jmjfij9i0hf";
-> +  };
-> +
-> +  # strictly requires 1.6.5 but nix has 1.6.6 only
-> +  preConfigure = "sed -i 's/1.6.5/1.6.6/' requirements.txt";
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34763&attempt_id=afb62286-7f98-4735-b95d-81e5e3679f97)
 
-You could also create an upstream PR.
+Partial log (click to expand)
+```
+/nix/store/azzhbmh6hpjyg7l3ksmvmr6kv96dcqcq-asciidoctor-1.5.6.1
+```
