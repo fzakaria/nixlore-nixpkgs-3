@@ -1,36 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smplayer: 17.9.0 -> 18.2.2
-Date: Fri, 09 Feb 2018 21:16:43 +0000
-Message-ID: <34784.patch.b70b5a5cd1af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 17.9.0 -> 18.2.2
+Date: Fri, 09 Feb 2018 21:24:58 +0000
+Message-ID: <34784.c364572282@nixpkgs.nixlore.dev>
 In-Reply-To: <34784@nixpkgs.nixlore.dev>
 References: <34784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34784/commits/b70b5a5cd1af7d02840721b5fb977cdcae6416e7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34784#issuecomment-364572282
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/smplayer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34784&attempt_id=812fa97b-c7e0-44a8-ac54-0e7ba86ef23a)
 
-diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
-index e7deccee0d9f..9e547a791a48 100644
---- a/pkgs/applications/video/smplayer/default.nix
-+++ b/pkgs/applications/video/smplayer/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, qmake, qtscript }:
- 
- stdenv.mkDerivation rec {
--  name = "smplayer-17.9.0";
-+  name = "smplayer-18.2.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/smplayer/${name}.tar.bz2";
--    sha256 = "0s9856cmwl829d2xc2ycf97phpv4a2d39ybmnbhsrb07jq5hkw1a";
-+    sha256 = "0q0m9q643z6ih5gkf1fq3d6y99d62yxkhfgap98h251q6kd7dhis";
-   };
- 
-   buildInputs = [ qtscript ];
+Partial log (click to expand)
+```
+sh: -d: not found
+sh: -d: not found
+make[1]: Entering directory '/build/smplayer-18.2.0/src'
+inputdvddirectory.ui -o .ui/ui_inputdvddirectory.h
+/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash: inputdvddirectory.ui: command not found
+make[1]: *** [Makefile:1810: .ui/ui_inputdvddirectory.h] Error 127
+make[1]: Leaving directory '/build/smplayer-18.2.0/src'
+make: *** [Makefile:28: src/smplayer] Error 2
+builder for '/nix/store/bcqi1p036psi9p9nbbnzqr2knzdwiw4p-smplayer-18.2.0.drv' failed with exit code 2
+error: build of '/nix/store/bcqi1p036psi9p9nbbnzqr2knzdwiw4p-smplayer-18.2.0.drv' failed
+```
