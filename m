@@ -1,37 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pytz: 2017.3 -> 2018.3
-Date: Fri, 09 Feb 2018 16:58:31 +0000
-Message-ID: <34769.patch.bd92592e7ed7@nixpkgs.nixlore.dev>
-In-Reply-To: <34769@nixpkgs.nixlore.dev>
-References: <34769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rhash: 1.3.3 -> 2018-02-05
+Date: Fri, 09 Feb 2018 16:58:39 +0000
+Message-ID: <34627.c364492771@nixpkgs.nixlore.dev>
+In-Reply-To: <34627@nixpkgs.nixlore.dev>
+References: <34627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34769/commits/bd92592e7ed7de61ae48c9b84ab15ba2c3c70032
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34627#issuecomment-364492771
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytz/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34627&attempt_id=853578b4-f051-4979-9cf9-2e6cea5bbf93)
 
-diff --git a/pkgs/development/python-modules/pytz/default.nix b/pkgs/development/python-modules/pytz/default.nix
-index 96f0ad136a06..65f3d80bdaa7 100644
---- a/pkgs/development/python-modules/pytz/default.nix
-+++ b/pkgs/development/python-modules/pytz/default.nix
-@@ -2,12 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pytz";
--  version = "2017.3";
-+  version = "2018.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    extension = "zip";
--    sha256 = "fae4cffc040921b8a2d60c6cf0b5d662c1190fe54d718271db4eb17d44a185b7";
-+    sha256 = "410bcd1d6409026fbaa65d9ed33bf6dd8b1e94a499e32168acfc7b332e4095c0";
-   };
- 
-   checkPhase = ''
+Partial log (click to expand)
+```
+/nix/store/j7wl5ab4yr6vnqnxf9kvlp0m8kz1zxf1-rhash-2018-02-05
+```
