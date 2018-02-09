@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flexget: mark as broken
-Date: Fri, 09 Feb 2018 17:18:45 +0000
-Message-ID: <34771.c364498607@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2018 17:33:14 +0000
+Message-ID: <34771.c364502792@nixpkgs.nixlore.dev>
 In-Reply-To: <34771@nixpkgs.nixlore.dev>
 References: <34771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34771#issuecomment-364498607
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34771#issuecomment-364502792
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34771&attempt_id=42ce9387-f62e-4122-ac11-64dcfbc39f69)
-
-Partial log (click to expand)
-```
-Package ‘FlexGet-2.10.82’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/networking/flexget/default.nix:75 is marked as broken, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+full ACK from my side. I had a look at it and tried to fix it, however I don't actively use it, so I decided to stop this for now and I think that marking this as broken is the best option for now.
