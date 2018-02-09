@@ -1,33 +1,47 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asciidoctor: expose all the bins
-Date: Fri, 09 Feb 2018 14:41:49 +0000
-Message-ID: <34763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciidoctor: expose all the bins
+Date: Fri, 09 Feb 2018 14:41:50 +0000
+Message-ID: <34763.patch.6f56749b0717@nixpkgs.nixlore.dev>
+In-Reply-To: <34763@nixpkgs.nixlore.dev>
+References: <34763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34763/commits/6f56749b071741b8f54254c5522e82d37290176e
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-asciidoctor has multiple binaries, expose them all to the user. Fixes #24293
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+asciidoctor has multiple binaries, expose them all to the user
 ---
+ pkgs/tools/typesetting/asciidoctor/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34763
-base-commit: 04051ee9d0a122dc555bf50569ba49f9625351d2
+diff --git a/pkgs/tools/typesetting/asciidoctor/default.nix b/pkgs/tools/typesetting/asciidoctor/default.nix
+index f494f1911593..02b57ee3a13b 100644
+--- a/pkgs/tools/typesetting/asciidoctor/default.nix
++++ b/pkgs/tools/typesetting/asciidoctor/default.nix
+@@ -1,12 +1,18 @@
+-{ stdenv, lib, bundlerEnv, ruby, curl }:
+-
+-bundlerEnv {
+-  pname = "asciidoctor";
++{ stdenv, lib, bundlerApp, ruby, curl }:
+ 
++bundlerApp {
+   inherit ruby;
+-
++  pname = "asciidoctor";
+   gemdir = ./.;
+ 
++  exes = [
++    "asciidoctor"
++    "asciidoctor-bespoke"
++    "asciidoctor-latex"
++    "asciidoctor-pdf"
++    "asciidoctor-safe"
++  ];
++
+   meta = with lib; {
+     description = "A faster Asciidoc processor written in Ruby";
+     homepage = http://asciidoctor.org/;
