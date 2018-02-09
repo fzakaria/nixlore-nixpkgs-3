@@ -1,37 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexget: mark as broken
-Date: Fri, 09 Feb 2018 17:11:00 +0000
-Message-ID: <34771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexget: mark as broken
+Date: Fri, 09 Feb 2018 17:11:01 +0000
+Message-ID: <34771.patch.9622cdb69f60@nixpkgs.nixlore.dev>
+In-Reply-To: <34771@nixpkgs.nixlore.dev>
+References: <34771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34771/commits/9622cdb69f60d1bb6aad9158fce9dd6205c5ebc0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-... I already had to fix flexget for last two nixos releases.
-
-cc @domenkozar @tari
-
-something fundamental has to change in packaging of flexget to prevent breakage.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/flexget/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34771
-base-commit: 9861064f35923250991a523bc8c274fad3a100d8
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 105239aca024..585e0c847da2 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -75,5 +75,6 @@ buildPythonApplication rec {
+     description = "Multipurpose automation tool for content like torrents";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ domenkozar tari ];
++    broken = true; # as of 2018-02-09
+   };
+ }
