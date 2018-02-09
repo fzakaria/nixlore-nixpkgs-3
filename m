@@ -1,27 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonnet: Init at 2.3.0
-Date: Fri, 09 Feb 2018 01:30:44 +0000
-Message-ID: <34647.rc167119235@nixpkgs.nixlore.dev>
-In-Reply-To: <34647.patch.1d1209381a04@nixpkgs.nixlore.dev>
-References: <34647@nixpkgs.nixlore.dev> <34647.patch.1d1209381a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] discover: init at 5.15.3
+Date: Fri, 09 Feb 2018 01:56:36 +0000
+Message-ID: <34756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34647#discussion_r167119235
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    pycparser
-> +
-> +    pkgconfig
-> +    dotnetbuildhelpers
-> +    clang
-> +
-> +    NUnit360
-> +    UnmanagedExports127
+###### Motivation for this change
 
-Shouldn't these two go into `buildInputs`?
+Is this worth merging considering discover doesn't actually do anything on NixOS?
+
+Cc: @bkchr @adisbladis @ttuegel
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34756
+base-commit: 0620e0fdbf4d79df771afd28f741b2159f381d2b
