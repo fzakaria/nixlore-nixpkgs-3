@@ -1,32 +1,25 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: Fetch sources
-Date: Fri, 09 Feb 2018 23:44:43 +0000
-Message-ID: <34755.c364601407@nixpkgs.nixlore.dev>
-In-Reply-To: <34755@nixpkgs.nixlore.dev>
-References: <34755@nixpkgs.nixlore.dev>
+Subject: Re: Coq native_compute not working under NixOS
+Date: Fri, 09 Feb 2018 23:53:46 +0000
+Message-ID: <34657.c364602751@nixpkgs.nixlore.dev>
+In-Reply-To: <34657@nixpkgs.nixlore.dev>
+References: <34657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755#issuecomment-364601407
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34657#issuecomment-364602751
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `fetchSources` name is misleading. None of the examples seem to fetch _sources_ but instead fetch something binary.
-May I suggest `fetchBinaries` or, even better, `selectArch` instead?
-`selectArch` also suggests more generic usage anywhere where nixpkgs dispatches on `stdenv.system`.
+I tried patching the code to put the absolute path to the OCaml compiler but it just failed with:
 
-The `.sources` thing is nice and also integrates well with a little related experiment we run at SLNOS, which looks like this:
-
-```nix
-src = selectSource {
-  tarball = fetchurl {};
-  vcs = fetchgit {};
-}
+```
+sh: as : commande introuvable
+File "/tmp/Coq_native17312b.native", line 1:
+Error: Assembler error, input left in file /tmp/camlasm709f2d.s
 ```
 
-(You can then specify which source `selectSource` would give by default with `nixpkgs.config`.)
+so knowing where the OCaml tools are is not enough.
 
-The point of the experiment is to make it possible to (eventually) review _all_ changes to _all_ packages.
-
-(We have a little system where we vote for and/or veto git commits to nixpkgs, this would (eventually) extend it to voting for all changes to the whole system.)
+Moreover, the native compiler is not the only thing failing because it cannot find OCaml. The command `Extraction TestCompile` fails in the same way, although it may be less surprising to the user that it does.
