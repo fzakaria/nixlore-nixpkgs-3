@@ -1,15 +1,15 @@
-From: "pierrebeaucamp" <pierrebeaucamp@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 28.0.0.126 -> 28.0.0.137
-Date: Fri, 09 Feb 2018 15:08:28 +0000
-Message-ID: <33645.c364459690@nixpkgs.nixlore.dev>
-In-Reply-To: <33645@nixpkgs.nixlore.dev>
-References: <33645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: don't remove luatex from packages that require it.
+Date: Fri, 09 Feb 2018 18:25:09 +0000
+Message-ID: <33698.c364516528@nixpkgs.nixlore.dev>
+In-Reply-To: <33698@nixpkgs.nixlore.dev>
+References: <33698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33645#issuecomment-364459690
-X-GitHub-Login: pierrebeaucamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33698#issuecomment-364516528
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help
+Ping!
