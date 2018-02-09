@@ -1,27 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rdma-core: add module for soft RoCE and test
-Date: Fri, 09 Feb 2018 18:30:39 +0000
-Message-ID: <34607.rc167308909@nixpkgs.nixlore.dev>
-In-Reply-To: <34607.rc167282124@nixpkgs.nixlore.dev>
-References: <34607@nixpkgs.nixlore.dev> <34607.rc167282124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/freeradius : init - Added freeradius service
+Date: Fri, 09 Feb 2018 18:36:16 +0000
+Message-ID: <34587.rc167310278@nixpkgs.nixlore.dev>
+In-Reply-To: <34587.patch.2a2e885cd0cd@nixpkgs.nixlore.dev>
+References: <34587@nixpkgs.nixlore.dev> <34587.patch.2a2e885cd0cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34607#discussion_r167308909
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587#discussion_r167310278
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/rxe.nix b/nixos/modules/services/networking/rxe.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/nixos/modules/services/networking/freeradius.nix b/nixos/modules/services/networking/freeradius.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +    systemd.services.rxe = {
-> +      path = with pkgs; [ kmod rdma-core ];
-> +      description = "RoCE interfaces";
 > +
-> +      wantedBy = [ "sysinit.target" ];
-> +      after = [ "systemd-modules-load.service" ];
-> +      wants = [ "network-pre.target" ];
-> +      before = [ "network-pre.target" ];
+> +with lib;
+> +
+> +let
+> +
+> +  cfg = config.services.freeradius;
+> +
+> +    freeradiusService = cfg: optionalAttrs cfg.enable {
 
-I set it to after=network-online.target. That should be a safe bet since rxe gets transported over UDP.
+The `optionalAttrs` is not needed because you already guard the config below with `mkIf`. Also, returning the systemd service attrset is nicer than returning `{ freeradius = { ... }; }` because the resulting service name can be chosen more elegantly.
