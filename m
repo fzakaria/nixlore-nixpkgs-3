@@ -1,19 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discover: init at 5.15.3
-Date: Fri, 09 Feb 2018 15:04:38 +0000
-Message-ID: <34756.c364458584@nixpkgs.nixlore.dev>
-In-Reply-To: <34756@nixpkgs.nixlore.dev>
-References: <34756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
+Date: Fri, 09 Feb 2018 15:07:09 +0000
+Message-ID: <34761.rc167251476@nixpkgs.nixlore.dev>
+In-Reply-To: <34761.rc167244146@nixpkgs.nixlore.dev>
+References: <34761@nixpkgs.nixlore.dev> <34761.rc167244146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#issuecomment-364458584
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167251476
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, I don't think this adds any value for our users.
+> diff --git a/pkgs/development/python-modules/pyparser/default.nix b/pkgs/development/python-modules/pyparser/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +, parse
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyparser";
+> +  version = "1.0";
+> +
+> +  src = fetchFromBitbucket {
 
-> Does existing software cleanly deal with its omission (no do-nothing buttons or borked context menu entries...)?
-
-AFAIK, everything works correctly without it. And if not, that's upstream's problem for not checking dependencies 😉
+for this and for papis tests are missing, for one other they are failing. Fixed others
