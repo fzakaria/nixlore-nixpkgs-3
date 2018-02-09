@@ -1,12 +1,12 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/rspamd: worker configuration, socket activation and tests
-Date: Fri, 09 Feb 2018 11:35:55 +0000
-Message-ID: <34562.rc167205447@nixpkgs.nixlore.dev>
-In-Reply-To: <34562.patch.908fc5e14b59@nixpkgs.nixlore.dev>
-References: <34562@nixpkgs.nixlore.dev> <34562.patch.908fc5e14b59@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2018 11:38:36 +0000
+Message-ID: <34562.rc167205923@nixpkgs.nixlore.dev>
+In-Reply-To: <34562.rc167205447@nixpkgs.nixlore.dev>
+References: <34562@nixpkgs.nixlore.dev> <34562.rc167205447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34562#discussion_r167205447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34562#discussion_r167205923
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  imports = [
 > +    (mkRenamedOptionModule [ "services" "rspamd" "bindSocket" ] [ "services" "rspamd" "workers" "normal" "bindSockets" ])
 
-Should we add some deprecation deadlin from the beginning? Like saying "with 18.09 this will be removed!" ?
+Thinking about this more you probably also want to write a brief changelog entry about "breaking" changes in regards to rspamd ;-)
