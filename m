@@ -1,68 +1,66 @@
 From: =?utf-8?q?Nicol=C3=B2_Balzarotti?= <anothersms@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] habanero: init at 0.6.0
-Date: Fri, 09 Feb 2018 12:57:01 +0000
-Message-ID: <34761.patch.e6a42f825264@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pyparser: init at 1.0
+Date: Fri, 09 Feb 2018 12:57:02 +0000
+Message-ID: <34761.patch.1e5216751e66@nixpkgs.nixlore.dev>
 In-Reply-To: <34761@nixpkgs.nixlore.dev>
 References: <34761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761/commits/e6a42f82526432e0c515af5ad4982631ac7bdaae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761/commits/1e5216751e666b30c6892f52310d4db38de818bf
 X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/habanero/default.nix       | 29 +++++++++++++++++++
+ .../python-modules/pyparser/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/habanero/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyparser/default.nix
 
-diff --git a/pkgs/development/python-modules/habanero/default.nix b/pkgs/development/python-modules/habanero/default.nix
+diff --git a/pkgs/development/python-modules/pyparser/default.nix b/pkgs/development/python-modules/pyparser/default.nix
 new file mode 100644
-index 000000000000..09d82d74f2b1
+index 000000000000..1c00d726eadc
 --- /dev/null
-+++ b/pkgs/development/python-modules/habanero/default.nix
-@@ -0,0 +1,29 @@
-+{ buildPythonPackage, lib, fetchFromGitHub
-+, requests
-+, nose, vcrpy
++++ b/pkgs/development/python-modules/pyparser/default.nix
+@@ -0,0 +1,27 @@
++{ buildPythonPackage, lib, fetchFromBitbucket
++, parse
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "habanero";
-+  version = "0.6.0";
++  pname = "pyparser";
++  version = "1.0";
 +
-+  # Install from Pypi is failing because of a missing file (Changelog.rst)
-+  src = fetchFromGitHub {
-+    owner = "sckott";
++  # Missing tests on Pypi
++  src = fetchFromBitbucket {
++    owner = "rw_grim";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1l2cgl6iiq8jff2w2pib6w8dwaj8344crhwsni2zzq0p44dwi13d";
++    sha256 = "0aplb4zdpgbpmaw9qj0vr7qip9q5w7sl1m1lp1nc9jmjfij9i0hf";
 +  };
 +
-+  propagatedBuildInputs = [ requests ];
++  postPatch = "sed -i 's/parse==/parse>=/' requirements.txt";
 +
-+  checkInputs = [ nose vcrpy ];
-+  checkPhase = "make test";
++  propagatedBuildInputs = [ parse ];
 +
 +  meta = {
-+    description = "Python interface to Library Genesis";
-+    homepage = http://habanero.readthedocs.io/en/latest/;
-+    license = lib.licenses.mit;
++    description = "Simple library that makes it easier to parse files";
++    homepage = https://bitbucket.org/rw_grim/pyparser;
++    license = lib.licenses.gpl3;
 +    maintainers = [ lib.maintainers.nico202 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc635ec627a4..32b61e854f33 100644
+index 32b61e854f33..e4fd2f6aa067 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -241,6 +241,8 @@ in {
-     hdf5 = pkgs.hdf5-mpi;
+@@ -330,6 +330,8 @@ in {
+     callPackage = pkgs.callPackage;
    };
  
-+  habanero = callPackage ../development/python-modules/habanero { };
++  pyparser = callPackage ../development/python-modules/pyparser { };
 +
-   intelhex = callPackage ../development/python-modules/intelhex { };
- 
-   lmtpd = callPackage ../development/python-modules/lmtpd { };
+   pyqt4 = callPackage ../development/python-modules/pyqt/4.x.nix {
+     pythonPackages = self;
+   };
