@@ -1,27 +1,23 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
-Date: Fri, 09 Feb 2018 15:26:13 +0000
-Message-ID: <34761.rc167257380@nixpkgs.nixlore.dev>
-In-Reply-To: <34761.rc167254604@nixpkgs.nixlore.dev>
-References: <34761@nixpkgs.nixlore.dev> <34761.rc167254604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: Fetch sources
+Date: Fri, 09 Feb 2018 15:26:28 +0000
+Message-ID: <34755.c364464979@nixpkgs.nixlore.dev>
+In-Reply-To: <34755@nixpkgs.nixlore.dev>
+References: <34755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167257380
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755#issuecomment-364464979
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/papis/default.nix b/pkgs/tools/misc/papis/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    argcomplete arxiv2bib beautifulsoup4 bibtexparser
-> +    configparser habanero papis-python-rofi pylibgen
-> +    prompt_toolkit pyparser python_magic pyyaml
-> +    requests unidecode urwid vobject tkinter
-> +    vim
-> +  ];
-> +
-> +  preCheck = ''
+> the updater script is only there to illustrate the possibility for now. It could be cannibalized or moved to a different repo. The important part is to have access to all the fetchurl instances regardless of the tool.
 
-Done!
+Okay, I was already going too far :-). fetchSources is a good name, and I like the concept.
+
+Other idea: Why not automatically detect the right source, or provide a fetchSystemSource function ?
+
+> I think fetchSources should be tried of a few other things before being merged. I am also not quite sure of the naming yet.
+
+May I suggest factorio ?
