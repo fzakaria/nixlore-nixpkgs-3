@@ -1,15 +1,28 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [17.09] dovecot mailbox quoteing
-Date: Fri, 09 Feb 2018 13:01:36 +0000
-Message-ID: <34760.merged.1518181296@nixpkgs.nixlore.dev>
-In-Reply-To: <34760@nixpkgs.nixlore.dev>
-References: <34760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
+Date: Fri, 09 Feb 2018 13:03:26 +0000
+Message-ID: <34761.rc167221614@nixpkgs.nixlore.dev>
+In-Reply-To: <34761.r95412264@nixpkgs.nixlore.dev>
+References: <34761@nixpkgs.nixlore.dev> <34761.r95412264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34760
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167221614
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as 1b83e435648c348e21eeb101dd1b90a721c1e245.
+> diff --git a/pkgs/applications/office/papis/default.nix b/pkgs/applications/office/papis/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, configparser, habanero, papis-python-rofi, pylibgen
+> +, prompt_toolkit, pyparser, python_magic, pyyaml
+> +, requests, unidecode, urwid, vobject, tkinter
+> +, pkgs
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  name = "papis-${version}";
+
+Please specify `pname` and leave out `name`.
+Same for the other packages.
