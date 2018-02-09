@@ -1,67 +1,93 @@
 From: =?utf-8?q?Nicol=C3=B2_Balzarotti?= <anothersms@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pylibgen: init at 1.3.1
-Date: Fri, 09 Feb 2018 12:57:04 +0000
-Message-ID: <34761.patch.c00d76cc2910@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python-magic: move to own file, 0.4.10 -> 0.4.13
+Date: Fri, 09 Feb 2018 12:57:05 +0000
+Message-ID: <34761.patch.3c3bc83c392d@nixpkgs.nixlore.dev>
 In-Reply-To: <34761@nixpkgs.nixlore.dev>
 References: <34761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761/commits/c00d76cc2910f6f676d710fb2fcac5d7dffb9174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761/commits/3c3bc83c392da1775eca14a665a9f9965e05a105
 X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+move python_magic
 ---
- .../python-modules/pylibgen/default.nix       | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylibgen/default.nix
+ .../python-modules/python-magic/default.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 +-----------------
+ 2 files changed, 29 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-magic/default.nix
 
-diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
+diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
 new file mode 100644
-index 000000000000..8db864cc869d
+index 000000000000..56be2e3448ae
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylibgen/default.nix
++++ b/pkgs/development/python-modules/python-magic/default.nix
 @@ -0,0 +1,28 @@
-+{ buildPythonPackage, python, lib, fetchPypi
-+, isPy3k
-+, requests
-+}:
++{ buildPythonPackage, lib, fetchPypi, file, stdenv }:
 +
 +buildPythonPackage rec {
-+  pname = "pylibgen";
-+  version = "1.3.1";
++  pname = "python-magic";
++  version = "0.4.13";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1rviqi3rf62b43cabdy8c2cdznjv034mp0qrfrzvkih4jlkhyfrh";
++    sha256 = "128j9y30zih6cyjyjnxhghnvpjm8vw40a1q7pgmrp035yvkaqkk0";
 +  };
 +
-+  disabled = !isPy3k;
++  postPatch = ''
++    substituteInPlace magic.py --replace "ctypes.util.find_library('magic')" "'${file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
++  '';
 +
-+  propagatedBuildInputs = [ requests ];
++  doCheck = false;
 +
-+  # It's not using unittest
-+  checkPhase = "${python.interpreter} tests/test_pylibgen.py -c 'test_api_endpoints()'";
++  # TODO: tests are failing
++  #checkPhase = ''
++  #  ${python}/bin/${python.executable} ./test.py
++  #'';
 +
 +  meta = {
-+    description = "Python interface to Library Genesis";
-+    homepage = https://pypi.org/project/pylibgen/;
++    description = "A python interface to the libmagic file type identification library";
++    homepage = https://github.com/ahupp/python-magic;
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.nico202 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe7414784c78..3c3d3a7925ba 100644
+index 3c3d3a7925ba..2263fb29ecda 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14412,6 +14412,8 @@ in {
+@@ -9793,32 +9793,7 @@ in {
  
-   pylibacl = callPackage ../development/python-modules/pylibacl { };
+   py_scrypt = callPackage ../development/python-modules/py_scrypt/default.nix { };
  
-+  pylibgen = callPackage ../development/python-modules/pylibgen { };
-+
-   pyliblo = buildPythonPackage rec {
-     name = "pyliblo-${version}";
-     version = "0.9.2";
+-  python_magic = buildPythonPackage rec {
+-    name = "python-magic-0.4.10";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/python-magic/${name}.tar.gz";
+-      sha256 = "1hx2sjd4fdswswj3yydn2azxb59rjmi9b7jzh94lf1wnxijjizbr";
+-    };
+-
+-    propagatedBuildInputs = with self; [ pkgs.file ];
+-
+-    patchPhase = ''
+-      substituteInPlace magic.py --replace "ctypes.util.find_library('magic')" "'${pkgs.file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
+-    '';
+-
+-    doCheck = false;
+-
+-    # TODO: tests are failing
+-    #checkPhase = ''
+-    #  ${python}/bin/${python.executable} ./test.py
+-    #'';
+-
+-    meta = {
+-      description = "A python interface to the libmagic file type identification library";
+-      homepage = https://github.com/ahupp/python-magic;
+-    };
+-  };
++  python_magic = callPackage ../development/python-modules/python-magic { };
+ 
+   magic = buildPythonPackage rec {
+     name = "${pkgs.file.name}";
