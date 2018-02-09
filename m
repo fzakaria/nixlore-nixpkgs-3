@@ -1,35 +1,46 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] discover: init at 5.15.3
-Date: Fri, 09 Feb 2018 01:56:36 +0000
-Message-ID: <34756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] appstream-qt: do not remove built libraries
+Date: Fri, 09 Feb 2018 01:56:37 +0000
+Message-ID: <34756.patch.eaae476d4210@nixpkgs.nixlore.dev>
+In-Reply-To: <34756@nixpkgs.nixlore.dev>
+References: <34756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756/commits/eaae476d42106741236d644268e88483aee885ae
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Is this worth merging considering discover doesn't actually do anything on NixOS?
-
-Cc: @bkchr @adisbladis @ttuegel
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/appstream/qt.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34756
-base-commit: 0620e0fdbf4d79df771afd28f741b2159f381d2b
+diff --git a/pkgs/development/libraries/appstream/qt.nix b/pkgs/development/libraries/appstream/qt.nix
+index c5a251cd5f9f..0013764d7791 100644
+--- a/pkgs/development/libraries/appstream/qt.nix
++++ b/pkgs/development/libraries/appstream/qt.nix
+@@ -1,5 +1,7 @@
+ { stdenv, appstream, qtbase, qttools }:
+ 
++# TODO: look into using the libraries from the regular appstream derivation as we keep duplicates here
++
+ stdenv.mkDerivation rec {
+   name = "appstream-qt-${version}";
+   inherit (appstream) version src prePatch;
+@@ -10,15 +12,6 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = appstream.mesonFlags ++ [ "-Dqt=true" ];
+ 
+-  postInstall = ''
+-    rm -rf $out/{bin,etc,include/appstream,lib/pkgconfig,lib/libappstream.so*,share}
+-  '';
+-
+-  preFixup = ''
+-    patchelf --add-needed ${appstream}/lib/libappstream.so.4 \
+-      $out/lib/libAppStreamQt.so
+-  '';
+-
+   meta = appstream.meta // {
+     description = "Software metadata handling library - Qt";
+  };
