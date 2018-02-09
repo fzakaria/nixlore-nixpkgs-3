@@ -1,35 +1,38 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [17.09] dovecot mailbox quoteing
-Date: Fri, 09 Feb 2018 12:25:07 +0000
-Message-ID: <34760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixpkgs.lib: Add escapeNixString
+Date: Fri, 09 Feb 2018 12:25:08 +0000
+Message-ID: <34760.patch.2c5e616b58e3@nixpkgs.nixlore.dev>
+In-Reply-To: <34760@nixpkgs.nixlore.dev>
+References: <34760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34760/commits/2c5e616b58e37a59c0743cece3305005b4ccbf76
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is an attempt to properly backport https://github.com/NixOS/nixpkgs/pull/34759 to 17.09.
-
-/cc @dotlambda
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6281eb123bcdefcaebbd973600f4d33772012025)
 ---
+ lib/strings.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34760
-base-commit: 0a9f28c7e85b7f9dd387030f44c0d50515edc037
+diff --git a/lib/strings.nix b/lib/strings.nix
+index aca9ef45e615..9cbd1494a2b5 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -219,6 +219,14 @@ rec {
+   */
+   escapeShellArgs = concatMapStringsSep " " escapeShellArg;
+ 
++  /* Turn a string into a Nix expression representing that string
++
++     Example:
++       escapeNixString "hello\${}\n"
++       => "\"hello\\\${}\\n\""
++  */
++  escapeNixString = s: escape ["$"] (builtins.toJSON s);
++
+   /* Obsolete - use replaceStrings instead. */
+   replaceChars = builtins.replaceStrings or (
+     del: new: s:
