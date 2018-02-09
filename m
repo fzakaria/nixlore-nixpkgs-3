@@ -1,21 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python applications to fix before release
-Date: Fri, 09 Feb 2018 22:10:02 +0000
-Message-ID: <34775.c364583807@nixpkgs.nixlore.dev>
-In-Reply-To: <34775@nixpkgs.nixlore.dev>
-References: <34775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exfat: 1.2.7 -> 1.2.8
+Date: Fri, 09 Feb 2018 22:11:32 +0000
+Message-ID: <34788.merged.1518214292@nixpkgs.nixlore.dev>
+In-Reply-To: <34788@nixpkgs.nixlore.dev>
+References: <34788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34775#issuecomment-364583807
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34788
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you accept something like this?
-```
-patchPhase = ''
-  sed 's/>=\([0-9]\.\?\)\+\( \?, \?<\([0-9]\.\?\)\+\)\?//' -i setup.py
-'';
-```
-mitmproxy builds and passes all the tests once the constaints are removed.
+Merged into master as 8d995026692b41d5aff26aba0e612dc5c775c0f4.
