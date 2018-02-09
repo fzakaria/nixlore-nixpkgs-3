@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "currymj" <currymj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] llvm 6: init
-Date: Thu, 08 Feb 2018 22:26:05 +0000
-Message-ID: <34457.c364269679@nixpkgs.nixlore.dev>
-In-Reply-To: <34457@nixpkgs.nixlore.dev>
-References: <34457@nixpkgs.nixlore.dev>
+Subject: Re: julia: wrong compiler?
+Date: Fri, 09 Feb 2018 02:10:25 +0000
+Message-ID: <34135.c364313519@nixpkgs.nixlore.dev>
+In-Reply-To: <34135@nixpkgs.nixlore.dev>
+References: <34135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34457#issuecomment-364269679
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34135#issuecomment-364313519
+X-GitHub-Login: currymj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rc2 has been tagged, but appears they don't upload the source tarballs until the "release testers" all build and upload binaries, so should be available in a few days.   Not worth bothering with grabbing off of SVN in the meantime, IMO.
+There's lots of `.so` files for LLVM (v 3.9), gcc/gfortran etc, under `lib/julia`. I'm a new enough nix user that I'm not sure how to find the actual compiled libraries, but that sounds viable. It should be enough to just download from the website.
