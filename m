@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dateparser: 0.6.0 -> 0.7.0
-Date: Fri, 09 Feb 2018 18:45:31 +0000
-Message-ID: <34768.rc167312673@nixpkgs.nixlore.dev>
-In-Reply-To: <34768.rc167310979@nixpkgs.nixlore.dev>
-References: <34768@nixpkgs.nixlore.dev> <34768.rc167310979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eschalot: init at 2018-01-19
+Date: Fri, 09 Feb 2018 18:47:49 +0000
+Message-ID: <34773.c364522612@nixpkgs.nixlore.dev>
+In-Reply-To: <34773@nixpkgs.nixlore.dev>
+References: <34773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34768#discussion_r167312673
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34773#issuecomment-364522612
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-> @@ -1,47 +1,41 @@
-> [...]
->  
-> -  propagatedBuildInputs = [ six jdatetime pyyaml dateutil
-> -            umalqurra pytz tzlocal regex ruamel_yaml ];
-> +  propagatedBuildInputs = [
-> +    # install_requires
-> +    dateutil pytz regex tzlocal
-> +    # extra_requires
-> +    (if isPy3k then null else umalqurra)
+Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34773&attempt_id=a8b37176-d089-4702-89f2-d9679708065c)
 
-One could think it is required for Python 2. But I'll change it anyway.
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7qvq6vlimvv7r0mcdm73c1zcmr1h0mn7-eschalot-2018-01-19
+shrinking /nix/store/7qvq6vlimvv7r0mcdm73c1zcmr1h0mn7-eschalot-2018-01-19/bin/worgen
+shrinking /nix/store/7qvq6vlimvv7r0mcdm73c1zcmr1h0mn7-eschalot-2018-01-19/bin/eschalot
+strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7qvq6vlimvv7r0mcdm73c1zcmr1h0mn7-eschalot-2018-01-19/bin
+patching script interpreter paths in /nix/store/7qvq6vlimvv7r0mcdm73c1zcmr1h0mn7-eschalot-2018-01-19
+checking for references to /build in /nix/store/7qvq6vlimvv7r0mcdm73c1zcmr1h0mn7-eschalot-2018-01-19...
+/nix/store/7qvq6vlimvv7r0mcdm73c1zcmr1h0mn7-eschalot-2018-01-19
+```
