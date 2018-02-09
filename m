@@ -1,27 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/freeradius : init - Added freeradius service
-Date: Fri, 09 Feb 2018 18:36:38 +0000
-Message-ID: <34587.rc167310364@nixpkgs.nixlore.dev>
-In-Reply-To: <34587.rc167310278@nixpkgs.nixlore.dev>
-References: <34587@nixpkgs.nixlore.dev> <34587.rc167310278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytz: 2017.3 -> 2018.3
+Date: Fri, 09 Feb 2018 18:36:59 +0000
+Message-ID: <34769.merged.1518201419@nixpkgs.nixlore.dev>
+In-Reply-To: <34769@nixpkgs.nixlore.dev>
+References: <34769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34587#discussion_r167310364
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34769
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/freeradius.nix b/nixos/modules/services/networking/freeradius.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +with lib;
-> +
-> +let
-> +
-> +  cfg = config.services.freeradius;
-> +
-> +    freeradiusService = cfg: optionalAttrs cfg.enable {
-
-Also, the indenten is slightly off, Should be on the same level as `cfg`.
+Merged into staging as 2f8f967a0c43cecfb4b4e25b5a2411d486e8f3d5.
