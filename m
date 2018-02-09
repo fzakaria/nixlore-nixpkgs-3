@@ -1,29 +1,27 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rspamd: worker configuration, socket activation and tests
-Date: Fri, 09 Feb 2018 13:04:26 +0000
-Message-ID: <34562.rc167221777@nixpkgs.nixlore.dev>
-In-Reply-To: <34562.rc167205447@nixpkgs.nixlore.dev>
-References: <34562@nixpkgs.nixlore.dev> <34562.rc167205447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffpdf: move to using qt5
+Date: Fri, 09 Feb 2018 13:05:25 +0000
+Message-ID: <34676.rc167221963@nixpkgs.nixlore.dev>
+In-Reply-To: <34676.patch.2286c9b31568@nixpkgs.nixlore.dev>
+References: <34676@nixpkgs.nixlore.dev> <34676.patch.2286c9b31568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34562#discussion_r167221777
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34676#discussion_r167221963
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-> @@ -128,23 +294,48 @@ in
+> diff --git a/pkgs/applications/misc/diffpdf/default.nix b/pkgs/applications/misc/diffpdf/default.nix
+> @@ -9,19 +9,26 @@ stdenv.mkDerivation rec {
 > [...]
-> +            SocketGroup = mkIf (isUnixSocket each.value.socket) each.value.group;
-> +            SocketMode = mkIf (isUnixSocket each.value.socket) each.value.mode;
-> +          };
-> +        };
-> +      }) allMappedSockets));
->    };
-> +  imports = [
-> +    (mkRenamedOptionModule [ "services" "rspamd" "bindSocket" ] [ "services" "rspamd" "workers" "normal" "bindSockets" ])
+> +    substituteInPlace diffpdf.pro --replace @@NIX_POPPLER_QT5@@ ${poppler_qt5.dev}
+>      lrelease diffpdf.pro
+>    '';
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin $out/share/man/man1
+>  
+> +    find
 
-Well since this does a rename and is backwards compatible it isn't really a breaking change. It works exactly like before when using the old options it just gives you a warning as well.
-
-I also wouldn't add a deadline for removal since having the old option supported has at the moment no downsides and no other usage of `mkRenamedOptionModule` has such a deadline.
+Whoops :innocent: .  Will fix shortly.
