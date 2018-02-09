@@ -1,8 +1,8 @@
 From: "garegin16" <garegin16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: start display-manager doesn't do anything
-Date: Fri, 09 Feb 2018 17:49:07 +0000
-Message-ID: <5872.closed.1518198547@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2018 17:49:32 +0000
+Message-ID: <5872.reopened.1518198572@nixpkgs.nixlore.dev>
 In-Reply-To: <5872@nixpkgs.nixlore.dev>
 References: <5872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
