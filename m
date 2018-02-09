@@ -1,15 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma: 5.11.5 -> 5.12.1
-Date: Fri, 09 Feb 2018 14:55:50 +0000
-Message-ID: <34726.c364455958@nixpkgs.nixlore.dev>
-In-Reply-To: <34726@nixpkgs.nixlore.dev>
-References: <34726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
+Date: Fri, 09 Feb 2018 15:03:48 +0000
+Message-ID: <34761.rc167250611@nixpkgs.nixlore.dev>
+In-Reply-To: <34761.rc167242980@nixpkgs.nixlore.dev>
+References: <34761@nixpkgs.nixlore.dev> <34761.rc167242980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34726#issuecomment-364455958
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167250611
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should implement this; I think a few users are testing Plasma on Wayland, although we don't have it enabled by default yet: https://mail.kde.org/pipermail/distributions/2017-December/000260.html
+> diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "JoshuaRLi";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0mzf5741xp8lgh6q3m041a64wlwwyagf9226rw5aixnd5h1r4cic";
+> +  };
+> +
+> +  # Python 2.x is not supported.
+> +  disabled = !isPy3k && !isPyPy;
+
+my fault
