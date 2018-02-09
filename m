@@ -1,28 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rdma-core: add module for soft RoCE and test
+Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
 Date: Fri, 09 Feb 2018 16:46:06 +0000
-Message-ID: <34607.rc167282124@nixpkgs.nixlore.dev>
-In-Reply-To: <34607.patch.4e52526cb40f@nixpkgs.nixlore.dev>
-References: <34607@nixpkgs.nixlore.dev> <34607.patch.4e52526cb40f@nixpkgs.nixlore.dev>
+Message-ID: <34761.rc167282123@nixpkgs.nixlore.dev>
+In-Reply-To: <34761.rc167274772@nixpkgs.nixlore.dev>
+References: <34761@nixpkgs.nixlore.dev> <34761.rc167274772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34607#discussion_r167282124
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167282123
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/rxe.nix b/nixos/modules/services/networking/rxe.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    systemd.services.rxe = {
-> +      path = with pkgs; [ kmod rdma-core ];
-> +      description = "RoCE interfaces";
+> +  version = "0.4.13";
 > +
-> +      wantedBy = [ "sysinit.target" ];
-> +      after = [ "systemd-modules-load.service" ];
-> +      wants = [ "network-pre.target" ];
-> +      before = [ "network-pre.target" ];
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "128j9y30zih6cyjyjnxhghnvpjm8vw40a1q7pgmrp035yvkaqkk0";
+> +  };
+> +
+> +  propagatedBuildInputs = [ file ];
 
-`network-pre.target` is meant for firewalls, we create network interfaces `after` instead of `before`.
-Since our network configuration depends on `device` units, it should wait before interfaces are up and created before addresses are assigned.
+removed
