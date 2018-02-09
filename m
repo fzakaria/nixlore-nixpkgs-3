@@ -1,91 +1,59 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.virtualbox: 5.1.26 -> 5.1.32
-Date: Fri, 09 Feb 2018 09:06:36 +0000
-Message-ID: <34758.patch.13c7daac7d16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.virtualboxGuestAdditions: update for 5.1.32 and linux 4.15
+Date: Fri, 09 Feb 2018 09:06:37 +0000
+Message-ID: <34758.patch.32a91a472e2b@nixpkgs.nixlore.dev>
 In-Reply-To: <34758@nixpkgs.nixlore.dev>
 References: <34758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34758/commits/13c7daac7d16ed3d1a12f775b127102ca1631e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34758/commits/32a91a472e2b3c67c7a2ec1b4b0feb4c2d7dd960
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest stable version from the 5.1 branch. Also fixes
-compilation of the host driver on 4.15.
-
-Changelog:
-
- * GUI: mouse events did not reach host windows behind the transparent VM window (Mac OS X hosts only; bug #16246)
- * Audio: fixed accidental crashes when using the AC'97 sound emulation (bug #16959)
- * Audio: fixed crash when default input or output devices have changed (bugs #16968, #16969, #17004)
- * Audio: fixed recording when using the ALSA backend
- * Audio: fixed handle leak when using the OSS backend
- * E1000: fixed a crash related to VLAN traffic over internal network (5.1.26 regression; bug #16960)
- * NAT: apply --natbindip1 to TCP connections (bug #16478)
- * OVF: when importing an appliance with XHCI controller, don't add an OHCI controller.
- * Mac OS X hosts: fixed a GUI crash if Spotlight is used from file dialogs (5.1.20 regression; bugs #16935, #16953)
- * Linux hosts: fixed creating fixed sized VDI images (bug #17010)
- * Linux hosts / guests: fixes for Linux 4.4 of openSUSE Leap 42.3 (bug #16966)
- * Bridged networking: align outgoing packet at word boundary, preventing Windows host crash in MsLbfoProvider.
- * Linux Additions: kernel drm driver support for custom EL7 Linux 3.10 kernel
- * Solaris Additions: hide an informational message on the bootup console
- * GUI: translation updates
- * GUI: Fixed double mouse cursor when using mouse integration without Guest Additions, actually a Qt 5.6 bug fixed with QT 5.6.3 (Mac OS X hosts only; bug #15610)
- * Solaris hosts: allow increasing MTU size for host-only adapter to 9706 bytes to support jumbo frames
- * Linux hosts: glibc 2.26 compile fix
- * Windows Additions: 3D related crash fix (bugs #17082, #17092)
- * GUI: fixed occasional screen corruption when host screen resolution is changed
- * User interface: increase proposed disk size when creating new VMs for Windows 7 and newer
- * Serial: fixed broken communication with certain devices on Linux hosts
- * VMM: Fixed problems using 256MB VRAM in raw-mode VMs
- * Audio: added HDA support for more exotic guests (e.g. Haiku)
- * Audio: fixed playback with ALSA backend (5.1.28 regression)
- * USB/OHCI: fixed a problem where OHCI emulation might sporadically drop data transfers
- * Windows hosts: VirtualBoxManager in the Python API no longer calls CoUninitialize when destroyed
- * Linux hosts: fixed VBoxNetFlt kernel module compilation failure with Linux kernel 4.14
- * Linux guests: fixed kernel module compilation and other problems with Linux kernel 4.14
 ---
- .../virtualization/virtualbox/default.nix     |  10 +-
- .../virtualbox/linux-4.14.patch               | 219 ------------------
- 2 files changed, 5 insertions(+), 224 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/virtualbox/linux-4.14.patch
+ .../virtualbox/guest-additions/default.nix    |   6 +-
+ .../guest-additions/linux-4.14.patch          | 138 ------------------
+ 2 files changed, 4 insertions(+), 140 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/virtualbox/guest-additions/linux-4.14.patch
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 309c3a047915..974cf7b655a1 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -19,10 +19,10 @@ let
-   python = python2;
-   buildType = "release";
-   # Manually sha256sum the extensionPack file, must be hex!
--  extpack = "14f152228495a715f526eb74134d43c960919cc534d2bc67cfe34a63e6cf7721";
--  extpackRev = "117224";
--  main = "1af8h3d3sdpcxcp5g75qfq10z81l7m8gk0sz8zqix8c1wqsm0wdm";
--  version = "5.1.26";
-+  extpack = "13n6d6wca3bnvqc1q0bapgwfjmfqm19nxn9c0vbzd28c4l88j991";
-+  extpackRev = "120294";
-+  main = "0agjldjn01p4x54m53db50xwamrphl7iqcrika3wa04rvlb36f40";
-+  version = "5.1.32";
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index 30d15a2ef0c1..7ac0e5d09c56 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
  
-   # See https://github.com/NixOS/nixpkgs/issues/672 for details
-   extensionPack = requireFile rec {
-@@ -89,7 +89,7 @@ in stdenv.mkDerivation {
-   '';
+   src = fetchurl {
+     url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
+-    sha256 = "0vxhavlh55fdlm4zhvi21fyxzdydbn56y499bq5aghvsdsmwiy3d";
++    sha256 = "06p3n7ssxwfjbliipsg14hswkr8swfbh5ys0hpj8msbciibbbpzn";
+   };
  
-   patches = optional enableHardening ./hardened.patch
--    ++ [ ./qtx11extras.patch ./linux-4.14.patch ];
-+    ++ [ ./qtx11extras.patch ];
- 
-   postPatch = ''
-     sed -i -e 's|/sbin/ifconfig|${nettools}/bin/ifconfig|' \
-diff --git a/pkgs/applications/virtualization/virtualbox/linux-4.14.patch b/pkgs/applications/virtualization/virtualbox/linux-4.14.patch
+   KERN_DIR = "${kernel.dev}/lib/modules/*/build";
+@@ -62,7 +62,6 @@ stdenv.mkDerivation {
+     for i in *
+     do
+         cd $i
+-        patch -d vboxvideo -p6 < ${./linux-4.14.patch}
+         find . -type f | xargs sed 's/depmod -a/true/' -i
+         make
+         cd ..
+@@ -148,5 +147,8 @@ stdenv.mkDerivation {
+     license = "GPL";
+     maintainers = [ lib.maintainers.sander ];
+     platforms = lib.platforms.linux;
++    # video drivers are in kernel since 4.14, vboxsf etc. will follow with 4.16+
++    # guest additions currently fail to compile with anything >4.14
++    broken = (!lib.versionOlder kernel.version "4.15");
+   };
+ }
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/linux-4.14.patch b/pkgs/applications/virtualization/virtualbox/guest-additions/linux-4.14.patch
 deleted file mode 100644
-index d9e10bd1cec3..000000000000
---- a/pkgs/applications/virtualization/virtualbox/linux-4.14.patch
+index c71305662800..000000000000
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/linux-4.14.patch
 +++ /dev/null
-@@ -1,219 +0,0 @@
+@@ -1,138 +0,0 @@
 -Author: aszlig <aszlig@nix.build>
 -Date:   Fri Oct 20 10:17:44 2017 +0000
 -
@@ -131,6 +99,9 @@ index d9e10bd1cec3..000000000000
 -    I've rebased these commits against revision 62611, because that revision
 -    seems to be around the time 5.1.26 was released and the upstream project
 -    unfortunately doesn't use tags.
+-
+-    This patch contains only the hunks necessary for the Linux guest
+-    additions.
 -
 -diff --git a/src/VBox/Additions/linux/drm/vbox_drv.c b/src/VBox/Additions/linux/drm/vbox_drv.c
 -index 16075a475f..00779a9c9c 100644
@@ -221,87 +192,3 @@ index d9e10bd1cec3..000000000000
 - };
 - 
 - static void vbox_crtc_reset(struct drm_crtc *crtc)
--diff --git a/src/VBox/HostDrivers/VBoxNetFlt/linux/VBoxNetFlt-linux.c b/src/VBox/HostDrivers/VBoxNetFlt/linux/VBoxNetFlt-linux.c
--index b8c18f3b5c..207484280f 100644
----- a/src/VBox/HostDrivers/VBoxNetFlt/linux/VBoxNetFlt-linux.c
--+++ b/src/VBox/HostDrivers/VBoxNetFlt/linux/VBoxNetFlt-linux.c
--@@ -722,9 +722,6 @@ static struct sk_buff *vboxNetFltLinuxSkBufFromSG(PVBOXNETFLTINS pThis, PINTNETS
--         case PDMNETWORKGSOTYPE_IPV4_TCP:
--             fGsoType = SKB_GSO_TCPV4;
--             break;
---        case PDMNETWORKGSOTYPE_IPV4_UDP:
---            fGsoType = SKB_GSO_UDP;
---            break;
--         case PDMNETWORKGSOTYPE_IPV6_TCP:
--             fGsoType = SKB_GSO_TCPV6;
--             break;
--@@ -1100,7 +1097,7 @@ static bool vboxNetFltLinuxCanForwardAsGso(PVBOXNETFLTINS pThis, struct sk_buff
--      * Check the GSO properties of the socket buffer and make sure it fits.
--      */
--     /** @todo Figure out how to handle SKB_GSO_TCP_ECN! */
---    if (RT_UNLIKELY( skb_shinfo(pSkb)->gso_type & ~(SKB_GSO_UDP | SKB_GSO_DODGY | SKB_GSO_TCPV6 | SKB_GSO_TCPV4) ))
--+    if (RT_UNLIKELY( skb_shinfo(pSkb)->gso_type & ~(SKB_GSO_DODGY | SKB_GSO_TCPV6 | SKB_GSO_TCPV4) ))
--     {
--         Log5(("vboxNetFltLinuxCanForwardAsGso: gso_type=%#x\n", skb_shinfo(pSkb)->gso_type));
--         return false;
--@@ -1393,7 +1390,7 @@ static void vboxNetFltLinuxForwardToIntNet(PVBOXNETFLTINS pThis, struct sk_buff
--         Log3(("vboxNetFltLinuxForwardToIntNet: skb len=%u data_len=%u truesize=%u next=%p nr_frags=%u gso_size=%u gso_seqs=%u gso_type=%x frag_list=%p pkt_type=%x ip_summed=%d\n",
--               pBuf->len, pBuf->data_len, pBuf->truesize, pBuf->next, skb_shinfo(pBuf)->nr_frags, skb_shinfo(pBuf)->gso_size, skb_shinfo(pBuf)->gso_segs, skb_shinfo(pBuf)->gso_type, skb_shinfo(pBuf)->frag_list, pBuf->pkt_type, pBuf->ip_summed));
-- # ifdef VBOXNETFLT_WITH_GSO_RECV
---        if (   (skb_shinfo(pBuf)->gso_type & (SKB_GSO_UDP | SKB_GSO_TCPV6 | SKB_GSO_TCPV4))
--+        if (   (skb_shinfo(pBuf)->gso_type & (SKB_GSO_TCPV6 | SKB_GSO_TCPV4))
--             && vboxNetFltLinuxCanForwardAsGso(pThis, pBuf, fSrc, &GsoCtx) )
--             vboxNetFltLinuxForwardAsGso(pThis, pBuf, fSrc, &GsoCtx);
--         else
--@@ -1524,17 +1521,9 @@ static void vboxNetFltLinuxReportNicGsoCapabilities(PVBOXNETFLTINS pThis)
--                 fGsoCapabilites |= RT_BIT_32(PDMNETWORKGSOTYPE_IPV4_TCP);
--             if (fFeatures & NETIF_F_TSO6)
--                 fGsoCapabilites |= RT_BIT_32(PDMNETWORKGSOTYPE_IPV6_TCP);
---# if 0 /** @todo GSO: Test UDP offloading (UFO) on linux. */
---            if (fFeatures & NETIF_F_UFO)
---                fGsoCapabilites |= RT_BIT_32(PDMNETWORKGSOTYPE_IPV4_UDP);
---            if (fFeatures & NETIF_F_UFO)
---                fGsoCapabilites |= RT_BIT_32(PDMNETWORKGSOTYPE_IPV6_UDP);
---# endif
--             Log3(("vboxNetFltLinuxReportNicGsoCapabilities: reporting wire %s%s%s%s\n",
--                   (fGsoCapabilites & RT_BIT_32(PDMNETWORKGSOTYPE_IPV4_TCP)) ? "tso " : "",
---                  (fGsoCapabilites & RT_BIT_32(PDMNETWORKGSOTYPE_IPV6_TCP)) ? "tso6 " : "",
---                  (fGsoCapabilites & RT_BIT_32(PDMNETWORKGSOTYPE_IPV4_UDP)) ? "ufo " : "",
---                  (fGsoCapabilites & RT_BIT_32(PDMNETWORKGSOTYPE_IPV6_UDP)) ? "ufo6 " : ""));
--+                  (fGsoCapabilites & RT_BIT_32(PDMNETWORKGSOTYPE_IPV6_TCP)) ? "tso6 " : ""));
--             pThis->pSwitchPort->pfnReportGsoCapabilities(pThis->pSwitchPort, fGsoCapabilites, INTNETTRUNKDIR_WIRE);
--         }
-- 
--@@ -2227,15 +2216,11 @@ int  vboxNetFltOsConnectIt(PVBOXNETFLTINS pThis)
--      */
--     /** @todo duplicate work here now? Attach */
-- #if defined(VBOXNETFLT_WITH_GSO_XMIT_HOST)
---    Log3(("vboxNetFltOsConnectIt: reporting host tso tso6 ufo\n"));
--+    Log3(("vboxNetFltOsConnectIt: reporting host tso tso6\n"));
--     pThis->pSwitchPort->pfnReportGsoCapabilities(pThis->pSwitchPort,
--                                                  0
--                                                  | RT_BIT_32(PDMNETWORKGSOTYPE_IPV4_TCP)
--                                                  | RT_BIT_32(PDMNETWORKGSOTYPE_IPV6_TCP)
---                                                 | RT_BIT_32(PDMNETWORKGSOTYPE_IPV4_UDP)
---# if 0 /** @todo GSO: Test UDP offloading (UFO) on linux. */
---                                                 | RT_BIT_32(PDMNETWORKGSOTYPE_IPV6_UDP)
---# endif
--                                                  , INTNETTRUNKDIR_HOST);
-- 
-- #endif
--diff --git a/src/VBox/HostDrivers/VBoxPci/linux/VBoxPci-linux.c b/src/VBox/HostDrivers/VBoxPci/linux/VBoxPci-linux.c
--index 85d794846a..f83c5a00a4 100644
----- a/src/VBox/HostDrivers/VBoxPci/linux/VBoxPci-linux.c
--+++ b/src/VBox/HostDrivers/VBoxPci/linux/VBoxPci-linux.c
--@@ -357,7 +357,11 @@ static int vboxPciFileWrite(struct file* file, unsigned long long offset, unsign
-- 
--     fs_save = get_fs();
--     set_fs(get_ds());
--+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 14, 0)
--+    ret = kernel_write(file, data, size, &offset);
--+#else
--     ret = vfs_write(file, data, size, &offset);
--+#endif
--     set_fs(fs_save);
--     if (ret < 0)
--         printk(KERN_DEBUG "vboxPciFileWrite: error %d\n", ret);
