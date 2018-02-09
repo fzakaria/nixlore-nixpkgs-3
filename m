@@ -1,18 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[Discussion]_On_updating_Leksah_=E2=80=94_and_packages_that?= =?utf-8?q?_define_nontrivial_default.nix_in_their_repo?=
-Date: Thu, 01 Feb 2018 10:39:27 +0000
-Message-ID: <28931.c362226731@nixpkgs.nixlore.dev>
-In-Reply-To: <28931@nixpkgs.nixlore.dev>
-References: <28931@nixpkgs.nixlore.dev>
+Subject: Re: `systemctl --wait` does not work for user services
+Date: Fri, 09 Feb 2018 19:58:57 +0000
+Message-ID: <28687.c364546802@nixpkgs.nixlore.dev>
+In-Reply-To: <28687@nixpkgs.nixlore.dev>
+References: <28687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28931#issuecomment-362226731
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28687#issuecomment-364546802
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@puffnfresh not really:
->`nix-env -qa` won't work after gc if you don't have an internet connection
-
-still applies AFAIUI. Unless we have some sort of "evaluation gc-root" thing which seems like a horrible idea to me.
+See https://github.com/NixOS/nixpkgs/issues/17943#issuecomment-341860410 for a bit of an analysis of the situation.
