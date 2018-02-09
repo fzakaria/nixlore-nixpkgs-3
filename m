@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
-Date: Fri, 09 Feb 2018 15:18:01 +0000
-Message-ID: <34761.r95452192@nixpkgs.nixlore.dev>
-In-Reply-To: <34761@nixpkgs.nixlore.dev>
-References: <34761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: Fetch sources
+Date: Fri, 09 Feb 2018 15:18:41 +0000
+Message-ID: <34755.c364462674@nixpkgs.nixlore.dev>
+In-Reply-To: <34755@nixpkgs.nixlore.dev>
+References: <34755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#pullrequestreview-95452192
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755#issuecomment-364462674
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+There is a different package called: `common-updater` in nixpkgs. I think we should have only one of the two in our repo. **Update** both might serve a slightly different purpose.
