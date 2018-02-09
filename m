@@ -1,25 +1,29 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
-Date: Fri, 09 Feb 2018 13:11:16 +0000
-Message-ID: <34645.rc167223206@nixpkgs.nixlore.dev>
-In-Reply-To: <34645.rc167180785@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev> <34645.rc167180785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffpdf: move to using qt5
+Date: Fri, 09 Feb 2018 13:13:48 +0000
+Message-ID: <34676.c364430184@nixpkgs.nixlore.dev>
+In-Reply-To: <34676@nixpkgs.nixlore.dev>
+References: <34676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#discussion_r167223206
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34676#issuecomment-364430184
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-> @@ -74,7 +74,11 @@ let version = "5.5.0";
->  
->        # This could be applied unconditionally but I don't want to cause a full
->        # Linux rebuild.
-> -      ++ optional stdenv.cc.isClang ./libcxx38-and-above.patch;
-> +      ++ optional stdenv.cc.isClang ./libcxx38-and-above.patch
-> +      ++ optional stdenv.hostPlatform.isMusl (fetchpatch {
-> +        url = "https://raw.githubusercontent.com/richfelker/musl-cross-make/master/patches/gcc-5.3.0/0001-musl.diff";
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34676&attempt_id=5cbaa53a-9804-4fa4-89e0-d524a15d053b)
 
-Good catch, agreed. Done!
+Partial log (click to expand)
+```
+Package ‘diffpdf-2.1.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/diffpdf/default.nix:54 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
