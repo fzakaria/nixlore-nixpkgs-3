@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffpdf: move to using qt5
-Date: Fri, 09 Feb 2018 13:13:48 +0000
-Message-ID: <34676.c364430184@nixpkgs.nixlore.dev>
-In-Reply-To: <34676@nixpkgs.nixlore.dev>
-References: <34676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
+Date: Fri, 09 Feb 2018 13:14:14 +0000
+Message-ID: <34761.rc167223789@nixpkgs.nixlore.dev>
+In-Reply-To: <34761.rc167222663@nixpkgs.nixlore.dev>
+References: <34761@nixpkgs.nixlore.dev> <34761.rc167222663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34676#issuecomment-364430184
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167223789
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34676&attempt_id=5cbaa53a-9804-4fa4-89e0-d524a15d053b)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5810,6 +5816,10 @@ in {
+>  
+>    paperwork-backend = callPackage ../applications/office/paperwork/backend.nix { };
+>  
+> +  papis = callPackage ../applications/office/papis { };
+> +
+> +  papis-python-rofi = callPackage ../development/python-modules/papis-python-rofi { };
 
-Partial log (click to expand)
-```
-Package ‘diffpdf-2.1.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/diffpdf/default.nix:54 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Ah, I see. papis-python-rofi seems to be a fork of python-rofi. Then it's all right like that,
