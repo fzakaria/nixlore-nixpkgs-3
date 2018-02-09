@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: Fetch sources
-Date: Fri, 09 Feb 2018 14:53:22 +0000
-Message-ID: <34755.c364455258@nixpkgs.nixlore.dev>
-In-Reply-To: <34755@nixpkgs.nixlore.dev>
-References: <34755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.11.5 -> 5.12.1
+Date: Fri, 09 Feb 2018 14:55:50 +0000
+Message-ID: <34726.c364455958@nixpkgs.nixlore.dev>
+In-Reply-To: <34726@nixpkgs.nixlore.dev>
+References: <34726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755#issuecomment-364455258
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34726#issuecomment-364455958
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea. The script should probably be located in `maintainer/scripts`, and perhaps it would be good to put a comment in places that fetchSource is used to remind people the script is there / how to use it.
+We should implement this; I think a few users are testing Plasma on Wayland, although we don't have it enabled by default yet: https://mail.kde.org/pipermail/distributions/2017-December/000260.html
