@@ -1,28 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
-Date: Fri, 09 Feb 2018 13:03:26 +0000
-Message-ID: <34761.rc167221614@nixpkgs.nixlore.dev>
-In-Reply-To: <34761.r95412264@nixpkgs.nixlore.dev>
-References: <34761@nixpkgs.nixlore.dev> <34761.r95412264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rspamd: worker configuration, socket activation and tests
+Date: Fri, 09 Feb 2018 13:04:26 +0000
+Message-ID: <34562.rc167221777@nixpkgs.nixlore.dev>
+In-Reply-To: <34562.rc167205447@nixpkgs.nixlore.dev>
+References: <34562@nixpkgs.nixlore.dev> <34562.rc167205447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167221614
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34562#discussion_r167221777
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/papis/default.nix b/pkgs/applications/office/papis/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
+> @@ -128,23 +294,48 @@ in
 > [...]
-> +, configparser, habanero, papis-python-rofi, pylibgen
-> +, prompt_toolkit, pyparser, python_magic, pyyaml
-> +, requests, unidecode, urwid, vobject, tkinter
-> +, pkgs
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  name = "papis-${version}";
+> +            SocketGroup = mkIf (isUnixSocket each.value.socket) each.value.group;
+> +            SocketMode = mkIf (isUnixSocket each.value.socket) each.value.mode;
+> +          };
+> +        };
+> +      }) allMappedSockets));
+>    };
+> +  imports = [
+> +    (mkRenamedOptionModule [ "services" "rspamd" "bindSocket" ] [ "services" "rspamd" "workers" "normal" "bindSockets" ])
 
-Please specify `pname` and leave out `name`.
-Same for the other packages.
+Well since this does a rename and is backwards compatible it isn't really a breaking change. It works exactly like before when using the old options it just gives you a warning as well.
+
+I also wouldn't add a deadline for removal since having the old option supported has at the moment no downsides and no other usage of `mkRenamedOptionModule` has such a deadline.
