@@ -1,67 +1,39 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] programs.systemtap: add nixos option for installing systemtap
-Date: Fri, 09 Feb 2018 22:41:18 +0000
-Message-ID: <34791.patch.c640934a2a81@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos: make `boot.kernel.features` internal
+Date: Fri, 09 Feb 2018 22:41:19 +0000
+Message-ID: <34791.patch.c1e79039f0db@nixpkgs.nixlore.dev>
 In-Reply-To: <34791@nixpkgs.nixlore.dev>
 References: <34791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34791/commits/c640934a2a81ac5a1e31611f00a8f0b4866026f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34791/commits/c1e79039f0db378e6b0e2946b187574b5fa76df4
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also enables debug feature on kernel
+This isn't useful as public API. It should be used by options to
+activate kernel features for use with specific programs.
 ---
- nixos/modules/module-list.nix        |  1 +
- nixos/modules/programs/systemtap.nix | 28 ++++++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 nixos/modules/programs/systemtap.nix
+ nixos/modules/system/boot/kernel.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 751465c96937..35f5e87d7e5e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -104,6 +104,7 @@
-   ./programs/ssh.nix
-   ./programs/ssmtp.nix
-   ./programs/sysdig.nix
-+  ./programs/systemtap.nix
-   ./programs/sway.nix
-   ./programs/thefuck.nix
-   ./programs/tmux.nix
-diff --git a/nixos/modules/programs/systemtap.nix b/nixos/modules/programs/systemtap.nix
-new file mode 100644
-index 000000000000..fd84732cd412
---- /dev/null
-+++ b/nixos/modules/programs/systemtap.nix
-@@ -0,0 +1,28 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let cfg = config.programs.systemtap;
-+in {
-+
-+  options = {
-+    programs.systemtap = {
-+      enable = mkOption {
-+        default = false;
-+        description = ''
-+          Install <command>systemtap</command> along with necessary kernel options.
-+        '';
-+      };
-+    };
-+  };
-+  config = mkIf cfg.enable {
-+    system.requiredKernelConfig = with config.lib.kernelConfig; [
-+      (isYes "DEBUG")
-+    ];
-+    boot.kernel.features.debug = true;
-+    environment.systemPackages = [
-+      config.boot.kernelPackages.systemtap
-+    ];
-+  };
-+
-+}
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 5eba2165435a..d78f9d9389c6 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -24,9 +24,13 @@ in
+     boot.kernel.features = mkOption {
+       default = {};
+       example = literalExample "{ debug = true; }";
++      internal = true;
+       description = ''
+         This option allows to enable or disable certain kernel features.
+-        grep features pkgs/os-specific/linux/kernel/common-config.nix
++        It's not API, because it's about kernel feature sets, that
++        make sense for specific use cases. Mostly along with programs,
++        which would have separate nixos options.
++        `grep features pkgs/os-specific/linux/kernel/common-config.nix`
+       '';
+     };
+ 
