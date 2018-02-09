@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "y0no" <y0no@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.pbdZMQ: fix package loading on Darwin
-Date: Fri, 09 Feb 2018 16:43:04 +0000
-Message-ID: <34766.merged.1518194584@nixpkgs.nixlore.dev>
-In-Reply-To: <34766@nixpkgs.nixlore.dev>
-References: <34766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
+Date: Fri, 09 Feb 2018 16:44:27 +0000
+Message-ID: <34642.c364488430@nixpkgs.nixlore.dev>
+In-Reply-To: <34642@nixpkgs.nixlore.dev>
+References: <34642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34766
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#issuecomment-364488430
+X-GitHub-Login: y0no
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9861064f35923250991a523bc8c274fad3a100d8.
+So do I have to do something else to get the package merged ?
