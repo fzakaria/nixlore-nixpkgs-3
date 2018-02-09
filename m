@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonnet: Init at 2.3.0
-Date: Fri, 09 Feb 2018 16:38:20 +0000
-Message-ID: <34647.c364486663@nixpkgs.nixlore.dev>
-In-Reply-To: <34647@nixpkgs.nixlore.dev>
-References: <34647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discover: init at 5.15.3
+Date: Fri, 09 Feb 2018 16:38:27 +0000
+Message-ID: <34756.c364486693@nixpkgs.nixlore.dev>
+In-Reply-To: <34756@nixpkgs.nixlore.dev>
+References: <34756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34647#issuecomment-364486663
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#issuecomment-364486693
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jraygauthier Thank you for contributing!
+Discover supposedly supports flatpak (and snap?) as a mechanism to install software which could be compatible with NixOS albeit far from the preferred option for getting software installed.
