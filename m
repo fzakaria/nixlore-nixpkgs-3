@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabar: add module
-Date: Fri, 09 Feb 2018 18:43:59 +0000
-Message-ID: <32582.merged.1518201839@nixpkgs.nixlore.dev>
-In-Reply-To: <32582@nixpkgs.nixlore.dev>
-References: <32582@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/12]_fwupd:_1.0.1_=E2=86=92_1.0.4?=
+Date: Fri, 09 Feb 2018 20:34:28 +0000
+Message-ID: <32751.c364557720@nixpkgs.nixlore.dev>
+In-Reply-To: <32751@nixpkgs.nixlore.dev>
+References: <32751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32582
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751#issuecomment-364557720
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3748f3aac839e3431691420e0b04bb7c82c3accb.
+beep boop, ping! 1.0.4 is now out, FWIW!
