@@ -1,15 +1,35 @@
-From: "y0no" <y0no@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.patator: init at 0.7
-Date: Fri, 09 Feb 2018 16:44:27 +0000
-Message-ID: <34642.c364488430@nixpkgs.nixlore.dev>
-In-Reply-To: <34642@nixpkgs.nixlore.dev>
-References: <34642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.dateparser: 0.6.0 -> 0.7.0
+Date: Fri, 09 Feb 2018 16:45:24 +0000
+Message-ID: <34768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34642#issuecomment-364488430
-X-GitHub-Login: y0no
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34768
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So do I have to do something else to get the package merged ?
+###### Motivation for this change
+YAML was replaced by ruamel: https://github.com/scrapinghub/dateparser/commit/fee300c3983c3192f462398908c8b175cd28eaa8
+Also did some further refactoring.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @makefu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34768
+base-commit: 1cba74dfc1541673f91b91c3ab50dbdce43c764a
