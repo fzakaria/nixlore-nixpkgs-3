@@ -1,17 +1,27 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [WIP] Doxygen Docs for Nixpkgs Internals
-Date: Fri, 09 Feb 2018 19:05:33 +0000
-Message-ID: <34558.c364528612@nixpkgs.nixlore.dev>
-In-Reply-To: <34558@nixpkgs.nixlore.dev>
-References: <34558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] figlet: simplify, enable tests, fix for cross and musl
+Date: Fri, 09 Feb 2018 19:18:56 +0000
+Message-ID: <34776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34558#issuecomment-364528612
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34776
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Sorta) got it linked into the manual [here](http://people.tamu.edu/~luke.adams/nixpkgs-manual/manual.html#idp140699425324856).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Needs some massaging to make it look good though.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34776
+base-commit: 1cba74dfc1541673f91b91c3ab50dbdce43c764a
