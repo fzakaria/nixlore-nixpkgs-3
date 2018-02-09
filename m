@@ -1,23 +1,15 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: Add QT_QPA_PLATFORM_PLUGIN_PATH
-Date: Thu, 08 Feb 2018 15:29:08 +0000
-Message-ID: <33146.c364147289@nixpkgs.nixlore.dev>
-In-Reply-To: <33146@nixpkgs.nixlore.dev>
-References: <33146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] init: create /dev/root in stage 2 too
+Date: Fri, 09 Feb 2018 05:52:30 +0000
+Message-ID: <33067.c364342275@nixpkgs.nixlore.dev>
+In-Reply-To: <33067@nixpkgs.nixlore.dev>
+References: <33067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33146#issuecomment-364147289
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33067#issuecomment-364342275
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried adding this to my `configuration.nix`: 
-
-```
-environment.variables.QT_QPA_PLATFORM_PLUGIN_PATH = 
-    "${pkgs.qt5.qtbase.bin}/lib/qt-${pkgs.qt5.qtbase.qtCompatVersion}/plugins/platforms";
-```
-
-
-However, `electrum` still complaints about not being able to find the necessary plugin. Presumably because I'm running NixOS 17.09, whose `pkgs.qt5` is a different version from the one in `nixpkgs` unstable where I'm getting `electrum` from (which makes total sense, but also means that this QT program still doesn't run unless I override `QT_QPA_PLATFORM_PLUGIN_PATH` locally as originally suggested in this pull-request 😢).
+@matthewbauer thanks for the ping, If I deploy with a nixpkgs without this branch then I can't reboot the VM (that run with a host kernel) so that's annoying.
