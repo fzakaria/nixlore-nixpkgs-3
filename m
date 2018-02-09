@@ -1,39 +1,29 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos: make `boot.kernel.features` internal
-Date: Fri, 09 Feb 2018 22:41:19 +0000
-Message-ID: <34791.patch.c1e79039f0db@nixpkgs.nixlore.dev>
-In-Reply-To: <34791@nixpkgs.nixlore.dev>
-References: <34791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_testing_bcachefs: 4.11.2017.08.23 -> 4.15.2018.02.09
+Date: Fri, 09 Feb 2018 22:42:35 +0000
+Message-ID: <34792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34791/commits/c1e79039f0db378e6b0e2946b187574b5fa76df4
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34792
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't useful as public API. It should be used by options to
-activate kernel features for use with specific programs.
----
- nixos/modules/system/boot/kernel.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Things done
 
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 5eba2165435a..d78f9d9389c6 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -24,9 +24,13 @@ in
-     boot.kernel.features = mkOption {
-       default = {};
-       example = literalExample "{ debug = true; }";
-+      internal = true;
-       description = ''
-         This option allows to enable or disable certain kernel features.
--        grep features pkgs/os-specific/linux/kernel/common-config.nix
-+        It's not API, because it's about kernel feature sets, that
-+        make sense for specific use cases. Mostly along with programs,
-+        which would have separate nixos options.
-+        `grep features pkgs/os-specific/linux/kernel/common-config.nix`
-       '';
-     };
- 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34792
+base-commit: 8d995026692b41d5aff26aba0e612dc5c775c0f4
