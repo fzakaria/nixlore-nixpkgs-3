@@ -1,27 +1,19 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
-Date: Fri, 09 Feb 2018 15:03:48 +0000
-Message-ID: <34761.rc167250611@nixpkgs.nixlore.dev>
-In-Reply-To: <34761.rc167242980@nixpkgs.nixlore.dev>
-References: <34761@nixpkgs.nixlore.dev> <34761.rc167242980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discover: init at 5.15.3
+Date: Fri, 09 Feb 2018 15:04:38 +0000
+Message-ID: <34756.c364458584@nixpkgs.nixlore.dev>
+In-Reply-To: <34756@nixpkgs.nixlore.dev>
+References: <34756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167250611
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#issuecomment-364458584
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    owner = "JoshuaRLi";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0mzf5741xp8lgh6q3m041a64wlwwyagf9226rw5aixnd5h1r4cic";
-> +  };
-> +
-> +  # Python 2.x is not supported.
-> +  disabled = !isPy3k && !isPyPy;
+I agree, I don't think this adds any value for our users.
 
-my fault
+> Does existing software cleanly deal with its omission (no do-nothing buttons or borked context menu entries...)?
+
+AFAIK, everything works correctly without it. And if not, that's upstream's problem for not checking dependencies 😉
