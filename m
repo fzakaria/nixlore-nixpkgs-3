@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "greedy" <greedy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.awesome-slugify: fix build
-Date: Fri, 09 Feb 2018 15:46:32 +0000
-Message-ID: <34764.c364471022@nixpkgs.nixlore.dev>
-In-Reply-To: <34764@nixpkgs.nixlore.dev>
-References: <34764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libproxy: fix building on darwin
+Date: Fri, 09 Feb 2018 15:48:14 +0000
+Message-ID: <34765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34764#issuecomment-364471022
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34765
+X-GitHub-Login: greedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34764&attempt_id=17881130-131c-458a-a495-74fabbfd686c)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/build/source/src/octoprint/server/__init__.py:14: ExtDeprecationWarning: Importing flask.ext.assets is deprecated, use flask_assets instead.
-  from flask.ext.assets import Environment, Bundle
-........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
-----------------------------------------------------------------------
-Ran 552 tests in 49.889s
+Update libproxy to build on darwin
 
-OK
-/nix/store/39zj4i568mshhb8wgcl2wm5f5k63bs2z-python2.7-awesome-slugify-1.6.5
-/nix/store/f317yhx4apmc4z3z46nqryngbcx6kjva-python3.6-awesome-slugify-1.6.5
-/nix/store/0hc7gmrrmj2f9y4kycxb9jizs783m3ky-OctoPrint-1.3.5
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34765
+base-commit: 4ffe462b10f1bd55afe9ea6d92ee44dccaf1f2f5
