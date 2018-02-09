@@ -1,27 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffpdf: move to using qt5
-Date: Fri, 09 Feb 2018 13:05:25 +0000
-Message-ID: <34676.rc167221963@nixpkgs.nixlore.dev>
-In-Reply-To: <34676.patch.2286c9b31568@nixpkgs.nixlore.dev>
-References: <34676@nixpkgs.nixlore.dev> <34676.patch.2286c9b31568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
+Date: Fri, 09 Feb 2018 13:05:43 +0000
+Message-ID: <34761.rc167222016@nixpkgs.nixlore.dev>
+In-Reply-To: <34761.r95412264@nixpkgs.nixlore.dev>
+References: <34761@nixpkgs.nixlore.dev> <34761.r95412264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34676#discussion_r167221963
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167222016
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/diffpdf/default.nix b/pkgs/applications/misc/diffpdf/default.nix
-> @@ -9,19 +9,26 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/office/papis/default.nix b/pkgs/applications/office/papis/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +    substituteInPlace diffpdf.pro --replace @@NIX_POPPLER_QT5@@ ${poppler_qt5.dev}
->      lrelease diffpdf.pro
->    '';
->  
->    installPhase = ''
->      mkdir -p $out/bin $out/share/man/man1
->  
-> +    find
+> +, argcomplete, arxiv2bib, beautifulsoup4, bibtexparser
+> +, configparser, habanero, papis-python-rofi, pylibgen
+> +, prompt_toolkit, pyparser, python_magic, pyyaml
+> +, requests, unidecode, urwid, vobject, tkinter
+> +, pkgs
+> +}:
+> +
+> +buildPythonPackage rec {
 
-Whoops :innocent: .  Will fix shortly.
+`buildPythonApplication`
