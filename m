@@ -1,13 +1,13 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
-Date: Fri, 09 Feb 2018 14:46:58 +0000
-Message-ID: <34761.rc167245854@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2018 14:47:48 +0000
+Message-ID: <34761.rc167246098@nixpkgs.nixlore.dev>
 In-Reply-To: <34761.rc167243660@nixpkgs.nixlore.dev>
 References: <34761@nixpkgs.nixlore.dev> <34761.rc167243660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167245854
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167246098
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # strictly requires 1.6.5 but nix has 1.6.6 only
 > +  preConfigure = "sed -i 's/1.6.5/1.6.6/' requirements.txt";
 
-yeah that was stupid by me, fixing
+You could also create an upstream PR.
