@@ -1,19 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
-Date: Fri, 09 Feb 2018 11:00:39 +0000
-Message-ID: <34387.c364403498@nixpkgs.nixlore.dev>
-In-Reply-To: <34387@nixpkgs.nixlore.dev>
-References: <34387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add presentation app Spice Up
+Date: Fri, 09 Feb 2018 11:12:09 +0000
+Message-ID: <34546.rc167200983@nixpkgs.nixlore.dev>
+In-Reply-To: <34546.rc165890581@nixpkgs.nixlore.dev>
+References: <34546@nixpkgs.nixlore.dev> <34546.rc165890581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-364403498
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34546#discussion_r167200983
+X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently #34628 is in master now. Good news: The build succeeded. Bad news: the output is apparently too big for hydra.
+> diff --git a/pkgs/applications/office/spice-up/default.nix b/pkgs/applications/office/spice-up/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  };
+> +  patches = [ ./0001-Remove-environment-dependant-CMake-configuration.patch ];
+> +
+> +  XDG_DATA_DIRS = [ "${granite}/share" "${gnome3.libgee}/share" ];
+> +
+> +  # Add extra packages to the VAPI path
+> +  # There is no environment variable, so we must edit the CMakeLists.txt
+> +  postPatch = ''
 
-Do I unserstand this[1] correctly and the size of the sum of all output (docs and binary combined) has to be `<= 2GiB`?
+Err, so when testing without removing the postPatch, it is broken.
 
-[1] https://github.com/NixOS/hydra/blob/4151be7e69957d22af712dd5410b5ad8aa3a2289/src/hydra-queue-runner/build-remote.cc
+So vala uses the [this function](https://github.com/GNOME/vala/blob/cd7f8f8ec99e5b4539c91d349a5229f7728351f4/vala/valacodecontext.vala#L562-L593) to lookup vapis in the path.  It calls `g_get_system_data_dirs ()`. That uses XDG spec:
+
+>  $XDG_DATA_DIRS defines the preference-ordered set of base directories to search for data files in addition to the $XDG_DATA_HOME base directory. The directories in $XDG_DATA_DIRS should be **seperated with a colon ':'. **
+
+So it was just broken because of a colon (whereas nix seems to default to space separated).
