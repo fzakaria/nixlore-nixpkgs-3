@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [17.09] dovecot mailbox quoteing
-Date: Fri, 09 Feb 2018 12:37:36 +0000
-Message-ID: <34760.r95406266@nixpkgs.nixlore.dev>
-In-Reply-To: <34760@nixpkgs.nixlore.dev>
-References: <34760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: no " in mailbox.name
+Date: Fri, 09 Feb 2018 12:47:46 +0000
+Message-ID: <34759.c364424758@nixpkgs.nixlore.dev>
+In-Reply-To: <34759@nixpkgs.nixlore.dev>
+References: <34759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34760#pullrequestreview-95406266
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34759#issuecomment-364424758
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+I did backport the "faulty" commit from in https://github.com/NixOS/nixpkgs/pull/34629, so it either needs to be fixed in 17.09 or reverted.
