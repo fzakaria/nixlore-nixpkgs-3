@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biosdevname: 0.7.2 -> 0.7.3
-Date: Fri, 09 Feb 2018 04:52:24 +0000
-Message-ID: <34757.merged.1518151944@nixpkgs.nixlore.dev>
-In-Reply-To: <34757@nixpkgs.nixlore.dev>
-References: <34757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rspamd: worker configuration, socket activation and tests
+Date: Fri, 09 Feb 2018 05:27:19 +0000
+Message-ID: <34562.c364338974@nixpkgs.nixlore.dev>
+In-Reply-To: <34562@nixpkgs.nixlore.dev>
+References: <34562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34757
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34562#issuecomment-364338974
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2341c81427420be95cd9f8640e3e96e3e317c645.
+@andir Ups I had inconsistently named the tests. Could I trouble you with redoing the @GrahamcOfBorg test command since the tests are now named consistently.
