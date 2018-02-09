@@ -1,31 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytest-httpbin: actually run tests
-Date: Fri, 09 Feb 2018 19:39:08 +0000
-Message-ID: <34777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytest-httpbin: actually run tests
+Date: Fri, 09 Feb 2018 19:39:09 +0000
+Message-ID: <34777.patch.6ae627b01e31@nixpkgs.nixlore.dev>
+In-Reply-To: <34777@nixpkgs.nixlore.dev>
+References: <34777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34777/commits/6ae627b01e3137bba53fd45153d6adfc59ad2466
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytest-httpbin/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34777
-base-commit: 13dda44b8b5c30aea813ec2a2fcff6b6dd8a9b0f
+diff --git a/pkgs/development/python-modules/pytest-httpbin/default.nix b/pkgs/development/python-modules/pytest-httpbin/default.nix
+index caa2c27e3f85..cfa24fdfe528 100644
+--- a/pkgs/development/python-modules/pytest-httpbin/default.nix
++++ b/pkgs/development/python-modules/pytest-httpbin/default.nix
+@@ -24,6 +24,10 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ flask decorator httpbin six requests ];
+ 
++  checkPhase = ''
++    py.test
++  '';
++
+   meta = {
+     description = "Easily test your HTTP library against a local copy of httpbin.org";
+     homepage = https://github.com/kevin1024/pytest-httpbin;
