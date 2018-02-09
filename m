@@ -1,37 +1,30 @@
-From: "Thorsten Weber" <cpt.chaos83@googlemail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python.pkgs.awesome-slugify: fix build
-Date: Fri, 09 Feb 2018 15:36:58 +0000
-Message-ID: <34764.patch.1808043f883c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] awesome-slugify: remove name attribute
+Date: Fri, 09 Feb 2018 15:36:59 +0000
+Message-ID: <34764.patch.91062270832f@nixpkgs.nixlore.dev>
 In-Reply-To: <34764@nixpkgs.nixlore.dev>
 References: <34764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34764/commits/1808043f883cbac0dabcb8e6a841449d8f58bfd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34764/commits/91062270832f65292af95903098adb4fee5fc3da
 X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It broke because Unidecode went out of
-its defined range (Unidecode>=0.04.14,<0.05)
-with commit 57e9ed3719e5cef086a3463513e8805c761c3cf4
 ---
- pkgs/development/python-modules/awesome-slugify/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/awesome-slugify/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/awesome-slugify/default.nix b/pkgs/development/python-modules/awesome-slugify/default.nix
-index 105c70c28b34..420cb2c00c4c 100644
+index 420cb2c00c4c..945c941dec4e 100644
 --- a/pkgs/development/python-modules/awesome-slugify/default.nix
 +++ b/pkgs/development/python-modules/awesome-slugify/default.nix
-@@ -10,6 +10,11 @@ buildPythonPackage rec {
-     sha256 = "0wgxrhr8s5vk2xmcz9s1z1aml4ppawmhkbggl9rp94c747xc7pmv";
-   };
+@@ -3,7 +3,6 @@
+ buildPythonPackage rec {
+   pname = "awesome-slugify";
+   version = "1.6.5";
+-  name  = "${pname}-${version}";
  
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+        --replace 'Unidecode>=0.04.14,<0.05' 'Unidecode>=0.04.14'
-+  '';
-+
-   patches = [
-     ./slugify_filename_test.patch # fixes broken test by new unidecode
-   ];
+   src = fetchPypi {
+     inherit pname version;
