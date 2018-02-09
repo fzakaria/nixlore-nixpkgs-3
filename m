@@ -1,21 +1,32 @@
-From: "drdaeman" <drdaeman@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox has broken U2F support
-Date: Fri, 09 Feb 2018 13:49:10 +0000
-Message-ID: <34747.c364438199@nixpkgs.nixlore.dev>
-In-Reply-To: <34747@nixpkgs.nixlore.dev>
-References: <34747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2018.01.27 -> 2018.02.08
+Date: Fri, 09 Feb 2018 14:04:22 +0000
+Message-ID: <34762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34747#issuecomment-364438199
-X-GitHub-Login: drdaeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34762
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Edit:* apologies, I haven't noticed that you wrote Chromium works on the same machine, meaning it's probably not the permissions. I'll keep the comment, just in case, though.
+###### Motivation for this change
+youtube-dl: 2018.01.27 -> 2018.02.08
 
-------
+###### Things done
 
-I believe this is caused by `/dev/hidraw*` permissions. I've just tried with Ledger Nano S, and got the same error 1. After `sudo chmod 0777 /dev/hidraw*` (which is **NOT** a proper solution but only a crude and insecure workaround) I got the page working (device prompted me to authorize, etc etc).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-There is https://github.com/amluto/u2f-hidraw-policy which tries to detect U2F devices (Yubikey, Ledger, etc) and sets `ID_U2F_TOKEN=1` and `ID_SECURITY_TOKEN=1` on such, so udev can apply `uaccess` rule (haven't found where this is supposed to actually happen, could be a Fedora/RH-specific thingy, not sure)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34762
+base-commit: 04051ee9d0a122dc555bf50569ba49f9625351d2
