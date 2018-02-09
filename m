@@ -1,32 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eschalot: nitpicks
-Date: Fri, 09 Feb 2018 18:24:05 +0000
-Message-ID: <34773.patch.b272f997c554@nixpkgs.nixlore.dev>
-In-Reply-To: <34773@nixpkgs.nixlore.dev>
-References: <34773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rdma-core: add module for soft RoCE and test
+Date: Fri, 09 Feb 2018 18:30:39 +0000
+Message-ID: <34607.rc167308909@nixpkgs.nixlore.dev>
+In-Reply-To: <34607.rc167282124@nixpkgs.nixlore.dev>
+References: <34607@nixpkgs.nixlore.dev> <34607.rc167282124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34773/commits/b272f997c5544101ee5a208e1679026c8668983e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34607#discussion_r167308909
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/eschalot/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/rxe.nix b/nixos/modules/services/networking/rxe.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    systemd.services.rxe = {
+> +      path = with pkgs; [ kmod rdma-core ];
+> +      description = "RoCE interfaces";
+> +
+> +      wantedBy = [ "sysinit.target" ];
+> +      after = [ "systemd-modules-load.service" ];
+> +      wants = [ "network-pre.target" ];
+> +      before = [ "network-pre.target" ];
 
-diff --git a/pkgs/tools/security/eschalot/default.nix b/pkgs/tools/security/eschalot/default.nix
-index b4e74a4652de..d628a28023a4 100644
---- a/pkgs/tools/security/eschalot/default.nix
-+++ b/pkgs/tools/security/eschalot/default.nix
-@@ -15,8 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ openssl ];
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    cp eschalot worgen $out/bin
-+    install -D -t $out/bin eschalot worgen
-   '';
- 
-   meta = with stdenv.lib; {
+I set it to after=network-online.target. That should be a safe bet since rxe gets transported over UDP.
