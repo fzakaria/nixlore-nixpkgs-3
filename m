@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [17.09] virtualbox update for linux 4.15
-Date: Fri, 09 Feb 2018 09:10:26 +0000
-Message-ID: <34758.c364376970@nixpkgs.nixlore.dev>
-In-Reply-To: <34758@nixpkgs.nixlore.dev>
-References: <34758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uudeview: init at 0.5.20
+Date: Fri, 09 Feb 2018 09:11:09 +0000
+Message-ID: <34695.merged.1518167469@nixpkgs.nixlore.dev>
+In-Reply-To: <34695@nixpkgs.nixlore.dev>
+References: <34695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34758#issuecomment-364376970
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34695
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34758&attempt_id=188af4d4-b3b2-4b67-92c6-c581c97e3f68)
-
-Partial log (click to expand)
-```
-copying path '/nix/store/wbq2rw2frgm0fc1hfpf4j4q6akwh70cv-kmod-blacklist-22-1.1ubuntu1' from 'https://cache.nixos.org'...
-copying path '/nix/store/nyvvbds5vp7i8g1n4wvgk89iwyj6bg4f-stdenv' from 'https://cache.nixos.org'...
-copying path '/nix/store/971kjlf9das59gmm15xxad2qssjvvc53-findutils-4.6.0-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/r6fjssaw0ppzfd106wmjc2rlkkxyfvig-fuse-3.2.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/40847mm9iqi2gjy6dscjx7wdy0r6q13j-nix-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/jjqfv8hwcnf530vrr8y5bdxjx77n5cjq-libwacom-0.22' from 'https://cache.nixos.org'...
-copying path '/nix/store/dcx7cpnv01r4ch25465src529697djyk-install-grub.pl' from 'https://cache.nixos.org'...
-copying path '/nix/store/3np93zpz5b4rljwcvfknxjq1zv4c0fsq-util-linux-2.31-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/459w6v8m4mvj9d41dafi7mvdasb222n0-zfs-user-0.7.6-lib' from 'https://cache.nixos.org'...
-error: a 'x86_64-linux' is required to build '/nix/store/xgjzfgn1jsy0i787spi6x98r8zmvxy1w-Xresources-Xft.drv', but I am a 'aarch64-linux'
-```
+Merged into master as d0bac026ec814cc18ece14bb527fc67ee5ca9df6.
