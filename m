@@ -1,8 +1,8 @@
 From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux-testing-bcachefs: 4.11.2017.08.23 -> 4.13.2018.01.03
-Date: Fri, 09 Feb 2018 22:12:24 +0000
-Message-ID: <32972.reopened.1518214344@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2018 22:15:31 +0000
+Message-ID: <32972.closed.1518214531@nixpkgs.nixlore.dev>
 In-Reply-To: <32972@nixpkgs.nixlore.dev>
 References: <32972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
