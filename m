@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python applications to fix before release
-Date: Fri, 09 Feb 2018 18:53:11 +0000
-Message-ID: <34775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dateparser: 0.6.0 -> 0.7.0
+Date: Fri, 09 Feb 2018 18:56:54 +0000
+Message-ID: <34768.rc167315817@nixpkgs.nixlore.dev>
+In-Reply-To: <34768.rc167310979@nixpkgs.nixlore.dev>
+References: <34768@nixpkgs.nixlore.dev> <34768.rc167310979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34775
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34768#discussion_r167315817
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+> @@ -1,47 +1,41 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ six jdatetime pyyaml dateutil
+> -            umalqurra pytz tzlocal regex ruamel_yaml ];
+> +  propagatedBuildInputs = [
+> +    # install_requires
+> +    dateutil pytz regex tzlocal
+> +    # extra_requires
+> +    (if isPy3k then null else umalqurra)
 
-Certain Python applications keep breaking on Unstable because they pin their dependencies. This requires effort to fix each and every time. Unless someone steps up for it, it seems like a better solution to simply mark them as broken until we approach a NixOS release and the Python package set has stabilized again.
-
-## List of packages
-
-- flexget (https://github.com/NixOS/nixpkgs/pull/34771)
-- mitmproxy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34775
+Actually, it seems like umalqurra is now supported on Python 3. No need for lib.optional.
