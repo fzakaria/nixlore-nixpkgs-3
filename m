@@ -1,29 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rspamd: worker configuration, socket activation and tests
-Date: Fri, 09 Feb 2018 11:15:22 +0000
-Message-ID: <34562.c364406580@nixpkgs.nixlore.dev>
-In-Reply-To: <34562@nixpkgs.nixlore.dev>
-References: <34562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dovecot: no " in mailbox.name
+Date: Fri, 09 Feb 2018 11:25:02 +0000
+Message-ID: <34759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34562#issuecomment-364406580
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34759
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34562&attempt_id=47eaa71e-f218-4515-b9e1-697c8dbe8ea8)
+###### Motivation for this change
+See #34629.
 
-Partial log (click to expand)
-```
-killing machine (pid 627)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/fz5chxdw0bwpbqlzp7liwhh3zx1vkxm7-vm-test-run-rspamd-bindports
-/nix/store/6n40vxv5jxg8ppmwi6mgspxyl7w0ljii-vm-test-run-rspamd-deprecated
-/nix/store/hfxlhva4hrh2vh75f71hsf8ygqk0dk4b-vm-test-run-rspamd-ipv4only
-/nix/store/7zks4mmam1f6p65m9n5jz39wbabnw5pf-vm-test-run-rspamd-ipv4only-socketActivated
-/nix/store/n5cpyx9zy07x8rx7plr7s18m7dlmj5b1-vm-test-run-rspamd-simple
-/nix/store/abxjhj5zszrk3amfsgmxz738y879c00n-vm-test-run-rspamd-simple-socketActivated
-/nix/store/2q6ckm8c512np2051fqz6fmpgs5gd156-vm-test-run-rspamd-socketActivated
-```
+We might want to backport to 17.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @phdoerfler @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34759
+base-commit: 0cdc0ac3a1a0423e077c82db5b6d7f54edc03ea6
