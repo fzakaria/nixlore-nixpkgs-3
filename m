@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eschalot: init at 2018-01-19
-Date: Fri, 09 Feb 2018 18:47:50 +0000
-Message-ID: <34773.c364522617@nixpkgs.nixlore.dev>
-In-Reply-To: <34773@nixpkgs.nixlore.dev>
-References: <34773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: mark as broken
+Date: Fri, 09 Feb 2018 18:48:43 +0000
+Message-ID: <34771.c364522906@nixpkgs.nixlore.dev>
+In-Reply-To: <34771@nixpkgs.nixlore.dev>
+References: <34771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34773#issuecomment-364522617
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34771#issuecomment-364522906
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34773&attempt_id=585266bb-c963-4e65-921a-67a60dcec1b5)
+I'm of the opinion we should not bother with these kind of applications until we approach a NixOS release.
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gz6cpnqra0ifvzwb4ndb2w1lps96pxl5-eschalot-2018-01-19
-shrinking /nix/store/gz6cpnqra0ifvzwb4ndb2w1lps96pxl5-eschalot-2018-01-19/bin/worgen
-shrinking /nix/store/gz6cpnqra0ifvzwb4ndb2w1lps96pxl5-eschalot-2018-01-19/bin/eschalot
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gz6cpnqra0ifvzwb4ndb2w1lps96pxl5-eschalot-2018-01-19/bin 
-patching script interpreter paths in /nix/store/gz6cpnqra0ifvzwb4ndb2w1lps96pxl5-eschalot-2018-01-19
-checking for references to /tmp/nix-build-eschalot-2018-01-19.drv-0 in /nix/store/gz6cpnqra0ifvzwb4ndb2w1lps96pxl5-eschalot-2018-01-19...
-/nix/store/gz6cpnqra0ifvzwb4ndb2w1lps96pxl5-eschalot-2018-01-19
-```
+Earlier today I was thinking of a way we could have a custom `meta.broken` that would print a message that this package needs to be fixed before a NixOS release.
