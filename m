@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of poppler_qt4
-Date: Fri, 09 Feb 2018 17:08:13 +0000
-Message-ID: <32883.c364495550@nixpkgs.nixlore.dev>
-In-Reply-To: <32883@nixpkgs.nixlore.dev>
-References: <32883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabar: add module
+Date: Fri, 09 Feb 2018 18:43:59 +0000
+Message-ID: <32582.merged.1518201839@nixpkgs.nixlore.dev>
+In-Reply-To: <32582@nixpkgs.nixlore.dev>
+References: <32582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32883#issuecomment-364495550
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32582
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#34676 moves diffpdf away from poppler_qt4, FWIW.
+Merged into master as 3748f3aac839e3431691420e0b04bb7c82c3accb.
