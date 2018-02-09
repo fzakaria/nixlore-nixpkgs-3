@@ -1,27 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "pierrebeaucamp" <pierrebeaucamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geis: fix python programs
-Date: Fri, 09 Feb 2018 01:19:47 +0000
-Message-ID: <34036.rc167117743@nixpkgs.nixlore.dev>
-In-Reply-To: <34036.rc162805445@nixpkgs.nixlore.dev>
-References: <34036@nixpkgs.nixlore.dev> <34036.rc162805445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 28.0.0.126 -> 28.0.0.137
+Date: Fri, 09 Feb 2018 02:37:56 +0000
+Message-ID: <33645.c364317826@nixpkgs.nixlore.dev>
+In-Reply-To: <33645@nixpkgs.nixlore.dev>
+References: <33645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34036#discussion_r167117743
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33645#issuecomment-364317826
+X-GitHub-Login: pierrebeaucamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/geis/default.nix b/pkgs/development/libraries/geis/default.nix
-> @@ -25,8 +31,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +  buildInputs = [ atk dbus_libs evemu frame gdk_pixbuf gobjectIntrospection grail
-> +    gtk3 libX11 libXext libXi libXtst pango python3Packages.python xorgserver
-> +  ];
-> +
-> +  preFixup = ''
-> +    buildPythonPath "$out $pythonPath"
-> +    gappsWrapperArgs+=(--prefix PYTHONPATH : "$program_PYTHONPATH")
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "$out/lib")
-
-Done
+Well, those urls are dead again. May I ask how those checksums are generated so I can submit a PR myself? Just `curl | sha256sum` ?
