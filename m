@@ -1,27 +1,37 @@
-From: "xurei" <xurei@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: init at 5.5.2
-Date: Fri, 09 Feb 2018 15:36:46 +0000
-Message-ID: <34681.rc167260603@nixpkgs.nixlore.dev>
-In-Reply-To: <34681.rc166788335@nixpkgs.nixlore.dev>
-References: <34681@nixpkgs.nixlore.dev> <34681.rc166788335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python.pkgs.awesome-slugify: fix build
+Date: Fri, 09 Feb 2018 15:36:57 +0000
+Message-ID: <34764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34681#discussion_r167260603
-X-GitHub-Login: xurei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34764
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    #substituteInPlace \
-> +    #  $out/share/applications/masterpdfeditor4.desktop \
-> +    #  --replace /opt/ $out/opt/
-> +  '';
-> +
-> +  preFixup = let
-> +    libPath = lib.makeLibraryPath [
-> +      stdenv.cc.cc.lib
+It broke because Unidecode went out of
+its defined range (Unidecode>=0.04.14,<0.05)
+with commit 57e9ed3719e5cef086a3463513e8805c761c3cf4
 
-Done. Thanks for this one :-)
+###### Motivation for this change
+
+fix octoprint
+
+###### Things done
+
+- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34764
+base-commit: 4ffe462b10f1bd55afe9ea6d92ee44dccaf1f2f5
