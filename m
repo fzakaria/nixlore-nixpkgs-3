@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] singular: run autoreconfHook
-Date: Fri, 09 Feb 2018 03:23:51 +0000
-Message-ID: <34724.c364324228@nixpkgs.nixlore.dev>
-In-Reply-To: <34724@nixpkgs.nixlore.dev>
-References: <34724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.11.5 -> 5.12.1
+Date: Fri, 09 Feb 2018 03:42:39 +0000
+Message-ID: <34726.c364326609@nixpkgs.nixlore.dev>
+In-Reply-To: <34726@nixpkgs.nixlore.dev>
+References: <34726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34724#issuecomment-364324228
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34726#issuecomment-364326609
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`I'm not sure if that's what you mean, but the build deliberately happens in $out (in the nix store) instead of the standard /tmp build dir, since sage doesn't seperate make and make install.`
-Oh interesting thanks for the tip. how do you debug the package in a nix-shell then ? Is it possible to install in /tmp (so that nix-shell can run as plain user) and just `cp -r` the whole folder to $out during the installPhase ? 
+xf86 input libinput is now required by plasma-desktop. Otherwise the "mouse" system settings is not present:
 
-`Edit: I'm still not quite sure if theres some problem with the singular build in sage. Could you clarify that?`
-The latest automake stops when it sees `configure.in` instead of `configure.ac`. Thus the singular package should rename it to be compatible with newer automake.
+* https://github.com/coreyoconnor/nixpkgs/commit/d8689865bf8af6159333cba1e2f953f3eec27720
