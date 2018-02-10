@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 0.62.1 -> 0.63
-Date: Sat, 10 Feb 2018 22:54:43 +0000
-Message-ID: <34825.c364702544@nixpkgs.nixlore.dev>
-In-Reply-To: <34825@nixpkgs.nixlore.dev>
-References: <34825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pynacl: 0.3.0 -> 1.2.1
+Date: Sat, 10 Feb 2018 23:13:53 +0000
+Message-ID: <34826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34825#issuecomment-364702544
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34826
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34825&attempt_id=cad52b9e-d3b4-4183-8628-b1fc5c6ded48)
+###### Motivation for this change
+python-packages.nix contains version 0.3.0 of pynacl, which is very old.
 
-Partial log (click to expand)
-```
-tests/components/test_init.py ............                               [ 71%]
-tests/components/test_introduction.py .                                  [ 72%]
-tests/components/test_logger.py ....                                     [ 75%]
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ......                            [ 81%]
-tests/components/test_system_log.py ...............                      [ 91%]
-tests/components/test_websocket_api.py ..............                    [100%]
+###### Things done
+Created a nix expression for pynacl at version 1.2.1 in it's own file, removed old 0.3.0 version of pynacl from python-packages.nix
 
-========================= 160 passed in 26.75 seconds ==========================
-/nix/store/b95m1z5pb4l6280hbypiq8lry4rzvzga-homeassistant-0.63
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34826
+base-commit: 66491453c8be4f4872955cf0b58b4911913d0f67
