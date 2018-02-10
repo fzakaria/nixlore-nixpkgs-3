@@ -1,18 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infamousPlugins: 0.2.03 -> 0.2.04
-Date: Sat, 10 Feb 2018 15:58:57 +0000
-Message-ID: <34813.c364665167@nixpkgs.nixlore.dev>
-In-Reply-To: <34813@nixpkgs.nixlore.dev>
-References: <34813@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 36 (master)
+Date: Sat, 10 Feb 2018 16:11:20 +0000
+Message-ID: <34787.c364666111@nixpkgs.nixlore.dev>
+In-Reply-To: <34787@nixpkgs.nixlore.dev>
+References: <34787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34813#issuecomment-364665167
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34787#issuecomment-364666111
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Mic92 You're on a roll again, thanks!
-
-Would you mind taking a look at https://github.com/NixOS/nixpkgs/pull/33561 as well?
-Thanks!
+- [x] CVE-2018-6574: https://github.com/golang/go/issues/23672 (https://github.com/NixOS/nixpkgs/pull/34819)
