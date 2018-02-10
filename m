@@ -1,16 +1,15 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linphone: 3.10.2 -> 3.12.0
-Date: Sat, 10 Feb 2018 05:57:09 +0000
-Message-ID: <34800.c364628762@nixpkgs.nixlore.dev>
-In-Reply-To: <34800@nixpkgs.nixlore.dev>
-References: <34800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: 58.0.1 -> 58.0.2
+Date: Sat, 10 Feb 2018 06:19:18 +0000
+Message-ID: <34767.merged.1518243558@nixpkgs.nixlore.dev>
+In-Reply-To: <34767@nixpkgs.nixlore.dev>
+References: <34767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800#issuecomment-364628762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34767
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm `ortp` might be an optional dependency. The `linphone-daemon` binary links against `libortp`. 
-https://gist.github.com/adisbladis/930eaa14d5d3ca58c1ecf4b3ec856230
+Merged into release-17.09 as 59890bb135162c86f2c70314c2cc285a521898f8.
