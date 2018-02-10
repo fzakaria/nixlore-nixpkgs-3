@@ -1,27 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] (Installation media) Bootloader artwork refresh
-Date: Sat, 10 Feb 2018 15:31:32 +0000
-Message-ID: <33686.rc167401653@nixpkgs.nixlore.dev>
-In-Reply-To: <33686.rc167400718@nixpkgs.nixlore.dev>
-References: <33686@nixpkgs.nixlore.dev> <33686.rc167400718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serviio: init at 1.9
+Date: Sat, 10 Feb 2018 15:43:30 +0000
+Message-ID: <34053.rc167401898@nixpkgs.nixlore.dev>
+In-Reply-To: <34053.patch.f0bafef6a129@nixpkgs.nixlore.dev>
+References: <34053@nixpkgs.nixlore.dev> <34053.patch.f0bafef6a129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33686#discussion_r167401653
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34053#discussion_r167401898
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -7,6 +7,70 @@
+> diff --git a/nixos/modules/services/misc/serviio.nix b/nixos/modules/services/misc/serviio.nix
+> @@ -0,0 +1,92 @@
 > [...]
-> +  menuBuilder_grub2 =
-> +  defaults: options: concat
-> +    (
-> +      map
-> +      (option: ''
-> +        menuentry '${defaults.name} ${
-> +        # Name appended to menuentry defaults to params if no specific name given.
-> +        if option ? name then
+> +    SERVIIO_CLASS_PATH="$SERVIIO_HOME/lib/*:$SERVIIO_HOME/config"
+> +
+> +    # Setup Serviio specific properties
+> +    JAVA_OPTS="-Djava.net.preferIPv4Stack=true -Djava.awt.headless=true -Dorg.restlet.engine.loggerFacadeClass=org.restlet.ext.slf4j.Slf4jLoggerFacade
+> +               -Dderby.system.home=${cfg.dataDir}/library -Dserviio.home=${cfg.dataDir} -Dffmpeg.location=${pkgs.ffmpeg}/bin/ffmpeg -Ddcraw.location=${pkgs.dcraw}/bin/dcraw"
+> +
+> +    # Execute the JVM in the foreground
+> +    exec ${pkgs.jre}/bin/java -Xmx512M -Xms20M -XX:+UseG1GC -XX:GCTimeRatio=1 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 $JAVA_OPTS -classpath "$SERVIIO_CLASS_PATH" org.serviio.MediaServer "$@"
 
-I went for an in-between variation, using `option.name or` with the contents of the if after the `or`. Otherwise, menu options with default params went from "NixOS 18.03 Installer" to "NixOS 18.03 Installer ()".
+This should be part of the package. You can create it there with the `makeWrapper` function.
