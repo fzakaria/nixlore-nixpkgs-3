@@ -1,33 +1,31 @@
-From: "noqqe" <noqqe@users.noreply.github.com>
+From: "Florian Baumann" <flo@noqqe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Multiple users with hashedPassword is broken in mosquitto
-Date: Sat, 10 Feb 2018 08:29:14 +0000
-Message-ID: <34804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Multiple users with hashedPassword is broken in mosquitto
+Date: Sat, 10 Feb 2018 08:29:15 +0000
+Message-ID: <34804.patch.80c2660da394@nixpkgs.nixlore.dev>
+In-Reply-To: <34804@nixpkgs.nixlore.dev>
+References: <34804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34804/commits/80c2660da394f6a1fcbf3bde637aaa05e1928620
 X-GitHub-Login: noqqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #34753 for reference.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/mosquitto.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34804
-base-commit: 78e9665b48ff45d3e29f45b3ebeb6fc6c6e19922
+diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+index 2325424ff3c5..fd1e261618bf 100644
+--- a/nixos/modules/services/networking/mosquitto.nix
++++ b/nixos/modules/services/networking/mosquitto.nix
+@@ -198,7 +198,7 @@ in
+       '' + concatStringsSep "\n" (
+         mapAttrsToList (n: c:
+           if c.hashedPassword != null then
+-            "echo '${n}:${c.hashedPassword}' > ${cfg.dataDir}/passwd"
++            "echo '${n}:${c.hashedPassword}' >> ${cfg.dataDir}/passwd"
+           else optionalString (c.password != null)
+             "${pkgs.mosquitto}/bin/mosquitto_passwd -b ${cfg.dataDir}/passwd ${n} ${c.password}"
+         ) cfg.users);
