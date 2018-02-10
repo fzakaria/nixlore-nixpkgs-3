@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] busybox: bump copybuf, disable utmp/wtmp when not supported (musl)
-Date: Sat, 10 Feb 2018 13:31:52 +0000
-Message-ID: <34207.c364654234@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2018 13:33:25 +0000
+Message-ID: <34207.c364654385@nixpkgs.nixlore.dev>
 In-Reply-To: <34207@nixpkgs.nixlore.dev>
 References: <34207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34207#issuecomment-364654234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34207#issuecomment-364654385
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34207&attempt_id=0c8fbd79-c691-431f-987d-c54972985415)
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34207&attempt_id=fdc583ab-d432-40ea-a049-4c288be63999)
 
 Partial log (click to expand)
 ```
-make: *** [Makefile:857: include/config/MARKER] Error 2
-make: *** Waiting for unfinished jobs....
-  GEN     include/usage_compressed.h
-  GEN     include/applet_tables.h include/NUM_APPLETS.h
-  GEN     include/applet_tables.h include/NUM_APPLETS.h
-  HOSTCC  applets/usage_pod
-  CC      applets/applets.o
-  LD      applets/built-in.o
-builder for '/nix/store/cp273ax3g7kalqlpij6i85glfjg982ns-busybox-1.28.0.drv' failed with exit code 2
-error: build of '/nix/store/cp273ax3g7kalqlpij6i85glfjg982ns-busybox-1.28.0.drv' failed
+
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0
+shrinking /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0/bin/busybox
+strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0/bin  /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0/sbin 
+patching script interpreter paths in /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0
+checking for references to /tmp/nix-build-busybox-1.28.0.drv-0 in /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0...
+moving /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0/sbin/* to /nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0/bin
+/nix/store/pmyl82gqggp1d63x9nxjds7117p27v62-busybox-1.28.0
 ```
