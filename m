@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openmpi: 1.10.7->3.0.0, add markuskowa as maintainer
-Date: Sat, 10 Feb 2018 10:19:20 +0000
-Message-ID: <34065.c364641291@nixpkgs.nixlore.dev>
-In-Reply-To: <34065@nixpkgs.nixlore.dev>
-References: <34065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rofi: 1.4.2 -> 1.5.0
+Date: Sat, 10 Feb 2018 10:20:14 +0000
+Message-ID: <34519.c364641333@nixpkgs.nixlore.dev>
+In-Reply-To: <34519@nixpkgs.nixlore.dev>
+References: <34519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34065#issuecomment-364641291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519#issuecomment-364641333
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34065&attempt_id=29ddf786-742c-4f64-9362-4d0944a6a5c1)
+Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34519&attempt_id=8e0f502a-726b-4c94-85a2-7baa70f0dacd)
 
 Partial log (click to expand)
 ```
-make[3]: Leaving directory '/private/tmp/nix-build-openmpi-3.0.0.drv-0/openmpi-3.0.0'
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-openmpi-3.0.0.drv-0/openmpi-3.0.0'
-make[1]: Leaving directory '/private/tmp/nix-build-openmpi-3.0.0.drv-0/openmpi-3.0.0'
-post-installation fixup
-gzipping man pages under /nix/store/7zmll2i1sy12b3jrf1x587ca51yqbsz6-openmpi-3.0.0/share/man/
-strip is /nix/store/5a88zk3jgimdmzg8rfhvm93kxib3njf9-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7zmll2i1sy12b3jrf1x587ca51yqbsz6-openmpi-3.0.0/lib  /nix/store/7zmll2i1sy12b3jrf1x587ca51yqbsz6-openmpi-3.0.0/bin
-patching script interpreter paths in /nix/store/7zmll2i1sy12b3jrf1x587ca51yqbsz6-openmpi-3.0.0
-/nix/store/7zmll2i1sy12b3jrf1x587ca51yqbsz6-openmpi-3.0.0
+  "_strchrnul", referenced from:
+      _combi_mode_result in rofi-combi.o
+      _combi_preprocess_input in rofi-combi.o
+ld: symbol(s) not found for architecture x86_64
+clang-4.0: error: linker command failed with exit code 1 (use -v to see invocation)
+make[1]: *** [Makefile:2091: rofi] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-rofi-1.5.0.drv-0/rofi-1.5.0'
+make: *** [Makefile:1694: all] Error 2
+builder for '/nix/store/gcnyxq484vgma86hj1vnzrlgvxxza102-rofi-1.5.0.drv' failed with exit code 2
+error: build of '/nix/store/gcnyxq484vgma86hj1vnzrlgvxxza102-rofi-1.5.0.drv' failed
 ```
