@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infamousPlugins: 0.2.03 -> 0.2.04
-Date: Sat, 10 Feb 2018 15:35:31 +0000
-Message-ID: <34813.merged.1518276931@nixpkgs.nixlore.dev>
-In-Reply-To: <34813@nixpkgs.nixlore.dev>
-References: <34813@nixpkgs.nixlore.dev>
+Subject: Re: Slow rstudio build
+Date: Sat, 10 Feb 2018 15:51:27 +0000
+Message-ID: <34606.c364664615@nixpkgs.nixlore.dev>
+In-Reply-To: <34606@nixpkgs.nixlore.dev>
+References: <34606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34813
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34606#issuecomment-364664615
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c0e310eafbd761e1707c167f842b9bd2d8b26d7.
+I should probably open another issue for this... @sifmelcara , does the broom button for clearing plots work for you? It doesn't for me, Also if it try to close rstudio with unsaved changes selecting "no" (for "don't save") in the popup dialog does nothing - it just goes back to rstudio.
