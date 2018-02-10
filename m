@@ -1,29 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linphone: 3.10.2 -> 3.12.0
-Date: Sat, 10 Feb 2018 05:34:17 +0000
-Message-ID: <34800.c364627870@nixpkgs.nixlore.dev>
-In-Reply-To: <34800@nixpkgs.nixlore.dev>
-References: <34800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] racket-minimal: init at 6.12.0 (same as racket)
+Date: Sat, 10 Feb 2018 05:35:16 +0000
+Message-ID: <34801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800#issuecomment-364627870
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34801
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34800&attempt_id=39ee14f1-c4c9-4948-9c41-001e3334ed46)
+Racket without the bundled packages, such as Mr Racket.
 
-Partial log (click to expand)
-```
-Package ‘bctoolbox-0.6.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/bctoolbox/default.nix:16 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+The essential package racket-libs is included, as well as libraries
+that live in collections. In particular, raco and the pkg library are
+still bundled.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+###### Motivation for this change
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+I am working on [racket2nix](https://github.com/clacke/racket2nix), which will make `racket-minimal` much more useful. Also, I want to merge a change that makes racket compile on darwin, and currently only racket-minimal works and can verify that the compiled racket works, due to one package in the full racket having a test failure on darwin.
 
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [✓] macOS (with the darwin patch)
+   - [✓] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [✓] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [✓] Tested execution of all binary files (usually in `./result/bin/`)
+- [✓] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34801
+base-commit: ad78e52357eb3df0f457c40185504567c7da524e
