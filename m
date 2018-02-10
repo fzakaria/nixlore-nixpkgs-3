@@ -1,67 +1,50 @@
 From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.msgpack: init at 0.5.4
-Date: Sat, 10 Feb 2018 11:24:56 +0000
-Message-ID: <34809.patch.b020aef13aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.msgpack-python: 0.4.7 -> 0.5.4
+Date: Sat, 10 Feb 2018 11:24:57 +0000
+Message-ID: <34809.patch.41937749ce8f@nixpkgs.nixlore.dev>
 In-Reply-To: <34809@nixpkgs.nixlore.dev>
 References: <34809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34809/commits/b020aef13aaf916cb07020c2efe0b06ef8811562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34809/commits/41937749ce8f7a4320e01c67b03463763973ce03
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and refactored to reuse the nix expression of
+pythonPackages.msgpack
 ---
- .../python-modules/msgpack/default.nix        | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/msgpack/default.nix
+ pkgs/top-level/python-packages.nix | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgpack/default.nix b/pkgs/development/python-modules/msgpack/default.nix
-new file mode 100644
-index 000000000000..2400a76bd6e1
---- /dev/null
-+++ b/pkgs/development/python-modules/msgpack/default.nix
-@@ -0,0 +1,28 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, pytest
-+, lib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "msgpack";
-+  version = "0.5.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "13ckbs2qc4dww7fddnm9cw116j4spgxqab49ijmj6jr178ypwl80";
-+  };
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  checkInputs = [ pytest ];
-+
-+  meta = {
-+    homepage = https://github.com/msgpack/msgpack-python;
-+    description = "MessagePack serializer implementation for Python";
-+    license = lib.licenses.asl20;
-+    # maintainers =  ?? ;
-+  };
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 811af95afdfa..b4f5c28667f8 100644
+index b4f5c28667f8..04334a258cea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10551,6 +10551,8 @@ in {
-     };
+@@ -10553,21 +10553,11 @@ in {
+ 
+   msgpack = callPackage ../development/python-modules/msgpack {};
+ 
+-  msgpack-python = buildPythonPackage rec {
+-    name = "msgpack-python-${version}";
+-    version = "0.4.7";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/m/msgpack-python/${name}.tar.gz";
+-      sha256 = "0syd7bs83qs9qmxw540jbgsildbqk4yb57fmrlns1021llli402y";
+-    };
+-
+-    checkPhase = ''
+-      py.test
++  msgpack-python = self.msgpack.overridePythonAttrs {
++    pname = "msgpack-python";
++    postPatch = ''
++      substituteInPlace setup.py --replace "TRANSITIONAL = False" "TRANSITIONAL = True"
+     '';
+-
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ ];
    };
  
-+  msgpack = callPackage ../development/python-modules/msgpack {};
-+
-   msgpack-python = buildPythonPackage rec {
-     name = "msgpack-python-${version}";
-     version = "0.4.7";
+   msrplib = buildPythonPackage rec {
