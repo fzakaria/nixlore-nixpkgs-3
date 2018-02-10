@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] boot.kernel.features: add nixos option for setting kernel features
-Date: Sat, 10 Feb 2018 16:49:50 +0000
-Message-ID: <34791.c364670798@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2018 16:49:54 +0000
+Message-ID: <34791.c364670807@nixpkgs.nixlore.dev>
 In-Reply-To: <34791@nixpkgs.nixlore.dev>
 References: <34791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34791#issuecomment-364670798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34791#issuecomment-364670807
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test kernel-lts
+@GrahamcOfBorg test kernel-latest
