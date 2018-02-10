@@ -1,20 +1,31 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dlang update
-Date: Sat, 10 Feb 2018 17:51:06 +0000
-Message-ID: <34812.c364675721@nixpkgs.nixlore.dev>
-In-Reply-To: <34812@nixpkgs.nixlore.dev>
-References: <34812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostwriter: init at 1.5.0
+Date: Sat, 10 Feb 2018 18:16:41 +0000
+Message-ID: <34815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34812#issuecomment-364675721
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34815
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did a rerun but everything went through again.
-In /etc/nix/nix.conf I have build-use-sandbox = true and build-cores = 4.
-I am running currently on macOS High Sierra 10.13.3 Beta (17D29a)
+###### Motivation for this change
 
-I will update to 10.13.4 Beta 2 maybe it's related to that.
-Any way to get more information about the bot build machine?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34815
+base-commit: 41b3a76711bfac7c49abcb2c246eff36a5d40866
