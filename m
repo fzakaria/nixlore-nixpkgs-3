@@ -1,33 +1,67 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.testtools: clean up dependencies
-Date: Sat, 10 Feb 2018 14:25:45 +0000
-Message-ID: <34811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.testtools: clean up dependencies
+Date: Sat, 10 Feb 2018 14:25:46 +0000
+Message-ID: <34811.patch.3c97239afec6@nixpkgs.nixlore.dev>
+In-Reply-To: <34811@nixpkgs.nixlore.dev>
+References: <34811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34811/commits/3c97239afec6cfdd7873c88f736487168a9c1ff4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-No idea how lxml ended up in `propagatedBuildInputs`.
-The `pyrsistent` dependency was removed upstream a while ago.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/testtools/default.nix        | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34811
-base-commit: c69686e645b69fdbac9ccc57edd34330600e66a1
+diff --git a/pkgs/development/python-modules/testtools/default.nix b/pkgs/development/python-modules/testtools/default.nix
+index eb6a6694b05c..1a99378a541b 100644
+--- a/pkgs/development/python-modules/testtools/default.nix
++++ b/pkgs/development/python-modules/testtools/default.nix
+@@ -4,33 +4,26 @@
+ , pbr
+ , python_mimeparse
+ , extras
+-, lxml
+ , unittest2
+ , traceback2
+-, isPy3k
+-, fixtures
+-, pyrsistent
++, testscenarios
+ }:
+ 
+-
+-
+ buildPythonPackage rec {
+   pname = "testtools";
+   version = "2.3.0";
+ 
+-  # Python 2 only judging from SyntaxError
+-#   disabled = isPy3k;
+-
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "5827ec6cf8233e0f29f51025addd713ca010061204fdea77484a2934690a0559";
+   };
+ 
+-  propagatedBuildInputs = [ pbr python_mimeparse extras lxml unittest2 pyrsistent ];
++  propagatedBuildInputs = [ pbr python_mimeparse extras unittest2 ];
+   buildInputs = [ traceback2 ];
+ 
+-  # No tests in archive
++  # testscenarios has a circular dependency on testtools
+   doCheck = false;
++  checkInputs = [ testscenarios ];
+ 
+   # testtools 2.0.0 and up has a circular run-time dependency on futures
+   postPatch = ''
+@@ -42,4 +35,4 @@ buildPythonPackage rec {
+     homepage = https://pypi.python.org/pypi/testtools;
+     license = lib.licenses.mit;
+   };
+-}
+\ No newline at end of file
++}
