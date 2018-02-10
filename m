@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: remove confusing neovim parameter
-Date: Sat, 10 Feb 2018 13:02:18 +0000
-Message-ID: <34248.c364650817@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2018 13:02:56 +0000
+Message-ID: <34248.c364650896@nixpkgs.nixlore.dev>
 In-Reply-To: <34248@nixpkgs.nixlore.dev>
 References: <34248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34248#issuecomment-364650817
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34248#issuecomment-364650896
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build neovim
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34248&attempt_id=c745bf08-316c-4fdf-b4e7-5d8de673668b)
+
+Partial log (click to expand)
+```
+copying path '/nix/store/hwa2zafmn2azpsqqzmi0h6pn58hcnll3-xsel-unstable-2016-09-02' from 'https://cache.nixos.org'...
+copying path '/nix/store/3ki26cxx4lip898czmmhjxfl2a5c04kj-python2.7-neovim-0.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/b9xsscjrs0qabvg52j29ikk8wjb8z1ij-python3.6-neovim-0.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/kp86sngc2cgrndnmmswcz8pz3s0ndcsv-neovim-unwrapped-0.2.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/2midfw9s88qz344cjwrfj35a15jy3agg-python-2.7.14-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/pbhxrvij92p5agc9jr5zyrbr6wm6yxpm-python3-3.6.4-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/1lx55vcsyrzddpcdcynz3004k47kc6lc-ruby2.3.6-neovim-0.6.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/y5r6z66gh0krn55zl0997z7dyy7msyg0-neovim-ruby-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/ljfy19dczmjgkdyfb377f14cvzb9g8i7-neovim' from 'https://cache.nixos.org'...
+/nix/store/ljfy19dczmjgkdyfb377f14cvzb9g8i7-neovim
+```
