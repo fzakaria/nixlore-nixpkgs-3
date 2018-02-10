@@ -1,27 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] papis: init at 0.5.2 + dependencies
-Date: Sat, 10 Feb 2018 08:20:17 +0000
-Message-ID: <34761.rc167392772@nixpkgs.nixlore.dev>
-In-Reply-To: <34761.rc167392588@nixpkgs.nixlore.dev>
-References: <34761@nixpkgs.nixlore.dev> <34761.rc167392588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_testing_bcachefs: 4.11.2017.08.23 -> 4.15.2018.02.09
+Date: Sat, 10 Feb 2018 08:20:36 +0000
+Message-ID: <34792.merged.1518250836@nixpkgs.nixlore.dev>
+In-Reply-To: <34792@nixpkgs.nixlore.dev>
+References: <34792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34761#discussion_r167392772
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34792
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/arxiv2bib/default.nix b/pkgs/development/python-modules/arxiv2bib/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "1kp2iyx20lpc9dv4qg5fgwf83a1wx6f7hj1ldqyncg0kn9xcrhbg";
-> +  };
-> +
-> +  # Required for tests only
-> +  checkInputs = [ mock ];
-> +
-> +  checkPhase = "python -m unittest discover -s tests";
-
-I add it to dependencies
+Merged into master as 3b8bb02f68c3b1661fa4609a4b98a950e37bc79d.
