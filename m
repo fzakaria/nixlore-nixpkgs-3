@@ -1,43 +1,29 @@
-From: =?utf-8?b?Q2xhZXMgV2FsbGluICjpn4vlmInoqqAp?= <claes.wallin@greatsinodevelopment.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] racket-minimal: Add aarch64-linux to meta.platforms
-Date: Sat, 10 Feb 2018 05:35:20 +0000
-Message-ID: <34801.patch.a4763e1fd20c@nixpkgs.nixlore.dev>
-In-Reply-To: <34801@nixpkgs.nixlore.dev>
-References: <34801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linphone: 3.10.2 -> 3.12.0
+Date: Sat, 10 Feb 2018 05:36:45 +0000
+Message-ID: <34800.c364627965@nixpkgs.nixlore.dev>
+In-Reply-To: <34800@nixpkgs.nixlore.dev>
+References: <34800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34801/commits/a4763e1fd20c906475530cec669d8b37d5c3fec6
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800#issuecomment-364627965
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move description and longDescription to meta -- they were accidentally
-in the parent set.
----
- pkgs/development/interpreters/racket/minimal.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34800&attempt_id=4ef17bdd-12b1-4497-964e-91b8d21743b4)
 
-diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
-index 6f9549dc426b..6bac9a0f3414 100644
---- a/pkgs/development/interpreters/racket/minimal.nix
-+++ b/pkgs/development/interpreters/racket/minimal.nix
-@@ -8,10 +8,12 @@ racket.overrideAttrs (oldAttrs: rec {
-     sha256 = "0c565jy2y3gjl5lncd5adjsrj8c24p4i062kphv26ni5q1nn5ip5";
-   };
- 
--  description = "Racket without bundled packages, such as Dr. Racket.";
--  longDescription = ''The essential package racket-libs is included,
--    as well as libraries that live in collections. In particular, raco
--    and the pkg library are still bundled.
--  '';
--
-+  meta = oldAttrs.meta // {
-+    description = "Racket without bundled packages, such as Dr. Racket.";
-+    longDescription = ''The essential package racket-libs is included,
-+      as well as libraries that live in collections. In particular, raco
-+      and the pkg library are still bundled.
-+    '';
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+  };
- })
+Partial log (click to expand)
+```
+shrinking /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/bin/.lpc2xml_test-wrapped
+shrinking /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/bin/.notify-wrapped
+shrinking /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/bin/.realtimetext_receiver-wrapped
+shrinking /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/bin/.realtimetext_sender-wrapped
+shrinking /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/bin/.registration-wrapped
+shrinking /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/bin/.xml2lpc_test-wrapped
+strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/lib  /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0/bin
+patching script interpreter paths in /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0
+checking for references to /build in /nix/store/mv9hzr4qwpk4y1p1dcaq3jbypnhgs60v-linphone-3.12.0...
+```
