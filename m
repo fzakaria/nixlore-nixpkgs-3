@@ -1,27 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellDicts: add more dictionaries and some documentation
-Date: Sat, 10 Feb 2018 14:20:41 +0000
-Message-ID: <34798.rc167400201@nixpkgs.nixlore.dev>
-In-Reply-To: <34798.patch.3f9ada02ae73@nixpkgs.nixlore.dev>
-References: <34798@nixpkgs.nixlore.dev> <34798.patch.3f9ada02ae73@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.testtools: clean up dependencies
+Date: Sat, 10 Feb 2018 14:25:45 +0000
+Message-ID: <34811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34798#discussion_r167400201
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34811
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
-> @@ -1,137 +1,217 @@
-> [...]
-> +  ### Languages
-> +
-> +  ca = buildLang {
->      shortName = "ca-2.1.5-1";
->      fullName = "Catalan";
->      src = fetchurl {
-> -      url = mirror://gnu/aspell/dict/ca/aspell6-ca-2.1.5-1.tar.bz2;
-> +      url = "mirror://gnu/aspell/dict/ca/aspell6-ca-2.1.5-1.tar.bz2";
+###### Motivation for this change
+No idea how lxml ended up in `propagatedBuildInputs`.
+The `pyrsistent` dependency was removed upstream a while ago.
 
-Quotes are not needed, and until the policy changes, they should not be included either.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34811
+base-commit: c69686e645b69fdbac9ccc57edd34330600e66a1
