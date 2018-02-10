@@ -1,106 +1,76 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/55] vms module: generate store out of the host store
-Date: Sat, 10 Feb 2018 22:15:32 +0000
-Message-ID: <34823.patch.60bdf687c290@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/55] vms module: remove overlayfs
+Date: Sat, 10 Feb 2018 22:15:33 +0000
+Message-ID: <34823.patch.15517d197e88@nixpkgs.nixlore.dev>
 In-Reply-To: <34823@nixpkgs.nixlore.dev>
 References: <34823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/60bdf687c2904fe1e9dfbecb60216ba9e40ab0e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/15517d197e8838724598a5b155a9a77a05ff0cec
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/vms.nix | 45 ++++++++++------------------
- 1 file changed, 16 insertions(+), 29 deletions(-)
+ nixos/modules/virtualisation/vms.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/vms.nix b/nixos/modules/virtualisation/vms.nix
-index 10cbfe83bb7a..80dc01f92bcb 100644
+index 80dc01f92bcb..6f39846dca6b 100644
 --- a/nixos/modules/virtualisation/vms.nix
 +++ b/nixos/modules/virtualisation/vms.nix
-@@ -94,13 +94,6 @@ let
-           '';
-       };
+@@ -143,7 +143,7 @@ let
  
--      store = mkOption {
--        type = types.path;
--        internal = true;
--        visible = false;
--        description = "Path to the store of the VM.";
--      };
--
-       config = mkOption {
-         description =
-         ''
-@@ -127,26 +120,6 @@ let
-       ip4 = mkDefault (genIPv4 (addToIPv4 (parseIPv4 cfg.ip4.address) id));
-       ip6 = mkDefault (genIPv6 (addToIPv6 (parseIPv6 cfg.ip6.address) id));
-       mac = mkDefault (genMAC  (addToMAC  (parseMAC "56:00:00:00:00:00") id));
--
--      store = pkgs.stdenv.mkDerivation {
--        name = "vm-${name}-store";
--        phases = [ "buildPhase" ];
--        buildInputs = [ config.config.system.build.toplevel ];
--        exportReferencesGraph = [ "closure" config.config.system.build.toplevel ];
--        preferLocalBuild = true;
--        buildPhase =
--          ''
--            # TODO: handle upgrades by using an unionfs on top of this
--            function recurse_in_dir() {
--              ${pkgs.rsync}/bin/rsync -a "/nix/store/$1" "$out"
--            }
--
--            mkdir $out
--            cat closure | grep '/nix/store/' | sed 's_/nix/store/__' | sort -u | while read elem; do
--              recurse_in_dir "$elem"
--            done
--          '';
--      };
-     };
-   };
+     boot.initrd.kernelModules = [
+       "virtio" "virtio_pci" "virtio_net" "virtio_rng" "virtio_blk"
+-      "virtio_console" "9p" "9pnet" "9pnet_virtio" "overlay"
++      "virtio_console" "9p" "9pnet" "9pnet_virtio"
+     ];
+     boot.initrd.extraUtilsCommands =
+       ''
+@@ -165,11 +165,6 @@ let
+         touch $targetRoot/etc/NIXOS
  
-@@ -253,7 +226,7 @@ let
-         ''-nographic -serial unix:"${cfg.rpath}/${name}/socket.unix",server,nowait''
-         # File systems
-         ''-drive file="${cfg.path}/${name}/image.qcow2",if=virtio,media=disk''
--        ''-virtfs local,path="${mcfg.store}",security_model=none,mount_tag=store''
-+        ''-virtfs local,path="${cfg.path}/${name}/store",security_model=none,mount_tag=store''
-         # Network
-         ''-netdev type=tap,id=net0,ifname=vm-${name},script=no,dscript=no''
-         ''-device virtio-net-pci,netdev=net0,mac=${mcfg.mac}''
-@@ -271,18 +244,32 @@ let
-   setupVM = name: let mcfg = cfg.machines.${name}; in
-     ''
-       image="${cfg.path}/${name}/image.qcow2"
-+      store="${cfg.path}/${name}/store"
+         mkdir -p $targetRoot/boot
+-
+-        # Mount writable store
+-        mkdir -p $targetRoot/nix/.rw-store/store $targetRoot/nix/.rw-store/work $targetRoot/nix/store
+-        mount -t overlay overlay $targetRoot/nix/store \
+-          -o lowerdir=$targetRoot/nix/.ro-store,upperdir=$targetRoot/nix/.rw-store/store,workdir=$targetRoot/nix/.rw-store/work || fail
+       '';
+     boot.postBootCommands =
+       concatMapStrings (chan:
+@@ -182,7 +177,7 @@ let
+ 
+     fileSystems = {
+       "/".device = "/dev/vda";
+-      "/nix/.ro-store" = {
++      "/nix/store" = {
+         device = "store";
+         fsType = "9p";
+         # TODO: optimize the size given in msize by highly evolved trial-and-failure (and just below, too)
+@@ -248,7 +243,7 @@ let
  
        # Generate paths
--      mkdir -p "${cfg.path}/${name}" "${cfg.rpath}/${name}"
-+      mkdir -p "${cfg.path}/${name}" "${cfg.rpath}/${name}" "$store"
-       chown "vm-${name}:vm-${name}" "${cfg.path}/${name}" "${cfg.rpath}/${name}"
+       mkdir -p "${cfg.path}/${name}" "${cfg.rpath}/${name}" "$store"
+-      chown "vm-${name}:vm-${name}" "${cfg.path}/${name}" "${cfg.rpath}/${name}"
++      chown "vm-${name}:vm-${name}" "${cfg.path}/${name}" "${cfg.rpath}/${name}" "$store"
        chmod 700 "${cfg.path}/${name}" "${cfg.rpath}/${name}"
  
-+      # Generate image if need be
-       if [ \! -e "$image" ]; then
-         # TODO: auto-cleanup the image when the VM is removed from configuration
-         ${pkgs.qemu}/bin/qemu-img create -f qcow2 "$image" \
-           ${toString mcfg.diskSize}M || exit 1
-         chown "vm-${name}:vm-${name}" "$image"
-       fi
-+
-+      # Regenerate store
-+      # TODO: use exportReferencesGraph?
-+      ${pkgs.nix}/bin/nix-store -qR "${mcfg.config.system.build.toplevel}" > "${cfg.rpath}/${name}/store"
-+      for path in $(ls "$store"); do
-+        if ! grep "$path" "${cfg.rpath}/${name}/store"; then
-+          rm -Rf "$path"
-+        fi
-+      done
-+      for path in $(cat "${cfg.rpath}/${name}/store"); do
-+        ${pkgs.rsync}/bin/rsync -a "$path" "$(echo "$path" | sed "s*/nix/store*$store*")"
-+      done
+       # Generate image if need be
+@@ -263,12 +258,12 @@ let
+       # TODO: use exportReferencesGraph?
+       ${pkgs.nix}/bin/nix-store -qR "${mcfg.config.system.build.toplevel}" > "${cfg.rpath}/${name}/store"
+       for path in $(ls "$store"); do
+-        if ! grep "$path" "${cfg.rpath}/${name}/store"; then
++        if ! grep "$path" "${cfg.rpath}/${name}/store" > /dev/null 2>&1; then
+           rm -Rf "$path"
+         fi
+       done
+       for path in $(cat "${cfg.rpath}/${name}/store"); do
+-        ${pkgs.rsync}/bin/rsync -a "$path" "$(echo "$path" | sed "s*/nix/store*$store*")"
++        ${pkgs.rsync}/bin/rsync -a "$path" "$store"
+       done
      '';
  
- in
