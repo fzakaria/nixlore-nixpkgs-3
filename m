@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] racket-minimal: init at 6.12.0 (same as racket)
-Date: Sat, 10 Feb 2018 07:42:39 +0000
-Message-ID: <34801.c364633430@nixpkgs.nixlore.dev>
-In-Reply-To: <34801@nixpkgs.nixlore.dev>
-References: <34801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] afl: fix build, by switch to gcc as compiler
+Date: Sat, 10 Feb 2018 07:45:35 +0000
+Message-ID: <34802.c364633544@nixpkgs.nixlore.dev>
+In-Reply-To: <34802@nixpkgs.nixlore.dev>
+References: <34802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34801#issuecomment-364633430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34802#issuecomment-364633544
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34801&attempt_id=d18b8d59-d1aa-4fdf-9a41-d684d27e53d2)
+Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34802&attempt_id=ec62b005-c441-44f8-a062-32b205378d3d)
 
 Partial log (click to expand)
 ```
-wrong ELF type
-gzipping man pages under /nix/store/rm4jgl2jhdmv0b2jlr2jmziih8clximf-racket-minimal-6.12/share/man/
+shrinking /nix/store/fd7j2k2h3vmnfalgw9wmfz4zxgs7wz4n-afl-2.52b/share/afl/testcases/others/elf/small_exec.elf
+cannot find section .dynamic
 strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rm4jgl2jhdmv0b2jlr2jmziih8clximf-racket-minimal-6.12/lib  /nix/store/rm4jgl2jhdmv0b2jlr2jmziih8clximf-racket-minimal-6.12/bin 
-patching script interpreter paths in /nix/store/rm4jgl2jhdmv0b2jlr2jmziih8clximf-racket-minimal-6.12
-/nix/store/rm4jgl2jhdmv0b2jlr2jmziih8clximf-racket-minimal-6.12/bin/.raco-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-racket-minimal-6.12.drv-0 in /nix/store/rm4jgl2jhdmv0b2jlr2jmziih8clximf-racket-minimal-6.12...
+stripping (with command strip and flags -S) in /nix/store/fd7j2k2h3vmnfalgw9wmfz4zxgs7wz4n-afl-2.52b/lib  /nix/store/fd7j2k2h3vmnfalgw9wmfz4zxgs7wz4n-afl-2.52b/bin
+patching script interpreter paths in /nix/store/fd7j2k2h3vmnfalgw9wmfz4zxgs7wz4n-afl-2.52b
+checking for references to /build in /nix/store/fd7j2k2h3vmnfalgw9wmfz4zxgs7wz4n-afl-2.52b...
 wrong ELF type
-/nix/store/l8mpp15xp5h6g3jsz1556hq4w6hq3cnc-racket-6.12
-/nix/store/rm4jgl2jhdmv0b2jlr2jmziih8clximf-racket-minimal-6.12
+wrong ELF type
+cannot find section .dynamic
+/nix/store/fd7j2k2h3vmnfalgw9wmfz4zxgs7wz4n-afl-2.52b
 ```
