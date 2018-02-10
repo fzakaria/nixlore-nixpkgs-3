@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: remove dependencies which should be loaded via autoExtraComponents
-Date: Sat, 10 Feb 2018 12:57:19 +0000
-Message-ID: <34810.merged.1518267439@nixpkgs.nixlore.dev>
-In-Reply-To: <34810@nixpkgs.nixlore.dev>
-References: <34810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pkgs: msgpack changes and neovim update
+Date: Sat, 10 Feb 2018 13:00:25 +0000
+Message-ID: <34809.c364650595@nixpkgs.nixlore.dev>
+In-Reply-To: <34809@nixpkgs.nixlore.dev>
+References: <34809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34810
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34809#issuecomment-364650595
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f24e68b99b75da6fd7a4e12125d66483f916ef2.
+bump neovim first would be a breaking commit, as it needs the bumped version of msgpack.
