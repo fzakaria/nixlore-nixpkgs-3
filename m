@@ -1,35 +1,36 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eudev: 3.2.4 -> 3.2.5
-Date: Sat, 10 Feb 2018 22:35:41 +0000
-Message-ID: <34824.patch.97ee203a2264@nixpkgs.nixlore.dev>
-In-Reply-To: <34824@nixpkgs.nixlore.dev>
-References: <34824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: 0.62.1 -> 0.63
+Date: Sat, 10 Feb 2018 22:37:43 +0000
+Message-ID: <34825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34824/commits/97ee203a2264f798a36c6d52710e02f62c6b5e92
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34825
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/eudev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://home-assistant.io/blog/2018/02/10/release-63/
 
-diff --git a/pkgs/os-specific/linux/eudev/default.nix b/pkgs/os-specific/linux/eudev/default.nix
-index 67ce39ddbd39..0ca85c7e50bc 100644
---- a/pkgs/os-specific/linux/eudev/default.nix
-+++ b/pkgs/os-specific/linux/eudev/default.nix
-@@ -3,10 +3,10 @@ let
-   s = # Generated upstream information
-   rec {
-     baseName="eudev";
--    version = "3.2.4";
-+    version = "3.2.5";
-     name="${baseName}-${version}";
-     url="http://dev.gentoo.org/~blueness/eudev/eudev-${version}.tar.gz";
--    sha256 = "1vbg2k5mngyxdcdw4jkkzxbwdgrcr643hkby1whz7x91kg4g9p6x";
-+    sha256 = "1bwh72brp4dvr2dm6ng0lflic6abl87h8zk209im5lna0m0x1hj9";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+The pinned versions of aiohttp and yarl are also the ones currently available in pythonPackages. However, I expect them to change sooner or later.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34825
+base-commit: a6fd03876efad098006392ae0adebb11077d35aa
