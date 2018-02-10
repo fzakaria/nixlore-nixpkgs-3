@@ -1,81 +1,61 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/55] lib strings: factor code
-Date: Sat, 10 Feb 2018 22:15:10 +0000
-Message-ID: <34823.patch.83c8b5175623@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/55] lib strings: add genIP (and intToHex) functions
+Date: Sat, 10 Feb 2018 22:15:11 +0000
+Message-ID: <34823.patch.32c2b0f40f30@nixpkgs.nixlore.dev>
 In-Reply-To: <34823@nixpkgs.nixlore.dev>
 References: <34823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/83c8b51756233ce069036f04513fc0f8e4622065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/32c2b0f40f30e57f6977d37731d54bbb700d2c57
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/lists.nix   | 11 +++++++++++
- lib/strings.nix | 22 +++++-----------------
- 2 files changed, 16 insertions(+), 17 deletions(-)
+ lib/strings.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/lib/lists.nix b/lib/lists.nix
-index 8f67c6bb0ca3..cd4e05740811 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -154,6 +154,17 @@ rec {
-     let found = filter pred list;
-     in if found == [] then default else head found;
- 
-+  /* Find the index of the first element in the list matching the specified
-+     predicate or return -1 if no such element exists.
-+  */
-+  findFirstIndex = pred: list:
-+    if list == [] then -1
-+    else if pred (head list) then 0
-+    else
-+      let i = findFirstIndex pred (tail list); in
-+      if i == -1 then -1
-+      else i + 1;
-+
-   /* Return true iff function `pred' returns true for at least element
-      of `list'.
- 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index a70028b0d828..8fc2959bb609 100644
+index 8fc2959bb609..33c56f940fc5 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -244,6 +244,7 @@ rec {
-   # Case conversion utilities.
-   lowerChars = stringToCharacters "abcdefghijklmnopqrstuvwxyz";
-   upperChars = stringToCharacters "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-+  hexDigits  = stringToCharacters "0123456789abcdef";
- 
-   /* Converts an ASCII string to lower-case.
- 
-@@ -513,23 +514,10 @@ rec {
-     let
-       chars = stringToCharacters (toLower hex);
-       digitConv = d:
--        if d == "0" then 0
--        else if d == "1" then 1
--        else if d == "2" then 2
--        else if d == "3" then 3
--        else if d == "4" then 4
--        else if d == "5" then 5
--        else if d == "6" then 6
--        else if d == "7" then 7
--        else if d == "8" then 8
--        else if d == "9" then 9
--        else if d == "a" then 10
--        else if d == "b" then 11
--        else if d == "c" then 12
--        else if d == "d" then 13
--        else if d == "e" then 14
--        else if d == "f" then 15
--        else throw "Could not read ${hex} as an hexadecimal number.";
-+        let i = lib.findFirstIndex (x: x == d) hexDigits; in
-+        if i == "default"
-+        then throw "Could not read ${hex} as an hexadecimal number."
-+        else i;
-       ints = map digitConv chars;
+@@ -522,6 +522,21 @@ rec {
      in
        lib.foldl (a: b: a * 16 + b) 0 ints;
+ 
++  /* Converts an integer to a hexadecimal number (without '0x' prefix).
++  */
++  intToHex = i:
++    let
++      intToHexImpl = i:
++        if i == 0
++        then ""
++        else
++          let mod = a: b: a - (builtins.mul b (builtins.div a b)); in # TODO: really not yet existing?
++          (intToHexImpl (builtins.div i 16) + (builtins.elemAt hexDigits (mod i 16)));
++    in
++    if i == 0
++    then "0"
++    else intToHexImpl i;
++
+   /* Parse an IP address to an integer list.
+      List length will be either 4 for IPv4, or 8 for IPv6
+   */
+@@ -545,4 +560,16 @@ rec {
+       if length ip == 4 && builtins.all (x: 0 <= x && x <= 255) ip
+       then ip
+       else throw "Could not convert ${str} to IP.";
++
++  /* Converts an integer list to an IP.
++     Input list length has to be either 4 for IPv4, or 8 for IPv6
++  */
++  genIP = ip:
++    let
++      digits = map toString ip;
++      hexdigits = map intToHex ip;
++    in
++      if length ip == 4 then concatStringsSep "." digits
++      else if length ip == 8 then concatStringsSep ":" hexdigits
++      else throw "${toString ip} has neither 4 nor 8 elements and cannot be inferred as IPv4 or IPv6.";
+ }
