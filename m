@@ -1,45 +1,36 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/55] lib strings: allow adding an integer to a parsed IP
-Date: Sat, 10 Feb 2018 22:15:14 +0000
-Message-ID: <34823.patch.66e026f3d75f@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/55] lib strings: handle ipv6's ending in ':'
+Date: Sat, 10 Feb 2018 22:15:15 +0000
+Message-ID: <34823.patch.2f622a87a9f3@nixpkgs.nixlore.dev>
 In-Reply-To: <34823@nixpkgs.nixlore.dev>
 References: <34823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/66e026f3d75f4f7cc9f6e3f53c92d388753ffb8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/2f622a87a9f303d4a6f05c6a0c9a137991d13459
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/strings.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ lib/strings.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index f392ea7bbe07..fbfaf5ade0fd 100644
+index fbfaf5ade0fd..c88085f90649 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -578,4 +578,22 @@ rec {
-       hexify = x: pad (intToHex x);
+@@ -547,7 +547,12 @@ rec {
+       missingndots = 9 - ndots; # 2 + (7 - ndots)
+       missingdots = concatStrings (map (_: ":") (lib.range 1 missingndots));
+       ipv6str = replaceStrings [ "::" ] [ missingdots ] str;
+-      ip = map hexToInt (splitString ":" ipv6str);
++      # TODO: remove once https://github.com/NixOS/nixpkgs/issues/23681 is fixed
++      ipv6strfix =
++        if lib.last (stringToCharacters ipv6str) == ":"
++        then "${ipv6str}0"
++        else ipv6str;
++      ip = map hexToInt (splitString ":" ipv6strfix);
      in
-       concatStringsSep ":" (map hexify mac);
-+
-+  /* Adds an integer to a list modulo a value (used for adding an integer to an
-+     IP)
-+  */
-+  addToIPorMAC = list: i: mod:
-+    let
-+      normalize = list:
-+        let
-+          idx = lib.findFirstIndex (x: x >= mod) list;
-+          before = lib.take idx list;
-+          after = lib.reverseList (lib.take (length list - idx) (lib.reverseList list));
-+          nextstep = (lib.init before) ++ [((lib.last before) + 1)] ++ [((head after) - mod)] ++ (tail after);
-+        in
-+          if idx == -1
-+          then list
-+          else normalize nextstep;
-+    in
-+      normalize ((lib.init list) ++ [ ((lib.last list) + i) ]);
- }
+       if length ip == 8 && builtins.all (x: 0 <= x && x <= 65535) ip
+       then ip
