@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-symbols: init at 2017-02-06
-Date: Sat, 10 Feb 2018 09:47:31 +0000
-Message-ID: <33427.merged.1518256051@nixpkgs.nixlore.dev>
-In-Reply-To: <33427@nixpkgs.nixlore.dev>
-References: <33427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordgrinder: Fix darwin build
+Date: Sat, 10 Feb 2018 13:15:08 +0000
+Message-ID: <33512.c364652305@nixpkgs.nixlore.dev>
+In-Reply-To: <33512@nixpkgs.nixlore.dev>
+References: <33512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33427
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33512#issuecomment-364652305
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fd8e8b40ecb1b8f9c347e41769666846a43ae33.
+@GrahamcOfBorg build wordgrinder
