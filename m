@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncurses6: 20171125 -> 6.1
-Date: Sat, 10 Feb 2018 12:56:41 +0000
-Message-ID: <34477.c364650166@nixpkgs.nixlore.dev>
-In-Reply-To: <34477@nixpkgs.nixlore.dev>
-References: <34477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: 1.3.1 -> 1.4.1
+Date: Sat, 10 Feb 2018 12:58:44 +0000
+Message-ID: <34420.rc167398486@nixpkgs.nixlore.dev>
+In-Reply-To: <34420.rc167273476@nixpkgs.nixlore.dev>
+References: <34420@nixpkgs.nixlore.dev> <34420.rc167273476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34477#issuecomment-364650166
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34420#discussion_r167398486
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34477&attempt_id=e58d5e0a-6518-4787-9f83-e15f87e1fba2)
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -1,187 +1,112 @@
+> [...]
+> -
+> -    bazel-bin/tensorflow/tools/pip_package/build_pip_package $PWD/dist
+> -  '';
+> -
+> -  # tensorflow depends on tensorflow_tensorboard, which cannot be
+> +  # cudatoolkit is split (see https://github.com/NixOS/nixpkgs/commit/bb1c9b027d343f2ce263496582d6b56af8af92e6)
+> +  # However this means that libcusolver is not loadable by tensor flow. So we undo the split here.
+> +  cudatoolkit_joined = symlinkJoin {
 
-Partial log (click to expand)
-```
-/nix/store/17fk3q2y1dpvnz67yy8fr57rqxiwcyc3-vim-8.0.1451/bin/vimtutor: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-/nix/store/17fk3q2y1dpvnz67yy8fr57rqxiwcyc3-vim-8.0.1451/share/vim/vim80/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/17fk3q2y1dpvnz67yy8fr57rqxiwcyc3-vim-8.0.1451/share/vim/vim80/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/17fk3q2y1dpvnz67yy8fr57rqxiwcyc3-vim-8.0.1451/share/vim/vim80/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/17fk3q2y1dpvnz67yy8fr57rqxiwcyc3-vim-8.0.1451/share/vim/vim80/macros/less.sh: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-vim-8.0.1451.drv-0 in /nix/store/17fk3q2y1dpvnz67yy8fr57rqxiwcyc3-vim-8.0.1451...
-/nix/store/5a5f5d604p99iala1yrcgn1nw6al6rs9-ncurses-6.1
-/nix/store/17fk3q2y1dpvnz67yy8fr57rqxiwcyc3-vim-8.0.1451
-```
+Is that really so? I thought that `nix` had lazy evaluation.
