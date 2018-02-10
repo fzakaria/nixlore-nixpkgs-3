@@ -1,127 +1,114 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/55] vms module: remove persistent option
-Date: Sat, 10 Feb 2018 22:15:29 +0000
-Message-ID: <34823.patch.c2c810038063@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/55] vms module: change path hierarchy
+Date: Sat, 10 Feb 2018 22:15:30 +0000
+Message-ID: <34823.patch.c3c13810894f@nixpkgs.nixlore.dev>
 In-Reply-To: <34823@nixpkgs.nixlore.dev>
 References: <34823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/c2c8100380638dfabb242ceb6c9b6a6e87dcc03c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34823/commits/c3c13810894f26758d61bc5e5a29e91a95a5c0de
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/vms.nix | 42 ++++++++--------------------
- 1 file changed, 11 insertions(+), 31 deletions(-)
+ nixos/modules/virtualisation/vms.nix | 43 ++++++++++++++--------------
+ 1 file changed, 22 insertions(+), 21 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/vms.nix b/nixos/modules/virtualisation/vms.nix
-index 307872440fac..ae5ce29d96c0 100644
+index ae5ce29d96c0..539ca887ebfc 100644
 --- a/nixos/modules/virtualisation/vms.nix
 +++ b/nixos/modules/virtualisation/vms.nix
-@@ -2,6 +2,9 @@
+@@ -250,9 +250,9 @@ let
+         ''-smp ${toString mcfg.vcpus}''
+         ''${optionalString (pkgs.stdenv.system == "x86_64-linux") "-cpu kvm64"}''
+         # Run headless
+-        ''-nographic -serial unix:"${cfg.consolePath}/${name}/socket.unix",server,nowait''
++        ''-nographic -serial unix:"${cfg.rpath}/${name}/socket.unix",server,nowait''
+         # File systems
+-        ''-drive file="${cfg.imagesPath}/${name}.img",if=virtio,media=disk''
++        ''-drive file="${cfg.path}/${name}/image.qcow2",if=virtio,media=disk''
+         ''-virtfs local,path="${mcfg.store}",security_model=none,mount_tag=store''
+         # Network
+         ''-netdev type=tap,id=net0,ifname=vm-${name},script=no,dscript=no''
+@@ -270,20 +270,18 @@ let
  
- with lib;
- 
-+# TODO: go back to mount --bind time except with rsync -a instead
-+# TODO: forward resolv.conf via 9pfs, cp -L it at start and reload of service
-+
- let
-   cfg = config.vms;
- 
-@@ -45,25 +48,15 @@ let
-           '';
-       };
- 
--      persistent = mkOption {
--        type = with types; listOf str;
--        default = [];
--        description =
--          ''
--            List of paths to make persistent across reboots of the VM. Please
--            note all other paths may or may not be erased between VM reboots.
--            These paths will be stored on the host filesystem, and won't be
--            erased when the VM is removed for the configuration, in order to
--            avoid accidental data loss.
--          '';
--      };
-       shared = mkOption {
-         type = with types; attrsOf str;
-+        default = {};
-+        example = { "/guest/directory" = "/maps/to/host/directory"; };
-         description =
-         ''
-           Associations guest => host of files to make available to the guest.
--          These paths won't enter the store, so may be secrets. They will be
--          read by user
-+          The content of these paths won't enter the store, so may be secrets.
-+          They will be read by user
-           <literal>vm-<replaceable>vmname</replaceable></literal>:<literal>vm-<replaceable>vmname</replaceable></literal>.
-         '';
-       };
-@@ -72,8 +65,7 @@ let
-         default = 10240;
-         description =
-           ''
--            Maximum size of the VM disk (in MiB), excluding persistent and
--            shared paths.
-+            Maximum size of the VM disk (in MiB), excluding shared paths.
-           '';
-       };
-       memorySize = mkOption {
-@@ -132,7 +124,6 @@ let
-       id = 1 + lib.findFirstIndex (x: x == name) (attrNames cfg.machines);
-     in
-     {
--      shared = genAttrs config.persistent (n: "${cfg.persistPath}/${name}${n}");
-       ip4 = mkDefault (genIPv4 (addToIPv4 (parseIPv4 cfg.ip4.address) id));
-       ip6 = mkDefault (genIPv6 (addToIPv6 (parseIPv6 cfg.ip6.address) id));
-       mac = mkDefault (genMAC  (addToMAC  (parseMAC "56:00:00:00:00:00") id));
-@@ -271,7 +262,7 @@ let
-         ''-initrd ${toplevel}/initrd''
-         ''-append "$(cat ${toplevel}/kernel-params) init=${toplevel}/init console=ttyS0 boot.shell_on_fail"''
-         # TODO: remove boot.shell_on_fail
--      ] ++ # Shared and persisted filesystems
-+      ] ++ # Shared filesystems
-       imap (i: n:
-         ''-virtfs local,path="${mcfg.shared.${n}}",security_model=mapped-xattr,mount_tag="shared${toString i}"''
-       ) (attrNames mcfg.shared)
-@@ -281,12 +272,9 @@ let
+   setupVM = name: let mcfg = cfg.machines.${name}; in
      ''
-       image="${cfg.imagesPath}/${name}.img"
-       console="${cfg.consolePath}/${name}/socket.unix"
--      persist="${cfg.persistPath}/${name}"
+-      image="${cfg.imagesPath}/${name}.img"
+-      console="${cfg.consolePath}/${name}/socket.unix"
++      image="${cfg.path}/${name}/image.qcow2"
  
        # Generate paths
--      mkdir -p \
--        "$persist" "${cfg.imagesPath}" "${cfg.consolePath}/${name}" \
--        ${concatStringsSep " " (map (x: "\"$persist" + x + "\"") mcfg.persistent)}
-+      mkdir -p "${cfg.imagesPath}" "${cfg.consolePath}/${name}"
+-      mkdir -p "${cfg.imagesPath}" "${cfg.consolePath}/${name}"
++      mkdir -p "${cfg.path}/${name}" "${cfg.rpath}/${name}"
++      chown "vm-${name}:vm-${name}" "${cfg.path}/${name}" "${cfg.rpath}/${name}"
  
        if [ \! -e "$image" ]; then
          # TODO: auto-cleanup the image when the VM is removed from configuration
-@@ -295,7 +283,7 @@ let
+         ${pkgs.qemu}/bin/qemu-img create -f qcow2 "$image" \
+           ${toString mcfg.diskSize}M || exit 1
++        chown "vm-${name}:vm-${name}" "$image"
        fi
- 
-       # Ensure permissions
--      chown "vm-${name}:vm-${name}" "${cfg.consolePath}/${name}" "$persist" "$image"
-+      chown "vm-${name}:vm-${name}" "${cfg.consolePath}/${name}" "$image"
+-
+-      # Ensure permissions
+-      chown "vm-${name}:vm-${name}" "${cfg.consolePath}/${name}" "$image"
      '';
  
  in
-@@ -328,14 +316,6 @@ in
+@@ -316,21 +314,24 @@ in
        default = 48;
      };
  
--    persistPath = mkOption {
+-    imagesPath = mkOption {
 -      type = types.str;
--      default = "/var/lib/vm/persist";
--      description =
--        ''
--          Path inside which to put the persisted directories of VMs.
--        '';
+-      default = "/var/lib/vm/images";
+-      description = "Path inside which to put the VM images.";
 -    };
-     imagesPath = mkOption {
+-    consolePath = mkOption {
++    path = mkOption {
        type = types.str;
-       default = "/var/lib/vm/images";
+-      default = "/var/lib/vm/consoles";
++      default = "/var/lib/vm";
+       description =
+         ''
+-          Path to the serial consoles of the VMs. Use <command>screen
+-          <replaceable>/var/lib/vm/consoles/vmname</replaceable>/screen</command>
+-          to connect.
++          Path inside which to put all VM-related data. All files will be kept
++          in <literal>''${vms.path}/''${name}</literal>.
++
++          The main disk image will be in <literal>image.qcow2</literal>, and a
++          serial console can be accessed by running <command>screen</command> on
++          the file <literal>screen</literal>.
+         '';
+     };
++    rpath = mkOption {
++      type = types.str;
++      default = "/run/vm";
++      description = "Path for temporary VM data.";
++    };
+ 
+     addHostNames = mkOption {
+       type = types.bool;
+@@ -371,7 +372,7 @@ in
+ 
+           Access to the serial console of the VM can be found using
+           <command>screen
+-          <replaceable>vms.consolePath</replaceable>/<replaceable>vmname</replaceable></command>.
++          <replaceable>vms.path</replaceable>/<replaceable>vmname</replaceable>/screen</command>.
+ 
+           Please note VMs are heavily identified by their name, so the key
+           should not be changed light-heartedly.
+@@ -405,8 +406,8 @@ in
+             # Wait for socket creation
+             sleep 1
+             exec ${pkgs.socat}/bin/socat \
+-                PTY,link="${cfg.consolePath}/${name}/screen" \
+-                "${cfg.consolePath}/${name}/socket.unix"
++                PTY,link="${cfg.path}/${name}/screen" \
++                "${cfg.rpath}/${name}/socket.unix"
+           '';
+         partOf = [ "vm-${name}.service" ];
+         after = [ "vm-${name}.service" ];
