@@ -1,13 +1,13 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python.pkgs: msgpack changes and neovim update
-Date: Sat, 10 Feb 2018 13:33:11 +0000
-Message-ID: <34809.rc167399054@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2018 13:36:37 +0000
+Message-ID: <34809.rc167399128@nixpkgs.nixlore.dev>
 In-Reply-To: <34809.rc167398964@nixpkgs.nixlore.dev>
 References: <34809@nixpkgs.nixlore.dev> <34809.rc167398964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34809#discussion_r167399054
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34809#discussion_r167399128
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      license = lib.licenses.asl20;
 > +      # maintainer =  ?? ;
 
-Hmm, I don't use it myself. Just wanted to update the version to get the neovim python client going again at version 0.2.1. Isn't that a bit weak motivation to declare myself maintainer and actually I am just trying nixos at the moment. I don't know how long I will be around at nixos.
+Well, if you're not sure, then better remove the line completely. But feel free to add yourself once you're convinced to stick with NixOS :)
+At the very least, you're using it because you're using neovim. So a maintained package does benefit you (and others).
