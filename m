@@ -1,38 +1,56 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] bctoolbox: 0.2.0 -> 0.6.0
-Date: Sat, 10 Feb 2018 05:26:11 +0000
-Message-ID: <34800.patch.a5047cd5f080@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] mediastreamer: 2.14.0 -> 2.16.0
+Date: Sat, 10 Feb 2018 05:26:12 +0000
+Message-ID: <34800.patch.ab2a3c74aaf5@nixpkgs.nixlore.dev>
 In-Reply-To: <34800@nixpkgs.nixlore.dev>
 References: <34800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800/commits/a5047cd5f080e036408828c3476cd7ac75103267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800/commits/ab2a3c74aaf53a40b4b122c08e54939e58a659d0
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/mediastreamer/default.nix           | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
-index 69faf913abfe..5439c7657e08 100644
---- a/pkgs/development/libraries/bctoolbox/default.nix
-+++ b/pkgs/development/libraries/bctoolbox/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/mediastreamer/default.nix b/pkgs/development/libraries/mediastreamer/default.nix
+index 06cc53abb564..90f154367643 100644
+--- a/pkgs/development/libraries/mediastreamer/default.nix
++++ b/pkgs/development/libraries/mediastreamer/default.nix
+@@ -1,22 +1,29 @@
+ { stdenv, fetchurl, pkgconfig, intltool, alsaLib, libpulseaudio, speex, gsm
+ , libopus, ffmpeg, libX11, libXv, mesa, glew, libtheora, libvpx, SDL, libupnp
+ , ortp, libv4l, libpcap, srtp, fetchFromGitHub, cmake, bctoolbox, doxygen
+-, python, libXext, libmatroska, openssl
++, python, libXext, libmatroska, openssl, fetchpatch
+ }:
+ 
  stdenv.mkDerivation rec {
+   baseName = "mediastreamer2";
+-  version = "2.14.0";
++  version = "2.16.1";
    name = "${baseName}-${version}";
-   baseName = "bctoolbox";
--  version = "0.2.0";
-+  version = "0.6.0";
-   buildInputs = [cmake mbedtls bcunit srtp];
+ 
    src = fetchFromGitHub {
      owner = "BelledonneCommunications";
      repo = "${baseName}";
      rev = "${version}";
--    sha256 = "09mjqdfjxy4jy1z68b2i99hgkbnhhk7vnbfhj9sdpd1p3jk2ha33";
-+    sha256 = "1cxx243wyzkd4xnvpyqf97n0rjhfckpvw1vhwnbwshq3q6fra909";
+-    sha256 = "1b59rzsaw54mhy4pz9hndmim4rgidkn7s6c4iyl34mz58lwxpmqp";
++    sha256 = "02745bzl2r1jqvdqzyv94fjd4w92zr976la4c4nfvsy52waqah7j";
    };
  
-   meta = {
+-  patches = [ ./plugins_dir.patch ];
++  patches = [
++    (fetchpatch {
++      name = "allow-build-without-git.patch";
++      url = "https://github.com/BelledonneCommunications/mediastreamer2/commit/de3a24b795d7a78e78eab6b974e7ec5abf2259ac.patch";
++      sha256 = "1zqkrab42n4dha0knfsyj4q0wc229ma125gk9grj67ps7r7ipscy";
++    })
++    ./plugins_dir.patch
++  ];
+ 
+   nativeBuildInputs = [ pkgconfig intltool cmake doxygen python ];
+ 
