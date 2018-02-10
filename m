@@ -1,33 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python: housekeeping
-Date: Sat, 10 Feb 2018 10:47:43 +0000
-Message-ID: <34807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.aiohttp: clean up dependencies
+Date: Sat, 10 Feb 2018 10:47:44 +0000
+Message-ID: <34807.patch.43795b2cea7a@nixpkgs.nixlore.dev>
+In-Reply-To: <34807@nixpkgs.nixlore.dev>
+References: <34807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34807/commits/43795b2cea7af32ce12ed0f388a24dafa6de0f68
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/aiohttp/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-/cc chardet maintainer @domenkozar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34807
-base-commit: 256ba86fffc079b6035637eed1a85b2ff299d239
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index bea839f49e3d..f831679294a4 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -9,7 +9,6 @@
+ , idna-ssl
+ , pytest
+ , gunicorn
+-, pytest-raisesregexp
+ , pytest-mock
+ }:
+ 
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.4";
+ 
+-  checkInputs = [ pytest gunicorn pytest-raisesregexp pytest-mock ];
++  checkInputs = [ pytest gunicorn pytest-mock ];
+ 
+   propagatedBuildInputs = [ async-timeout chardet multidict yarl ]
+     ++ lib.optional (pythonOlder "3.7") idna-ssl;
