@@ -1,34 +1,38 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] linphone: 3.10.2 -> 3.12.0
-Date: Sat, 10 Feb 2018 05:26:10 +0000
-Message-ID: <34800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] bctoolbox: 0.2.0 -> 0.6.0
+Date: Sat, 10 Feb 2018 05:26:11 +0000
+Message-ID: <34800.patch.a5047cd5f080@nixpkgs.nixlore.dev>
+In-Reply-To: <34800@nixpkgs.nixlore.dev>
+References: <34800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800/commits/a5047cd5f080e036408828c3476cd7ac75103267
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/34669 broke the `linphone` build
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @ryantm @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34800
-base-commit: ad78e52357eb3df0f457c40185504567c7da524e
+diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
+index 69faf913abfe..5439c7657e08 100644
+--- a/pkgs/development/libraries/bctoolbox/default.nix
++++ b/pkgs/development/libraries/bctoolbox/default.nix
+@@ -2,13 +2,13 @@
+ stdenv.mkDerivation rec {
+   name = "${baseName}-${version}";
+   baseName = "bctoolbox";
+-  version = "0.2.0";
++  version = "0.6.0";
+   buildInputs = [cmake mbedtls bcunit srtp];
+   src = fetchFromGitHub {
+     owner = "BelledonneCommunications";
+     repo = "${baseName}";
+     rev = "${version}";
+-    sha256 = "09mjqdfjxy4jy1z68b2i99hgkbnhhk7vnbfhj9sdpd1p3jk2ha33";
++    sha256 = "1cxx243wyzkd4xnvpyqf97n0rjhfckpvw1vhwnbwshq3q6fra909";
+   };
+ 
+   meta = {
