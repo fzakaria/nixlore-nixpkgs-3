@@ -1,63 +1,61 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] belcard: init at 1.0.2
-Date: Sat, 10 Feb 2018 05:26:17 +0000
-Message-ID: <34800.patch.051c92a825ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] linphone: 3.10.2 -> 3.12.0
+Date: Sat, 10 Feb 2018 05:26:18 +0000
+Message-ID: <34800.patch.27b5d9bed1ac@nixpkgs.nixlore.dev>
 In-Reply-To: <34800@nixpkgs.nixlore.dev>
 References: <34800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800/commits/051c92a825ec3ba792133a243ca789afd11fec21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34800/commits/27b5d9bed1ac450297a755ad772e521c413bb210
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/belcard/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/belcard/default.nix
+ .../instant-messengers/linphone/default.nix        | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
-new file mode 100644
-index 000000000000..8805dc74a26c
---- /dev/null
-+++ b/pkgs/development/libraries/belcard/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl, cmake, fetchFromGitHub, bctoolbox, belr }:
-+
-+stdenv.mkDerivation rec {
-+  baseName = "belcard";
-+  version = "1.0.2";
-+  name = "${baseName}-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "BelledonneCommunications";
-+    repo = "${baseName}";
-+    rev = "${version}";
-+    sha256 = "1pwji83vpsdrfma24rnj3rz1x0a0g6zk3v4xjnip7zf2ys3zcnlk";
-+  };
-+
-+  buildInputs = [ bctoolbox belr ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with stdenv.lib;{
-+    description = "Belcard is a C++ library to manipulate VCard standard format";
-+    homepage = https://github.com/BelledonneCommunications/belcard;
-+    license = licenses.lgpl21;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c2972f16cad1..3c759a439449 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8180,6 +8180,8 @@ with pkgs;
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+index 55187f335981..e0aecd2c8102 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+@@ -1,29 +1,33 @@
+ { stdenv, fetchurl, intltool, pkgconfig, readline, openldap, cyrus_sasl, libupnp
+ , zlib, libxml2, gtk2, libnotify, speex, ffmpeg, libX11, libsoup, udev
+-, ortp, mediastreamer, sqlite, belle-sip, libosip, libexosip
++, ortp, mediastreamer, sqlite, belle-sip, libosip, libexosip, bzrtp
+ , mediastreamer-openh264, bctoolbox, makeWrapper, fetchFromGitHub, cmake
+ , libmatroska, bcunit, doxygen, gdk_pixbuf, glib, cairo, pango, polarssl
++, python, graphviz, belcard
+ }:
  
-   beecrypt = callPackage ../development/libraries/beecrypt { };
+ stdenv.mkDerivation rec {
+   baseName = "linphone";
+-  version = "3.10.2";
++  version = "3.12.0";
+   name = "${baseName}-${version}";
  
-+  belcard = callPackage ../development/libraries/belcard { };
-+
-   belr = callPackage ../development/libraries/belr { };
+   src = fetchFromGitHub {
+     owner = "BelledonneCommunications";
+     repo = "${baseName}";
+     rev = "${version}";
+-    sha256 = "053gad4amdbq5za8f2n9j5q59nkky0w098zbsa3dvpcqvv7ar16p";
++    sha256 = "0az2ywrpx11sqfb4s4r2v726avcjf4k15bvrqj7xvhz7hdndmh0j";
+   };
  
-   beignet = callPackage ../development/libraries/beignet {
+   buildInputs = [
+     readline openldap cyrus_sasl libupnp zlib libxml2 gtk2 libnotify speex ffmpeg libX11
+     polarssl libsoup udev ortp mediastreamer sqlite belle-sip libosip libexosip
+-    bctoolbox libmatroska bcunit gdk_pixbuf glib cairo pango
++    bctoolbox libmatroska bcunit gdk_pixbuf glib cairo pango bzrtp belcard
+   ];
+ 
+-  nativeBuildInputs = [ intltool pkgconfig makeWrapper cmake doxygen ];
++  nativeBuildInputs = [
++    intltool pkgconfig makeWrapper cmake doxygen graphviz
++    (python.withPackages (ps: [ ps.pystache ps.six ]))
++  ];
+ 
+   NIX_CFLAGS_COMPILE = " -Wno-error -I${glib.dev}/include/glib-2.0
+     -I${glib.out}/lib/glib-2.0/include -I${gtk2.dev}/include/gtk-2.0/
