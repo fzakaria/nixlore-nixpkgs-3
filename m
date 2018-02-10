@@ -1,29 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] boot.kernel.features: add nixos option for setting kernel features
-Date: Fri, 09 Feb 2018 23:54:48 +0000
-Message-ID: <34791.c364602923@nixpkgs.nixlore.dev>
-In-Reply-To: <34791@nixpkgs.nixlore.dev>
-References: <34791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [WIP] Doxygen Docs for Nixpkgs Internals
+Date: Sat, 10 Feb 2018 00:02:49 +0000
+Message-ID: <34558.c364604161@nixpkgs.nixlore.dev>
+In-Reply-To: <34558@nixpkgs.nixlore.dev>
+References: <34558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34791#issuecomment-364602923
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34558#issuecomment-364604161
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34791&attempt_id=4ff65878-d5c9-4acd-b60a-43a1ae026407)
+I like the general idea, but I find the markup to be uber ugly.
 
-Partial log (click to expand)
-```
-  CC [M]  drivers/pci/hotplug/shpchp_hpc.o
-  LD [M]  drivers/pci/hotplug/shpchp.o
-  CC [M]  drivers/pci/hotplug/acpiphp_ibm.o
-  CC      drivers/pci/pcie/aspm.o
-  CC      drivers/pci/pcie/portdrv_core.o
-  CC      drivers/pci/pcie/portdrv_pci.o
-  CC      drivers/pci/pcie/portdrv_bus.o
-  CC      drivers/pci/pcie/portdrv_acpi.o
-building of ‘/nix/store/70w8ifg3wvndk7c47c4gnrkb6vghj8hf-linux-4.9.80.drv’ timed out after 3600 seconds
-error: build of ‘/nix/store/70w8ifg3wvndk7c47c4gnrkb6vghj8hf-linux-4.9.80.drv’ failed
-```
+We already have the documentation that many people (including me) hate to edit because of docbook XML, now it seems to me that you want make me hate to edit the lib because of this Javadoc-style @trash.
+
+No offense, my problem is not with this PR specifically, but with @trash in general.
+
+I would love to have exactly this idea implemented with `haddock` instead of `doxygen`. `haddock` docstrings are beautiful.
+Also, `haddock` parses Haskell, nix is more like Haskell than like C++.
