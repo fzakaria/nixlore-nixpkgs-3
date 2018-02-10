@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Dlang update
-Date: Sat, 10 Feb 2018 15:33:20 +0000
-Message-ID: <34812.c364663186@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2018 15:34:45 +0000
+Message-ID: <34812.c364663309@nixpkgs.nixlore.dev>
 In-Reply-To: <34812@nixpkgs.nixlore.dev>
 References: <34812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34812#issuecomment-364663186
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34812#issuecomment-364663309
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.gsc.io/?key=nixos/nixpkgs.34812&attempt_id=6ff93298-3627-4fbe-8d79-3ff360227572)
-
-Partial log (click to expand)
-```
-make: *** [Makefile:249: test_results/d_do_test] Error 255
-make: Leaving directory '/private/tmp/nix-build-dmdBuild-2.078.2.drv-0/dmd/test'
-builder for '/nix/store/07dm1gmiy51k7r5id8r681m4nxk4sxi8-dmdBuild-2.078.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/7fij91y5p2m3gp56dd4cqy0x6cqig6rh-phobosUnittests-2.078.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/66ima20ch9b0ynwffz9jv4m53rqg6bbr-dmd-2.078.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/qki04q15cgyhfk71w5z02syphisclzv7-dtools-2.078.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vf5sgkjh5rwzpsy41x1zpa3mg27d72ch-dubBuild-1.7.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/k5y60djki5lca5qvds8ch0cc4lwcdvqn-dubUnittests-1.7.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/mmr4jic919nkvcbbv99fv2fr2kbkp9zp-dub-1.7.2.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/66ima20ch9b0ynwffz9jv4m53rqg6bbr-dmd-2.078.2.drv', '/nix/store/mmr4jic919nkvcbbv99fv2fr2kbkp9zp-dub-1.7.2.drv', '/nix/store/qki04q15cgyhfk71w5z02syphisclzv7-dtools-2.078.2.drv' failed
-```
+@LnL7 btw. You have a sandbox on your macOS builder, right?
