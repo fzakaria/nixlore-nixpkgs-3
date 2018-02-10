@@ -1,64 +1,71 @@
 From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dtools: 2.078.1 -> 2.078.2
-Date: Sat, 10 Feb 2018 14:39:50 +0000
-Message-ID: <34812.patch.a1f920e900c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dub: 1.7.1 -> 1.7.2
+Date: Sat, 10 Feb 2018 14:39:51 +0000
+Message-ID: <34812.patch.1ac2ce107cd1@nixpkgs.nixlore.dev>
 In-Reply-To: <34812@nixpkgs.nixlore.dev>
 References: <34812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34812/commits/a1f920e900c71c9800d00cac7b3a14940a1037d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34812/commits/1ac2ce107cd150eaa29c7c0679b956c1872bb136
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dtools/default.nix | 18 +++---------------
- 1 file changed, 3 insertions(+), 15 deletions(-)
+ .../tools/build-managers/dub/default.nix       | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/dtools/default.nix b/pkgs/development/tools/dtools/default.nix
-index daa25de95080..d76bbb7f53a3 100644
---- a/pkgs/development/tools/dtools/default.nix
-+++ b/pkgs/development/tools/dtools/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
+index 8af11f057380..da404a63d85f 100644
+--- a/pkgs/development/tools/build-managers/dub/default.nix
++++ b/pkgs/development/tools/build-managers/dub/default.nix
+@@ -4,7 +4,7 @@ let
  
- stdenv.mkDerivation rec {
-   name = "dtools-${version}";
--  version = "2.078.1";
-+  version = "2.078.2";
+   dubBuild = stdenv.mkDerivation rec {
+     name = "dubBuild-${version}";
+-    version = "1.7.1";
++    version = "1.7.2";
  
-   srcs = [
-     (fetchFromGitHub {
+     enableParallelBuilding = true;
+ 
+@@ -12,9 +12,13 @@ let
        owner = "dlang";
-       repo = "dmd";
+       repo = "dub";
        rev = "v${version}";
--      sha256 = "0b9lphh4g3r9cyzv4wcfppv9j3w952vvwv615za23acgwav3mqg2";
-+      sha256 = "0x9q4aw4jl36dz7m5111y2sm8jdaj3zg36zhj6vqg1lqpdn3bhls";
-       name = "dmd";
-     })
-     (fetchFromGitHub {
-@@ -28,23 +28,11 @@ stdenv.mkDerivation rec {
-       cd dtools
-   '';
+-      sha256 = "09bcc9bq2z1rbm8sdip1l81y5p8q13r30k02lzifyasiplrnpvlv";
++      sha256 = "073ibvgm1gphcqs1yjrav9ryp677nh3b194nxmvicwgvdc0sb6w9";
+     };
  
--  postPatch = ''
--      substituteInPlace posix.mak \
--          --replace "../dmd/generated/\$(OS)/release/\$(MODEL)/dmd" ${dmd.out}/bin/dmd
--
--      substituteInPlace posix.mak \
--          --replace gcc $CC
--
--      # To fix rdmd test with newer phobos
--      substituteInPlace rdmd.d \
--          --replace " std.stdiobase," ""
--  '';
--
-   nativeBuildInputs = [ dmd ];
-   buildInputs = [ curl ];
++    postUnpack = ''
++        patchShebangs .
++    '';
++
+     patches = [
+       # TODO Remove with next release which contains https://github.com/dlang/dub/pull/1354
+       (fetchpatch {
+@@ -23,12 +27,11 @@ let
+       })
+     ];
  
-   makeCmd = ''
--    make -f posix.mak DMD=${dmd.out}/bin/dmd DMD_DIR=dmd
-+    make -f posix.mak DMD_DIR=dmd DMD=${dmd.out}/bin/dmd CC=${stdenv.cc}/bin/cc
-   '';
++    # Can be removed with https://github.com/dlang/dub/pull/1368
++    dubvar = "\\$DUB";
+     postPatch = ''
+-      # Avoid that the version file is overwritten
+-      substituteInPlace build.sh \
+-        --replace source/dub/version_.d /dev/null
+-
+-      patchShebangs .
++        substituteInPlace test/fetchzip.sh \
++            --replace "dub remove" "\"${dubvar}\" remove"
+     '';
  
-   buildPhase = ''
+     nativeBuildInputs = [ dmd libevent rsync ];
+@@ -70,6 +73,7 @@ let
+     
+     patches = dubBuild.patches;
+ 
++    postUnpack = dubBuild.postUnpack;
+     postPatch = dubBuild.postPatch;
+ 
+     nativeBuildInputs = dubBuild.nativeBuildInputs;
