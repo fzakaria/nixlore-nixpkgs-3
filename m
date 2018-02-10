@@ -1,39 +1,22 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.txtorcon: fix tests
-Date: Sat, 10 Feb 2018 11:13:33 +0000
-Message-ID: <34808.patch.6aee626c3243@nixpkgs.nixlore.dev>
-In-Reply-To: <34808@nixpkgs.nixlore.dev>
-References: <34808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add autoStart option for Kafka and Zookeeper services
+Date: Sat, 10 Feb 2018 11:18:40 +0000
+Message-ID: <34613.c364644615@nixpkgs.nixlore.dev>
+In-Reply-To: <34613@nixpkgs.nixlore.dev>
+References: <34613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34808/commits/6aee626c3243b1f1e23f5b1cf9b6c0d85345b2d5
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34613#issuecomment-364644615
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a bug in the upstream package that causes one test to fail currently:
-https://github.com/meejah/txtorcon/issues/250
+I'm not in favor in adding an `autoStart` option to every possible service, we have in NixOS.
+Currently it is possible to disable auto start by using:
 
-The test can be safely ignored but should be enabled once it's been fixed
-upstream.
----
- pkgs/development/python-modules/txtorcon/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+```nix
+systemd.targets.openssh.wantedBy = lib.mkOverride 50 [];
+```
 
-diff --git a/pkgs/development/python-modules/txtorcon/default.nix b/pkgs/development/python-modules/txtorcon/default.nix
-index 60947bc769c7..cd2d6c9a3656 100644
---- a/pkgs/development/python-modules/txtorcon/default.nix
-+++ b/pkgs/development/python-modules/txtorcon/default.nix
-@@ -26,8 +26,10 @@ buildPythonPackage rec {
-     substituteInPlace requirements.txt --replace "ipaddress>=1.0.16" ""
-   '';
- 
-+  # Skip a failing test until fixed upstream:
-+  # https://github.com/meejah/txtorcon/issues/250
-   checkPhase = ''
--    pytest .
-+    pytest --ignore=test/test_util.py .
-   '';
- 
-   meta = {
+I would propose to either document this method or provide a more general option that works for every system (global option or function).
