@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] afl: fix build, by switch to gcc as compiler
-Date: Sat, 10 Feb 2018 07:27:36 +0000
-Message-ID: <34802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] afl: fix build, by switch to gcc as compiler
+Date: Sat, 10 Feb 2018 07:27:37 +0000
+Message-ID: <34802.patch.27ef90b41f57@nixpkgs.nixlore.dev>
+In-Reply-To: <34802@nixpkgs.nixlore.dev>
+References: <34802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34802/commits/27ef90b41f57a8ae1d2a0794267479b97cbb19db
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,30 @@ Apparently they set CFLAGS incompatible with clang.
 Also only provide a default value for AFL_CC/AFL_CXX for afl-clang-fast:
 User might want to overriding, but this is not a PATH variable that can
 be prepended with :.
-
-@thoughtpolice I have tested afl only lightly, maybe I miss something important.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/afl/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34802
-base-commit: 58cf763f8b72aae1f4e23688a277414c9cae438a
+diff --git a/pkgs/tools/security/afl/default.nix b/pkgs/tools/security/afl/default.nix
+index 51701590b8e9..8e894884bdb6 100644
+--- a/pkgs/tools/security/afl/default.nix
++++ b/pkgs/tools/security/afl/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   # Note: libcgroup isn't needed for building, just for the afl-cgroup
+   # script.
+-  buildInputs  = [ makeWrapper clang llvm which ];
++  buildInputs  = [ makeWrapper llvm which ];
+ 
+   buildPhase   = ''
+     make PREFIX=$out
+@@ -53,8 +53,7 @@ stdenv.mkDerivation rec {
+     for x in $out/bin/afl-clang-fast $out/bin/afl-clang-fast++; do
+       wrapProgram $x \
+         --prefix AFL_PATH : "$out/lib/afl" \
+-        --prefix AFL_CC   : "${clang}/bin/clang" \
+-        --prefix AFL_CXX  : "${clang}/bin/clang++"
++        --run 'export AFL_CC=''${AFL_CC:-${clang}/bin/clang} AFL_CXX=''${AFL_CXX:-${clang}/bin/clang++}'
+     done
+   '';
+ 
