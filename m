@@ -1,35 +1,36 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "tv" <tv@krebsco.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exim: 4.90 -> 4.90.1
-Date: Sat, 10 Feb 2018 18:37:45 +0000
-Message-ID: <34816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exim: 4.90 -> 4.90.1
+Date: Sat, 10 Feb 2018 18:37:46 +0000
+Message-ID: <34816.patch.caa67946e420@nixpkgs.nixlore.dev>
+In-Reply-To: <34816@nixpkgs.nixlore.dev>
+References: <34816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34816/commits/caa67946e4209951c006a5401fd775738b429154
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes CVE-2018-6789.
-
-Refs https://lists.exim.org/lurker/message/20180210.180351.bc65dc61.en.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/exim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34816
-base-commit: 03eef817274cb7b49f563277b05950e5ee5c91ea
+diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+index 45ac738c5bb9..4911c1d9c2b2 100644
+--- a/pkgs/servers/mail/exim/default.nix
++++ b/pkgs/servers/mail/exim/default.nix
+@@ -1,11 +1,11 @@
+ { coreutils, fetchurl, db, openssl, pcre, perl, pkgconfig, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "exim-4.90";
++  name = "exim-4.90.1";
+ 
+   src = fetchurl {
+     url = "http://ftp.exim.org/pub/exim/exim4/${name}.tar.xz";
+-    sha256 = "101syariyvv2xxhjyx1zfdvad6303ihp67800s8n4083km98nm4k";
++    sha256 = "09ppq8l7cah6dcqwdvpa6r12i6fdcd9lvxlfp18mggj3438xz62w";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
