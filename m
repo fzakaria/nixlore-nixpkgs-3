@@ -1,27 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mnemosyne: 2.3.2 -> 2.6
-Date: Sun, 11 Feb 2018 10:22:08 +0000
-Message-ID: <32799.rc167429062@nixpkgs.nixlore.dev>
-In-Reply-To: <32799.patch.d440ffab7d86@nixpkgs.nixlore.dev>
-References: <32799@nixpkgs.nixlore.dev> <32799.patch.d440ffab7d86@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2018 10:25:50 +0000
+Message-ID: <32799.c364740523@nixpkgs.nixlore.dev>
+In-Reply-To: <32799@nixpkgs.nixlore.dev>
+References: <32799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32799#discussion_r167429062
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32799#issuecomment-364740523
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mnemosyne/default.nix b/pkgs/games/mnemosyne/default.nix
-> @@ -1,30 +1,40 @@
-> [...]
->      find . -type f -exec grep -H sys.exec_prefix {} ';' | cut -d: -f1 | xargs sed -i s,sys.exec_prefix,\"$out\",
->    '';
-> +
->    postInstall = ''
->      mkdir -p $out/share
-> -    mv $out/lib/python2.7/site-packages/$out/share/locale $out/share
-> -    rm -r $out/lib/python2.7/site-packages/nix
-> +    mv $out/lib/python*/site-packages/$out/share/locale $out/share
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32799&attempt_id=dde0874d-9ebd-4550-bdc2-a834f9fd515a)
 
-${python.sitePackages}
+Partial log (click to expand)
+```
+Successfully installed Mnemosyne-2.6
+/build/Mnemosyne-2.6
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gm7rjvrn8qmqfaz07yqhsv4025v6k0zf-mnemosyne-2.6
+strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gm7rjvrn8qmqfaz07yqhsv4025v6k0zf-mnemosyne-2.6/lib  /nix/store/gm7rjvrn8qmqfaz07yqhsv4025v6k0zf-mnemosyne-2.6/bin
+patching script interpreter paths in /nix/store/gm7rjvrn8qmqfaz07yqhsv4025v6k0zf-mnemosyne-2.6
+checking for references to /build in /nix/store/gm7rjvrn8qmqfaz07yqhsv4025v6k0zf-mnemosyne-2.6...
+wrapping `/nix/store/gm7rjvrn8qmqfaz07yqhsv4025v6k0zf-mnemosyne-2.6/bin/mnemosyne'...
+/nix/store/gm7rjvrn8qmqfaz07yqhsv4025v6k0zf-mnemosyne-2.6
+```
