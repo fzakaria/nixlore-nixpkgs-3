@@ -1,15 +1,17 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Julia Pkgs in NixOS
-Date: Sun, 11 Feb 2018 18:48:10 +0000
-Message-ID: <20649.c364776597@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2018 21:28:47 +0000
+Message-ID: <20649.c364790582@nixpkgs.nixlore.dev>
 In-Reply-To: <20649@nixpkgs.nixlore.dev>
 References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-364776597
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-364790582
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my case on Darwin, I had to delete all dependency to Homebrew.jl to install a package using BinDeps. Here is an example: https://gist.github.com/mnacamura/ce3b8e6640d54158df1863cb54e94ff8
+> How does BinDeps identify whether a library is available or not?
+
+Setting LD_LIBRARY_PATH works
