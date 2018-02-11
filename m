@@ -1,22 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks: Add autoPatchelfHook
-Date: Sun, 11 Feb 2018 06:00:21 +0000
-Message-ID: <34506.rc167421856@nixpkgs.nixlore.dev>
-In-Reply-To: <34506.patch.f82e752231e8@nixpkgs.nixlore.dev>
-References: <34506@nixpkgs.nixlore.dev> <34506.patch.f82e752231e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openmpi: 1.10.7->3.0.0, add markuskowa as maintainer
+Date: Sun, 11 Feb 2018 06:38:17 +0000
+Message-ID: <34065.c364727016@nixpkgs.nixlore.dev>
+In-Reply-To: <34065@nixpkgs.nixlore.dev>
+References: <34065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34506#discussion_r167421856
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34065#issuecomment-364727016
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -79,6 +79,10 @@ with pkgs;
->      { deps = [ autoconf264 automake111x gettext libtool ]; }
->      ../build-support/setup-hooks/autoreconf.sh;
->  
-> +  autoPatchelfHook = makeSetupHook
-
-This takes an optional name parameter now, which would be a good idea.
+Thanks the for input. I could identify the problem: one particular test in mpi4py (test_spawn.py) fails, when built  in a sandboxed environment. This failure is caused by openmpi not being able to communicate with its processes resulting in a hanging build process (this is what caused the hydra eval to time out). This test is only executed for openmpi version 3.0.0 or greater even though the spawn feature is already available in all previous stable openmpi versions. I added a patch that turns off this specific test. This might not be best practice but it solves the problem for now. Since all unit tests still run with sandbox disabled the package could still be considered functional (?).
