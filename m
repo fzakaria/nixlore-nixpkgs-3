@@ -1,28 +1,29 @@
-From: "va1entin" <va1entin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pynacl: ignore timeout in tests
-Date: Sun, 11 Feb 2018 21:55:57 +0000
-Message-ID: <34858.rc167451412@nixpkgs.nixlore.dev>
-In-Reply-To: <34858.rc167450722@nixpkgs.nixlore.dev>
-References: <34858@nixpkgs.nixlore.dev> <34858.rc167450722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 6.12.2 -> 6.12.3 (maintenance)
+Date: Sun, 11 Feb 2018 22:01:42 +0000
+Message-ID: <34860.c364793361@nixpkgs.nixlore.dev>
+In-Reply-To: <34860@nixpkgs.nixlore.dev>
+References: <34860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34858#discussion_r167451412
-X-GitHub-Login: va1entin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34860#issuecomment-364793361
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynacl/pynacl-no-timeout-and-deadline.patch b/pkgs/development/python-modules/pynacl/pynacl-no-timeout-and-deadline.patch
-> @@ -0,0 +1,49 @@
-> [...]
-> + 
-> + import pytest
-> +@@ -411,7 +411,7 @@ def test_str_verify_argon2_ref_fail(password_hash, password):
-> +        integers(min_value=1024 * 1024,
-> +                 max_value=16 * 1024 * 1024)
-> +        )
-> +-@settings(deadline=1500, max_examples=20)
-> ++@settings(timeout=unlimited, deadline=None, max_examples=20)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34860&attempt_id=bec6551e-02ca-4748-9a22-3be93b44ec6c)
 
-Besides that the timeout feature is also already deprecated and will be removed at some point in the future: http://hypothesis.readthedocs.io/en/latest/changes.html#id118
-Until then using unlimited is recommended, though.
+Partial log (click to expand)
+```
+/nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/lib/node_modules/npm/scripts/index-build.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/bin/node"
+/nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/lib/node_modules/npm/scripts/maketest: interpreter directive changed from "/usr/bin/env node" to "/nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/bin/node"
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3
+shrinking /nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/bin/node
+gzipping man pages under /nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/share/man/
+strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/lib  /nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3/bin
+patching script interpreter paths in /nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3
+checking for references to /build in /nix/store/w84lrd72wasdnvyv4cxgax0zk2a4zhl0-nodejs-6.12.3...
+```
