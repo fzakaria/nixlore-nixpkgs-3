@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] init: pebble-sdk at 4.5
-Date: Sun, 11 Feb 2018 08:23:35 +0000
-Message-ID: <23445.rc167424851@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2018 08:24:10 +0000
+Message-ID: <23445.rc167424881@nixpkgs.nixlore.dev>
 In-Reply-To: <23445.patch.11d01aae6628@nixpkgs.nixlore.dev>
 References: <23445@nixpkgs.nixlore.dev> <23445.patch.11d01aae6628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445#discussion_r167424851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445#discussion_r167424881
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,5 +15,8 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/mobile/pebblesdk/pebble-libs.nix b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
 > @@ -0,0 +1,59 @@
 > +{ pkgs, python27Packages }:
+> +
+> +rec {
+> +  libpebble2 = python27Packages.buildPythonPackage rec {
 
-No `pkgs`
+I suggest using `with python27Packages;` at the top
