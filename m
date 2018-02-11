@@ -1,38 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gv: broken in that it segmentation faults on any document
-Date: Sun, 11 Feb 2018 12:43:01 +0000
-Message-ID: <34841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [17.09] firefox: 58.0.1 -> 58.0.2
+Date: Sun, 11 Feb 2018 12:47:43 +0000
+Message-ID: <34839.merged.1518353263@nixpkgs.nixlore.dev>
+In-Reply-To: <34839@nixpkgs.nixlore.dev>
+References: <34839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34841
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34839
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-gv crashes with a segmentation fault immediately upon starting, before a window is visible.
-
-This happens even with an empty dummy document (created using latex and pdf2ps). For ease of reproducibility, you can find it [here](https://www.speicherleck.de/iblech/stuff/empty.ps).
-
-### Steps to reproduce
-
-    $ nix-shell -p gv
-    [nix-shell:~]$ gv empty.ps
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.16, NixOS, 18.03pre127724.03eef817274 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre127724.03eef817274"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34841
+Merged into release-17.09 as 09db9a7873b08b21a78ab99598e49bb5a0ca368a.
