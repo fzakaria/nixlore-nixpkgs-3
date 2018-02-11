@@ -1,32 +1,17 @@
-From: "ciderale" <ciderale@users.noreply.github.com>
+From: "Alain Lehmann" <alain.lehmann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graph-tool: 2.16 -> 2.26
-Date: Sun, 11 Feb 2018 23:52:23 +0000
-Message-ID: <34864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graph-tool: 2.16 -> 2.26
+Date: Sun, 11 Feb 2018 23:52:24 +0000
+Message-ID: <34864.patch.a842f0e90577@nixpkgs.nixlore.dev>
+In-Reply-To: <34864@nixpkgs.nixlore.dev>
+References: <34864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34864/commits/a842f0e90577d2e715e5a55e3079698946b3f2b9
 X-GitHub-Login: ciderale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Reenable support for graph-tool in python3 environments and update to newest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [X] other Linux distributions (inside Docker container)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Details:
 - add ncurses: configure links against ncurses and fails otherwise
     configure: error: Could not link test program to Python.
     https://travis-ci.org/NixOS/nixpkgs/builds/48759067
@@ -41,18 +26,67 @@ Details:
   => inorder to be used in python.buildEnv { extraLibs = [..]; }
 
 tested on MacOSX and in a linux Docker container with:
-```
 > nix-shell -I nixpkgs=. -p python2.pkgs.graph-tool
 > nix-shell -I nixpkgs=. -p python3.pkgs.graph-tool
-and created a simple graph
->>> import graph_tool
->>> from graph_tool.all import *
->>> g = Graph()
->>> v1 = g.add_vertex()
->>> graph_draw(g, vertex_text=g.vertex_index, vertex_font_size=18,output="one-nodes.png")
-```
 ---
+ .../development/python-modules/graph-tool/2.x.x.nix | 13 +++++++++----
+ pkgs/top-level/python-packages.nix                  |  4 +---
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34864
-base-commit: 54c7ca34c4fc1c0cd23ec337ca24e2986daef906
+diff --git a/pkgs/development/python-modules/graph-tool/2.x.x.nix b/pkgs/development/python-modules/graph-tool/2.x.x.nix
+index 99fe4b73cb98..b3ed1a8b6ec8 100644
+--- a/pkgs/development/python-modules/graph-tool/2.x.x.nix
++++ b/pkgs/development/python-modules/graph-tool/2.x.x.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchurl, python, cairomm, sparsehash, pycairo, autoreconfHook,
+ pkgconfig, boost, expat, scipy, numpy, cgal, gmp, mpfr, lndir,
+-gobjectIntrospection, pygobject3, gtk3, matplotlib }:
++gobjectIntrospection, pygobject3, gtk3, matplotlib, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.16";
++  version = "2.26";
+   name = "${python.libPrefix}-graph-tool-${version}";
+ 
++  pythonModule = python;
++
+   meta = with stdenv.lib; {
+     description = "Python module for manipulation and statistical analysis of graphs";
+     homepage    = http://graph-tool.skewed.de/;
+@@ -16,16 +18,19 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://downloads.skewed.de/graph-tool/graph-tool-${version}.tar.bz2";
+-    sha256 = "03b1pmh2gvsgyq491gvskx8fwgqy9k942faymdnhwpbbbfhx911p";
++    sha256 = "0w7pd2h8ayr88kjl82c8fdshnk6f3xslc77gy7ma09zkbvf76qnz";
+   };
+ 
+   configureFlags = [
+     "--with-python-module-path=$(out)/${python.sitePackages}"
++    "--with-boost-libdir=${boost}/lib"
++    "--with-expat=${expat}"
++    "--with-cgal=${cgal}"
+     "--enable-openmp"
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ ];
++  buildInputs = [ ncurses ];
+ 
+   propagatedBuildInputs = [
+     boost
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 515759d3e470..64a12ea69dd3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7970,9 +7970,7 @@ in {
+     };
+   };
+ 
+-  # py3k disabled, see https://travis-ci.org/NixOS/nixpkgs/builds/48759067
+-  graph-tool = if isPy3k then throw "graph-tool in Nix doesn't support py3k yet"
+-    else callPackage ../development/python-modules/graph-tool/2.x.x.nix { boost = pkgs.boost159; };
++  graph-tool = callPackage ../development/python-modules/graph-tool/2.x.x.nix { };
+ 
+   grappelli_safe = buildPythonPackage rec {
+     version = "0.3.13";
