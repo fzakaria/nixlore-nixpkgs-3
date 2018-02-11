@@ -1,15 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: kubectl at 1.7.9 (alias for kubernetes with only kubectl component)
-Date: Sun, 11 Feb 2018 01:20:13 +0000
-Message-ID: <34126.c364710628@nixpkgs.nixlore.dev>
-In-Reply-To: <34126@nixpkgs.nixlore.dev>
-References: <34126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Improve parallels-tools
+Date: Sun, 11 Feb 2018 04:07:40 +0000
+Message-ID: <34070.c364719054@nixpkgs.nixlore.dev>
+In-Reply-To: <34070@nixpkgs.nixlore.dev>
+References: <34070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34126#issuecomment-364710628
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34070#issuecomment-364719054
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's almost exactly what we're doing in our local overlay, and it works fine for us. I don't really understand what's breaking in #33954, but hopefully it gets fixed soon.
+@Mic92 Nope! I just forgot to rebase my local commits and publish them. Should be ready for review.
