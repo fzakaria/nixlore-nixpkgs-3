@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openmpi: 1.10.7->3.0.0, add markuskowa as maintainer
-Date: Sat, 10 Feb 2018 23:08:23 +0000
-Message-ID: <34065.c364703428@nixpkgs.nixlore.dev>
-In-Reply-To: <34065@nixpkgs.nixlore.dev>
-References: <34065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: kubectl at 1.7.9 (alias for kubernetes with only kubectl component)
+Date: Sun, 11 Feb 2018 01:20:13 +0000
+Message-ID: <34126.c364710628@nixpkgs.nixlore.dev>
+In-Reply-To: <34126@nixpkgs.nixlore.dev>
+References: <34126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34065#issuecomment-364703428
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34126#issuecomment-364710628
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sandboxed build seems to hang for me (no CPU is consumed):
-```
-building python3.6-mpi4py-3.0.0 (installCheckPhase): [localhost:01386] Set MCA parameter "orte_base_help_aggregate" to 0 to see all
-```
+Yeah, that's almost exactly what we're doing in our local overlay, and it works fine for us. I don't really understand what's breaking in #33954, but hopefully it gets fixed soon.
