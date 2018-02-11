@@ -1,40 +1,17 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Additional CA trust certificates to be used in other packages
-Date: Sun, 11 Feb 2018 19:58:21 +0000
-Message-ID: <34855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch-addrlookup: 7 -> 9
+Date: Sun, 11 Feb 2018 20:01:08 +0000
+Message-ID: <34833.c364782739@nixpkgs.nixlore.dev>
+In-Reply-To: <34833@nixpkgs.nixlore.dev>
+References: <34833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34855
-X-GitHub-Login: jensbin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34833#issuecomment-364782739
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Additional CA trust certificates added with ```security.pki.certificates``` as in (https://nixos.org/nixos/options.html#security.pki.certificates), are added to the system truststore (```/etc/static/ssl/certs/ca-certificates.crt```), but not to packages depending on ```${cacert}```.
+@andir The jemalloc issue on aarch64 looks pretty unrelated.
 
-### Steps to reproduce
-Add an additional CA certificate trust using ```security.pki.certificates = [ (builtins.readFile myca.pem) ];```
-Add pkgs ```citrix_receiver```.
-```
-[~] $ grep "MIIFVjCCAz6gAwIBAgIBATANBgkqhkiG9w0BAQsFADA8MQswCQYDVQQGEwJDSDEP" /etc/pki/tls/certs/ca-bundle.crt 
-MIIFVjCCAz6gAwIBAgIBATANBgkqhkiG9w0BAQsFADA8MQswCQYDVQQGEwJDSDEP
-[~] $ readlink /run/current-system/sw/bin/wfica
-/nix/store/igbk08llylxdvpyp0glxfrjrs4ap80w2-citrix-receiver-13.8.0/bin/wfica
-[~] $ grep "MIIFVjCCAz6gAwIBAgIBATANBgkqhkiG9w0BAQsFADA8MQswCQYDVQQGEwJDSDEP" /nix/store/igbk08llylxdvpyp0glxfrjrs4ap80w2-citrix-receiver-13.8.0/opt/citrix-icaclient/keystore/cacerts/*
-[~] $ 
-```
-Software like ```citrix_receiver``` using an independent CA truststore. The behavior is reproducible with the nix package ```citrix_receiver```. The package executes in the post install:
-```
-awk 'BEGIN {c=0;} /BEGIN CERT/{c++} { print > "cert." c ".pem"}' < ${cacert}/etc/ssl/certs/ca-bundle.crt
-```
-## Technical details
-
-Unfortunately I haven't had a look how this is currently implemented, neither I am sure what should the proper implementation be.
-Some options are:
-1. cacert module adds additional CA certificates defined with ```security.pki.certificates```
-2. packages use the system truststore ```/etc/pki/tls/certs/ca-bundle.crt``` instead of ```${cacert}/etc/ssl/certs/ca-bundle.crt```
-3. packages using it's own truststore, needs to define additional CA trusts in the packages
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34855
+I don't see a reason why it shouldn't work on darwin. Could you give @GrahamcOfBorg another shot?
