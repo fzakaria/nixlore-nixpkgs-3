@@ -1,40 +1,60 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-fonts-cache: remove CACHEDIR.TAG file from Nix store
-Date: Sun, 11 Feb 2018 16:04:52 +0000
-Message-ID: <34850.patch.a9caeade135d@nixpkgs.nixlore.dev>
-In-Reply-To: <34850@nixpkgs.nixlore.dev>
-References: <34850@nixpkgs.nixlore.dev>
+Subject: Adding vlan support in openvswitch
+Date: Sun, 11 Feb 2018 16:30:50 +0000
+Message-ID: <34851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34850/commits/a9caeade135dc8e613da6920845832418ec900b1
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34851
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A CACHEDIR.TAG file indicates that the contents can be automatically
-re-generated. This is not really true for Nix store paths. (Well _Nix_
-can recreate them, but that's different.)
+## Issue description
+I am trying to setup a openvswitch switch attached to a physical (trunk) interface and multiple tagged internal interfaces, that act as gateways for each vlan defined in my network (which is connected to the physical interface).
 
-I noticed this issue as I was restoring full system backup that "for
-some reason" always missed /nix/store/*-fc-cache (found by `nix-store
---verify --repair`). Turns out I was excluding caches from my backup...
+The current implementation for openvswitch `networking.vswitchs.interfaces` does not allow definition of vlan and other interface properties (such as type) (see [this](http://docs.openvswitch.org/en/latest/faq/configuration/) for openvswitch configuration details).
 
-(cherry picked from commit 8ea7a302bd8c35c60ddc4cfe62c25503dc316762)
+I am currently in the process of implementing those features in nixos and I need help determining the input format for this feature.
+
+I have two proposals:
+```
+networking.vswitchs.test.interfaces=[
+  {
+    name="int";
+    vlan=10;
+    type="internal";
+  }
+];
+```
+or
+```
+networking.vswitchs.test.interfaces={
+  int={
+    vlan=10;
+    type="internal";
+  };
+};
+```
+
+I now that those two options are possible for `networking.interfaces`, but I don't how it works because my knowledge of nix is limited.
+
+Also, I think I should retain compatibility with the original interface `networking.vswitchs.test.interfaces=["int"]` but I may need help doing so.
+
+As a bonus, I think it would be nice to support other openvswitch options on ports and interfaces (such as `vlan_mode`), but I don't know if nixos favours specific options with multiple simple implementations or generic options with a single more complex implementation. For example, is it better to add options for `vlan` and `type` specifically or a generic attributeset that would be translated as is in `ovs-vsctl` commands.
+
+See [this](http://docs.openvswitch.org/en/latest/faq/vlan/) for example of vlan configuration.
+
+Can someone help me find the best format ?
+Thank you
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
 ---
- pkgs/development/libraries/fontconfig/make-fonts-cache.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
-index 9aa1a905ec98..8b534edd2498 100644
---- a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
-+++ b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
-@@ -24,4 +24,8 @@ runCommand "fc-cache"
- 
-     mkdir -p $out
-     fc-cache -sv
-+
-+    # This is not a cache dir in the normal sense -- it won't be automatically
-+    # recreated.
-+    rm "$out/CACHEDIR.TAG"
-   ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/34851
