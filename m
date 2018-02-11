@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-wmiplus: init at 1.64
-Date: Sun, 11 Feb 2018 17:34:32 +0000
-Message-ID: <34250.c364770179@nixpkgs.nixlore.dev>
-In-Reply-To: <34250@nixpkgs.nixlore.dev>
-References: <34250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: update jobserver-rs for rust platform builds
+Date: Sun, 11 Feb 2018 17:50:17 +0000
+Message-ID: <34505.rc167443124@nixpkgs.nixlore.dev>
+In-Reply-To: <34505.patch.bb799a4ec85e@nixpkgs.nixlore.dev>
+References: <34505@nixpkgs.nixlore.dev> <34505.patch.bb799a4ec85e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34250#issuecomment-364770179
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34505#discussion_r167443124
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34250&attempt_id=ffc3ad5a-54cc-4fa7-acae-450b008ee37e)
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -7,33 +7,36 @@
+> [...]
+> +  src = fetchurl {
+> +      url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
+> +      sha256 = "1lrzzp0nh7s61wgfs2h6ilaqi6iq89f1pd1yaf65l87bssyl4ylb";
+> +  };
+> +  # patches that apply to both cargo and rustc
+> +  commonPatches = [
+> +    # this patch can be removed when rustc is upgraded to 1.23
+> +    ./patches/1.22.1-update-vendored-jobserver.patch
 
-Partial log (click to expand)
-```
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mfb1ffs8yg93sf7h2asg6laxskjhgrcw-sensu-check-wmiplus-1.63
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mfb1ffs8yg93sf7h2asg6laxskjhgrcw-sensu-check-wmiplus-1.63/bin
-patching script interpreter paths in /nix/store/mfb1ffs8yg93sf7h2asg6laxskjhgrcw-sensu-check-wmiplus-1.63
-checking for references to /build in /nix/store/mfb1ffs8yg93sf7h2asg6laxskjhgrcw-sensu-check-wmiplus-1.63...
-/nix/store/mfb1ffs8yg93sf7h2asg6laxskjhgrcw-sensu-check-wmiplus-1.63
-```
+`rustc` is released since 4. January.
