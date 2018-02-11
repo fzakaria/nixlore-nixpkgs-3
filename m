@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch-addrlookup: 7 -> 9
-Date: Sun, 11 Feb 2018 14:05:01 +0000
-Message-ID: <34833.c364754021@nixpkgs.nixlore.dev>
-In-Reply-To: <34833@nixpkgs.nixlore.dev>
-References: <34833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bfs: init at 1.2.1
+Date: Sun, 11 Feb 2018 14:08:16 +0000
+Message-ID: <34845.rc167435952@nixpkgs.nixlore.dev>
+In-Reply-To: <34845.patch.0312fe488250@nixpkgs.nixlore.dev>
+References: <34845@nixpkgs.nixlore.dev> <34845.patch.0312fe488250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34833#issuecomment-364754021
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34845#discussion_r167435952
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34833&attempt_id=add3319e-d80f-48b2-98e7-a0ff60370102)
+> diff --git a/pkgs/tools/system/bfs/default.nix b/pkgs/tools/system/bfs/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    longDescription = ''
+> +      bfs is a variant of the UNIX find command that operates breadth-first rather than
+> +      depth-first. It is otherwise intended to be compatible with many versions of find.
+> +    '';
+> +    homepage = https://github.com/tavianator/bfs;
+> +    license = licenses.bsd0;
+> +    platforms = platforms.linux;
+> +    maintainers = [stdenv.lib.maintainers.yesbox];
 
-Partial log (click to expand)
-```
-Package ‘notmuch-addrlookup-9’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix:22 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+The "stdenv.lib" part can be removed here, as you have "with stdenv.lib" above.
