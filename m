@@ -1,27 +1,52 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Xjump: init at 2.9.3
-Date: Sun, 11 Feb 2018 16:33:51 +0000
-Message-ID: <34706.rc167440748@nixpkgs.nixlore.dev>
-In-Reply-To: <34706.rc166728911@nixpkgs.nixlore.dev>
-References: <34706@nixpkgs.nixlore.dev> <34706.rc166728911@nixpkgs.nixlore.dev>
+Subject: Enabling TCP stream to PulseAudio does not configure the firewall
+Date: Sun, 11 Feb 2018 16:47:14 +0000
+Message-ID: <34852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#discussion_r167440748
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34852
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xjump/default.nix b/pkgs/games/xjump/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    rev = "e7f20fb8c2c456bed70abb046c1a966462192b80";
-> +    sha256 = "0hq4739cvi5a47pxdc0wwkj2lmlqbf1xigq0v85qs5bq3ixmq2f7";
-> +  };
-> +  buildInputs = [ gcc autoconf automake xorg.libX11 xorg.libXt xorg.libXpm xorg.libXaw ];
-> +  preConfigure = ''
-> +    autoreconf --install
-> +  '';
-> +  installPhase = ''
+## Issue description
 
-Thanks for the review! I just fixed my mistakes (at least I hope), including the highscores, which are now configurable. I don't know what is the best way to install a system-wide highscores file, the behaviour now is to default to /var/xjump, and let the user create that directory and give it the appropriate permissions.
+Hello and thank you for this wonderful project! Now for the issue, I feel like setting `hardware.pulseaudio.tcp.enable = true` should make the firewall allow the default port for PulseAudio TCP streaming (4713).
+
+### Steps to reproduce
+
+- Have the following config:
+```nix
+{
+  networking.firewall.enable = true;
+  networking.firewall.allowedTCPPorts = []; # or anything without 4713
+
+  pulseaudio = {
+    enable = true;
+
+    tcp = {
+      enable = true;
+      anonymousClients.allowAll = true;
+    };
+  };
+}
+```
+
+- Try to have stream from another computer
+- See that it won't work :'-(
+
+Adding 4713 to `networking.firewall.allowedTCPPorts` does fix the problem.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.80, NixOS, 17.09.2987.59890bb1351 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.2987.59890bb1351"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34852
