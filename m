@@ -1,36 +1,41 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] syncthing: Add discovery/relay servers, improve build
-Date: Sun, 11 Feb 2018 08:58:27 +0000
-Message-ID: <34831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] syncthing: fix GOPATH checks
+Date: Sun, 11 Feb 2018 08:58:28 +0000
+Message-ID: <34831.patch.45f7f8bcc1af@nixpkgs.nixlore.dev>
+In-Reply-To: <34831@nixpkgs.nixlore.dev>
+References: <34831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34831/commits/45f7f8bcc1af8f6c351d7d5d9dfca256de5a1e71
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to be able to run the Syncthing discovery / relay servers on my own infrastructure.  In the process, I also fixed the silly `$GOPATH` check that the Syncthing build does (see [here][bf]), and included man pages in the package.
-
-[bf]: https://github.com/syncthing/syncthing/blob/v0.14.44/build.go#L208-L220
-
-cc @pshendry @jokogr @peterhoeg (existing maintainers of this package)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/syncthing/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34831
-base-commit: 0d20bf0287c349ff889d71c772468470026038cb
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index f5e8876e2b34..e41c8ceed82d 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -14,14 +14,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ go removeReferencesTo ];
+ 
+   buildPhase = ''
+-    mkdir -p src/github.com/syncthing
+-    ln -s $(pwd) src/github.com/syncthing/syncthing
+-    export GOPATH=$(pwd)
+-
+-    # Syncthing's build.go script expects this working directory
+-    cd src/github.com/syncthing/syncthing
+-
+-    go run build.go -no-upgrade -version v${version} build
++    # Syncthing expects that it is checked out in $GOPATH, if that variable is
++    # set.  Since this isn't true when we're fetching source, we can explicitly
++    # unset it and force Syncthing to set up a temporary one for us.
++    env GOPATH= go run build.go -no-upgrade -version v${version} build
+   '';
+ 
+   installPhase = ''
