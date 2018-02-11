@@ -1,15 +1,15 @@
-From: "AveryLychee" <AveryLychee@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl privilages lost on update to 17.03.1437.a2c7482319
-Date: Wed, 07 Feb 2018 13:25:23 +0000
-Message-ID: <27254.closed.1518009923@nixpkgs.nixlore.dev>
-In-Reply-To: <27254@nixpkgs.nixlore.dev>
-References: <27254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add solid-server to the list of node packages
+Date: Sun, 11 Feb 2018 07:39:17 +0000
+Message-ID: <27530.c364730283@nixpkgs.nixlore.dev>
+In-Reply-To: <27530@nixpkgs.nixlore.dev>
+References: <27530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27254
-X-GitHub-Login: AveryLychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27530#issuecomment-364730283
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing because of inactivity.
