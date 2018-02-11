@@ -1,15 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudnn*_cudatoolkit*: use public NVIDIA mirror
-Date: Sun, 11 Feb 2018 05:04:44 +0000
-Message-ID: <31551.c364722081@nixpkgs.nixlore.dev>
-In-Reply-To: <31551@nixpkgs.nixlore.dev>
-References: <31551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: Add version and pname attributes to packages
+Date: Sun, 11 Feb 2018 07:31:48 +0000
+Message-ID: <31176.c364729812@nixpkgs.nixlore.dev>
+In-Reply-To: <31176@nixpkgs.nixlore.dev>
+References: <31176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31551#issuecomment-364722081
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31176#issuecomment-364729812
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Rebased 2018-02-10
+Closing because the PR is by now outdated. I think we shouldn't bother with `python-packages.nix` as packages are being moved, and what is left in `python-packages.nix` is mostly unused packages.
