@@ -1,43 +1,31 @@
-From: "compilersEllie" <compilersEllie@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python35Packages.i3ipc
-Date: Sun, 11 Feb 2018 03:38:35 +0000
-Message-ID: <34828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oxipng: init at 1.0.0
+Date: Sun, 11 Feb 2018 03:58:30 +0000
+Message-ID: <34829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34828
-X-GitHub-Login: compilersEllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34829
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-i3ipc python package exists in pypy but not in nixpackages.
-It would be great if we could use it.
+###### Things done
 
-Link for reference: https://pypi.python.org/pypi/i3ipc
-
-### Steps to reproduce
-```
-    nix-shell -p python35.i3ipc --run "python3 -c 'import i3ipc'"
-```
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.80, NixOS, 17.09.2955.76614894f34 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(cypher): `""`
- - channels(root): `"nixos-17.09.2955.76614894f34"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
-Thanks.
-
-I'm probably up for writing the nix package definition if someone can point me in the right direction,
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34828
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34829
+base-commit: 55c06e9a7811b13080a4769573cd0d85a3191b66
