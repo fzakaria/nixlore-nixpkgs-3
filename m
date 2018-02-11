@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "yesbox" <yesbox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pynacl: fix tests
-Date: Sun, 11 Feb 2018 15:15:43 +0000
-Message-ID: <34847.merged.1518362143@nixpkgs.nixlore.dev>
-In-Reply-To: <34847@nixpkgs.nixlore.dev>
-References: <34847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bfs: init at 1.2.1
+Date: Sun, 11 Feb 2018 15:23:41 +0000
+Message-ID: <34845.c364759462@nixpkgs.nixlore.dev>
+In-Reply-To: <34845@nixpkgs.nixlore.dev>
+References: <34845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34847
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34845#issuecomment-364759462
+X-GitHub-Login: yesbox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3933b60bae1474ebd315a6c134ad8248fd6edb98.
+Thanks for reviewing. I've pushed again.
