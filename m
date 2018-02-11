@@ -1,27 +1,29 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: init at unstable-2018-02-02
-Date: Sun, 11 Feb 2018 09:46:43 +0000
-Message-ID: <34830.rc167428172@nixpkgs.nixlore.dev>
-In-Reply-To: <34830.patch.ac5e4d49906b@nixpkgs.nixlore.dev>
-References: <34830@nixpkgs.nixlore.dev> <34830.patch.ac5e4d49906b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.lwt_ssl: init at 1.1.2
+Date: Sun, 11 Feb 2018 09:48:16 +0000
+Message-ID: <34834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34830#discussion_r167428172
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34834
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    inherit rev;
-> +    url = "https://github.com/xenolf/lego";
-> +    sha256 = "11a9gcgi3317z4lb1apkf6dnbjhf7xni0670nric3fbf5diqfwh2";
-> +  };
-> +
-> +  goPackagePath = "github.com/xenolf/lego";
-> +  goDeps = ./deps.nix;
-> +  subPackages = [ "." ];
+###### Things done
 
-This is useless I guess
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34834
+base-commit: 0e2ec65b0a78df49aef3db08d209340e32d8e757
