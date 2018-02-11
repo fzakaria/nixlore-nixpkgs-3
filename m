@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch-addrlookup: 7 -> 9
-Date: Sun, 11 Feb 2018 20:04:52 +0000
-Message-ID: <34833.c364783059@nixpkgs.nixlore.dev>
-In-Reply-To: <34833@nixpkgs.nixlore.dev>
-References: <34833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aspellWithDicts: don't --set ASPELL_CONFIG but use --add-flags
+Date: Sun, 11 Feb 2018 20:06:00 +0000
+Message-ID: <34856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34833#issuecomment-364783059
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34856
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34833&attempt_id=3aa9e7b6-d2c5-40d6-913a-5490f98350b7)
+Setting `ASPELL_CONF` blocks the user from using a aspell.conf file.
+Flags on the other hand can still be overridden.
 
-Partial log (click to expand)
-```
-clang -Wall -O2 -I/nix/store/bx10ijr9nz94vrxdkavkicqmrgf9h59n-glib-2.54.3-dev/include/glib-2.0 -I/nix/store/lxyhv5v0rgfpnn6a9jc54m7pp9mfyqns-glib-2.54.3/lib/glib-2.0/include -std=c99   -c -o notmuch-addrlookup.o notmuch-addrlookup.c
-clang   notmuch-addrlookup.o  -lnotmuch -L/nix/store/lxyhv5v0rgfpnn6a9jc54m7pp9mfyqns-glib-2.54.3/lib -lglib-2.0 -o notmuch-addrlookup
-glibPreInstallPhase
-installing
-glibPreFixupPhase
-post-installation fixup
-strip is /nix/store/5a88zk3jgimdmzg8rfhvm93kxib3njf9-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s90dkxgac64mjrdysr6ja7374f5yjhs7-notmuch-addrlookup-9/bin
-patching script interpreter paths in /nix/store/s90dkxgac64mjrdysr6ja7374f5yjhs7-notmuch-addrlookup-9
-/nix/store/s90dkxgac64mjrdysr6ja7374f5yjhs7-notmuch-addrlookup-9
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34856
+base-commit: 7fad46051e640cde165e552d5dae62684a40abab
