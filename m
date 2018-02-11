@@ -1,92 +1,67 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "bryaan" <bryaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] Review feedback: reduce duplication with a postInstall hook
-Date: Sun, 11 Feb 2018 08:58:36 +0000
-Message-ID: <34831.patch.7eaf44ecd90d@nixpkgs.nixlore.dev>
-In-Reply-To: <34831@nixpkgs.nixlore.dev>
-References: <34831@nixpkgs.nixlore.dev>
+Subject: assertion failed in sublime/default.nix
+Date: Sun, 11 Feb 2018 09:18:05 +0000
+Message-ID: <34832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34831/commits/7eaf44ecd90d1d35018dfdb3758c3a1c79df1167
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34832
+X-GitHub-Login: bryaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/syncthing/default.nix          | 26 +++++++------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index e1f0a97eda2d..64c0b31a2a4d 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, go, procps, removeReferencesTo, fetchFromGitHub }:
- 
- let
--  common = { stname, target, installPhase, patches ? [] }:
-+  common = { stname, target, patches ? [], postInstall ? "" }:
-     stdenv.mkDerivation rec {
-       version = "0.14.44";
-       name = "${stname}-${version}";
-@@ -25,7 +25,12 @@ let
-         env GOPATH= BUILD_USER=nix BUILD_HOST=nix go run build.go -no-upgrade -version v${version} build ${target}
-       '';
- 
--      inherit installPhase;
-+      installPhase = ''
-+        install -Dm755 ${target} $out/bin/${target}
-+        runHook postInstall
-+      '';
-+
-+      inherit postInstall;
- 
-       preFixup = ''
-         find $out/bin -type f -exec remove-references-to -t ${go} '{}' '+'
-@@ -45,15 +50,12 @@ in {
-     stname = "syncthing";
-     target = "syncthing";
- 
--    installPhase = ''
--      install -Dm755 syncthing $out/bin/syncthing
--
-+    postInstall = ''
-       # This installs man pages in the correct directory according to the suffix
-       # on the filename
-       for mf in man/*.[1-9]; do
-         mantype="$(echo "$mf" | awk -F"." '{print $NF}')"
-         mandir="$out/share/man/man$mantype"
--        mkdir -p "$mandir"
-         install -Dm644 "$mf" "$mandir/$(basename "$mf")"
-       done
- 
-@@ -79,28 +81,18 @@ in {
- 
-     patches = [ ./add-stcli-target.patch ];
-     target = "stcli";
--
--    installPhase = ''
--      install -Dm755 stcli $out/bin/stcli
--    '';
-   };
- 
-   syncthing-discovery = common {
-     stname = "syncthing-discovery";
-     target = "stdiscosrv";
--
--    installPhase = ''
--      install -Dm755 stdiscosrv $out/bin/stdiscosrv
--    '';
-   };
- 
-   syncthing-relay = common {
-     stname = "syncthing-relay";
-     target = "strelaysrv";
- 
--    installPhase = ''
--      install -Dm755 strelaysrv $out/bin/strelaysrv
--    '' + lib.optionalString (stdenv.isLinux) ''
-+    postInstall = lib.optionalString (stdenv.isLinux) ''
-       mkdir -p $out/lib/systemd/system
- 
-       substitute cmd/strelaysrv/etc/linux-systemd/strelaysrv.service \
+Trying to install sublime on macos (High Sierra)
+
+```bash
+ $ nix-env -iA nixpkgs.funopsEnv --show-trace
+installing ‘funopsEnv’
+error: while evaluating the attribute ‘pkgs’ of the derivation ‘funopsEnv’ at /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
+while evaluating ‘callPackageWith’ at /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/lib/customisation.nix:113:35, called from /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/pkgs/top-level/all-packages.nix:17133:13:
+while evaluating ‘makeOverridable’ at /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/lib/customisation.nix:72:24, called from /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/lib/customisation.nix:117:8:
+while evaluating anonymous function at /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/pkgs/applications/editors/sublime/default.nix:1:1, called from /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/lib/customisation.nix:74:12:
+assertion failed at /nix/store/k8mvnyc9fs9cywsxp0jpnk6wrgcf8v17-nixpkgs-18.03pre125635.846b5c42f19/nixpkgs/pkgs/applications/editors/sublime/default.nix:5:1
+```
+
+Same thing a little easier to read:
+
+```bash
+ $ nix-env -iA nixpkgs.funopsEnv --show-trace
+installing ‘funopsEnv’
+error: while evaluating the attribute ‘pkgs’ of the derivation ‘funopsEnv’ at .../nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
+while evaluating ‘callPackageWith’ at .../nixpkgs/lib/customisation.nix:113:35, called from .../nixpkgs/pkgs/top-level/all-packages.nix:17133:13:
+while evaluating ‘makeOverridable’ at .../nixpkgs/lib/customisation.nix:72:24, called from  .../nixpkgs/lib/customisation.nix:117:8:
+while evaluating anonymous function at .../pkgs/applications/editors/sublime/default.nix:1:1, called from .../nixpkgs/lib/customisation.nix:74:12:
+assertion failed at  .../nixpkgs/pkgs/applications/editors/sublime/default.nix:5:1
+```
+
+### Steps to reproduce
+
+```nix
+# ~/.nixpkgs/config.nix
+{
+  allowUnfree = true;
+  packageOverrides = pkgs: with pkgs; {
+    funopsEnv = with pkgs; buildEnv {
+      name = "funopsEnv";
+      paths = [
+        sublime
+      ];
+    };
+  };
+}
+```
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.4.0, macOS 10.13.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixpkgs-18.03pre125635.846b5c42f19"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34832
