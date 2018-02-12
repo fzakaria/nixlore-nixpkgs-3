@@ -1,25 +1,30 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] trivial: nixos: doc: efficient comparisons
-Date: Mon, 12 Feb 2018 00:53:45 +0000
-Message-ID: <34866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib: export option location in `optionAttrSetToDocList`
+Date: Mon, 12 Feb 2018 00:53:46 +0000
+Message-ID: <34866.patch.a3a8c1f54d87@nixpkgs.nixlore.dev>
+In-Reply-To: <34866@nixpkgs.nixlore.dev>
+References: <34866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34866/commits/a3a8c1f54d87cd9645eadb7dce441c7a29ccaa0f
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Me eating up all of the precious hydra memory and much of its time with a7d75ab6489dc5834e8402db374b4d0f1e774d53 of #33898. See that PR for discussion.
-
-###### Things done
-
-- [X] Trivial.
-- [X] Makes things much better.
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34866
-base-commit: cb02fae72fd8b77a801ba830592e49fa077f09bc
+ lib/options.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index e10c86dd5064..9446eca36778 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -85,6 +85,7 @@ rec {
+     concatMap (opt:
+       let
+         docOption = rec {
++          loc = opt.loc;
+           name = showOption opt.loc;
+           description = opt.description or (throw "Option `${name}' has no description.");
+           declarations = filter (x: x != unknownModule) opt.declarations;
