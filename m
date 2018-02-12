@@ -1,59 +1,29 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep: 0.7.1 -> 0.8.0, install shell completions
-Date: Mon, 12 Feb 2018 11:35:28 +0000
-Message-ID: <34888.patch.d0501e96ba0b@nixpkgs.nixlore.dev>
-In-Reply-To: <34888@nixpkgs.nixlore.dev>
-References: <34888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: init at 0.11
+Date: Mon, 12 Feb 2018 11:42:12 +0000
+Message-ID: <34887.c364899202@nixpkgs.nixlore.dev>
+In-Reply-To: <34887@nixpkgs.nixlore.dev>
+References: <34887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34888/commits/d0501e96ba0bad4b560845292c15ae0bb64dfb05
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34887#issuecomment-364899202
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ripgrep/default.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34887&attempt_id=b8d43940-0c30-459d-9eec-6d77a8b31082)
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index 9a93ec2d7674..a93ec8e4e4c9 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -1,23 +1,28 @@
--{ stdenv, fetchFromGitHub, rustPlatform, makeWrapper }:
-+{ stdenv, fetchFromGitHub, rustPlatform, makeWrapper, asciidoc, docbook_xsl, libxslt  }:
- 
--with rustPlatform;
--
--buildRustPackage rec {
-+rustPlatform.buildRustPackage rec {
-   name = "ripgrep-${version}";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = "ripgrep";
-     rev = "${version}";
--    sha256 = "0z3f83vhy464k93bc55i9lr6z41163q96if938p9ndhx2q3a20ql";
-+    sha256 = "0ha46vhma2diqxfgasdc9gwlkcrlhc4l65nayvdy4m2ah5bm4qp6";
-   };
- 
--  cargoSha256 = "1d6s01gmyfzb0vdf7flq6nvlapwcgbj0mzcprzyg4nj5gjkvznrn";
-+  cargoSha256 = "0q44qa9myrzg42q0lvclpk5nypmf0q7v3xy5nnsb28j3imvcrs4p";
-+
-+  nativeBuildInputs = [ asciidoc docbook_xsl libxslt ];
- 
-   preFixup = ''
-     mkdir -p "$out/man/man1"
--    cp "$src/doc/rg.1" "$out/man/man1"
-+    cp target/release/build/ripgrep-*/out/rg.1 "$out/man/man1/"
-+
-+    mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
-+    cp target/release/build/ripgrep-*/out/rg.bash "$out/share/bash-completion/completions/"
-+    cp target/release/build/ripgrep-*/out/rg.fish "$out/share/fish/vendor_completions.d/"
-+    cp "$src/complete/_rg" "$out/share/zsh/site-functions/"
-   '';
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/test_runner.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash"
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/test_buildah_build_rpm.sh: interpreter directive changed from "/bin/bash" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash"
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/examples/all-the-things.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash -x"
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/examples/copy.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash -x"
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/examples/lighttpd.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash -x"
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/libdm_tag.sh: interpreter directive changed from "/bin/bash" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash"
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/ostree_tag.sh: interpreter directive changed from "/bin/bash" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash"
+/nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11/share/go/src/github.com/projectatomic/buildah/.papr.sh: interpreter directive changed from "/bin/bash" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-buildah-0.11.drv-0 in /nix/store/i23a5wmnv7vhjd8p66018li7ah44hb00-buildah-0.11...
+/nix/store/q7l6z4gd1h9klwgkcxwa2wfi0wd7g7sz-buildah-0.11-bin
+```
