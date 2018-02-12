@@ -1,33 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] menu-cache: 1.0.2 -> 1.1.0
-Date: Mon, 12 Feb 2018 14:07:57 +0000
-Message-ID: <34895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] menu-cache: 1.0.2 -> 1.1.0
+Date: Mon, 12 Feb 2018 14:07:58 +0000
+Message-ID: <34895.patch.9d9735457006@nixpkgs.nixlore.dev>
+In-Reply-To: <34895@nixpkgs.nixlore.dev>
+References: <34895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34895/commits/9d9735457006cbdf1fd04d5a820b38b141fac22b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `menu-cache` to version [1.1.0](https://github.com/lxde/menu-cache/blob/master/NEWS)
-
-~~Update `jgmenu` to version [0.8.1](https://github.com/johanmalm/jgmenu/releases/tag/v0.8.1)~~
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34895
-base-commit: 79bccf4f48ab7aca6b1c30c86186fbe54ad3c067
+ pkgs/development/libraries/menu-cache/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/menu-cache/default.nix b/pkgs/development/libraries/menu-cache/default.nix
+index a490aa1e4451..c92b6a4e7287 100644
+--- a/pkgs/development/libraries/menu-cache/default.nix
++++ b/pkgs/development/libraries/menu-cache/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, glib, pkgconfig, libfm-extra }:
+ 
+-let name = "menu-cache-1.0.2";
++let name = "menu-cache-1.1.0";
+ in
+ stdenv.mkDerivation {
+   inherit name;
+   src = fetchurl {
+     url = "mirror://sourceforge/lxde/${name}.tar.xz";
+-    sha256 = "1m8j40npykfcfqs43kc0fmksal2jfmfi8lnb3mq3xy1lvvrfv0vg";
++    sha256 = "1iry4zlpppww8qai2cw4zid4081hh7fz8nzsp5lqyffbkm2yn0pd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
