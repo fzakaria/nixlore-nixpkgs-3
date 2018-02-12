@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: init at 0.11
-Date: Mon, 12 Feb 2018 11:43:13 +0000
-Message-ID: <34887.c364899381@nixpkgs.nixlore.dev>
-In-Reply-To: <34887@nixpkgs.nixlore.dev>
-References: <34887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pytest-mock: 1.6.0 -> 1.6.3
+Date: Mon, 12 Feb 2018 11:51:48 +0000
+Message-ID: <34889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34887#issuecomment-364899381
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34889
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34887&attempt_id=6bc07dd8-a864-43d1-888d-c27b836c3c7a)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/ostree_tag.sh: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/selinux_tag.sh: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/test_buildah_build_rpm.sh: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/test_runner.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/validate/git-validation.sh: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/validate/gofmt.sh: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/validate/gometalinter.sh: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-/nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11/share/go/src/github.com/projectatomic/buildah/tests/validate/govet.sh: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/i3fmihm3k31q788rjllkk9pxijlvd0sh-buildah-0.11...
-/nix/store/lj50dbybx0a0clh53w8ikfff8qj8kngz-buildah-0.11-bin
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` *(fixed Nikola with the second commit)*
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc pytest-mock maintainer @nand0p
+/cc Nikola maintainer @jluttine
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34889
+base-commit: 2bfda206c4246ab815aa63c933fa236c1725a6a2
