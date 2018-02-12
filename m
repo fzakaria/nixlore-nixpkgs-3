@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conda: init at miniconda3 4.3.31
-Date: Mon, 12 Feb 2018 05:21:04 +0000
-Message-ID: <34872.c364831432@nixpkgs.nixlore.dev>
-In-Reply-To: <34872@nixpkgs.nixlore.dev>
-References: <34872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jid: remove package
+Date: Mon, 12 Feb 2018 05:23:35 +0000
+Message-ID: <34873.merged.1518413015@nixpkgs.nixlore.dev>
+In-Reply-To: <34873@nixpkgs.nixlore.dev>
+References: <34873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34872#issuecomment-364831432
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34873
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34872&attempt_id=99e4930c-392c-4951-a1a5-a831baa71850)
-
-Partial log (click to expand)
-```
-collision between `/nix/store/kzqrxkxs6lcbhxlalcim7zz6xay0i2f2-gcc-6.4.0-lib/lib64/libgcc_s.so.1' and `/nix/store/diqn7sliwgm97bv83aklxxmpjdz4n2sj-glibc-multi-2.26-131/lib64/libgcc_s.so.1'
-collision between `/nix/store/kzqrxkxs6lcbhxlalcim7zz6xay0i2f2-gcc-6.4.0-lib/lib/libgcc_s.so' and `/nix/store/diqn7sliwgm97bv83aklxxmpjdz4n2sj-glibc-multi-2.26-131/lib/libgcc_s.so'
-collision between `/nix/store/kzqrxkxs6lcbhxlalcim7zz6xay0i2f2-gcc-6.4.0-lib/lib/libgcc_s.so.1' and `/nix/store/diqn7sliwgm97bv83aklxxmpjdz4n2sj-glibc-multi-2.26-131/lib/libgcc_s.so.1'
-collision between `/nix/store/w2kj9zddzmfsjmkfnbnypblm54hdi9d7-shadow-4.5/etc/login.defs' and `/nix/store/9i4m29p8nslxjq7rqbbvb1j0y7s840zr-conda-shell-chrootenv-etc/etc/login.defs'
-collision between `/nix/store/w2kj9zddzmfsjmkfnbnypblm54hdi9d7-shadow-4.5/etc/pam.d' and `/nix/store/9i4m29p8nslxjq7rqbbvb1j0y7s840zr-conda-shell-chrootenv-etc/etc/pam.d'
-created 1162 symlinks in user environment
-building path(s) ‘/nix/store/h18q7aqmm2wci9md64by1wx7znh6kz91-conda-shell-fhs’
-building path(s) ‘/nix/store/69nkzvfr1zp6wmn4fiyihpxrp9xkp9nf-conda-shell-init’
-building path(s) ‘/nix/store/g8qikismr6h66hn094c1ciirdcbvjgw6-conda-shell’
-/nix/store/g8qikismr6h66hn094c1ciirdcbvjgw6-conda-shell
-```
+Merged into master as b806863a825e7acb114b936a633d58e1d5137760.
