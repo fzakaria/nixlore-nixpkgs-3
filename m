@@ -1,33 +1,35 @@
-From: "Matthew Justin Bauer" <mjbauer95@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Filter nix-buffer packages
-Date: Mon, 12 Feb 2018 14:25:12 +0000
-Message-ID: <34896.patch.5b59084e00db@nixpkgs.nixlore.dev>
-In-Reply-To: <34896@nixpkgs.nixlore.dev>
-References: <34896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 1.13.1008.34-1 -> 1.14.1077.45-1
+Date: Mon, 12 Feb 2018 14:25:48 +0000
+Message-ID: <34897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34896/commits/5b59084e00db2cd6d0b359f3acca17f1fafbf3c5
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34897
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Null packages cause an error
----
- pkgs/build-support/emacs/buffer.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/emacs/buffer.nix b/pkgs/build-support/emacs/buffer.nix
-index 75e660d02143..550163ddd696 100644
---- a/pkgs/build-support/emacs/buffer.nix
-+++ b/pkgs/build-support/emacs/buffer.nix
-@@ -4,7 +4,8 @@
- { lib, writeText, inherit-local }:
- 
- rec {
--  withPackages = pkgs: let
-+  withPackages = pkgs': let
-+      pkgs = builtins.filter (x: x != null) pkgs';
-       extras = map (x: x.emacsBufferSetup pkgs) (builtins.filter (builtins.hasAttr "emacsBufferSetup") pkgs);
-     in writeText "dir-locals.el" ''
-       (require 'inherit-local "${inherit-local}/share/emacs/site-lisp/elpa/inherit-local-${inherit-local.version}/inherit-local.elc")
+Update to version 1.14.1077.45-1
+
+[Vivaldi 1.14 – Three years of continuous innovation](https://vivaldi.com/blog/vivaldi-1-14-three-years-of-continuous-innovation/)
+
+[Minor update to Vivaldi 1.14](https://vivaldi.com/blog/minor-update-to-vivaldi-1-14/)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34897
+base-commit: 8a60770f6b31211ba3d68b812a285fdf619a544f
