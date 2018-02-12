@@ -1,27 +1,27 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "npavlinek" <npavlinek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 0.7.1 -> 0.8.0, install shell completions
-Date: Mon, 12 Feb 2018 18:36:17 +0000
-Message-ID: <34888.rc167646837@nixpkgs.nixlore.dev>
-In-Reply-To: <34888.rc167568298@nixpkgs.nixlore.dev>
-References: <34888@nixpkgs.nixlore.dev> <34888.rc167568298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yokadi: init at 1.1.1
+Date: Mon, 12 Feb 2018 18:44:50 +0000
+Message-ID: <34900.rc167649113@nixpkgs.nixlore.dev>
+In-Reply-To: <34900.rc167634973@nixpkgs.nixlore.dev>
+References: <34900@nixpkgs.nixlore.dev> <34900.rc167634973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34888#discussion_r167646837
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34900#discussion_r167649113
+X-GitHub-Login: npavlinek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-> @@ -1,23 +1,28 @@
+> diff --git a/pkgs/applications/misc/yokadi/default.nix b/pkgs/applications/misc/yokadi/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  cargoSha256 = "0q44qa9myrzg42q0lvclpk5nypmf0q7v3xy5nnsb28j3imvcrs4p";
+> +    pycrypto
+> +  ];
 > +
-> +  nativeBuildInputs = [ asciidoc libxslt ];
->  
->    preFixup = ''
->      mkdir -p "$out/man/man1"
-> -    cp "$src/doc/rg.1" "$out/man/man1"
-> +    cp target/release/build/ripgrep-*/out/rg.1 "$out/man/man1/"
+> +  meta = with stdenv.lib; {
+> +    description = "A command line oriented, sqlite powered, todo-list";
+> +    homepage = https://yokadi.github.io/index.html;
+> +    license = licenses.gpl3;
+> +    maintainers = maintainers.nipav;
 
-Ahh yeah :( Any idea why the correct file is not created?
+So here I'm guessing that `maintainers` needs to be set to a list, such as this `maintainers = [ maintainers.nipav ];`?
