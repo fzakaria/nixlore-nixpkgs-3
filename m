@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Xjump: init at 2.9.3
-Date: Mon, 12 Feb 2018 08:22:06 +0000
-Message-ID: <34706.c364853714@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2018 08:23:10 +0000
+Message-ID: <34706.c364853899@nixpkgs.nixlore.dev>
 In-Reply-To: <34706@nixpkgs.nixlore.dev>
 References: <34706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#issuecomment-364853714
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#issuecomment-364853899
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34706&attempt_id=a64bf09e-d7da-4c82-a414-14bb326ea9c2)
-
-Partial log (click to expand)
-```
-      _main in main.o
-  "_setresuid", referenced from:
-      _main in main.o
-ld: symbol(s) not found for architecture x86_64
-clang-4.0: error: linker command failed with exit code 1 (use -v to see invocation)
-make[1]: *** [Makefile:469: xjump] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-xjump-2.9.3.drv-0/source'
-make: *** [Makefile:372: all] Error 2
-builder for '/nix/store/wi2s7ji9rj0n5i6133xl7mka5977frb7-xjump-2.9.3.drv' failed with exit code 2
-error: build of '/nix/store/wi2s7ji9rj0n5i6133xl7mka5977frb7-xjump-2.9.3.drv' failed
-```
+It looks like macOS failure is not because of the scorefile, so it's OK to also set `meta.platforms` to just Linux.
