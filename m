@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.Nikola: remove input pytest-mock
-Date: Mon, 12 Feb 2018 12:30:45 +0000
-Message-ID: <34890.c364909392@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2018 12:36:50 +0000
+Message-ID: <34890.c364910703@nixpkgs.nixlore.dev>
 In-Reply-To: <34890@nixpkgs.nixlore.dev>
 References: <34890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34890#issuecomment-364909392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34890#issuecomment-364910703
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34890&attempt_id=bd7271d8-6dbb-47d2-bf1a-f900bd0b2836)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34890&attempt_id=48541afd-0cde-4fe4-827d-0ffb35d797d6)
 
 Partial log (click to expand)
 ```
@@ -24,6 +24,6 @@ nikola/winutils.py                                   52     52     0%   27-124
 TOTAL                                             11329   4494    60%
 
 
-=================== 185 passed, 1 skipped in 115.69 seconds ====================
-/nix/store/n363zrpd93jb0lqzxrwpllvbw9vs2lyh-python3.6-Nikola-7.8.11
+=================== 185 passed, 1 skipped in 469.00 seconds ====================
+/nix/store/yykap0ip60n7df9jl2md0q6xzm1qaxvj-python3.6-Nikola-7.8.11
 ```
