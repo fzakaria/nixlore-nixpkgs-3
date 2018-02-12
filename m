@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use static cabal2nix in callCabal2nix
-Date: Mon, 12 Feb 2018 22:07:19 +0000
-Message-ID: <34863.merged.1518473239@nixpkgs.nixlore.dev>
-In-Reply-To: <34863@nixpkgs.nixlore.dev>
-References: <34863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartgithg: 17_1_1 -> 17_1_4
+Date: Mon, 12 Feb 2018 22:11:29 +0000
+Message-ID: <34913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34863
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34913
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6acfa356ddcfb21d258024aa4b6f5afed8cf1dfc.
+###### Motivation for this change
+
+Update version and fix for https://github.com/NixOS/nixpkgs/issues/34912
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34913
+base-commit: 6acfa356ddcfb21d258024aa4b6f5afed8cf1dfc
