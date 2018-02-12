@@ -1,20 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: don't add HOSTCC to PATH during build
-Date: Mon, 12 Feb 2018 20:16:17 +0000
-Message-ID: <34882.c365048369@nixpkgs.nixlore.dev>
-In-Reply-To: <34882@nixpkgs.nixlore.dev>
-References: <34882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catfish: 1.4.2 -> 1.4.4
+Date: Mon, 12 Feb 2018 20:16:26 +0000
+Message-ID: <34899.c365048410@nixpkgs.nixlore.dev>
+In-Reply-To: <34899@nixpkgs.nixlore.dev>
+References: <34899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34882#issuecomment-365048369
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34899#issuecomment-365048410
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34882&attempt_id=4ff7fdcd-63d9-4988-b4ff-8c7bee824ecc)
+What do you think about using Python 3?
 
-Partial log (click to expand)
-```
-/nix/store/0vnakscc62571jippccpmppfx9jy8y5f-linux-4.9.80
-```
+@GrahamcOfBorg build catfish
