@@ -1,15 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fix disabling of fragile test
-Date: Mon, 12 Feb 2018 23:15:10 +0000
-Message-ID: <34862.merged.1518477310@nixpkgs.nixlore.dev>
-In-Reply-To: <34862@nixpkgs.nixlore.dev>
-References: <34862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.bitv: init at 1.3
+Date: Mon, 12 Feb 2018 23:23:28 +0000
+Message-ID: <34915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34862
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34915
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b080c35b66abc95c1ad5f0707c9039eb6dcf5d3.
+bitv is a bit vector library for OCaml.
+
+Homepage: https://github.com/backtracking/bitv
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34915
+base-commit: 9b080c35b66abc95c1ad5f0707c9039eb6dcf5d3
