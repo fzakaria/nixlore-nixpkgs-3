@@ -1,19 +1,17 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Support fetching docker images from V2 registries
-Date: Sun, 11 Feb 2018 20:58:59 +0000
-Message-ID: <32248.c364787851@nixpkgs.nixlore.dev>
-In-Reply-To: <32248@nixpkgs.nixlore.dev>
-References: <32248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add pkgs.nixos function
+Date: Mon, 12 Feb 2018 11:00:53 +0000
+Message-ID: <32422.c364890409@nixpkgs.nixlore.dev>
+In-Reply-To: <32422@nixpkgs.nixlore.dev>
+References: <32422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32248#issuecomment-364787851
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32422#issuecomment-364890409
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the cabal tests for `hocker` are failing because I didn't correctly include the tests data dir in `hocker`'s cabal file. I have this fixed and am releasing to Hackage soon.
+@nbp, I've added two changelog entries (also one for the `nixpkgs.pkgs` feature), taking the liberty of putting them at the top because the are concerned with the 'core' of NixOS. I haven't emphasised use with NixOps because the best method of helping those users is not clear cut. When a sufficiently good method is figured out, it should be addressed in the NixOps documentation.
 
-I discovered this by building the nixos test myself off of this branch which means I think the nixos test on this PR isn't included in the checks run by CI.
-
-@grahamc is there anyway to mark small or light-weight nixos tests on a PR as required for merge?
+I've also updated the code to use `nixpkgs.pkgs` and I have improved the documentation.
