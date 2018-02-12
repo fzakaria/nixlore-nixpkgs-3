@@ -1,20 +1,25 @@
-From: "djahandarie" <djahandarie@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "Safe" auto-upgrades
-Date: Mon, 12 Feb 2018 18:56:06 +0000
-Message-ID: <34902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catfish: 1.4.2 -> 1.4.4
+Date: Mon, 12 Feb 2018 18:57:58 +0000
+Message-ID: <34899.rc167652811@nixpkgs.nixlore.dev>
+In-Reply-To: <34899.rc167636962@nixpkgs.nixlore.dev>
+References: <34899@nixpkgs.nixlore.dev> <34899.rc167636962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902
-X-GitHub-Login: djahandarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34899#discussion_r167652811
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently have an [auto-upgrade mechanism](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/tools/auto-upgrade.nix) which runs `nixos-rebuild switch --upgrade` on a systemd timer.
+> diff --git a/pkgs/applications/search/catfish/default.nix b/pkgs/applications/search/catfish/default.nix
+> @@ -3,13 +3,13 @@
+>  
+>  pythonPackages.buildPythonApplication rec {
+>    majorver = "1.4";
+> -  minorver = "2";
+> +  minorver = "4";
+>    version = "${majorver}.${minorver}";
+>    name = "catfish-${version}";
 
-I think it'd be a massive selling point for NixOS if we could do *safe* auto-upgrades. Namely, give users an option to add in safety checks (e.g., is the httpd returning the correct response to this test request, etc.), which NixOS tries to run after an upgrade, and if any of them fail, it rolls back.
-
-IMO, the lack of this functionality is why auto-upgrading is not a default for Linux boxes in the real world, and NixOS's ability to do clean rollbacks is what can make it possible.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34902
+What is the rationale behind that? I failed to find any documentation on it. Notice that `name` is used in the `src` attribute.
