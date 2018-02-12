@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] move texstudio from qt4 to qt5
-Date: Mon, 12 Feb 2018 22:16:49 +0000
-Message-ID: <34794.c365081799@nixpkgs.nixlore.dev>
-In-Reply-To: <34794@nixpkgs.nixlore.dev>
-References: <34794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus/alertmanager: double hyphenate long opts
+Date: Mon, 12 Feb 2018 23:00:37 +0000
+Message-ID: <34914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34794#issuecomment-365081799
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34914
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34794&attempt_id=4dcf9823-13b5-46e7-88c5-064dac6637a5)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/w1lcfyrb616hblprgklkplgp8vm4g99w-texstudio-2.12.6
-shrinking /nix/store/w1lcfyrb616hblprgklkplgp8vm4g99w-texstudio-2.12.6/bin/texstudio
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w1lcfyrb616hblprgklkplgp8vm4g99w-texstudio-2.12.6/bin 
-patching script interpreter paths in /nix/store/w1lcfyrb616hblprgklkplgp8vm4g99w-texstudio-2.12.6
-checking for references to /tmp/nix-build-texstudio-2.12.6.drv-0 in /nix/store/w1lcfyrb616hblprgklkplgp8vm4g99w-texstudio-2.12.6...
-postPatchMkspecs
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/w1lcfyrb616hblprgklkplgp8vm4g99w-texstudio-2.12.6
-```
+Alertmanager was updated to 0.13.0 recently doesn't support single dash long options, so '-config.file' for example is parsed as '-c', which leads to the service not starting.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34914
+base-commit: 6acfa356ddcfb21d258024aa4b6f5afed8cf1dfc
