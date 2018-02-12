@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: don't add HOSTCC to PATH during build
-Date: Mon, 12 Feb 2018 10:46:43 +0000
-Message-ID: <34882.c364886941@nixpkgs.nixlore.dev>
-In-Reply-To: <34882@nixpkgs.nixlore.dev>
-References: <34882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] morty: init -> 0.2.0
+Date: Mon, 12 Feb 2018 10:48:16 +0000
+Message-ID: <34886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34882#issuecomment-364886941
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34882&attempt_id=1496f99d-70da-4ac1-9d8d-746c9f7f2f37)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-  LD [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723ae/rtl8723ae.o
-  LD      drivers/net/wireless/realtek/rtlwifi/rtl8723be/built-in.o
-  CC [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723be/dm.o
-  CC [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723be/fw.o
-  CC [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723be/hw.o
-  CC [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723be/led.o
-  CC [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723be/phy.o
-  CC [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723be/pwrseq.o
-building of ‘/nix/store/ms8yzzasgxx56b8149xl216bjb5fr8v3-linux-4.9.80.drv’ timed out after 3600 seconds
-error: build of ‘/nix/store/ms8yzzasgxx56b8149xl216bjb5fr8v3-linux-4.9.80.drv’ failed
-```
+This tool complements [searx](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/searx.nix) (from the same author), and provides a proxy service that can be used for visiting search results from the search engine. 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34886
+base-commit: eee16f8ecc977f1848b77964720790b50f3fca55
