@@ -1,88 +1,31 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: init at 0.11
-Date: Mon, 12 Feb 2018 11:19:41 +0000
-Message-ID: <34887.patch.ff427a5dced0@nixpkgs.nixlore.dev>
-In-Reply-To: <34887@nixpkgs.nixlore.dev>
-References: <34887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripgrep: 0.7.1 -> 0.8.0, install shell completions
+Date: Mon, 12 Feb 2018 11:35:27 +0000
+Message-ID: <34888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34887/commits/ff427a5dced001f2defeec7465bd26a599687106
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34888
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildah/default.nix | 49 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/tools/buildah/default.nix
+https://github.com/BurntSushi/ripgrep/blob/master/CHANGELOG.md#080-2017-02-11
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-new file mode 100644
-index 000000000000..5fdbd7766cf8
---- /dev/null
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub, runCommand
-+, gpgme, libgpgerror, devicemapper, btrfs-progs, pkgconfig, ostree, libselinux
-+, go-md2man }:
-+
-+let
-+  version = "0.11";
-+
-+  src = fetchFromGitHub {
-+    rev = "v${version}";
-+    owner = "projectatomic";
-+    repo = "buildah";
-+    sha256 = "0rq3dw6p9rcqc99jk93j0qwg1p8fh4pwqvzylcqlcyqhv46426zf";
-+  };
-+  goPackagePath = "github.com/projectatomic/buildah";
-+
-+in buildGoPackage rec {
-+  name = "buildah-${version}";
-+  inherit src;
-+
-+  outputs = [ "bin" "man" "out" ];
-+
-+  inherit goPackagePath;
-+  excludedPackages = [ "tests" ];
-+
-+  nativeBuildInputs = [ pkgconfig go-md2man.bin ];
-+  buildInputs = [ gpgme libgpgerror devicemapper btrfs-progs ostree libselinux ];
-+
-+  # Copied from the skopeo package, doesn’t seem to make a difference?
-+  # If something related to these libs failed, uncomment these lines.
-+  /*preBuild = with lib; ''
-+    export CGO_CFLAGS="-I${getDev gpgme}/include -I${getDev libgpgerror}/include -I${getDev devicemapper}/include -I${getDev btrfs-progs}/include"
-+    export CGO_LDFLAGS="-L${getLib gpgme}/lib -L${getLib libgpgerror}/lib -L${getLib devicemapper}/lib"
-+  '';*/
-+
-+  postBuild = ''
-+    # depends on buildGoPackage not changing …
-+    pushd ./go/src/${goPackagePath}/docs
-+    make docs
-+    make install PREFIX="$man"
-+    popd
-+  '';
-+
-+  meta = {
-+    description = "A tool which facilitates building OCI images";
-+    homepage = https://github.com/projectatomic/buildah;
-+    maintainers = with stdenv.lib.maintainers; [ Profpatsch ];
-+    license = stdenv.lib.licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80edb45e9c45..0fa72d713fe9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -863,6 +863,8 @@ with pkgs;
- 
-   btfs = callPackage ../os-specific/linux/btfs { };
- 
-+  buildah = callPackage ../development/tools/buildah { };
-+
-   burpsuite = callPackage ../tools/networking/burpsuite {};
- 
-   c3d = callPackage ../applications/graphics/c3d {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34888
+base-commit: 08d3754a8983224e12a89ac17472067142d0b65a
