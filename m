@@ -1,145 +1,189 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] morty: init -> 0.2.0
-Date: Mon, 12 Feb 2018 10:48:18 +0000
-Message-ID: <34886.patch.f12f058a85b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] morty: init as service
+Date: Mon, 12 Feb 2018 10:48:19 +0000
+Message-ID: <34886.patch.e9ff80d24a14@nixpkgs.nixlore.dev>
 In-Reply-To: <34886@nixpkgs.nixlore.dev>
 References: <34886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886/commits/f12f058a85b8bb1e48d4f7fec69637b93cea747d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886/commits/e9ff80d24a14d786e68141cf18e40edcc8e58fa8
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/morty/default.nix | 41 ++++++++++++++++++
- pkgs/servers/web-apps/morty/deps.nix    | 57 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 3 files changed, 100 insertions(+)
- create mode 100644 pkgs/servers/web-apps/morty/default.nix
- create mode 100644 pkgs/servers/web-apps/morty/deps.nix
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/networking/morty.nix | 98 +++++++++++++++++++++
+ nixos/release.nix                           |  1 +
+ nixos/tests/morty.nix                       | 32 +++++++
+ 4 files changed, 132 insertions(+)
+ create mode 100644 nixos/modules/services/networking/morty.nix
+ create mode 100644 nixos/tests/morty.nix
 
-diff --git a/pkgs/servers/web-apps/morty/default.nix b/pkgs/servers/web-apps/morty/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 65b4cfd7e0b5..3c6277a2af57 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -514,6 +514,7 @@
+   ./services/networking/miniupnpd.nix
+   ./services/networking/mosquitto.nix
+   ./services/networking/monero.nix
++  ./services/networking/morty.nix
+   ./services/networking/miredo.nix
+   ./services/networking/mstpd.nix
+   ./services/networking/murmur.nix
+diff --git a/nixos/modules/services/networking/morty.nix b/nixos/modules/services/networking/morty.nix
 new file mode 100644
-index 000000000000..eeb19f81c54d
+index 000000000000..b31bec9a8627
 --- /dev/null
-+++ b/pkgs/servers/web-apps/morty/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, buildGoPackage, fetchgit }:
++++ b/nixos/modules/services/networking/morty.nix
+@@ -0,0 +1,98 @@
++{ config, lib, pkgs, ... }:
 +
-+buildGoPackage rec {
-+  name = "morty-${version}";
-+  version = "0.2.0";
++with lib;
 +
-+  goPackagePath = "github.com/asciimoo/morty";
++let
 +
-+  src = fetchgit {
-+    rev = "v${version}";
-+    url = "https://github.com/asciimoo/morty";
-+    sha256 = "1wvrdlwbpzizfg7wrcfyf1x6qllp3aw425n88z516wc9jalfqrrm";
++  cfg = config.services.morty;
++
++  configFile = cfg.configFile;
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++
++    services.morty = {
++
++      enable = mkEnableOption
++        "Morty proxy server. See https://github.com/asciimoo/morty";
++
++      ipv6 = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Allow IPv6 HTTP requests?";
++        defaultText = "Allow IPv6 HTTP requests.";
++      };
++
++      key = mkOption {
++        type = types.string;
++        default = "";
++        description = "HMAC url validation key (hexadecimal encoded).
++	Leave blank to disable. Without validation key, anyone can
++	submit proxy requests. Leave blank to disable.";
++        defaultText = "No HMAC url validation. Generate with echo -n somevalue | openssl dgst -sha1 -hmac somekey";
++      };
++
++      timeout = mkOption {
++        type = types.int;
++        default = 2;
++        description = "Request timeout in seconds.";
++        defaultText = "A resource now gets 2 seconds to respond.";
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.morty;
++        defaultText = "pkgs.morty";
++        description = "morty package to use.";
++      };
++
++      port = mkOption {
++        type = types.int;
++        default = 3000;
++        description = "Listing port";
++      };
++
++      listenAddress = mkOption {
++        type = types.string;
++        default = "127.0.0.1";
++        description = "The address on which the service listens";
++        defaultText = "127.0.0.1 (localhost)";
++      };
++
++    };
++
 +  };
 +
-+  goDeps = ./deps.nix;
++  ###### Service definition
 +
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/asciimoo/morty";
-+    maintainers = with maintainers; [ leenaars ];
-+    description = "Privacy aware web content sanitizer proxy as a service";
-+    longDescription = ''
-+      Morty is a web content sanitizer proxy as a service. It rewrites web
-+      pages to exclude malicious HTML tags and attributes. It also replaces
-+      external resource references to prevent third party information leaks.
++  config = mkIf config.services.morty.enable {
 +
-+      The main goal of morty is to provide a result proxy for searx, but it
-+      can be used as a standalone sanitizer service too.
++    users.extraUsers.morty =
++      { description = "Morty user";
++        createHome = true;
++        home = "/var/lib/morty";
++      };
 +
-+      Features:
++    systemd.services.morty =
++      {
++        description = "Morty sanitizing proxy server.";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          User = "morty";
++          ExecStart = ''${cfg.package}/bin/morty              \
++	    -listen ${cfg.listenAddress}:${toString cfg.port} \
++	    ${optionalString cfg.ipv6 "-ipv6"}                \
++	    ${optionalString (cfg.key != "") "-key " + cfg.key} \
++	  '';
++        };
++      };
++    environment.systemPackages = [ cfg.package ];
 +
-+      * HTML sanitization
-+      * Rewrites HTML/CSS external references to locals
-+      * JavaScript blocking
-+      * No Cookies forwarded
-+      * No Referrers
-+      * No Caching/Etag
-+      * Supports GET/POST forms and IFrames
-+      * Optional HMAC URL verifier key to prevent service abuse
-+'';
-+   };
++  };
 +}
-diff --git a/pkgs/servers/web-apps/morty/deps.nix b/pkgs/servers/web-apps/morty/deps.nix
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 8d9202e87b08..15e52022032e 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -406,6 +406,7 @@ in rec {
+   tests.xss-lock = callTest tests/xss-lock.nix {};
+   tests.yabar = callTest tests/yabar.nix {};
+   tests.zookeeper = callTest tests/zookeeper.nix {};
++  tests.morty = callTest tests/morty.nix { };
+ 
+   /* Build a bunch of typical closures so that Hydra can keep track of
+      the evolution of closure sizes. */
+diff --git a/nixos/tests/morty.nix b/nixos/tests/morty.nix
 new file mode 100644
-index 000000000000..643fc5bb7636
+index 000000000000..e052ee988060
 --- /dev/null
-+++ b/pkgs/servers/web-apps/morty/deps.nix
-@@ -0,0 +1,57 @@
-+# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
-+[
-+  {
-+    goPackagePath = "github.com/klauspost/compress";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/klauspost/compress";
-+      rev = "5698df94daded084fa836b7df2ffbf6cbd3dd63a";
-+      sha256 = "1jligmzsyv08dysdaih3r95ki0dqnay9wlzganl4r0mamwhq22wz";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/klauspost/cpuid";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/klauspost/cpuid";
-+      rev = "ae832f27941af41db13bd6d8efd2493e3b22415a";
-+      sha256 = "1h46y0lbzx0zjdnwbh0znf2ghgbvpzk1p269kkn7v8645xk3apk9";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/valyala/bytebufferpool";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/valyala/bytebufferpool";
-+      rev = "e746df99fe4a3986f4d4f79e13c1e0117ce9c2f7";
-+      sha256 = "01lqzjddq6kz9v41nkky7wbgk7f1cw036sa7ldz10d82g5klzl93";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/valyala/fasthttp";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/valyala/fasthttp";
-+      rev = "e5f51c11919d4f66400334047b897ef0a94c6f3c";
-+      sha256 = "0g24gys7xk449jd9ja89vr33i3amcb12jnmhsrmd5r2q8byv3l09";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/net";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/net";
-+      rev = "f5dfe339be1d06f81b22525fe34671ee7d2c8904";
-+      sha256 = "01y9j7pjnnld4ipmzjvs0hls0hh698f2sga8cxaw5y6r5j7igaah";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/text";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/text";
-+      rev = "4e4a3210bb54bb31f6ab2cdca2edcc0b50c420c1";
-+      sha256 = "10505r4xw1njnr2ns1s5r62s4pwif0kfaa30xxpgpz6qxrrmw15s";
-+    };
-+  }
-+]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34fd1a7672be..12ad09e88b27 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12639,6 +12639,8 @@ with pkgs;
- 
-   mlmmj = callPackage ../servers/mail/mlmmj { };
- 
-+  morty = callPackage ../servers/web-apps/morty { };
++++ b/nixos/tests/morty.nix
+@@ -0,0 +1,32 @@
++import ./make-test.nix ({ pkgs, ... }:
 +
-   myserver = callPackage ../servers/http/myserver { };
- 
-   nas = callPackage ../servers/nas { };
++{
++  name = "morty";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ leenaars ];
++  };
++
++  nodes =
++    { mortyProxyWithKey =
++
++      { config, pkgs, ... }:
++      { services.morty = {
++        enable = true;
++	key = "78a9cd0cfee20c672f78427efb2a2a96036027f0";
++	port = 3001;
++	};
++      };
++
++    };
++
++  testScript =
++    { nodes , ... }:
++    ''
++      startAll;
++
++      $mortyProxyWithKey->waitForUnit("morty");
++      $mortyProxyWithKey->succeed("curl -L 127.0.0.1:3001 | grep MortyProxy");
++
++    '';
++
++})
