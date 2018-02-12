@@ -1,32 +1,109 @@
 From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Code review updates
-Date: Mon, 12 Feb 2018 05:11:48 +0000
-Message-ID: <34872.patch.1a0ec6b3748c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Move conda to pkgs/tools/package-management/
+Date: Mon, 12 Feb 2018 05:11:49 +0000
+Message-ID: <34872.patch.c5ca4af66a81@nixpkgs.nixlore.dev>
 In-Reply-To: <34872@nixpkgs.nixlore.dev>
 References: <34872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34872/commits/1a0ec6b3748cb411452650a98f992766960b94d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34872/commits/c5ca4af66a8121d36e744ca0b8de3007188c2e35
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Overlay-friendly extraPkgs list for FHS customization
-- Update maintainers
-- Simplify installer script download significantly
-- Explicitly mention packages used, instead of pkgs
 ---
- .../interpreters/conda/default.nix            | 71 ++++++-------------
- 1 file changed, 22 insertions(+), 49 deletions(-)
+ .../interpreters/conda/default.nix            | 71 -------------------
+ .../package-management/conda/default.nix      | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  8 +--
+ 3 files changed, 75 insertions(+), 75 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/conda/default.nix
+ create mode 100644 pkgs/tools/package-management/conda/default.nix
 
 diff --git a/pkgs/development/interpreters/conda/default.nix b/pkgs/development/interpreters/conda/default.nix
-index 6fb5cc2159ca..4589cfcec880 100644
+deleted file mode 100644
+index 4589cfcec880..000000000000
 --- a/pkgs/development/interpreters/conda/default.nix
-+++ b/pkgs/development/interpreters/conda/default.nix
-@@ -1,7 +1,17 @@
- { lib
--, pkgs
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, runCommand
+-, makeWrapper
+-, buildFHSUserEnv
+-, libselinux
+-, xorg
+-# Conda installs its packages and environments under this directory
+-, installationPath ? "~/.conda"
+-# Conda manages most pkgs itself, but expects a few to be on the system.
+-, condaDeps ? [ stdenv.cc xorg.libSM xorg.libICE xorg.libXrender libselinux ]
+-# Any extra nixpkgs you'd like available in the FHS env for Conda to use
+-, extraPkgs ? [ ]
+-}:
+-
+-# How to use this package?
+-#
+-# First-time setup: this nixpkg downloads the conda installer and provides a FHS
+-# env in which it can run. On first use, the user will need to install conda to
+-# the installPath using the installer:
+-# $ nix-env -iA conda
+-# $ conda-shell
+-# $ conda-install
+-#
+-# Under normal usage, simply call `conda-shell` to activate the FHS env,
+-# and then use conda commands as normal:
+-# $ conda-shell
+-# $ conda install spyder
+-let
+-  version = "4.3.31";
+-  src = fetchurl {
+-      url = "https://repo.continuum.io/miniconda/Miniconda3-${version}-Linux-x86_64.sh";
+-      sha256 = "1rklq81s9v7xz1q0ha99w2sl6kyc5vhk6b21cza0jr3b8cgz0lam";
+-  };
+-
+-  conda = runCommand "conda-install" { buildInputs = [ makeWrapper ]; }
+-    ''
+-      mkdir -p $out/bin
+-      cp ${src} $out/bin/miniconda-installer.sh
+-      chmod +x $out/bin/miniconda-installer.sh
+-
+-      makeWrapper                            \
+-        $out/bin/miniconda-installer.sh      \
+-        $out/bin/conda-install               \
+-        --add-flags "-p ${installationPath}" \
+-        --add-flags "-b"
+-    '';
+-in
+-  buildFHSUserEnv {
+-    name = "conda-shell";
+-    targetPkgs = pkgs: (builtins.concatLists [ [ conda ] condaDeps extraPkgs]);
+-    profile = ''
+-      # Add conda to PATH
+-      export PATH=${installationPath}/bin:$PATH
+-      # Paths for gcc if compiling some C sources with pip
+-      export NIX_CFLAGS_COMPILE="-I${installationPath}/include"
+-      export NIX_CFLAGS_LINK="-L${installationPath}lib"
+-      # Some other required environment variables
+-      export FONTCONFIG_FILE=/etc/fonts/fonts.conf
+-      export QTCOMPOSE=${xorg.libX11}/share/X11/locale
+-    '';
+-
+-    meta = {
+-      description = "Conda is a package manager for Python";
+-      homepage = https://conda.io/;
+-      platforms = lib.platforms.linux;
+-      license = lib.licenses.bsd3;
+-      maintainers = with lib.maintainers; [ jluttine bhipple ];
+-    };
+-  }
+diff --git a/pkgs/tools/package-management/conda/default.nix b/pkgs/tools/package-management/conda/default.nix
+new file mode 100644
+index 000000000000..4589cfcec880
+--- /dev/null
++++ b/pkgs/tools/package-management/conda/default.nix
+@@ -0,0 +1,71 @@
++{ lib
 +, stdenv
 +, fetchurl
 +, runCommand
@@ -34,104 +111,101 @@ index 6fb5cc2159ca..4589cfcec880 100644
 +, buildFHSUserEnv
 +, libselinux
 +, xorg
- # Conda installs its packages and environments under this directory
- , installationPath ? "~/.conda"
++# Conda installs its packages and environments under this directory
++, installationPath ? "~/.conda"
 +# Conda manages most pkgs itself, but expects a few to be on the system.
 +, condaDeps ? [ stdenv.cc xorg.libSM xorg.libICE xorg.libXrender libselinux ]
 +# Any extra nixpkgs you'd like available in the FHS env for Conda to use
 +, extraPkgs ? [ ]
- }:
- 
- # How to use this package?
-@@ -18,64 +28,28 @@
- # $ conda-shell
- # $ conda install spyder
- let
--  minicondaInstaller = pkgs.stdenv.mkDerivation rec {
--    name = "miniconda3-${version}";
--    version = "4.3.31";
--    src = pkgs.fetchurl {
++}:
++
++# How to use this package?
++#
++# First-time setup: this nixpkg downloads the conda installer and provides a FHS
++# env in which it can run. On first use, the user will need to install conda to
++# the installPath using the installer:
++# $ nix-env -iA conda
++# $ conda-shell
++# $ conda-install
++#
++# Under normal usage, simply call `conda-shell` to activate the FHS env,
++# and then use conda commands as normal:
++# $ conda-shell
++# $ conda install spyder
++let
 +  version = "4.3.31";
 +  src = fetchurl {
-       url = "https://repo.continuum.io/miniconda/Miniconda3-${version}-Linux-x86_64.sh";
-       sha256 = "1rklq81s9v7xz1q0ha99w2sl6kyc5vhk6b21cza0jr3b8cgz0lam";
--    };
--    # Nothing to unpack.
--    unpackPhase = "true";
--    # Rename the file so it's easier to use. The file needs to have .sh ending
--    # because the installation script does some checks based on that assumption.
--    installPhase = ''
--      mkdir -p $out/bin
--      cp $src $out/bin/miniconda3.sh
--    '';
--    # Add executable mode here after the fixup phase so that no patching will be
--    # done by nix because we want to use this miniconda installer in the FHS
--    # user env.
--    fixupPhase = ''
--      chmod +x $out/bin/miniconda3.sh
--    '';
-   };
- 
--  # Wrap miniconda installer so that it is non-interactive and installs into the
--  # path specified by installationPath
--  conda = pkgs.runCommand "conda-install"
--    { buildInputs = [ pkgs.makeWrapper minicondaInstaller ]; }
++      url = "https://repo.continuum.io/miniconda/Miniconda3-${version}-Linux-x86_64.sh";
++      sha256 = "1rklq81s9v7xz1q0ha99w2sl6kyc5vhk6b21cza0jr3b8cgz0lam";
++  };
++
 +  conda = runCommand "conda-install" { buildInputs = [ makeWrapper ]; }
-     ''
-       mkdir -p $out/bin
++    ''
++      mkdir -p $out/bin
 +      cp ${src} $out/bin/miniconda-installer.sh
 +      chmod +x $out/bin/miniconda-installer.sh
 +
-       makeWrapper                            \
--        ${minicondaInstaller}/bin/miniconda3.sh      \
++      makeWrapper                            \
 +        $out/bin/miniconda-installer.sh      \
-         $out/bin/conda-install               \
-         --add-flags "-p ${installationPath}" \
-         --add-flags "-b"
-     '';
- in
--(
--  pkgs.buildFHSUserEnv {
++        $out/bin/conda-install               \
++        --add-flags "-p ${installationPath}" \
++        --add-flags "-b"
++    '';
++in
 +  buildFHSUserEnv {
-     name = "conda-shell";
--    targetPkgs = pkgs: (
--      with pkgs; [
--        conda
--
--        # Add here libraries that Conda packages require but aren't provided by
--        # Conda because it assumes that the system has them.
--        #
--        # For instance, for IPython, these can be found using:
--        # `LD_DEBUG=libs ipython --pylab`
--        xorg.libSM
--        xorg.libICE
--        xorg.libXrender
--        libselinux
--
--        # Just in case one installs a package with pip instead of conda and pip
--        # needs to compile some C sources
--        gcc
--      ]
--    );
++    name = "conda-shell";
 +    targetPkgs = pkgs: (builtins.concatLists [ [ conda ] condaDeps extraPkgs]);
-     profile = ''
-       # Add conda to PATH
-       export PATH=${installationPath}/bin:$PATH
-@@ -84,7 +58,7 @@ in
-       export NIX_CFLAGS_LINK="-L${installationPath}lib"
-       # Some other required environment variables
-       export FONTCONFIG_FILE=/etc/fonts/fonts.conf
--      export QTCOMPOSE=${pkgs.xorg.libX11}/share/X11/locale
++    profile = ''
++      # Add conda to PATH
++      export PATH=${installationPath}/bin:$PATH
++      # Paths for gcc if compiling some C sources with pip
++      export NIX_CFLAGS_COMPILE="-I${installationPath}/include"
++      export NIX_CFLAGS_LINK="-L${installationPath}lib"
++      # Some other required environment variables
++      export FONTCONFIG_FILE=/etc/fonts/fonts.conf
 +      export QTCOMPOSE=${xorg.libX11}/share/X11/locale
-     '';
- 
-     meta = {
-@@ -92,7 +66,6 @@ in
-       homepage = https://conda.io/;
-       platforms = lib.platforms.linux;
-       license = lib.licenses.bsd3;
--      maintainers = with lib.maintainers; [ jluttine fridh bhipple ];
++    '';
++
++    meta = {
++      description = "Conda is a package manager for Python";
++      homepage = https://conda.io/;
++      platforms = lib.platforms.linux;
++      license = lib.licenses.bsd3;
 +      maintainers = with lib.maintainers; [ jluttine bhipple ];
-     };
-   }
--)
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fb5c3e53a93..1d09c29a4854 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1654,6 +1654,8 @@ with pkgs;
+ 
+   checkbashisms = callPackage ../development/tools/misc/checkbashisms { };
+ 
++  ckb = libsForQt5.callPackage ../tools/misc/ckb { };
++
+   clamav = callPackage ../tools/security/clamav { };
+ 
+   clex = callPackage ../tools/misc/clex { };
+@@ -1676,10 +1678,10 @@ with pkgs;
+ 
+   cloud-utils = callPackage ../tools/misc/cloud-utils { };
+ 
+-  ckb = libsForQt5.callPackage ../tools/misc/ckb { };
+-
+   compass = callPackage ../development/tools/compass { };
+ 
++  conda = callPackage ../tools/package-management/conda { };
++
+   convmv = callPackage ../tools/misc/convmv { };
+ 
+   convoy = callPackage ../tools/filesystems/convoy { };
+@@ -6943,8 +6945,6 @@ with pkgs;
+   };
+   purePackages = recurseIntoAttrs (callPackage ./pure-packages.nix {});
+ 
+-  conda = callPackage ../development/interpreters/conda { };
+-
+   # Python interpreters. All standard library modules are included except for tkinter, which is
+   # available as `pythonPackages.tkinter` and can be used as any other Python package.
+   # When switching these sets, please update docs at ../../doc/languages-frameworks/python.md
