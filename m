@@ -1,36 +1,25 @@
-From: "Spencer Baugh" <sbaugh@catern.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supervise: 1.2.0 -> 1.3.0
-Date: Mon, 12 Feb 2018 00:49:25 +0000
-Message-ID: <34865.patch.a694e89be4b0@nixpkgs.nixlore.dev>
-In-Reply-To: <34865@nixpkgs.nixlore.dev>
-References: <34865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] trivial: nixos: doc: efficient comparisons
+Date: Mon, 12 Feb 2018 00:53:45 +0000
+Message-ID: <34866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34865/commits/a694e89be4b082014164a1bc295e7ef1f846ab99
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34866
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/supervise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
-index c264b73b5023..ef0b1b3b2ac5 100644
---- a/pkgs/tools/system/supervise/default.nix
-+++ b/pkgs/tools/system/supervise/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
- 
-   name = "supervise-${version}";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchzip {
-     url = "https://github.com/catern/supervise/releases/download/v${version}/supervise-${version}.tar.gz";
--    sha256 = "07v3197nf3jbx2w6jxzyk9b8p5qjj9irpr4jvv5lkfbi7s6rav3k";
-+    sha256 = "1y3jaqzprlkba2165nlcr250jc3mpxawd5sfjryb3db1nw66al04";
-   };
- 
-   meta = with stdenv.lib; {
+Me eating up all of the precious hydra memory and much of its time with a7d75ab6489dc5834e8402db374b4d0f1e774d53 of #33898. See that PR for discussion.
+
+###### Things done
+
+- [X] Trivial.
+- [X] Makes things much better.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34866
+base-commit: cb02fae72fd8b77a801ba830592e49fa077f09bc
