@@ -1,84 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pytest-mock: 1.6.0 -> 1.6.3
-Date: Mon, 12 Feb 2018 11:51:49 +0000
-Message-ID: <34889.patch.804bf3c22a4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.Nikola: add mock to checkInputs
+Date: Mon, 12 Feb 2018 11:51:50 +0000
+Message-ID: <34889.patch.1674636aa75a@nixpkgs.nixlore.dev>
 In-Reply-To: <34889@nixpkgs.nixlore.dev>
 References: <34889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34889/commits/804bf3c22a4e64342dc40141a5df77e9c7d2f9a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34889/commits/1674636aa75afbd1e11bfd91ea3aa960a3f819cd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+mock is no longer in propagatedBuildInputs of pytest-mock for python>2.7
 ---
- .../python-modules/pytest-mock/default.nix    | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +---------------
- 2 files changed, 26 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytest-mock/default.nix
+ pkgs/development/python-modules/Nikola/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
-new file mode 100644
-index 000000000000..7cb5224c60b6
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-mock/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, pytest, mock, setuptools_scm }:
-+
-+buildPythonPackage rec {
-+  pname = "pytest-mock";
-+  version = "1.6.3";
-+ 
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "920d1167af5c2c2ad3fa0717d0c6c52e97e97810160c15721ac895cac53abb1c";
-+  };
-+
-+  propagatedBuildInputs = [ pytest ] ++ lib.optional (!isPy3k) mock;
-+  nativeBuildInputs = [ setuptools_scm ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  meta = with lib; {
-+    description = "Thin-wrapper around the mock package for easier use with py.test.";
-+    homepage    = https://github.com/pytest-dev/pytest-mock;
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ nand0p ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ea5af9fa92b1..44a270b4db1e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3261,27 +3261,7 @@ in {
-     };
-   };
+diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
+index 8f8d91c64d2f..f5efd9c63763 100644
+--- a/pkgs/development/python-modules/Nikola/default.nix
++++ b/pkgs/development/python-modules/Nikola/default.nix
+@@ -7,6 +7,7 @@
+ , pytest
+ , pytestcov
+ , pytest-mock
++, mock
+ , pygments
+ , pillow
+ , dateutil
+@@ -28,7 +29,6 @@
+ }:
  
--  pytest-mock = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "pytest-mock";
--    version = "1.6.0";
--
--    buildInputs = with self; [ pytest setuptools_scm ];
--    propagatedBuildInputs = with self; [ mock ];
--
--    meta = {
--      description = "Thin-wrapper around the mock package for easier use with py.test.";
--      homepage    = "https://github.com/pytest-dev/pytest-mock";
--      license     = licenses.mit;
--      maintainers = with maintainers; [ nand0p ];
--      platforms   = platforms.all;
--    };
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "07qccww4bq9jxlc0fbhlspr13kcsixchsnl8vk4wdiyvsjy7r8c3";
--    };
--  };
-+  pytest-mock = callPackage ../development/python-modules/pytest-mock { };
+ buildPythonPackage rec {
+-  name = "${pname}-${version}";
+   pname = "Nikola";
+   version = "7.8.11";
  
-   pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   # other hand doesn't support Python 3.3). So, just disable Python 2.
+   disabled = !isPy3k;
  
+-  buildInputs = [ pytest pytestcov pytest-mock glibcLocales ];
++  checkInputs = [ pytest pytestcov pytest-mock mock glibcLocales ];
+ 
+   propagatedBuildInputs = [
+     pygments pillow dateutil docutils Mako unidecode lxml Yapsy PyRSS2Gen
