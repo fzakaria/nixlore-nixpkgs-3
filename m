@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrong localtime and UTC times
-Date: Mon, 12 Feb 2018 16:40:16 +0000
-Message-ID: <34874.c364981908@nixpkgs.nixlore.dev>
-In-Reply-To: <34874@nixpkgs.nixlore.dev>
-References: <34874@nixpkgs.nixlore.dev>
+Subject: Re: Samba failing to start
+Date: Mon, 12 Feb 2018 16:43:22 +0000
+Message-ID: <34743.c364982946@nixpkgs.nixlore.dev>
+In-Reply-To: <34743@nixpkgs.nixlore.dev>
+References: <34743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34874#issuecomment-364981908
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34743#issuecomment-364982946
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am quite sure that must be it thanks. I'll fix the windows part and I once I've checked it fixes the problem will close this.
+Ok, the issue is with the option `name resolve order`. As soon as I comment this out it works again.
