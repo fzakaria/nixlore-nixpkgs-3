@@ -1,25 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catfish: 1.4.2 -> 1.4.4
-Date: Mon, 12 Feb 2018 19:12:55 +0000
-Message-ID: <34899.rc167656817@nixpkgs.nixlore.dev>
-In-Reply-To: <34899.rc167636962@nixpkgs.nixlore.dev>
-References: <34899@nixpkgs.nixlore.dev> <34899.rc167636962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: don't add HOSTCC to PATH during build
+Date: Mon, 12 Feb 2018 19:14:48 +0000
+Message-ID: <34882.c365030744@nixpkgs.nixlore.dev>
+In-Reply-To: <34882@nixpkgs.nixlore.dev>
+References: <34882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34899#discussion_r167656817
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34882#issuecomment-365030744
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/search/catfish/default.nix b/pkgs/applications/search/catfish/default.nix
-> @@ -3,13 +3,13 @@
->  
->  pythonPackages.buildPythonApplication rec {
->    majorver = "1.4";
-> -  minorver = "2";
-> +  minorver = "4";
->    version = "${majorver}.${minorver}";
->    name = "catfish-${version}";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34882&attempt_id=431168b8-70b9-4d99-81d8-73e7e846e4c7)
 
-It's not necessary anymore for `buildPython*`. Without name, it easier to override the attributes for using a custom version.
+Partial log (click to expand)
+```
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+cannot find section .dynamic
+/nix/store/0vnakscc62571jippccpmppfx9jy8y5f-linux-4.9.80
+```
