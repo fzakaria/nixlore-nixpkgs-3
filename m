@@ -1,40 +1,15 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] acpica-tools: simplify buildFlags, use nativeBuildInputs
-Date: Mon, 12 Feb 2018 09:47:18 +0000
-Message-ID: <34883.patch.2be15709635a@nixpkgs.nixlore.dev>
-In-Reply-To: <34883@nixpkgs.nixlore.dev>
-References: <34883@nixpkgs.nixlore.dev>
+Subject: Re: Wrong `self` and `pkgs` names in `all-packages.nix`
+Date: Mon, 12 Feb 2018 09:52:03 +0000
+Message-ID: <34881.c364874222@nixpkgs.nixlore.dev>
+In-Reply-To: <34881@nixpkgs.nixlore.dev>
+References: <34881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34883/commits/2be15709635a633facfcf4c9ebc6c69d9d573f90
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34881#issuecomment-364874222
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/acpica-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
-index ad695bd02748..1381f13fd3c5 100644
---- a/pkgs/tools/system/acpica-tools/default.nix
-+++ b/pkgs/tools/system/acpica-tools/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  buildFlags = stdenv.lib.concatStringsSep " " [
-+  buildFlags = [
-     "acpibin"
-     "acpidump"
-     "acpiexec"
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     "acpixtract"
-   ];
- 
--  buildInputs = [ bison flex ];
-+  nativeBuildInputs = [ bison flex ];
- 
-   installFlags = [ "PREFIX=$(out)" ];
- 
+~~@ fpletz, I think it'd be great if we can get step 1 (deprecation) into 18.03 What do you think?~~ Not a priority
