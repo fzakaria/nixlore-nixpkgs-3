@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trivial: nixos: doc: efficient comparisons
-Date: Mon, 12 Feb 2018 07:38:09 +0000
-Message-ID: <34866.merged.1518421089@nixpkgs.nixlore.dev>
-In-Reply-To: <34866@nixpkgs.nixlore.dev>
-References: <34866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] conda: init at miniconda3 4.3.31
+Date: Mon, 12 Feb 2018 08:08:23 +0000
+Message-ID: <34872.rc167484765@nixpkgs.nixlore.dev>
+In-Reply-To: <34872.patch.c5ca4af66a81@nixpkgs.nixlore.dev>
+References: <34872@nixpkgs.nixlore.dev> <34872.patch.c5ca4af66a81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34866
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34872#discussion_r167484765
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b468f98b02275a2ef37422576cbfcc896097980c.
+> diff --git a/pkgs/development/interpreters/conda/default.nix b/pkgs/development/interpreters/conda/default.nix
+> @@ -0,0 +1,98 @@
+> +{ lib
+> +, pkgs
+
+Not `pkgs` but individual packages
