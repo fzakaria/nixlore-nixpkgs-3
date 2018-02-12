@@ -1,19 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox 58: does not produce any sound
-Date: Mon, 12 Feb 2018 02:00:31 +0000
-Message-ID: <34822.c364813227@nixpkgs.nixlore.dev>
-In-Reply-To: <34822@nixpkgs.nixlore.dev>
-References: <34822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 6.12.2 -> 6.12.3 (maintenance)
+Date: Mon, 12 Feb 2018 02:00:41 +0000
+Message-ID: <34860.c364813238@nixpkgs.nixlore.dev>
+In-Reply-To: <34860@nixpkgs.nixlore.dev>
+References: <34860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34822#issuecomment-364813227
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34860#issuecomment-364813238
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a work-around: use PulseAudio.
-
-`hardware.pulseaudio.enable = true;`
-
-The above will also set up an ALSA plugin which routes all audio to PulseAudio. Then of course PulseAudio needs to be configured to use the ALSA device you want.
+Backported to `17.09` in https://github.com/NixOS/nixpkgs/commit/395fe7f8bcbb6949147e6c6acd3333ee09adeca4
