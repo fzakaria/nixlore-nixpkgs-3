@@ -1,16 +1,29 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: Fetch sources
-Date: Mon, 12 Feb 2018 17:26:24 +0000
-Message-ID: <34755.c364997380@nixpkgs.nixlore.dev>
-In-Reply-To: <34755@nixpkgs.nixlore.dev>
-References: <34755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 0.63 -> 0.63.1
+Date: Mon, 12 Feb 2018 17:27:13 +0000
+Message-ID: <34901.c364997612@nixpkgs.nixlore.dev>
+In-Reply-To: <34901@nixpkgs.nixlore.dev>
+References: <34901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755#issuecomment-364997380
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34901#issuecomment-364997612
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like fetchSource could just be a lib function since it's not depending on stdenv. How about:
-`lib.select attrs key` and `lib.selectSystem {}`. The only issue is that it assumes that the return value is an attrset and is okay to override the `selections` keys, not sure what to do about that.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34901&attempt_id=7387a427-10c0-4679-b86e-a600533d43c7)
+
+Partial log (click to expand)
+```
+tests/components/test_init.py ............                               [ 71%]
+tests/components/test_introduction.py .                                  [ 72%]
+tests/components/test_logger.py ....                                     [ 75%]
+tests/components/test_script.py .....                                    [ 78%]
+tests/components/test_shell_command.py ......                            [ 81%]
+tests/components/test_system_log.py ...............                      [ 91%]
+tests/components/test_websocket_api.py ..............                    [100%]
+
+========================= 160 passed in 26.84 seconds ==========================
+/nix/store/kgvj041j9116i8djx7qfbvl2i5nchzm6-homeassistant-0.63.1
+```
