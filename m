@@ -1,25 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catfish: 1.4.2 -> 1.4.4
-Date: Mon, 12 Feb 2018 19:44:09 +0000
-Message-ID: <34899.rc167665261@nixpkgs.nixlore.dev>
-In-Reply-To: <34899.rc167636962@nixpkgs.nixlore.dev>
-References: <34899@nixpkgs.nixlore.dev> <34899.rc167636962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport] make-fonts-cache: remove CACHEDIR.TAG file from Nix store
+Date: Mon, 12 Feb 2018 19:48:20 +0000
+Message-ID: <34850.c365040466@nixpkgs.nixlore.dev>
+In-Reply-To: <34850@nixpkgs.nixlore.dev>
+References: <34850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34899#discussion_r167665261
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34850#issuecomment-365040466
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/search/catfish/default.nix b/pkgs/applications/search/catfish/default.nix
-> @@ -3,13 +3,13 @@
->  
->  pythonPackages.buildPythonApplication rec {
->    majorver = "1.4";
-> -  minorver = "2";
-> +  minorver = "4";
->    version = "${majorver}.${minorver}";
->    name = "catfish-${version}";
-
-Done.
+Applied to release-17.09 (57707ea2caf1b1898c7f8bec59372052ed7e2146).
