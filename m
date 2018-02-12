@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: don't add HOSTCC to PATH during build
-Date: Mon, 12 Feb 2018 20:54:54 +0000
-Message-ID: <34882.c365058617@nixpkgs.nixlore.dev>
-In-Reply-To: <34882@nixpkgs.nixlore.dev>
-References: <34882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] getdns: init -> 1.3.0
+Date: Mon, 12 Feb 2018 21:05:01 +0000
+Message-ID: <34910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34882#issuecomment-365058617
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34910
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34882&attempt_id=8c65db70-9035-46f3-8270-0c05f90cb3c1)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-  CC [M]  drivers/net/wireless/intersil/p54/fwio.o
-  CC [M]  drivers/net/wireless/intersil/p54/txrx.o
-  CC [M]  drivers/net/wireless/intersil/p54/main.o
-  CC [M]  drivers/net/wireless/intersil/p54/led.o
-  LD [M]  drivers/net/wireless/intersil/p54/p54common.o
-  CC [M]  drivers/net/wireless/intersil/p54/p54usb.o
-  CC [M]  drivers/net/wireless/intersil/p54/p54pci.o
-  CC [M]  drivers/net/wireless/intersil/p54/p54spi.o
-building of ‘/nix/store/asnxg3a5v33733lf7884xpxi0nlplz5g-linux-4.9.80.drv’ timed out after 3600 seconds
-error: build of ‘/nix/store/asnxg3a5v33733lf7884xpxi0nlplz5g-linux-4.9.80.drv’ failed
-```
+This is a very useful library that provides an abstraction of DNS to application developers.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34910
+base-commit: 131332437f54f1155441b36ef1536a020b2dc2ed
