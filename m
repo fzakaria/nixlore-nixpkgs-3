@@ -1,15 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: nixos: mkEnableOption on steroids for discoverable `man configuration.nix`
-Date: Fri, 22 Dec 2017 22:38:39 +0000
-Message-ID: <14860.c353685490@nixpkgs.nixlore.dev>
-In-Reply-To: <14860@nixpkgs.nixlore.dev>
-References: <14860@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GitKraken
+Date: Mon, 12 Feb 2018 21:40:28 +0000
+Message-ID: <14875.c365071409@nixpkgs.nixlore.dev>
+In-Reply-To: <14875@nixpkgs.nixlore.dev>
+References: <14875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14860#issuecomment-353685490
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14875#issuecomment-365071409
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+@a1russell @peti Someone did end up packaging GitKraken until [version 2.7.0](https://github.com/NixOS/nixpkgs/pull/27571/files)
+
+I tried to update it now to version 3.3.4
+It required the library libxcb for it to start, but once it starts it hangs on the splash screen animation.
+And using gitkraken --log-file "/home/neo/Desktop/kraken.txt" doesn't output anything.
