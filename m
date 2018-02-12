@@ -1,30 +1,15 @@
-From: "michelk" <michelk@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meshlab fails on debian with nix
-Date: Mon, 12 Feb 2018 13:27:43 +0000
-Message-ID: <34894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix pinentry which broke due to upstream patch change
+Date: Mon, 12 Feb 2018 13:28:43 +0000
+Message-ID: <34780.c364922221@nixpkgs.nixlore.dev>
+In-Reply-To: <34780@nixpkgs.nixlore.dev>
+References: <34780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34894
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34780#issuecomment-364922221
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing meshlab with nix on debian causes the following error:
-```
-...
-    Reading Param with name MeshLab::System::perBatchPrimitives : RichInt
-No XVisualInfo for format QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SwapBehavior(SingleBuffer), swapInterval 1, colorSpace QSurfaceFormat::ColorSpace(DefaultColorSpace), profile  QSurfaceFormat::OpenGLContextProfile(NoProfile))
-Falling back to using screens root_visual.
-Shader directory found '/nix/store/s8326y95w9q767zqblqc2j5yjfjphhql-meshlab-2016.12/opt/meshlab/shaders', and it contains 19 gdp files
-No XVisualInfo for format QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize 0, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize
-0, samples -1, swapBehavior QSurfaceFormat::SwapBehavior(SingleBuffer), swapInterval -1, colorSpace QSurfaceFormat::ColorSpace(DefaultColorSpace), profile  QSurfaceFormat::OpenGLContextProfile(NoProfile))
-Falling back to using screens root_visual.
-Could not initialize GLX
-[1]    21785 abort (core dumped)  meshlab
-
-```
-ping maintainer @viric @chpatrick
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34894
+Pushed your second commit directly in 20e23ce35c5 since you accidentally included an old commit in this PR
