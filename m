@@ -1,23 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: don't add HOSTCC to PATH during build
-Date: Mon, 12 Feb 2018 19:14:48 +0000
-Message-ID: <34882.c365030747@nixpkgs.nixlore.dev>
-In-Reply-To: <34882@nixpkgs.nixlore.dev>
-References: <34882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yokadi: init at 1.1.1
+Date: Mon, 12 Feb 2018 19:24:12 +0000
+Message-ID: <34900.rc167659852@nixpkgs.nixlore.dev>
+In-Reply-To: <34900.patch.0601c4e87231@nixpkgs.nixlore.dev>
+References: <34900@nixpkgs.nixlore.dev> <34900.patch.0601c4e87231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34882#issuecomment-365030747
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34900#discussion_r167659852
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34882&attempt_id=1b953020-2e5c-4cff-b9ac-0c443f45a67e)
+> diff --git a/pkgs/applications/misc/yokadi/default.nix b/pkgs/applications/misc/yokadi/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchurl, buildPythonApplication, dateutil,
+> +  sqlalchemy, setproctitle, icalendar, pycrypto }:
+> +
+> +buildPythonApplication rec {
+> +  pname = "yokadi-${version}";
 
-Partial log (click to expand)
+`pname` should not include version:
 ```
-these derivations will be built:
-  /nix/store/krn974zslhspmdmw1xdxjywlg6547913-linux-4.9.80.drv
-waiting for locks or build slots...
-/nix/store/0vnakscc62571jippccpmppfx9jy8y5f-linux-4.9.80
+pname = "yokadi";
 ```
+
+They are mixed in together in https://github.com/NixOS/nixpkgs/blob/4a2340ff6bd0474d9a3e933f28b8568c59019b82/pkgs/development/interpreters/python/mk-python-derivation.nix#L14.
