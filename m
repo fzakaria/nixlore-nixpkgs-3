@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] descent 1 & 2: use assets from gog.com with the dxx-rebirth project
-Date: Mon, 12 Feb 2018 15:32:43 +0000
-Message-ID: <34611.rc167590654@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2018 15:33:48 +0000
+Message-ID: <34611.rc167591006@nixpkgs.nixlore.dev>
 In-Reply-To: <34611.rc167589702@nixpkgs.nixlore.dev>
 References: <34611@nixpkgs.nixlore.dev> <34611.rc167589702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34611#discussion_r167590654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34611#discussion_r167591006
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.artistic1;
 > +    maintainer = with maintainers; [ peterhoeg ];
 
-Arrghh, yes, it's ```maintainers```. Which ```nix-build``` doesn't notice. Any thoughts on how to catch that locally?
+Thanks for fixing master!
