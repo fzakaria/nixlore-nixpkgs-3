@@ -1,33 +1,41 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "Ruben Maher" <ruben@maher.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus/alertmanager: double hyphenate long opts
-Date: Mon, 12 Feb 2018 23:00:37 +0000
-Message-ID: <34914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus/alertmanager: double hyphenate long opts
+Date: Mon, 12 Feb 2018 23:00:38 +0000
+Message-ID: <34914.patch.3a0535f4a960@nixpkgs.nixlore.dev>
+In-Reply-To: <34914@nixpkgs.nixlore.dev>
+References: <34914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34914/commits/3a0535f4a960d378a37c377a4abda0a9fcf7e6be
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Alertmanager was updated to 0.13.0 recently doesn't support single dash long options, so '-config.file' for example is parsed as '-c', which leads to the service not starting.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Alertmanager 0.13.0 doesn't support single dash long options, so '-config.file'
+for example is parsed as '-c', which leads to the service not starting.
 ---
+ .../services/monitoring/prometheus/alertmanager.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34914
-base-commit: 6acfa356ddcfb21d258024aa4b6f5afed8cf1dfc
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+index cf761edad926..8a47c9f1e7d8 100644
+--- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
++++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+@@ -111,11 +111,11 @@ in {
+       after    = [ "network.target" ];
+       script = ''
+         ${pkgs.prometheus-alertmanager.bin}/bin/alertmanager \
+-        -config.file ${alertmanagerYml} \
+-        -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+-        -log.level ${cfg.logLevel} \
+-        ${optionalString (cfg.webExternalUrl != null) ''-web.external-url ${cfg.webExternalUrl} \''}
+-        ${optionalString (cfg.logFormat != null) "-log.format ${cfg.logFormat}"}
++        --config.file ${alertmanagerYml} \
++        --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
++        --log.level ${cfg.logLevel} \
++        ${optionalString (cfg.webExternalUrl != null) ''--web.external-url ${cfg.webExternalUrl} \''}
++        ${optionalString (cfg.logFormat != null) "--log.format ${cfg.logFormat}"}
+       '';
+ 
+       serviceConfig = {
