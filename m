@@ -1,15 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build error for uwsgi when php plugin enabled
-Date: Sat, 10 Feb 2018 22:50:52 +0000
-Message-ID: <24357.c364702298@nixpkgs.nixlore.dev>
-In-Reply-To: <24357@nixpkgs.nixlore.dev>
-References: <24357@nixpkgs.nixlore.dev>
+Subject: Re: Digikam 5.4.0 can't thumbnail/play videos
+Date: Mon, 12 Feb 2018 15:13:27 +0000
+Message-ID: <24426.c364951969@nixpkgs.nixlore.dev>
+In-Reply-To: <24426@nixpkgs.nixlore.dev>
+References: <24426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24357#issuecomment-364702298
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24426#issuecomment-364951969
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works for me on 18.03pre126729.2e4aded3669
+Thanks again. Works for me (video play & thumbnails). Enjoy your BTC :)
