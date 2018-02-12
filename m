@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] descent 1 & 2: use assets from gog.com with the dxx-rebirth project
-Date: Mon, 12 Feb 2018 15:33:48 +0000
-Message-ID: <34611.rc167591006@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2018 15:37:19 +0000
+Message-ID: <34611.rc167592044@nixpkgs.nixlore.dev>
 In-Reply-To: <34611.rc167589702@nixpkgs.nixlore.dev>
 References: <34611@nixpkgs.nixlore.dev> <34611.rc167589702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34611#discussion_r167591006
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34611#discussion_r167592044
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.artistic1;
 > +    maintainer = with maintainers; [ peterhoeg ];
 
-Thanks for fixing master!
+You might be able to put `{ checkMeta = true; }` in your Nixpkgs configuration to catch it, otherwise I'm wanting to be able to let people run all the ofborg meta checks locally. That is a bit of a ways out though. In the mean time, I'd recommend just letting ofborg evaluate the PR before merging :) (if there is an ofborg problem, please ping me)
