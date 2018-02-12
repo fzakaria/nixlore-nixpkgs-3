@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openmpi: 1.10.7->3.0.0, add markuskowa as maintainer
-Date: Mon, 12 Feb 2018 08:33:37 +0000
-Message-ID: <34065.c364856339@nixpkgs.nixlore.dev>
-In-Reply-To: <34065@nixpkgs.nixlore.dev>
-References: <34065@nixpkgs.nixlore.dev>
+Subject: Re: Compile kernel with retpoline GCC support
+Date: Mon, 12 Feb 2018 09:46:38 +0000
+Message-ID: <34383.c364872981@nixpkgs.nixlore.dev>
+In-Reply-To: <34383@nixpkgs.nixlore.dev>
+References: <34383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34065#issuecomment-364856339
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34383#issuecomment-364872981
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah ok, yes the missing time out is a bug.
+Our cross-compilation fixes got into the way, as kernel needs _two_ compilers in general, due to also running self-compiled stuff during the build.
+
+If you need a fix immediately, use https://github.com/NixOS/nixpkgs/pull/34882 &ndash; I tested it this time :-)
