@@ -1,23 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "djahandarie" <djahandarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: don't add HOSTCC to PATH during build
-Date: Mon, 12 Feb 2018 18:55:36 +0000
-Message-ID: <34882.rc167652133@nixpkgs.nixlore.dev>
-In-Reply-To: <34882.rc167651769@nixpkgs.nixlore.dev>
-References: <34882@nixpkgs.nixlore.dev> <34882.rc167651769@nixpkgs.nixlore.dev>
+Subject: "Safe" auto-upgrades
+Date: Mon, 12 Feb 2018 18:56:06 +0000
+Message-ID: <34902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34882#discussion_r167652133
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902
+X-GitHub-Login: djahandarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -267,7 +267,8 @@ stdenv.mkDerivation ((drvAttrs config hostPlatform.platform kernelPatches config
->    hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" ];
->  
->    makeFlags = commonMakeFlags ++ [
-> -    "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}gcc"
-> +    "CC=${stdenv.cc}/bin/cc"
+We currently have an [auto-upgrade mechanism](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/tools/auto-upgrade.nix) which runs `nixos-rebuild switch --upgrade` on a systemd timer.
 
-OK, I assumed `stdenv.cc` is always prefix-less.
+I think it'd be a massive selling point for NixOS if we could do *safe* auto-upgrades. Namely, give users an option to add in safety checks (e.g., is the httpd returning the correct response to this test request, etc.), which NixOS tries to run after an upgrade, and if any of them fail, it rolls back.
+
+IMO, the lack of this functionality is why auto-upgrading is not a default for Linux boxes in the real world, and NixOS's ability to do clean rollbacks is what can make it possible.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34902
