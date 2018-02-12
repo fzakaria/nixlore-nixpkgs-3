@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.pytest-mock: 1.6.0 -> 1.6.3
-Date: Mon, 12 Feb 2018 12:09:04 +0000
-Message-ID: <34889.rc167536902@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2018 12:11:27 +0000
+Message-ID: <34889.rc167537408@nixpkgs.nixlore.dev>
 In-Reply-To: <34889.rc167536508@nixpkgs.nixlore.dev>
 References: <34889@nixpkgs.nixlore.dev> <34889.rc167536508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34889#discussion_r167536902
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34889#discussion_r167537408
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ pytest pytestcov pytest-mock glibcLocales ];
 > +  checkInputs = [ pytest pytestcov pytest-mock mock glibcLocales ];
 
-That's up to you. You're the maintainer :)
+Oh, true! :D
