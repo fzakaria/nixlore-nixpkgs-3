@@ -1,23 +1,33 @@
 From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytest-mock: 1.6.0 -> 1.6.3
-Date: Mon, 12 Feb 2018 12:11:27 +0000
-Message-ID: <34889.rc167537408@nixpkgs.nixlore.dev>
-In-Reply-To: <34889.rc167536508@nixpkgs.nixlore.dev>
-References: <34889@nixpkgs.nixlore.dev> <34889.rc167536508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.Nikola: remove input pytest-mock
+Date: Mon, 12 Feb 2018 12:25:07 +0000
+Message-ID: <34890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34889#discussion_r167537408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34890
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
-> @@ -37,7 +37,7 @@ buildPythonPackage rec {
->    # other hand doesn't support Python 3.3). So, just disable Python 2.
->    disabled = !isPy3k;
->  
-> -  buildInputs = [ pytest pytestcov pytest-mock glibcLocales ];
-> +  checkInputs = [ pytest pytestcov pytest-mock mock glibcLocales ];
+###### Motivation for this change
 
-Oh, true! :D
+Remove an unnecessary check input.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34890
+base-commit: 3e94432753167cb4b765b7547d86c227a8855da8
