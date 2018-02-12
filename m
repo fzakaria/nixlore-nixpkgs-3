@@ -1,15 +1,31 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samba failing to start
-Date: Mon, 12 Feb 2018 16:43:22 +0000
-Message-ID: <34743.c364982946@nixpkgs.nixlore.dev>
-In-Reply-To: <34743@nixpkgs.nixlore.dev>
-References: <34743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catfish: 1.4.2 -> 1.4.4
+Date: Mon, 12 Feb 2018 16:48:27 +0000
+Message-ID: <34899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34743#issuecomment-364982946
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34899
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, the issue is with the option `name resolve order`. As soon as I comment this out it works again.
+###### Motivation for this change
+
+Update to version [1.4.4](https://bluesabre.org/2018/01/28/catfish-1-4-4-released/)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34899
+base-commit: 08d3754a8983224e12a89ac17472067142d0b65a
