@@ -1,31 +1,15 @@
-From: "George Wilson" <george@wils.online>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hackage: update all-cabal-hashes snapshot to Hackage at 2018-02-12T02:28:56Z
-Date: Mon, 12 Feb 2018 03:51:56 +0000
-Message-ID: <34870.patch.85701a15ae86@nixpkgs.nixlore.dev>
-In-Reply-To: <34870@nixpkgs.nixlore.dev>
-References: <34870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: init at unstable-2018-02-02
+Date: Mon, 12 Feb 2018 03:55:19 +0000
+Message-ID: <34830.c364823446@nixpkgs.nixlore.dev>
+In-Reply-To: <34830@nixpkgs.nixlore.dev>
+References: <34830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34870/commits/85701a15ae86f627e1fa07cff5fd9e8af31d68a5
-X-GitHub-Login: gwils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34830#issuecomment-364823446
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index bdf2abf9b6f8..7f7932d01b4f 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- 
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/00012ce23948b9547fe6609d595109741e0f58cf.tar.gz";
--  sha256 = "1swgfx7b41jxq0pyws2wipdiyvy8nn6cp54yj3ip3r9l3gdv3f7b";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/4c8b3501ea6fc9f41cd192ddc08e2d9583a1e679.tar.gz";
-+  sha256 = "0aa4pimgllqgn8bcy2p2cdwbpz6s6wk8j41w35jvzaqfj15gysnq";
- }
+@andrew-d Thank you :)
