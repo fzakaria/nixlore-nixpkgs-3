@@ -1,25 +1,37 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
-Date: Tue, 13 Feb 2018 13:21:44 +0000
-Message-ID: <34916.c365264763@nixpkgs.nixlore.dev>
-In-Reply-To: <34916@nixpkgs.nixlore.dev>
-References: <34916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makeModulesClosure: support firmware
+Date: Tue, 13 Feb 2018 13:29:13 +0000
+Message-ID: <34928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365264763
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34928
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was with
+Link it in stage 1.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.80, NixOS, 18.03pre127302.e860b651d6e (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0pre5889_c287d731`
- - channels(root): `"nixos-17.09.2987.59890bb1351"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+###### Motivation for this change
 
-building nixpkgs b1ba405c3c4555f18fd22c2de0cc1ccdb4d19073; the result was that xz is apparently not deterministic (seems to vary depending on whether the sandbox is used or not. I also tried with the sandbox off, which produced the same output as the binary cache).
+This allows for adding `radeon` module into initrd -- now it will properly initialize GPU from the stage 1.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+P.S.: Sorry for the long absence, I had a crazy real life ride. I'll slowly get back to the process in following days, we have a lot of new things from what I see ~_^.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34928
+base-commit: 6ec8fe0408d8940dcbeea6b01cab071062fd8f2d
