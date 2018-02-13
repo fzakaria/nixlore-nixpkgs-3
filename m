@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix: document that *Alias options support comma separated values
-Date: Tue, 13 Feb 2018 23:40:37 +0000
-Message-ID: <34843.c365443740@nixpkgs.nixlore.dev>
-In-Reply-To: <34843@nixpkgs.nixlore.dev>
-References: <34843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix busybox shell: fix config and enable expected features
+Date: Tue, 13 Feb 2018 23:41:44 +0000
+Message-ID: <34628.c365443957@nixpkgs.nixlore.dev>
+In-Reply-To: <34628@nixpkgs.nixlore.dev>
+References: <34628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34843#issuecomment-365443740
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34628#issuecomment-365443957
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point. (I think that'd require a custom merge function, due to the commas, but definitely possible.)
+@dezgeg details?
 
-I'm always unsure of how much abstraction to put into NixOS modules :-/ I have no strong opinion whether to continue with str type (maps directly to postfix documentation) or to make it a listOf str, with custom merge function.
+Sounds like you're running into the sort of problem that motivated this, see the start of a table I made about failures encountered in packages: https://github.com/NixOS/nix/issues/1832#issuecomment-362317186
+
+Good news is some amount of latest-all-the-things should fix things for you.
