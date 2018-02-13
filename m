@@ -1,33 +1,44 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compcert: 3.1 -> 3.2
-Date: Tue, 13 Feb 2018 22:56:20 +0000
-Message-ID: <34946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compcert: 3.1 -> 3.2
+Date: Tue, 13 Feb 2018 22:56:21 +0000
+Message-ID: <34946.patch.93f836582412@nixpkgs.nixlore.dev>
+In-Reply-To: <34946@nixpkgs.nixlore.dev>
+References: <34946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34946/commits/93f8365824129d4c12ee28bd9a3d54a1f88f3866
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 3.1 does not build with Coq 8.7.1, which is the default in `nixpkgs`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/compcert/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34946
-base-commit: 3154e4a25e520c0f55010288cfbfcdf488f0f1f2
+diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
+index a12f1c42ba61..07b205f6dfe8 100644
+--- a/pkgs/development/compilers/compcert/default.nix
++++ b/pkgs/development/compilers/compcert/default.nix
+@@ -7,11 +7,11 @@ assert lib.versionAtLeast ocamlPackages.ocaml.version "4.02";
+ 
+ stdenv.mkDerivation rec {
+   name    = "compcert-${version}";
+-  version = "3.1";
++  version = "3.2";
+ 
+   src = fetchurl {
+     url    = "http://compcert.inria.fr/release/${name}.tgz";
+-    sha256 = "0irfwlw2chalp0g2gw0makc699hn3z37sha1a239p9d90mzx03cx";
++    sha256 = "11q4121s0rxva63njjwya7syfx9w0p4hzr6avh8s57vfbrcakc93";
+   };
+ 
+   buildInputs = [ coq ]
+@@ -20,7 +20,6 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   configurePhase = ''
+-    substituteInPlace VERSION --replace '3.0.1' '3.1'
+     substituteInPlace ./configure --replace '{toolprefix}gcc' '{toolprefix}cc'
+     ./configure -clightgen -prefix $out -toolprefix ${tools}/bin/ '' +
+     (if stdenv.isDarwin then "x86_64-macosx" else "x86_64-linux");
