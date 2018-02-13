@@ -1,72 +1,30 @@
-From: "Florent Becker" <Florent.Becker@ens-lyon.org>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Ocaml Janestreet Packages: fix installation path of stub dlls.
-Date: Tue, 13 Feb 2018 13:34:53 +0000
-Message-ID: <34931.patch.6b7fd7060c77@nixpkgs.nixlore.dev>
-In-Reply-To: <34931@nixpkgs.nixlore.dev>
-References: <34931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
+Date: Tue, 13 Feb 2018 13:40:10 +0000
+Message-ID: <34916.c365269294@nixpkgs.nixlore.dev>
+In-Reply-To: <34916@nixpkgs.nixlore.dev>
+References: <34916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34931/commits/6b7fd7060c776aa951f0c0b578db6648bc9f664a
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365269294
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/janestreet/default.nix      |  4 ++++
- .../ocaml-modules/janestreet/janePackage.nix  | 22 ++++++++++++++++---
- 2 files changed, 23 insertions(+), 3 deletions(-)
+I have now
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.2, NixOS, 18.03.pre.e860b65 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0pre5889_c287d731`
+ - channels(root): `"nixos-18.03pre127302.e860b651d6e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+which is similar to @lheckemann and @dtzWill 
+and still can't reproduce @dtzWill  issue with  either https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365248112 nor https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365252434
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/default.nix b/pkgs/development/ocaml-modules/janestreet/default.nix
-index 27a65c502753..b6663993f339 100644
---- a/pkgs/development/ocaml-modules/janestreet/default.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/default.nix
-@@ -238,6 +238,10 @@ rec {
-     name = "ppx_expect";
-     hash = "1bik53k51wcqv088f0h10n3ms9h51yvg6ha3g1s903i2bxr3xs6b";
-     propagatedBuildInputs = [ ppx_inline_test ppx_fields_conv ppx_custom_printf ppx_assert ppx_variants_conv re ];
-+    moveStubs = ''
-+      mv "$out/lib/ocaml/${ocaml.version}/site-lib/stubslibs/dllexpect_test_collector_stubs.so" "$out/lib/ocaml/${ocaml.version}/site-lib/ppx_expect/collector/dllexpect_test_collector_stubs.so"
-+    '';
-+
-     meta.description = "Cram like framework for OCaml";
-   };
- 
-diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage.nix b/pkgs/development/ocaml-modules/janestreet/janePackage.nix
-index 6d6a4d714422..e53d322d6eac 100644
---- a/pkgs/development/ocaml-modules/janestreet/janePackage.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/janePackage.nix
-@@ -1,6 +1,7 @@
--{ stdenv, fetchFromGitHub, ocaml, jbuilder, findlib }:
-+{ stdenv, fetchFromGitHub, ocaml, jbuilder, findlib, opam }:
- 
--{ name, version ? "0.9.0", buildInputs ? [], hash, meta, ...}@args:
-+{ name, version ? "0.9.0", buildInputs ? [], hash, meta, moveStubs ? null,
-+  ...}@args:
- 
- if !stdenv.lib.versionAtLeast ocaml.version "4.03"
- then throw "${name}-${version} is not available for OCaml ${ocaml.version}" else
-@@ -18,7 +19,22 @@ stdenv.mkDerivation (args // {
- 
-   buildInputs = [ ocaml jbuilder findlib ] ++ buildInputs;
- 
--  inherit (jbuilder) installPhase;
-+  installPhase =
-+    let defaultMoveStubs = ''
-+    stubslibs="$out/lib/ocaml/${ocaml.version}/site-lib/stubslibs"
-+    if [ -d $stubslibs ]
-+    then
-+      for dll in $stubslibs/dll*.so
-+      do
-+        mv $dll $OCAMLFIND_DESTDIR/${name}
-+      done
-+    fi
-+    '';
-+    in
-+    ''
-+    ${opam}/bin/opam-installer -i --prefix=$out --libdir=$OCAMLFIND_DESTDIR
-+    '' +
-+    args.moveStubs or defaultMoveStubs;
- 
-   meta = {
-     license = stdenv.lib.licenses.asl20;
+Though I see now that `--option sanbox true` doesn't work, I should set this option in nix.conf, and now I also observe non-deterministic warning.
+
+This kind of irreproducibility makes me sad, because Nix is all about reproducibility...
