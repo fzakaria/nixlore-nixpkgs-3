@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
-Date: Tue, 13 Feb 2018 23:45:08 +0000
-Message-ID: <34916.closed.1518565508@nixpkgs.nixlore.dev>
-In-Reply-To: <34916@nixpkgs.nixlore.dev>
-References: <34916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix busybox shell: fix config and enable expected features
+Date: Tue, 13 Feb 2018 23:53:06 +0000
+Message-ID: <34628.c365446205@nixpkgs.nixlore.dev>
+In-Reply-To: <34628@nixpkgs.nixlore.dev>
+References: <34628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34628#issuecomment-365446205
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah, I see it's already in that table. This was on the community aarch64 box and I was under the impression that Nix already got updated once but apparently still not new enough. It's running `nix-env (Nix) 2.0pre5889_c287d731`.
