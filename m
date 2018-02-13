@@ -1,43 +1,29 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vault does not honour macOS keychain certificate authorisations
-Date: Tue, 13 Feb 2018 15:03:26 +0000
-Message-ID: <34934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep: 0.7.1 -> 0.8.0, install shell completions
+Date: Tue, 13 Feb 2018 15:07:44 +0000
+Message-ID: <34888.c365294570@nixpkgs.nixlore.dev>
+In-Reply-To: <34888@nixpkgs.nixlore.dev>
+References: <34888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34934
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34888#issuecomment-365294570
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-As it stands on macOS, the way the `vault` package is being built means it doesn't honour certificate authorisations handled by the system keychain.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34888&attempt_id=0591c56e-931d-4d83-88f2-c02937f7b206)
 
-### Steps to reproduce
-- Have a Vault instance set up listening on an SSL socket, with a custom cert  
-- Ensure root certificate for custom cert is installed in macOS keychain and set to 'Always trust'  
-- set `VAULT_ADDR` to the `HTTPS` endpoint of said Vault instance  
-- Run any `vault` command that interacts with the remote server (`vault status` for example)  
-
-### Expected behaviour
-As with the precompiled binaries available at `releases.hashicorp.com/vault`, the resulting binary should honour any custom certificates installed and authorised in the system keychain and be able to establish a TLS session with the remote server.
-
-## Technical details
-### System info
+Partial log (click to expand)
 ```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 16.7.0, macOS 10.12.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(cmacrae): `"nixpkgs-17.09pre117256.e18442d4662, nixpkgs-unstable-18.03pre127302.e860b651d6e, darwin"`
- - channels(root): `"nixpkgs-18.03pre126798.42b9b8f7c86"`
- - nixpkgs: `/Users/cmacrae/.nix-defexpr/channels/nixpkgs`
+cannot build derivation '/nix/store/abhcmnb13wdgm4x94j8xv70kwkqb5jgx-rust_serde_derive-1.0.18.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/q7x2vygi3zx94iznmhhc550v9nwrfyq5-rust_crates-io-0.11.0.drv': 30 dependencies couldn't be built
+cannot build derivation '/nix/store/5q0f27nqvgpwlx15pinpvi3b4kvfz2mx-rust_docopt-0.8.1.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/gkqnak4fd86jlrjdl84dbvsa4qkran1y-rust_git2-curl-0.7.0.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/sid4kn26d0nvhsz1qsx735icn3qq5mal-rust_ignore-0.2.2.drv': 18 dependencies couldn't be built
+cannot build derivation '/nix/store/myjdc9w75zws6ngrsf9g0nb4brmka3a6-rust_cargo-0.22.0.drv': 78 dependencies couldn't be built
+cannot build derivation '/nix/store/lxkalvjcwxbpnxjcdw08hiwpv1rdkmgv-rust_cargo-vendor-0.1.13.drv': 79 dependencies couldn't be built
+cannot build derivation '/nix/store/15bj157l3b9qrrfx552vxvwxfb3asyzj-ripgrep-0.8.0-vendor.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/6cglw3aryziq8w5xw3bf3g7asvmwmng8-ripgrep-0.8.0.drv': 3 dependencies couldn't be built
+error: build of '/nix/store/6cglw3aryziq8w5xw3bf3g7asvmwmng8-ripgrep-0.8.0.drv' failed
 ```
-## Notes
-I'm afraid my knowledge of how to approach any sort of resolution for this is practically nonexistent; however, I'm more than happy to help if anyone is able to offer a guiding hand.  
-
-Thanks in advance for any help on this!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34934
