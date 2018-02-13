@@ -1,78 +1,83 @@
-From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
+From: "Sam Parkinson" <sam@sam.today>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add plotinus and module
-Date: Tue, 13 Feb 2018 09:35:07 +0000
-Message-ID: <34919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plotinus: init at 0.2.0
+Date: Tue, 13 Feb 2018 09:35:08 +0000
+Message-ID: <34919.patch.8f316ff39812@nixpkgs.nixlore.dev>
+In-Reply-To: <34919@nixpkgs.nixlore.dev>
+References: <34919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34919/commits/8f316ff3981269c6ee51eb36422b095eac079e4d
 X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Plotinus](https://github.com/p-e-w/plotinus) add a menu search feature to all Gtk+3 applications.  Packaging the app is quite simple.  However, users of plotinus usually want to enable it for all applications; and add it to the environment in some way.
-
-This PR is marked as WIP because I'm not sure if this is the best/correct way to add something to the environment.
-
-Currently, the approach is to add the required variables (eg. `GTK3_MODULES`) to the environment when starting session via the display manager.  This was chosen as it would not affect other packages (eg. conditionally compiling it into GTK3 would cause mass rebuilds).
-
-Looking for an opinion on if this is the correct way to do it.
-
-###### Testing
-
-`vm.nix`:
-```nix
-{ pkgs, config, ... }:
-{
-  services.xserver = {
-    autorun = true;
-    enable = true;
-
-    windowManager.openbox.enable = true;
-    displayManager.auto = {
-      enable = true;
-      user = "test";
-    };
-  };
-
-  programs.plotinus.enable = true;
-
-  users.extraUsers.test = {
-    isNormalUser = true;
-    uid = 1000;
-    extraGroups = [ "wheel" ];
-    password = "";
-  };
-
-  environment.systemPackages = with pkgs; [
-    xterm
-    gnome3.gnome-calculator
-  ];
-}
-```
-Then run:
-```sh
-nixos-rebuild build-vm -I nixpkgs=$HOME/nixpkgs -I nixos-config=vm.nix
-./result/bin/run-nixos-vm
-```
-Inside the VM, open gnome-calculator.  Press `Ctrl-Shift-P` to open the menu searcher.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) -- N/A
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/plotinus/default.nix | 44 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/misc/plotinus/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34919
-base-commit: 177cfe33702b35e028e883e2c2c438acfe3f2844
+diff --git a/pkgs/tools/misc/plotinus/default.nix b/pkgs/tools/misc/plotinus/default.nix
+new file mode 100644
+index 000000000000..41913f966534
+--- /dev/null
++++ b/pkgs/tools/misc/plotinus/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, fetchFromGitHub
++, gettext
++, libxml2
++, pkgconfig
++, gtk3
++, cmake
++, ninja
++, vala
++, wrapGAppsHook }:
++
++stdenv.mkDerivation rec {
++  name = "plotinus-${version}";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "p-e-w";
++    repo = "plotinus";
++    rev = "v${version}";
++    sha256 = "19k6f6ivg4ab57m62g6fkg85q9sv049snmzq1fyqnqijggwshxfz";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++    wrapGAppsHook
++    vala
++    cmake
++    ninja
++    gettext
++    libxml2
++  ];
++  buildInputs = [
++    gtk3
++  ];
++
++  meta = with stdenv.lib; {
++    description = "A searchable command palette in every modern GTK+ application";
++    homepage = https://github.com/p-e-w/plotinus;
++    maintainers = with maintainers; [ samdroid-apps ];
++    platforms = platforms.linux;
++    # No COPYING file, but headers in the source code
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6adae36be2c8..4d322bc7672e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4190,6 +4190,8 @@ with pkgs;
+     libpng = libpng12;
+   };
+ 
++  plotinus = callPackage ../tools/misc/plotinus { };
++
+   plotutils = callPackage ../tools/graphics/plotutils { };
+ 
+   plowshare = callPackage ../tools/misc/plowshare { };
