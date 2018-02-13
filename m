@@ -1,35 +1,33 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qtcreator: fix path to qtquickcontrols
-Date: Tue, 13 Feb 2018 13:31:28 +0000
-Message-ID: <34929.patch.8c5b244ac5ca@nixpkgs.nixlore.dev>
-In-Reply-To: <34929@nixpkgs.nixlore.dev>
-References: <34929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fixes for extra flags handling in nixos-install
+Date: Tue, 13 Feb 2018 13:34:37 +0000
+Message-ID: <34930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34929/commits/8c5b244ac5ca7e7a6d6922b388c2e0ba4733810a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34930
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables build of QML designer plugin.
----
- pkgs/development/qtcreator/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
-index 0b3cf3b53f89..de94b7a8eff3 100644
---- a/pkgs/development/qtcreator/default.nix
-+++ b/pkgs/development/qtcreator/default.nix
-@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "INSTALL_ROOT=$(out)" ] ++ optional withDocumentation "install_docs";
- 
-+  preConfigure = ''
-+    substituteInPlace src/plugins/plugins.pro \
-+      --replace '$$[QT_INSTALL_QML]/QtQuick/Controls' '${qtquickcontrols}/${qtbase.qtQmlPrefix}/QtQuick/Controls'
-+  '';
-+
-   preBuild = optional withDocumentation ''
-     ln -s ${getLib qtbase}/$qtDocPrefix $NIX_QT5_TMP/share
-   '';
+This allows to use `--option binary-caches` for `nixos-install`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34930
+base-commit: 08d3754a8983224e12a89ac17472067142d0b65a
