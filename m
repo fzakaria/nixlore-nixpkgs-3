@@ -1,33 +1,37 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix QML designer in Qt Creator
-Date: Tue, 13 Feb 2018 13:31:26 +0000
-Message-ID: <34929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qtEnv: fix paths in qt.conf
+Date: Tue, 13 Feb 2018 13:31:27 +0000
+Message-ID: <34929.patch.8e1de2a4c1ab@nixpkgs.nixlore.dev>
+In-Reply-To: <34929@nixpkgs.nixlore.dev>
+References: <34929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34929/commits/8e1de2a4c1ab52078e37def4c5a00434d0616d4b
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Ditto.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The shell variables from setup hook are not visible here, so instead substitute
+them from Nix side.
 ---
+ pkgs/development/libraries/qt-5/qt-env.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34929
-base-commit: 08d3754a8983224e12a89ac17472067142d0b65a
+diff --git a/pkgs/development/libraries/qt-5/qt-env.nix b/pkgs/development/libraries/qt-5/qt-env.nix
+index 728761689b42..49585f601d14 100644
+--- a/pkgs/development/libraries/qt-5/qt-env.nix
++++ b/pkgs/development/libraries/qt-5/qt-env.nix
+@@ -13,9 +13,9 @@ buildEnv {
+     cat >"$out/bin/qt.conf" <<EOF
+     [Paths]
+     Prefix = $out
+-    Plugins = $qtPluginPrefix
+-    Qml2Imports = $qtQmlPrefix
+-    Documentation = $qtDocPrefix
++    Plugins = ${qtbase.qtPluginPrefix}
++    Qml2Imports = ${qtbase.qtQmlPrefix}
++    Documentation = ${qtbase.qtDocPrefix}
+     EOF
+   '';
+ }
