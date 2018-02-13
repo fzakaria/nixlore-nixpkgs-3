@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxkbcommon:_0.7.2_=E2=86=92_0.8.0?=
-Date: Tue, 13 Feb 2018 18:19:37 +0000
-Message-ID: <34429.rc167954895@nixpkgs.nixlore.dev>
-In-Reply-To: <34429.rc166555706@nixpkgs.nixlore.dev>
-References: <34429@nixpkgs.nixlore.dev> <34429.rc166555706@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure is not reproducible with sandbox (missing latex package)
+Date: Tue, 13 Feb 2018 19:26:58 +0000
+Message-ID: <34387.c365376259@nixpkgs.nixlore.dev>
+In-Reply-To: <34387@nixpkgs.nixlore.dev>
+References: <34387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34429#discussion_r167954895
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34387#issuecomment-365376259
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-> @@ -1,30 +1,27 @@
-> [...]
-> +{ stdenv, fetchurl, meson, ninja, pkgconfig, yacc, xkeyboard_config, libxcb, libX11, doxygen }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "libxkbcommon-0.7.2";
-> +  name = "libxkbcommon-0.8.0";
->  
->    src = fetchurl {
->      url = "http://xkbcommon.org/download/${name}.tar.xz";
-
-Done.
+@vcunat It is Sage… It rebuilds a lot of stuff we already package, but simple ways of forcing it to use the system versions (even when the versions seem to match) lead to cryptic test failures.
