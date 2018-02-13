@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add plotinus and module
-Date: Tue, 13 Feb 2018 12:31:20 +0000
-Message-ID: <34919.c365253231@nixpkgs.nixlore.dev>
-In-Reply-To: <34919@nixpkgs.nixlore.dev>
-References: <34919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
+Date: Tue, 13 Feb 2018 12:39:03 +0000
+Message-ID: <34916.c365254956@nixpkgs.nixlore.dev>
+In-Reply-To: <34916@nixpkgs.nixlore.dev>
+References: <34916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34919#issuecomment-365253231
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365254956
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another option is setting `environment.variables.GTK3_MODULES`, see for example
+@danbst mostly I was referring to 700e21d6dac4683ef40f20127a6eb2a74b9bd8c6.  Your nixpkgs seems plenty new.
 
-https://github.com/NixOS/nixpkgs/blob/b1ba405c3c4555f18fd22c2de0cc1ccdb4d19073/nixos/modules/programs/dconf.nix#L31-L40
+Thanks for the invocation goodness! That command produces no output for me since the `--check` fails :).  I guess that's not what you're seeing.... probably the nix-daemon used matters, unless running as root? Either way it fails for me, hmm.
