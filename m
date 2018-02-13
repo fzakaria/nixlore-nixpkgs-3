@@ -1,29 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
-Date: Tue, 13 Feb 2018 11:40:34 +0000
-Message-ID: <34916.c365242272@nixpkgs.nixlore.dev>
-In-Reply-To: <34916@nixpkgs.nixlore.dev>
-References: <34916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [17.09] qpdf: 6.0.0 -> 7.1.1
+Date: Tue, 13 Feb 2018 11:43:06 +0000
+Message-ID: <34925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365242272
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34925
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce
-```
-$ nix-store -qR $(nix-build -A xz.dev '<nixpkgs>')
-/nix/store/z0b60y0khix9jb74ka56gw7b7n9s8awx-glibc-2.26-131
-/nix/store/zsiv7x9m1bqnz0n554ckajgx5ck8i3kj-xz-5.2.3
-/nix/store/f7jfl4ql2302g07r6hym9dgna2db7772-xz-5.2.3-bin
-/nix/store/5dkhk20dcqilprqxdas5izwzz0l5a6ws-xz-5.2.3-dev
+###### Motivation for this change
 
-$ nix-store --version
-nix-store (Nix) 1.12pre5788_e3013543
-```
-nixpkgs 2e4aded3669
+This also includes the backporting of security fixes we never ported (CVE-2017-11624,CVE-2017-11625,CVE-2017-11626,CVE-2017-11627,CVE-2017-12595,CVE-2017-9208,CVE-2017-9209,CVE-2017-9210 from 6060847)
 
-I see no references to "bootstrap". Probably this only occurs for musl libc? I see similar fixes in nixpkgs though
-https://github.com/NixOS/nixpkgs/commit/a9a3ed108472a987ba892162ce9ab4d24f383eff
+The 7.1.1 update just ensures we are at the latest stable version. Since there is not API breakage this should be fine.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34925
+base-commit: 57707ea2caf1b1898c7f8bec59372052ed7e2146
