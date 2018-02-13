@@ -1,34 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
-Date: Tue, 13 Feb 2018 01:55:42 +0000
-Message-ID: <34916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
+Date: Tue, 13 Feb 2018 01:55:43 +0000
+Message-ID: <34916.patch.2f1f6d9d8c22@nixpkgs.nixlore.dev>
+In-Reply-To: <34916@nixpkgs.nixlore.dev>
+References: <34916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916/commits/2f1f6d9d8c221651b3213fced211f8f0adde84be
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-stdenv should be buildable cleanly with new Nix!
-
-I ran into this while working on the musl PR (#34645)
-but this is reproducible on master with Nix 2
-(AFAIK not with Nix 1.11).
-
-Please review and test.  And yes this will require rebuilding all the things.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 Using CONFIG_SHELL since that's what is checked first.
 Don't force the shell to use, let xz test what it finds
@@ -40,7 +22,20 @@ in xz's scripts to bootstrap tools' "sh".
 Try `nix-build -A xz --check` and look at what configure detects
 for the POSIX-compat shell: it needs to be /bin/sh, and if
 it instead is a path with the word "bootstrap" then you've reproduced.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/34916
-base-commit: eb862c48ddc288243c5447e8decc623b10ef165c
+ pkgs/tools/compression/xz/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index 05cc672ab15e..8d02e926e57f 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   # In stdenv-linux, prevent a dependency on bootstrap-tools.
+-  preConfigure = "unset CONFIG_SHELL";
++  preConfigure = "CONFIG_SHELL=/bin/sh";
+ 
+   postInstall = "rm -rf $out/share/doc";
+ 
