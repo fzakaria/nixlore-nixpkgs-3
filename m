@@ -1,35 +1,48 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [17.09] qpdf: 6.0.0 -> 7.1.1
-Date: Tue, 13 Feb 2018 11:43:06 +0000
-Message-ID: <34925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qpdf: 6.0.0 -> 7.0.0 (fixes several CVEs)
+Date: Tue, 13 Feb 2018 11:43:07 +0000
+Message-ID: <34925.patch.6060847403ca@nixpkgs.nixlore.dev>
+In-Reply-To: <34925@nixpkgs.nixlore.dev>
+References: <34925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34925/commits/6060847403cac2dfe1704088c490453ae50cfded
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+fixes CVE-2017-11624,CVE-2017-11625,CVE-2017-11626,CVE-2017-11627,CVE-2017-12595,CVE-2017-9208,CVE-2017-9209,CVE-2017-9210
 
-This also includes the backporting of security fixes we never ported (CVE-2017-11624,CVE-2017-11625,CVE-2017-11626,CVE-2017-11627,CVE-2017-12595,CVE-2017-9208,CVE-2017-9209,CVE-2017-9210 from 6060847)
-
-The 7.1.1 update just ensures we are at the latest stable version. Since there is not API breakage this should be fine.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b6fd7bfd040aeea0990a175c161a72d89b97281f)
 ---
+ pkgs/development/libraries/qpdf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34925
-base-commit: 57707ea2caf1b1898c7f8bec59372052ed7e2146
+diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
+index 4cd5fb0f6414..e53ad00cf7d5 100644
+--- a/pkgs/development/libraries/qpdf/default.nix
++++ b/pkgs/development/libraries/qpdf/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchurl, pcre, zlib, perl }:
++{ stdenv, fetchurl, libjpeg, pcre, zlib, perl }:
+ 
+-let version = "6.0.0";
++let version = "7.0.0";
+ in
+ stdenv.mkDerivation rec {
+   name = "qpdf-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qpdf/qpdf/${version}/${name}.tar.gz";
+-    sha256 = "0csj2p2gkxrc0rk8ykymlsdgfas96vzf1dip3y1x7z1q9plwgzd9";
++    sha256 = "0py6p27fx4qrwq9mvcybna42b0bdi359x38lzmggxl5a9khqvl7y";
+   };
+ 
+   nativeBuildInputs = [ perl ];
+ 
+-  buildInputs = [ pcre zlib ];
++  buildInputs = [ pcre zlib libjpeg ];
+ 
+   postPatch = ''
+     patchShebangs qpdf/fix-qdf
