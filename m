@@ -1,38 +1,35 @@
-From: "Rovanion" <Rovanion@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xarchiver fails to open a zip file due to missing binary `zipinfo`
-Date: Tue, 13 Feb 2018 14:12:49 +0000
-Message-ID: <34933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
+Date: Tue, 13 Feb 2018 14:20:10 +0000
+Message-ID: <34916.c365280095@nixpkgs.nixlore.dev>
+In-Reply-To: <34916@nixpkgs.nixlore.dev>
+References: <34916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34933
-X-GitHub-Login: Rovanion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365280095
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Having installed xarchiver by adding it to my array of systemPackages I tried to open a zip file with it. Though instead of opening the file I got the error message: 
-
-> Failed to execute child process “zipinfo” (No such file or directory)
-
-### Steps to reproduce
-
-Install NixOs 17.09, add xarchiver to your system packages, download a zip through firefox and have it open in xarchiver.
-
-I have not attempted this on any other than this machine.
-
-## Technical details
-
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.77, NixOS, 17.09.2873.4c3c0e824aa (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2873.4c3c0e824aa"`
- - channels(rovanion): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34933
+Still don't get why previous "fix" (`unset CONFIG_SHELL`) worked
+See https://git.tukaani.org/?p=xz.git;a=blob;f=m4/posix-shell.m4;h=4c56193c1571dbf86074727a933b44c739bf70b7;hb=HEAD#l46
+```
+  45      for gl_cv_posix_shell in \
+  46          "$CONFIG_SHELL" "$SHELL" /bin/sh /bin/bash /bin/ksh /bin/sh5 no; do
+  47        case $gl_cv_posix_shell in
+  48          /*)
+  49            "$gl_cv_posix_shell" -c "$gl_test_posix_shell_script" 2>/dev/null \
+  50              && break;;
+  51        esac
+  52      done])
+  53 
+  54   if test "$gl_cv_posix_shell" != no; then
+  55     POSIX_SHELL=$gl_cv_posix_shell
+  56     PREFERABLY_POSIX_SHELL=$POSIX_SHELL
+  57   else
+  58     POSIX_SHELL=
+  59     PREFERABLY_POSIX_SHELL=/bin/sh
+  60   fi
+```
+CONFIG_SHELL unset, but SHELL is not. Why doesn't it influence build result? Probably because when `sandbox` disabled, SHELL is set to /bin/sh (impure), but in sandbox it is set to some bash.
