@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add plotinus and module
-Date: Tue, 13 Feb 2018 20:54:28 +0000
-Message-ID: <34919.rc167997598@nixpkgs.nixlore.dev>
-In-Reply-To: <34919.patch.16fa6f59f77f@nixpkgs.nixlore.dev>
-References: <34919@nixpkgs.nixlore.dev> <34919.patch.16fa6f59f77f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update minio client and server
+Date: Tue, 13 Feb 2018 20:57:52 +0000
+Message-ID: <34942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34919#discussion_r167997598
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34942
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/plotinus.nix b/nixos/modules/programs/plotinus.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +      };
-> +    };
-> +  };
-> +
-> +  ###### implementation
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.variables.GSETTINGS_SCHEMA_DIR = "${pkgs.plotinus}/share/gsettings-schemas/plotinus-0.2.0/glib-2.0/schemas";
+###### Motivation for this change
 
-And here, `XDG_DATA_DIRS` is probably better since `GSETTINGS_SCHEMA_DIR` cannot be used more than once.
+Update minio server and client to latest version.
+
+I was not able to test the changes regarding `platforms.unix` support, maybe some build bot can do this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34942
+base-commit: 49a24afaa91dfb76cf3b111a59a4d79a637c3dd9
