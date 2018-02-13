@@ -1,38 +1,29 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qpdf: 7.0.0 -> 7.1.1
-Date: Tue, 13 Feb 2018 11:39:30 +0000
-Message-ID: <34924.patch.5856b4270e12@nixpkgs.nixlore.dev>
-In-Reply-To: <34924@nixpkgs.nixlore.dev>
-References: <34924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
+Date: Tue, 13 Feb 2018 11:40:34 +0000
+Message-ID: <34916.c365242272@nixpkgs.nixlore.dev>
+In-Reply-To: <34916@nixpkgs.nixlore.dev>
+References: <34916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34924/commits/5856b4270e12d6c85c3dc5533c5468f41446734e
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365242272
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qpdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can't reproduce
+```
+$ nix-store -qR $(nix-build -A xz.dev '<nixpkgs>')
+/nix/store/z0b60y0khix9jb74ka56gw7b7n9s8awx-glibc-2.26-131
+/nix/store/zsiv7x9m1bqnz0n554ckajgx5ck8i3kj-xz-5.2.3
+/nix/store/f7jfl4ql2302g07r6hym9dgna2db7772-xz-5.2.3-bin
+/nix/store/5dkhk20dcqilprqxdas5izwzz0l5a6ws-xz-5.2.3-dev
 
-diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
-index e2c80e445e76..42c4b028aa83 100644
---- a/pkgs/development/libraries/qpdf/default.nix
-+++ b/pkgs/development/libraries/qpdf/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, libjpeg, zlib, perl }:
- 
--let version = "7.0.0";
-+let version = "7.1.1";
- in
- stdenv.mkDerivation rec {
-   name = "qpdf-${version}";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qpdf/qpdf/${version}/${name}.tar.gz";
--    sha256 = "0py6p27fx4qrwq9mvcybna42b0bdi359x38lzmggxl5a9khqvl7y";
-+    sha256 = "1ypjxm74dhn9c4mj027zzkh0z4kpw9xiqwh3pjmmghm502hby3ca";
-   };
- 
-   nativeBuildInputs = [ perl ];
+$ nix-store --version
+nix-store (Nix) 1.12pre5788_e3013543
+```
+nixpkgs 2e4aded3669
+
+I see no references to "bootstrap". Probably this only occurs for musl libc? I see similar fixes in nixpkgs though
+https://github.com/NixOS/nixpkgs/commit/a9a3ed108472a987ba892162ce9ab4d24f383eff
