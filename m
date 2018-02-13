@@ -1,29 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwts: init at 18.01.00
-Date: Tue, 13 Feb 2018 23:10:43 +0000
-Message-ID: <34877.c365437390@nixpkgs.nixlore.dev>
-In-Reply-To: <34877@nixpkgs.nixlore.dev>
-References: <34877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix busybox shell: fix config and enable expected features
+Date: Tue, 13 Feb 2018 23:35:10 +0000
+Message-ID: <34628.c365442619@nixpkgs.nixlore.dev>
+In-Reply-To: <34628@nixpkgs.nixlore.dev>
+References: <34628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34877#issuecomment-365437390
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34628#issuecomment-365442619
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34877&attempt_id=f38be8af-43fe-429e-b9c2-3ca551e8459f)
-
-Partial log (click to expand)
-```
-shrinking /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00/bin/fwts
-shrinking /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00/lib/fwts/libfwtsacpica.so.1.0.0
-shrinking /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00/lib/fwts/libfwts.so.1.0.0
-shrinking /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00/lib/fwts/libfwtsiasl.so.1.0.0
-gzipping man pages under /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00/share/man/
-strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00/lib  /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00/bin
-patching script interpreter paths in /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00
-checking for references to /build in /nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00...
-/nix/store/0npz92m3app4iznibf7ax1mvdsni5i1v-fwts-18.01.00
-```
+Got this:
+````
+../include/install-sh -o 1000 -g 100 -m 755 -d /nix/store/fpk1kslcfrn653rh0aqas7dx843ikm0g-attr-2.4.47-bin/bin
+../include/install-sh: line 152: getopts: not found
+cp: invalid option -- 'o'
+Try 'cp --help' for more information.
+make[1]: *** [Makefile:32: install] Error 1
+make[1]: Leaving directory '/build/attr-2.4.47/attr'
+make: *** [Makefile:101: attr-install] Error 2
+builder for '/nix/store/1dbzbv563zgb1x21r9gwry5d95236qf2-attr-2.4.47.drv' failed with exit code 2
+cannot build derivation '/nix/store/rb05g9y44y13f7vnsnffs8r34xsamhqv-acl-2.2.52.drv': 1 dependencies couldn't be built
+````
