@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diffpdf: move to using qt5
-Date: Tue, 13 Feb 2018 11:46:37 +0000
-Message-ID: <34676.c365243562@nixpkgs.nixlore.dev>
+Date: Tue, 13 Feb 2018 11:46:48 +0000
+Message-ID: <34676.c365243610@nixpkgs.nixlore.dev>
 In-Reply-To: <34676@nixpkgs.nixlore.dev>
 References: <34676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34676#issuecomment-365243562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34676#issuecomment-365243610
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34676&attempt_id=783d5ad0-e30b-41bd-b47e-ee583184f009)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34676&attempt_id=b584b3ad-035c-4b0d-8e62-e2f9a4b34271)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/1aic8wwapqxvrj3rz3bpzr4md5r3hc3c-diffpdf-2.1.3/bin/diffpdf
-gzipping man pages under /nix/store/1aic8wwapqxvrj3rz3bpzr4md5r3hc3c-diffpdf-2.1.3/share/man/
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1aic8wwapqxvrj3rz3bpzr4md5r3hc3c-diffpdf-2.1.3/bin 
-patching script interpreter paths in /nix/store/1aic8wwapqxvrj3rz3bpzr4md5r3hc3c-diffpdf-2.1.3
-checking for references to /tmp/nix-build-diffpdf-2.1.3.drv-0 in /nix/store/1aic8wwapqxvrj3rz3bpzr4md5r3hc3c-diffpdf-2.1.3...
+shrinking /nix/store/2rj8kf0ma13mqlwq05f1pl02ppg8d89k-diffpdf-2.1.3/bin/diffpdf
+gzipping man pages under /nix/store/2rj8kf0ma13mqlwq05f1pl02ppg8d89k-diffpdf-2.1.3/share/man/
+strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2rj8kf0ma13mqlwq05f1pl02ppg8d89k-diffpdf-2.1.3/bin
+patching script interpreter paths in /nix/store/2rj8kf0ma13mqlwq05f1pl02ppg8d89k-diffpdf-2.1.3
+checking for references to /build in /nix/store/2rj8kf0ma13mqlwq05f1pl02ppg8d89k-diffpdf-2.1.3...
 postPatchMkspecs
 postPatchMkspecs
 postPatchMkspecs
-/nix/store/1aic8wwapqxvrj3rz3bpzr4md5r3hc3c-diffpdf-2.1.3
+/nix/store/2rj8kf0ma13mqlwq05f1pl02ppg8d89k-diffpdf-2.1.3
 ```
