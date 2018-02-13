@@ -1,80 +1,47 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minio-client: 2017-02-06T20-16-19Z -> 2018-02-09T23-07-36Z
-Date: Tue, 13 Feb 2018 20:57:54 +0000
-Message-ID: <34942.patch.dfba6485bb27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minio,minio-client: support on all unix platforms
+Date: Tue, 13 Feb 2018 20:57:55 +0000
+Message-ID: <34942.patch.827d1bd6186c@nixpkgs.nixlore.dev>
 In-Reply-To: <34942@nixpkgs.nixlore.dev>
 References: <34942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34942/commits/dfba6485bb276eb8a12364272220983919bca68a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34942/commits/827d1bd6186c7312a75b630521396a31eb39e715
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is reworked to make use of buildGoPackage
+Minio 32bit support seems to be fixed:
+https://github.com/minio/minio/pull/4921
 ---
- .../tools/networking/minio-client/default.nix | 45 +++++++------------
- 1 file changed, 17 insertions(+), 28 deletions(-)
+ pkgs/servers/minio/default.nix                 | 2 +-
+ pkgs/tools/networking/minio-client/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 614416ec83e8..ea77b32a8666 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -22,7 +22,7 @@ buildGoPackage rec {
+     homepage = https://www.minio.io/;
+     description = "An S3-compatible object storage server";
+     maintainers = with maintainers; [ eelco bachp ];
+-    platforms = platforms.x86_64 ++ ["aarch64-linux"];
++    platforms = platforms.unix;
+     license = licenses.asl20;
+   };
+ }
 diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
-index 303204c9c21e..7498f116e77a 100644
+index 7498f116e77a..7538c08249c0 100644
 --- a/pkgs/tools/networking/minio-client/default.nix
 +++ b/pkgs/tools/networking/minio-client/default.nix
-@@ -1,39 +1,28 @@
--{ lib, stdenv, fetchurl, go }:
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
- 
--stdenv.mkDerivation rec {
--  name = "minio-client-${shortVersion}";
-+buildGoPackage rec {
-+  name = "minio-client-${version}";
- 
--  shortVersion = "20170206";
--  longVersion = "2017-02-06T20-16-19Z";
-+  version = "2018-02-09T23-07-36Z";
- 
--  src = fetchurl {
--    url = "https://github.com/minio/mc/archive/RELEASE.${lib.replaceStrings [":"] ["-"] longVersion}.tar.gz";
--    sha256 = "0k66kr7x669jvydcxp3rpvg8p9knhmcihpnjiqynhqgrdy16mr1f";
-+  src = fetchFromGitHub {
-+    owner = "minio";
-+    repo = "mc";
-+    rev = "RELEASE.${version}";
-+    sha256 = "1mzjqcvl8740jkkrsyycwqminnd0vdl1m2mvq8hnywj8hs816bfd";
-   };
- 
--  buildInputs = [ go ];
-+  goPackagePath = "github.com/minio/mc";
- 
--  unpackPhase = ''
--    d=$TMPDIR/src/github.com/minio/mc
--    mkdir -p $d
--    tar xf $src -C $d --strip-component 1
--    export GOPATH=$TMPDIR
--    cd $d
--  '';
-+  buildFlagsArray = [''-ldflags=
-+    -X github.com/minio/mc/cmd.Version=${version}
-+  ''];
- 
--  buildPhase = ''
--    mkdir -p $out/bin
--    go build -o $out/bin/minio-client \
--      --ldflags "-X github.com/minio/mc/cmd.Version=${longVersion}"
--  '';
--
--  installPhase = "ln -s minio-client $out/bin/mc";
--
--  meta = {
-+  meta = with stdenv.lib; {
+@@ -22,7 +22,7 @@ buildGoPackage rec {
      homepage = https://github.com/minio/mc;
      description = "A replacement for ls, cp, mkdir, diff and rsync commands for filesystems and object storage";
--    maintainers = [ lib.maintainers.eelco ];
--    platforms = lib.platforms.linux;
--    license = lib.licenses.asl20;
-+    maintainers = with maintainers; [ eelco bachp ];
-+    platforms = platforms.linux;
-+    license = licenses.asl20;
+     maintainers = with maintainers; [ eelco bachp ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.asl20;
    };
  }
