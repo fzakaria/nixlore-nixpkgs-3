@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: 7.1.14 -> 7.2.2
-Date: Tue, 13 Feb 2018 12:50:54 +0000
-Message-ID: <34705.c365257660@nixpkgs.nixlore.dev>
-In-Reply-To: <34705@nixpkgs.nixlore.dev>
-References: <34705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
+Date: Tue, 13 Feb 2018 12:51:40 +0000
+Message-ID: <34916.c365257821@nixpkgs.nixlore.dev>
+In-Reply-To: <34916@nixpkgs.nixlore.dev>
+References: <34916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34705#issuecomment-365257660
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365257821
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Ok, I'll try to update to that commit, 2.0 stuff should be so cool. In meanwhile I've stopped my nix-daemon and launched 2.0 one inside nix-shell - xz still builds for me.
