@@ -1,39 +1,40 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Nginx formatter
-Date: Wed, 14 Feb 2018 22:21:31 +0000
-Message-ID: <34985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nginx: Add test for non-ascii config elements
+Date: Wed, 14 Feb 2018 22:21:32 +0000
+Message-ID: <34985.patch.f564a6e6ede5@nixpkgs.nixlore.dev>
+In-Reply-To: <34985@nixpkgs.nixlore.dev>
+References: <34985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34985/commits/f564a6e6ede554eff599f6f3ae17c81b0a0aca46
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes nginx.conf human-readable.
-
-While nominally the file is not meant for human consumption, in practice I commonly need to manually inspect the output of complex nginx configurations to verify that it actually looks the way I want. Being able to read it is therefore useful.
-
-Before formatting: http://ix.io/K9v
-After formatting: http://ix.io/K9k
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Tested on a live system (https://madoka.brage.info), using cherry-pick against nixos-unstable release.
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/nginx.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34985
-base-commit: 9b7467eecb87714662fa8c62bf0b111cbbb5f967
+diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
+index 7f7bc0f0b4fe..e38f4bc8fe3a 100644
+--- a/nixos/tests/nginx.nix
++++ b/nixos/tests/nginx.nix
+@@ -1,6 +1,8 @@
+ # verifies:
+ #   1. nginx generates config file with shared http context definitions above
+ #      generated virtual hosts config.
++#
++#   2. nginx runs with a config file that contains non-ascii letters.
+ 
+ import ./make-test.nix ({ pkgs, ...} : {
+   name = "nginx";
+@@ -28,6 +30,8 @@ import ./make-test.nix ({ pkgs, ...} : {
+         services.nginx.virtualHosts."0.my.test" = {
+           extraConfig = ''
+             access_log syslog:server=unix:/dev/log,facility=user,tag=mytag,severity=info ceeformat;
++            # This comment is lifted from bug #22883:
++            # Statusseite für Monitoring freigeben
+           '';
+         };
+       };
