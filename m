@@ -1,37 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utop: automatically populate the CAML_LD_LIBRARY_PATH env. variable
-Date: Wed, 14 Feb 2018 22:00:34 +0000
-Message-ID: <34981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utop: automatically populate the CAML_LD_LIBRARY_PATH env. variable
+Date: Wed, 14 Feb 2018 22:00:35 +0000
+Message-ID: <34981.patch.3639d5183e47@nixpkgs.nixlore.dev>
+In-Reply-To: <34981@nixpkgs.nixlore.dev>
+References: <34981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34981/commits/3639d5183e475a8cec2526fbe66f7a5666ee3838
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#34931: it is not convenient to use `utop`, as dynamically linked shared libraries cannot be found.
-
-These libraries are searched in the directories listed in the `CAML_LD_LIBRARY_PATH` environment variable (see https://github.com/diml/utop#common-error for details).
-
-This PR adds a setup-hook to the `utop` derivation; this hook automatically populates the `CAML_LD_LIBRARY_PATH` variable. Thus, in a shell with `utop`, `findlib` and some OCaml libraries with DLLs, that variable will be appropriately set, and dynamic loading (aka `#require "…";;`) will work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/utop/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34981
-base-commit: 16fa6f59f77fd635665ba719e278bc673ceb1d9e
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index 404bf08e74ee..4e43f99577cf 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, bash, ocaml, findlib, ocamlbuild, camlp4
++{ stdenv, fetchurl, writeText, bash, ocaml, findlib, ocamlbuild, camlp4
+ , lambdaTerm, ocaml_lwt, camomile, zed, cppo, ppx_tools, makeWrapper
+ }:
+ 
+@@ -70,6 +70,16 @@ stdenv.mkDerivation rec {
+    done
+    '';
+ 
++  setupHook = writeText "setupHook.sh" ''
++    addOCamlLDPath () {
++        if test -d "''$1/lib/ocaml/${ocaml.version}/site-lib/stubslibs"; then
++            export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH}''${CAML_LD_LIBRARY_PATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/stubslibs"
++        fi
++    }
++
++    addEnvHooks "$targetOffset" addOCamlLDPath
++  '';
++
+   meta = {
+     description = "Universal toplevel for OCaml";
+     longDescription = ''
