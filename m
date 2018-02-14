@@ -1,17 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micawber: init at 0.3.5
-Date: Wed, 14 Feb 2018 11:57:08 +0000
-Message-ID: <34948.c365584312@nixpkgs.nixlore.dev>
-In-Reply-To: <34948@nixpkgs.nixlore.dev>
-References: <34948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix TZDIR paths in FHS environments
+Date: Wed, 14 Feb 2018 12:09:06 +0000
+Message-ID: <34961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34948#issuecomment-365584312
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34961
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `runtests.py` is not in `MANIFEST.in`, therefore it is also not in the source bundle on PyPI.
+###### Motivation for this change
 
-Should we get it then from Github?
+Move Steam fix to a more general place and clean up.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@the-kenny @yegortimoshenko You seem to have games which may be affected by those changes -- can you test that they still work?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34961
+base-commit: 6ec8fe0408d8940dcbeea6b01cab071062fd8f2d
