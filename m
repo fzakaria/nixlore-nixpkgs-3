@@ -1,49 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix busybox shell: fix config and enable expected features
-Date: Tue, 13 Feb 2018 23:59:00 +0000
-Message-ID: <34628.c365447390@nixpkgs.nixlore.dev>
-In-Reply-To: <34628@nixpkgs.nixlore.dev>
-References: <34628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micawber: init at 0.3.5
+Date: Wed, 14 Feb 2018 00:08:24 +0000
+Message-ID: <34948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34628#issuecomment-365447390
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34948
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's new enough but I think NixOS needs to be equally new....
+###### Motivation for this change
 
-Anyway, I can confirm the busybox on the aarch64 community builder isn't fixed yet:
+Nikola needs it for the media shortcode. https://github.com/NixOS/nixpkgs/issues/33825
 
-```console
-$ nix-store -q --references $(which nix)|grep busy
-/nix/store/mrbj338a1j2y712mgkyis9v4gpcd5qk7-busybox-1.28.0
+###### Things done
 
-[dtz@nixos:~]$ nix log /nix/store/mrbj338a1j2y712mgkyis9v4gpcd5qk7-busybox-1.28.0|grep GETOPT
-[0.0 MiB DL]
-getopt (5.6 kb) (GETOPT) [Y/n/?] (NEW) n
-  getopts builtin (ASH_GETOPTS) [Y/n] (NEW) n
-getopt (5.6 kb) (GETOPT) [N/y/?] n
-  getopts builtin (ASH_GETOPTS) [N/y] n
-getopt (5.6 kb) (GETOPT) [N/y/?] n
-  getopts builtin (ASH_GETOPTS) [N/y] n
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[dtz@nixos:~]$ 
-```
+---
 
-vs locally (fixed):
-
-```console
-$ nix log $(nix-store -q --references $(which nix)|grep busy)|grep GETOPT
-getopt (5.6 kb) (GETOPT) [Y/n/?] (NEW) n
-  getopts builtin (ASH_GETOPTS) [Y/n] (NEW) n
-getopt (5.6 kb) (GETOPT) [N/y/?] n
-  getopts builtin (ASH_GETOPTS) [N/y] n
-parseconfig: removing CONFIG_ASH_GETOPTS
-parseconfig: setting CONFIG_ASH_GETOPTS=y
-getopt (5.6 kb) (GETOPT) [N/y/?] n
-  getopts builtin (ASH_GETOPTS) [Y/n] y
-```
-
-(these commands are a bit brittle but hopefully you get the idea :))
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34948
+base-commit: ef9666e0256bdb944901abd58fecd1d8f113f35b
