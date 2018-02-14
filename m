@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.63.1 -> 0.63.2
-Date: Wed, 14 Feb 2018 09:14:09 +0000
-Message-ID: <34955.c365541690@nixpkgs.nixlore.dev>
-In-Reply-To: <34955@nixpkgs.nixlore.dev>
-References: <34955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.11.5 -> 5.12.1
+Date: Wed, 14 Feb 2018 09:25:38 +0000
+Message-ID: <34726.rc168115725@nixpkgs.nixlore.dev>
+In-Reply-To: <34726.rc167459814@nixpkgs.nixlore.dev>
+References: <34726@nixpkgs.nixlore.dev> <34726.rc167459814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34955#issuecomment-365541690
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34726#discussion_r168115725
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34955&attempt_id=67433299-5325-46e2-b298-49be890c82ac)
+> diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+> @@ -21,22 +21,21 @@ mkDerivation {
+> [...]
+> -    ++ [(fetchpatch {
+> -        name = "cmake-3.10.diff";
+> -        # included upstream for kwin >= 5.11.95
+> -        url = "https://github.com/KDE/kwin/commit/cd544890ced4192.diff";
+> -        sha256 = "0z5nbcg712v10mskb7r9v0jcx5h8q4ixb7fjbb0kicmzsc266yd5";
+> -    })]
+> -    ;
+> +  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series) ++ [
 
-Partial log (click to expand)
-```
-tests/components/test_init.py ............                               [ 71%]
-tests/components/test_introduction.py .                                  [ 72%]
-tests/components/test_logger.py ....                                     [ 75%]
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ......                            [ 81%]
-tests/components/test_system_log.py ...............                      [ 91%]
-tests/components/test_websocket_api.py ..............                    [100%]
-
-========================= 160 passed in 26.90 seconds ==========================
-/nix/store/vdwrjk30nszxqs2rhxq6x571ix8fzg4n-homeassistant-0.63.2
-```
+Done
