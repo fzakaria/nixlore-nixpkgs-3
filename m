@@ -1,29 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome3.gjs:_1.50.2_=E2=86=92_1.50.4?=
-Date: Wed, 14 Feb 2018 21:59:52 +0000
-Message-ID: <34979.c365758907@nixpkgs.nixlore.dev>
-In-Reply-To: <34979@nixpkgs.nixlore.dev>
-References: <34979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utop: automatically populate the CAML_LD_LIBRARY_PATH env. variable
+Date: Wed, 14 Feb 2018 22:00:34 +0000
+Message-ID: <34981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34979#issuecomment-365758907
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34981
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34979&attempt_id=12ea5182-b857-4081-ad3d-d183f21c832b)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/4rsl3r5iaxd6p71anwj2hk26nibl13vz-gjs-1.50.4/lib  /nix/store/4rsl3r5iaxd6p71anwj2hk26nibl13vz-gjs-1.50.4/bin
-patching script interpreter paths in /nix/store/4rsl3r5iaxd6p71anwj2hk26nibl13vz-gjs-1.50.4
-checking for references to /build in /nix/store/4rsl3r5iaxd6p71anwj2hk26nibl13vz-gjs-1.50.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/vlfw6acjpf374ikd5p38y1qab58xhn76-gjs-1.50.4-installedTests
-shrinking /nix/store/vlfw6acjpf374ikd5p38y1qab58xhn76-gjs-1.50.4-installedTests/libexec/gjs/installed-tests/.minijasmine-wrapped
-/nix/store/4rsl3r5iaxd6p71anwj2hk26nibl13vz-gjs-1.50.4
-strip is /nix/store/5qj61lcvzlap87rf6blvf8p577d482bv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vlfw6acjpf374ikd5p38y1qab58xhn76-gjs-1.50.4-installedTests/libexec
-patching script interpreter paths in /nix/store/vlfw6acjpf374ikd5p38y1qab58xhn76-gjs-1.50.4-installedTests
-checking for references to /build in /nix/store/vlfw6acjpf374ikd5p38y1qab58xhn76-gjs-1.50.4-installedTests...
-```
+#34931: it is not convenient to use `utop`, as dynamically linked shared libraries cannot be found.
+
+These libraries are searched in the directories listed in the `CAML_LD_LIBRARY_PATH` environment variable (see https://github.com/diml/utop#common-error for details).
+
+This PR adds a setup-hook to the `utop` derivation; this hook automatically populates the `CAML_LD_LIBRARY_PATH` variable. Thus, in a shell with `utop`, `findlib` and some OCaml libraries with DLLs, that variable will be appropriately set, and dynamic loading (aka `#require "…";;`) will work.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34981
+base-commit: 16fa6f59f77fd635665ba719e278bc673ceb1d9e
