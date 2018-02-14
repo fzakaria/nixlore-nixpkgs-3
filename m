@@ -1,15 +1,33 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImage: do not add /nix/store in the tar stream
-Date: Wed, 14 Feb 2018 05:40:42 +0000
-Message-ID: <34939.merged.1518586842@nixpkgs.nixlore.dev>
-In-Reply-To: <34939@nixpkgs.nixlore.dev>
-References: <34939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.appindicator: init at v22
+Date: Wed, 14 Feb 2018 06:12:09 +0000
+Message-ID: <34953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34939
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34953
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce838e52b94f64a43b02fbcd0ed6b348b2f56e33.
+###### Motivation for this change
+
+Add the AppIndicator Support GNOME Shell extension.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34953
+base-commit: d59e9e2fc7590e768ac96923b88d28ea6ac6a990
