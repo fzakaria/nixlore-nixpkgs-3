@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/12]_fwupd:_1.0.1_=E2=86=92_1.0.4?=
-Date: Wed, 14 Feb 2018 15:47:15 +0000
-Message-ID: <32751.c365648493@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2018 15:47:29 +0000
+Message-ID: <32751.c365648568@nixpkgs.nixlore.dev>
 In-Reply-To: <32751@nixpkgs.nixlore.dev>
 References: <32751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751#issuecomment-365648493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751#issuecomment-365648568
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32751&attempt_id=63cc498c-9fb3-40cf-ab89-9cd2f1de905c)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32751&attempt_id=527e95a2-42a2-4248-b7d2-87238016bb53)
 
 Partial log (click to expand)
 ```
-Package ‘libsmbios-2.3.3’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/os-specific/linux/libsmbios/default.nix:34 is not supported on ‘aarch64-linux’, refusing to evaluate.
+Package ‘appstream-glib-0.7.6’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/appstream-glib/default.nix:43 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
