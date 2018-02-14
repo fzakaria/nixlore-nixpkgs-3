@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome3.gjs:_1.50.2_=E2=86=92_1.50.4?=
-Date: Wed, 14 Feb 2018 22:23:17 +0000
-Message-ID: <34979.c365764901@nixpkgs.nixlore.dev>
-In-Reply-To: <34979@nixpkgs.nixlore.dev>
-References: <34979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devpi-server: 4.3.1 -> 4.4.0
+Date: Wed, 14 Feb 2018 22:25:23 +0000
+Message-ID: <34983.c365765374@nixpkgs.nixlore.dev>
+In-Reply-To: <34983@nixpkgs.nixlore.dev>
+References: <34983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34979#issuecomment-365764901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34983#issuecomment-365765374
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34979&attempt_id=f54f9f90-a5b6-4955-af0e-84ee84062d87)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34983&attempt_id=d20209f4-bd72-4de6-83c7-582131b1bc08)
 
 Partial log (click to expand)
 ```
-machine: running command: journalctl -b SYSLOG_IDENTIFIER=systemd | grep 'session opened'
-machine: exit status 1
-error: action timed out after -1 seconds at /nix/store/v7jwf7qr8mwq2b11mcx203vjs52np4nc-nixos-test-driver/lib/perl5/site_perl/Machine.pm line 227, <__ANONIO__> line 901.
-action timed out after -1 seconds at /nix/store/v7jwf7qr8mwq2b11mcx203vjs52np4nc-nixos-test-driver/lib/perl5/site_perl/Machine.pm line 227, <__ANONIO__> line 901.
-cleaning up
-killing machine (pid 627)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-builder for '/nix/store/0jm43xc075hn4ggrcw87drvbh6x9s490-vm-test-run-gjs.drv' failed with exit code 255
-error: build of '/nix/store/0jm43xc075hn4ggrcw87drvbh6x9s490-vm-test-run-gjs.drv' failed
+  sometimes fail due to race condition in db table creation
+XPASS test_keyfs.py::TestSubscriber::()::test_persistent test monkeypatching wrong thing after refactoring
+XPASS test_streaming.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+XPASS test_streaming_nginx.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+XPASS test_streaming_replica.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+XPASS test_streaming_replica_nginx.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+XPASS test_views.py::TestStatusInfoPlugin::()::test_no_issue_replica sometimes fail due to race condition in db table creation
+
+============== 757 passed, 2 xfailed, 6 xpassed in 912.54 seconds ==============
+/nix/store/gcgwd5w1wf76qhywwjah6qhpygxig9rf-devpi-server-4.4.0
 ```
