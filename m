@@ -1,38 +1,29 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Convert handle from Hex to ASCII
-Date: Wed, 14 Feb 2018 22:17:07 +0000
-Message-ID: <34984.patch.c2c693d0f36b@nixpkgs.nixlore.dev>
-In-Reply-To: <34984@nixpkgs.nixlore.dev>
-References: <34984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devpi-server: 4.3.1 -> 4.4.0
+Date: Wed, 14 Feb 2018 22:18:49 +0000
+Message-ID: <34983.c365763756@nixpkgs.nixlore.dev>
+In-Reply-To: <34983@nixpkgs.nixlore.dev>
+References: <34983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34984/commits/c2c693d0f36b9e982f7448a517589ea8d39fdca9
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34983#issuecomment-365763756
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34983&attempt_id=7dbf0915-4fca-47bc-bfd6-3af671f77b7c)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index d693c7f6bd06..3c26926afd73 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -327,6 +327,7 @@
-   jirkamarsik = "Jirka Marsik <jiri.marsik89@gmail.com>";
-   jlesquembre = "José Luis Lafuente <jl@lafuente.me>";
-   jluttine = "Jaakko Luttinen <jaakko.luttinen@iki.fi>";
-+  Jo = "Joachim Ernst <0x4A6F@shackspace.de>";
-   joachifm = "Joachim Fasting <joachifm@fastmail.fm>";
-   joamaki = "Jussi Maki <joamaki@gmail.com>";
-   joelmo = "Joel Moberg <joel.moberg@gmail.com>";
-@@ -756,7 +757,6 @@
-   womfoo = "Kranium Gikos Mendoza <kranium@gikos.net>";
-   wscott = "Wayne Scott <wsc9tt@gmail.com>";
-   wyvie = "Elijah Rum <elijahrum@gmail.com>";
--  x4A6F = "Joachim Ernst <0x4A6F@shackspace.de>";
-   xaverdh = "Dominik Xaver Hörl <hoe.dom@gmx.de>";
-   xnwdd = "Guillermo NWDD <nwdd+nixos@no.team>";
-   xurei = "Olivier Bourdoux <olivier.bourdoux@gmail.com>";
+Partial log (click to expand)
+```
+XFAIL test_views.py::TestStatusInfoPlugin::()::test_no_master_update
+  sometimes fail due to race condition in db table creation
+XPASS test_keyfs.py::TestSubscriber::()::test_persistent test monkeypatching wrong thing after refactoring
+XPASS test_streaming.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+XPASS test_streaming_nginx.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+XPASS test_streaming_replica.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+XPASS test_streaming_replica_nginx.py::test_streaming_differing_content_size[2-1.2] nginx 1.4 on linux
+
+============== 757 passed, 3 xfailed, 5 xpassed in 501.23 seconds ==============
+/nix/store/2knlddx6rajcfhhhbmlvwfdnbsp5514h-devpi-server-4.4.0
+```
