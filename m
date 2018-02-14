@@ -1,44 +1,30 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Adding @0x4A6F to maintainers.nix
-Date: Wed, 14 Feb 2018 22:17:04 +0000
-Message-ID: <34984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Adding @0x4A6F to maintainers.nix
+Date: Wed, 14 Feb 2018 22:17:05 +0000
+Message-ID: <34984.patch.8314803c3b07@nixpkgs.nixlore.dev>
+In-Reply-To: <34984@nixpkgs.nixlore.dev>
+References: <34984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34984/commits/8314803c3b07201faa658a475c88949a093f3445
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying to add my handle @0x4A6F to maintainers, to contribute to nixpkgs.
-
-Looking forward for inclusion of #34842.
-
-###### Things done
-
-Adding github handle starting with decimal to maintainers.nix, but this will break nix expression.
-nix-repl lib/maintainers.nix 
-```
-Welcome to Nix version 1.11.16. Type :? for help.
-
-Loading ‘lib/maintainers.nix’...
-error: syntax error, unexpected INT, at /home/user/repositories/github.com/0x4A6F/nixpkgs-origin/lib/maintainers.nix:10:3
-```
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34984
-base-commit: ca7b1e64d78b1ecf49fb29462fa3c4a118fa9195
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index afbe5a95508f..aaf5ef06617c 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -7,6 +7,7 @@
+   to ping a package @<handle>), and <Real Name> is your real name, not
+   a pseudonym. Please keep the list alphabetically sorted. */
+ {
++  0x4A6F = "Joachim Ernst <0x4A6F@shackspace.de>";
+   a1russell = "Adam Russell <adamlr6+pub@gmail.com>";
+   aaronschif = "Aaron Schif <aaronschif@gmail.com>";
+   abaldeau = "Andreas Baldeau <andreas@baldeau.net>";
