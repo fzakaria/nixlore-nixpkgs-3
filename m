@@ -1,39 +1,31 @@
 From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] godot: fix stupid typo
-Date: Wed, 14 Feb 2018 17:45:38 +0000
-Message-ID: <34971.patch.4708b4e03b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] godot_headers: set platforms = all
+Date: Wed, 14 Feb 2018 17:45:39 +0000
+Message-ID: <34971.patch.d1d320f49354@nixpkgs.nixlore.dev>
 In-Reply-To: <34971@nixpkgs.nixlore.dev>
 References: <34971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971/commits/4708b4e03b9bfa18435dbd2eb368c7726e1cb82a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971/commits/d1d320f4935408b4535e8d4feaffc69cec2038a8
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/godot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/godot_headers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-index b2a4684ffeb5..3c4914cd7cdd 100644
---- a/pkgs/development/tools/godot/default.nix
-+++ b/pkgs/development/tools/godot/default.nix
-@@ -41,14 +41,14 @@ in stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    cp -r bin/godot.x11.tools.64 $out/bin/godot
-+    cp bin/godot.x11.tools.* $out/bin/godot
-   '';
- 
-   meta = {
-     homepage    = "https://godotengine.org";
-     description = "Free and Open Source 2D and 3D game engine";
-     license     = stdenv.lib.licenses.mit;
--    platforms   = [ "i646-linux" "x86_64-linux" ];
-+    platforms   = [ "i686-linux" "x86_64-linux" ];
+diff --git a/pkgs/development/libraries/godot_headers/default.nix b/pkgs/development/libraries/godot_headers/default.nix
+index c60fbdd3acc0..940882b1742d 100644
+--- a/pkgs/development/libraries/godot_headers/default.nix
++++ b/pkgs/development/libraries/godot_headers/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/GodotNativeTools/godot_headers/";
+     description = "Headers for the Godot API supplied by the GDNative module";
+     license = stdenv.lib.licenses.mit;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.all;
      maintainers = [ stdenv.lib.maintainers.twey ];
    };
  }
