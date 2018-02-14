@@ -1,29 +1,68 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fruser" <fruser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] menu-cache: 1.0.2 -> 1.1.0
-Date: Wed, 14 Feb 2018 03:44:32 +0000
-Message-ID: <34895.c365487107@nixpkgs.nixlore.dev>
-In-Reply-To: <34895@nixpkgs.nixlore.dev>
-References: <34895@nixpkgs.nixlore.dev>
+Subject: Keep LVM Cache configuration persistent between reboots
+Date: Wed, 14 Feb 2018 04:36:42 +0000
+Message-ID: <34951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34895#issuecomment-365487107
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34951
+X-GitHub-Login: fruser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34895&attempt_id=aabcd059-62e4-4d29-8b48-b884024f5ad2)
+## Issue description
+Possible duplicate to [issue-15516](https://github.com/NixOS/nixpkgs/issues/15516)
+Every time I restart my machine, I loose LVM cache configuration and mapped device.
 
-Partial log (click to expand)
+If I try to re-enable volume group manually, I get the following error message:
+```sh
+Check of pool MAINDATAVG/maindata_cachepool failed (status:1). Manual repair required!
+  0 logical volume(s) in volume group "MAINDATAVG" now active
 ```
-   Compiling rustc_lint v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_lint)
-   Compiling rustc_mir v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_mir)
-   Compiling rustc_privacy v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_privacy)
-   Compiling rustc_save_analysis v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_save_analysis)
-   Compiling rustc_borrowck v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_borrowck)
-building of '/nix/store/1vbyjba76gw7jcs9g5sqyb2bxsb0xpln-rustc-1.22.1.drv' timed out after 3200 seconds
-cannot build derivation '/nix/store/wjjfbzq8gfxgbd3f426j8syljcqjdsk1-cargo-0.23.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bvngc1qvckx0cm4lbcvjalnzi4bdy4dz-librsvg-2.42.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/1v7k92w65mlgyy4gpd2p9n12g6bdr9x7-jgmenu-0.8.1.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/1fvfp1sdfbsnfpkw27a4lfkyl0rls4m1-menu-cache-1.1.0.drv', '/nix/store/1v7k92w65mlgyy4gpd2p9n12g6bdr9x7-jgmenu-0.8.1.drv' failed
+
+
+### Steps to reproduce
+1. Configure lvm cache as:
+```sh
+lvcreate --type cache --cachemode writethrough -L 20G -n dataLV_cachepool dataVG/dataLV /dev/sdx
 ```
+2. Verify that /dev/mapper folder lists newly created cached lv
+3. Reboot the machine
+
+
+## Technical details
+This is my boot section of the `configuration.nix` file:
+```nix
+boot = {
+    # Use the systemd-boot EFI boot loader.
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
+
+    initrd = {
+      availableKernelModules = [ "xhci_pci" "ehci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" "crc32c_intel" ];
+      kernelModules = [ "dm-cache" "dm-cache-smq" ];
+    };
+    cleanTmpDir = true;
+    tmpOnTmpfs = true;
+    kernelModules = [ "kvm-intel" ];
+    extraModulePackages = [ ];
+    kernelPackages = pkgs.linuxPackages_latest;
+  };
+```
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results:
+```sh
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0, NixOS, 17.09.3001.395fe7f8bcb (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3001.395fe7f8bcb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34951
