@@ -1,13 +1,13 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: add simple dockerTools test
-Date: Wed, 14 Feb 2018 05:26:46 +0000
-Message-ID: <34952.rc168079873@nixpkgs.nixlore.dev>
-In-Reply-To: <34952.patch.03b5ced56547@nixpkgs.nixlore.dev>
-References: <34952@nixpkgs.nixlore.dev> <34952.patch.03b5ced56547@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2018 05:27:22 +0000
+Message-ID: <34952.rc168079921@nixpkgs.nixlore.dev>
+In-Reply-To: <34952.rc168079873@nixpkgs.nixlore.dev>
+References: <34952@nixpkgs.nixlore.dev> <34952.rc168079873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34952#discussion_r168079873
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34952#discussion_r168079921
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    tests.docker = callTestOnTheseSystems ["x86_64-linux"] tests/docker.nix {};
 > +  tests.docker-tools = callTest tests/docker-tools.nix {};
 
-Should we perhaps do `tests.docker-tools = callTestOnTheseSystems ["x86_64-linux"] tests/docker-tools.nix {};` or `tests.docker-tools = callTestOnTheseSystems lib.platforms.linux tests/docker-tools.nix {};`
+To save on testing resources?
