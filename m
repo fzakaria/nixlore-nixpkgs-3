@@ -1,34 +1,58 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xcpc: init at version 20070122
-Date: Wed, 14 Feb 2018 14:56:02 +0000
-Message-ID: <34965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libdsk: init at 1.5.8
+Date: Wed, 14 Feb 2018 14:56:03 +0000
+Message-ID: <34965.patch.2b7e912c5789@nixpkgs.nixlore.dev>
+In-Reply-To: <34965@nixpkgs.nixlore.dev>
+References: <34965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34965/commits/2b7e912c578981688f5b4494320afe92b81b8a04
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libdsk : new , dep for xcpc
-xcpc + caprice32 , small derivations, i put all this in same commit, should be easy to review.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/libdsk/default.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/misc/emulators/libdsk/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34965
-base-commit: 0eef30247515f107187a67b3d7325699abaa1fa2
+diff --git a/pkgs/misc/emulators/libdsk/default.nix b/pkgs/misc/emulators/libdsk/default.nix
+new file mode 100644
+index 000000000000..c2103938accc
+--- /dev/null
++++ b/pkgs/misc/emulators/libdsk/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "libdsk-${version}";
++  version = "1.5.8";
++
++  src = fetchurl {
++    url = "http://www.seasip.info/Unix/LibDsk/${name}.tar.gz";
++    sha256 = "1fdypk6gjkb4i2ghnbn3va50y69pdym51jx3iz9jns4636z4sfqd";
++  };
++
++  meta = with stdenv.lib; {
++    description = "A library for accessing discs and disc image files";
++    homepage = http://www.seasip.info/Unix/LibDsk/;
++    license = licenses.gpl2Plus;
++    maintainers = [ maintainers.genesis ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 10decd59357e..b0bfd718f3f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16288,6 +16288,8 @@ with pkgs;
+ 
+   lighttable = callPackage ../applications/editors/lighttable {};
+ 
++  libdsk = callPackage ../misc/emulators/libdsk { };
++
+   links2 = callPackage ../applications/networking/browsers/links2 { };
+ 
+   linphone = callPackage ../applications/networking/instant-messengers/linphone rec {
