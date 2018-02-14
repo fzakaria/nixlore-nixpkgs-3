@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sil: init at 1.3.0
-Date: Wed, 14 Feb 2018 20:57:35 +0000
-Message-ID: <34600.c365742735@nixpkgs.nixlore.dev>
-In-Reply-To: <34600@nixpkgs.nixlore.dev>
-References: <34600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] stubby: init at 0.2.1
+Date: Wed, 14 Feb 2018 21:04:17 +0000
+Message-ID: <34975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34600#issuecomment-365742735
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34975
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34600&attempt_id=1e4f1c9f-0f0c-4e3c-9571-43db6dac469a)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/build/source/Sil/src/util.c:238: warning: the use of `tmpnam' is dangerous, better use `mkstemp'
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2i9sqpfwm2l3g1m4pl602wyhr0z3jhy5-Sil-1.3.0
-shrinking /nix/store/2i9sqpfwm2l3g1m4pl602wyhr0z3jhy5-Sil-1.3.0/bin/.sil-wrapped
-strip is /nix/store/xmpjypwjmp2qi1chs5kr0hacnh161ls4-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2i9sqpfwm2l3g1m4pl602wyhr0z3jhy5-Sil-1.3.0/bin
-patching script interpreter paths in /nix/store/2i9sqpfwm2l3g1m4pl602wyhr0z3jhy5-Sil-1.3.0
-checking for references to /build in /nix/store/2i9sqpfwm2l3g1m4pl602wyhr0z3jhy5-Sil-1.3.0...
-/nix/store/2i9sqpfwm2l3g1m4pl602wyhr0z3jhy5-Sil-1.3.0
-```
+Stubby is a local stub resolver that implements RFC 7858, aka DNS-over-TLS. This allow private DNS requests.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34975
+base-commit: 017154391b4a2a4e418640d3a7677274fe981dc9
