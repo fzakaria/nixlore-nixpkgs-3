@@ -1,40 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CUPS on NixOS [Chrome stopped to print]
-Date: Wed, 14 Feb 2018 14:26:45 +0000
-Message-ID: <34963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micawber: init at 0.3.5
+Date: Wed, 14 Feb 2018 14:35:58 +0000
+Message-ID: <34948.rc168191992@nixpkgs.nixlore.dev>
+In-Reply-To: <34948.rc168182099@nixpkgs.nixlore.dev>
+References: <34948@nixpkgs.nixlore.dev> <34948.rc168182099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34963
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34948#discussion_r168191992
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/micawber/default.nix b/pkgs/development/python-modules/micawber/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "micawber";
+> +  version = "0.3.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner  = "coleifer";
+> +    repo   = "micawber";
+> +    rev    = "4754f0088f452c5227f808321a2abc38745dc248";
 
-Chrome stopped to print someday on nixos-unstable
-
-1. Both Chrome and Firefox look for `/run/cups.sock` socket but our CUPS module only creates `/run/cups/cups.sock`
-2. We only listen at `127.0.0.1` by default, but both Chrome and Firefox probe `::1` first. Firefox then fallbacks to `127.0.0.1` but Chrome by some reason doesn't and so it never prints.
-
-### Steps to reproduce
-
-Printing doesn't work in Chrome out of box.
-After adding
-`services.printing.listenAddresses = [ "::1:631" "127.0.0.1:631" ]`
-to config it starts to work again.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.16, NixOS, 18.03.git.6acfa35 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre127867.6acfa356ddc"`
- - nixpkgs: `/home/gnidorah/tmp/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/34963
+changed. thanks!
