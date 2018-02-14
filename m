@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma: 5.11.5 -> 5.12.1
-Date: Wed, 14 Feb 2018 09:32:19 +0000
-Message-ID: <34726.c365546468@nixpkgs.nixlore.dev>
-In-Reply-To: <34726@nixpkgs.nixlore.dev>
-References: <34726@nixpkgs.nixlore.dev>
+Subject: syncthing-inotify is deprecated
+Date: Wed, 14 Feb 2018 09:42:24 +0000
+Message-ID: <34957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34726#issuecomment-365546468
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34957
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mind testing this together with #34936?
+## Issue description
+
+Apparently `syncthing-intofy` is now deprecated[1] and its functionality included in the main syncthing package. I'd do a PR to "fix" this in nixpkgs myself, but I'm not sure how to deal with this kind of situation. For now `syncthing-inotify` still works, but its probably a good idea to switch to the "blessed" solution before 18.03.
+
+@peterhoeg
+
+[1] https://github.com/syncthing/syncthing-inotify
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34957
