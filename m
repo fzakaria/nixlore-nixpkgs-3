@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapmap: init at 0.5.0
-Date: Wed, 14 Feb 2018 01:34:04 +0000
-Message-ID: <34904.closed.1518572044@nixpkgs.nixlore.dev>
-In-Reply-To: <34904@nixpkgs.nixlore.dev>
-References: <34904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-shell-extension-remove-dropdown-arrows: init at v9
+Date: Wed, 14 Feb 2018 01:37:43 +0000
+Message-ID: <34944.c365466967@nixpkgs.nixlore.dev>
+In-Reply-To: <34944@nixpkgs.nixlore.dev>
+References: <34944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34904
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34944#issuecomment-365466967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Next time please use the attribute name in the commit message.
