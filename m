@@ -1,35 +1,34 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kde-open5 outputs an error
-Date: Wed, 14 Feb 2018 14:53:20 +0000
-Message-ID: <34964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xcpc: init at version 20070122
+Date: Wed, 14 Feb 2018 14:56:02 +0000
+Message-ID: <34965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34964
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34965
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-```
-kde-open5 'https://www.google.com'
-Couldn't start kuiserver from org.kde.kuiserver.service: QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kuiserver: No such file or directory")
-```
+libdsk : new , dep for xcpc
+xcpc + caprice32 , small derivations, i put all this in same commit, should be easy to review.
 
-### Steps to reproduce
-Use systemsettings5 to configure URL opening with the default option.
+###### Things done
 
-`kde-open5 'https://www.google.com'`
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34964
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34965
+base-commit: 0eef30247515f107187a67b3d7325699abaa1fa2
