@@ -1,27 +1,31 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwts: init at 18.01.00
-Date: Wed, 14 Feb 2018 17:41:11 +0000
-Message-ID: <34877.rc168254196@nixpkgs.nixlore.dev>
-In-Reply-To: <34877.rc168032395@nixpkgs.nixlore.dev>
-References: <34877@nixpkgs.nixlore.dev> <34877.rc168032395@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Update and introduce Godot and godot_headers
+Date: Wed, 14 Feb 2018 17:45:29 +0000
+Message-ID: <34971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34877#discussion_r168254196
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +, json_c, flex, bison, dtc, pciutils, dmidecode, iasl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "fwts-${version}";
-> +  version = "18.01.00";
-> +
-> +  src = fetchzip {
-> +    url = "http://fwts.ubuntu.com/release/fwts-V18.01.00.tar.gz";
+###### Motivation for this change
 
-Fixed, thanks.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34971
+base-commit: 1317428ca026ec1d438e68cb0308b38028777492
