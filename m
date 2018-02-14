@@ -1,53 +1,54 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinentry: add option to enable pinentry-emacs
-Date: Wed, 14 Feb 2018 22:02:25 +0000
-Message-ID: <34982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinentry: add option to enable pinentry-emacs
+Date: Wed, 14 Feb 2018 22:02:26 +0000
+Message-ID: <34982.patch.616255adf312@nixpkgs.nixlore.dev>
+In-Reply-To: <34982@nixpkgs.nixlore.dev>
+References: <34982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34982/commits/616255adf3128e3883f36a0fca4ae02530a70a14
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I would like to easily build `pinentry-emacs` and use it as my preferred pinentry program for `gpg-agent`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/pinentry/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix          | 4 ++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Note: `nox` test failed due to an issue in `python-gnupg`:
-```
-======================================================================
-ERROR: test_filenames_with_spaces (test_gnupg.GPGTestCase)
-Test that filenames with spaces are correctly handled
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/tmp/nix-build-python2.7-python-gnupg-0.4.1.drv-0/python-gnupg-0.4.1/test_gnupg.py", line 758, in test_filenames_with_spaces
-    self.do_file_encryption_and_decryption(encfname, decfname)
-  File "/tmp/nix-build-python2.7-python-gnupg-0.4.1.drv-0/python-gnupg-0.4.1/test_gnupg.py", line 705, in do_file_encryption_and_decryption
-    armor=False, output=encfname)
-  File "/tmp/nix-build-python2.7-python-gnupg-0.4.1.drv-0/python-gnupg-0.4.1/gnupg.py", line 1372, in encrypt_file
-    raise ValueError('No recipients specified with asymmetric '
-ValueError: No recipients specified with asymmetric encryption
-
-----------------------------------------------------------------------
-Ran 21 tests in 63.728s
-```
-I don't believe the failure is related to this change.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34982
-base-commit: 161253f0e0075163444e17eb1bde77ef4a4c8090
+diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
+index c551a8161aa2..839fb92238fe 100644
+--- a/pkgs/tools/security/pinentry/default.nix
++++ b/pkgs/tools/security/pinentry/default.nix
+@@ -1,5 +1,6 @@
+ { fetchurl, fetchpatch, stdenv, lib, pkgconfig
+-, libgpgerror, libassuan, libcap ? null, libsecret ? null, ncurses ? null, gtk2 ? null, gcr ? null, qt ? null
++, libgpgerror, libassuan, libcap ? null, libsecret ? null, ncurses ? null,  gtk2 ? null, gcr ? null, qt ? null
++, enableEmacs ? false
+ }:
+ 
+ let
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+     (mkEnable (libsecret != null) "libsecret")
+     (mkEnable (ncurses != null)   "pinentry-curses")
+     (mkEnable true                "pinentry-tty")
++    (mkEnable enableEmacs         "pinentry-emacs")
+     (mkEnable (gtk2 != null)      "pinentry-gtk2")
+     (mkEnable (gcr != null)       "pinentry-gnome3")
+     (mkEnable (qt != null)        "pinentry-qt")
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4c48fce84f0..2eeb8961b8ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4145,6 +4145,10 @@ with pkgs;
+     gtk2 = null;
+   };
+ 
++  pinentry_emacs = pinentry_ncurses.override {
++    enableEmacs = true;
++  };
++
+   pinentry_gnome = pinentry_ncurses.override {
+     gcr = gnome3.gcr;
+   };
