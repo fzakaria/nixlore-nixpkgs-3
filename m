@@ -1,15 +1,33 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] menu-cache: 1.0.2 -> 1.1.0
-Date: Wed, 14 Feb 2018 02:52:51 +0000
-Message-ID: <34895.c365479578@nixpkgs.nixlore.dev>
-In-Reply-To: <34895@nixpkgs.nixlore.dev>
-References: <34895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mp3blaster: init at 3.2.6
+Date: Wed, 14 Feb 2018 03:16:15 +0000
+Message-ID: <34950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34895#issuecomment-365479578
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34950
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bad hash causing build failure.
+###### Motivation for this change
+
+Add a package for an excellent old-school mp3 player.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34950
+base-commit: ac8a149e07d014943f7af729b0076e76398f5786
