@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] micawber: init at 0.3.5
-Date: Wed, 14 Feb 2018 19:57:27 +0000
-Message-ID: <34948.rc168292623@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2018 20:02:32 +0000
+Message-ID: <34948.rc168293931@nixpkgs.nixlore.dev>
 In-Reply-To: <34948.rc168182551@nixpkgs.nixlore.dev>
 References: <34948@nixpkgs.nixlore.dev> <34948.rc168182551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34948#discussion_r168292623
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34948#discussion_r168293931
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      micawber also provides functions for parsing blocks of text and html
 > +      and replacing links to videos with rich embedded content.
 
-From the guidelines:
-
-> Don’t include a period at the end. Don’t include newline characters. Capitalise the first character. For brevity, don’t repeat the name of package — just describe what it does.
+That's for the `description`, not for `longDescription`.
