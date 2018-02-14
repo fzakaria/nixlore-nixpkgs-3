@@ -1,28 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeModulesClosure: support firmware
-Date: Wed, 14 Feb 2018 01:07:24 +0000
-Message-ID: <34928.rc168052705@nixpkgs.nixlore.dev>
-In-Reply-To: <34928.patch.8c8dd964ad57@nixpkgs.nixlore.dev>
-References: <34928@nixpkgs.nixlore.dev> <34928.patch.8c8dd964ad57@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] boot.kernel.features: add nixos option for setting kernel features
+Date: Wed, 14 Feb 2018 01:08:52 +0000
+Message-ID: <34791.rc168052950@nixpkgs.nixlore.dev>
+In-Reply-To: <34791.patch.c1e79039f0db@nixpkgs.nixlore.dev>
+References: <34791@nixpkgs.nixlore.dev> <34791.patch.c1e79039f0db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34928#discussion_r168052705
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34791#discussion_r168052950
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
-> @@ -33,4 +33,13 @@ for module in $closure; do
->      echo $target >> $out/insmod-list
->  done
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -6,7 +6,9 @@ let
 >  
-> +mkdir -p $out/lib/firmware
-> +for module in $closure; do
-> +    for i in $(modinfo -F firmware $module); do
-> +        mkdir -p "$out/lib/firmware/$(dirname "$i")"
-> +        echo "firmware: $i"
+>    inherit (config.boot) kernelPatches;
+>  
+> -  inherit (config.boot.kernelPackages) kernel;
+> +  kernel =  config.boot.kernelPackages.kernel.override {
+> +    inherit (config.boot.kernel) features;
+> +  };
 
-Maybe print the name of the module that needs the firmware as well?
-
-LGTM otherwise.
+this override doesn't work at all. besides, it's ugly.
+it should be overridden in `boot.kernelPackages`, a few lines down.
+I'm currently running a build for that.
