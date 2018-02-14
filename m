@@ -1,27 +1,28 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: set CONFIG_SHELL to /bin/sh, fix retained reference to bootstrap
-Date: Wed, 14 Feb 2018 01:04:03 +0000
-Message-ID: <34916.c365460440@nixpkgs.nixlore.dev>
-In-Reply-To: <34916@nixpkgs.nixlore.dev>
-References: <34916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeModulesClosure: support firmware
+Date: Wed, 14 Feb 2018 01:07:24 +0000
+Message-ID: <34928.rc168052705@nixpkgs.nixlore.dev>
+In-Reply-To: <34928.patch.8c8dd964ad57@nixpkgs.nixlore.dev>
+References: <34928@nixpkgs.nixlore.dev> <34928.patch.8c8dd964ad57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34916#issuecomment-365460440
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34928#discussion_r168052705
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've dig deeper here.
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -33,4 +33,13 @@ for module in $closure; do
+>      echo $target >> $out/insmod-list
+>  done
+>  
+> +mkdir -p $out/lib/firmware
+> +for module in $closure; do
+> +    for i in $(modinfo -F firmware $module); do
+> +        mkdir -p "$out/lib/firmware/$(dirname "$i")"
+> +        echo "firmware: $i"
 
-So here's what happens. Both with and without sandbox SHELL is initialized to some bash.
-However xz configure script ignores it and sets it from CONFIG_SHELL. If CONFIG_SHELL is set, then it's used for all the shells.
+Maybe print the name of the module that needs the firmware as well?
 
-Now, what happens when CONFIG_SHELL is unset?
-- configure scans /bin/sh, /bin/ksh, etc, then packages from PATH for available shells
-- first one which is (according to some test) compliant is used as CONFIG_SHELL (and SHELL subsequently)
-- the compliance is, however, strange. It requires some features, but values also some other features
-- in sandbox mode it chooses bash from PATH (the one from bootstrap tools), because it looks like "more featurefull" to configure. /bin/sh is a minimal `ash` shell from busybox (after https://github.com/NixOS/nix/commit/a2d92bb20e82a0957067ede60e91fab256948b41)
-- in non-sandbox mode it chooses /bin/sh (because it's full-featured bash) and comes first in list.
-
-Probably another instance of what https://github.com/NixOS/nixpkgs/pull/34628 should fix, but I'm not sure
+LGTM otherwise.
