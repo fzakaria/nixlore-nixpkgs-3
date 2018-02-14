@@ -1,31 +1,46 @@
-From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
+From: "James Kay" <james@hadean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] godot_headers: set platforms = all
-Date: Wed, 14 Feb 2018 17:45:39 +0000
-Message-ID: <34971.patch.d1d320f49354@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] godot: update patches for 3.0.2
+Date: Wed, 14 Feb 2018 17:45:40 +0000
+Message-ID: <34971.patch.2220b5fe99ac@nixpkgs.nixlore.dev>
 In-Reply-To: <34971@nixpkgs.nixlore.dev>
 References: <34971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971/commits/d1d320f4935408b4535e8d4feaffc69cec2038a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971/commits/2220b5fe99acf5f31f825ee659f23c9b729c228f
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/godot_headers/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tools/godot/pkg_config_additions.patch         | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/godot_headers/default.nix b/pkgs/development/libraries/godot_headers/default.nix
-index c60fbdd3acc0..940882b1742d 100644
---- a/pkgs/development/libraries/godot_headers/default.nix
-+++ b/pkgs/development/libraries/godot_headers/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/GodotNativeTools/godot_headers/";
-     description = "Headers for the Godot API supplied by the GDNative module";
-     license = stdenv.lib.licenses.mit;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.all;
-     maintainers = [ stdenv.lib.maintainers.twey ];
-   };
- }
+diff --git a/pkgs/development/tools/godot/pkg_config_additions.patch b/pkgs/development/tools/godot/pkg_config_additions.patch
+index 4870ec3cd70b..f20226c58190 100644
+--- a/pkgs/development/tools/godot/pkg_config_additions.patch
++++ b/pkgs/development/tools/godot/pkg_config_additions.patch
+@@ -1,15 +1,17 @@
+ +++ build/platform/x11/detect.py
+-@@ -142,3 +142,10 @@
++@@ -142,8 +142,13 @@
+      env.ParseConfig('pkg-config xcursor --cflags --libs')
+      env.ParseConfig('pkg-config xinerama --cflags --libs')
+      env.ParseConfig('pkg-config xrandr --cflags --libs')
++-
++-    if (env['touch']):
+ +    env.ParseConfig('pkg-config xrender --cflags --libs')
+-+    env.ParseConfig('pkg-config xi --cflags --libs')
+ +    env.ParseConfig('pkg-config xext --cflags --libs')
+ +    env.ParseConfig('pkg-config xfixes --cflags --libs')
+-+    env.ParseConfig('pkg-config oslibGLU_combined --cflags')
+ +    env.ParseConfig('pkg-config glu --cflags --libs')
+ +    env.ParseConfig('pkg-config zlib --cflags --libs')
+-
+-     if (env['builtin_openssl'] == 'no'):
+-         # Currently not compatible with OpenSSL 1.1.0+
+++
+++    if (env['touch']):
++         x11_error = os.system("pkg-config xi --modversion > /dev/null ")
++         if (x11_error):
++             print("xi not found.. cannot build with touch. Aborting.")
