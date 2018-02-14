@@ -1,15 +1,20 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopkgs: init at 2017-12-29
-Date: Tue, 13 Feb 2018 18:19:23 +0000
-Message-ID: <33430.r96246316@nixpkgs.nixlore.dev>
-In-Reply-To: <33430@nixpkgs.nixlore.dev>
-References: <33430@nixpkgs.nixlore.dev>
+Subject: Re: callCabal2nix doesn't work anymore
+Date: Wed, 14 Feb 2018 00:41:45 +0000
+Message-ID: <33235.c365455941@nixpkgs.nixlore.dev>
+In-Reply-To: <33235@nixpkgs.nixlore.dev>
+References: <33235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33430#pullrequestreview-96246316
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33235#issuecomment-365455941
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+```
+bash-3.2$ cabal update
+Downloading the latest package list from hackage.haskell.org
+bash-3.2$ cabal2nix cabal://mtl
+cabal2nix: NoHackageTarballFound
+```
