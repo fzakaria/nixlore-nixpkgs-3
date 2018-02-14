@@ -1,40 +1,28 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.geary: 0.12.0 -> 0.12.1
-Date: Wed, 14 Feb 2018 06:33:41 +0000
-Message-ID: <34954.patch.90f7a11d44e1@nixpkgs.nixlore.dev>
-In-Reply-To: <34954@nixpkgs.nixlore.dev>
-References: <34954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graph-easy: init at 0.76
+Date: Wed, 14 Feb 2018 06:42:43 +0000
+Message-ID: <34903.rc168087698@nixpkgs.nixlore.dev>
+In-Reply-To: <34903.rc168030535@nixpkgs.nixlore.dev>
+References: <34903@nixpkgs.nixlore.dev> <34903.rc168030535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34954/commits/90f7a11d44e1dbdc4f0500ef47e22526edbeee93
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34903#discussion_r168087698
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Geary has a new release including several bug fixes and translations.
-See the changelog [1] for the full list of improvements.
+> diff --git a/pkgs/tools/misc/graph-easy/default.nix b/pkgs/tools/misc/graph-easy/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
+> +    sha256 = "d4a2c10aebef663b598ea37f3aa3e3b752acf1fbbb961232c3dbe1155008d1fa";
+> +  };
+> +  
+> +  meta = with stdenv.lib; {
+> +    homepage = http://search.cpan.org/~tels/Graph-Easy/bin/graph-easy;
+> +    description = "render/convert graphs in/from various formats";
 
-[1] https://github.com/GNOME/geary/blob/187561447603654d91c1ca6e4526eb18decb9d17/debian/changelog#L1-L19
----
- pkgs/desktops/gnome-3/misc/geary/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
-index 6243d1b1d5f1..a912fb1c98b2 100644
---- a/pkgs/desktops/gnome-3/misc/geary/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
-@@ -8,11 +8,11 @@ let
-   majorVersion = "0.12";
- in
- stdenv.mkDerivation rec {
--  name = "geary-${majorVersion}.0";
-+  name = "geary-${majorVersion}.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/geary/${majorVersion}/${name}.tar.xz";
--    sha256 = "0ii4qaqfqx90kvqwg0g9jahygkir4mb03ja55fa55yyx6cq0kwff";
-+    sha256 = "12hbpd5j3rb122nrsqmgsg31x82xl0ksm0nmsl614v1dd7crqnh6";
-   };
- 
-   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
+Will do.
+Other question, should this package move to pkgs/tools/graphics ?
