@@ -1,31 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prosody: add package option
-Date: Wed, 14 Feb 2018 20:06:00 +0000
-Message-ID: <34974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prosody: add package option
+Date: Wed, 14 Feb 2018 20:06:01 +0000
+Message-ID: <34974.patch.de74ffb8f86b@nixpkgs.nixlore.dev>
+In-Reply-To: <34974@nixpkgs.nixlore.dev>
+References: <34974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34974/commits/de74ffb8f86b2198ef361f776cfe81a1e7356acb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/prosody.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34974
-base-commit: 9b9eeb53e806198c323f5c327b6d0ad2e6c1cf01
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index f34d8e172b46..9d7e6d6018af 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -179,6 +179,19 @@ in
+         description = "Whether to enable the prosody server";
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        description = "Prosody package to use";
++        default = pkgs.prosody;
++        defaultText = "pkgs.prosody";
++        example = literalExample ''
++          pkgs.prosody.override {
++            withExtraLibs = [ pkgs.luaPackages.lpty ];
++            withCommunityModules = [ "auth_external" ];
++          };
++        '';
++      };
++
+       allowRegistration = mkOption {
+         type = types.bool;
+         default = false;
+@@ -306,7 +319,7 @@ in
+         User = "prosody";
+         Type = "forking";
+         PIDFile = "/var/lib/prosody/prosody.pid";
+-        ExecStart = "${pkgs.prosody}/bin/prosodyctl start";
++        ExecStart = "${cfg.package}/bin/prosodyctl start";
+       };
+     };
+ 
