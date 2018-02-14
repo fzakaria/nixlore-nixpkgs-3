@@ -1,35 +1,60 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A possible solution for screen tearing on nVidia
-Date: Wed, 14 Feb 2018 21:11:24 +0000
-Message-ID: <34977@nixpkgs.nixlore.dev>
+Subject: docker basics don't work on 17.09
+Date: Wed, 14 Feb 2018 21:16:47 +0000
+Message-ID: <34978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34977
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34978
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more of a request for feedback than a proper issue. If you're *not* using nVidia, then this issue is probably uninteresting.
-
 ## Issue description
 
-A lot has been said about screen tearing on nvidia. "It won't be fixed until Wayland", or "This one weird flag will prevent it", or...
-
-None of it ever works great, but it's possible I've found something that works. At a minimum, it's eliminated screen tearing for the specific configuration I'm running; which, after years spent attempting and failing to do, is a wonderful thing.
-
-The particular solution is described in more detail in http://www.thelinuxrain.com/articles/got-tearing-with-proprietary-nvidia-try-this, but in short, to test it:
-
-- Add https://github.com/Baughn/machine-config/blob/master/modules/nvidia.nix to configuration.nix
-- Do something that would cause tearing. You may already have something in mind. If not, https://www.youtube.com/watch?v=5xkNy9gfKOg should work.
-
-What I'd like to do is find out if this is a universal solution. If so, then I believe we should set that setting unconditionally -- as the article says, it's a miniscule drop in performance, in exchange for a much better experience. I can't confirm the overall usefulness without hearing back from other users, though.
-
+I see the following warning in the logs and the simplest Dockerfile doesn't work:
+```
+dockerd[1392]: time="2018-02-14T21:34:21.715068209+01:00" level=warning msg="failed to retrieve docker-runc version: unknown output format: runc version 1.0.0-rc4+dev
+```
 ### Steps to reproduce
+User is in group docker and `virtualization.<snip>.docker.enable = true;` is in configuration.nix.
 
-Buy an nVidia card. Use the proprietary driver. Do essentially anything where tearing would be noticable.
+Dockerfile:
+```
+from ubuntu:latest
+# Set environment variables.
+ENV HOME /root
 
-This may not 'work' on KDE5 with the OpenGL compositor, but often it does. It's always worked on XFCE for me.
+# Define working directory.
+WORKDIR /root
+
+# Define default command.
+CMD ["bash"]
+```
+build script
+```
+docker build -t ubuntu_test_box .
+```
+Running the built container:
+```
+docker run ubuntu_test_box
+```
+`docker ps -a | grep ubuntu_test_box`:
+```
+24da0c037771        ubuntu_test_box     "bash"                   11 minutes ago      Exited (0) 11 minutes ago                       goofy_lewin
+```
+The exit happens without user interaction, i.e. it crashed.
+
+Expected result is a container that stays up until it is terminated.
+
+## Technical details
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/34977
+GitHub: https://github.com/NixOS/nixpkgs/issues/34978
