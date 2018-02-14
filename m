@@ -1,12 +1,12 @@
-From: "James Kay" <james@hadean.com>
+From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] godot: 3.0 -> 3.0.2
-Date: Wed, 14 Feb 2018 17:45:37 +0000
-Message-ID: <34971.patch.5fbbd5e02bf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] godot: fix stupid typo
+Date: Wed, 14 Feb 2018 17:45:38 +0000
+Message-ID: <34971.patch.4708b4e03b9b@nixpkgs.nixlore.dev>
 In-Reply-To: <34971@nixpkgs.nixlore.dev>
 References: <34971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971/commits/5fbbd5e02bf73e3edb589e99b4f95658cf7109cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971/commits/4708b4e03b9bfa18435dbd2eb368c7726e1cb82a
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-index 375638a8220a..b2a4684ffeb5 100644
+index b2a4684ffeb5..3c4914cd7cdd 100644
 --- a/pkgs/development/tools/godot/default.nix
 +++ b/pkgs/development/tools/godot/default.nix
-@@ -10,13 +10,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   name    = "godot-${version}";
--  version = "3.0";
-+  version = "3.0.2";
+@@ -41,14 +41,14 @@ in stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner  = "godotengine";
-     repo   = "godot";
-     rev    = "${version}-stable";
--    sha256 = "1pgs2hghjhs3vkgxsi50i5myr7yac3jhpk4vi4bcra1cvdmkgr39";
-+    sha256 = "1ca1zznb7qqn4vf2nfwb8nww5x0k8fc4lwjvgydr6nr2mn70xka4";
-   };
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp -r bin/godot.x11.tools.64 $out/bin/godot
++    cp bin/godot.x11.tools.* $out/bin/godot
+   '';
  
-   nativeBuildInputs = [ pkgconfig ];
+   meta = {
+     homepage    = "https://godotengine.org";
+     description = "Free and Open Source 2D and 3D game engine";
+     license     = stdenv.lib.licenses.mit;
+-    platforms   = [ "i646-linux" "x86_64-linux" ];
++    platforms   = [ "i686-linux" "x86_64-linux" ];
+     maintainers = [ stdenv.lib.maintainers.twey ];
+   };
+ }
