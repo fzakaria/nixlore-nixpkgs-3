@@ -1,38 +1,35 @@
-From: "robbinch" <robbinch@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: request: kiwix service?
-Date: Thu, 15 Feb 2018 23:44:44 +0000
-Message-ID: <35009.c366100211@nixpkgs.nixlore.dev>
-In-Reply-To: <35009@nixpkgs.nixlore.dev>
-References: <35009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bioconductor: 3.4 -> 3.6
+Date: Thu, 15 Feb 2018 23:52:55 +0000
+Message-ID: <35023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35009#issuecomment-366100211
-X-GitHub-Login: robbinch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35023
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please go ahead! Sadly, I can't spend as much time as I would like on this
-nowadays.
+###### Motivation for this change
 
-On Feb 16, 2018 12:19 AM, "Nicolò Balzarotti" <notifications@github.com>
-wrote:
+Bioconductor was quite out of date because the old expression fetched bioconductor with the same version as R. This is not appropriate as bioconductor versions are not synchronised with R versions. I have updated the expression to explicitly fetch the latest bioconductor (3.6).
 
-Issue description
+I have also updated the R packages as many of the bioconductor packages require the latest CRAN versions.
 
-Kiwix is already in nixpkgs. It provides a web service (available by
-calling kiwix-serve).
-It would be nice to have it as a systemd service
+###### Things done
 
-@robbinch <https://github.com/robbinch>: do you have time? I might do this
-but this would be my service, if you are experienced and have time it would
-be wonderful, else I'll try myself
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Thanks, Nicolò
+---
 
-—
-You are receiving this because you were mentioned.
-Reply to this email directly, view it on GitHub
-<https://github.com/NixOS/nixpkgs/issues/35009>, or mute the thread
-<https://github.com/notifications/unsubscribe-auth/ALvhlEg_qBNoTjHD6REGWutOyEyJbsqeks5tVFkGgaJpZM4SHGx8>
-.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35023
+base-commit: af45f08f07aa22ce68d55e46a876766c42aeb586
