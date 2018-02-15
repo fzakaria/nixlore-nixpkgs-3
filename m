@@ -1,12 +1,12 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] picosat: fixup include for unistd.h
-Date: Thu, 15 Feb 2018 23:04:59 +0000
-Message-ID: <35021.patch.36b27069167a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] picosat: fix ar and ranlib usage for cross
+Date: Thu, 15 Feb 2018 23:05:00 +0000
+Message-ID: <35021.patch.4c767417ea6f@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/36b27069167a9f64cae4162145bf7f1462a53a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/4c767417ea6fe47a266359216e28f110f4f93db8
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/science/logic/picosat/default.nix b/pkgs/applications/science/logic/picosat/default.nix
-index e026cfad218e..cd672ed00e75 100644
+index cd672ed00e75..db252f97916a 100644
 --- a/pkgs/applications/science/logic/picosat/default.nix
 +++ b/pkgs/applications/science/logic/picosat/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0m578rpa5rdn08d10kr4lbsdwp4402hpavrz6n7n53xs517rn5hm";
-   };
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
  
-+  prePatch = ''
-+    substituteInPlace picosat.c --replace "sys/unistd.h" "unistd.h"
-+  '';
+   prePatch = ''
+     substituteInPlace picosat.c --replace "sys/unistd.h" "unistd.h"
 +
-   configurePhase = "./configure.sh --shared --trace";
++    substituteInPlace makefile.in \
++      --replace 'ar rc' '$(AR) rc' \
++      --replace 'ranlib' '$(RANLIB)'
+   '';
  
-   installPhase = ''
+   configurePhase = "./configure.sh --shared --trace";
