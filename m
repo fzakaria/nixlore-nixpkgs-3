@@ -1,59 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] nix: simplify bzip2 dependency, this is handled properly now
-Date: Thu, 15 Feb 2018 23:04:52 +0000
-Message-ID: <35021.patch.3aa61e33bedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] npth: run tests, even if brief
+Date: Thu, 15 Feb 2018 23:04:53 +0000
+Message-ID: <35021.patch.cec99d22f017@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/3aa61e33bedc13f1db6c7b62db76ce2b412340cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/cec99d22f0176e8ea2a85ef20a87b17c589f1f9a
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 16 +---------------
- 1 file changed, 1 insertion(+), 15 deletions(-)
+ pkgs/development/libraries/npth/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index fc731c54f456..91844bdb9dde 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -27,7 +27,7 @@ let
-       ++ lib.optionals (!is20) [ curl perl ]
-       ++ lib.optionals fromGit [ autoreconfHook autoconf-archive bison flex libxml2 libxslt docbook5 docbook5_xsl ];
+diff --git a/pkgs/development/libraries/npth/default.nix b/pkgs/development/libraries/npth/default.nix
+index dc4f4926e9d5..a600938cdbb2 100644
+--- a/pkgs/development/libraries/npth/default.nix
++++ b/pkgs/development/libraries/npth/default.nix
+@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1hmkkp6vzyrh8v01c2ynzf9vwikyagp7p1lxhbnr4ysk3w66jji9";
+   };
  
--    buildInputs = [ curl openssl sqlite xz ]
-+    buildInputs = [ curl openssl sqlite xz bzip2 ]
-       ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
-       ++ lib.optionals fromGit [ brotli ] # Since 1.12
-       ++ lib.optional stdenv.isLinux libseccomp
-@@ -39,15 +39,6 @@ let
- 
-     propagatedBuildInputs = [ boehmgc ];
- 
--    # Note: bzip2 is not passed as a build input, because the unpack phase
--    # would end up using the wrong bzip2 when cross-compiling.
--    # XXX: The right thing would be to reinstate `--with-bzip2' in Nix.
--    postUnpack =
--      '' export CPATH="${bzip2.dev}/include"
--         export LIBRARY_PATH="${bzip2.out}/lib"
--         export CXXFLAGS="-Wno-error=reserved-user-defined-literal"
--      '';
--
-     configureFlags =
-       [ "--with-store-dir=${storeDir}"
-         "--localstatedir=${stateDir}"
-@@ -75,11 +66,6 @@ let
-     separateDebugInfo = stdenv.isLinux;
- 
-     crossAttrs = {
--      postUnpack =
--        '' export CPATH="${bzip2.crossDrv}/include"
--           export NIX_CROSS_LDFLAGS="-L${bzip2.crossDrv}/lib -rpath-link ${bzip2.crossDrv}/lib $NIX_CROSS_LDFLAGS"
--        '';
--
-       configureFlags =
-         ''
-           --with-store-dir=${storeDir} --localstatedir=${stateDir}
++  doCheck = true;
++
+   meta = with stdenv.lib; {
+     description = "The New GNU Portable Threads Library";
+     longDescription = ''
