@@ -1,20 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 0.7.1 -> 0.8.0, install shell completions
-Date: Thu, 15 Feb 2018 18:27:03 +0000
-Message-ID: <34888.c366017871@nixpkgs.nixlore.dev>
-In-Reply-To: <34888@nixpkgs.nixlore.dev>
-References: <34888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make the commit message format a recommendation.
+Date: Thu, 15 Feb 2018 18:31:07 +0000
+Message-ID: <35012.c366019009@nixpkgs.nixlore.dev>
+In-Reply-To: <35012@nixpkgs.nixlore.dev>
+References: <35012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34888#issuecomment-366017871
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35012#issuecomment-366019009
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34888&attempt_id=69373f3e-af78-4c4b-b2c9-f8ead8005779)
-
-Partial log (click to expand)
-```
-/nix/store/wg86xpzayw3gfb78isqdzicp0yfsqk0l-ripgrep-0.8.0
-```
+Ah, OK! Can we update the manual with some explanation of what it's doing then?
