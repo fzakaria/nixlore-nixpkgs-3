@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devpi-server: 4.3.1 -> 4.4.0
-Date: Thu, 15 Feb 2018 21:21:07 +0000
-Message-ID: <34983.c366065521@nixpkgs.nixlore.dev>
-In-Reply-To: <34983@nixpkgs.nixlore.dev>
-References: <34983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: pre5943_52c777a7 -> pre5947_d26b71fd
+Date: Thu, 15 Feb 2018 21:22:48 +0000
+Message-ID: <35015.c366065989@nixpkgs.nixlore.dev>
+In-Reply-To: <35015@nixpkgs.nixlore.dev>
+References: <35015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34983#issuecomment-366065521
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35015#issuecomment-366065989
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34983&attempt_id=18768e47-1f28-45d9-9de1-0b78b65484ff)
-
-Partial log (click to expand)
-```
-SKIP [1] testing/test_main.py:57: condition: sys.version_info < (3,)
-
-=============================== warnings summary ===============================
-None
-  Module already imported so cannot be rewritten: _pytest.pytester
-
--- Docs: http://doc.pytest.org/en/latest/warnings.html
-============================== 2 tests deselected ==============================
-====== 181 passed, 2 skipped, 2 deselected, 1 warnings in 718.71 seconds =======
-/nix/store/2bsc9kdvzhymaw3ii2vg4aiz70qcqbd8-devpi-client-3.1.0
-```
+Superseded by ce35114ee4c2b52a107971e9d2284481a7fba1a5
