@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: pre5943_52c777a7 -> pre5947_d26b71fd
-Date: Thu, 15 Feb 2018 19:00:03 +0000
-Message-ID: <35015.c366027376@nixpkgs.nixlore.dev>
-In-Reply-To: <35015@nixpkgs.nixlore.dev>
-References: <35015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix build of acl and attr from source with unstable Nix
+Date: Thu, 15 Feb 2018 19:11:56 +0000
+Message-ID: <35016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35015#issuecomment-366027376
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35016
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35015&attempt_id=30f298c9-0ee6-406e-90a6-553daa83c54b)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-running test tests/fetchGit.sh... [SKIP]
-running test tests/fetchMercurial.sh... [SKIP]
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-All tests succeeded
-/nix/store/757w9561ckshc4f9hc03bdclncbpaimb-nix-2.0pre5947_d26b71fd
-```
+Because unstable Nix's `/bin/sh` is very barebones it doesn't include `getopts` shell builtin, so we need to use a proper shell for `install-sh` scripts instead.
+
+See also https://github.com/NixOS/nixpkgs/issues/35014
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35016
+base-commit: 64a4a69929815d13c44de40dcdda006caf1e1464
