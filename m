@@ -1,26 +1,27 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] gcc6: try to fix LOCAL_INCLUDE_DIR problem w/musl
-Date: Thu, 15 Feb 2018 23:05:25 +0000
-Message-ID: <35021.patch.fbf41b9ee2b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] gcc5, 7: same fixes as gcc6
+Date: Thu, 15 Feb 2018 23:05:26 +0000
+Message-ID: <35021.patch.f146a3c31661@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/fbf41b9ee2b59847d9f53b4e25033e574c207546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/f146a3c31661e6ed9d4b964d7dd00e7838133d2f
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/6/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/compilers/gcc/5/default.nix | 8 +++++++-
+ pkgs/development/compilers/gcc/7/default.nix | 8 +++++++-
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 7fb2eec3f779..2b0c4bfdde36 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -260,6 +260,7 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
+index 3c0a0e675d5f..47973d9422cb 100644
+--- a/pkgs/development/compilers/gcc/5/default.nix
++++ b/pkgs/development/compilers/gcc/5/default.nix
+@@ -258,16 +258,22 @@ stdenv.mkDerivation ({
        let
          libc = if libcCross != null then libcCross else stdenv.cc.libc;
        in
@@ -28,7 +29,39 @@ index 7fb2eec3f779..2b0c4bfdde36 100644
          '' echo "fixing the \`GLIBC_DYNAMIC_LINKER', \`UCLIBC_DYNAMIC_LINKER', and \`MUSL_DYNAMIC_LINKER' macros..."
             for header in "gcc/config/"*-gnu.h "gcc/config/"*"/"*.h
             do
-@@ -270,6 +271,11 @@ stdenv.mkDerivation ({
+-             grep -q LIBC_DYNAMIC_LINKER "$header" || continue
++             grep -q _DYNAMIC_LINKER "$header" || continue
+              echo "  fixing \`$header'..."
+              sed -i "$header" \
+                  -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g' \
+                  -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
+            done
+         ''
++        + stdenv.lib.optionalString (targetPlatform.libc == "musl")
++        ''
++            sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
++        ''
++        )
+     else null;
+ 
+   # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 73768d651044..3f6aeeeabcd0 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -254,16 +254,22 @@ stdenv.mkDerivation ({
+       let
+         libc = if libcCross != null then libcCross else stdenv.cc.libc;
+       in
++        (
+         '' echo "fixing the \`GLIBC_DYNAMIC_LINKER', \`UCLIBC_DYNAMIC_LINKER', and \`MUSL_DYNAMIC_LINKER' macros..."
+            for header in "gcc/config/"*-gnu.h "gcc/config/"*"/"*.h
+            do
+-             grep -q LIBC_DYNAMIC_LINKER "$header" || continue
++             grep -q _DYNAMIC_LINKER "$header" || continue
+              echo "  fixing \`$header'..."
+              sed -i "$header" \
+                  -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g' \
                   -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
             done
          ''
