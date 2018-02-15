@@ -1,31 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ciderale" <ciderale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox 58: does not produce any sound
-Date: Thu, 15 Feb 2018 22:14:53 +0000
-Message-ID: <34822.c366079682@nixpkgs.nixlore.dev>
-In-Reply-To: <34822@nixpkgs.nixlore.dev>
-References: <34822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graph-tool: 2.16 -> 2.26
+Date: Thu, 15 Feb 2018 22:31:12 +0000
+Message-ID: <34864.c366083736@nixpkgs.nixlore.dev>
+In-Reply-To: <34864@nixpkgs.nixlore.dev>
+References: <34864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34822#issuecomment-366079682
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34864#issuecomment-366083736
+X-GitHub-Login: ciderale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So no, it's another issue. I can't build firefox right now, you could try the patch with something like this
-```nix
-{ pkgs ? import <nixpkgs> { } }:
-
-let
-  patched = pkgs.firefox-unwrapped.overrideDerivation (base: {
-    patches = base.patches ++ [
-      (pkgs.fetchpatch {
-        url    = "https://hg.mozilla.org/mozilla-central/raw-diff/b2a41379cc75/security/sandbox/linux/moz.build";
-        sha256 = "1kdhkx3xaaw3vh5dfl42y0f7gmbis1aqfv0xyqpcq2j8pjmx7afz";
-      })
-    ];
-  });
-
-in 
-  pkgs.wrapFirefox patched { }
-```
+@FRidh Thanks again for your feedback. I think I addressed your comment, but I'm not sure how if I have to press some button to mark the "Change Requested" as done, or if commenting is enough. Let me know if there are still some open points.
