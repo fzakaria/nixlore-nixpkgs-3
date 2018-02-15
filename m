@@ -1,40 +1,29 @@
-From: "Peter Kolloch" <info@eigenvalue.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restic: add completions and man page to package
-Date: Thu, 15 Feb 2018 08:22:31 +0000
-Message-ID: <34996.patch.6760f6dd70e7@nixpkgs.nixlore.dev>
-In-Reply-To: <34996@nixpkgs.nixlore.dev>
-References: <34996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8812au: 4.3.20 -> 5.2.20_25672.20171213
+Date: Thu, 15 Feb 2018 08:23:52 +0000
+Message-ID: <34995.c365855700@nixpkgs.nixlore.dev>
+In-Reply-To: <34995@nixpkgs.nixlore.dev>
+References: <34995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34996/commits/6760f6dd70e7c83e8162d6c04b8faf32afe9bcd0
-X-GitHub-Login: kolloch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34995#issuecomment-365855700
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/restic/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34995&attempt_id=c218fafb-925e-452b-814a-40c66e0c0f13)
 
-diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-index 40d8e0a4fbc4..b7422e311b09 100644
---- a/pkgs/tools/backup/restic/default.nix
-+++ b/pkgs/tools/backup/restic/default.nix
-@@ -19,8 +19,16 @@ buildGoPackage rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $bin/bin/
-+    mkdir -p \
-+      $bin/bin \
-+      $bin/etc/bash_completion.d \
-+      $bin/share/zsh/vendor-completions \
-+      $bin/share/man/man1
-     cp restic $bin/bin/
-+    $bin/bin/restic generate \
-+      --bash-completion $bin/etc/bash_completion.d/restic.sh \
-+      --zsh-completion $bin/share/zsh/vendor-completions/restic.sh \
-+      --man $bin/share/man/man1
-   '';
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/f25d5shx59by765gz5qgk7xm942ims53-rtl8812au-4.9.81-5.2.20_25672.20171213
+shrinking /nix/store/f25d5shx59by765gz5qgk7xm942ims53-rtl8812au-4.9.81-5.2.20_25672.20171213/lib/modules/4.9.81/kernel/net/wireless/8812au.ko
+wrong ELF type
+stripping (with flags -S) in /nix/store/f25d5shx59by765gz5qgk7xm942ims53-rtl8812au-4.9.81-5.2.20_25672.20171213/lib
+patching script interpreter paths in /nix/store/f25d5shx59by765gz5qgk7xm942ims53-rtl8812au-4.9.81-5.2.20_25672.20171213
+checking for references to /build in /nix/store/f25d5shx59by765gz5qgk7xm942ims53-rtl8812au-4.9.81-5.2.20_25672.20171213...
+wrong ELF type
+/nix/store/f25d5shx59by765gz5qgk7xm942ims53-rtl8812au-4.9.81-5.2.20_25672.20171213
+/nix/store/sh1m03y1ap26x8qhdpngzrcyk4z19yqh-rtl8812au-4.15-5.2.20_25672.20171213
+```
