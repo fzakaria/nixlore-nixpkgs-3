@@ -1,106 +1,114 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] make-bootstrap-tools: initial musl support, less glibc-specific
-Date: Thu, 15 Feb 2018 23:05:19 +0000
-Message-ID: <35021.patch.0ac504227d1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] for now, copy bootstrap-tools instead of modify in-place
+Date: Thu, 15 Feb 2018 23:05:20 +0000
+Message-ID: <35021.patch.a0af2aadb6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/0ac504227d1ac76a247bd42a432a6a017299dba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/a0af2aadb6aed0221de594026e4ba7af90524c3b
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 49 +++++++++++++---------
- 1 file changed, 30 insertions(+), 19 deletions(-)
+ .../linux/bootstrap-tools-musl/default.nix    | 18 ++++++
+ .../scripts/unpack-bootstrap-tools.sh         | 63 +++++++++++++++++++
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
+ create mode 100644 pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index aba6e144b81a..aae0c135d30e 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -4,7 +4,7 @@
- 
- let
-   pkgs = import ../../.. { inherit localSystem crossSystem; };
--  glibc = if pkgs.hostPlatform != pkgs.buildPlatform
-+  libc = if pkgs.hostPlatform != pkgs.buildPlatform
-           then pkgs.libcCross
-           else pkgs.glibc;
- in with pkgs; rec {
-@@ -46,29 +46,30 @@ in with pkgs; rec {
-         set -x
-         mkdir -p $out/bin $out/lib $out/libexec
- 
-+      '' + (if (targetPlatform.libc == "glibc") then ''
-         # Copy what we need of Glibc.
--        cp -d ${glibc.out}/lib/ld*.so* $out/lib
--        cp -d ${glibc.out}/lib/libc*.so* $out/lib
--        cp -d ${glibc.out}/lib/libc_nonshared.a $out/lib
--        cp -d ${glibc.out}/lib/libm*.so* $out/lib
--        cp -d ${glibc.out}/lib/libdl*.so* $out/lib
--        cp -d ${glibc.out}/lib/librt*.so*  $out/lib
--        cp -d ${glibc.out}/lib/libpthread*.so* $out/lib
--        cp -d ${glibc.out}/lib/libnsl*.so* $out/lib
--        cp -d ${glibc.out}/lib/libutil*.so* $out/lib
--        cp -d ${glibc.out}/lib/libnss*.so* $out/lib
--        cp -d ${glibc.out}/lib/libresolv*.so* $out/lib
--        cp -d ${glibc.out}/lib/crt?.o $out/lib
--
--        cp -rL ${glibc.dev}/include $out
-+        cp -d ${libc.out}/lib/ld*.so* $out/lib
-+        cp -d ${libc.out}/lib/libc*.so* $out/lib
-+        cp -d ${libc.out}/lib/libc_nonshared.a $out/lib
-+        cp -d ${libc.out}/lib/libm*.so* $out/lib
-+        cp -d ${libc.out}/lib/libdl*.so* $out/lib
-+        cp -d ${libc.out}/lib/librt*.so*  $out/lib
-+        cp -d ${libc.out}/lib/libpthread*.so* $out/lib
-+        cp -d ${libc.out}/lib/libnsl*.so* $out/lib
-+        cp -d ${libc.out}/lib/libutil*.so* $out/lib
-+        cp -d ${libc.out}/lib/libnss*.so* $out/lib
-+        cp -d ${libc.out}/lib/libresolv*.so* $out/lib
-+        cp -d ${libc.out}/lib/crt?.o $out/lib
+diff --git a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
+new file mode 100644
+index 000000000000..6118585d545f
+--- /dev/null
++++ b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
+@@ -0,0 +1,18 @@
++{ system, bootstrapFiles }:
 +
-+        cp -rL ${libc.dev}/include $out
-         chmod -R u+w "$out"
- 
--        # glibc can contain linker scripts: find them, copy their deps,
-+        # libc can contain linker scripts: find them, copy their deps,
-         # and get rid of absolute paths (nuke-refs would make them useless)
-         local lScripts=$(grep --files-with-matches --max-count=1 'GNU ld script' -R "$out/lib")
--        cp -d -t "$out/lib/" $(cat $lScripts | tr " " "\n" | grep -F '${glibc.out}' | sort -u)
-+        cp -d -t "$out/lib/" $(cat $lScripts | tr " " "\n" | grep -F '${libc.out}' | sort -u)
-         for f in $lScripts; do
--          substituteInPlace "$f" --replace '${glibc.out}/lib/' ""
-+          substituteInPlace "$f" --replace '${libc.out}/lib/' ""
-         done
- 
-         # Hopefully we won't need these.
-@@ -76,7 +77,17 @@ in with pkgs; rec {
-         find $out/include -name .install -exec rm {} \;
-         find $out/include -name ..install.cmd -exec rm {} \;
-         mv $out/include $out/include-glibc
-+    '' else if (targetPlatform.libc == "musl") then ''
-+        # Copy what we need from musl
-+        cp ${libc.out}/lib/* $out/lib
-+        cp -rL ${libc.dev}/include $out
-+        chmod -R u+w "$out"
- 
-+        rm -rf $out/include/mtd $out/include/rdma $out/include/sound $out/include/video
-+        find $out/include -name .install -exec rm {} \;
-+        find $out/include -name ..install.cmd -exec rm {} \;
-+    '' else throw "unsupported libc for bootstrap tools")
-+    + ''
-         # Copy coreutils, bash, etc.
-         cp ${coreutilsMinimal.out}/bin/* $out/bin
-         (cd $out/bin && rm vdir dir sha*sum pinky factor pathchk runcon shuf who whoami shred users)
-@@ -115,7 +126,7 @@ in with pkgs; rec {
-         cp -rd ${gcc.cc.out}/libexec/* $out/libexec
-         chmod -R u+w $out/libexec
-         rm -rf $out/libexec/gcc/*/*/plugin
--        mkdir $out/include
-+        mkdir -p $out/include
-         cp -rd ${gcc.cc.out}/include/c++ $out/include
-         chmod -R u+w $out/include
-         rm -rf $out/include/c++/*/ext/pb_ds
++derivation {
++  name = "bootstrap-tools";
++
++  builder = bootstrapFiles.busybox;
++
++  args = [ "ash" "-e" ./scripts/unpack-bootstrap-tools.sh ];
++
++  tarball = bootstrapFiles.bootstrapTools;
++
++  inherit system;
++
++  # Needed by the GCC wrapper.
++  langC = true;
++  langCC = true;
++  isGNU = true;
++}
+diff --git a/pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh
+new file mode 100644
+index 000000000000..85e74aea89ef
+--- /dev/null
++++ b/pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh
+@@ -0,0 +1,63 @@
++# Unpack the bootstrap tools tarball.
++echo Unpacking the bootstrap tools...
++$builder mkdir $out
++< $tarball $builder unxz | $builder tar x -C $out
++
++# Set the ELF interpreter / RPATH in the bootstrap binaries.
++echo Patching the bootstrap tools...
++
++if test -f $out/lib/ld.so.?; then
++   # MIPS case
++   LD_BINARY=$out/lib/ld.so.?
++else
++   # i686, x86_64 and armv5tel
++   LD_BINARY=$out/lib/ld-*so.?
++fi
++
++# On x86_64, ld-linux-x86-64.so.2 barfs on patchelf'ed programs.  So
++# use a copy of patchelf.
++LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/bin/patchelf .
++
++for i in $out/bin/* $out/libexec/gcc/*/*/*; do
++    if [ -L "$i" ]; then continue; fi
++    if [ -z "${i##*/liblto*}" ]; then continue; fi
++    echo patching "$i"
++    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
++        ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
++done
++
++for i in $out/lib/librt-*.so $out/lib/libpcre*; do
++    if [ -L "$i" ]; then continue; fi
++    echo patching "$i"
++    $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
++done
++
++# Fix the libc linker script.
++export PATH=$out/bin
++cat $out/lib/libc.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libc.so.tmp
++mv $out/lib/libc.so.tmp $out/lib/libc.so
++cat $out/lib/libpthread.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libpthread.so.tmp
++mv $out/lib/libpthread.so.tmp $out/lib/libpthread.so
++
++# Provide some additional symlinks.
++ln -s bash $out/bin/sh
++ln -s bzip2 $out/bin/bunzip2
++
++# Provide a gunzip script.
++cat > $out/bin/gunzip <<EOF
++#!$out/bin/sh
++exec $out/bin/gzip -d "\$@"
++EOF
++chmod +x $out/bin/gunzip
++
++# Provide fgrep/egrep.
++echo "#! $out/bin/sh" > $out/bin/egrep
++echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
++echo "#! $out/bin/sh" > $out/bin/fgrep
++echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
++
++# Provide xz (actually only xz -d will work).
++echo "#! $out/bin/sh" > $out/bin/xz
++echo "exec $builder unxz \"\$@\"" >> $out/bin/xz
++
++chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/xz
