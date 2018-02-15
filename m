@@ -1,20 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] devpi-server: 4.3.1 -> 4.4.0
-Date: Thu, 15 Feb 2018 11:05:02 +0000
-Message-ID: <34983.c365894912@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2018 11:08:01 +0000
+Message-ID: <34983.c365895577@nixpkgs.nixlore.dev>
 In-Reply-To: <34983@nixpkgs.nixlore.dev>
 References: <34983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34983#issuecomment-365894912
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34983#issuecomment-365895577
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34983&attempt_id=16af9a1b-f866-4817-978e-d410c15153fd)
-
-Partial log (click to expand)
-```
-/nix/store/2knlddx6rajcfhhhbmlvwfdnbsp5514h-devpi-server-4.4.0
-```
+I think the tests fail because 404, the number, does not longer match `<Response [404]>`, the object.
+These are minor bugs, I would disable those tests using `pytest -k` option (see nixpkgs for examples) and report those upstream.
