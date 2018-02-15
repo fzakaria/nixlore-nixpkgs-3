@@ -1,35 +1,30 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] musl: multiple outputs
-Date: Thu, 15 Feb 2018 23:05:03 +0000
-Message-ID: <35021.patch.290c62e74956@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] bintools-wrapper: teach about musl dynamic linkers
+Date: Thu, 15 Feb 2018 23:05:04 +0000
+Message-ID: <35021.patch.d5916a84cf60@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/290c62e74956f2dc98ce2a1adac0b5d8e6b5ab80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/d5916a84cf60398f6b10676a8c26b9c09d85f4d5
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/musl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/build-support/bintools-wrapper/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index aaef5315b0f0..9abfcd7adf6a 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -23,8 +23,12 @@ stdenv.mkDerivation rec {
-     "--enable-shared"
-     "--enable-static"
-     "CFLAGS=-fstack-protector-strong"
-+    # Fix cycle between outputs
-+    "--disable-wrapper"
-   ];
- 
-+  outputs = [ "out" "dev" ];
-+
-   dontDisableStatic = true;
- 
-   meta = {
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index bb0e6b82aa5d..48fd8665cb47 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -51,6 +51,7 @@ let
+   # shell glob that ought to match it.
+   dynamicLinker =
+     /**/ if libc == null then null
++    else if targetPlatform.libc == "musl"             then "${libc_lib}/lib/ld-musl-*"
+     else if targetPlatform.system == "i686-linux"     then "${libc_lib}/lib/ld-linux.so.2"
+     else if targetPlatform.system == "x86_64-linux"   then "${libc_lib}/lib/ld-linux-x86-64.so.2"
+     # ARM with a wildcard, which can be "" or "-armhf".
