@@ -1,39 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.aiohttp: clean up dependencies
-Date: Thu, 15 Feb 2018 23:04:11 +0000
-Message-ID: <35021.patch.43795b2cea7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.multidict: clean up dependencies
+Date: Thu, 15 Feb 2018 23:04:12 +0000
+Message-ID: <35021.patch.585a5c1634f6@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/43795b2cea7af32ce12ed0f388a24dafa6de0f68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/585a5c1634f6e3c32ccb4654b66a0279a665b1ac
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/multidict/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index bea839f49e3d..f831679294a4 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -9,7 +9,6 @@
- , idna-ssl
- , pytest
- , gunicorn
--, pytest-raisesregexp
- , pytest-mock
+diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
+index 7eaa0962b44f..38facc966589 100644
+--- a/pkgs/development/python-modules/multidict/default.nix
++++ b/pkgs/development/python-modules/multidict/default.nix
+@@ -1,8 +1,7 @@
+ { lib
+ , fetchPypi
+ , buildPythonPackage
+-, cython
+-, pytest, psutil, pytestrunner
++, pytest, pytestrunner
+ , isPy3k
  }:
  
-@@ -24,7 +23,7 @@ buildPythonPackage rec {
+@@ -15,8 +14,7 @@ buildPythonPackage rec {
+     sha256 = "0liazqlyk2nmr82nhiw2z72j7bjqxaisifkj476msw140d4i4i7v";
+   };
  
-   disabled = pythonOlder "3.4";
+-  buildInputs = [ cython ];
+-  checkInputs = [ pytest psutil pytestrunner ];
++  checkInputs = [ pytest pytestrunner ];
  
--  checkInputs = [ pytest gunicorn pytest-raisesregexp pytest-mock ];
-+  checkInputs = [ pytest gunicorn pytest-mock ];
+   disabled = !isPy3k;
  
-   propagatedBuildInputs = [ async-timeout chardet multidict yarl ]
-     ++ lib.optional (pythonOlder "3.7") idna-ssl;
