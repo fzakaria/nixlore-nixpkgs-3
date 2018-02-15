@@ -1,114 +1,140 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] for now, copy bootstrap-tools instead of modify in-place
-Date: Thu, 15 Feb 2018 23:05:20 +0000
-Message-ID: <35021.patch.a0af2aadb6ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] bootstrap-tools-musl: WIP
+Date: Thu, 15 Feb 2018 23:05:21 +0000
+Message-ID: <35021.patch.0e16989d398d@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/a0af2aadb6aed0221de594026e4ba7af90524c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/0e16989d398d4bd5ea587f3b3fe01e2e47342b5d
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/bootstrap-tools-musl/default.nix    | 18 ++++++
- .../scripts/unpack-bootstrap-tools.sh         | 63 +++++++++++++++++++
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
- create mode 100644 pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh
+ .../linux/bootstrap-tools-musl/default.nix    |  2 +-
+ .../scripts/unpack-bootstrap-tools.sh         | 13 +++++----
+ pkgs/stdenv/linux/make-bootstrap-tools.nix    | 29 +++++++++++++++----
+ 3 files changed, 31 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
-new file mode 100644
-index 000000000000..6118585d545f
---- /dev/null
+index 6118585d545f..fbadd4471947 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
 +++ b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
-@@ -0,0 +1,18 @@
-+{ system, bootstrapFiles }:
-+
-+derivation {
-+  name = "bootstrap-tools";
-+
-+  builder = bootstrapFiles.busybox;
-+
-+  args = [ "ash" "-e" ./scripts/unpack-bootstrap-tools.sh ];
-+
-+  tarball = bootstrapFiles.bootstrapTools;
-+
-+  inherit system;
-+
-+  # Needed by the GCC wrapper.
-+  langC = true;
-+  langCC = true;
-+  isGNU = true;
-+}
+@@ -14,5 +14,5 @@ derivation {
+   # Needed by the GCC wrapper.
+   langC = true;
+   langCC = true;
+-  isGNU = true;
++  isGNU = false;
+ }
 diff --git a/pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh
-new file mode 100644
-index 000000000000..85e74aea89ef
---- /dev/null
+index 85e74aea89ef..8b5070dc6d6f 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh
 +++ b/pkgs/stdenv/linux/bootstrap-tools-musl/scripts/unpack-bootstrap-tools.sh
-@@ -0,0 +1,63 @@
-+# Unpack the bootstrap tools tarball.
-+echo Unpacking the bootstrap tools...
-+$builder mkdir $out
-+< $tarball $builder unxz | $builder tar x -C $out
-+
-+# Set the ELF interpreter / RPATH in the bootstrap binaries.
-+echo Patching the bootstrap tools...
-+
-+if test -f $out/lib/ld.so.?; then
-+   # MIPS case
-+   LD_BINARY=$out/lib/ld.so.?
-+else
-+   # i686, x86_64 and armv5tel
-+   LD_BINARY=$out/lib/ld-*so.?
-+fi
-+
-+# On x86_64, ld-linux-x86-64.so.2 barfs on patchelf'ed programs.  So
-+# use a copy of patchelf.
-+LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/bin/patchelf .
-+
-+for i in $out/bin/* $out/libexec/gcc/*/*/*; do
-+    if [ -L "$i" ]; then continue; fi
-+    if [ -z "${i##*/liblto*}" ]; then continue; fi
-+    echo patching "$i"
-+    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
-+        ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
-+done
-+
-+for i in $out/lib/librt-*.so $out/lib/libpcre*; do
-+    if [ -L "$i" ]; then continue; fi
-+    echo patching "$i"
-+    $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
-+done
+@@ -26,18 +26,19 @@ for i in $out/bin/* $out/libexec/gcc/*/*/*; do
+         ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
+ done
+ 
+-for i in $out/lib/librt-*.so $out/lib/libpcre*; do
++for i in $out/lib/libiconv*.so $out/lib/libpcre* $out/lib/libc.so; do
+     if [ -L "$i" ]; then continue; fi
+     echo patching "$i"
+     $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
+ done
+ 
+-# Fix the libc linker script.
+ export PATH=$out/bin
+-cat $out/lib/libc.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libc.so.tmp
+-mv $out/lib/libc.so.tmp $out/lib/libc.so
+-cat $out/lib/libpthread.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libpthread.so.tmp
+-mv $out/lib/libpthread.so.tmp $out/lib/libpthread.so
 +
 +# Fix the libc linker script.
-+export PATH=$out/bin
-+cat $out/lib/libc.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libc.so.tmp
-+mv $out/lib/libc.so.tmp $out/lib/libc.so
-+cat $out/lib/libpthread.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libpthread.so.tmp
-+mv $out/lib/libpthread.so.tmp $out/lib/libpthread.so
-+
-+# Provide some additional symlinks.
-+ln -s bash $out/bin/sh
-+ln -s bzip2 $out/bin/bunzip2
-+
-+# Provide a gunzip script.
-+cat > $out/bin/gunzip <<EOF
-+#!$out/bin/sh
-+exec $out/bin/gzip -d "\$@"
-+EOF
-+chmod +x $out/bin/gunzip
-+
-+# Provide fgrep/egrep.
-+echo "#! $out/bin/sh" > $out/bin/egrep
-+echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
-+echo "#! $out/bin/sh" > $out/bin/fgrep
-+echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
-+
-+# Provide xz (actually only xz -d will work).
-+echo "#! $out/bin/sh" > $out/bin/xz
-+echo "exec $builder unxz \"\$@\"" >> $out/bin/xz
-+
-+chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/xz
++#cat $out/lib/libc.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libc.so.tmp
++#mv $out/lib/libc.so.tmp $out/lib/libc.so
++#cat $out/lib/libpthread.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libpthread.so.tmp
++#mv $out/lib/libpthread.so.tmp $out/lib/libpthread.so
+ 
+ # Provide some additional symlinks.
+ ln -s bash $out/bin/sh
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index aae0c135d30e..b659e259ee1a 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -46,7 +46,7 @@ in with pkgs; rec {
+         set -x
+         mkdir -p $out/bin $out/lib $out/libexec
+ 
+-      '' + (if (targetPlatform.libc == "glibc") then ''
++      '' + (if (hostPlatform.libc == "glibc") then ''
+         # Copy what we need of Glibc.
+         cp -d ${libc.out}/lib/ld*.so* $out/lib
+         cp -d ${libc.out}/lib/libc*.so* $out/lib
+@@ -77,7 +77,7 @@ in with pkgs; rec {
+         find $out/include -name .install -exec rm {} \;
+         find $out/include -name ..install.cmd -exec rm {} \;
+         mv $out/include $out/include-glibc
+-    '' else if (targetPlatform.libc == "musl") then ''
++    '' else if (hostPlatform.libc == "musl") then ''
+         # Copy what we need from musl
+         cp ${libc.out}/lib/* $out/lib
+         cp -rL ${libc.dev}/include $out
+@@ -86,6 +86,7 @@ in with pkgs; rec {
+         rm -rf $out/include/mtd $out/include/rdma $out/include/sound $out/include/video
+         find $out/include -name .install -exec rm {} \;
+         find $out/include -name ..install.cmd -exec rm {} \;
++        mv $out/include $out/include-libc
+     '' else throw "unsupported libc for bootstrap tools")
+     + ''
+         # Copy coreutils, bash, etc.
+@@ -137,6 +138,8 @@ in with pkgs; rec {
+         cp -d ${libmpc.out}/lib/libmpc*.so* $out/lib
+         cp -d ${zlib.out}/lib/libz.so* $out/lib
+         cp -d ${libelf}/lib/libelf.so* $out/lib
++      '' + lib.optionalString (hostPlatform.libc == "musl") ''
++        cp -d ${libiconv.out}/lib/libiconv*.so* $out/lib
+ 
+       '' + lib.optionalString (hostPlatform != buildPlatform) ''
+         # These needed for cross but not native tools because the stdenv
+@@ -200,10 +203,17 @@ in with pkgs; rec {
+     bootstrapTools = runCommand "bootstrap-tools.tar.xz" {} "cp ${build}/on-server/bootstrap-tools.tar.xz $out";
+   };
+ 
+-  bootstrapTools = import ./bootstrap-tools {
+-    inherit (hostPlatform) system;
+-    inherit bootstrapFiles;
+-  };
++  bootstrapTools = if (hostPlatform.libc == "glibc") then
++    import ./bootstrap-tools {
++      inherit (hostPlatform) system;
++      inherit bootstrapFiles;
++    }
++    else if (hostPlatform.libc == "musl") then
++    import ./bootstrap-tools-musl {
++      inherit (hostPlatform) system;
++      inherit bootstrapFiles;
++    }
++    else throw "unsupported libc";
+ 
+   test = derivation {
+     name = "test-bootstrap-tools";
+@@ -226,10 +236,17 @@ in with pkgs; rec {
+       grep --version
+       gcc --version
+ 
++    '' + lib.optionalString (hostPlatform.libc == "glibc") ''
+       ldlinux=$(echo ${bootstrapTools}/lib/ld-linux*.so.?)
+       export CPP="cpp -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools}"
+       export CC="gcc -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
+       export CXX="g++ -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
++    '' + lib.optionalString (hostPlatform.libc == "musl") ''
++      ldmusl=$(echo ${bootstrapTools}/lib/ld-musl*.so.?)
++      export CPP="cpp -idirafter ${bootstrapTools}/include-libc -B${bootstrapTools}"
++      export CC="gcc -idirafter ${bootstrapTools}/include-libc -B${bootstrapTools} -Wl,-dynamic-linker,$ldmusl -Wl,-rpath,${bootstrapTools}/lib"
++      export CXX="g++ -idirafter ${bootstrapTools}/include-libc -B${bootstrapTools} -Wl,-dynamic-linker,$ldmusl -Wl,-rpath,${bootstrapTools}/lib"
++    '' + ''
+ 
+       echo '#include <stdio.h>' >> foo.c
+       echo '#include <limits.h>' >> foo.c
