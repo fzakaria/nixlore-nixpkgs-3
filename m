@@ -1,17 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Safe" auto-upgrades
-Date: Thu, 15 Feb 2018 15:51:13 +0000
-Message-ID: <34902.c365969316@nixpkgs.nixlore.dev>
-In-Reply-To: <34902@nixpkgs.nixlore.dev>
-References: <34902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] caprice32 : init at unstable-2018-02-10
+Date: Thu, 15 Feb 2018 16:03:41 +0000
+Message-ID: <35008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902#issuecomment-365969316
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35008
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg So you think it is better to include some modules that help the monitoring distinguish failures related to upgrades and also start an automatic rollback when an upgrade causes a problem?
+###### Motivation for this change
 
-I guess in the ideal world some of the checks could be done before finalising the upgrade…
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35008
+base-commit: 017154391b4a2a4e418640d3a7677274fe981dc9
