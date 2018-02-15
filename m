@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncurses6: 20171125 -> 6.1
-Date: Wed, 14 Feb 2018 22:12:11 +0000
-Message-ID: <34477.c365762103@nixpkgs.nixlore.dev>
-In-Reply-To: <34477@nixpkgs.nixlore.dev>
-References: <34477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rofi: 1.4.2 -> 1.5.0
+Date: Thu, 15 Feb 2018 07:38:04 +0000
+Message-ID: <34519.c365847142@nixpkgs.nixlore.dev>
+In-Reply-To: <34519@nixpkgs.nixlore.dev>
+References: <34519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34477#issuecomment-365762103
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519#issuecomment-365847142
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-repology stats on 6.1 adoption elsewhere: https://repology.org/metapackage/ncurses/information
+According to the logs on `x86_64` one test fails.
