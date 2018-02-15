@@ -1,31 +1,49 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] busybox: fixup after musl multiple outputs
-Date: Thu, 15 Feb 2018 23:05:09 +0000
-Message-ID: <35021.patch.d4a2e336b4f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] fish: on musl use musl-getent
+Date: Thu, 15 Feb 2018 23:05:10 +0000
+Message-ID: <35021.patch.172af30d8a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/d4a2e336b4f126525f9e88dbf857dbaeb0d17d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/172af30d8a3d19749bbf00aa09e487510205ff01
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/busybox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/fish/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 5a485cdcf9fe..35237d713904 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 490832d31d8b..3078dd2dcab3 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, coreutils, utillinux,
+   nettools, kbd, bc, which, gnused, gnugrep,
+-  groff, man-db, glibc, libiconv, pcre2,
++  groff, man-db, glibc, musl-getent, libiconv, pcre2,
+   gettext, ncurses, python3
  
-   postConfigure = lib.optionalString useMusl ''
--    makeFlagsArray+=("CC=${stdenv.cc.targetPrefix}gcc -isystem ${musl}/include -B${musl}/lib -L${musl}/lib")
-+    makeFlagsArray+=("CC=${stdenv.cc.targetPrefix}gcc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
-   '';
+   , writeText
+@@ -12,6 +12,9 @@
+ with stdenv.lib;
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ let
++  getent = if stdenv.hostPlatform.isMusl
++             then "${musl-getent}/bin/getent"
++             else "${glibc.bin}/bin/getent";
+   etcConfigAppendixText = ''
+     ############### ↓ Nix hook for sourcing /etc/fish/config.fish ↓ ###############
+     #                                                                             #
+@@ -142,7 +145,7 @@ let
+       sed -e "s| ul| ${utillinux}/bin/ul|" \
+           -i "$out/share/fish/functions/__fish_print_help.fish"
+       for cur in $out/share/fish/functions/*.fish; do
+-        sed -e "s|/usr/bin/getent|${glibc.bin}/bin/getent|" \
++        sed -e "s|/usr/bin/getent|${getent}|" \
+             -i "$cur"
+       done
+ 
