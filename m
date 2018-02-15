@@ -1,80 +1,99 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] bash: fix on musl
-Date: Thu, 15 Feb 2018 23:05:15 +0000
-Message-ID: <35021.patch.b42c8af907f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] attr: patch to fix headers w/musl
+Date: Thu, 15 Feb 2018 23:05:16 +0000
+Message-ID: <35021.patch.65c9c38a21c0@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/b42c8af907f66127119ff47eeff8e63a9b5615d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/65c9c38a21c0b944ddcf1cd014663d6ee40b6793
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/bash/4.4.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/attr/default.nix   |  4 +-
+ .../libraries/attr/fix-headers-musl.patch     | 54 +++++++++++++++++++
+ 2 files changed, 57 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/attr/fix-headers-musl.patch
 
-diff --git a/pkgs/shells/bash/4.4.nix b/pkgs/shells/bash/4.4.nix
-index 5635c6a73bed..63c7fbc7a0e0 100644
---- a/pkgs/shells/bash/4.4.nix
-+++ b/pkgs/shells/bash/4.4.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPackages
--, fetchurl, readline70 ? null, texinfo ? null, binutils ? null, bison
-+, fetchurl, readline70 ? null, texinfo ? null, binutils ? null, bison, autoconf
- , buildPlatform, hostPlatform
- , interactive ? false
- }:
-@@ -51,7 +51,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
+index 6a94cb0c0e23..05d9b842e654 100644
+--- a/pkgs/development/libraries/attr/default.nix
++++ b/pkgs/development/libraries/attr/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, gettext }:
++{ stdenv, fetchurl, gettext, targetPlatform }:
  
-   patchFlags = "-p0";
+ stdenv.mkDerivation rec {
+   name = "attr-2.4.47";
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
  
--  patches = upstreamPatches;
-+  patches = upstreamPatches
-+    # https://lists.gnu.org/archive/html/bug-bash/2016-10/msg00006.html
-+    ++ optional (hostPlatform.libc == "musl") (fetchurl {
-+      url = "https://lists.gnu.org/archive/html/bug-bash/2016-10/patchJxugOXrY2y.patch";
-+      sha256 = "1m4v9imidb1cc1h91f2na0b8y9kc5c5fgmpvy9apcyv2kbdcghg1";
-+  });
+   installTargets = "install install-lib install-dev";
  
-   postPatch = optionalString hostPlatform.isCygwin "patch -p2 < ${./cygwin-bash-4.4.11-2.src.patch}";
- 
-@@ -65,13 +70,17 @@ stdenv.mkDerivation rec {
-     "bash_cv_dev_stdin=present"
-     "bash_cv_dev_fd=standard"
-     "bash_cv_termcap_lib=libncurses"
-+  ] ++ optionals (hostPlatform.libc == "musl") [
-+    "--without-bash-malloc"
-+    "--disable-nls"
-   ];
- 
-   # Note: Bison is needed because the patches above modify parse.y.
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [bison]
-     ++ optional (texinfo != null) texinfo
--    ++ optional hostPlatform.isDarwin binutils;
-+    ++ optional hostPlatform.isDarwin binutils
-+    ++ optional (hostPlatform.libc == "musl") autoconf;
- 
-   buildInputs = optional interactive readline70;
- 
-@@ -86,7 +95,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     ln -s bash "$out/bin/sh"
--    rm $out/lib/bash/Makefile.inc
-+    rm -f $out/lib/bash/Makefile.inc
-   '';
- 
-   postFixup = if interactive
-@@ -96,7 +105,7 @@ stdenv.mkDerivation rec {
-     ''
-     # most space is taken by locale data
-     else ''
--      rm -r "$out/share" "$out/bin/bashbug"
-+      rm -rf "$out/share" "$out/bin/bashbug"
-     '';
- 
-   meta = with stdenv.lib; {
++  patches = if (targetPlatform.libc == "musl") then [ ./fix-headers-musl.patch ] else null;
++
+   meta = {
+     homepage = http://savannah.nongnu.org/projects/attr/;
+     description = "Library and tools for manipulating extended attributes";
+diff --git a/pkgs/development/libraries/attr/fix-headers-musl.patch b/pkgs/development/libraries/attr/fix-headers-musl.patch
+new file mode 100644
+index 000000000000..e969f640eeef
+--- /dev/null
++++ b/pkgs/development/libraries/attr/fix-headers-musl.patch
+@@ -0,0 +1,54 @@
++--- attr-2.4.47/include/xattr.h
+++++ attr-2.4.47/include/xattr.h
++@@ -31,33 +31,37 @@
++ #define XATTR_REPLACE 0x2       /* set value, fail if attr does not exist */
++ 
++ 
++-__BEGIN_DECLS
+++#ifdef __cplusplus
+++extern "C" {
+++#endif
++ 
++ extern int setxattr (const char *__path, const char *__name,
++-		      const void *__value, size_t __size, int __flags) __THROW;
+++		      const void *__value, size_t __size, int __flags);
++ extern int lsetxattr (const char *__path, const char *__name,
++-		      const void *__value, size_t __size, int __flags) __THROW;
+++		      const void *__value, size_t __size, int __flags);
++ extern int fsetxattr (int __filedes, const char *__name,
++-		      const void *__value, size_t __size, int __flags) __THROW;
+++		      const void *__value, size_t __size, int __flags);
++ 
++ extern ssize_t getxattr (const char *__path, const char *__name,
++-				void *__value, size_t __size) __THROW;
+++				void *__value, size_t __size);
++ extern ssize_t lgetxattr (const char *__path, const char *__name,
++-				void *__value, size_t __size) __THROW;
+++				void *__value, size_t __size);
++ extern ssize_t fgetxattr (int __filedes, const char *__name,
++-				void *__value, size_t __size) __THROW;
+++				void *__value, size_t __size);
++ 
++ extern ssize_t listxattr (const char *__path, char *__list,
++-				size_t __size) __THROW;
+++				size_t __size);
++ extern ssize_t llistxattr (const char *__path, char *__list,
++-				size_t __size) __THROW;
+++				size_t __size);
++ extern ssize_t flistxattr (int __filedes, char *__list,
++-				size_t __size) __THROW;
+++				size_t __size);
++ 
++-extern int removexattr (const char *__path, const char *__name) __THROW;
++-extern int lremovexattr (const char *__path, const char *__name) __THROW;
++-extern int fremovexattr (int __filedes,   const char *__name) __THROW;
+++extern int removexattr (const char *__path, const char *__name);
+++extern int lremovexattr (const char *__path, const char *__name);
+++extern int fremovexattr (int __filedes,   const char *__name);
++ 
++-__END_DECLS
+++#ifdef __cplusplus
+++}
+++#endif
++ 
++ #endif	/* __XATTR_H__ */
