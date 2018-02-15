@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura: make compatible with darwin
-Date: Thu, 15 Feb 2018 00:09:39 +0000
-Message-ID: <34973.c365787288@nixpkgs.nixlore.dev>
-In-Reply-To: <34973@nixpkgs.nixlore.dev>
-References: <34973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acpica-tools: init at 20180209
+Date: Thu, 15 Feb 2018 00:13:19 +0000
+Message-ID: <34883.rc168351473@nixpkgs.nixlore.dev>
+In-Reply-To: <34883.rc168030382@nixpkgs.nixlore.dev>
+References: <34883@nixpkgs.nixlore.dev> <34883.rc168030382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34973#issuecomment-365787288
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34883#discussion_r168351473
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34973&attempt_id=c8162dcb-5475-4467-ab7c-9b25029e056d)
+> diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "acpidump"
+> +    "acpiexec"
+> +    "acpihelp"
+> +    "acpinames"
+> +    "acpixtract"
+> +  ];
+> +
+> +  buildInputs = [ bison flex ];
 
-Partial log (click to expand)
-```
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-/nix/store/cmc6plgaf5jacnraizmn0kkvym0yga17-zathura-pdf-mupdf-0.3.2/lib/pdf.dylib: fixing dylib
-building '/nix/store/aqd524g1iv4apv6jfm0vj7wdb9mhrmjc-zathura-with-plugins-0.3.8.drv'...
-/nix/store/r3msc34hv9779gxpy0qbdph6k84pnpzd-zathura-with-plugins-0.3.8
-```
+Thanks, fixed.
