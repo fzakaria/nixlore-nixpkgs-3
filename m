@@ -1,31 +1,32 @@
-From: "Yuri Aisaka" <yuri.aisaka@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add bsd to supported platforms
-Date: Thu, 15 Feb 2018 09:14:37 +0000
-Message-ID: <34998.patch.a48ec98abcd8@nixpkgs.nixlore.dev>
-In-Reply-To: <34998@nixpkgs.nixlore.dev>
-References: <34998@nixpkgs.nixlore.dev>
+Subject: gnome3.gnome-disk-utility unable to find parted
+Date: Thu, 15 Feb 2018 09:17:50 +0000
+Message-ID: <34999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34998/commits/a48ec98abcd8dcb83d963fa490479e3c5aea68e3
-X-GitHub-Login: yuriaisaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34999
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-gsl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+I ran gnome3.gnome-disk-utility via `nix-shell -p gnome3.gnome-disk-utility --run gnome-disks`.
+I tried formatting a usb drive (by selecting it on the left, then selected "Format Disk" in the hamburger menu. After pressing the "Format…" button and asking for final confirmation, gnome-disk-utility complains about being unable to find parted. Passing `-p parted` to `nix-shell` doesn't help either.
 
-diff --git a/pkgs/development/libraries/cpp-gsl/default.nix b/pkgs/development/libraries/cpp-gsl/default.nix
-index 1a24b54c0f14..ecd86354ee82 100644
---- a/pkgs/development/libraries/cpp-gsl/default.nix
-+++ b/pkgs/development/libraries/cpp-gsl/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-      use by the C++ Core Guidelines maintained by the Standard C++ Foundation.
-      This package contains Microsoft's implementation of GSL.
-     '';
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
-+    platforms = stdenv.lib.platforms.unix;
-     license = licenses.mit;
-     maintainers = with maintainers; [ yuriaisaka ];
-   };
+![screenshot](https://user-images.githubusercontent.com/183879/36248925-671f878a-1239-11e8-8b5c-267d3c52708f.png)
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.18, NixOS, 18.03.git.e860b65 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre127302.e860b651d6e"`
+ - channels(flokli): `"nixpkgs-unstable-18.03pre123927.5be70c39f3e, nixpkgs-18.03pre123927.5be70c39f3e, nixos-18.03pre123927.5be70c39f3e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/34999
