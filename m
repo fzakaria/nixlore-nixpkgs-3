@@ -1,26 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sil: init at 1.3.0
-Date: Thu, 15 Feb 2018 10:40:59 +0000
-Message-ID: <34600.rc168437590@nixpkgs.nixlore.dev>
-In-Reply-To: <34600.rc168436895@nixpkgs.nixlore.dev>
-References: <34600@nixpkgs.nixlore.dev> <34600.rc168436895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura: make compatible with darwin
+Date: Thu, 15 Feb 2018 10:59:49 +0000
+Message-ID: <34973.c365893713@nixpkgs.nixlore.dev>
+In-Reply-To: <34973@nixpkgs.nixlore.dev>
+References: <34973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34600#discussion_r168437590
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34973#issuecomment-365893713
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/sil/default.nix b/pkgs/games/sil/default.nix
-> @@ -0,0 +1,62 @@
-> +{ stdenv, fetchzip, ncurses, libX11, libXaw, libXt, libXext, libXmu, makeWrapper, writeScript, ... }:
-> +let 
-> +  setup = writeScript "setup" ''
-> +    mkdir -p "$ANGBAND_PATH"
-> +    # Copy all the data files into place
-> +    cp -ar $1/* "$ANGBAND_PATH"
-> +    # The copied files are not writable, make them so
-> +    chmod +w -R "$ANGBAND_PATH"
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34973&attempt_id=8ce1f244-3fd5-4ab5-8ccb-46abf204f823)
 
-Would be a symlink also possible? Only `xtra` is necessary right?
+Partial log (click to expand)
+```
+   Compiling rustc_save_analysis v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_save_analysis)
+   Compiling rustc_privacy v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_privacy)
+   Compiling rustc_borrowck v0.0.0 (file:///build/rustc-1.22.1-src/src/librustc_borrowck)
+building of '/nix/store/1vbyjba76gw7jcs9g5sqyb2bxsb0xpln-rustc-1.22.1.drv' timed out after 3200 seconds
+cannot build derivation '/nix/store/wjjfbzq8gfxgbd3f426j8syljcqjdsk1-cargo-0.23.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/bvngc1qvckx0cm4lbcvjalnzi4bdy4dz-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/qz927n9xsvifj2lh5hmy0cx8pwhkh5fh-djvulibre-3.5.27.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/1d71rvq7ak5h3h136x12kgwlj2kmyipa-zathura-djvu-0.2.7.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7mlrr1fqjq3y4llb0w3gdiczfj1m1gmd-zathura-with-plugins-0.3.8.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/7mlrr1fqjq3y4llb0w3gdiczfj1m1gmd-zathura-with-plugins-0.3.8.drv' failed
+```
