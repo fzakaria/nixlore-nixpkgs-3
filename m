@@ -1,15 +1,36 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] syncthing: Add discovery/relay servers, improve build
-Date: Thu, 15 Feb 2018 07:55:48 +0000
-Message-ID: <34831.c365850265@nixpkgs.nixlore.dev>
-In-Reply-To: <34831@nixpkgs.nixlore.dev>
-References: <34831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5: 5.10.0 -> 5.10.1
+Date: Thu, 15 Feb 2018 07:56:14 +0000
+Message-ID: <34993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34831#issuecomment-365850265
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34993
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yeah, that's a good idea - just pushed a commit that does that 👍
+###### Motivation for this change
+Yeah, a bug fix release.
+
+It currently still compiles,  but it looks good.
+
+@ttuegel @adisbladis @peterhoeg
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34993
+base-commit: 4ef3b1bc482fc45fa9ff0da725ccee3fc8c70d06
