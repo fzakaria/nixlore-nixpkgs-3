@@ -1,103 +1,83 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] groff: Enable cross-compilation
-Date: Thu, 15 Feb 2018 23:04:41 +0000
-Message-ID: <35021.patch.4f3c8178b8e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] autoconf: Enable cross-compilation
+Date: Thu, 15 Feb 2018 23:04:42 +0000
+Message-ID: <35021.patch.d625f181bd2d@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/4f3c8178b8e5eef920c31b030cd89591deb2417d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/d625f181bd2dc21a7095066d50f778bd6be92332
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/groff/default.nix       |  6 ++++
- pkgs/tools/text/groff/look-for-ar.patch | 39 +++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/tools/text/groff/look-for-ar.patch
+ .../compilers/gcc/6/fix-objdump-check.patch   | 43 +++++++++++++++++++
+ .../tools/misc/autoconf/default.nix           |  3 +-
+ 2 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/gcc/6/fix-objdump-check.patch
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index b11f3cb4b8cd..6d01c42f93d1 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -2,6 +2,7 @@
- , ghostscript #for postscript and html output
- , psutils, netpbm #for html output
- , buildPackages
-+, autoreconfHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,6 +18,8 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = false;
- 
-+  patches = [ ./look-for-ar.patch ];
-+
-   postPatch = stdenv.lib.optionalString (psutils != null) ''
-     substituteInPlace src/preproc/html/pre-html.cpp \
-       --replace "psselect" "${psutils}/bin/psselect"
-@@ -32,6 +35,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [ ghostscript psutils netpbm perl ];
-+  nativeBuildInputs = [ autoreconfHook ];
- 
-   # Builds running without a chroot environment may detect the presence
-   # of /usr/X11 in the host system, leading to an impure build of the
-@@ -42,6 +46,8 @@ stdenv.mkDerivation rec {
-     "--without-x"
-   ] ++ stdenv.lib.optionals (ghostscript != null) [
-     "--with-gs=${ghostscript}/bin/gs"
-+  ] ++ stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "ac_cv_path_PERL=${perl}/bin/perl"
-   ];
- 
-   doCheck = true;
-diff --git a/pkgs/tools/text/groff/look-for-ar.patch b/pkgs/tools/text/groff/look-for-ar.patch
+diff --git a/pkgs/development/compilers/gcc/6/fix-objdump-check.patch b/pkgs/development/compilers/gcc/6/fix-objdump-check.patch
 new file mode 100644
-index 000000000000..3b4d09c260fa
+index 000000000000..f9adbe9eb1ca
 --- /dev/null
-+++ b/pkgs/tools/text/groff/look-for-ar.patch
-@@ -0,0 +1,39 @@
-+commit 988a001f969262089579958827652da00fda096f
++++ b/pkgs/development/compilers/gcc/6/fix-objdump-check.patch
+@@ -0,0 +1,43 @@
++commit 4c38abe0967bad78dd6baa61c86923e4d4b346d3
 +Author: Ben Gamari <ben@smart-cactus.org>
-+Date:   Tue Oct 17 16:15:20 2017 -0400
++Date:   Sun Nov 5 13:14:19 2017 -0500
 +
-+    Look for AR
++    Fix it
 +
-+diff --git a/Makefile.in b/Makefile.in
-+index bc156ce..cc02126 100644
-+--- a/Makefile.in
-++++ b/Makefile.in
-+@@ -464,7 +464,7 @@ INSTALL_SCRIPT=@INSTALL_SCRIPT@
-+ INSTALL_DATA=@INSTALL_DATA@
-+ INSTALL_INFO=@INSTALL_INFO@
-+ LN_S=@LN_S@
-+-AR=ar
-++AR=@AR@
-+ ETAGS=etags
-+ ETAGSFLAGS=
-+ # Flag that tells etags to assume C++.
-+diff --git a/configure.ac b/configure.ac
-+index c779165..6d53f5e 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -45,6 +45,7 @@ AC_PREREQ([2.62])
-+ 
-+ AC_CONFIG_HEADERS([src/include/config.h:src/include/config.hin])
-+ AC_CONFIG_SRCDIR([src/roff/groff/groff.cpp])
-++AC_CONFIG_MACRO_DIR([m4])
-+ 
-+ AC_USE_SYSTEM_EXTENSIONS
-+ 
-+@@ -73,6 +74,7 @@ GROFF_PROG_YACC
-+ GROFF_DOC_CHECK
-+ GROFF_MAKEINFO
-+ AC_PROG_RANLIB
-++AC_CHECK_TOOL([AR], [ar], [ar])
-+ GROFF_INSTALL_SH
-+ GROFF_INSTALL_INFO
-+ AC_PROG_INSTALL
++diff --git a/config/gcc-plugin.m4 b/config/gcc-plugin.m4
++index dd06a58..f4435b8 100644
++--- a/config/gcc-plugin.m4
+++++ b/config/gcc-plugin.m4
++@@ -13,6 +13,32 @@ dnl the same distribution terms as the rest of that program.
++ # Sets the shell variables enable_plugin and pluginlibs.
++ AC_DEFUN([GCC_ENABLE_PLUGINS],
++   [# Check for plugin support
+++
+++   # Figure out what objdump we will be using.
+++   AS_VAR_SET_IF(gcc_cv_objdump,, [
+++   if test -f $gcc_cv_binutils_srcdir/configure.ac \
+++        && test -f ../binutils/Makefile \
+++        && test x$build = x$host; then
+++   	# Single tree build which includes binutils.
+++   	gcc_cv_objdump=../binutils/objdump$build_exeext
+++   elif test -x objdump$build_exeext; then
+++   	gcc_cv_objdump=./objdump$build_exeext
+++   elif ( set dummy $OBJDUMP_FOR_TARGET; test -x $[2] ); then
+++           gcc_cv_objdump="$OBJDUMP_FOR_TARGET"
+++   else
+++           AC_PATH_PROG(gcc_cv_objdump, $OBJDUMP_FOR_TARGET)
+++   fi])
+++   
+++   AC_MSG_CHECKING(what objdump to use)
+++   if test "$gcc_cv_objdump" = ../binutils/objdump$build_exeext; then
+++   	# Single tree build which includes binutils.
+++   	AC_MSG_RESULT(newly built objdump)
+++   elif test x$gcc_cv_objdump = x; then
+++   	AC_MSG_RESULT(not found)
+++   else
+++   	AC_MSG_RESULT($gcc_cv_objdump)
+++   fi
+++
++    AC_ARG_ENABLE(plugin,
++    [AS_HELP_STRING([--enable-plugin], [enable plugin support])],
++    enable_plugin=$enableval,
+diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
+index 472f437978bf..579dea33df47 100644
+--- a/pkgs/development/tools/misc/autoconf/default.nix
++++ b/pkgs/development/tools/misc/autoconf/default.nix
+@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "113nlmidxy9kjr45kg9x3ngar4951mvag1js2a3j8nxcz34wxsv4";
+   };
+ 
+-  buildInputs = [ m4 perl ];
++  nativeBuildInputs = [ m4 perl ];
++  buildInputs = [ m4 ];
+ 
+   # Work around a known issue in Cygwin.  See
+   # http://thread.gmane.org/gmane.comp.sysutils.autoconf.bugs/6822 for
