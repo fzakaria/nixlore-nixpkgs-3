@@ -1,31 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] gcc7: tweak check, target -> host
-Date: Thu, 15 Feb 2018 23:05:42 +0000
-Message-ID: <35021.patch.3b0d3248c92a@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] glibcLocales: not supported on non-glibc
+Date: Thu, 15 Feb 2018 23:05:43 +0000
+Message-ID: <35021.patch.3f2619ad5221@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/3b0d3248c92ad14f8203c3634bcaf80751d5eb45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/3f2619ad5221f155a0f17104247911b60a8cbeb3
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/7/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index d30575f5cea7..42ac766d2cc0 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -269,7 +269,7 @@ stdenv.mkDerivation ({
-                  -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
-            done
-         ''
--        + stdenv.lib.optionalString (targetPlatform.libc == "musl")
-+        + stdenv.lib.optionalString (hostPlatform.libc == "musl")
-         ''
-             sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
-         ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0d7d879cda3..1a409e64f0d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8759,8 +8759,8 @@ with pkgs;
+ 
+   libcCross = assert targetPlatform != buildPlatform; libcCrossChooser targetPlatform.libc;
+ 
+-  # Only supported on Linux
+-  glibcLocales = if stdenv.isLinux then callPackage ../development/libraries/glibc/locales.nix { } else null;
++  # Only supported on Linux, using glibc
++  glibcLocales = if hostPlatform.libc == "glibc" then callPackage ../development/libraries/glibc/locales.nix { } else null;
+ 
+   glibcInfo = callPackage ../development/libraries/glibc/info.nix { };
+ 
