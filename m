@@ -1,84 +1,83 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] ruby: Enable cross-compilation
-Date: Thu, 15 Feb 2018 23:04:48 +0000
-Message-ID: <35021.patch.41026550e2af@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] libunwind: patch to fix build on non-glibc
+Date: Thu, 15 Feb 2018 23:04:49 +0000
+Message-ID: <35021.patch.bc2ad5a9683d@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/41026550e2afb0182fca1ca59c57437b554359c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/bc2ad5a9683d772ace19cf28f79ef98f0722b29a
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/interpreters/ruby/default.nix | 24 +++++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ .../libunwind/backtrace-only-with-glibc.patch | 45 +++++++++++++++++++
+ .../libraries/libunwind/default.nix           |  1 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 9d82810900f0..a0c563e3fb2d 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, lib, fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
-+{ stdenv, buildPackages, lib
-+, fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
- , zlib, openssl, gdbm, ncurses, readline, groff, libyaml, libffi, autoreconfHook, bison
- , autoconf, darwin ? null
- , buildEnv, bundler, bundix, Foundation
-@@ -22,6 +23,12 @@ let
-   # Contains the ruby version heuristics
-   rubyVersion = import ./ruby-version.nix { inherit lib; };
- 
-+  # Needed during postInstall
-+  buildRuby =
-+    if stdenv.hostPlatform == stdenv.buildPlatform
-+    then "$out/bin/ruby"
-+    else "${buildPackages.ruby}/bin/ruby";
+diff --git a/pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch b/pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch
+new file mode 100644
+index 000000000000..5fcaa72c0c01
+--- /dev/null
++++ b/pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch
+@@ -0,0 +1,45 @@
++From 04437142399662b576bd55a85485c6dcc14d0812 Mon Sep 17 00:00:00 2001
++From: Khem Raj <raj.khem at gmail.com>
++Date: Thu, 31 Dec 2015 06:44:07 +0000
++Subject: [PATCH] backtrace: Use only with glibc and uclibc
 +
-   generic = { version, sha256 }: let
-     ver = version;
-     tag = ver.gitTag;
-@@ -30,7 +37,8 @@ let
-     isRuby25 = ver.majMin == "2.5";
-     baseruby = self.override { useRailsExpress = false; };
-     self = lib.makeOverridable (
--      { stdenv, lib, fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
-+  { stdenv, buildPackages, lib
-+      , fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
-       , useRailsExpress ? true
-       , zlib, zlibSupport ? true
-       , openssl, opensslSupport ? true
-@@ -67,7 +75,11 @@ let
-         # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
-         NROFF = "${groff}/bin/nroff";
++backtrace API is glibc specific not linux specific
++so make it behave so.
++
++Signed-off-by: Khem Raj <raj.khem at gmail.com>
++---
++Upstream-Status: Pending
++
++ tests/test-coredump-unwind.c | 4 +++-
++ 1 file changed, 3 insertions(+), 1 deletion(-)
++
++diff --git a/tests/test-coredump-unwind.c b/tests/test-coredump-unwind.c
++index 5254708..8767b42 100644
++--- a/tests/test-coredump-unwind.c
+++++ b/tests/test-coredump-unwind.c
++@@ -57,7 +57,9 @@
++ #include <grp.h>
++ 
++ /* For SIGSEGV handler code */
+++#ifdef __GLIBC__
++ #include <execinfo.h>
+++#endif
++ #include <sys/ucontext.h>
++ 
++ #include <libunwind-coredump.h>
++@@ -238,11 +240,11 @@ void handle_sigsegv(int sig, siginfo_t *info, void *ucontext)
++ 			ip);
++ 
++   {
+++#ifdef __GLIBC__
++     /* glibc extension */
++     void *array[50];
++     int size;
++     size = backtrace(array, 50);
++-#ifdef __linux__
++     backtrace_symbols_fd(array, size, 2);
++ #endif
++   }
++-- 
++2.6.4
++
+diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
+index 8565bc75ff9f..6afdac3fdf5c 100644
+--- a/pkgs/development/libraries/libunwind/default.nix
++++ b/pkgs/development/libraries/libunwind/default.nix
+@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
  
--        nativeBuildInputs = ops useRailsExpress [ autoreconfHook bison ];
-+        nativeBuildInputs =
-+             ops useRailsExpress [ autoreconfHook bison ]
-+          ++ ops (stdenv.buildPlatform != stdenv.hostPlatform) [
-+               buildPackages.ruby
-+             ];
-         buildInputs =
-              (op fiddleSupport libffi)
-           ++ (ops cursesSupport [ ncurses readline ])
-@@ -129,14 +141,16 @@ let
-             "--with-out-ext=tk"
-             # on yosemite, "generating encdb.h" will hang for a very long time without this flag
-             "--with-setjmp-type=setjmp"
--          ];
-+          ]
-+          ++ op (stdenv.hostPlatform != stdenv.buildPlatform)
-+             "--with-baseruby=${buildRuby}";
+   patches = [
+     ./version-1.2.1.patch
++    ./backtrace-only-with-glibc.patch
+   ];
  
-         installFlags = stdenv.lib.optionalString docSupport "install-doc";
-         # Bundler tries to create this directory
-         postInstall = ''
-           # Update rubygems
-           pushd rubygems
--          $out/bin/ruby setup.rb
-+          ${buildRuby} setup.rb
-           popd
- 
-           # Remove unnecessary groff reference from runtime closure, since it's big
+   nativeBuildInputs = [ autoreconfHook ];
