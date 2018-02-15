@@ -1,24 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Leftover -I${efivar}/include/efivar CFLAGS
-Date: Thu, 15 Feb 2018 18:55:15 +0000
-Message-ID: <35011.c366025957@nixpkgs.nixlore.dev>
-In-Reply-To: <35011@nixpkgs.nixlore.dev>
-References: <35011@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrap and sandbox shells miss getopts
+Date: Thu, 15 Feb 2018 18:56:17 +0000
+Message-ID: <35014.c366026245@nixpkgs.nixlore.dev>
+In-Reply-To: <35014@nixpkgs.nixlore.dev>
+References: <35014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35011#issuecomment-366025957
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35014#issuecomment-366026245
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably remove the hacks now:
-
-```ShellSession
-$ rg include/efivar
-pkgs/tools/system/efibootmgr/default.nix
-18:  NIX_CFLAGS_COMPILE = "-I${efivar}/include/efivar";
-
-pkgs/os-specific/linux/firmware/fwupdate/default.nix
-31:        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${gnu-efi}/include/efi -I${efivar}/include/efivar -I${gnu-efi}/include/efi/$arch"
-```
+Upon further investigation it seems I was mistaken after all and `patchShebangs` fixes the problem. I'll submit a PR later. Not sure why didn't it work before -- perhaps I was mistaken in `patchShebangs` syntax and didn't notice it?...
