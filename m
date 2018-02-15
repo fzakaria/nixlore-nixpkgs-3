@@ -1,15 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/12]_fwupd:_1.0.1_=E2=86=92_1.0.4?=
-Date: Thu, 15 Feb 2018 00:18:39 +0000
-Message-ID: <32751.merged.1518653919@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2018 00:22:46 +0000
+Message-ID: <32751.c365789420@nixpkgs.nixlore.dev>
 In-Reply-To: <32751@nixpkgs.nixlore.dev>
 References: <32751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32751#issuecomment-365789420
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6283e6e0611f1687726e8993d5007685a1c8714.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32751&attempt_id=d8e3f801-c09c-4742-a6c5-e3ecc204b58e)
+
+Partial log (click to expand)
+```
+Package ‘libsmbios-2.3.3’ in /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/os-specific/linux/libsmbios/default.nix:34 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
