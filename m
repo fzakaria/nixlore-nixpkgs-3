@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 0.7.1 -> 0.8.0, install shell completions
-Date: Thu, 15 Feb 2018 19:27:59 +0000
-Message-ID: <34888.merged.1518722879@nixpkgs.nixlore.dev>
-In-Reply-To: <34888@nixpkgs.nixlore.dev>
-References: <34888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix build of acl and attr from source with unstable Nix
+Date: Thu, 15 Feb 2018 19:31:13 +0000
+Message-ID: <35016.c366036251@nixpkgs.nixlore.dev>
+In-Reply-To: <35016@nixpkgs.nixlore.dev>
+References: <35016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34888
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35016#issuecomment-366036251
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99913c41a0a95cc405872508156e63e15b8e9c9e.
+@grahamcofborg eval
+
+I guess GitHub's target branch change is not that smooth yet :D This should cause no rebuilds (at least it does for me).
