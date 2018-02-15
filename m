@@ -1,39 +1,50 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] gcc7: Apply patch to fix selftest w/musl?
-Date: Thu, 15 Feb 2018 23:05:27 +0000
-Message-ID: <35021.patch.ff9b494103c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] boehm-gc: fix missing include, fix build w/musl
+Date: Thu, 15 Feb 2018 23:05:28 +0000
+Message-ID: <35021.patch.e4d5928ba37c@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/ff9b494103c6439795a4bed506e08945c92d19c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/e4d5928ba37c705cf2a1b5468f87725a2d5e1dfa
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also disable-static, don't remember why
 ---
- pkgs/development/compilers/gcc/7/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/boehm-gc/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 3f6aeeeabcd0..5a1152cffb5d 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+index f3c58a93872a..9efcf023a455 100644
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ b/pkgs/development/libraries/boehm-gc/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, targetPackages, fetchurl, noSysDirs
-+{ stdenv, targetPackages, fetchurl, fetchpatch, noSysDirs
- , langC ? true, langCC ? true, langFortran ? false
- , langObjC ? targetPlatform.isDarwin
- , langObjCpp ? targetPlatform.isDarwin
-@@ -67,6 +67,10 @@ let version = "7.3.0";
-       [ ]
-       ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
-       ++ optional noSysDirs ../no-sys-dirs.patch
-+      ++ optional (targetPlatform.libc == "musl") (fetchpatch {
-+        url = "https://git.busybox.net/buildroot/plain/package/gcc/7.1.0/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
-+        sha256 = "0mrvxsdwip2p3l17dscpc1x8vhdsciqw1z5q9i6p5g9yg1cqnmgs";
-+      })
-       # The GNAT Makefiles did not pay attention to CFLAGS_FOR_TARGET for its
-       # target libraries and tools.
-       ++ optional langAda ../gnat-cflags.patch
+-{ lib, stdenv, fetchurl, pkgconfig, libatomic_ops, enableLargeConfig ? false
++{ lib, stdenv, fetchurl, fetchpatch, pkgconfig, libatomic_ops, enableLargeConfig ? false
+ , buildPlatform, hostPlatform
+ }:
+ 
+@@ -20,9 +20,19 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "doc" ];
+   separateDebugInfo = stdenv.isLinux;
+ 
++  preConfigure = stdenv.lib.optionalString (stdenv.cc.libc == "musl") ''
++    export NIX_CFLAGS_COMPILE+="-D_GNU_SOURCE -DUSE_MMAP -DHAVE_DL_ITERATE_PHDR"
++  '';
++
++  patches = [ (fetchpatch {
++    url = "https://raw.githubusercontent.com/gentoo/musl/85b6a600996bdd71162b357e9ba93d8559342432/dev-libs/boehm-gc/files/boehm-gc-7.6.0-sys_select.patch";
++    sha256 = "1gydwlklvci30f5dpp5ccw2p2qpph5y41r55wx9idamjlq66fbb3";
++  }) ];
++
+   configureFlags =
+     [ "--enable-cplusplus" ]
+-    ++ lib.optional enableLargeConfig "--enable-large-config";
++    ++ lib.optional enableLargeConfig "--enable-large-config"
++    ++ lib.optional (stdenv.cc.libc == "musl") "--disable-static";
+ 
+   doCheck = true; # not cross;
+ 
