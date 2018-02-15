@@ -1,63 +1,39 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] libclc: use clang-4
-Date: Thu, 15 Feb 2018 23:04:27 +0000
-Message-ID: <35021.patch.81674e04f384@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] qt510-qtbase: fix darwin build with clang-5
+Date: Thu, 15 Feb 2018 23:04:28 +0000
+Message-ID: <35021.patch.a93b1ea8034e@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/81674e04f384302aac2a49401d9d242f7265f0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/a93b1ea8034e85cb1e3123df81843e8ce5b937fb
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libclc/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix               | 4 +++-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ .../libraries/qt-5/5.10/qtbase-darwin.patch         | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
-index c5ba65e7b6d7..7a278b4904f7 100644
---- a/pkgs/development/libraries/libclc/default.nix
-+++ b/pkgs/development/libraries/libclc/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, python2, llvm_4, clang }:
-+{ stdenv, fetchFromGitHub, python, llvm, clang }:
- 
- stdenv.mkDerivation {
-   name = "libclc-2017-02-25";
-@@ -10,7 +10,8 @@ stdenv.mkDerivation {
-     sha256 = "1c20jyh3sdwd9r37zs4vvppmsx8vhf2xbx0cxsrc27bhx5245p0s";
-   };
- 
--  buildInputs = [ python2 llvm_4 clang ];
-+  nativeBuildInputs = [ python ];
-+  buildInputs = [ llvm ];
- 
-   postPatch = ''
-     sed -i 's,llvm_clang =.*,llvm_clang = "${clang}/bin/clang",' configure.py
-@@ -18,7 +19,7 @@ stdenv.mkDerivation {
-   '';
- 
-   configurePhase = ''
--    ${python2.interpreter} ./configure.py --prefix=$out
-+    ${python.interpreter} ./configure.py --prefix=$out
-   '';
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6b3eaae13bb..997e4ee9464b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9336,7 +9336,9 @@ with pkgs;
- 
-   libchop = callPackage ../development/libraries/libchop { };
- 
--  libclc = callPackage ../development/libraries/libclc { };
-+  libclc = callPackage ../development/libraries/libclc {
-+    inherit (llvmPackages_4) clang llvm;
-+  };
- 
-   libcli = callPackage ../development/libraries/libcli { };
- 
+diff --git a/pkgs/development/libraries/qt-5/5.10/qtbase-darwin.patch b/pkgs/development/libraries/qt-5/5.10/qtbase-darwin.patch
+index e85a284f3bb6..fa389fe55c2f 100644
+--- a/pkgs/development/libraries/qt-5/5.10/qtbase-darwin.patch
++++ b/pkgs/development/libraries/qt-5/5.10/qtbase-darwin.patch
+@@ -1,3 +1,16 @@
++diff --git a/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm b/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
++index 66baf16..89794ef 100644
++--- a/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
+++++ b/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
++@@ -830,7 +830,7 @@ void QCoreTextFontEngine::getUnscaledGlyph(glyph_t glyph, QPainterPath *path, gl
++ 
++ QFixed QCoreTextFontEngine::emSquareSize() const
++ {
++-    return QFixed::QFixed(int(CTFontGetUnitsPerEm(ctfont)));
+++    return QFixed(int(CTFontGetUnitsPerEm(ctfont)));
++ }
++ 
++ QFontEngine *QCoreTextFontEngine::cloneWithSize(qreal pixelSize) const
+ diff --git a/src/plugins/bearer/corewlan/qcorewlanengine.mm b/src/plugins/bearer/corewlan/qcorewlanengine.mm
+ index 341d3bccf2..3368234c26 100644
+ --- a/src/plugins/bearer/corewlan/qcorewlanengine.mm
