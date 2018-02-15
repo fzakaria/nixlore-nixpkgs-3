@@ -1,37 +1,29 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvswitch: 2.5.2 -> 2.5.4
-Date: Thu, 15 Feb 2018 08:01:08 +0000
-Message-ID: <34994.patch.98c91fb9d634@nixpkgs.nixlore.dev>
-In-Reply-To: <34994@nixpkgs.nixlore.dev>
-References: <34994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devpi-server: 4.3.1 -> 4.4.0
+Date: Thu, 15 Feb 2018 08:06:34 +0000
+Message-ID: <34983.c365852336@nixpkgs.nixlore.dev>
+In-Reply-To: <34983@nixpkgs.nixlore.dev>
+References: <34983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34994/commits/98c91fb9d6342534831dc0e36be80f94837644a9
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34983#issuecomment-365852336
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/openvswitch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34983&attempt_id=593d0345-4b8a-4eae-a9cf-4e0fd4096917)
 
-diff --git a/pkgs/os-specific/linux/openvswitch/default.nix b/pkgs/os-specific/linux/openvswitch/default.nix
-index 4b5e7bbf3e3d..ac8a1c7de4a8 100644
---- a/pkgs/os-specific/linux/openvswitch/default.nix
-+++ b/pkgs/os-specific/linux/openvswitch/default.nix
-@@ -7,12 +7,12 @@ with stdenv.lib;
- let
-   _kernel = kernel;
- in stdenv.mkDerivation rec {
--  version = "2.5.2";
-+  version = "2.5.4";
-   name = "openvswitch-${version}";
- 
-   src = fetchurl {
-     url = "http://openvswitch.org/releases/${name}.tar.gz";
--    sha256 = "0ifx758zl97dpad9vpd5i5dqj6i03k632mvgxs82hqkcsb3r6y7q";
-+    sha256 = "1lji87wg953lqcdf02f1zv2m54vhd2x9jd03bb91lnlb4qlhifiv";
-   };
- 
-   kernel = optional (_kernel != null) _kernel.dev;
+Partial log (click to expand)
+```
+2018-02-15 07:55:48,042 DEBUG [NOTI] waiting for tx-serial 178
+=============================== warnings summary ===============================
+None
+  Module already imported so cannot be rewritten: _pytest.pytester
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+============================== 1 tests deselected ==============================
+= 1 failed, 181 passed, 2 skipped, 1 deselected, 1 warnings in 720.87 seconds ==
+builder for '/nix/store/a0xmnc9chy5pimvkk2j5m6pmg48kc3zz-devpi-client-3.1.0.drv' failed with exit code 1
+error: build of '/nix/store/a0xmnc9chy5pimvkk2j5m6pmg48kc3zz-devpi-client-3.1.0.drv' failed
+```
