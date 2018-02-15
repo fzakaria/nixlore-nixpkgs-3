@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rofi: 1.4.2 -> 1.5.0
-Date: Thu, 15 Feb 2018 11:45:03 +0000
-Message-ID: <34519.c365903512@nixpkgs.nixlore.dev>
-In-Reply-To: <34519@nixpkgs.nixlore.dev>
-References: <34519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: add the version component to terraform provider paths
+Date: Thu, 15 Feb 2018 12:01:23 +0000
+Message-ID: <34497.c365907031@nixpkgs.nixlore.dev>
+In-Reply-To: <34497@nixpkgs.nixlore.dev>
+References: <34497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519#issuecomment-365903512
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34497#issuecomment-365907031
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the test requires X? I guess we generally just disable such tests, although in principle `xdummy` could be an option.
+pushed as b2e7bb5ee80303ec6d0671085f5da424014a601f
