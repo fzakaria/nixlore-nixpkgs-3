@@ -1,31 +1,33 @@
-From: "Manuel Mendez" <mmendez534@gmail.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elvish: add shellPath passthru
-Date: Thu, 15 Feb 2018 02:36:18 +0000
-Message-ID: <34991.patch.9a685df4bc35@nixpkgs.nixlore.dev>
-In-Reply-To: <34991@nixpkgs.nixlore.dev>
-References: <34991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: 0.14.14 -> 0.14.15
+Date: Thu, 15 Feb 2018 02:40:01 +0000
+Message-ID: <34992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34991/commits/9a685df4bc350620b9173101cab6c65b57e528f0
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34992
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/elvish/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index 5a00a1ee4195..086fca480bb3 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
-@@ -20,4 +20,8 @@ buildGoPackage rec {
-     maintainers = with maintainers; [ vrthra ];
-     platforms = with platforms; linux ++ darwin;
-   };
-+
-+  passthru = {
-+    shellPath = "/bin/elvish";
-+  };
- }
+Albert has a new release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/34992
+base-commit: 0d20bf0287c349ff889d71c772468470026038cb
