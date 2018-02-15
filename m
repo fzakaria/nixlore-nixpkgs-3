@@ -1,55 +1,40 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel: 0.9 -> 0.10.1
-Date: Thu, 15 Feb 2018 11:52:12 +0000
-Message-ID: <35002.patch.f6b6d72d06a1@nixpkgs.nixlore.dev>
-In-Reply-To: <35002@nixpkgs.nixlore.dev>
-References: <35002@nixpkgs.nixlore.dev>
+Subject: Enhancement: Add HiDPI support to gohufont
+Date: Thu, 15 Feb 2018 12:03:09 +0000
+Message-ID: <35003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35002/commits/f6b6d72d06a15efd15a13831f5795e497022a540
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35003
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bazel/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                         | 3 +--
- 2 files changed, 3 insertions(+), 4 deletions(-)
+## Issue description
+gohufont package is missing the new HiDPI versions with 22px and 28px. This would be usefull, especially if you want to share a screen or show a terminal on a projector.
+Those variations have been added by the author of the font:
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 67d186c5a257..6e974b7e93d6 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
- 
--  version = "0.9.0";
-+  version = "0.10.1";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/bazelbuild/bazel/";
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
--    sha256 = "0aiifrp6g1d3ilhg8111wdhsrjy41x8gcmq67rjyxypw9znqzcpg";
-+    sha256 = "0rz6zvkzyglf0mmc178avf52zynz487m4v0089ilsbrgv7v4i0kh";
-   };
- 
-   sourceRoot = ".";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 254e20b2563e..e08e58cfbc7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7284,8 +7284,7 @@ with pkgs;
-   bam = callPackage ../development/tools/build-managers/bam {};
- 
-   bazel_0_4 = callPackage ../development/tools/build-managers/bazel/0.4.nix { };
--  bazel_0_9 = callPackage ../development/tools/build-managers/bazel { };
--  bazel = bazel_0_9;
-+  bazel = callPackage ../development/tools/build-managers/bazel { };
- 
-   bear = callPackage ../development/tools/build-managers/bear { };
- 
+https://github.com/hchargois/gohufont/tree/master/hidpi
+
+### Steps to reproduce
+Use gohufont.
+
+
+## Technical details
+
+### NixOS details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.14, NixOS, 18.03pre126063.95880aaf062 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre126063.95880aaf062"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+### Device details
+ - device: `20J6S0DM00 ThinkPad T470p`
+ - cpu: `Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz`
+ - gpu: `Intel Corporation Device 591b (rev 04)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35003
