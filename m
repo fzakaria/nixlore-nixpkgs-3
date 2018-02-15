@@ -1,30 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mesa: radeon icd and libvulkan_radeon not in the drivers derivation
-Date: Thu, 15 Feb 2018 16:25:57 +0000
-Message-ID: <35010@nixpkgs.nixlore.dev>
+Subject: Re: A possible solution for screen tearing on nVidia
+Date: Thu, 15 Feb 2018 16:29:56 +0000
+Message-ID: <34977.c365982323@nixpkgs.nixlore.dev>
+In-Reply-To: <34977@nixpkgs.nixlore.dev>
+References: <34977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35010
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34977#issuecomment-365982323
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-If I install `mesa_noglu` I would expect the radeon vulkan drivers to be included by default. The source code also seems to say this:
-
-https://github.com/NixOS/nixpkgs/blob/dd57c6379333b3e841b947786b14d5cd586f8c4a/pkgs/development/libraries/mesa/default.nix#L47
-
-but when I look in the derivation output,  only `libvulkan_intel` and  `share/vulkan/icd.d/intel_icd.x86_64.json` are created.   Mesa usually also builds `libvulkan_radeon` and `share/vulkan/icd.d/radeon_icd.json`
-
-### Steps to reproduce
-1. Go on a machine with a ryzen CPU and a Radeon GPU ( Though probably not neccessery, the vulkan radeon driver should always be built according to the nix derivation)
-
-2. This will fail:
+I can confirm that the video shows tearing but after adding 
 ```
-nix-shell -p mesa_noglu vulkan-loader --run "vulkaninfo"
-```
+services.xserver.screenSection = ''
+    Option "metamodes" "nvidia-auto-select +0+0 { ForceCompositionPipeline = On }"
+  '';
+``` 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35010
+things are much better.
+
+This is with KDE.
