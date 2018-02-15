@@ -1,31 +1,49 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] lua: Fix cross-compilation
-Date: Thu, 15 Feb 2018 23:04:39 +0000
-Message-ID: <35021.patch.47540dab7422@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] linux-pam: Add necessary build dependencies for cross-compilation
+Date: Thu, 15 Feb 2018 23:04:40 +0000
+Message-ID: <35021.patch.46c2e619e856@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/47540dab74224bb94ebb8c8a327391b5bd45e960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/46c2e619e856ad679ae41005e8ba2a9dac39ff77
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lua-5/5.1.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ensure that we use the correct `ar` and add explicit dependency on the build CC.
 
-diff --git a/pkgs/development/interpreters/lua-5/5.1.nix b/pkgs/development/interpreters/lua-5/5.1.nix
-index 1981c15c5f3e..1c4fcd2811d1 100644
---- a/pkgs/development/interpreters/lua-5/5.1.nix
-+++ b/pkgs/development/interpreters/lua-5/5.1.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=macosx CFLAGS="-DLUA_USE_LINUX -fno-common -O2" LDFLAGS="" CC="$CC" )
-     installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.5.1.5.dylib" INSTALL_DATA='cp -d' )
-   '' else ''
--    makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=linux CFLAGS="-DLUA_USE_LINUX -O2 -fPIC" LDFLAGS="-fPIC" )
-+    makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=linux CFLAGS="-DLUA_USE_LINUX -O2 -fPIC" LDFLAGS="-fPIC" CC="$CC" AR="$AR q" RANLIB="$RANLIB" )
-     installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.a liblua.so liblua.so.5.1 liblua.so.5.1.5" INSTALL_DATA='cp -d' )
-   '';
+(cherry picked from commit 5efb768011f6bce870f4ce814295a399d5a89c10)
+---
+ pkgs/os-specific/linux/pam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index 3de7916bff69..fc2a7ea61d2c 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, flex, cracklib }:
++{ stdenv, buildPackages, fetchurl, flex, cracklib }:
  
+ stdenv.mkDerivation rec {
+   name = "linux-pam-${version}";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
+ 
+-  nativeBuildInputs = [ flex ];
++  nativeBuildInputs = [ buildPackages.stdenv.cc flex ];
+ 
+   buildInputs = [ cracklib ];
+ 
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   crossAttrs = {
+     propagatedBuildInputs = [ flex.crossDrv cracklib.crossDrv ];
+     preConfigure = preConfigure + ''
+-      ar x ${flex.crossDrv}/lib/libfl.a
++      $crossConfig-ar x ${flex.crossDrv}/lib/libfl.a
+       mv libyywrap.o libyywrap-target.o
+       ar x ${flex}/lib/libfl.a
+       mv libyywrap.o libyywrap-host.o
