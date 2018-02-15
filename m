@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.maintainers: maintainer is now a set
-Date: Thu, 15 Feb 2018 21:40:29 +0000
-Message-ID: <34842.c366070604@nixpkgs.nixlore.dev>
-In-Reply-To: <34842@nixpkgs.nixlore.dev>
-References: <34842@nixpkgs.nixlore.dev>
+Subject: Re: firefox 58: does not produce any sound
+Date: Thu, 15 Feb 2018 21:41:06 +0000
+Message-ID: <34822.c366070754@nixpkgs.nixlore.dev>
+In-Reply-To: <34822@nixpkgs.nixlore.dev>
+References: <34822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34842#issuecomment-366070604
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34822#issuecomment-366070754
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly, I think the  best thing to do is just break hydra and make the change all at once. Then we can get it in and call it done. Eelco didn't seem concerned about this approach, as far as I could tell.
+I used the `firefox` package and experienced the issue. We'll see what castilma says.
