@@ -1,34 +1,35 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] openntpd: patch missing includes to cdefs, fix build on musl
-Date: Thu, 15 Feb 2018 23:05:02 +0000
-Message-ID: <35021.patch.a2eb1f4bd68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] musl: multiple outputs
+Date: Thu, 15 Feb 2018 23:05:03 +0000
+Message-ID: <35021.patch.290c62e74956@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/a2eb1f4bd68c42610451c5c217b4ab0355a7298c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/290c62e74956f2dc98ce2a1adac0b5d8e6b5ab80
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/openntpd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/os-specific/linux/musl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/networking/openntpd/default.nix b/pkgs/tools/networking/openntpd/default.nix
-index 7e1c257ec4b6..d63df830d0e6 100644
---- a/pkgs/tools/networking/openntpd/default.nix
-+++ b/pkgs/tools/networking/openntpd/default.nix
-@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1g6hi03ylhv47sbar3xxgsrar8schqfwn4glckh6m6lni67ndq85";
-   };
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index aaef5315b0f0..9abfcd7adf6a 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -23,8 +23,12 @@ stdenv.mkDerivation rec {
+     "--enable-shared"
+     "--enable-static"
+     "CFLAGS=-fstack-protector-strong"
++    # Fix cycle between outputs
++    "--disable-wrapper"
+   ];
  
-+  prePatch = ''
-+    sed -i '20i#include <sys/cdefs.h>' src/ntpd.h
-+    sed -i '19i#include <sys/cdefs.h>' src/log.c
-+  '';
++  outputs = [ "out" "dev" ];
 +
-   configureFlags = [
-     "--with-privsep-path=${privsepPath}"
-     "--with-privsep-user=${privsepUser}"
+   dontDisableStatic = true;
+ 
+   meta = {
