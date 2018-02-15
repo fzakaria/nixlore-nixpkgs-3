@@ -1,52 +1,37 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] autogen: Enable cross-compilation
-Date: Thu, 15 Feb 2018 23:04:33 +0000
-Message-ID: <35021.patch.2870c99cef39@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] xorg: Use build dependencies where appropriate
+Date: Thu, 15 Feb 2018 23:04:34 +0000
+Message-ID: <35021.patch.df5b0ce589f3@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/2870c99cef39d8eecd17d01acb00479cf579b2c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/df5b0ce589f369dbc10c23f5dadd57f8e9b669c2
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/autogen/default.nix            | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
-index 28034f9d5492..77944297a972 100644
---- a/pkgs/development/tools/misc/autogen/default.nix
-+++ b/pkgs/development/tools/misc/autogen/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, which, pkgconfig, perl, guile, libxml2 }:
-+{ stdenv, buildPackages, fetchurl, which, pkgconfig, texinfo, perl, guile, libxml2 }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a9fb7bc1fb1..9b7c1863553e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12570,11 +12570,12 @@ with pkgs;
+   };
  
- stdenv.mkDerivation rec {
-   name = "autogen-${version}";
-@@ -11,8 +11,21 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "bin" "dev" "lib" "out" "man" "info" ];
- 
--  nativeBuildInputs = [ which pkgconfig perl ];
--  buildInputs = [ guile libxml2 ];
-+  nativeBuildInputs = [ which pkgconfig perl ]
-+    # autogen needs a build autogen when cross-compiling
-+    ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+      buildPackages.autogen buildPackages.texinfo ];
-+  buildInputs = [
-+    guile libxml2
-+  ];
-+
-+  configureFlags = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "--with-libxml2=${libxml2.dev}"
-+    "--with-libxml2-cflags=-I${libxml2.dev}/include/libxml2"
-+    # the configure check for regcomp wants to run a host program
-+    "libopts_cv_with_libregex=yes"
-+    #"MAKEINFO=${buildPackages.texinfo}/bin/makeinfo"
-+  ];
- 
-   postPatch = ''
-     # Fix a broken sed expression used for detecting the minor
+   xorg = recurseIntoAttrs (lib.callPackagesWith pkgs ../servers/x11/xorg/default.nix {
+-    inherit clangStdenv fetchurl fetchgit fetchpatch stdenv pkgconfig intltool freetype fontconfig
++    inherit clangStdenv fetchurl fetchgit fetchpatch stdenv intltool freetype fontconfig
+       libxslt expat libpng zlib perl mesa_drivers spice_protocol libunwind
+       dbus libuuid openssl gperf m4 libevdev tradcpp libinput mcpp makeWrapper autoreconfHook
+-      autoconf automake libtool xmlto asciidoc flex bison mtdev pixman
++      autoconf automake libtool mtdev pixman
+       cairo epoxy;
++    inherit (buildPackages) pkgconfig xmlto asciidoc flex bison;
+     inherit (darwin) apple_sdk cf-private libobjc;
+     bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
+     mesa = mesa_noglu;
