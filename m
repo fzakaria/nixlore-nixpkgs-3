@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LibreOffice Spreadsheet crashes while try to set border to cell(s)
-Date: Mon, 08 Jan 2018 22:08:02 +0000
-Message-ID: <12069.closed.1515449282@nixpkgs.nixlore.dev>
-In-Reply-To: <12069@nixpkgs.nixlore.dev>
-References: <12069@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.nautilus does not recognize image mimetypes
+Date: Thu, 15 Feb 2018 00:34:40 +0000
+Message-ID: <12280.c365791272@nixpkgs.nixlore.dev>
+In-Reply-To: <12280@nixpkgs.nixlore.dev>
+References: <12280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12069
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12280#issuecomment-365791272
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think adding `shared_mime_info` to `XDG_DATA_DIRS` like we do for Evince (https://github.com/NixOS/nixpkgs/pull/14217) would be the most proper solution.
