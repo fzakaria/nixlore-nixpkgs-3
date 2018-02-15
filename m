@@ -1,72 +1,60 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] cmake: fix cross
-Date: Thu, 15 Feb 2018 23:04:45 +0000
-Message-ID: <35021.patch.37c2ac90e681@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] man-db: fix cross
+Date: Thu, 15 Feb 2018 23:04:46 +0000
+Message-ID: <35021.patch.e6da426a54cb@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/37c2ac90e6819c43fa1a1fc87a9c1f3ffc19957b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/e6da426a54cbc754faa67c79888bcac49ef89a73
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO: toolchain file instead?
 ---
- .../tools/build-managers/cmake/default.nix       | 16 +++++++++++++++-
- .../tools/build-managers/cmake/setup-hook.sh     | 10 +++++++++-
- 2 files changed, 24 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/man-db/default.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index fed88561cf9c..7dd97b8a2067 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -83,11 +83,25 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--docdir=share/doc/${name}" ]
-     ++ (if useSharedLibraries then [ "--no-system-jsoncpp" "--system-libs" ] else [ "--no-system-libs" ]) # FIXME: cleanup
-     ++ optional (useQt4 || withQt5) "--qt-gui"
--    ++ optionals (!useNcurses) [ "--" "-DBUILD_CursesDialog=OFF" ];
-+    ++ ["--"]
-+    ++ optionals (!useNcurses) [ "-DBUILD_CursesDialog=OFF" ]
-+    ++ optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+      "-DCMAKE_CXX_COMPILER=${stdenv.cc.targetPrefix}g++"
-+      "-DCMAKE_C_COMPILER=${stdenv.cc.targetPrefix}gcc"
-+      "-DCMAKE_AR=${getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"
-+      "-DCMAKE_RANLIB=${getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib"
-+      "-DCMAKE_STRIP=${getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip"
-+      # TODO: Why are ar and friends not provided by the bintools wrapper?
-+    ];
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index d0cb9a223366..eadb736aeeb2 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, libpipeline, db, groff, makeWrapper }:
++{ stdenv, fetchurl, pkgconfig, libpipeline, db, groff, libiconv, makeWrapper, buildPackages }:
  
-   dontUseCmakeConfigure = true;
+ stdenv.mkDerivation rec {
+   name = "man-db-2.7.5";
+@@ -11,8 +11,10 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "doc" ];
+   outputMan = "out"; # users will want `man man` to work
+ 
+-  nativeBuildInputs = [ pkgconfig makeWrapper ];
+-  buildInputs = [ libpipeline db groff ];
++  nativeBuildInputs = [ pkgconfig makeWrapper groff ]
++    ++ stdenv.lib.optionals doCheck checkInputs;
++  buildInputs = [ libpipeline db groff ]; # (Yes, 'groff' is both native and build input)
++  checkInputs = [ libiconv /* for 'iconv' binary */ ];
+ 
+   postPatch = ''
+     substituteInPlace src/man_db.conf.in \
+@@ -41,6 +43,18 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  postFixup = stdenv.lib.optionalString (buildPackages.groff != groff) ''
++    # Check to make sure none of the outputs depend on build-time-only groff:
++    for outName in $outputs; do
++      out=''${!outName}
++      echo "Checking $outName(=$out) for references to build-time groff..."
++      if grep -r '${buildPackages.groff}' $out; then
++        echo "Found an erroneous dependency on groff ^^^" >&2
++        exit 1
++      fi
++    done
++  '';
++
    enableParallelBuilding = true;
  
-+  # This isn't an autoconf configure script; triples are passed via
-+  # CMAKE_SYSTEM_NAME, etc.
-+  configurePlatforms = [ ];
-+
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.cmake.org/;
-     description = "Cross-Platform Makefile Generator";
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index a0f1cf00814c..50e9e93b015f 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -33,7 +33,15 @@ cmakeConfigurePhase() {
-         # By now it supports linux builds only. We should set the proper
-         # CMAKE_SYSTEM_NAME otherwise.
-         # http://www.cmake.org/Wiki/CMake_Cross_Compiling
--        cmakeFlags="-DCMAKE_CXX_COMPILER=$crossConfig-g++ -DCMAKE_C_COMPILER=$crossConfig-gcc $cmakeFlags"
-+        #
-+        # Unfortunately cmake seems to expect absolute paths for ar, ranlib, and
-+        # strip. Otherwise they are taken to be relative to the source root of
-+        # the package being built.
-+        cmakeFlags="-DCMAKE_CXX_COMPILER=$crossConfig-g++ $cmakeFlags"
-+        cmakeFlags="-DCMAKE_C_COMPILER=$crossConfig-gcc $cmakeFlags"
-+        cmakeFlags="-DCMAKE_AR=$(command -v $crossConfig-ar) $cmakeFlags"
-+        cmakeFlags="-DCMAKE_RANLIB=$(command -v $crossConfig-ranlib) $cmakeFlags"
-+        cmakeFlags="-DCMAKE_STRIP=$(command -v $crossConfig-strip) $cmakeFlags"
-     fi
- 
-     # This installs shared libraries with a fully-specified install
+   doCheck = true;
