@@ -1,99 +1,63 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] attr: patch to fix headers w/musl
-Date: Thu, 15 Feb 2018 23:05:16 +0000
-Message-ID: <35021.patch.65c9c38a21c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] linux-pam: fix build w/musl
+Date: Thu, 15 Feb 2018 23:05:17 +0000
+Message-ID: <35021.patch.cb521f75a6ef@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/65c9c38a21c0b944ddcf1cd014663d6ee40b6793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/cb521f75a6ef2cddd0dad75db7345a9b9603aedc
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/attr/default.nix   |  4 +-
- .../libraries/attr/fix-headers-musl.patch     | 54 +++++++++++++++++++
- 2 files changed, 57 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/attr/fix-headers-musl.patch
+ pkgs/os-specific/linux/pam/default.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
-index 6a94cb0c0e23..05d9b842e654 100644
---- a/pkgs/development/libraries/attr/default.nix
-+++ b/pkgs/development/libraries/attr/default.nix
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index fc2a7ea61d2c..d9fd164bbc09 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gettext }:
-+{ stdenv, fetchurl, gettext, targetPlatform }:
+-{ stdenv, buildPackages, fetchurl, flex, cracklib }:
++{ stdenv, buildPackages, targetPlatform, fetchurl, fetchpatch, flex, cracklib }:
  
  stdenv.mkDerivation rec {
-   name = "attr-2.4.47";
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+   name = "linux-pam-${version}";
+@@ -9,6 +9,21 @@ stdenv.mkDerivation rec {
+     sha256 = "1fyi04d5nsh8ivd0rn2y0z83ylgc0licz7kifbb6xxi2ylgfs6i4";
+   };
  
-   installTargets = "install install-lib install-dev";
- 
-+  patches = if (targetPlatform.libc == "musl") then [ ./fix-headers-musl.patch ] else null;
++  patches = stdenv.lib.optionals (targetPlatform.libc == "musl") [
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/cgit/aports/plain/main/linux-pam/fix-compat.patch?id=05a62bda8ec255d7049a2bd4cf0fdc4b32bdb2cc";
++      sha256 = "1h5yp5h2mqp1fcwiwwklyfpa69a3i03ya32pivs60fd7g5bqa7sf";
++    })
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/cgit/aports/plain/main/linux-pam/libpam-fix-build-with-eglibc-2.16.patch?id=05a62bda8ec255d7049a2bd4cf0fdc4b32bdb2cc";
++      sha256 = "1ib6shhvgzinjsc603k2x1lxh9dic6qq449fnk110gc359m23j81";
++    })
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/cgit/aports/plain/main/linux-pam/musl-fix-pam_exec.patch?id=05a62bda8ec255d7049a2bd4cf0fdc4b32bdb2cc";
++      sha256 = "04dx6s9d8cxl40r7m7dc4si47ds4niaqm7902y1d6wcjvs11vrf0";
++    })
++  ];
 +
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
+ 
+   nativeBuildInputs = [ buildPackages.stdenv.cc flex ];
+@@ -46,6 +61,12 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     configureFlags="$configureFlags --includedir=$out/include/security"
++  '' + stdenv.lib.optionalString (targetPlatform.libc == "musl") ''
++      # export ac_cv_search_crypt=no
++      # (taken from Alpine linux, apparently insecure but also doesn't build O:))
++      # disable insecure modules
++      # sed -e 's/pam_rhosts//g' -i modules/Makefile.am
++      sed -e 's/pam_rhosts//g' -i modules/Makefile.in
+   '';
+ 
    meta = {
-     homepage = http://savannah.nongnu.org/projects/attr/;
-     description = "Library and tools for manipulating extended attributes";
-diff --git a/pkgs/development/libraries/attr/fix-headers-musl.patch b/pkgs/development/libraries/attr/fix-headers-musl.patch
-new file mode 100644
-index 000000000000..e969f640eeef
---- /dev/null
-+++ b/pkgs/development/libraries/attr/fix-headers-musl.patch
-@@ -0,0 +1,54 @@
-+--- attr-2.4.47/include/xattr.h
-++++ attr-2.4.47/include/xattr.h
-+@@ -31,33 +31,37 @@
-+ #define XATTR_REPLACE 0x2       /* set value, fail if attr does not exist */
-+ 
-+ 
-+-__BEGIN_DECLS
-++#ifdef __cplusplus
-++extern "C" {
-++#endif
-+ 
-+ extern int setxattr (const char *__path, const char *__name,
-+-		      const void *__value, size_t __size, int __flags) __THROW;
-++		      const void *__value, size_t __size, int __flags);
-+ extern int lsetxattr (const char *__path, const char *__name,
-+-		      const void *__value, size_t __size, int __flags) __THROW;
-++		      const void *__value, size_t __size, int __flags);
-+ extern int fsetxattr (int __filedes, const char *__name,
-+-		      const void *__value, size_t __size, int __flags) __THROW;
-++		      const void *__value, size_t __size, int __flags);
-+ 
-+ extern ssize_t getxattr (const char *__path, const char *__name,
-+-				void *__value, size_t __size) __THROW;
-++				void *__value, size_t __size);
-+ extern ssize_t lgetxattr (const char *__path, const char *__name,
-+-				void *__value, size_t __size) __THROW;
-++				void *__value, size_t __size);
-+ extern ssize_t fgetxattr (int __filedes, const char *__name,
-+-				void *__value, size_t __size) __THROW;
-++				void *__value, size_t __size);
-+ 
-+ extern ssize_t listxattr (const char *__path, char *__list,
-+-				size_t __size) __THROW;
-++				size_t __size);
-+ extern ssize_t llistxattr (const char *__path, char *__list,
-+-				size_t __size) __THROW;
-++				size_t __size);
-+ extern ssize_t flistxattr (int __filedes, char *__list,
-+-				size_t __size) __THROW;
-++				size_t __size);
-+ 
-+-extern int removexattr (const char *__path, const char *__name) __THROW;
-+-extern int lremovexattr (const char *__path, const char *__name) __THROW;
-+-extern int fremovexattr (int __filedes,   const char *__name) __THROW;
-++extern int removexattr (const char *__path, const char *__name);
-++extern int lremovexattr (const char *__path, const char *__name);
-++extern int fremovexattr (int __filedes,   const char *__name);
-+ 
-+-__END_DECLS
-++#ifdef __cplusplus
-++}
-++#endif
-+ 
-+ #endif	/* __XATTR_H__ */
