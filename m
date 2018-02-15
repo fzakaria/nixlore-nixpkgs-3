@@ -1,48 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] iproute: don't use host BASH for scripts, fix for cross
-Date: Thu, 15 Feb 2018 23:04:38 +0000
-Message-ID: <35021.patch.e120c42ccf21@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] lua: Fix cross-compilation
+Date: Thu, 15 Feb 2018 23:04:39 +0000
+Message-ID: <35021.patch.47540dab7422@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/e120c42ccf212a26bdea54c2c67f2419e364d88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/47540dab74224bb94ebb8c8a327391b5bd45e960
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't eliminate glibc dep, somehow
-a dependency on host's "db" leaks,
-but it's a start.
-
-Also don't attempt to build unused 'netem' tools,
-avoiding need to use HOSTCC.
 ---
- pkgs/os-specific/linux/iproute/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/interpreters/lua-5/5.1.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 793c9db603b1..a78107310c35 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-   preConfigure = ''
-     patchShebangs ./configure
-     sed -e '/ARPDDIR/d' -i Makefile
-+    # Don't build netem tools--they're not installed and require HOSTCC
-+    substituteInPlace Makefile --replace " netem " " "
+diff --git a/pkgs/development/interpreters/lua-5/5.1.nix b/pkgs/development/interpreters/lua-5/5.1.nix
+index 1981c15c5f3e..1c4fcd2811d1 100644
+--- a/pkgs/development/interpreters/lua-5/5.1.nix
++++ b/pkgs/development/interpreters/lua-5/5.1.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=macosx CFLAGS="-DLUA_USE_LINUX -fno-common -O2" LDFLAGS="" CC="$CC" )
+     installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.5.1.5.dylib" INSTALL_DATA='cp -d' )
+   '' else ''
+-    makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=linux CFLAGS="-DLUA_USE_LINUX -O2 -fPIC" LDFLAGS="-fPIC" )
++    makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=linux CFLAGS="-DLUA_USE_LINUX -O2 -fPIC" LDFLAGS="-fPIC" CC="$CC" AR="$AR q" RANLIB="$RANLIB" )
+     installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.a liblua.so liblua.so.5.1 liblua.so.5.1.5" INSTALL_DATA='cp -d' )
    '';
  
-   makeFlags = [
-@@ -37,6 +39,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    PATH=${stdenv.shell}/bin:$PATH patchShebangs $out/sbin
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://wiki.linuxfoundation.org/networking/iproute2;
-     description = "A collection of utilities for controlling TCP/IP networking and traffic control in Linux";
