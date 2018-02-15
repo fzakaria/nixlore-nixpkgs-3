@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conda: init at miniconda 4.3.11
-Date: Mon, 12 Feb 2018 08:11:55 +0000
-Message-ID: <26443.closed.1518423115@nixpkgs.nixlore.dev>
-In-Reply-To: <26443@nixpkgs.nixlore.dev>
-References: <26443@nixpkgs.nixlore.dev>
+Subject: Re: Using python.withPackages with nixpkgs-overlays does not work
+Date: Thu, 15 Feb 2018 14:56:13 +0000
+Message-ID: <26487.c365951435@nixpkgs.nixlore.dev>
+In-Reply-To: <26487@nixpkgs.nixlore.dev>
+References: <26487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26443
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26487#issuecomment-365951435
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For anybody wondering why their python-overlays don't show up in the search `nix-env -qaP` or `nix search`
+You should use: 
+```
+pythonPackages = super.recurseIntoAttrs (python.pkgs);
+```
