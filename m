@@ -1,35 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bootstrap and sandbox shells miss getopts
-Date: Thu, 15 Feb 2018 18:39:42 +0000
-Message-ID: <35014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixUnstable: pre5943_52c777a7 -> pre5947_d26b71fd
+Date: Thu, 15 Feb 2018 18:43:43 +0000
+Message-ID: <35015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35014
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35015
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-See in title. This breaks build of `acl` and `attr` among other things. The problem arises from `install-sh` using `getopts`.
+Fixes the test failures on darwin.
 
-This is not strictly Nix issue -- one can argue that `install-sh` should be `patchShebangs`ed to use proper shell. However during bootstrap builds Busybox shell is used with configuration which doesn't support `getopts`.
+###### Things done
 
-### Steps to reproduce
-
-1. Use `nixUnstable`;
-2. Try to build `attr` from source.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.2, NixOS, 18.03.git.e22d2b0 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0pre5889_c287d731`
- - channels(abbradar): `""`
- - nixpkgs: `/home/abbradar/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/35014
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35015
+base-commit: 64a4a69929815d13c44de40dcdda006caf1e1464
