@@ -1,50 +1,64 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] boehm-gc: fix missing include, fix build w/musl
-Date: Thu, 15 Feb 2018 23:05:28 +0000
-Message-ID: <35021.patch.e4d5928ba37c@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] linux bootstrap for musl: kludgery
+Date: Thu, 15 Feb 2018 23:05:29 +0000
+Message-ID: <35021.patch.3ee5094934a9@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/e4d5928ba37c705cf2a1b5468f87725a2d5e1dfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/3ee5094934a99ad40712c2b38b7bd346a920ed14
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also disable-static, don't remember why
 ---
- pkgs/development/libraries/boehm-gc/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/stdenv/linux/bootstrap-tools-musl/default.nix | 2 +-
+ pkgs/stdenv/linux/default.nix                      | 8 ++++++--
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index f3c58a93872a..9efcf023a455 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkgconfig, libatomic_ops, enableLargeConfig ? false
-+{ lib, stdenv, fetchurl, fetchpatch, pkgconfig, libatomic_ops, enableLargeConfig ? false
- , buildPlatform, hostPlatform
- }:
+diff --git a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
+index fbadd4471947..6118585d545f 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
++++ b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
+@@ -14,5 +14,5 @@ derivation {
+   # Needed by the GCC wrapper.
+   langC = true;
+   langCC = true;
+-  isGNU = false;
++  isGNU = true;
+ }
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 858323e5cc56..603b8aeea8b5 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -6,7 +6,8 @@
+ { lib
+ , localSystem, crossSystem, config, overlays
  
-@@ -20,9 +20,19 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "doc" ];
-   separateDebugInfo = stdenv.isLinux;
+-, bootstrapFiles ? { # switch
++, bootstrapFiles ? if localSystem.libc == "musl" then import ./bootstrap-files/musl64.nix
++else { # switch
+     "i686-linux" = import ./bootstrap-files/i686.nix;
+     "x86_64-linux" = import ./bootstrap-files/x86_64.nix;
+     "armv5tel-linux" = import ./bootstrap-files/armv5tel.nix;
+@@ -40,7 +41,7 @@ let
  
-+  preConfigure = stdenv.lib.optionalString (stdenv.cc.libc == "musl") ''
-+    export NIX_CFLAGS_COMPILE+="-D_GNU_SOURCE -DUSE_MMAP -DHAVE_DL_ITERATE_PHDR"
-+  '';
-+
-+  patches = [ (fetchpatch {
-+    url = "https://raw.githubusercontent.com/gentoo/musl/85b6a600996bdd71162b357e9ba93d8559342432/dev-libs/boehm-gc/files/boehm-gc-7.6.0-sys_select.patch";
-+    sha256 = "1gydwlklvci30f5dpp5ccw2p2qpph5y41r55wx9idamjlq66fbb3";
-+  }) ];
-+
-   configureFlags =
-     [ "--enable-cplusplus" ]
--    ++ lib.optional enableLargeConfig "--enable-large-config";
-+    ++ lib.optional enableLargeConfig "--enable-large-config"
-+    ++ lib.optional (stdenv.cc.libc == "musl") "--disable-static";
  
-   doCheck = true; # not cross;
+   # Download and unpack the bootstrap tools (coreutils, GCC, Glibc, ...).
+-  bootstrapTools = import ./bootstrap-tools { inherit system bootstrapFiles; };
++  bootstrapTools = import (if localSystem.libc == "musl" then ./bootstrap-tools-musl else ./bootstrap-tools) { inherit system bootstrapFiles; };
  
+ 
+   # This function builds the various standard environments used during
+@@ -140,7 +141,10 @@ in
+         buildCommand = ''
+           mkdir -p $out
+           ln -s ${bootstrapTools}/lib $out/lib
++        '' + lib.optionalString (localSystem.libc == "glibc") ''
+           ln -s ${bootstrapTools}/include-glibc $out/include
++        '' + lib.optionalString (localSystem.libc == "musl") ''
++          ln -s ${bootstrapTools}/include-libc $out/include
+         '';
+       };
+       gcc-unwrapped = bootstrapTools;
