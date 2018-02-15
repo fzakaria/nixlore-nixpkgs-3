@@ -1,21 +1,19 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callCabal2nix doesn't work anymore
-Date: Thu, 15 Feb 2018 02:41:25 +0000
-Message-ID: <33235.c365810557@nixpkgs.nixlore.dev>
-In-Reply-To: <33235@nixpkgs.nixlore.dev>
-References: <33235@nixpkgs.nixlore.dev>
+Subject: Re: pdf-tools doesn't build epdfinfo binary
+Date: Thu, 15 Feb 2018 19:03:28 +0000
+Message-ID: <33296.c366028341@nixpkgs.nixlore.dev>
+In-Reply-To: <33296@nixpkgs.nixlore.dev>
+References: <33296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33235#issuecomment-365810557
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33296#issuecomment-366028341
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-bash-3.2$ which cabal
-/Users/dom/.nix-profile/bin/cabal
-bash-3.2$ cabal --version
-cabal-install version 2.0.0.1
-compiled using version 2.0.1.0 of the Cabal library 
-```
+I just had a similar issue with `cask`. Using `emacsPackagesNg.cask` failed to install cask's `bin` directory. Investigation with `nix-shell ... -A emacsPackagesNg.cask` showed that the `installPhase`, which is defined in `pkgs/applications/editors/emacs-modes/cask/default.nix`, was actually not used but some other phase definition that looked like a general expression tailored to emacs packages.
+
+I had to use `emacsPackages.cask` to achieve what I want.
+
+So, I suspect that `emacsPackagesNg` does something non-obvious.
