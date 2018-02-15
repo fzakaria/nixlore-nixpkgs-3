@@ -1,15 +1,20 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libbsd build fails on darwin
-Date: Thu, 15 Feb 2018 01:55:47 +0000
-Message-ID: <34989.c365804344@nixpkgs.nixlore.dev>
-In-Reply-To: <34989@nixpkgs.nixlore.dev>
-References: <34989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbsd: update darwin patch
+Date: Thu, 15 Feb 2018 02:04:55 +0000
+Message-ID: <34990.c365805744@nixpkgs.nixlore.dev>
+In-Reply-To: <34990@nixpkgs.nixlore.dev>
+References: <34990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34989#issuecomment-365804344
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34990#issuecomment-365805744
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34990&attempt_id=c77db176-f688-4034-8614-7a7e99e45a64)
+
+Partial log (click to expand)
+```
+/nix/store/0c38vk3044j1g3zh5wnlhqv67gsxki3y-libbsd-0.8.7
+```
