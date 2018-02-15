@@ -1,20 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbsd: update darwin patch
-Date: Thu, 15 Feb 2018 02:05:02 +0000
-Message-ID: <34990.c365805766@nixpkgs.nixlore.dev>
-In-Reply-To: <34990@nixpkgs.nixlore.dev>
-References: <34990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] syncthing: Add discovery/relay servers, improve build
+Date: Thu, 15 Feb 2018 02:28:34 +0000
+Message-ID: <34831.c365808954@nixpkgs.nixlore.dev>
+In-Reply-To: <34831@nixpkgs.nixlore.dev>
+References: <34831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34990#issuecomment-365805766
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34831#issuecomment-365808954
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34990&attempt_id=7f17594e-b299-4207-8817-8867772ffbc0)
-
-Partial log (click to expand)
-```
-/nix/store/rvq85v5d9m8128l7cs29kys6ly0sd0bc-libbsd-0.8.7
-```
+@peterhoeg - Apologies for the wait on this one, but I just pushed a commit that splits up things into a common core, and different packages for `syncthing-relay` and `syncthing-discovery`.  Thoughts on this approach?
