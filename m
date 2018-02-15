@@ -1,35 +1,40 @@
-From: "kolloch" <kolloch@users.noreply.github.com>
+From: "Peter Kolloch" <info@eigenvalue.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: add completions and man page to package
-Date: Thu, 15 Feb 2018 08:22:30 +0000
-Message-ID: <34996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: add completions and man page to package
+Date: Thu, 15 Feb 2018 08:22:31 +0000
+Message-ID: <34996.patch.6760f6dd70e7@nixpkgs.nixlore.dev>
+In-Reply-To: <34996@nixpkgs.nixlore.dev>
+References: <34996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34996/commits/6760f6dd70e7c83e8162d6c04b8faf32afe9bcd0
 X-GitHub-Login: kolloch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add bash/zsh completions for restic
-Add manpage for restic
-
-###### Things done
-
-NOTE: I have not successfully tested the zsh completions! I am a bash user.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/restic/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/34996
-base-commit: 394a8818e45efb2754a37d698f1864d643d9521a
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index 40d8e0a4fbc4..b7422e311b09 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -19,8 +19,16 @@ buildGoPackage rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $bin/bin/
++    mkdir -p \
++      $bin/bin \
++      $bin/etc/bash_completion.d \
++      $bin/share/zsh/vendor-completions \
++      $bin/share/man/man1
+     cp restic $bin/bin/
++    $bin/bin/restic generate \
++      --bash-completion $bin/etc/bash_completion.d/restic.sh \
++      --zsh-completion $bin/share/zsh/vendor-completions/restic.sh \
++      --man $bin/share/man/man1
+   '';
+ 
+   meta = with stdenv.lib; {
