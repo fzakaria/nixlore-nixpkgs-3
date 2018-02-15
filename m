@@ -1,19 +1,21 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde-open5 outputs an error
-Date: Thu, 15 Feb 2018 16:46:40 +0000
-Message-ID: <34964.c365988059@nixpkgs.nixlore.dev>
-In-Reply-To: <34964@nixpkgs.nixlore.dev>
-References: <34964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbsd: update darwin patch
+Date: Thu, 15 Feb 2018 16:48:22 +0000
+Message-ID: <34990.c365988580@nixpkgs.nixlore.dev>
+In-Reply-To: <34990@nixpkgs.nixlore.dev>
+References: <34990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34964#issuecomment-365988059
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34990#issuecomment-365988580
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a safe way to switch between stable and unstable, because configuration files might be overwritten in non-compatible ways (I wouldn't be able to switch back to stable). 
-
-I am also not sure whether it's easy to write a script that backs up *all* KDE related configuration and allows for a restore. 
-
-Perhaps it could be tested in a VM, but I don't have that setup either (for NixOS at least).
+````
+In file included from arc4random.c:31:
+../include/bsd/stdlib.h:70:66: error: token is not a valid binary operator in a preprocessor subexpression
+#if defined(_GNU_SOURCE) && defined(__GLIBC__) && !__GLIBC_PREREQ(2, 26)
+                                                  ~~~~~~~~~~~~~~~^
+````
+I think that needs to be split into two `#if`s to avoid the parse error if `__GLIBC_PREREQ` is not defined.
