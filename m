@@ -1,32 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] busybox: bump copybuf 4kB -> 64kB
-Date: Thu, 15 Feb 2018 23:04:05 +0000
-Message-ID: <35021.patch.329db7b49053@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] openssh: Document default Kerberos support
+Date: Thu, 15 Feb 2018 23:04:06 +0000
+Message-ID: <35021.patch.478e510ddd08@nixpkgs.nixlore.dev>
 In-Reply-To: <35021@nixpkgs.nixlore.dev>
 References: <35021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/329db7b49053245875e79fbc3dbe26755759dce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35021/commits/478e510ddd0870b7b60c43b8df96662d2db3483b
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/busybox/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/doc/manual/release-notes/rl-1803.xml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index e35c50450539..5a485cdcf9fe 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -73,6 +73,9 @@ stdenv.mkDerivation rec {
-     # Set paths for console fonts.
-     CONFIG_DEFAULT_SETFONT_DIR "/etc/kbd"
- 
-+    # Bump from 4KB, much faster I/O
-+    CONFIG_FEATURE_COPYBUF_KB 64
-+
-     ${extraConfig}
-     CONFIG_CROSS_COMPILER_PREFIX "${stdenv.cc.targetPrefix}"
-     ${libcConfig}
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index a67d6939790d..72770a1c0e07 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -111,6 +111,17 @@ following incompatible changes:</para>
+       <link xlink:href="https://search.nix.gsc.io/?q=stateVersion">here</link>.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      The <literal>openssh</literal> package
++      now includes Kerberos support by default;
++      the <literal>openssh_with_kerberos</literal> package
++      is now a deprecated alias.
++      If you do not want Kerberos support,
++      you can do <literal>openssh.override { withKerboros = false; }</literal>.
++      Note, this also applies to the <literal>openssh_hpn</literal> package.
++    </para>
++  </listitem>
+   <listitem>
+     <para>
+       <literal>cc-wrapper</literal> has been split in two; there is now also a <literal>bintools-wrapper</literal>.
