@@ -1,32 +1,27 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages: add bioconductor archive url
-Date: Thu, 15 Feb 2018 23:52:57 +0000
-Message-ID: <35023.patch.8d03d9b9afd2@nixpkgs.nixlore.dev>
-In-Reply-To: <35023@nixpkgs.nixlore.dev>
-References: <35023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: init at 2018-02-09
+Date: Fri, 16 Feb 2018 00:15:58 +0000
+Message-ID: <34840.rc168647609@nixpkgs.nixlore.dev>
+In-Reply-To: <34840.patch.97700fe81162@nixpkgs.nixlore.dev>
+References: <34840@nixpkgs.nixlore.dev> <34840.patch.97700fe81162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35023/commits/8d03d9b9afd2a19b028ca16b415cac935c2491b5
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34840#discussion_r168647609
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  cargoSha256 = "0qv2wz1bxhm5xhzbic7cqmn8jj8fyap0s18ylia4fbwpmv89nkc5";
+> +
+> +  makeFlags =
+> +    [ "CARGO=${cargo}/bin/cargo" "PREFIX=$(out)" "PROFILE=release" "INSTALLDIR_MAN=$(out)/share/man/man1" ]
+> +    ++ lib.optional (prefix != null) [ "PROG_PREFIX=${prefix}" ];
+> +
+> +  buildInputs = [ cargo cmake sphinx ];
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index fbc4ed2dc469..9ff7d1da71b2 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -43,7 +43,8 @@ let
-   #
-   deriveBioc = mkDerive {
-     mkHomepage = {name, biocVersion}: "https://bioconductor.org/packages/${biocVersion}/bioc/html/${name}.html";
--    mkUrls = {name, version, biocVersion}: [ "mirror://bioc/${biocVersion}/bioc/src/contrib/${name}_${version}.tar.gz" ];
-+    mkUrls = {name, version, biocVersion}: [ "mirror://bioc/${biocVersion}/bioc/src/contrib/${name}_${version}.tar.gz"
-+                                             "mirror://bioc/${biocVersion}/bioc/src/contrib/Archive/${name}_${version}.tar.gz" ];
-   };
-   deriveBiocAnn = mkDerive {
-     mkHomepage = {name, biocVersion}: "http://www.bioconductor.org/packages/${name}.html";
+`cmake` should be a native build input
