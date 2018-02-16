@@ -1,31 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] common-update-scripts: fix compatibility with Nix unstable
-Date: Fri, 16 Feb 2018 13:00:56 +0000
-Message-ID: <35035.patch.829084de9b28@nixpkgs.nixlore.dev>
-In-Reply-To: <35035@nixpkgs.nixlore.dev>
-References: <35035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] A (rough but working) way to restart systemd to activate config changes.
+Date: Fri, 16 Feb 2018 13:02:14 +0000
+Message-ID: <35036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35035/commits/829084de9b28464b91aad11696675030950550b8
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35036
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/common-updater/scripts/update-source-version | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
-index 5922f3f30cf2..ae2d023a0399 100755
---- a/pkgs/common-updater/scripts/update-source-version
-+++ b/pkgs/common-updater/scripts/update-source-version
-@@ -74,7 +74,7 @@ fi
- if [ -z "$newHash" ]; then
-     nix-build --no-out-link -A "$attr.src" 2>"$attr.fetchlog" >/dev/null || true
-     # FIXME: use nix-build --hash here once https://github.com/NixOS/nix/issues/1172 is fixed
--    newHash=$(egrep -v "killing process|dependencies couldn't be built" "$attr.fetchlog" | tail -n2 | grep "output path .* has .* hash .* when .* was expected" | head -n1 | tr -dc '\040-\177' | tr -d "'" | awk '{ print $(NF-4) }')
-+    newHash=$(egrep -v "killing process|dependencies couldn't be built" "$attr.fetchlog" | tail -n2 | sed "s~output path .* has .* hash \(.*\) when .* was expected|fixed-output derivation produced path '.*' with .* hash '\(.*\)' instead of the expected hash '.*'~\1\2~" | head -n1)
- fi
- 
- if [ -z "$newHash" ]; then
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35036
+base-commit: ce83cd7ca324b8defd9165fe54704b201aabe6cb
