@@ -1,30 +1,37 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: enable pulseaudio by default
-Date: Fri, 16 Feb 2018 14:17:42 +0000
-Message-ID: <35005.c366246962@nixpkgs.nixlore.dev>
-In-Reply-To: <35005@nixpkgs.nixlore.dev>
-References: <35005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-generic-builder: override the provided outputs
+Date: Fri, 16 Feb 2018 14:20:28 +0000
+Message-ID: <35040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35005#issuecomment-366246962
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35040
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Does the "choppy audio in WebRTC" has a bug number on the bugtracker?
+###### Motivation for this change
 
-Not that I know of.
+Take the other flags into account to set the outputs attribute. Without
+this change, the user has to be aware of the internal constructs of the
+builder to set the outputs so they align with the other build flags.
 
->Please don't push broken software onto everyone!
+Fixes #35032
 
-If with "broken software" you are referring to pulseaudio, this isn't nixpkgs pushing it, this is Mozilla pushing it. If you want to fix Firefox's ALSA support and make this change (along with pulseaudio's presence in firefox's closure) unnecessary be my guest! :) in the meantime pulseaudio is the audio backend Firefox actively supports so it's the one we should use by default. SLNOS can change that default of course!
+###### Things done
 
-```
-padenot linus, about:support, can you tell me what the audio backend section says ?
-linus   alsa
-padenot ok
-padenot then this is your issue
-padenot nobody wants to support it and we don't have time to do it
-padenot so after a couple years we kind of stopped
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35040
+base-commit: 87559028efcfb8860ece1ac97296702cca4830ae
