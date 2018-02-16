@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slic3r-prusa3d: use system version for eigen and glew
-Date: Fri, 16 Feb 2018 21:44:52 +0000
-Message-ID: <35058.c366367027@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2018 21:47:41 +0000
+Message-ID: <35058.c366367685@nixpkgs.nixlore.dev>
 In-Reply-To: <35058@nixpkgs.nixlore.dev>
 References: <35058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35058#issuecomment-366367027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35058#issuecomment-366367685
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35058&attempt_id=55bd7411-c5da-4acf-9ebc-c18530048400)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35058&attempt_id=d568f26a-bdd5-49a6-bfad-33192c51b729)
 
 Partial log (click to expand)
 ```
-Package ‘slic3r-prusa-edition-1.38.7’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/slic3r-prusa3d/default.nix:92 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7
+shrinking /nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7/lib/slic3r-prusa3d/auto/Slic3r/XS/XS.so
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7/lib  /nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7/bin
+patching script interpreter paths in /nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7
+/nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7/bin/.slic3r-prusa3d-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/sxd8aswa0x5l34v34wjl8zrk6d5sagcx-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7...
+/nix/store/d0amnn13hk7694krrwadi8mb7z4px8ck-slic3r-prusa-edition-1.38.7
 ```
