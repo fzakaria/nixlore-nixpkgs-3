@@ -1,23 +1,27 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-wide: no pulseaudio by default
-Date: Fri, 16 Feb 2018 16:15:17 +0000
-Message-ID: <35041.c366281047@nixpkgs.nixlore.dev>
-In-Reply-To: <35041@nixpkgs.nixlore.dev>
-References: <35041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] idsk : init at unstable-2018-02-11
+Date: Fri, 16 Feb 2018 16:18:17 +0000
+Message-ID: <35045.rc168801505@nixpkgs.nixlore.dev>
+In-Reply-To: <35045.patch.5088917402d7@nixpkgs.nixlore.dev>
+References: <35045@nixpkgs.nixlore.dev> <35045.patch.5088917402d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35041#issuecomment-366281047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35045#discussion_r168801505
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Well, maybe not in NixOS, but in SLNOS there is a big change, because pulseaudio libs require systemd, dbus and deps.
+> diff --git a/pkgs/tools/filesystems/idsk/default.nix b/pkgs/tools/filesystems/idsk/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +
+> +	pname = "idsk";
+> +  version = "0.16";
+> +  rev = "1846729ac3432aa8c2c0525be45cfff8a513e007";
+> +  short_rev = "${builtins.substring 0 7 rev}";
+> +	name = "${pname}-${version}-${short_rev}";
 
-Then I wholeheartedly encourage you to apply this change to SLNOS.
-
-Note that this PR in its current form will not remove libpulseaudio from that many closures (so not so much a "big change"), as it only covers a small portion of the uses of libpulseaudio. If you're intent on getting rid of it properly, you'll want to either remove it completely or find all other uses and make those conditional on the config too.
-
->It is true that if you want to have pulseaudio you will have to rebuild some of packages yourself after this PR. I think this is a good thing, as it makes it harder to shoot yourself in the foot.
-
-NixOS is not such an opinionated distro IME.
+indentation is off here
