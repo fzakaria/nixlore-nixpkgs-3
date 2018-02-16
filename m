@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvswitch: 2.5.2 -> 2.5.4
-Date: Fri, 16 Feb 2018 04:39:17 +0000
-Message-ID: <34994.c366142379@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2018 04:39:31 +0000
+Message-ID: <34994.c366142400@nixpkgs.nixlore.dev>
 In-Reply-To: <34994@nixpkgs.nixlore.dev>
 References: <34994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34994#issuecomment-366142379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34994#issuecomment-366142400
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34994&attempt_id=f6aad537-684a-4b0f-8c71-f2c8152c9a62)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34994&attempt_id=33d88eb4-82a7-4906-8d07-16ee485470f1)
 
 Partial log (click to expand)
 ```
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-daemons-ver: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-ovs-ofctl-show: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-ovs-ofctl-dump-flows: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-ovs-appctl-dpif: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-bond-show: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-conntrack-dump: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovn-ctl: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-monitor-ipsec: interpreter directive changed from " /usr/bin/env python" to "/nix/store/w81d7rbysi0rmf9c47njqbxjnllqv9cq-python-2.7.14/bin/python"
-checking for references to /build in /nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4...
-/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-bfd-show: interpreter directive changed from " /bin/sh" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/sh"
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/share/openvswitch/scripts/ovs-save: interpreter directive changed from " /bin/sh" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/sh"
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/share/openvswitch/scripts/ovs-ctl: interpreter directive changed from " /bin/sh" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/sh"
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/etc/bash_completion.d/ovs-appctl-bashcomp.bash: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/bin/ovn-docker-underlay-driver: interpreter directive changed from " /usr/bin/python" to "/nix/store/pavb70y5sdpdfgx885zps9rxvc6a3iz3-python-2.7.14/bin/python"
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/bin/ovn-docker-overlay-driver: interpreter directive changed from " /usr/bin/python" to "/nix/store/pavb70y5sdpdfgx885zps9rxvc6a3iz3-python-2.7.14/bin/python"
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/bin/ovs-pki: interpreter directive changed from " /bin/sh" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/sh"
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4/bin/ovs-docker: interpreter directive changed from "/bin/bash" to "/nix/store/7fxbh1yhagvwbdrmdyyy5ghcjhwjndhs-bash-4.4-p12/bin/bash"
+checking for references to /build in /nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4...
+/nix/store/8jh0qsz3x18ng5qljlph3kwg9hq04nwj-openvswitch-2.5.4
 ```
