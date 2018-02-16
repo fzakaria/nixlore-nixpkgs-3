@@ -1,19 +1,17 @@
-From: "pierrebeaucamp" <pierrebeaucamp@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Safe" auto-upgrades
-Date: Fri, 16 Feb 2018 15:18:33 +0000
-Message-ID: <34902.c366263751@nixpkgs.nixlore.dev>
-In-Reply-To: <34902@nixpkgs.nixlore.dev>
-References: <34902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-wide: no pulseaudio by default
+Date: Fri, 16 Feb 2018 15:27:57 +0000
+Message-ID: <35041.c366266619@nixpkgs.nixlore.dev>
+In-Reply-To: <35041@nixpkgs.nixlore.dev>
+References: <35041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902#issuecomment-366263751
-X-GitHub-Login: pierrebeaucamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35041#issuecomment-366266619
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm aware of that option, but I don't know how safe it would be to run on some production servers (yet alone how well it would play with nixops). I just wanted to express that a safe and built-in upgrade mechanism would be welcomed. I think OP summed it up pretty nicely: 
+I am strongly against this change.  This PR does not even make it easier to run a system without pulseaudio running.  It just causes lots of unnecessary rebuilds if you want to use pulseaudio.
 
-> IMO, the lack of this functionality is why auto-upgrading is not a default for Linux boxes in the real world, and NixOS's ability to do clean rollbacks is what can make it possible.
-
-Maybe I should have been more clear in my comment, sorry about that.
+I think that we should build packages with all optional dependencies included whenever possible so that it is possible to use the binary cache.  In the case of pulseaudio, there is not even a big change in closure size.
