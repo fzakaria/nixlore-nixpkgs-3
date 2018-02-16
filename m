@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] caprice32 : init at unstable-2018-02-10
-Date: Fri, 16 Feb 2018 19:15:08 +0000
-Message-ID: <35008.c366331702@nixpkgs.nixlore.dev>
-In-Reply-To: <35008@nixpkgs.nixlore.dev>
-References: <35008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixedsys-excelsior: init at 3.00.
+Date: Fri, 16 Feb 2018 19:15:51 +0000
+Message-ID: <35001.rc168846348@nixpkgs.nixlore.dev>
+In-Reply-To: <35001.patch.91744fc76f5f@nixpkgs.nixlore.dev>
+References: <35001@nixpkgs.nixlore.dev> <35001.patch.91744fc76f5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35008#issuecomment-366331702
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35001#discussion_r168846348
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35008&attempt_id=0d1984c6-ada6-4e99-a30b-dced378ec1b0)
+> diff --git a/pkgs/data/fonts/fixedsys-excelsior/default.nix b/pkgs/data/fonts/fixedsys-excelsior/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/fonts/truetype/
+> +    cp $src $out/share/fonts/truetype/${name}.ttf
+> +  '';
+> +
+> +  meta = {
+> +    description = "Fixedsys Excelsior is a pan-unicode version of Fixedsys";
 
-Partial log (click to expand)
-```
-Package ‘caprice32-20180210-53de695’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/misc/emulators/caprice32/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Please do not use the package name in the short description; "foo is a bar" is better as simply "A bar"
