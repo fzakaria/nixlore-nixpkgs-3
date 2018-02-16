@@ -1,24 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: enable pulseaudio by default
-Date: Fri, 16 Feb 2018 21:22:46 +0000
-Message-ID: <35005.c366362049@nixpkgs.nixlore.dev>
-In-Reply-To: <35005@nixpkgs.nixlore.dev>
-References: <35005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Update and introduce Godot and godot_headers
+Date: Fri, 16 Feb 2018 21:23:30 +0000
+Message-ID: <34971.rc168873518@nixpkgs.nixlore.dev>
+In-Reply-To: <34971.patch.d1d320f49354@nixpkgs.nixlore.dev>
+References: <34971@nixpkgs.nixlore.dev> <34971.patch.d1d320f49354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35005#issuecomment-366362049
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971#discussion_r168873518
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. Looks like I currently use per-instance isolated PA instances for 
-input. I.e. most instances do not have any sound access (as in: no PA 
-and no permissions to open ALSA devices), some can play sound (PA), and
-the launchers which open Firefox with URLs where I want microphone to
-work start an isolated PA instance.
+> diff --git a/pkgs/development/libraries/godot_headers/default.nix b/pkgs/development/libraries/godot_headers/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, fetchFromGitHub }:
+> +stdenv.mkDerivation rec {
+> +  name = "godot_headers";
+> +  version = "51bca3bf5d917341f3e15076c5a9191f8a5118ae";
 
-For playback Firefox ALSA code seems OK; I tried apulse and there are 
-some missing interfaces to implement; if pressureaudio works translates
-everything Firefox needs, it is a fine solution, but I am not sure if it
-is a moving target.
+Please provide a valid version string; see e.g. `parseDrvName`. It's common to use the rev date for unreleased versions.
