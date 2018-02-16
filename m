@@ -1,31 +1,26 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "nmattia" <nmattia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: pulseaudio: enable `config.pulseadio` to make pulseaudio users happy by default
-Date: Fri, 16 Feb 2018 14:39:30 +0000
-Message-ID: <35041.patch.bf426ad5451f@nixpkgs.nixlore.dev>
-In-Reply-To: <35041@nixpkgs.nixlore.dev>
-References: <35041@nixpkgs.nixlore.dev>
+Subject: Re: haskell: invariant violation: no "data" output for enableSeparateDataOuput with custom outputs
+Date: Fri, 16 Feb 2018 14:42:09 +0000
+Message-ID: <35032.c366253562@nixpkgs.nixlore.dev>
+In-Reply-To: <35032@nixpkgs.nixlore.dev>
+References: <35032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35041/commits/bf426ad5451f61ac81d1fd2b66dc244291dfe175
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35032#issuecomment-366253562
+X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/pulseaudio.nix | 2 ++
- 1 file changed, 2 insertions(+)
+The problem is that it's bad UX: the behavior of `enableSeparateDataOutput` isn't documented and it's very easy to get the derivation in an inconsistent state, which takes a bit to debug. The only data I had when debugging this was `mkdir -p: missing operand`.
 
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index a9c5fc75660d..6df1133827ba 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -232,6 +232,8 @@ in {
-       security.rtkit.enable = true;
- 
-       systemd.packages = [ overriddenPackage ];
-+
-+      nixpkgs.config.pulseaudio = true;
-     })
- 
-     (mkIf hasZeroconf {
+> If you have you no $data output, then you cannot enable enableSeparateDataOutput.
+This, especially, needs to either be made clear to the user (potentially in the documentation but especially in the error) or to be made impossible to not fulfill.
+
+Here are some suggestions:
+
+1. Throw an error early if `enableSeparateDataOutput` is `true` but `$data` doesn't exist, with a message mentioning what's expected
+1. Insert `$data` in the outputs if `enableSeparateDataOutput` is set, regardless of whether `outputs` was customized or not
+1. Infer `enableSeparateDataOutput` from the `outputs`.
+
+@peti I'll be happy to submit a PR if you think one of these makes sense, or if you have other suggestions.
