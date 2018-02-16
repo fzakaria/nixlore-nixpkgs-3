@@ -1,17 +1,22 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: enable pulseaudio by default
-Date: Fri, 16 Feb 2018 19:21:13 +0000
-Message-ID: <35005.c366333267@nixpkgs.nixlore.dev>
-In-Reply-To: <35005@nixpkgs.nixlore.dev>
-References: <35005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] morty: init -> 0.2.0
+Date: Fri, 16 Feb 2018 19:21:31 +0000
+Message-ID: <34886.rc168847697@nixpkgs.nixlore.dev>
+In-Reply-To: <34886@nixpkgs.nixlore.dev>
+References: <34886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35005#issuecomment-366333267
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886#discussion_r168847697
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's pretty awesome news! Thanks for checking!
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -576,6 +577,7 @@
+>        mighttpd2 = 285;
+>        hass = 286;
+>        monero = 287;
+> +      morty = 288;
 
-Will experiment with packaging `pressueaudio` proper or making a similar thing with `apulse` and pulseaudio headers with nix later.
+Why does this need a static uid?
