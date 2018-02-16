@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: 3.2.3 -> 3.3.3
-Date: Fri, 16 Feb 2018 23:40:40 +0000
-Message-ID: <35060.c366390003@nixpkgs.nixlore.dev>
-In-Reply-To: <35060@nixpkgs.nixlore.dev>
-References: <35060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simplehttp2server: init at 3.1.3
+Date: Fri, 16 Feb 2018 23:43:37 +0000
+Message-ID: <35062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35060#issuecomment-366390003
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35062
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35060&attempt_id=7de8b0aa-fb63-4ce9-a35c-122da35ccddb)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/bin/arangorestore
-shrinking /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/bin/arangosh
-shrinking /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/bin/arangovpack
-shrinking /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/sbin/arangod
-gzipping man pages under /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/share/man/
-strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/bin  /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/sbin
-patching script interpreter paths in /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3
-checking for references to /build in /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3...
-moving /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/sbin/* to /nix/store/g9pw3jsca9nm4rpx03z239q9r8al80rv-arangodb-3.3.3/bin
-```
+simplehttp2server not in nixpkgs
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35062
+base-commit: fc95437ebd0794bac3bc936e998543b005559092
