@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
-Date: Wed, 14 Feb 2018 04:49:09 +0000
-Message-ID: <30882.c365495419@nixpkgs.nixlore.dev>
-In-Reply-To: <30882@nixpkgs.nixlore.dev>
-References: <30882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update jupyter and enable a few tests
+Date: Fri, 16 Feb 2018 18:26:17 +0000
+Message-ID: <30762.c366318532@nixpkgs.nixlore.dev>
+In-Reply-To: <30762@nixpkgs.nixlore.dev>
+References: <30762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-365495419
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30762#issuecomment-366318532
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to be rebased on top of https://github.com/NixOS/nixpkgs/issues/34645
+@Fuuzetsu I also just ran into build failures for Jupyter on OS X. I suspect it's caused by this PR.
+
+Is there a dedicated issue for that? Is it worth opening one?
