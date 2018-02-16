@@ -1,63 +1,34 @@
-From: "Yuri Aisaka" <yuri.aisaka@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] remove test dependencies
-Date: Fri, 16 Feb 2018 06:14:21 +0000
-Message-ID: <35027.patch.57b06106c1ce@nixpkgs.nixlore.dev>
-In-Reply-To: <35027@nixpkgs.nixlore.dev>
-References: <35027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tex-gyre: init at ~2.005
+Date: Fri, 16 Feb 2018 06:17:55 +0000
+Message-ID: <35028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35027/commits/57b06106c1ceffc262387b92be27a2086d609ea4
-X-GitHub-Login: yuriaisaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35028
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pybind11/default.nix | 11 ++++-------
- pkgs/top-level/all-packages.nix                 |  4 +---
- 2 files changed, 5 insertions(+), 10 deletions(-)
+###### Motivation for this change
+For some reason, TeX Gyre Pagella is not recognized by `texlive.fithesis` when `texlive.tex-gyre` is used.
 
-diff --git a/pkgs/development/libraries/pybind11/default.nix b/pkgs/development/libraries/pybind11/default.nix
-index edc0d3324d6f..d7bca0de2498 100644
---- a/pkgs/development/libraries/pybind11/default.nix
-+++ b/pkgs/development/libraries/pybind11/default.nix
-@@ -1,7 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake
--# test deps
--, catch, python, pytest, numpy, eigen
--}:
-+{ stdenv, fetchFromGitHub, cmake, python }:
- 
- stdenv.mkDerivation rec {
-   name = "pybind-${version}";
-@@ -13,12 +10,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0x71i1n5d02hjbdcnkscrwxs9pb8kplmdpqddhsimabfp84fip48";
-   };
- 
--  nativeBuildInputs = [ cmake catch pytest eigen numpy ];
-+  nativeBuildInputs = [ cmake ];
- 
-   # disable tests as some tests (test_embed/test_interpreter) are failing at the moment
-   cmakeFlags = [
--    "-DPYTHON_EXECUTABLE=${python.interpreter}"
--    "-DPYBIND11_TEST=0"
-+     "-DPYTHON_EXECUTABLE=${python.interpreter}"
-+     "-DPYBIND11_TEST=0"
-   ];
-   doCheck = false;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b779341ecb57..eae3a25b3d09 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10697,9 +10697,7 @@ with pkgs;
- 
-   pugixml = callPackage ../development/libraries/pugixml { };
- 
--  pybind11 = callPackage ../development/libraries/pybind11 {
--    inherit (python3Packages) python pytest numpy;
--  };
-+  pybind11 = callPackage ../development/libraries/pybind11 { };
- 
-   re2 = callPackage ../development/libraries/re2 { };
- 
+cc @siddharthist who maintains the Math variants.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35028
+base-commit: dafdaa98a5c35e08a9deeabfb7c5d08c10271c3c
