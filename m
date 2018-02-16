@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bioconductor: 3.4 -> 3.6
-Date: Fri, 16 Feb 2018 07:36:13 +0000
-Message-ID: <35023.c366163727@nixpkgs.nixlore.dev>
-In-Reply-To: <35023@nixpkgs.nixlore.dev>
-References: <35023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: enable pulseaudio by default
+Date: Fri, 16 Feb 2018 07:36:37 +0000
+Message-ID: <35005.c366163791@nixpkgs.nixlore.dev>
+In-Reply-To: <35005@nixpkgs.nixlore.dev>
+References: <35005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35023#issuecomment-366163727
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35005#issuecomment-366163791
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test builds are running at https://hydra.nixos.org/jobset/nixpkgs/r-updates.
+This flag does not trigger a firefox rebuild, so what is the effect of changing it from false to true?
