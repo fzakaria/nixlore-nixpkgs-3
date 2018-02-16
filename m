@@ -1,22 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reflex: init at 0.2.0
-Date: Fri, 16 Feb 2018 20:19:09 +0000
-Message-ID: <35053.c366347112@nixpkgs.nixlore.dev>
-In-Reply-To: <35053@nixpkgs.nixlore.dev>
-References: <35053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dep: enable all platforms
+Date: Fri, 16 Feb 2018 20:21:05 +0000
+Message-ID: <35054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35053#issuecomment-366347112
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35054
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35053&attempt_id=4273ace3-6382-4969-b236-b040f4c334ee)
+###### Motivation for this change
+We use this tool on darwin and have noticed it builds perfectly fine.  According to the scripts and binary releases in its repo, it supports all the platforms nixpkgs does.
 
-Partial log (click to expand)
-```
-error: while evaluating 'callPackageWith' at /home/borg/borg-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/7c6f434c-buildbox/lib/customisation.nix:113:35, called from /home/borg/borg-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/7c6f434c-buildbox/pkgs/top-level/all-packages.nix:4421:12:
-while evaluating 'makeOverridable' at /home/borg/borg-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/7c6f434c-buildbox/lib/customisation.nix:72:24, called from /home/borg/borg-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/7c6f434c-buildbox/lib/customisation.nix:117:8:
-getting status of '/home/borg/borg-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/7c6f434c-buildbox/pkgs/applications/development': No such file or directory
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35054
+base-commit: d8720dd19a7d3c2c36e9e24120fde8dd1f62ec17
