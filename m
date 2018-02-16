@@ -1,67 +1,24 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bfq and blk-mq on kernel 4.15.x is broken - upstream issue
-Date: Fri, 16 Feb 2018 02:53:07 +0000
-Message-ID: <35025@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages are installing "LICENSE" in /share/doc
+Date: Fri, 16 Feb 2018 03:03:18 +0000
+Message-ID: <35024.c366132403@nixpkgs.nixlore.dev>
+In-Reply-To: <35024@nixpkgs.nixlore.dev>
+References: <35024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35025
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35024#issuecomment-366132403
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Using the ```bfq``` scheduler with ```blk-mq``` on kernel 4.15.x will kill all IO to the device when writing out changes to the partition table (and possibly other actions).
-
-This is a known upstream issue but I'm documenting it here so others can find it too and don't end up wasting time the way I did...
-
-https://lkml.org/lkml/2017/12/1/149
-
-**Workaround:** use the ```mq-deadline``` scheduler instead.
-
-### Steps to reproduce
-
-1. Enable blk-mq
-```nix 
-{
-  boot.kernelParams = [
-    "scsi_mod.use_blk_mq=1"
-    "dm_mod.use_blk_mq=1"
-  ];
-}
+This is the shortest example of what happens:
 ```
-
-2. Enable bfq
-
-``` nix
-{
-  services.udev.extraRules = ''
-    ACTION=="add|change", KERNEL=="[sv]d[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
-    ACTION=="add|change", KERNEL=="[sv]d[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="bfq"
-  '';
-}
+$ nix-build -E 'with import <nixpkgs> {}; buildEnv { name = "test"; paths = (with haskellPackages; [ hlint cabal-install hoogle ]); extraOutputsToInstall = [ "doc" ]; }'
+these derivations will be built:
+  /nix/store/lcr1icgb19b9n7clfidcdl1j05idrmnc-test.drv
+building '/nix/store/lcr1icgb19b9n7clfidcdl1j05idrmnc-test.drv'...
+collision between `/nix/store/2631yg65iv7868v9773vsly4m3dv0yzc-cabal-install-2.0.0.1-doc/share/doc/LICENSE' and `/nix/store/n9jq7gsa1vy77b4jpdydk547m7h1gwc4-hlint-2.1-doc/share/doc/LICENSE'
+builder for '/nix/store/lcr1icgb19b9n7clfidcdl1j05idrmnc-test.drv' failed with exit code 25
+error: build of '/nix/store/lcr1icgb19b9n7clfidcdl1j05idrmnc-test.drv' failed
 ```
-
-3. Insert usb stick
-
-4. Use gdisk to make a change to the partition table of the usb stick
-
-5. Write the changes
-
-6. Observe a hang
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.3, NixOS, 18.03.git.d295f0bec27M (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `""`
- - channels(peter): `""`
- - nixpkgs: `/home/peter/src/active/nixpkgs_unstable`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35025
