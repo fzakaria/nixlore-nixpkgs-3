@@ -1,23 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acpid: add option to log events
-Date: Fri, 16 Feb 2018 10:39:24 +0000
-Message-ID: <35026.rc168723173@nixpkgs.nixlore.dev>
-In-Reply-To: <35026.patch.444cdf045449@nixpkgs.nixlore.dev>
-References: <35026@nixpkgs.nixlore.dev> <35026.patch.444cdf045449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rust: 1.22.1 -> 1.24.0
+Date: Fri, 16 Feb 2018 10:56:02 +0000
+Message-ID: <35030.c366204592@nixpkgs.nixlore.dev>
+In-Reply-To: <35030@nixpkgs.nixlore.dev>
+References: <35030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35026#discussion_r168723173
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030#issuecomment-366204592
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
-> @@ -142,7 +148,7 @@ in
->          ConditionPathExists = [ "/proc/acpi" ];
->        };
->  
-> -      script = "acpid --confdir ${acpiConfDir}";
-> +      script = "acpid ${if config.services.acpid.logEvents then "--logevents" else ""} --confdir ${acpiConfDir}";
-
-`lib.optionalString`?
+Using a vendored cargo was already done before by @bennofs in https://github.com/NixOS/nixpkgs/pull/34505
