@@ -1,474 +1,56 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] rust: 1.22.1 -> 1.24.0
-Date: Fri, 16 Feb 2018 09:23:19 +0000
-Message-ID: <35030.patch.9ed1baab470a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] rust-bootstrap: patch shebangs in install scripts
+Date: Fri, 16 Feb 2018 09:23:20 +0000
+Message-ID: <35030.patch.8e36415c5408@nixpkgs.nixlore.dev>
 In-Reply-To: <35030@nixpkgs.nixlore.dev>
 References: <35030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030/commits/9ed1baab470accdc0225e17913f5bb3326866b02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030/commits/8e36415c5408cf43f22a16ad4b8a2e24cba870bf
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/bootstrap.nix |  16 +-
- pkgs/development/compilers/rust/default.nix   |  16 +-
- .../1.22.1-update-vendored-jobserver.patch    | 361 ------------------
- pkgs/development/compilers/rust/rustc.nix     |   2 +-
- 4 files changed, 14 insertions(+), 381 deletions(-)
- delete mode 100644 pkgs/development/compilers/rust/patches/1.22.1-update-vendored-jobserver.patch
+ pkgs/development/compilers/rust/binaryBuild.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/bootstrap.nix b/pkgs/development/compilers/rust/bootstrap.nix
-index 034334f58500..9b488bab5b3b 100644
---- a/pkgs/development/compilers/rust/bootstrap.nix
-+++ b/pkgs/development/compilers/rust/bootstrap.nix
-@@ -3,16 +3,16 @@
- let
-   # Note: the version MUST be one version prior to the version we're
-   # building
--  version = "1.21.0";
-+  version = "1.23.0";
+diff --git a/pkgs/development/compilers/rust/binaryBuild.nix b/pkgs/development/compilers/rust/binaryBuild.nix
+index 6c6f6b55e1e6..1904c12dfdc1 100644
+--- a/pkgs/development/compilers/rust/binaryBuild.nix
++++ b/pkgs/development/compilers/rust/binaryBuild.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper, cacert, zlib, buildRustPackage, curl, darwin
++{ stdenv, fetchurl, makeWrapper, bash, cacert, zlib, buildRustPackage, curl, darwin
+ , version
+ , src
+ , platform
+@@ -34,9 +34,11 @@ rec {
+       license = [ licenses.mit licenses.asl20 ];
+     };
  
--  # fetch hashes by running `print-hashes.sh 1.21.0`
-+  # fetch hashes by running `print-hashes.sh 1.23.0`
-   hashes = {
--    i686-unknown-linux-gnu = "b7caed0f602cdb8ef22e0bfa9125a65bec411e15c0b8901d937e43303ec7dbee";
--    x86_64-unknown-linux-gnu = "b41e70e018402bc04d02fde82f91bea24428e6be432f0df12ac400cfb03108e8";
--    armv7-unknown-linux-gnueabihf = "416fa6f107ad9e386002e6af1aec495472e2ee489c842183dd429a25b07488d6";
--    aarch64-unknown-linux-gnu = "491ee6c43cc672006968d665bd34c94cc2219ef3592d93d38097c97eaaa864c3";
--    i686-apple-darwin = "c8b0fabeebcde66b683f3a871187e614e07305adda414c2862cb332aecb2b3bf";
--    x86_64-apple-darwin = "75a7f4bd7c72948030bb9e421df27e8a650dea826fb5b836cf59d23d6f985a0d";
-+    i686-unknown-linux-gnu = "dc5bd0ef47e1036c8ca64676d8967102cb86ce4bf50b90a9845951c3e940423f";
-+    x86_64-unknown-linux-gnu = "9a34b23a82d7f3c91637e10ceefb424539dcfa327c2dcd292ff10c047b1fdc7e";
-+    armv7-unknown-linux-gnueabihf = "587027899267f1961520438c2c7f6775fe224160d43ddf07332b9b943a26b08e";
-+    aarch64-unknown-linux-gnu = "38379fbd976d2286cb73f21466db40a636a583b9f8a80af5eea73617c7912bc7";
-+    i686-apple-darwin = "4709eb1ad2fb871fdaee4b3449569cef366b0d170453cf17484a12286564f2ad";
-+    x86_64-apple-darwin = "9274e977322bb4b153f092255ac9bd85041142c73eaabf900cb2ef3d3abb2eba";
-   };
+-    phases = ["unpackPhase" "installPhase" "fixupPhase"];
++    buildInputs = [ bash ] ++ stdenv.lib.optional stdenv.isDarwin Security;
  
-   platform =
-diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-index fcede3622b1f..576e42eb08ab 100644
---- a/pkgs/development/compilers/rust/default.nix
-+++ b/pkgs/development/compilers/rust/default.nix
-@@ -6,17 +6,12 @@
+-    buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
++    postPatch = ''
++      patchShebangs .
++    '';
  
- let
-   rustPlatform = recurseIntoAttrs (makeRustPlatform (callPackage ./bootstrap.nix {}));
--  version = "1.22.1";
--  cargoVersion = "0.23.0";
-+  version = "1.24.0";
-+  cargoVersion = "0.24.0";
-   src = fetchurl {
--      url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
--      sha256 = "1lrzzp0nh7s61wgfs2h6ilaqi6iq89f1pd1yaf65l87bssyl4ylb";
-+    url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
-+    sha256 = "17v3jpyky8vkkgai5yd2zr8zl87qpgj6dx99gx27x1sf0kv7d0mv";
-   };
--  # patches that apply to both cargo and rustc
--  commonPatches = [
--    # this patch can be removed when rustc is upgraded to 1.23
--    ./patches/1.22.1-update-vendored-jobserver.patch
--  ];
- in rec {
-   rustc = callPackage ./rustc.nix {
-     inherit llvm targets targetPatches targetToolchains rustPlatform version src;
-@@ -27,7 +22,7 @@ in rec {
+     installPhase = ''
+       ./install.sh --prefix=$out \
+@@ -86,9 +88,11 @@ rec {
+       license = [ licenses.mit licenses.asl20 ];
+     };
  
-     patches = [
-       ./patches/0001-Disable-fragile-tests-libstd-net-tcp-on-Darwin-Linux.patch
--    ] ++ commonPatches ++ stdenv.lib.optional stdenv.needsPax ./patches/grsec.patch
-+    ] ++ stdenv.lib.optional stdenv.needsPax ./patches/grsec.patch
-       # https://github.com/rust-lang/rust/issues/45410
-       ++ stdenv.lib.optional stdenv.isAarch64 ./patches/aarch64-disable-test_loading_cosine.patch;
+-    phases = ["unpackPhase" "installPhase" "fixupPhase"];
++    buildInputs = [ makeWrapper bash ] ++ stdenv.lib.optional stdenv.isDarwin Security;
  
-@@ -35,7 +30,6 @@ in rec {
+-    buildInputs = [ makeWrapper ] ++ stdenv.lib.optional stdenv.isDarwin Security;
++    postPatch = ''
++      patchShebangs .
++    '';
  
-   cargo = callPackage ./cargo.nix rec {
-     version = cargoVersion;
--    patches = commonPatches;
-     inherit src;
-     inherit rustc; # the rustc that will be wrapped by cargo
-     inherit rustPlatform; # used to build cargo
-diff --git a/pkgs/development/compilers/rust/patches/1.22.1-update-vendored-jobserver.patch b/pkgs/development/compilers/rust/patches/1.22.1-update-vendored-jobserver.patch
-deleted file mode 100644
-index 6d12ad4be1af..000000000000
---- a/pkgs/development/compilers/rust/patches/1.22.1-update-vendored-jobserver.patch
-+++ /dev/null
-@@ -1,361 +0,0 @@
--diff -ruNp rustc-1.22.1-src/src/Cargo.lock rustc-1.22.1-src-patched/src/Cargo.lock
--This patch updates the vendored "jobserver" dependency of rustc. This is needed because
--"jobserver" before 0.1.8 often leads to the error "failed to acquire jobserver token" while 
--running rust builds. See also https://github.com/rust-lang/rust/issues/46981
--
--This patch was generated by running `cargo update -p jobserver --precise 0.1.9` followed by
--`rm vendor/jobserver && cargo vendor` in the rust 1.22.1 source tree.
----- rustc-1.22.1-src/src/Cargo.lock	2017-11-22 22:33:00.000000000 +0100
--+++ rustc-1.22.1-src-patched/src/Cargo.lock	2018-02-01 10:08:45.880047134 +0100
--@@ -195,7 +195,7 @@ dependencies = [
--  "hex 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
--  "home 0.3.0 (registry+https://github.com/rust-lang/crates.io-index)",
--  "ignore 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
--- "jobserver 0.1.6 (registry+https://github.com/rust-lang/crates.io-index)",
--+ "jobserver 0.1.9 (registry+https://github.com/rust-lang/crates.io-index)",
--  "kernel32-sys 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
--  "libc 0.2.31 (registry+https://github.com/rust-lang/crates.io-index)",
--  "libgit2-sys 0.6.15 (registry+https://github.com/rust-lang/crates.io-index)",
--@@ -782,7 +782,7 @@ source = "registry+https://github.com/ru
-- 
-- [[package]]
-- name = "jobserver"
---version = "0.1.6"
--+version = "0.1.9"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
-- dependencies = [
--  "libc 0.2.31 (registry+https://github.com/rust-lang/crates.io-index)",
--@@ -1452,7 +1452,7 @@ dependencies = [
--  "flate2 0.2.20 (registry+https://github.com/rust-lang/crates.io-index)",
--  "fmt_macros 0.0.0",
--  "graphviz 0.0.0",
--- "jobserver 0.1.6 (registry+https://github.com/rust-lang/crates.io-index)",
--+ "jobserver 0.1.9 (registry+https://github.com/rust-lang/crates.io-index)",
--  "log 0.3.8 (registry+https://github.com/rust-lang/crates.io-index)",
--  "owning_ref 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)",
--  "rustc_back 0.0.0",
--@@ -1780,7 +1780,7 @@ dependencies = [
--  "bitflags 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)",
--  "cc 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)",
--  "flate2 0.2.20 (registry+https://github.com/rust-lang/crates.io-index)",
--- "jobserver 0.1.6 (registry+https://github.com/rust-lang/crates.io-index)",
--+ "jobserver 0.1.9 (registry+https://github.com/rust-lang/crates.io-index)",
--  "log 0.3.8 (registry+https://github.com/rust-lang/crates.io-index)",
--  "num_cpus 1.6.2 (registry+https://github.com/rust-lang/crates.io-index)",
--  "owning_ref 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)",
--@@ -2560,7 +2560,7 @@ source = "registry+https://github.com/ru
-- "checksum idna 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)" = "014b298351066f1512874135335d62a789ffe78a9974f94b43ed5621951eaf7d"
-- "checksum ignore 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)" = "b3fcaf2365eb14b28ec7603c98c06cc531f19de9eb283d89a3dff8417c8c99f5"
-- "checksum itoa 0.3.4 (registry+https://github.com/rust-lang/crates.io-index)" = "8324a32baf01e2ae060e9de58ed0bc2320c9a2833491ee36cd3b4c414de4db8c"
---"checksum jobserver 0.1.6 (registry+https://github.com/rust-lang/crates.io-index)" = "443ae8bc0af6c106e6e8b77e04684faecc1a5ce94e058f4c2b0a037b0ea1b133"
--+"checksum jobserver 0.1.9 (registry+https://github.com/rust-lang/crates.io-index)" = "565f6106bd87b394398f813bea4e5ecad6d6b0f6aa077592d088f882a506481d"
-- "checksum jsonrpc-core 7.1.1 (registry+https://github.com/rust-lang/crates.io-index)" = "b1acd0f9934da94466d2370f36832b9b19271b4abdfdb5e69f0bcd991ebcd515"
-- "checksum kernel32-sys 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)" = "7507624b29483431c0ba2d82aece8ca6cdba9382bff4ddd0f7490560c056098d"
-- "checksum kuchiki 0.5.1 (registry+https://github.com/rust-lang/crates.io-index)" = "ef2ea4f2f7883cd7c6772b06c14abca01a2cc1f75c426cebffcf6b3b925ef9fc"
--diff -ruNp rustc-1.22.1-src/src/vendor/jobserver/.cargo-checksum.json rustc-1.22.1-src-patched/src/vendor/jobserver/.cargo-checksum.json
----- rustc-1.22.1-src/src/vendor/jobserver/.cargo-checksum.json	2017-11-23 00:37:34.000000000 +0100
--+++ rustc-1.22.1-src-patched/src/vendor/jobserver/.cargo-checksum.json	2018-02-01 10:11:22.540050688 +0100
--@@ -1 +1 @@
---{"files":{".appveyor.yml":"f6cf18ef5dd546f75aee42523bab14ed619a3c6ac49fa403ce7a716ef125c52c",".cargo-ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",".gitignore":"1405b421de32d7744dd83162e9d640982ece71c6ccbd7ce2dc7df3d0b2c2c47d",".travis.yml":"31d3c1bfb1d3e6cb18b2360b923a02be52373f4a9232684648f07f9e27815b44","Cargo.toml":"ec0b1630fdaa99e55520513b365ffc7c566f73f7965882101f2c70972fe0bde6","LICENSE-APACHE":"a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2","LICENSE-MIT":"378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397","README.md":"f48c83086ae750b2ce48d36affc987d4da7023afc18f746c7ca070d3d0bc1121","src/lib.rs":"c7499f24ae4ba15ac02f3aa441d66ff0fa45f145d6e9fb46fbfa771df97c0359","tests/client-of-myself.rs":"9ba7aba16b276050d791931c9610eec6f33c713fa80d514fa9223a33372e6f71","tests/client.rs":"0f0eecdca8df9e46b5811c5fef33ceddbcf742b9386d970955facb503bc9c8ee","tests/helper.rs":"583e4013e2033bd6cba56219998a86651c3cc24429b2ca27f55152b75de75bdb","tests/make-as-a-client.rs":"844ce6be72c72291c7077e06646b39731f30b025afac1cbc32b2c13a32a3f327","tests/server.rs":"197c5366cb47925fb05598fdc466d4c7512058a66ac0fdbb16df517d8812954f"},"package":"443ae8bc0af6c106e6e8b77e04684faecc1a5ce94e058f4c2b0a037b0ea1b133"}
--\ No newline at end of file
--+{"files":{".appveyor.yml":"f6cf18ef5dd546f75aee42523bab14ed619a3c6ac49fa403ce7a716ef125c52c",".cargo-ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",".gitignore":"1405b421de32d7744dd83162e9d640982ece71c6ccbd7ce2dc7df3d0b2c2c47d",".travis.yml":"31d3c1bfb1d3e6cb18b2360b923a02be52373f4a9232684648f07f9e27815b44","Cargo.toml":"baa8fd4c45f708c304b6e4404811ab39b6bb16ed3a274cc903d5aa31c1cf2bd6","Cargo.toml.orig":"10506cb83dd44e6541f47b020ed96dfa0f90f98519df843c4c6a36f29720bcfc","LICENSE-APACHE":"a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2","LICENSE-MIT":"378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397","README.md":"93ed1c8273dbf0c8ba13129de83e38a0a680888db7a1382d388f3a8e24f27e09","src/lib.rs":"a05f62dc8a51eda25565b67329dde57bc040808187b76da0a176e995a2854d24","tests/client-of-myself.rs":"9ba7aba16b276050d791931c9610eec6f33c713fa80d514fa9223a33372e6f71","tests/client.rs":"0f0eecdca8df9e46b5811c5fef33ceddbcf742b9386d970955facb503bc9c8ee","tests/helper.rs":"583e4013e2033bd6cba56219998a86651c3cc24429b2ca27f55152b75de75bdb","tests/make-as-a-client.rs":"d833c1a57900af7c0560ce53948eddd79b492357be35f506e473e87af1a476f1","tests/server.rs":"197c5366cb47925fb05598fdc466d4c7512058a66ac0fdbb16df517d8812954f"},"package":"565f6106bd87b394398f813bea4e5ecad6d6b0f6aa077592d088f882a506481d"}
--\ No newline at end of file
--diff -ruNp rustc-1.22.1-src/src/vendor/jobserver/Cargo.toml rustc-1.22.1-src-patched/src/vendor/jobserver/Cargo.toml
----- rustc-1.22.1-src/src/vendor/jobserver/Cargo.toml	2017-11-23 00:37:34.000000000 +0100
--+++ rustc-1.22.1-src-patched/src/vendor/jobserver/Cargo.toml	2018-02-01 10:11:22.540050688 +0100
--@@ -1,32 +1,29 @@
--+# THIS FILE IS AUTOMATICALLY GENERATED BY CARGO
--+#
--+# When uploading crates to the registry Cargo will automatically
--+# "normalize" Cargo.toml files for maximal compatibility
--+# with all versions of Cargo and also rewrite `path` dependencies
--+# to registry (e.g. crates.io) dependencies
--+#
--+# If you believe there's an error in this file please file an
--+# issue against the rust-lang/cargo repository. If you're
--+# editing this file be aware that the upstream Cargo.toml
--+# will likely look very different (and much more reasonable)
--+
-- [package]
-- name = "jobserver"
---version = "0.1.6"
--+version = "0.1.9"
-- authors = ["Alex Crichton <alex@alexcrichton.com>"]
---license = "MIT/Apache-2.0"
---repository = "https://github.com/alexcrichton/jobserver-rs"
--+description = "An implementation of the GNU make jobserver for Rust\n"
-- homepage = "https://github.com/alexcrichton/jobserver-rs"
-- documentation = "https://docs.rs/jobserver"
---description = """
---An implementation of the GNU make jobserver for Rust
---"""
---
---[target.'cfg(unix)'.dependencies]
---libc = "0.2"
---
---[target.'cfg(windows)'.dependencies]
---rand = "0.3"
---
---[dev-dependencies]
---futures = "0.1"
---num_cpus = "1.0"
---tempdir = "0.3"
---tokio-core = "0.1"
---tokio-process = "0.1"
--+license = "MIT/Apache-2.0"
--+repository = "https://github.com/alexcrichton/jobserver-rs"
-- 
-- [[test]]
-- name = "client"
---harness = false
-- path = "tests/client.rs"
--+harness = false
-- 
-- [[test]]
-- name = "server"
--@@ -45,3 +42,21 @@ harness = false
-- [[test]]
-- name = "helper"
-- path = "tests/helper.rs"
--+[dev-dependencies.futures]
--+version = "0.1"
--+
--+[dev-dependencies.num_cpus]
--+version = "1.0"
--+
--+[dev-dependencies.tempdir]
--+version = "0.3"
--+
--+[dev-dependencies.tokio-core]
--+version = "0.1"
--+
--+[dev-dependencies.tokio-process]
--+version = "0.1"
--+[target."cfg(unix)".dependencies.libc]
--+version = "0.2"
--+[target."cfg(windows)".dependencies.rand]
--+version = "0.3"
--diff -ruNp rustc-1.22.1-src/src/vendor/jobserver/Cargo.toml.orig rustc-1.22.1-src-patched/src/vendor/jobserver/Cargo.toml.orig
----- rustc-1.22.1-src/src/vendor/jobserver/Cargo.toml.orig	1970-01-01 01:00:00.000000000 +0100
--+++ rustc-1.22.1-src-patched/src/vendor/jobserver/Cargo.toml.orig	2018-02-01 10:11:22.540050688 +0100
--@@ -0,0 +1,47 @@
--+[package]
--+name = "jobserver"
--+version = "0.1.9"
--+authors = ["Alex Crichton <alex@alexcrichton.com>"]
--+license = "MIT/Apache-2.0"
--+repository = "https://github.com/alexcrichton/jobserver-rs"
--+homepage = "https://github.com/alexcrichton/jobserver-rs"
--+documentation = "https://docs.rs/jobserver"
--+description = """
--+An implementation of the GNU make jobserver for Rust
--+"""
--+
--+[target.'cfg(unix)'.dependencies]
--+libc = "0.2"
--+
--+[target.'cfg(windows)'.dependencies]
--+rand = "0.3"
--+
--+[dev-dependencies]
--+futures = "0.1"
--+num_cpus = "1.0"
--+tempdir = "0.3"
--+tokio-core = "0.1"
--+tokio-process = "0.1"
--+
--+[[test]]
--+name = "client"
--+harness = false
--+path = "tests/client.rs"
--+
--+[[test]]
--+name = "server"
--+path = "tests/server.rs"
--+
--+[[test]]
--+name = "client-of-myself"
--+path = "tests/client-of-myself.rs"
--+harness = false
--+
--+[[test]]
--+name = "make-as-a-client"
--+path = "tests/make-as-a-client.rs"
--+harness = false
--+
--+[[test]]
--+name = "helper"
--+path = "tests/helper.rs"
--diff -ruNp rustc-1.22.1-src/src/vendor/jobserver/README.md rustc-1.22.1-src-patched/src/vendor/jobserver/README.md
----- rustc-1.22.1-src/src/vendor/jobserver/README.md	2017-11-23 00:37:34.000000000 +0100
--+++ rustc-1.22.1-src-patched/src/vendor/jobserver/README.md	2018-02-01 10:11:22.540050688 +0100
--@@ -25,10 +25,17 @@ extern crate jobserver;
-- 
-- # License
-- 
---`jobserver-rs` is primarily distributed under the terms of both the MIT
---license and the Apache License (Version 2.0), with portions covered by various
---BSD-like licenses.
--+This project is licensed under either of
-- 
---See LICENSE-APACHE, and LICENSE-MIT for details.
--+ * Apache License, Version 2.0, ([LICENSE-APACHE](LICENSE-APACHE) or
--+   http://www.apache.org/licenses/LICENSE-2.0)
--+ * MIT license ([LICENSE-MIT](LICENSE-MIT) or
--+   http://opensource.org/licenses/MIT)
-- 
--+at your option.
-- 
--+### Contribution
--+
--+Unless you explicitly state otherwise, any contribution intentionally submitted
--+for inclusion in Serde by you, as defined in the Apache-2.0 license, shall be
--+dual licensed as above, without any additional terms or conditions.
--diff -ruNp rustc-1.22.1-src/src/vendor/jobserver/src/lib.rs rustc-1.22.1-src-patched/src/vendor/jobserver/src/lib.rs
----- rustc-1.22.1-src/src/vendor/jobserver/src/lib.rs	2017-11-23 00:37:34.000000000 +0100
--+++ rustc-1.22.1-src-patched/src/vendor/jobserver/src/lib.rs	2018-02-01 10:11:22.540050688 +0100
--@@ -391,7 +391,9 @@ mod imp {
--     use std::os::unix::prelude::*;
--     use std::process::Command;
--     use std::ptr;
---    use std::sync::atomic::{AtomicBool, AtomicUsize, ATOMIC_USIZE_INIT, Ordering};
--+    use std::sync::atomic::{AtomicBool, AtomicUsize,
--+                            ATOMIC_BOOL_INIT, ATOMIC_USIZE_INIT,
--+                            Ordering};
--     use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
--     use std::sync::{Arc, Once, ONCE_INIT};
--     use std::thread::{JoinHandle, Builder};
--@@ -422,13 +424,21 @@ mod imp {
--         }
-- 
--         unsafe fn mk() -> io::Result<Client> {
--+            static INVALID: AtomicBool = ATOMIC_BOOL_INIT;
--             let mut pipes = [0; 2];
-- 
---            // Attempt atomically-create-with-cloexec if we can
---            if cfg!(target_os = "linux") {
--+            // Attempt atomically-create-with-cloexec if we can.  Note that even
--+            // when libc has the symbol, `pipe2` might still not be supported on
--+            // the running kernel -> `ENOSYS`, then we need to use the fallback.
--+            if cfg!(target_os = "linux") && !INVALID.load(Ordering::SeqCst) {
--                 if let Some(pipe2) = pipe2() {
---                    cvt(pipe2(pipes.as_mut_ptr(), libc::O_CLOEXEC))?;
---                    return Ok(Client::from_fds(pipes[0], pipes[1]))
--+                    match cvt(pipe2(pipes.as_mut_ptr(), libc::O_CLOEXEC)) {
--+                        Ok(_) => return Ok(Client::from_fds(pipes[0], pipes[1])),
--+                        Err(ref e) if e.raw_os_error() == Some(libc::ENOSYS) => {
--+                            INVALID.store(true, Ordering::SeqCst);
--+                        }
--+                        Err(e) => return Err(e),
--+                    }
--                 }
--             }
-- 
--@@ -479,15 +489,56 @@ mod imp {
--         }
-- 
--         pub fn acquire(&self) -> io::Result<Acquired> {
---            let mut buf = [0];
---            match (&self.read).read(&mut buf)? {
---                1 => Ok(Acquired { byte: buf[0] }),
---                _ => Err(io::Error::new(io::ErrorKind::Other,
---                                        "early EOF on jobserver pipe")),
--+            // We don't actually know if the file descriptor here is set in
--+            // blocking or nonblocking mode. AFAIK all released versions of
--+            // `make` use blocking fds for the jobserver, but the unreleased
--+            // version of `make` doesn't. In the unreleased version jobserver
--+            // fds are set to nonblocking and combined with `pselect`
--+            // internally.
--+            //
--+            // Here we try to be compatible with both strategies. We
--+            // unconditionally expect the file descriptor to be in nonblocking
--+            // mode and if it happens to be in blocking mode then most of this
--+            // won't end up actually being necessary!
--+            //
--+            // We use `poll` here to block this thread waiting for read
--+            // readiness, and then afterwards we perform the `read` itself. If
--+            // the `read` returns that it would block then we start over and try
--+            // again.
--+            //
--+            // Also note that we explicitly don't handle EINTR here. That's used
--+            // to shut us down, so we otherwise punt all errors upwards.
--+            unsafe {
--+                let mut fd: libc::pollfd = mem::zeroed();
--+                fd.fd = self.read.as_raw_fd();
--+                fd.events = libc::POLLIN;
--+                loop {
--+                    fd.revents = 0;
--+                    if libc::poll(&mut fd, 1, -1) == -1 {
--+                        return Err(io::Error::last_os_error())
--+                    }
--+                    if fd.revents == 0 {
--+                        continue
--+                    }
--+                    let mut buf = [0];
--+                    match (&self.read).read(&mut buf) {
--+                        Ok(1) => return Ok(Acquired { byte: buf[0] }),
--+                        Ok(_) => {
--+                            return Err(io::Error::new(io::ErrorKind::Other,
--+                                                      "early EOF on jobserver pipe"))
--+                        }
--+                        Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {}
--+                        Err(e) => return Err(e),
--+                    }
--+                }
--             }
--         }
-- 
--         pub fn release(&self, data: &Acquired) -> io::Result<()> {
--+            // Note that the fd may be nonblocking but we're going to go ahead
--+            // and assume that the writes here are always nonblocking (we can
--+            // always quickly release a token). If that turns out to not be the
--+            // case we'll get an error anyway!
--             match (&self.write).write(&[data.byte])? {
--                 1 => Ok(()),
--                 _ => Err(io::Error::new(io::ErrorKind::Other,
--diff -ruNp rustc-1.22.1-src/src/vendor/jobserver/tests/make-as-a-client.rs rustc-1.22.1-src-patched/src/vendor/jobserver/tests/make-as-a-client.rs
----- rustc-1.22.1-src/src/vendor/jobserver/tests/make-as-a-client.rs	2017-11-23 00:37:34.000000000 +0100
--+++ rustc-1.22.1-src-patched/src/vendor/jobserver/tests/make-as-a-client.rs	2018-02-01 10:11:22.540050688 +0100
--@@ -18,6 +18,19 @@ macro_rules! t {
-- }
-- 
-- fn main() {
--+    if env::var("_DO_THE_TEST").is_ok() {
--+        std::process::exit(
--+            Command::new(env::var_os("MAKE").unwrap())
--+                .env("MAKEFLAGS", env::var_os("CARGO_MAKEFLAGS").unwrap())
--+                .env_remove("_DO_THE_TEST")
--+                .args(&env::args_os().skip(1).collect::<Vec<_>>())
--+                .status()
--+                .unwrap()
--+                .code()
--+                .unwrap_or(1)
--+        );
--+    }
--+
--     if let Ok(s) = env::var("TEST_ADDR") {
--         let mut contents = Vec::new();
--         t!(t!(TcpStream::connect(&s)).read_to_end(&mut contents));
--@@ -28,11 +41,15 @@ fn main() {
--     let td = TempDir::new("foo").unwrap();
-- 
--     let prog = env::var("MAKE").unwrap_or("make".to_string());
---    let mut cmd = Command::new(prog);
---    cmd.current_dir(td.path());
-- 
--     let me = t!(env::current_exe());
--     let me = me.to_str().unwrap();
--+
--+    let mut cmd = Command::new(&me);
--+    cmd.current_dir(td.path());
--+    cmd.env("MAKE", prog);
--+    cmd.env("_DO_THE_TEST", "1");
--+
--     t!(t!(File::create(td.path().join("Makefile"))).write_all(format!("\
-- all: foo bar
-- foo:
--@@ -58,4 +75,3 @@ bar:
-- 
--     assert!(t!(child.wait()).success());
-- }
---
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 04a5468668e0..3e284ad0edf3 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation {
-                 ++ [ "--enable-local-rust" "--local-rust-root=${rustPlatform.rust.rustc}" "--enable-rpath" ]
-                 ++ [ "--enable-vendor" ]
-                 # ++ [ "--jemalloc-root=${jemalloc}/lib"
--                ++ [ "--default-linker=${targetPackages.stdenv.cc}/bin/cc" "--default-ar=${targetPackages.stdenv.cc.bintools}/bin/ar" ]
-+                ++ [ "--default-linker=${targetPackages.stdenv.cc}/bin/cc" ]
-                 ++ optional (!forceBundledLLVM) [ "--enable-llvm-link-shared" ]
-                 ++ optional (targets != []) "--target=${target}"
-                 ++ optional (!forceBundledLLVM) "--llvm-root=${llvmShared}";
+     installPhase = ''
+       patchShebangs ./install.sh
