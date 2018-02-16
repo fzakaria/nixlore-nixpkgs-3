@@ -1,10 +1,12 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-common: Add CFS_BANDWIDTH
-Date: Fri, 16 Feb 2018 15:04:01 +0000
-Message-ID: <35043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-common: Add CFS_BANDWIDTH
+Date: Fri, 16 Feb 2018 15:04:02 +0000
+Message-ID: <35043.patch.bbbd9de9d796@nixpkgs.nixlore.dev>
+In-Reply-To: <35043@nixpkgs.nixlore.dev>
+References: <35043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35043/commits/bbbd9de9d7962ce26c42a60f4de52da04a912c31
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +16,19 @@ The option is needed to limit CPU usage of processes.
 It seems to have no negative impact if left unused.
 
 See https://lwn.net/Articles/428230/
-
-###### Motivation for this change
-
-I need this to limit Docker container resources:
-https://docs.docker.com/config/containers/resource_constraints/#configure-the-default-cfs-scheduler
-
-Since there seems to be no negative impact to people not using the functionality, I propose this be added to the common configuration.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35043
-base-commit: a5ebf4ad9a7eb222f59bd9501e3ee966bef5b567
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 968fb195d2a2..2fa343412019 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -450,6 +450,7 @@ with stdenv.lib;
+   RC_DEVICES? y # Enable IR devices
+   RT2800USB_RT55XX y
+   SCHED_AUTOGROUP y
++  CFS_BANDWIDTH y
+   SCSI_LOGGING y # SCSI logging facility
+   SERIAL_8250 y # 8250/16550 and compatible serial support
+   SLIP_COMPRESSED y # CSLIP compressed headers
