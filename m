@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rust: update jobserver-rs for rust platform builds
-Date: Fri, 16 Feb 2018 09:19:02 +0000
-Message-ID: <34505.rc168705258@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2018 10:38:24 +0000
+Message-ID: <34505.rc168722975@nixpkgs.nixlore.dev>
 In-Reply-To: <34505.rc167443124@nixpkgs.nixlore.dev>
 References: <34505@nixpkgs.nixlore.dev> <34505.rc167443124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34505#discussion_r168705258
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34505#discussion_r168722975
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # this patch can be removed when rustc is upgraded to 1.23
 > +    ./patches/1.22.1-update-vendored-jobserver.patch
 
-Those are necessary now anyway as we have rustc 1.24 now.
+Okay we can close the PR then
