@@ -1,30 +1,31 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <github@nicknovitski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dep: enable all platforms
-Date: Fri, 16 Feb 2018 20:21:05 +0000
-Message-ID: <35054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dep: enable all platforms
+Date: Fri, 16 Feb 2018 20:21:06 +0000
+Message-ID: <35054.patch.70a85de23be1@nixpkgs.nixlore.dev>
+In-Reply-To: <35054@nixpkgs.nixlore.dev>
+References: <35054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35054/commits/70a85de23be140540e713bb1b681bd3f2fbc0669
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-We use this tool on darwin and have noticed it builds perfectly fine.  According to the scripts and binary releases in its repo, it supports all the platforms nixpkgs does.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/dep/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35054
-base-commit: d8720dd19a7d3c2c36e9e24120fde8dd1f62ec17
+diff --git a/pkgs/development/tools/dep/default.nix b/pkgs/development/tools/dep/default.nix
+index 477c874af011..0d4f72fad80a 100644
+--- a/pkgs/development/tools/dep/default.nix
++++ b/pkgs/development/tools/dep/default.nix
+@@ -21,7 +21,7 @@ buildGoPackage rec {
+     homepage = https://github.com/golang/dep;
+     description = "Go dependency management tool";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = [ maintainers.carlsverre ];
+   };
+ }
