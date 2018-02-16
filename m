@@ -1,29 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sayonara: init at 1.0.0-git5-20180115
-Date: Fri, 16 Feb 2018 19:11:30 +0000
-Message-ID: <35046.c366330791@nixpkgs.nixlore.dev>
-In-Reply-To: <35046@nixpkgs.nixlore.dev>
-References: <35046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] z88dk : init at unstable-2018-02-20
+Date: Fri, 16 Feb 2018 19:12:19 +0000
+Message-ID: <35039.rc168845469@nixpkgs.nixlore.dev>
+In-Reply-To: <35039.patch.4e2c848e949f@nixpkgs.nixlore.dev>
+References: <35039@nixpkgs.nixlore.dev> <35039.patch.4e2c848e949f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35046#issuecomment-366330791
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35039#discussion_r168845469
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35046&attempt_id=c176f6d1-98e5-4a2c-bc08-cfcb739dbb10)
+> diff --git a/pkgs/development/compilers/z88dk/Makefile.patch b/pkgs/development/compilers/z88dk/Makefile.patch
+> @@ -0,0 +1,60 @@
+> +--- /nix/store/lqr8s3yi8gn98gf3xybrmxg2dj1d4li2-source/Makefile	1970-01-01 01:00:01.000000000 +0100
 
-Partial log (click to expand)
-```
-  No known features for CXX compiler
-
-  "Clang"
-
-  version 5.0.1.
-
-
--- Build files have been written to: /tmp/nix-build-sayonara-player-1.0.0-git5-20180115.drv-0/sayonara-player/build
-builder for '/nix/store/bk9brppzyhlk8345b664lyg58rc19nc9-sayonara-player-1.0.0-git5-20180115.drv' failed with exit code 1
-error: build of '/nix/store/bk9brppzyhlk8345b664lyg58rc19nc9-sayonara-player-1.0.0-git5-20180115.drv' failed
-```
+This patch looks odd to me, is it possible to avoid referring to store paths here? Perhaps it'd be better to modify the PREFIX define using sed or something instead.
