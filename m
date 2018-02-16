@@ -1,17 +1,22 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox 58: does not produce any sound
-Date: Fri, 16 Feb 2018 00:20:58 +0000
-Message-ID: <34822.c366107097@nixpkgs.nixlore.dev>
-In-Reply-To: <34822@nixpkgs.nixlore.dev>
-References: <34822@nixpkgs.nixlore.dev>
+Subject: Haskell packages are installing "LICENSE" in /share/doc
+Date: Fri, 16 Feb 2018 00:21:03 +0000
+Message-ID: <35024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34822#issuecomment-366107097
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35024
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried the patch but it wouldn't apply. It failed on the first hunk.On Feb 15, 2018 6:33 PM, Michele Guerini Rocco <notifications@github.com> wrote:Put it in a random .nix file and call nix-build on it.
+## Issue description
 
-—You are receiving this because you commented.Reply to this email directly, view it on GitHub, or mute the thread.
+This is causing me some issues with collisions. Basically Haskell stuff like that found in "haskellPackages" are installing a "LICENSE" file. Because all haskell packages have it they end up causing collisions in the profile.
+
+This is happening on MacOS right now, at least.
+
+/cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35024
