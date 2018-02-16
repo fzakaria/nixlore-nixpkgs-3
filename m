@@ -1,29 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sayonara: init at 1.0.0-git5-20180115
-Date: Fri, 16 Feb 2018 19:52:54 +0000
-Message-ID: <35046.c366341166@nixpkgs.nixlore.dev>
-In-Reply-To: <35046@nixpkgs.nixlore.dev>
-References: <35046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: enable pulseaudio by default
+Date: Fri, 16 Feb 2018 19:59:06 +0000
+Message-ID: <35005.c366342648@nixpkgs.nixlore.dev>
+In-Reply-To: <35005@nixpkgs.nixlore.dev>
+References: <35005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35046#issuecomment-366341166
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35005#issuecomment-366342648
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35046&attempt_id=8db58fe1-32e3-4e22-bd68-81f5420daec8)
+Anyway… I daresay pulseaudio is still the path of least resistance for someone to get audio working the way they're most likely to want it:
 
-Partial log (click to expand)
-```
-shrinking /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115/lib/sayonara/libsayonara_somafm.so
-shrinking /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115/lib/sayonara/libsayonara_soundcloud.so
-shrinking /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115/bin/sayonara
-gzipping man pages under /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115/share/man/
-strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115/lib  /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115/bin
-patching script interpreter paths in /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115
-checking for references to /build in /nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115...
-postPatchMkspecs
-/nix/store/mb53xs3frahjq56wh7nkrqib76b2569v-sayonara-player-1.0.0-git5-20180115
-```
+- Bluetooth audio working with no additional config
+- Mixing for multiple applications supported by default
+- Application volumes easily controlled individually (pavucontrol)
+
+So I'm still in favour of having this merged, to provide firefox with a real and complete implementation of the API [it targets and supports exclusively](https://bugzilla.mozilla.org/show_bug.cgi?id=1345661) by default. This:
+ - can still be disabled by people who think pulseaudio is the devil and wish to banish every trace of it from their system
+ - will still use a fake pulseaudio implementation like apulse if given such
+ - will still use firefox's buggy disabled-by-default-upstream ALSA support if pulseaudio is unavailable (this is probably undesirable though, in favour of falling back to apulse or pressureaudio?)
+ - fixes the bug which was the actual reason I opened this PR in the first place
+
+This seems to be an opinion shared by most others who have expressed any opinion here (see "thumbs up"s on the initial post; kind of a naff way of gathering opinions since it's only accessible via the web interface but hey).
+
+One Day™ I'll probably switch to pure-alsa myself…
