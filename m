@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvswitch: 2.5.2 -> 2.5.4
-Date: Fri, 16 Feb 2018 04:38:56 +0000
-Message-ID: <34994.c366142346@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2018 04:39:17 +0000
+Message-ID: <34994.c366142379@nixpkgs.nixlore.dev>
 In-Reply-To: <34994@nixpkgs.nixlore.dev>
 References: <34994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34994#issuecomment-366142346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34994#issuecomment-366142379
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34994&attempt_id=9d092e43-aa3e-47c0-9d56-8a03c196387d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34994&attempt_id=f6aad537-684a-4b0f-8c71-f2c8152c9a62)
 
 Partial log (click to expand)
 ```
-Package ‘openvswitch-2.5.4’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/openvswitch/default.nix:62 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-daemons-ver: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-ovs-ofctl-show: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-ovs-ofctl-dump-flows: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-ovs-appctl-dpif: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-bond-show: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-bugtool-conntrack-dump: interpreter directive changed from " /bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovn-ctl: interpreter directive changed from "/bin/sh" to "/nix/store/yq03c2ny43mc24j7dq5riznzb09ddhpq-bash-4.4-p12/bin/sh"
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4/share/openvswitch/scripts/ovs-monitor-ipsec: interpreter directive changed from " /usr/bin/env python" to "/nix/store/w81d7rbysi0rmf9c47njqbxjnllqv9cq-python-2.7.14/bin/python"
+checking for references to /build in /nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4...
+/nix/store/vb22cdx7cm20sczmwki2124f4f6djims-openvswitch-2.5.4
 ```
