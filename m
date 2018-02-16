@@ -1,28 +1,19 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] idsk : init at unstable-2018-02-11
-Date: Fri, 16 Feb 2018 18:15:41 +0000
-Message-ID: <35045.rc168831666@nixpkgs.nixlore.dev>
-In-Reply-To: <35045.rc168826528@nixpkgs.nixlore.dev>
-References: <35045@nixpkgs.nixlore.dev> <35045.rc168826528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rust: 1.22.1 -> 1.24.0
+Date: Fri, 16 Feb 2018 18:16:24 +0000
+Message-ID: <35030.c366315641@nixpkgs.nixlore.dev>
+In-Reply-To: <35030@nixpkgs.nixlore.dev>
+References: <35030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35045#discussion_r168831666
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030#issuecomment-366315641
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/idsk/default.nix b/pkgs/tools/filesystems/idsk/default.nix
-> @@ -0,0 +1,33 @@
-> +
-> +{ stdenv, fetchFromGitHub, cmake }:
-> +
-> +stdenv.mkDerivation rec {
-> +
-> +	pname = "idsk";
-> +  version = "0.16";
+There are some test failures for aarch64:
 
-It refers to the version display : 
-"iDSK version 0.16 (by Demoniak, Sid, PulkoMandy), http://github.com/cpcsdk"
-But i will change to unstable-YYYY-MM-DD if it more compliant.
-The problem i see with such name, they don't really express the version + git for a user (that use 0.14 for example, and will get a unstable-2018-xx-xx thing).
+https://dl.thalheim.io/EooT4f1a-0RRi1mBx9Vevg/rustc-1.24-failing-tests.log
+
+I have not yet looked into them.
