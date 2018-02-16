@@ -1,20 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: enable pulseaudio by default
-Date: Fri, 16 Feb 2018 14:05:49 +0000
-Message-ID: <35005.c366243883@nixpkgs.nixlore.dev>
-In-Reply-To: <35005@nixpkgs.nixlore.dev>
-References: <35005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] z88dk : init at unstable-2018-02-20
+Date: Fri, 16 Feb 2018 14:07:49 +0000
+Message-ID: <35039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35005#issuecomment-366243883
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35039
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the "choppy audio in WebRTC" has a bug number on the bugtracker?
+###### Motivation for this change
 
-I disagree with the direction. I think we should _remove_ pulseaudio from the closure and fix firefox like #34822 does for output.
-The fix is simple: replace all `config.pulseaudio or true` with `configu.pulseaudio or false` in nixpkgs.
+###### Things done
 
-Please don't push broken software onto everyone!
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35039
+base-commit: 87559028efcfb8860ece1ac97296702cca4830ae
