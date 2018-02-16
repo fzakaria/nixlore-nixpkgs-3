@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stride: init at 1.8.18
-Date: Fri, 16 Feb 2018 21:25:02 +0000
-Message-ID: <34947.merged.1518816302@nixpkgs.nixlore.dev>
-In-Reply-To: <34947@nixpkgs.nixlore.dev>
-References: <34947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cataclysm-dda{,-git}: miscellaneous updates
+Date: Fri, 16 Feb 2018 21:26:19 +0000
+Message-ID: <34729.c366363030@nixpkgs.nixlore.dev>
+In-Reply-To: <34729@nixpkgs.nixlore.dev>
+References: <34729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34947
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34729#issuecomment-366363030
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2db1b59028330be1a1f31d4fb836b2f29a0fea99.
+I'm looking into it but I can only test on NixOS.
