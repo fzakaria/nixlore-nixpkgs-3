@@ -1,32 +1,70 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.test.dockerTools: add more tests
-Date: Fri, 16 Feb 2018 17:29:46 +0000
-Message-ID: <35048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.test.dockerTools: add more tests
+Date: Fri, 16 Feb 2018 17:29:47 +0000
+Message-ID: <35048.patch.f9bb73f4aac7@nixpkgs.nixlore.dev>
+In-Reply-To: <35048@nixpkgs.nixlore.dev>
+References: <35048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35048/commits/f9bb73f4aac790fdbdc36828a7360b1eb749f65a
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-To test more
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/docker-tools.nix | 35 +++++++++++++++++++----------------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35048
-base-commit: 01a49f38ef6621d00500ccb61181ab70b97cc88b
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index e7f2588f681b..e52a4c3f884e 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -9,28 +9,31 @@ import ./make-test.nix ({ pkgs, ... }: {
+   nodes = {
+     docker =
+       { config, pkgs, ... }: {
+-        virtualisation.docker.enable = true;
++        virtualisation = {
++          diskSize = 1024;
++          docker.enable = true;
++        };
+       };
+   };
+ 
+   testScript =
+-    let
+-      dockerImage = pkgs.dockerTools.buildImage {
+-        name = "hello-docker";
+-        contents = [ pkgs.hello ];
+-        tag = "sometag";
++    ''
++      $docker->waitForUnit("sockets.target");
+ 
+-        # TODO: create another test checking whether runAsRoot works as intended.
++      $docker->succeed("docker load --input='${pkgs.dockerTools.examples.bash}'");
++      $docker->succeed("docker run ${pkgs.dockerTools.examples.bash.imageName} /bin/bash --version");
+ 
+-        config = {
+-          Cmd = [ "hello" ];
+-        };
+-      };
++      $docker->succeed("docker load --input='${pkgs.dockerTools.examples.nix}'");
++      $docker->succeed("docker run ${pkgs.dockerTools.examples.nix.imageName} /bin/nix-store -qR ${pkgs.nix}");
+ 
+-    in ''
+-      $docker->waitForUnit("sockets.target");
+-      $docker->succeed("docker load --input='${dockerImage}'");
+-      $docker->succeed("docker run hello-docker:sometag");
+-    '';
++      # To test the pullImage tool
++      $docker->succeed("docker load --input='${pkgs.dockerTools.examples.nixFromDockerHub}'");
++      $docker->succeed("docker run nixos/nix:1.11 nix-store --version");
+ 
++      # To test runAsRoot and entry point
++      $docker->succeed("docker load --input='${pkgs.dockerTools.examples.nginx}'");
++      $docker->succeed("docker run --name nginx -d -p 8000:80 ${pkgs.dockerTools.examples.nginx.imageName}");
++      $docker->waitUntilSucceeds('curl http://localhost:8000/');
++      $docker->succeed("docker rm --force nginx");
++    '';
+ })
