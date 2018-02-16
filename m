@@ -1,40 +1,26 @@
-From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] slic3r-prusa3d: use system version for eigen and glew
-Date: Fri, 16 Feb 2018 21:37:10 +0000
-Message-ID: <35058.patch.8d58c1e516a2@nixpkgs.nixlore.dev>
-In-Reply-To: <35058@nixpkgs.nixlore.dev>
-References: <35058@nixpkgs.nixlore.dev>
+Subject: Note for upgrading slic3r-prusa3d
+Date: Fri, 16 Feb 2018 21:42:58 +0000
+Message-ID: <35059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35058/commits/8d58c1e516a2c89da3e69d9a6d427215e4769d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35059
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we don't provide eigen and glew, vendored versions are used.
----
- pkgs/applications/misc/slic3r-prusa3d/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+For future reference if someone should decide to upgrade slic3r-prusa3d: when upgrading to a version after 1.39.0 (which are currently in beta or alpha), there needs to be a patch applied to use the glib version of a header file instead of the kernel version (which isn't available at that path with nix), i.e. something like
+```
+prePatch = ''
+  sed -i 's|"/usr/include/asm-generic/ioctls.h"|<asm-generic/ioctls.h>|g' xs/src/libslic3r/GCodeSender.cpp
+'';
+```
+I guess upstream had issues with the glib version, but the glib version of ioctls.h on my 17.09 nixos is identical to the one provided by the kernel package, so that the patch above shouldn't change anything.
 
-diff --git a/pkgs/applications/misc/slic3r-prusa3d/default.nix b/pkgs/applications/misc/slic3r-prusa3d/default.nix
-index 0fbafbfce43a..a4ac924cfae0 100644
---- a/pkgs/applications/misc/slic3r-prusa3d/default.nix
-+++ b/pkgs/applications/misc/slic3r-prusa3d/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchFromGitHub, makeWrapper, which, cmake, perl, perlPackages,
--  boost, tbb, wxGTK30, pkgconfig, gtk3, fetchurl, gtk2, bash, mesa_glu }:
-+  boost, tbb, wxGTK30, pkgconfig, gtk3, fetchurl, gtk2, bash, mesa_glu,
-+  glew, eigen }:
- let
-   AlienWxWidgets = perlPackages.buildPerlPackage rec {
-     name = "Alien-wxWidgets-0.69";
-@@ -40,6 +41,8 @@ stdenv.mkDerivation rec {
-     cmake
-     perl
-     makeWrapper
-+    eigen
-+    glew
-     tbb
-     which
-     Wx
+An updated version of the derivation is in my repo at https://github.com/Moredread/nixos-config/blob/910afd203abd27ba269d96d6c8d0fcebdcef4470/home/pkgs/slic3r-prusa3d.nix
+
+@thorstenweber83 as a maintainer that should be interesting for you :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35059
