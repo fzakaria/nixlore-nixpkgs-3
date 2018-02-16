@@ -1,15 +1,32 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: invariant violation: no "data" output for enableSeparateDataOuput with custom outputs
-Date: Fri, 16 Feb 2018 16:02:58 +0000
-Message-ID: <35032.c366277278@nixpkgs.nixlore.dev>
-In-Reply-To: <35032@nixpkgs.nixlore.dev>
-References: <35032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sayonara: init at 1.0.0-git5-20180115
+Date: Fri, 16 Feb 2018 16:04:58 +0000
+Message-ID: <35046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35032#issuecomment-366277278
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35046
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cleaned that code up a bit in 25ee2516c2f8368eb348630ab3004bb72e2c73f0. Apparantly, that if-then-else conditional slipped in by accident when the multi-outputs PR was merged. It would be nice to guard against an inconsistent state, i.e. by means of an `assert`ion. Not sure how to accomplish that in a way that's resistant against `overrideAttrs`, though.
+###### Motivation for this change
+Fix #34024
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35046
+base-commit: 7c2b2ddd683686f713807d6d0b2f62c71174afac
