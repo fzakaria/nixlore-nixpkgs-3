@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bioconductor: 3.4 -> 3.6
-Date: Fri, 16 Feb 2018 13:19:33 +0000
-Message-ID: <35023.c366232890@nixpkgs.nixlore.dev>
-In-Reply-To: <35023@nixpkgs.nixlore.dev>
-References: <35023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp: 2.3.10 -> 3.0.1
+Date: Fri, 16 Feb 2018 13:30:15 +0000
+Message-ID: <34891.c366235332@nixpkgs.nixlore.dev>
+In-Reply-To: <34891@nixpkgs.nixlore.dev>
+References: <34891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35023#issuecomment-366232890
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34891#issuecomment-366235332
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, after applying this patch, https://hydra.nixos.org/jobset/nixpkgs/r-updates no longer evaluates and performs no builds. Something isn't right.
+Rebased on master. Thanks for fixing gns3, @primeos.
+I also checked `nox-review` and nothing seems to break.
