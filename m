@@ -1,33 +1,30 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildkite-agent: 2.1.13 -> 2.6.9
-Date: Fri, 16 Feb 2018 11:44:57 +0000
-Message-ID: <35034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildkite-agent: enable building on darwin
+Date: Fri, 16 Feb 2018 11:44:58 +0000
+Message-ID: <35034.patch.6bf4b88d2d7e@nixpkgs.nixlore.dev>
+In-Reply-To: <35034@nixpkgs.nixlore.dev>
+References: <35034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35034/commits/6bf4b88d2d7e875527aab42f284dad8cb011ab0e
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Newer upstream version which fixes bugs.
-
-See also: #35033
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35034
-base-commit: c632884e64e46c66054b9c2ee6d777a962da3801
+ .../tools/continuous-integration/buildkite-agent/default.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+index 10d4a3f0f283..e8444aad79f8 100644
+--- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
++++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+@@ -38,6 +38,6 @@ stdenv.mkDerivation rec {
+     homepage = https://buildkite.com/docs/agent;
+     license = stdenv.lib.licenses.mit;
+     maintainers = [ stdenv.lib.maintainers.pawelpacana ];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
