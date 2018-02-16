@@ -1,13 +1,13 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sayonara: init at 1.0.0-git5-20180115
-Date: Fri, 16 Feb 2018 23:54:42 +0000
-Message-ID: <35046.rc168898577@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2018 23:57:48 +0000
+Message-ID: <35046.rc168898973@nixpkgs.nixlore.dev>
 In-Reply-To: <35046.rc168848353@nixpkgs.nixlore.dev>
 References: <35046@nixpkgs.nixlore.dev> <35046.rc168848353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35046#discussion_r168898577
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35046#discussion_r168898973
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook preConfigure
 > +    cmake .. \
 
-@joachifm, do you have any particular suggestions?
+as in `cmakeFlags = [ ... ];` & relying on the standard configure phase definition (potentially using `preConfigure` to create & enter `build`.
