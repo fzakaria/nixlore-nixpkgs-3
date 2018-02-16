@@ -1,19 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: init at 2018-02-09
-Date: Fri, 16 Feb 2018 00:16:17 +0000
-Message-ID: <34840.rc168647664@nixpkgs.nixlore.dev>
-In-Reply-To: <34840.patch.97700fe81162@nixpkgs.nixlore.dev>
-References: <34840@nixpkgs.nixlore.dev> <34840.patch.97700fe81162@nixpkgs.nixlore.dev>
+Subject: Re: firefox 58: does not produce any sound
+Date: Fri, 16 Feb 2018 00:20:58 +0000
+Message-ID: <34822.c366107097@nixpkgs.nixlore.dev>
+In-Reply-To: <34822@nixpkgs.nixlore.dev>
+References: <34822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34840#discussion_r168647664
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34822#issuecomment-366107097
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchFromGitHub, rustPlatform, cargo, cmake, sphinx, gzip, lib, prefix ? "uutils-" }:
+I've tried the patch but it wouldn't apply. It failed on the first hunk.On Feb 15, 2018 6:33 PM, Michele Guerini Rocco <notifications@github.com> wrote:Put it in a random .nix file and call nix-build on it.
 
-`gzip` is not needed
+—You are receiving this because you commented.Reply to this email directly, view it on GitHub, or mute the thread.
