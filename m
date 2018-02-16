@@ -1,36 +1,52 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildkite-agent: 2.6.6 -> 2.6.9
-Date: Fri, 16 Feb 2018 11:44:46 +0000
-Message-ID: <35033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildkite-agent: 2.6.6 -> 2.6.9
+Date: Fri, 16 Feb 2018 11:44:47 +0000
+Message-ID: <35033.patch.e4fa91422fa9@nixpkgs.nixlore.dev>
+In-Reply-To: <35033@nixpkgs.nixlore.dev>
+References: <35033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35033/commits/e4fa91422fa982524affcffcc705cf8a7f44b6ef
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Various upstream bug fixes.
 
 https://github.com/buildkite/agent/releases/tag/v2.6.7
 https://github.com/buildkite/agent/releases/tag/v2.6.8
 https://github.com/buildkite/agent/releases/tag/v2.6.9
-
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35033
-base-commit: 11fc2bad56bb6464b161f5ce911511a0137cfe2c
+ .../continuous-integration/buildkite-agent/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+index ab090e6dc129..28accf2191c9 100644
+--- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
++++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, buildGoPackage, fetchFromGitHub, makeWrapper, coreutils, git, openssh, bash, gnused, gnugrep }:
+ let
+-  version = "2.6.6";
++  version = "2.6.9";
+   goPackagePath = "github.com/buildkite/agent";
+ in
+ buildGoPackage {
+@@ -12,7 +12,7 @@ buildGoPackage {
+     owner = "buildkite";
+     repo = "agent";
+     rev = "v${version}";
+-    sha256 = "0rpi63mfzlm39517l4xjcka3m4dnfjzwvpi0i1rpf1z2288cnkyx";
++    sha256 = "0rlinj7dcr8vzl1pb15nfny8jkvvj50i8czf4ahv26avnfycm4pz";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -44,6 +44,6 @@ buildGoPackage {
+     homepage = https://buildkite.com/docs/agent;
+     license = licenses.mit;
+     maintainers = with maintainers; [ pawelpacana zimbatm ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.unix;
+   };
+ }
