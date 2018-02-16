@@ -1,15 +1,30 @@
-From: "castilma" <castilma@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox 58: does not produce any sound
-Date: Fri, 16 Feb 2018 14:16:06 +0000
-Message-ID: <34822.c366246536@nixpkgs.nixlore.dev>
-In-Reply-To: <34822@nixpkgs.nixlore.dev>
-References: <34822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: enable pulseaudio by default
+Date: Fri, 16 Feb 2018 14:17:42 +0000
+Message-ID: <35005.c366246962@nixpkgs.nixlore.dev>
+In-Reply-To: <35005@nixpkgs.nixlore.dev>
+References: <35005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34822#issuecomment-366246536
-X-GitHub-Login: castilma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35005#issuecomment-366246962
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how long does a firefox build take? it's already 2 hours at it and now i realised it's only using 1 of my 2 cores. would it be faster, if I restart it with 2 cores?
+>Does the "choppy audio in WebRTC" has a bug number on the bugtracker?
+
+Not that I know of.
+
+>Please don't push broken software onto everyone!
+
+If with "broken software" you are referring to pulseaudio, this isn't nixpkgs pushing it, this is Mozilla pushing it. If you want to fix Firefox's ALSA support and make this change (along with pulseaudio's presence in firefox's closure) unnecessary be my guest! :) in the meantime pulseaudio is the audio backend Firefox actively supports so it's the one we should use by default. SLNOS can change that default of course!
+
+```
+padenot linus, about:support, can you tell me what the audio backend section says ?
+linus   alsa
+padenot ok
+padenot then this is your issue
+padenot nobody wants to support it and we don't have time to do it
+padenot so after a couple years we kind of stopped
+```
