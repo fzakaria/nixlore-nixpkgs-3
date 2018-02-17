@@ -1,17 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] syncserver service: follow-up of #28189
-Date: Sat, 17 Feb 2018 10:10:23 +0000
-Message-ID: <29869.c366431074@nixpkgs.nixlore.dev>
-In-Reply-To: <29869@nixpkgs.nixlore.dev>
-References: <29869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 5.5 -> 5.6, add docutils and use pyqt56
+Date: Sat, 17 Feb 2018 11:12:28 +0000
+Message-ID: <30031.c366434298@nixpkgs.nixlore.dev>
+In-Reply-To: <30031@nixpkgs.nixlore.dev>
+References: <30031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29869#issuecomment-366431074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30031#issuecomment-366434298
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
-
-If you want to get this into stable as well, please cherry-pick (with `-x`) & submit a PR against the release branch.
+Ah, turns out pyqt56 ended up being removed at 964da1b91a115c7a3e4dee64420d8b7dd894b408. My bad.
