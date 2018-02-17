@@ -1,29 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixedsys-excelsior: init at 3.00.
-Date: Sat, 17 Feb 2018 11:35:04 +0000
-Message-ID: <35001.c366435461@nixpkgs.nixlore.dev>
-In-Reply-To: <35001@nixpkgs.nixlore.dev>
-References: <35001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] morty: init -> 0.2.0
+Date: Sat, 17 Feb 2018 11:45:45 +0000
+Message-ID: <34886.rc168919849@nixpkgs.nixlore.dev>
+In-Reply-To: <34886.rc168847697@nixpkgs.nixlore.dev>
+References: <34886@nixpkgs.nixlore.dev> <34886.rc168847697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35001#issuecomment-366435461
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886#discussion_r168919849
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35001&attempt_id=b4ad91c0-41da-4aa8-93da-f448baac54a2)
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -576,6 +577,7 @@
+>        mighttpd2 = 285;
+>        hass = 286;
+>        monero = 287;
+> +      morty = 288;
 
-Partial log (click to expand)
-```
-  /nix/store/2j720mgxxzrjlg5c1bz89cx071q6nx8l-fixedsys-excelsior-3.00.drv
-building '/nix/store/3h80f157ib05n0pzm14jlkg4wl7cxi92-FSEX300.ttf.drv'...
-
-trying http://www.fixedsysexcelsior.com/fonts/FSEX300.ttf
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  562k  100  562k    0     0   501k      0  0:00:01  0:00:01 --:--:--  501k
-building '/nix/store/2j720mgxxzrjlg5c1bz89cx071q6nx8l-fixedsys-excelsior-3.00.drv'...
-installing
-/nix/store/xkvhxrjq68bqkfmmwjy6bpyz4qirjb27-fixedsys-excelsior-3.00
-```
+What type of data does the service generate? Are you likely to transfer it across hosts & is it too expensive to fixup permissions at service start or do you need to refer to the uid before the uid/name mapping is established? If so, using a static uid may be appropriate. I'm happy to defer to your judgement regarding the service, I know nothing about it, but often static uids are used for no good reason and so the pattern propagates.
