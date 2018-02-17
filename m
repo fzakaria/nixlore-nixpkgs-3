@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: 3.2.3 -> 3.3.3
-Date: Fri, 16 Feb 2018 23:53:50 +0000
-Message-ID: <35060.merged.1518825230@nixpkgs.nixlore.dev>
-In-Reply-To: <35060@nixpkgs.nixlore.dev>
-References: <35060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplehttp2server: init at 3.1.3
+Date: Sat, 17 Feb 2018 00:00:20 +0000
+Message-ID: <35062.c366392941@nixpkgs.nixlore.dev>
+In-Reply-To: <35062@nixpkgs.nixlore.dev>
+References: <35062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35062#issuecomment-366392941
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6b2f49d4c3d4e72976acb4e8fc3aa6a76c428c1.
+@GrahamcOfBorg build simplehttp2server
