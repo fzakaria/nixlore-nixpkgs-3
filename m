@@ -1,15 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking-interfaces: add preferTempAddress option
-Date: Sat, 17 Feb 2018 08:41:23 +0000
-Message-ID: <34492.merged.1518856883@nixpkgs.nixlore.dev>
-In-Reply-To: <34492@nixpkgs.nixlore.dev>
-References: <34492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixops-dns: init
+Date: Sat, 17 Feb 2018 09:19:04 +0000
+Message-ID: <34511.rc168917203@nixpkgs.nixlore.dev>
+In-Reply-To: <34511.rc167396577@nixpkgs.nixlore.dev>
+References: <34511@nixpkgs.nixlore.dev> <34511.rc167396577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34511#discussion_r168917203
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bf049a54c3b4d800baacf201cdeac2d7279cd3c.
+> diff --git a/nixos/modules/services/networking/nixops-dns.nix b/nixos/modules/services/networking/nixops-dns.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +      enable = true;
+> +      resolveLocalQueries = true;
+> +      servers = [
+> +        "/${cfg.domain}/127.0.0.1#5300"
+> +      ];
+> +      extraConfig = ''
+> +        bind-interfaces
+> +        listen-address=127.0.0.1
+
+@Mic92 do you consider this a blocker or can it be added/iterated upon later?
