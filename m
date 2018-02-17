@@ -1,56 +1,71 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/7]_umockdev:_0.8.13_=E2=86=92_0.11?=
-Date: Sat, 17 Feb 2018 03:11:08 +0000
-Message-ID: <35065.patch.cf1fb92b9e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/fwupd: use manual list of etc files
+Date: Sat, 17 Feb 2018 03:11:09 +0000
+Message-ID: <35065.patch.30cc156c8c37@nixpkgs.nixlore.dev>
 In-Reply-To: <35065@nixpkgs.nixlore.dev>
 References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065/commits/cf1fb92b9e8f8e3644a4738bceeb09d46d36694e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065/commits/30cc156c8c372076ca7d3c00e9da8aefcaea9e14
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes: #32142
 ---
- .../libraries/umockdev/default.nix            | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ nixos/modules/services/hardware/fwupd.nix         |  6 +-----
+ pkgs/os-specific/linux/firmware/fwupd/default.nix | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
-index fdf882ce817e..09016bd9c2c7 100644
---- a/pkgs/development/libraries/umockdev/default.nix
-+++ b/pkgs/development/libraries/umockdev/default.nix
-@@ -1,25 +1,21 @@
--{ stdenv, fetchFromGitHub, autoreconfHook
--, pkgconfig, glib, systemd, libgudev, vala  }:
-+{ stdenv, fetchFromGitHub, automake, autoconf, libtool, gtk_doc
-+, pkgconfig, glib, systemd, libgudev, vala }:
+diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+index 1f4acd21eccf..d8abde2a600a 100644
+--- a/nixos/modules/services/hardware/fwupd.nix
++++ b/nixos/modules/services/hardware/fwupd.nix
+@@ -8,12 +8,8 @@ let
+   cfg = config.services.fwupd;
+   originalEtc =
+     let
+-      isRegular = v: v == "regular";
+-      listFiles = d: builtins.attrNames (filterAttrs (const isRegular) (builtins.readDir d));
+-      copiedDirs = [ "fwupd/remotes.d" "pki/fwupd" "pki/fwupd-metadata" ];
+-      originalFiles = concatMap (d: map (f: "${d}/${f}") (listFiles "${pkgs.fwupd}/etc/${d}")) copiedDirs;
+       mkEtcFile = n: nameValuePair n { source = "${pkgs.fwupd}/etc/${n}"; };
+-    in listToAttrs (map mkEtcFile originalFiles);
++    in listToAttrs (map mkEtcFile pkgs.fwupd.filesInstalledToEtc);
+   extraTrustedKeys =
+     let
+       mkName = p: "pki/fwupd/${baseNameOf (toString p)}";
+diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+index ab25ed795143..aad4f5f61df9 100644
+--- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+@@ -6,6 +6,7 @@
+ , shared_mime_info, umockdev
+ }:
+ let
++  # Updating? Keep $out/etc synchronized with passthru.filesInstalledToEtc
+   version = "1.0.5";
+   python = python3.withPackages (p: with p; [ pygobject3 pycairo pillow ]);
+   installedTestsPython = python3.withPackages (p: with p; [ pygobject3 requests ]);
+@@ -66,6 +67,20 @@ in stdenv.mkDerivation {
+       --prefix GI_TYPELIB_PATH : "$out/lib/girepository-1.0:${libsoup}/lib/girepository-1.0"
+   '';
  
- stdenv.mkDerivation rec {
--  name = "umockdev";
--  version = "0.8.13";
-+  name = "umockdev-${version}";
-+  version = "0.11";
- 
-   src = fetchFromGitHub {
-     owner = "martinpitt";
-     repo = "umockdev";
-     rev = version;
--    sha256 ="0bw2dpshlgbdwg5mhq4j22z474llpqix8pxii63r2bk5nhjc537k";
-+    sha256 ="1gpk2f03nad4qv084hx7549d68cqc1xibxm0ncanafm5xjz1hp55";
-   };
- 
--  buildInputs = [ glib systemd libgudev vala ];
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  buildInputs = [ glib systemd libgudev ];
-+  nativeBuildInputs = [ automake autoconf libtool gtk_doc pkgconfig vala ];
- 
--  ### docs/gtk-doc.make not found
--  prePatch = ''
--    sed -i 's|include $(top_srcdir)/docs/gtk-doc.make||g' docs/reference/Makefile.am
--   sed -i 's|+=|=|g' docs/reference/Makefile.am
--   '';
-+  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
- 
++  passthru = {
++    filesInstalledToEtc = [
++      "fwupd/remotes.d/fwupd.conf"
++      "fwupd/remotes.d/lvfs-testing.conf"
++      "fwupd/remotes.d/lvfs.conf"
++      "fwupd/remotes.d/vendor.conf"
++      "pki/fwupd/GPG-KEY-Hughski-Limited"
++      "pki/fwupd/GPG-KEY-Linux-Vendor-Firmware-Service"
++      "pki/fwupd/LVFS-CA.pem"
++      "pki/fwupd-metadata/GPG-KEY-Linux-Vendor-Firmware-Service"
++      "pki/fwupd-metadata/LVFS-CA.pem"
++    ];
++  };
++
    meta = with stdenv.lib; {
-     description = "Mock hardware devices for creating unit tests";
+     homepage = https://fwupd.org/;
+     maintainers = with maintainers; [];
