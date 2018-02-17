@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] connman-ncurses: init at 2015-07-21
-Date: Sat, 17 Feb 2018 08:29:35 +0000
-Message-ID: <25448.c366426316@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2018 08:29:42 +0000
+Message-ID: <25448.c366426324@nixpkgs.nixlore.dev>
 In-Reply-To: <25448@nixpkgs.nixlore.dev>
 References: <25448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25448#issuecomment-366426316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25448#issuecomment-366426324
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.25448&attempt_id=ed309056-88b0-4697-9b70-aa95a5c96ed7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.25448&attempt_id=5f89f705-3bd2-4d54-b0e7-ee83b0ceb4ca)
 
 Partial log (click to expand)
 ```
-Package ‘connman-ncurses-2015-07-21’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/networking/connman-ncurses/default.nix:26 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+installing
+'connman_ncurses' -> '/nix/store/qgg4gx98kl7r4qazh5wa22kh588vxgqs-connman-ncurses-2015-07-21/bin/connman_ncurses'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qgg4gx98kl7r4qazh5wa22kh588vxgqs-connman-ncurses-2015-07-21
+shrinking /nix/store/qgg4gx98kl7r4qazh5wa22kh588vxgqs-connman-ncurses-2015-07-21/bin/connman_ncurses
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qgg4gx98kl7r4qazh5wa22kh588vxgqs-connman-ncurses-2015-07-21/bin
+patching script interpreter paths in /nix/store/qgg4gx98kl7r4qazh5wa22kh588vxgqs-connman-ncurses-2015-07-21
+checking for references to /build in /nix/store/qgg4gx98kl7r4qazh5wa22kh588vxgqs-connman-ncurses-2015-07-21...
+/nix/store/qgg4gx98kl7r4qazh5wa22kh588vxgqs-connman-ncurses-2015-07-21
 ```
