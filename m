@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove "argsOverride" from linux kernel
-Date: Fri, 16 Feb 2018 16:29:47 +0000
-Message-ID: <32014.c366285480@nixpkgs.nixlore.dev>
-In-Reply-To: <32014@nixpkgs.nixlore.dev>
-References: <32014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartz-wm: fix building
+Date: Sat, 17 Feb 2018 16:04:37 +0000
+Message-ID: <31590.c366450907@nixpkgs.nixlore.dev>
+In-Reply-To: <31590@nixpkgs.nixlore.dev>
+References: <31590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32014#issuecomment-366285480
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31590#issuecomment-366450907
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retrospectively, I think this is a bad idea. there is no reason to merge the full "args" attrset into the final derivation. We should really make buildLinux overridable.
+/cc @lnl7 should be ready to merge
