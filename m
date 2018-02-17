@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
-Date: Sat, 17 Feb 2018 03:19:39 +0000
-Message-ID: <35065.c366412245@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2018 03:20:06 +0000
+Message-ID: <35065.c366412261@nixpkgs.nixlore.dev>
 In-Reply-To: <35065@nixpkgs.nixlore.dev>
 References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366412245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366412261
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=8ca8be65-fb0b-4795-b036-e1e025037c47)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=6e329149-3eed-49c1-8e39-3c97140adacb)
 
 Partial log (click to expand)
 ```
-Package ‘libsmbios-2.4.1’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/os-specific/linux/libsmbios/default.nix:32 is not supported on ‘aarch64-linux’, refusing to evaluate.
+Package ‘efibootmgr-15’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/system/efibootmgr/default.nix:23 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
