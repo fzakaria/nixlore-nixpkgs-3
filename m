@@ -1,15 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: fix random failures of privacy test
-Date: Sat, 17 Feb 2018 18:27:21 +0000
-Message-ID: <35079.merged.1518892041@nixpkgs.nixlore.dev>
-In-Reply-To: <35079@nixpkgs.nixlore.dev>
-References: <35079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brlaser: init from latest git
+Date: Sat, 17 Feb 2018 19:32:11 +0000
+Message-ID: <35081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35079
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35081
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3df3ec8c7c74cbaa5c345d2290cd6d8b0283b2f0.
+###### Motivation for this change
+
+brlaser is a CUPS driver for Brother laser printers.
+I tested this with NixOS, nixpkgs from the master branch and a Brother DCP-7030 printer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35081
+base-commit: 0c4f2630bd75b5741d05a89c36866fcd28d2e8bd
