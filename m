@@ -1,17 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mastodon
-Date: Tue, 06 Feb 2018 15:40:06 +0000
-Message-ID: <24600.c363461661@nixpkgs.nixlore.dev>
-In-Reply-To: <24600@nixpkgs.nixlore.dev>
-References: <24600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Check config syntax validity with `nginx -t` in preStart
+Date: Sat, 17 Feb 2018 09:30:40 +0000
+Message-ID: <24664.c366429183@nixpkgs.nixlore.dev>
+In-Reply-To: <24664@nixpkgs.nixlore.dev>
+References: <24664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24600#issuecomment-363461661
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24664#issuecomment-366429183
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never looked into NixOS VM tests, but iirc Mastodon would be well suited for that. One could test federation and client-server-communication as you described.
-
-This would definitely depend on a working service expression. Additionally there needs to be a way to create users from the command line (I'm sure there is) and a Mastodon CLI client ([there are some](https://github.com/ihabunek/toot)).
+@GrahamcOfBorg test nginx
