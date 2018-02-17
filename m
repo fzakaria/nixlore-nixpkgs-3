@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avidemux: rewrite derivation
-Date: Sat, 17 Feb 2018 17:34:10 +0000
-Message-ID: <35080.rc168927706@nixpkgs.nixlore.dev>
-In-Reply-To: <35080.patch.daf7304bd2ee@nixpkgs.nixlore.dev>
-References: <35080@nixpkgs.nixlore.dev> <35080.patch.daf7304bd2ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apulse: 0.1.10 -> 0.1.11, add pressureaudio
+Date: Sat, 17 Feb 2018 17:58:16 +0000
+Message-ID: <35076.c366459253@nixpkgs.nixlore.dev>
+In-Reply-To: <35076@nixpkgs.nixlore.dev>
+References: <35076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35080#discussion_r168927706
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35076#issuecomment-366459253
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
-> @@ -12,122 +13,73 @@
-> [...]
-> +
-> +    fixupPhase
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = http://fixounet.free.fr/avidemux/;
-> +    description = "Free video editor designed for simple video editing tasks";
-> +    maintainers = with maintainers; [ viric abbradar ma27 ];
+> Either use `:` for empty phases and reduce verbosity here, or fix the typo: ‘‘Coping’’ → ‘‘Copying’’
 
-@viric @abbradar is it ok to keep you as maintainers as I changed way to much in this derivation :)
+Oops, that and the correct .pc files were lost in the git stash. Fixed. Thanks.
+
+> Any reason for `cp -a` instead of `ln -s`?
+
+I tried, but it gets ugly fast as the original has symlinks you have to
+preserve too. It's gonna be rehardlinked by nix-store store optimization
+anyway. (Header files too, btw.)
+
+> Maybe remove this paragraph (and the last one)? As it is, `libpulseaudio` packages in Nix does not build any executables, and I am not sure there are any risks in failed attempts to connect by PA client library.
+
+Fixed.
