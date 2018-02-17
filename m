@@ -1,32 +1,29 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Revert "nixos tests: disable fwupd for now"
-Date: Sat, 17 Feb 2018 03:11:10 +0000
-Message-ID: <35065.patch.d4075700d65b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
+Date: Sat, 17 Feb 2018 03:19:39 +0000
+Message-ID: <35065.c366412245@nixpkgs.nixlore.dev>
 In-Reply-To: <35065@nixpkgs.nixlore.dev>
 References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065/commits/d4075700d65b08279ae623a53128cc3c90d41849
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366412245
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 11fc2bad56bb6464b161f5ce911511a0137cfe2c.
----
- nixos/release.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=8ca8be65-fb0b-4795-b036-e1e025037c47)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 6bf2e4d8c7f8..4b8bd0d30e4c 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -258,7 +258,7 @@ in rec {
-   tests.firefox = callTest tests/firefox.nix {};
-   tests.firewall = callTest tests/firewall.nix {};
-   tests.fleet = callTestOnTheseSystems ["x86_64-linux"] tests/fleet.nix {};
--  #tests.fwupd = callTest tests/fwupd.nix {}; # build during evaluation
-+  tests.fwupd = callTest tests/fwupd.nix {};
-   #tests.gitlab = callTest tests/gitlab.nix {};
-   tests.gitolite = callTest tests/gitolite.nix {};
-   tests.gjs = callTest tests/gjs.nix {};
+Partial log (click to expand)
+```
+Package ‘libsmbios-2.4.1’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/os-specific/linux/libsmbios/default.nix:32 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
