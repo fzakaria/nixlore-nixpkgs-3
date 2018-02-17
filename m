@@ -1,19 +1,29 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmon: init at 16g
-Date: Sat, 17 Feb 2018 10:55:28 +0000
-Message-ID: <33285.rc168918886@nixpkgs.nixlore.dev>
-In-Reply-To: <33285.patch.375a9e75e5bb@nixpkgs.nixlore.dev>
-References: <33285@nixpkgs.nixlore.dev> <33285.patch.375a9e75e5bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsjtx: init at 1.8.0
+Date: Sat, 17 Feb 2018 10:55:47 +0000
+Message-ID: <33247.c366433403@nixpkgs.nixlore.dev>
+In-Reply-To: <33247@nixpkgs.nixlore.dev>
+References: <33247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33285#discussion_r168918886
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33247#issuecomment-366433403
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nmon/builder.sh b/pkgs/os-specific/linux/nmon/builder.sh
-> @@ -0,0 +1,11 @@
-> +source $stdenv/setup
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33247&attempt_id=bbbf8787-2f74-4a83-880b-36fc86dfa03a)
 
-Nit: this is an old-school way of packaging; it's way more common to inline the builder in the Nix expression/rely on the standard build sequence. In this case, I think you can get away with setting `buildPhase` and `installPhase` (setting `buildCommand` could work too, but then you need more boilerplate).
+Partial log (click to expand)
+```
+shrinking /nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0/bin/fmeasure
+shrinking /nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0/bin/rigctl-wsjtx
+shrinking /nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0/bin/rigctld-wsjtx
+gzipping man pages under /nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0/share/man/
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0/bin
+patching script interpreter paths in /nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0
+checking for references to /build in /nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0...
+postPatchMkspecs
+/nix/store/f4zgviwmdjm9hr3qcqi3z8ivmp477lhg-wsjtx-1.8.0
+```
