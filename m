@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartz-wm: fix building
-Date: Sat, 17 Feb 2018 18:35:41 +0000
-Message-ID: <31590.c366461891@nixpkgs.nixlore.dev>
-In-Reply-To: <31590@nixpkgs.nixlore.dev>
-References: <31590@nixpkgs.nixlore.dev>
+Subject: Re: Fix fallout from GCC 7
+Date: Sat, 17 Feb 2018 19:46:18 +0000
+Message-ID: <31747.c366466528@nixpkgs.nixlore.dev>
+In-Reply-To: <31747@nixpkgs.nixlore.dev>
+References: <31747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31590#issuecomment-366461891
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747#issuecomment-366466528
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping
+We might be close to a mergeable state now: https://hydra.nixos.org/eval/1434126?filter=x86_64-linux&compare=1433915&full=  (still waiting for a few thousand builds from aarch64 and darwin)
+
+A large fraction is caused by a lisp wrapper failing, and I've seen the error appear and disappear on master already.
