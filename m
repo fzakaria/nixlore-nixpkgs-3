@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
-Date: Sat, 17 Feb 2018 03:20:06 +0000
-Message-ID: <35065.c366412261@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2018 03:22:48 +0000
+Message-ID: <35065.c366412391@nixpkgs.nixlore.dev>
 In-Reply-To: <35065@nixpkgs.nixlore.dev>
 References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366412261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366412391
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=6e329149-3eed-49c1-8e39-3c97140adacb)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=777f5165-e30c-4c55-a6e3-a8518c15599b)
 
 Partial log (click to expand)
 ```
-Package ‘efibootmgr-15’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/system/efibootmgr/default.nix:23 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+checking for references to /tmp/nix-build-fwupd-1.0.5.drv-0 in /nix/store/5j3gf2h55xikhdib81j5iaakgk6w3asa-fwupd-1.0.5-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/j49ks5jaw0fkbn6kl9yfa0ml98j77cnz-fwupd-1.0.5-installedTests
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/j49ks5jaw0fkbn6kl9yfa0ml98j77cnz-fwupd-1.0.5-installedTests
+checking for references to /tmp/nix-build-fwupd-1.0.5.drv-0 in /nix/store/j49ks5jaw0fkbn6kl9yfa0ml98j77cnz-fwupd-1.0.5-installedTests...
+/nix/store/qa52v65499jq372fl3y5nc0768kw7dw4-efibootmgr-15
+/nix/store/ipfwvqjqgllvv0cnkj7jsbiw4ql1dixf-fwupd-1.0.5
+/nix/store/hkw69gi94wq50adlpdyqi63iiy5wyk9q-fwupdate-10
+/nix/store/9dmxfskraszbg748bzc3rsz9ibff4rlj-libsmbios-2.4.1
+/nix/store/jxw5md5vdk68iiqzswgnr48d1w6q6jd3-umockdev
 ```
