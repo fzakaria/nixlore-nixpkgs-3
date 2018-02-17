@@ -1,81 +1,31 @@
-From: "Stijn DW" <stijndw@users.noreply.github.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brlaser: init from latest git
-Date: Sat, 17 Feb 2018 19:32:12 +0000
-Message-ID: <35081.patch.56c88781ee74@nixpkgs.nixlore.dev>
-In-Reply-To: <35081@nixpkgs.nixlore.dev>
-References: <35081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.20.0 -> 1.20.1
+Date: Sat, 17 Feb 2018 20:16:04 +0000
+Message-ID: <35082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35081/commits/56c88781ee7484a725699d140d8ff0edbc36e697
-X-GitHub-Login: Stekke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35082
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/drivers/brlaser/default.nix | 42 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/brlaser/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/misc/cups/drivers/brlaser/default.nix b/pkgs/misc/cups/drivers/brlaser/default.nix
-new file mode 100644
-index 000000000000..7a6d6c3861df
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/brlaser/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchFromGitHub, cmake, zlib, cups, ghostscript }:
-+
-+stdenv.mkDerivation rec {
-+
-+  name = "brlaser";
-+
-+  src = fetchFromGitHub {
-+    owner = "pdewacht";
-+    repo = "brlaser";
-+    rev = "a52149823373e11f918d9e6a56eda7242935c99b";
-+    sha256 = "12d8g0aispdj2virf6vrvb0vx6d6ardjg3qyav75shsm1f94ids6";
-+  };
-+
-+  buildInputs = [ cmake zlib cups ];
-+
-+  preConfigure = ''
-+    cmakeFlags="$cmakeFlags -DCUPS_SERVER_BIN=$out/lib/cups/ -DCUPS_DATA_DIR=$out/share/cups/"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A CUPS driver for Brother laser printers";
-+    longDescription =
-+      ''
-+       Although most Brother printers support a standard printer language such as PCL or PostScript, not all do. If you have a monochrome Brother laser printer (or multi-function device) and the other open source drivers don't work, this one might help.
-+
-+       This driver is known to work with these printers:
-+
-+           Brother DCP-1510
-+           Brother DCP-7030
-+           Brother DCP-7040
-+           Brother DCP-7055
-+           Brother DCP-7055W
-+           Brother DCP-7065DN
-+           Brother HL-L2300D
-+           Brother MFC-7360N
-+      '';
-+    homepage = https://github.com/pdewacht/brlaser;
-+    license = licenses.gpl2;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ StijnDW ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a10ba606cde..d8139e9f718a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20185,6 +20185,8 @@ with pkgs;
-     snapscanFirmware = config.sane.snapscanFirmware or null;
-   };
- 
-+  brlaser = callPackage ../misc/cups/drivers/brlaser { };
-+
-   brscan4 = callPackage ../applications/graphics/sane/backends/brscan4 { };
- 
-   mkSaneConfig = callPackage ../applications/graphics/sane/config.nix { };
+https://github.com/Microsoft/vscode/milestone/63?closed=1
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35082
+base-commit: 8de132f52da85ee273823c1c89c1be8b5670b906
