@@ -1,13 +1,13 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] morty: init -> 0.2.0
-Date: Sat, 17 Feb 2018 11:14:49 +0000
-Message-ID: <34886.rc168919222@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2018 11:16:09 +0000
+Message-ID: <34886.rc168919246@nixpkgs.nixlore.dev>
 In-Reply-To: <34886.rc168847697@nixpkgs.nixlore.dev>
 References: <34886@nixpkgs.nixlore.dev> <34886.rc168847697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886#discussion_r168919222
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886#discussion_r168919246
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        monero = 287;
 > +      morty = 288;
 
-I'm new at packaging services, and basically replicated the setup of searx which is its companion tool. That set uid and gid, so I did that for morty as well.
- 
-Is there a checklist for adding services somewhere?
+Not really; I'm just wondering whether there's a reason for allocating a uid; if there's a reason that's totally fine, otherwise you can probably get away with dynamic uids.
