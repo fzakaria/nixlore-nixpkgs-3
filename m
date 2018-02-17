@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nixops-dns: init
-Date: Sat, 17 Feb 2018 09:19:04 +0000
-Message-ID: <34511.rc168917203@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2018 09:58:53 +0000
+Message-ID: <34511.rc168917877@nixpkgs.nixlore.dev>
 In-Reply-To: <34511.rc167396577@nixpkgs.nixlore.dev>
 References: <34511@nixpkgs.nixlore.dev> <34511.rc167396577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34511#discussion_r168917203
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34511#discussion_r168917877
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        bind-interfaces
 > +        listen-address=127.0.0.1
 
-@Mic92 do you consider this a blocker or can it be added/iterated upon later?
+I'll update this to make dnsmasq setup an option (enabled by default).
