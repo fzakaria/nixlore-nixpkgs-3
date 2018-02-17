@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: Fetch sources
-Date: Sat, 17 Feb 2018 23:11:14 +0000
-Message-ID: <34755.c366478373@nixpkgs.nixlore.dev>
-In-Reply-To: <34755@nixpkgs.nixlore.dev>
-References: <34755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bioconductor: 3.4 -> 3.6
+Date: Sat, 17 Feb 2018 23:26:57 +0000
+Message-ID: <35023.c366479186@nixpkgs.nixlore.dev>
+In-Reply-To: <35023@nixpkgs.nixlore.dev>
+References: <35023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34755#issuecomment-366478373
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35023#issuecomment-366479186
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I have a better idea for both here and my PR: I will implement `attrByName`, which would be like `attrByPath` but without the path. This is what @zimbatm actually wants, and what I need to make my `src`s pretty. Gone hacking.
+Apologies for neglecting the last testing step. It now passes for me.
