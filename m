@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang: wrong asan dlib reference on darwin
-Date: Sat, 10 Feb 2018 04:58:50 +0000
-Message-ID: <29611.c364626432@nixpkgs.nixlore.dev>
-In-Reply-To: <29611@nixpkgs.nixlore.dev>
-References: <29611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 5.5 -> 5.6, add docutils and use pyqt56
+Date: Sat, 17 Feb 2018 10:07:59 +0000
+Message-ID: <30031.merged.1518862079@nixpkgs.nixlore.dev>
+In-Reply-To: <30031@nixpkgs.nixlore.dev>
+References: <30031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29611#issuecomment-364626432
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30031
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw this with asan recently. I used `install_name_tool` to replace the link to the asan runtime since the one the executable had was wrong. It was pointing into `/nix/store/***-llvm-4.0.1-lib/....`, but the correct path for the required library is under `llvm-4.0.1` (nb. no `-lib`).
+Merged into master as 67c5cb23e9231ebb302ce04e33f2045dbf288ec2.
