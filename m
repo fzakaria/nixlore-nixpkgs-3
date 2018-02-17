@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 0.9.15.post1 -> 1.0.0
-Date: Sat, 17 Feb 2018 07:55:02 +0000
-Message-ID: <35061.c366424763@nixpkgs.nixlore.dev>
-In-Reply-To: <35061@nixpkgs.nixlore.dev>
-References: <35061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.taskwhisperer: init at v11
+Date: Sat, 17 Feb 2018 07:56:51 +0000
+Message-ID: <35066.rc168915824@nixpkgs.nixlore.dev>
+In-Reply-To: <35066.patch.05d9196f7b23@nixpkgs.nixlore.dev>
+References: <35066@nixpkgs.nixlore.dev> <35066.patch.05d9196f7b23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35061#issuecomment-366424763
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35066#discussion_r168915824
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35061&attempt_id=6f7e62a5-eeb8-4730-b9f8-c40433f021da)
+> diff --git a/pkgs/desktops/gnome-3/extensions/taskwhisperer/default.nix b/pkgs/desktops/gnome-3/extensions/taskwhisperer/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "cinatic";
+> +    repo = "taskwhisperer";
+> +    rev = "v${version}";
+> +    sha256 = "1g1301rwnfg5jci78bjpmgxrn78ra80m1zp2inhfsm8jssr1i426";
+> +  };
+> +
+> +  propagatedBuildInputs = [ taskwarrior ];
 
-Partial log (click to expand)
-```
-[SKIPPED]
-ViewBuildsEndpointMatcher is not implemented yet
-
-buildbot.test.unit.test_www_endpointmatchers.ViewBuildsEndpointMatcherBranch.test_build
--------------------------------------------------------------------------------
-Ran 5255 tests in 85.205s
-
-PASSED (skips=238, successes=5017)
-building '/nix/store/h3rs4shs00y8isb4qrj5wdpdq853zzf6-wrapped-buildbot-1.0.0.drv'...
-'/nix/store/fwr72jknsp9rzijnk2awz7j3djw81lmw-wrapped-buildbot-1.0.0/lib' -> '/nix/store/qdqblqs1cg2kcbrhapab3ii16d0330cm-buildbot-1.0.0/lib'
-```
+Do you need to propagate it? It will not add your environment, it means it will be added as a `buildInput` to packages depending on this. Just the `sed` replacement will be enough to keep it in nix store, though.
