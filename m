@@ -1,63 +1,29 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flock: init at 0.2.3
-Date: Sat, 17 Feb 2018 15:18:17 +0000
-Message-ID: <35074.patch.ba6be7293b49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flock: init at 0.2.3
+Date: Sat, 17 Feb 2018 15:27:23 +0000
+Message-ID: <35074.c366448453@nixpkgs.nixlore.dev>
 In-Reply-To: <35074@nixpkgs.nixlore.dev>
 References: <35074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35074/commits/ba6be7293b49fd326f46926993bf06ee4d4e07ad
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35074#issuecomment-366448453
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flock/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/tools/flock/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35074&attempt_id=f04024ab-09ca-4f95-bd84-060f71e03850)
 
-diff --git a/pkgs/development/tools/flock/default.nix b/pkgs/development/tools/flock/default.nix
-new file mode 100644
-index 000000000000..ac145fae7efe
---- /dev/null
-+++ b/pkgs/development/tools/flock/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, fetchFromGitHub, autoreconfHook, ronn }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "flock";
-+  name = "${pname}-${version}";
-+  version = "0.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "discoteq";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1vdq22zhdfi7wwndsd6s7fwmz02fsn0x04d7asq4hslk7bjxjjzn";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ ronn ];
-+
-+  meta = with lib; {
-+    description = "Cross-platform version of flock(1)";
-+    maintainers = [ maintainers.matthewbauer ];
-+    platforms = platforms.all;
-+    license = licenses.isc;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55b51326859d..8c43fa6ce273 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18474,6 +18474,8 @@ with pkgs;
- 
-   flightgear = libsForQt5.callPackage ../games/flightgear { };
- 
-+  flock = callPackages ../development/tools/flock { };
-+
-   freecell-solver = callPackage ../games/freecell-solver { };
- 
-   freeciv = callPackage ../games/freeciv { };
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vzgfhhb415r0d9bi7vgzis75rp5ai1rc-flock-0.2.3
+shrinking /nix/store/vzgfhhb415r0d9bi7vgzis75rp5ai1rc-flock-0.2.3/bin/flock
+gzipping man pages under /nix/store/vzgfhhb415r0d9bi7vgzis75rp5ai1rc-flock-0.2.3/share/man/
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vzgfhhb415r0d9bi7vgzis75rp5ai1rc-flock-0.2.3/bin
+patching script interpreter paths in /nix/store/vzgfhhb415r0d9bi7vgzis75rp5ai1rc-flock-0.2.3
+checking for references to /build in /nix/store/vzgfhhb415r0d9bi7vgzis75rp5ai1rc-flock-0.2.3...
+/nix/store/vzgfhhb415r0d9bi7vgzis75rp5ai1rc-flock-0.2.3
+```
