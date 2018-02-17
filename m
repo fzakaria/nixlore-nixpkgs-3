@@ -1,114 +1,229 @@
 From: "Evan Danaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] pebble-sdk: Minor cleanups from PR comments
-Date: Sat, 17 Feb 2018 20:26:18 +0000
-Message-ID: <35083.patch.ef9e3e33bf59@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] Move new python libraries into python-modules, minor cleanups.
+Date: Sat, 17 Feb 2018 20:26:19 +0000
+Message-ID: <35083.patch.42b1577435a5@nixpkgs.nixlore.dev>
 In-Reply-To: <35083@nixpkgs.nixlore.dev>
 References: <35083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35083/commits/ef9e3e33bf591bd6c279ccaf9e1989b5ceca0f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35083/commits/42b1577435a5d92ed04e2f5c5ef91bba7d5a74a4
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/pebblesdk/default.nix | 13 +++++-----
- .../mobile/pebblesdk/pebble-libs.nix          | 24 ++++++++++---------
- 2 files changed, 19 insertions(+), 18 deletions(-)
+ .../python-modules/peewee/default.nix         | 23 +++++++
+ .../python-modules/pypng/default.nix          | 20 ++++++
+ .../python-modules/pyqrcode/default.nix       | 21 +++++++
+ .../python-modules/wsgiref/default.nix        | 20 ++++++
+ pkgs/top-level/python-packages.nix            | 63 ++-----------------
+ 5 files changed, 88 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/development/python-modules/peewee/default.nix
+ create mode 100644 pkgs/development/python-modules/pypng/default.nix
+ create mode 100644 pkgs/development/python-modules/pyqrcode/default.nix
+ create mode 100644 pkgs/development/python-modules/wsgiref/default.nix
 
-diff --git a/pkgs/development/mobile/pebblesdk/default.nix b/pkgs/development/mobile/pebblesdk/default.nix
-index 7401f609e1d8..cdd3d843172f 100644
---- a/pkgs/development/mobile/pebblesdk/default.nix
-+++ b/pkgs/development/mobile/pebblesdk/default.nix
-@@ -1,12 +1,15 @@
--{ pkgs, stdenv, lib, fetchurl, makeWrapper
--, python27, python27Packages
-+{ stdenv, lib, fetchurl, makeWrapper
-+, python27
- , dtc, glib, pixman, SDL, xlibs
- , nodejs, freetype, zlib }:
- 
- let
-   qemu-rpath = lib.makeLibraryPath [ dtc glib pixman SDL xlibs.libX11 zlib stdenv.cc.cc.lib ];
-   pebble-rpath = lib.makeLibraryPath [ freetype zlib stdenv.cc.cc.lib ];
--  pebble-libs = import ./pebble-libs.nix { inherit pkgs python27Packages; };
-+  pebble-libs = import ./pebble-libs.nix { inherit lib fetchurl python27; };
-+  pythonEnv = (python27.withPackages (ps: with ps; builtins.attrValues pebble-libs ++
-+    [ colorama httplib2 oauth2client packaging progressbar2 pyasn1 pygeoip
-+      pyparsing pyqrcode requests virtualenv websocket_client wrapPython ]));
- in
- stdenv.mkDerivation rec {
-   name = "pebble-sdk-${version}";
-@@ -17,10 +20,6 @@ stdenv.mkDerivation rec {
-     sha256 = "15yiypx9rnwyzsn4s4z1wmn1naw6mk7dpsiljmw3078ag66z1ca7";
-   };
- 
--  pythonEnv = (python27.withPackages (ps: with ps; builtins.attrValues pebble-libs ++
--    [ colorama httplib2 oauth2client packaging progressbar2 pyasn1 pygeoip
--      pyparsing pyqrcode requests virtualenv websocket_client wrapPython ]));
--
-   buildInputs = [ makeWrapper pythonEnv ];
-   # Pebble needs some extra environment variables, and the compiler needs to be
-   # able to able to link against freetype and zlib.
-diff --git a/pkgs/development/mobile/pebblesdk/pebble-libs.nix b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-index 8826e0abdb57..6ab37619f580 100644
---- a/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-+++ b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-@@ -1,11 +1,12 @@
--{ pkgs, python27Packages }:
-+{ lib, fetchurl, python27 }:
+diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
+new file mode 100644
+index 000000000000..daccb0c277a7
+--- /dev/null
++++ b/pkgs/development/python-modules/peewee/default.nix
+@@ -0,0 +1,23 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
 +
-+with python27.pkgs;
- 
- rec {
--  libpebble2 = python27Packages.buildPythonPackage rec {
--    name = "${pname}-${version}";
-+  libpebble2 = buildPythonPackage rec {
-     pname = "libpebble2";
-     version = "0.0.26";
--    src = python27Packages.fetchPypi {
-+    src = fetchPypi {
-       inherit pname version;
-       sha256 = "16n69xxma7k8mhl8birdwa0fsqvf902g08s80mjb477s4dcxrvaz";
-     };
-@@ -13,23 +14,24 @@ rec {
-     # Tries and fails to pull in pytest-mock
-     doCheck = false;
- 
--    propagatedBuildInputs = with python27Packages; [ enum34 pyserial six websocket_client ];
-+    propagatedBuildInputs = [ enum34 pyserial six websocket_client ];
- 
--    meta = with pkgs.stdenv.lib; {
-+    meta = with lib; {
-       homepage = "";
-       license = licenses.mit;
-       description = "Library for communicating with pebbles over pebble protocol";
++buildPythonPackage rec {
++  pname = "peewee";
++  version ="2.8.8";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1l99j1pa6ijxd42xdwgl72w8apa34c03ixw2dcmfdkcfrz4s2wj5";
++  };
++
++  # Tries and fails to pull in pytest-mock
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = https://github.com/coleifer/peewee;
++    license = licenses.mit;
++    description = "a small, expressive orm";
++  };
++}
++
+diff --git a/pkgs/development/python-modules/pypng/default.nix b/pkgs/development/python-modules/pypng/default.nix
+new file mode 100644
+index 000000000000..e0663e1181a7
+--- /dev/null
++++ b/pkgs/development/python-modules/pypng/default.nix
+@@ -0,0 +1,20 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fetchurl
++}:
++
++buildPythonPackage rec {
++  pname = "pypng";
++  version = "0.0.18";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0cnrxh7m5vcv502fq7rfms0z5w50lyayrarxrgi8fccy64316nlq";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/drj11/pypng";
++    license = licenses.mit;
++    description = "Pure Python PNG image encoder/decoder";
++  };
++}
+diff --git a/pkgs/development/python-modules/pyqrcode/default.nix b/pkgs/development/python-modules/pyqrcode/default.nix
+new file mode 100644
+index 000000000000..5b7f8ff48375
+--- /dev/null
++++ b/pkgs/development/python-modules/pyqrcode/default.nix
+@@ -0,0 +1,21 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "PyQRCode";
++  version = "1.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1m9ln8k9v7dfbh1i81225hx5mdsh8mpf9g7r4wpbfmiyfcs7dgzx";
++  };
++
++  meta = {
++    description = "A QR code generator written purely in Python with SVG, EPS, PNG and terminal output";
++    home = "https://pypi.python.org/pypi/PyQRCode/";
++    license = "bsd";
++  };
++}
++
+diff --git a/pkgs/development/python-modules/wsgiref/default.nix b/pkgs/development/python-modules/wsgiref/default.nix
+new file mode 100644
+index 000000000000..7e6f74a24ea3
+--- /dev/null
++++ b/pkgs/development/python-modules/wsgiref/default.nix
+@@ -0,0 +1,20 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "wsgiref";
++  version = "0.1.2";
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip"; # Oddly, the .tar.gz gives a 404.
++    sha256 = "0y8fyjmpq7vwwm4x732w97qbkw78rjwal5409k04cw4m03411rn7";
++  };
++
++  meta = with lib; {
++    homepage = https://pypi.python.org/pypi/wsgiref;
++    license = "PSF or ZPL";
++    description = "WSGI (PEP 333) Reference Library";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 28fdd3386495..88004379d23a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5897,22 +5897,7 @@ in {
      };
    };
  
--  pypkjs = python27Packages.buildPythonPackage {
--    name = "pypkjs-1.0.6";
+-  peewee = buildPythonPackage rec {
+-    name = "peewee-2.8.8";
 -    src = pkgs.fetchurl {
-+  pypkjs = buildPythonPackage {
-+    pname = "pypkjs";
-+    version = "1.0.6";
-+    src = fetchurl {
-       url = "https://s3-us-west-2.amazonaws.com/pebble-sdk-homebrew/pypkjs-1.0.6.tar.gz";
-       sha256 = "43a05fb007a65cf81f68505e94679fc21d3d31e79e17df9a1bc086ad7da9b0f3";
-     };
- 
--    propagatedBuildInputs = with python27Packages; [
-+    propagatedBuildInputs = [
-       gevent
-       gevent-websocket
-       greenlet
-@@ -50,7 +52,7 @@ rec {
-       substituteInPlace requirements.txt --replace "==" ">="
-     '';
- 
+-      url = "mirror://pypi/p/peewee/${name}.tar.gz";
+-      sha256 = "1l99j1pa6ijxd42xdwgl72w8apa34c03ixw2dcmfdkcfrz4s2wj5";
+-    };
+-
+-    # Tries and fails to pull in pytest-mock
+-    doCheck = false;
+-
 -    meta = with pkgs.stdenv.lib; {
-+    meta = with lib; {
-       homepage = "";
-       license = licenses.mit;
-       description = "A Pebble phone app simulator written in Python";
+-      homepage = https://github.com/coleifer/peewee;
+-      license = licenses.mit;
+-      description = "a small, expressive orm";
+-    };
+-  };
++  peewee = callPackage ../development/python-modules/peewee { };
+ 
+   peppercorn = buildPythonPackage rec {
+     name = "peppercorn-0.5";
+@@ -6118,19 +6103,7 @@ in {
+ 
+   pyphen = callPackage ../development/python-modules/pyphen {};
+ 
+-  pypng = buildPythonPackage rec {
+-    name = "pypng-0.0.18";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pypng/${name}.tar.gz";
+-      sha256 = "0cnrxh7m5vcv502fq7rfms0z5w50lyayrarxrgi8fccy64316nlq";
+-    };
+-
+-    meta = with pkgs.stdenv.lib; {
+-      homepage = "https://github.com/drj11/pypng";
+-      license = licenses.mit;
+-      description = "Pure Python PNG image encoder/decoder";
+-    };
+-  };
++  pypng = callPackage ../development/python-modules/pypng {};
+ 
+   pypoppler = buildPythonPackage rec {
+     name = "pypoppler-${version}";
+@@ -16272,23 +16245,7 @@ in {
+       };
+     in if isPy3k then py3 else py2;
+ 
+-  pyqrcode = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "PyQRCode";
+-    version = "1.2.1";
+-
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "1m9ln8k9v7dfbh1i81225hx5mdsh8mpf9g7r4wpbfmiyfcs7dgzx";
+-    };
+-
+-    meta = {
+-      description = "A QR code generator written purely in Python with SVG, EPS, PNG and terminal output";
+-      home = "https://pypi.python.org/pypi/PyQRCode/";
+-      license = "bsd";
+-    };
+-  };
+-
++  pyqrcode = callPackage ../development/python-modules/pyqrcode { };
+ 
+   pythondaemon = buildPythonPackage rec {
+     name = "python-daemon-${version}";
+@@ -18289,19 +18246,7 @@ EOF
+ 
+   magic-wormhole = callPackage ../development/python-modules/magic-wormhole { };
+ 
+-  wsgiref = buildPythonPackage rec {
+-    name = "wsgiref-0.1.2";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/w/wsgiref/${name}.zip";
+-      sha256 = "0y8fyjmpq7vwwm4x732w97qbkw78rjwal5409k04cw4m03411rn7";
+-    };
+-
+-    meta = with pkgs.stdenv.lib; {
+-      homepage = https://pypi.python.org/pypi/wsgiref;
+-      license = "PSF or ZPL";
+-      description = "WSGI (PEP 333) Reference Library";
+-    };
+-  };
++  wsgiref = callPackage ../development/python-modules/wsgiref { };
+ 
+   wsgiproxy2 = buildPythonPackage rec {
+     name = "WSGIProxy2-0.4.2";
