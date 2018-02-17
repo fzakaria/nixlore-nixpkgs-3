@@ -1,25 +1,25 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] bintools-wrapper: allow building without documentation
-Date: Sat, 17 Feb 2018 13:58:13 +0000
-Message-ID: <35071.patch.0ab1067d120e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cc-wrapper: allow building without documentation, propagate info pages
+Date: Sat, 17 Feb 2018 13:58:14 +0000
+Message-ID: <35071.patch.f1074211ce4c@nixpkgs.nixlore.dev>
 In-Reply-To: <35071@nixpkgs.nixlore.dev>
 References: <35071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35071/commits/0ab1067d120e15a0fa8594f63441cb720f08f0c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35071/commits/f1074211ce4c2f59f3c6e24dc5d54ee69478a502
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bintools-wrapper/default.nix              | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 48fd8665cb47..e88482397f2f 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 8de2366ff5f5..ba8aca87c72b 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
 @@ -5,7 +5,8 @@
  # script that sets up the right environment variables so that the
  # compiler and the linker just "work".
@@ -27,65 +27,62 @@ index 48fd8665cb47..e88482397f2f 100644
 -{ name ? "", stdenvNoCC, nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
 +{ name ? ""
 +, stdenvNoCC, nativeTools, propagateDoc ? !nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
- , bintools ? null, libc ? null
- , coreutils ? null, shell ? stdenvNoCC.shell, gnugrep ? null
- , extraPackages ? [], extraBuildCommands ? ""
-@@ -15,7 +16,7 @@
+ , cc ? null, libc ? null, bintools, coreutils ? null, shell ? stdenvNoCC.shell
+ , zlib ? null, extraPackages ? [], extraBuildCommands ? ""
+ , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
+@@ -14,7 +15,7 @@
  
  with stdenvNoCC.lib;
  
 -assert nativeTools -> nativePrefix != "";
 +assert nativeTools -> !propagateDoc && nativePrefix != "";
  assert !nativeTools ->
-   bintools != null && coreutils != null && gnugrep != null;
+   cc != null && coreutils != null && gnugrep != null;
  assert !(nativeLibc && noLibc);
-@@ -83,7 +84,7 @@ stdenv.mkDerivation {
+@@ -84,7 +85,7 @@ stdenv.mkDerivation {
  
    inherit targetPrefix infixSalt;
  
--  outputs = [ "out" "info" "man" ];
+-  outputs = [ "out" "man" ];
 +  outputs = [ "out" ] ++ optionals propagateDoc [ "man" "info" ];
  
    passthru = {
-     inherit bintools libc nativeTools nativeLibc nativePrefix;
-@@ -111,7 +112,7 @@ stdenv.mkDerivation {
+     # "cc" is the generic name for a C compiler, but there is no one for package
+@@ -115,7 +116,7 @@ stdenv.mkDerivation {
      ''
        set -u
  
--      mkdir -p $out/bin {$out,$info,$man}/nix-support
+-      mkdir -p $out/bin $out/nix-support $man/nix-support
 +      mkdir -p $out/bin $out/nix-support
  
        wrap() {
          local dst="$1"
-@@ -237,28 +238,27 @@ stdenv.mkDerivation {
-     '')
+@@ -246,7 +247,6 @@ stdenv.mkDerivation {
+     ''
  
      + optionalString (!nativeTools) ''
 -
        ##
-       ## User env support
+       ## Initial CFLAGS
        ##
+@@ -276,19 +276,19 @@ stdenv.mkDerivation {
  
-       # Propagate the underling unwrapped bintools so that if you
--      # install the wrapper, you get tools like objdump, the manpages,
--      # etc. as well (same for any binaries of libc).
-+      # install the wrapper, you get tools like objdump (same for any
-+      # binaries of libc).
-       printWords ${bintools_bin} ${if libc == null then "" else libc_bin} > $out/nix-support/propagated-user-env-packages
+       echo "$ccLDFlags" > $out/nix-support/cc-ldflags
+       echo "$ccCFlags" > $out/nix-support/cc-cflags
 +    ''
  
 +    + optionalString propagateDoc ''
        ##
-       ## Man page and info support
+-      ## User env support
++      ## Man page and info support
        ##
  
--      printWords ${bintools.info or ""} \
--        >> $info/nix-support/propagated-build-inputs
--      printWords ${bintools.man or ""} \
--        >> $man/nix-support/propagated-build-inputs
+-      # Propagate the wrapped cc so that if you install the wrapper,
+-      # you get tools like gcov, the manpages, etc. as well (including
+-      # for binutils and Glibc).
 +      mkdir -p $man/nix-support $info/nix-support
-+      printWords ${bintools.man or ""} >> $man/nix-support/propagated-build-inputs
-+      printWords ${bintools.info or ""} >> $info/nix-support/propagated-build-inputs
+       printWords ${cc.man or ""}  > $man/nix-support/propagated-user-env-packages
++      printWords ${cc.info or ""}  > $info/nix-support/propagated-user-env-packages
      ''
  
      + ''
@@ -93,7 +90,7 @@ index 48fd8665cb47..e88482397f2f 100644
        ##
        ## Hardening support
        ##
-@@ -286,8 +286,8 @@ stdenv.mkDerivation {
+@@ -308,8 +308,8 @@ stdenv.mkDerivation {
        ##
        ## Extra custom steps
        ##
@@ -102,4 +99,4 @@ index 48fd8665cb47..e88482397f2f 100644
 +
      + extraBuildCommands;
  
-   inherit dynamicLinker expand-response-params;
+   inherit expand-response-params;
