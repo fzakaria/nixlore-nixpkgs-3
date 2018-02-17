@@ -1,19 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rust: 1.22.1 -> 1.24.0
-Date: Sat, 17 Feb 2018 10:10:59 +0000
-Message-ID: <35030.r97370665@nixpkgs.nixlore.dev>
-In-Reply-To: <35030@nixpkgs.nixlore.dev>
-References: <35030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildkite-agent: 2.1.13 -> 2.6.9
+Date: Sat, 17 Feb 2018 10:19:20 +0000
+Message-ID: <35034.c366431542@nixpkgs.nixlore.dev>
+In-Reply-To: <35034@nixpkgs.nixlore.dev>
+References: <35034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030#pullrequestreview-97370665
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35034#issuecomment-366431542
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested the darwin builds, a simple rust package and firefox, everything seems to be working.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+WIP, going to check a few things.
