@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softether: 4.20 -> 4.25
-Date: Sat, 17 Feb 2018 11:03:57 +0000
-Message-ID: <34997.c366433853@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2018 11:04:24 +0000
+Message-ID: <34997.c366433881@nixpkgs.nixlore.dev>
 In-Reply-To: <34997@nixpkgs.nixlore.dev>
 References: <34997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34997#issuecomment-366433853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34997#issuecomment-366433881
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34997&attempt_id=297160ff-17fb-4278-a199-685515820d02)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34997&attempt_id=25774034-41dd-4ad2-9540-e253c5ef117b)
 
 Partial log (click to expand)
 ```
-Package ‘softether-4.25’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/softether/4.25.nix:47 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+The Makefile is generated. Run 'make' to build SoftEther VPN.
+no configure script, doing nothing
+building
+installing
+install flags: install
+gcc -DNDEBUG -DVPN_SPEED -DUNIX -DUNIX_LINUX -DCPU_64 -D_REENTRANT -DREENTRANT -D_THREAD_SAFE -D_THREADSAFE -DTHREAD_SAFE -DTHREADSAFE -D_FILE_OFFSET_BITS=64 -I./src/ -I./src/Cedar/ -I./src/Mayaqua/ -O2 -fsigned-char -m64 -c src/Mayaqua/Cfg.c -o tmp/objs/Mayaqua/Cfg.o
+gcc: error: unrecognized command line option '-m64'
+make: *** [Makefile:74: tmp/objs/Mayaqua/Cfg.o] Error 1
+builder for '/nix/store/xbmwbk2jciqhwilbbfvmz686ms8aplil-softether-4.25.drv' failed with exit code 2
+error: build of '/nix/store/xbmwbk2jciqhwilbbfvmz686ms8aplil-softether-4.25.drv' failed
 ```
