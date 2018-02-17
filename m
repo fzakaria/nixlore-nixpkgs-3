@@ -1,31 +1,34 @@
-From: "Evan Danaher" <github@edanaher.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] s/stdenv.lib/lib/. Thanks, GrahamcOfBorg :)
-Date: Sat, 17 Feb 2018 20:26:23 +0000
-Message-ID: <35083.patch.c553106020a6@nixpkgs.nixlore.dev>
-In-Reply-To: <35083@nixpkgs.nixlore.dev>
-References: <35083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/home-assistant: test MQTT configuration
+Date: Sat, 17 Feb 2018 20:44:10 +0000
+Message-ID: <35084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35083/commits/c553106020a67267bd4303cf806e52d6cc50e86d
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35084
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/pebblesdk/pebble-libs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+I just set it up myself and because it's a common configuration, I thought why not add it to the test.
 
-diff --git a/pkgs/development/mobile/pebblesdk/pebble-libs.nix b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-index 84192c0b9cca..703291a6a651 100644
---- a/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-+++ b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-@@ -71,7 +71,7 @@ rec {
- 
-     nativeBuildInputs = [ pytestrunner ];
- 
--    meta = with stdenv.lib; {
-+    meta = with lib; {
-       homepage = https://progressbar-2.readthedocs.io/en/latest/;
-       description = "Text progressbar library for python";
-       license = licenses.bsd3;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35084
+base-commit: e17762cb31593adc5bba6d4d7c3f7a3340d4fadb
