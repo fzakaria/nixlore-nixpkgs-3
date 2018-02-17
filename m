@@ -1,70 +1,73 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/7]_fwupd:_1.0.4_=E2=86=92_1.0.5?=
-Date: Sat, 17 Feb 2018 03:11:05 +0000
-Message-ID: <35065.patch.73f2f644bc83@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/7]_libsmbios:_2.3.3_=E2=86=92_2.4.1?=
+Date: Sat, 17 Feb 2018 03:11:06 +0000
+Message-ID: <35065.patch.892740fe2f8b@nixpkgs.nixlore.dev>
 In-Reply-To: <35065@nixpkgs.nixlore.dev>
 References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065/commits/73f2f644bc83647edbfc0fc3e8e5bd31ef9f02d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065/commits/892740fe2f8b0b8e03e38f5cbe99abd547d86e1f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/firmware/fwupd/default.nix          | 20 ++++---------------
- 1 file changed, 4 insertions(+), 16 deletions(-)
+ pkgs/os-specific/linux/libsmbios/default.nix | 25 ++++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index 858f1448dfac..ab25ed795143 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -6,14 +6,14 @@
- , shared_mime_info, umockdev
- }:
- let
--  version = "1.0.4";
-+  version = "1.0.5";
-   python = python3.withPackages (p: with p; [ pygobject3 pycairo pillow ]);
-   installedTestsPython = python3.withPackages (p: with p; [ pygobject3 requests ]);
- in stdenv.mkDerivation {
-   name = "fwupd-${version}";
-   src = fetchurl {
-     url = "https://people.freedesktop.org/~hughsient/releases/fwupd-${version}.tar.xz";
--    sha256 = "1n4d6fw3ffg051072hbxn106s52x2wlh5dh2kxwdfjsb5kh03ra3";
-+    sha256 = "0wm195vkf6x1kg1dz0sbfwpdcn9f6638l7vyzplcfrb3v07pqxpq";
+diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
+index 5d3e0dc8c975..62898675f2be 100644
+--- a/pkgs/os-specific/linux/libsmbios/default.nix
++++ b/pkgs/os-specific/linux/libsmbios/default.nix
+@@ -1,38 +1,37 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, libtool, gettext
++{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, help2man, gettext
+ , libxml2, perl, doxygen }:
+ 
+ 
+ stdenv.mkDerivation rec {
+   name = "libsmbios-${version}";
+-  version = "2.3.3";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dell";
+     repo = "libsmbios";
+     rev = "v${version}";
+-    sha256 = "1cl5nb6qk8ki87hwqf9n1dd9nlhkjnlpdxlhzvm82za16gs7apkl";
++    sha256 = "158w5fz777is7nr5yhpr69b17nn6i1pavycxq1q9899frrpkzbsc";
    };
  
-   outputs = [ "out" "devdoc" "man" "installedTests" ];
-@@ -31,20 +31,9 @@ in stdenv.mkDerivation {
+-  nativeBuildInputs = [ autoreconfHook doxygen gettext libtool perl pkgconfig ];
+-  buildInputs = [ libxml2 ];
++  nativeBuildInputs = [ autoreconfHook doxygen gettext libxml2 help2man perl pkgconfig ];
  
-   patches = [
-     ./fix-missing-deps.patch
--    # https://github.com/hughsie/fwupd/issues/403
-     (fetchpatch {
--      url = https://github.com/hughsie/fwupd/commit/bd6082574989e4f48b66c7270bb408d439b77a06.patch;
--      sha256 = "17pixyizkmn6wlsjmr1wwya17ivn770hdv9mp769vifxinya8w9y";
--    })
--    # drop docbook2man
--    (fetchpatch {
--      url = https://github.com/hughsie/fwupd/commit/2c43d3e6e65868b66a9a64a76123697e259ec7c2.patch;
--      sha256 = "0vjv7jnai0g96frlipk2sc59pj3mhq9di01hajycjv7y5v6qqrmc";
--    })
--    # https://github.com/hughsie/fwupd/issues/405
--    (fetchpatch {
--      url = https://github.com/hughsie/fwupd/pull/407.patch;
--      sha256 = "1dxhqps12x7bz0s974xk5hfpk4nwn1gs29vl0dfi9j54wy18f688";
-+      url = https://github.com/hughsie/fwupd/commit/767210e4b1401d5d5bb7ac1e7c052a60b6529d88.patch;
-+      sha256 = "00adfabxpgdg74jx7i6jihhh8njjk2r7v3fxqs4scj3vn06k5fmw";
-     })
-   ];
+   configureFlags = [ "--disable-python" "--disable-graphviz" ];
  
-@@ -77,7 +66,6 @@ in stdenv.mkDerivation {
-       --prefix GI_TYPELIB_PATH : "$out/lib/girepository-1.0:${libsoup}/lib/girepository-1.0"
-   '';
+   enableParallelBuilding = true;
  
--  enableParallelBuilding = true;
-   meta = with stdenv.lib; {
-     homepage = https://fwupd.org/;
-     maintainers = with maintainers; [];
+-  postInstall =
+-    ''
+-      mkdir -p $out/include
+-      cp -a src/include/smbios_c $out/include/
+-      cp -a out/public-include/smbios_c $out/include/
+-    '';
++  postInstall = ''
++    mkdir -p $out/include
++    cp -a src/include/smbios_c $out/include/
++    cp -a out/public-include/smbios_c $out/include/
++  '';
+ 
+   preFixup = ''rm -rf "$(pwd)" ''; # Hack to avoid TMPDIR in RPATHs
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://github.com/dell/libsmbios;
+     description = "A library to obtain BIOS information";
+-    license = with stdenv.lib.licenses; [ osl21 gpl2Plus ];
++    license = with licenses; [ osl21 gpl2Plus ];
++    maintainers = with maintainers; [ ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
+   };
+ }
