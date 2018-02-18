@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/74] python: bokeh: 0.12.13 -> 0.12.14
-Date: Sun, 18 Feb 2018 16:02:34 +0000
-Message-ID: <35123.patch.a38df9dae1f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/74] python: botocore: 1.8.36 -> 1.8.45
+Date: Sun, 18 Feb 2018 16:02:35 +0000
+Message-ID: <35123.patch.b0181a3612c1@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/a38df9dae1f43959ce038111d9ee1ced12806522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/b0181a3612c16d63f180500fbf4baa70c4b9636d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bokeh/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
-index e3c77fa65cf4..66a5a542bf1e 100644
---- a/pkgs/development/python-modules/bokeh/default.nix
-+++ b/pkgs/development/python-modules/bokeh/default.nix
-@@ -34,11 +34,11 @@
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 897e9c884072..e363136615ea 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
  buildPythonPackage rec {
-   pname = "bokeh";
-   name = "${pname}${version}";
--  version = "0.12.13";
-+  version = "0.12.14";
+   name = "${pname}-${version}";
+   pname = "botocore";
+-  version = "1.8.36";
++  version = "1.8.45";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6e28cbfd88de0c459435278b75f9982591ec0aaa3d37a195052645e1c62e89e3";
-+    sha256 = "42abada2e484d2d5b290d14a943e1c3cd7adabd39933b5f074f57b6cf7920a87";
+-    sha256 = "b2c9e0fd6d14910f759a33c19f8315dddedbb3c5569472b7be7ceed4f001a675";
++    sha256 = "8f91b648a216dc945783d1539c013fc08a9e65ecc4fc5aae017bdd5961fd3468";
    };
  
-   disabled = isPyPy;
+   propagatedBuildInputs = [
