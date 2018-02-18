@@ -1,35 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Restore linuxManualConfig as linux/kernel/manual-config.nix
-Date: Sun, 18 Feb 2018 08:09:51 +0000
-Message-ID: <35094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Restore linuxManualConfig as linux/kernel/manual-config.nix
+Date: Sun, 18 Feb 2018 08:09:52 +0000
+Message-ID: <35094.patch.56461673e6cb@nixpkgs.nixlore.dev>
+In-Reply-To: <35094@nixpkgs.nixlore.dev>
+References: <35094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35094/commits/56461673e6cbf4485826191eb25f18eb392856ef
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In a recent pull request (https://github.com/NixOS/nixpkgs/pull/34351) the definition of `buildLinux` changed from `linux/kernel/manual-config.nix` to `linux/kernel/generic.nix`. Since `linuxManualConfig` is an alias of `buildLinux`, this means that `linuxManualConfig` now points to `linux/kernel/generic.nix`.
-
-I haven't examined the details of the work in this area, but it reads like a simple oversight. The documentation also doesn't seem to have a section on how to build a manually configured kernel. Is `linuxManualConfig` the intended way?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35094
-base-commit: e4e1f0462f6c7e3d434d654c6276e543c41fff5e
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b4fbf8c1e6f..0d8b7456d22b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13294,7 +13294,7 @@ with pkgs;
+   linux_samus_latest = linuxPackages_samus_latest.kernel;
+ 
+   # A function to build a manually-configured kernel
+-  linuxManualConfig = pkgs.buildLinux;
++  linuxManualConfig = makeOverridable (callPackage ../os-specific/linux/kernel/manual-config.nix {});
+   buildLinux = makeOverridable (callPackage ../os-specific/linux/kernel/generic.nix {});
+ 
+   keyutils = callPackage ../os-specific/linux/keyutils { };
