@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leo-editor: 5.5 -> 5.6
-Date: Sun, 18 Feb 2018 23:43:28 +0000
-Message-ID: <35152.c366559140@nixpkgs.nixlore.dev>
-In-Reply-To: <35152@nixpkgs.nixlore.dev>
-References: <35152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.65.0 -> 0.66.0
+Date: Sun, 18 Feb 2018 23:46:17 +0000
+Message-ID: <35154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35152#issuecomment-366559140
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35154
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35152&attempt_id=3d25c6cc-4aa3-40db-ba97-413016388865)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6/bin
-patching script interpreter paths in /nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6
-/nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6/share/leo-editor/leo/external/saveleo: interpreter directive changed from "/usr/bin/python" to "/nix/store/p5kryihgrsmhlxhsnr74jsnvjjxqr9gs-python3-3.6.4/bin/python"
-/nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6/share/leo-editor/leo/extensions/hooks/pre-commit: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-/nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6/share/leo-editor/leo/extensions/hooks/commit-msg: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-/nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6/share/leo-editor/leo/scripts/leo: interpreter directive changed from "/usr/bin/env python" to "/nix/store/p5kryihgrsmhlxhsnr74jsnvjjxqr9gs-python3-3.6.4/bin/python"
-/nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6/share/leo-editor/launchLeo.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/p5kryihgrsmhlxhsnr74jsnvjjxqr9gs-python3-3.6.4/bin/python"
-checking for references to /build in /nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6...
-/nix/store/86gc1gwlxakx5vk0sv2by7l1d2w64s60-leo-editor-5.6
-```
+New flow version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35154
+base-commit: c03f1ed9fb1895aa2876d4ba473fc8049f17d0dc
