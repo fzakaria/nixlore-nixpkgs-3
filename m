@@ -1,35 +1,31 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel: fix cross compilation after switch to gcc 7
-Date: Sun, 18 Feb 2018 03:14:10 +0000
-Message-ID: <35091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernel: fix cross compilation with gcc 7
+Date: Sun, 18 Feb 2018 03:14:11 +0000
+Message-ID: <35091.patch.643ba8254dce@nixpkgs.nixlore.dev>
+In-Reply-To: <35091@nixpkgs.nixlore.dev>
+References: <35091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35091/commits/643ba8254dcef4de9ab250c9e44a230c3193b86f
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Kernel cross compilation no longer works after switching to gcc 7, because it uses the host's gcc7 package. This causes the derivation to attempt to cross-compile gcc, rather than building a cross compiler.
-
-###### Things done
-
-Switching to `buildPackages.gcc7` causes the build to use a compiler with the correct combination of platforms.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35091
-base-commit: d73aa60a658afa75c13a62e4fe074ac7c42585fe
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 216a7c7cb85d..8aa813cb195a 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -11,7 +11,7 @@
+ 
+ , # Allow really overriding even our gcc7 default.
+   # We want gcc >= 7.3 to enable the "retpoline" mitigation of security problems.
+-  stdenvNoOverride ? overrideCC stdenv gcc7
++  stdenvNoOverride ? overrideCC stdenv buildPackages.gcc7
+ 
+ , # The kernel source tarball.
+   src
