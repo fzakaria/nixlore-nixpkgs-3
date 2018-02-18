@@ -1,29 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
-Date: Sun, 18 Feb 2018 14:42:19 +0000
-Message-ID: <35065.c366520825@nixpkgs.nixlore.dev>
-In-Reply-To: <35065@nixpkgs.nixlore.dev>
-References: <35065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
+Date: Sun, 18 Feb 2018 14:45:13 +0000
+Message-ID: <35092.c366521019@nixpkgs.nixlore.dev>
+In-Reply-To: <35092@nixpkgs.nixlore.dev>
+References: <35092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366520825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366521019
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=29928954-1edd-4bcb-8c5a-49c6191248ae)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=b6097145-080e-42e8-a632-2007eaaa5343)
 
 Partial log (click to expand)
 ```
-Package ‘libsmbios-2.4.1’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/os-specific/linux/libsmbios/default.nix:32 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+/nix/store/xh57h2c4dvhvfssf3fj5gy0vpk0j74li-boehm-gc-7.6.4
+/nix/store/n3m5p5a8jzzc4ayzd36jypnyjfdrqiy0-busybox-1.28.0
+/nix/store/qgcjwcqi7h8br5ka34m77gkdgnr618xg-gnumake-4.2.1
+/nix/store/gkw12mqi9s3idzxi8ik5saws2a6lc6k5-libatomic_ops-7.6.2
+/nix/store/r898lhymi3bn2mhlqcz9cm1kqgfp8yg1-nix-2.0pre5951_690ac7c9
+/nix/store/pjjas9yri9jhgaxk1ig71r7m90hvwbqw-pcre-8.41-bin
 ```
