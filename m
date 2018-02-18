@@ -1,61 +1,29 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh service: add recommendedCiphers option
-Date: Sun, 18 Feb 2018 09:57:26 +0000
-Message-ID: <35095.patch.decc55a3fafe@nixpkgs.nixlore.dev>
-In-Reply-To: <35095@nixpkgs.nixlore.dev>
-References: <35095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
+Date: Sun, 18 Feb 2018 10:09:18 +0000
+Message-ID: <35092.c366505263@nixpkgs.nixlore.dev>
+In-Reply-To: <35092@nixpkgs.nixlore.dev>
+References: <35092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35095/commits/decc55a3fafe1841bb610552af4957ea0354690e
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366505263
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for some Windows Git+SSH clients.
----
- .../modules/services/networking/ssh/sshd.nix  | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=4c1d3d7b-fdf8-4da4-bfa9-71fec2710fc8)
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index e50c4dbacf36..a50895dac8b6 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -219,6 +219,17 @@ in
-         description = "Verbatim contents of <filename>sshd_config</filename>.";
-       };
- 
-+      recommendedCiphers = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Disable outdated ciphers and algorithms. Recommended settings from both
-+          https://stribika.github.io/2015/01/04/secure-secure-shell.html
-+          and
-+          https://wiki.mozilla.org/Security/Guidelines/OpenSSH#Modern_.28OpenSSH_6.7.2B.29
-+        '';
-+      };
-+
-       moduliFile = mkOption {
-         example = "/etc/my-local-ssh-moduli;";
-         type = types.path;
-@@ -363,14 +374,11 @@ in
-           HostKey ${k.path}
-         '')}
- 
--        ### Recommended settings from both:
--        # https://stribika.github.io/2015/01/04/secure-secure-shell.html
--        # and
--        # https://wiki.mozilla.org/Security/Guidelines/OpenSSH#Modern_.28OpenSSH_6.7.2B.29
--
--        KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
--        Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
--        MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
-+        ${lib.optionalString cfg.recommendedCiphers ''
-+          KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
-+          Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
-+          MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
-+        ''}
- 
-         # LogLevel VERBOSE logs user's key fingerprint on login.
-         # Needed to have a clear audit track of which key was used to log in.
+Partial log (click to expand)
+```
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+/nix/store/ijdwa720w7blmf0393ir77zi9hd8lv27-boehm-gc-7.6.4
+/nix/store/n3m5p5a8jzzc4ayzd36jypnyjfdrqiy0-busybox-1.28.0
+/nix/store/b88xihjy5gsm1nakdj75wwxj631g7psb-libatomic_ops-7.6.2
+/nix/store/j6nxvcvrwq4jy1kl26jqsdd87c68ilnp-nix-2.0pre5951_690ac7c9
+/nix/store/pjjas9yri9jhgaxk1ig71r7m90hvwbqw-pcre-8.41-bin
+/nix/store/ly21v01jwjyc2xz9486whla690d77wix-qemu-2.11.50pre58771_af435b709d
+```
