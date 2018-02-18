@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: fix cross compilation after switch to gcc 7
-Date: Sun, 18 Feb 2018 09:03:14 +0000
-Message-ID: <35091.c366501861@nixpkgs.nixlore.dev>
-In-Reply-To: <35091@nixpkgs.nixlore.dev>
-References: <35091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] init: Pebble sdk at 4.5
+Date: Sun, 18 Feb 2018 09:03:17 +0000
+Message-ID: <35083.rc168944222@nixpkgs.nixlore.dev>
+In-Reply-To: <35083.patch.42b1577435a5@nixpkgs.nixlore.dev>
+References: <35083@nixpkgs.nixlore.dev> <35083.patch.42b1577435a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35091#issuecomment-366501861
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35083#discussion_r168944222
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right, I think, though I'm not very certain either.  Plain `gcc7` would be compiler runnable on the host.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -16241,6 +16272,24 @@ in {
+> [...]
+> +      inherit pname version;
+> +      sha256 = "1m9ln8k9v7dfbh1i81225hx5mdsh8mpf9g7r4wpbfmiyfcs7dgzx";
+> +    };
+> +
+> +    meta = {
+> +      description = "A QR code generator written purely in Python with SVG, EPS, PNG and terminal output";
+> +      home = "https://pypi.python.org/pypi/PyQRCode/";
+> +      license = "bsd";
+
+Which of the BSDs? Please use an attribute from https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix
