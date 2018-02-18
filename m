@@ -1,24 +1,21 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
-Date: Sun, 18 Feb 2018 14:21:23 +0000
-Message-ID: <35092.c366519525@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2018 14:29:49 +0000
+Message-ID: <35092.c366520037@nixpkgs.nixlore.dev>
 In-Reply-To: <35092@nixpkgs.nixlore.dev>
 References: <35092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366519525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366520037
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=95dec667-0265-49eb-b0e7-c8c725ec3a00)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=0cfec0cc-b245-45d8-97e1-0f3fdecaed5b)
 
 Partial log (click to expand)
 ```
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-All tests succeeded
 /nix/store/xh57h2c4dvhvfssf3fj5gy0vpk0j74li-boehm-gc-7.6.4
 /nix/store/n3m5p5a8jzzc4ayzd36jypnyjfdrqiy0-busybox-1.28.0
 /nix/store/qgcjwcqi7h8br5ka34m77gkdgnr618xg-gnumake-4.2.1
