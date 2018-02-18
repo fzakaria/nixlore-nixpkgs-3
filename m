@@ -1,20 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs: Add update script
-Date: Sun, 18 Feb 2018 15:21:22 +0000
-Message-ID: <35116.c366523394@nixpkgs.nixlore.dev>
-In-Reply-To: <35116@nixpkgs.nixlore.dev>
-References: <35116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.2.12 -> 10.2.13
+Date: Sun, 18 Feb 2018 15:22:41 +0000
+Message-ID: <35119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116#issuecomment-366523394
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35119
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35116&attempt_id=05b4068d-cc1f-4125-9a73-e476f6b3dce3)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/06302fw8ik0nai9asn1zga64g88c2ifc-nodejs-6.12.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35119
+base-commit: 246359e8557e6c50f036fd4f9b0a101f60bd51a9
