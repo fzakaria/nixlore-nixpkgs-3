@@ -1,35 +1,40 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nodejs: Add update script
-Date: Sun, 18 Feb 2018 14:56:44 +0000
-Message-ID: <35116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nodejs: Set correct meta.position attribute
+Date: Sun, 18 Feb 2018 14:56:45 +0000
+Message-ID: <35116.patch.a88a712f7f15@nixpkgs.nixlore.dev>
+In-Reply-To: <35116@nixpkgs.nixlore.dev>
+References: <35116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116/commits/a88a712f7f15ff16df55b309225c947bae3f7bc9
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/nodejs.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Made https://github.com/NixOS/nixpkgs/pull/35118/files with the scripts in this PR.
-
-cc nodejs maintainers @goibhniu @havvy @gilligan @cko
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35116
-base-commit: 246359e8557e6c50f036fd4f9b0a101f60bd51a9
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index eafaf956ee02..8d8a253f01d1 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -5,7 +5,7 @@
+ 
+ with stdenv.lib;
+ 
+-{ enableNpm ? true, version, sha256, patches }:
++{ enableNpm ? true, version, sha256, patches } @args:
+ 
+ let
+ 
+@@ -54,6 +54,8 @@ in
+ 
+     setupHook = ./setup-hook.sh;
+ 
++    pos = builtins.unsafeGetAttrPos "version" args;
++
+     inherit patches;
+ 
+     preBuild = optionalString stdenv.isDarwin ''
