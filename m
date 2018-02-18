@@ -1,32 +1,32 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/buildkite-agent: remove obsolete config setting
-Date: Sun, 18 Feb 2018 17:17:02 +0000
-Message-ID: <35129.patch.8132b24cdfec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/buildkite-agent: add a default value for name option
+Date: Sun, 18 Feb 2018 17:17:03 +0000
+Message-ID: <35129.patch.21e9a3eb6fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <35129@nixpkgs.nixlore.dev>
 References: <35129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35129/commits/8132b24cdfec12f8fe869afe004b9d7b897df678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35129/commits/21e9a3eb6fe8256019c4e0d6d4ff04d9348acb25
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newer versions of buildkite-agent can find the bootstrap script
-themselves.
+Use the default name value from:
+https://buildkite.com/docs/agent/configuration
 ---
- .../modules/services/continuous-integration/buildkite-agent.nix  | 1 -
- 1 file changed, 1 deletion(-)
+ .../modules/services/continuous-integration/buildkite-agent.nix  | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-index cc195d575c3f..6524abef8a48 100644
+index 6524abef8a48..039567eb6051 100644
 --- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
 +++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-@@ -220,7 +220,6 @@ in
-             meta-data="${cfg.meta-data}"
-             build-path="${cfg.dataDir}/builds"
-             hooks-path="${cfg.hooksPath}"
--            bootstrap-script="${pkgs.buildkite-agent}/share/bootstrap.sh"
-             ${cfg.extraConfig}
-             EOF
-           '';
+@@ -68,6 +68,7 @@ in
+ 
+       name = mkOption {
+         type = types.str;
++        default = "%hostname-%n";
+         description = ''
+           The name of the agent.
+         '';
