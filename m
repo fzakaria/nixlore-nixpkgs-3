@@ -1,31 +1,29 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Restore linuxManualConfig as linux/kernel/manual-config.nix
-Date: Sun, 18 Feb 2018 08:09:52 +0000
-Message-ID: <35094.patch.56461673e6cb@nixpkgs.nixlore.dev>
-In-Reply-To: <35094@nixpkgs.nixlore.dev>
-References: <35094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
+Date: Sun, 18 Feb 2018 08:51:40 +0000
+Message-ID: <35092.c366501350@nixpkgs.nixlore.dev>
+In-Reply-To: <35092@nixpkgs.nixlore.dev>
+References: <35092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35094/commits/56461673e6cbf4485826191eb25f18eb392856ef
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366501350
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=3f6ded17-b04c-4a50-a364-e9bfacf96735)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1b4fbf8c1e6f..0d8b7456d22b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13294,7 +13294,7 @@ with pkgs;
-   linux_samus_latest = linuxPackages_samus_latest.kernel;
- 
-   # A function to build a manually-configured kernel
--  linuxManualConfig = pkgs.buildLinux;
-+  linuxManualConfig = makeOverridable (callPackage ../os-specific/linux/kernel/manual-config.nix {});
-   buildLinux = makeOverridable (callPackage ../os-specific/linux/kernel/generic.nix {});
- 
-   keyutils = callPackage ../os-specific/linux/keyutils { };
+Partial log (click to expand)
+```
+Package ‘busybox-1.28.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/busybox/default.nix:100 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
