@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/74] python: ConfigArgParse: 0.12.0 -> 0.13.0
-Date: Sun, 18 Feb 2018 16:02:39 +0000
-Message-ID: <35123.patch.3e6e4ff33b22@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/74] python: coverage: 4.4.2 -> 4.5.1
+Date: Sun, 18 Feb 2018 16:02:40 +0000
+Message-ID: <35123.patch.e289db087d21@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/3e6e4ff33b22839229853f700484221eafa49da4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/e289db087d211795da063b8be8d948364f70e2ee
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/configargparse/default.nix | 4 ++--
+ pkgs/development/python-modules/coverage/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/configargparse/default.nix b/pkgs/development/python-modules/configargparse/default.nix
-index 9540b0599315..6a52076252e8 100644
---- a/pkgs/development/python-modules/configargparse/default.nix
-+++ b/pkgs/development/python-modules/configargparse/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/coverage/default.nix b/pkgs/development/python-modules/coverage/default.nix
+index 1c58ecb9aa61..8b85a0d94c5a 100644
+--- a/pkgs/development/python-modules/coverage/default.nix
++++ b/pkgs/development/python-modules/coverage/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "ConfigArgParse";
--  version = "0.12.0";
-+  version = "0.13.0";
+   pname = "coverage";
+-  version = "4.4.2";
++  version = "4.5.1";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0fgkiqh6r3rbkdq3k8c48m85g52k96686rw3a6jg4lcncrkpvk98";
-+    sha256 = "e6441aa58e23d3d122055808e5e2220fd742dff6e1e51082d2a4e4ed145dd788";
+-    sha256 = "309d91bd7a35063ec7a0e4d75645488bfab3f0b66373e7722f23da7f5b0f34cc";
++    sha256 = "56e448f051a201c5ebbaa86a5efd0ca90d327204d8b059ab25ad0f35fbfd79f1";
    };
  
-   # no tests in tarball
+   # No tests in archive
