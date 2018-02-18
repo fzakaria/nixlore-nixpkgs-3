@@ -1,33 +1,30 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mfcl2720dwlpr / mfcl2720dwcupswrapper: init at 3.2.0-1
-Date: Sun, 18 Feb 2018 18:55:51 +0000
-Message-ID: <35134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] new maintainer: xeji
+Date: Sun, 18 Feb 2018 18:55:52 +0000
+Message-ID: <35134.patch.e612f70393fa@nixpkgs.nixlore.dev>
+In-Reply-To: <35134@nixpkgs.nixlore.dev>
+References: <35134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35134/commits/e612f70393fafa26895d3b551f8e2d769dbdf8ec
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Brother MFC-L2720DW printer drivers. Contains two packages, mfcl2720dwlpr and mfcl2720dwcupswrapper. Put them in one PR since the second package depends on the first.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35134
-base-commit: 68d08a0574bbd963a05598ca5c9f9df23ff68802
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index e72e320d41b1..bbff3c96f3ef 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -763,6 +763,7 @@
+   wscott = "Wayne Scott <wsc9tt@gmail.com>";
+   wyvie = "Elijah Rum <elijahrum@gmail.com>";
+   xaverdh = "Dominik Xaver Hörl <hoe.dom@gmx.de>";
++  xeji = "xeji <xeji@cat3.de>";
+   xnwdd = "Guillermo NWDD <nwdd+nixos@no.team>";
+   xurei = "Olivier Bourdoux <olivier.bourdoux@gmail.com>";
+   xvapx = "Marti Serra <marti.serra.coscollano@gmail.com>";
