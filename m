@@ -1,70 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/74] pythonPackages.hypothesis: 3.27.0 -> 3.45.2
-Date: Sun, 18 Feb 2018 16:03:34 +0000
-Message-ID: <35123.patch.d800601ae5fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/74] python.pkgs.packaging: fix tests
+Date: Sun, 18 Feb 2018 16:03:35 +0000
+Message-ID: <35123.patch.05c13dfca1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/d800601ae5fa792c3b1582ac28787d324b772b8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/05c13dfca1ebfd9b326b4ac92526c5b17e225ccb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hypothesis/default.nix     | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/packaging/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index 91939d146887..d5ee59ac2d92 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, python
--, pythonOlder, pythonAtLeast, enum34
-+{ lib, buildPythonPackage, fetchFromGitHub, python
-+, isPy3k, attrs, coverage, enum34
- , doCheck ? true, pytest, pytest_xdist, flake8, flaky, mock
- }:
+diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
+index 4ba93bb57f20..f335bfa135f9 100644
+--- a/pkgs/development/python-modules/packaging/default.nix
++++ b/pkgs/development/python-modules/packaging/default.nix
+@@ -4,7 +4,6 @@
  buildPythonPackage rec {
-@@ -9,20 +9,19 @@ buildPythonPackage rec {
-   # pytz fake_factory django numpy pytest
-   # If you need these, you can just add them to your environment.
- 
--  version = "3.27.0";
-+  version = "3.45.2";
-   pname = "hypothesis";
+   pname = "packaging";
+   version = "16.8";
 -  name = "${pname}-${version}";
  
-   # Upstream prefers github tarballs
-   src = fetchFromGitHub {
-     owner = "HypothesisWorks";
-     repo = "hypothesis-python";
--    rev = "${version}";
--    sha256 = "1lvhd8jrwajyc5w1alb9vinsi97fjfqpkxkh8g8j527831lig0j0";
-- };
-+    rev = version;
-+    sha256 = "063sn5m1966gvm3wrlxczdq4vw0r94h3nd9xpr94qxahpg2r4bpb";
-+  };
+   src = fetchPypi {
+     inherit pname version;
+@@ -13,7 +12,11 @@ buildPythonPackage rec {
  
--  checkInputs = stdenv.lib.optionals doCheck [ pytest pytest_xdist flake8 flaky mock];
--  propagatedBuildInputs = stdenv.lib.optionals (pythonOlder "3.4") [ enum34 ];
-+  checkInputs = [ pytest pytest_xdist flaky mock ];
-+  propagatedBuildInputs = [ attrs coverage ] ++ lib.optional (!isPy3k) [ enum34 ];
+   propagatedBuildInputs = [ pyparsing six ];
  
-   inherit doCheck;
+-  buildInputs = [ pytest pretend ];
++  checkInputs = [ pytest pretend ];
++
++  checkPhase = ''
++    py.test tests
++  '';
  
-@@ -32,11 +31,7 @@ buildPythonPackage rec {
-     py.test tests/cover
-   '';
- 
--  # Unsupport by upstream on certain versions
--  # https://github.com/HypothesisWorks/hypothesis-python/issues/477
--  disabled = pythonOlder "3.4" && pythonAtLeast "2.8";
--
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A Python library for property based testing";
-     homepage = https://github.com/HypothesisWorks/hypothesis;
-     license = licenses.mpl20;
+   meta = with stdenv.lib; {
+     description = "Core utilities for Python packages";
