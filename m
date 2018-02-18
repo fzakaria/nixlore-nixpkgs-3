@@ -1,15 +1,15 @@
-From: "fikovnik" <fikovnik@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox crashes some time after syncing files
-Date: Sun, 18 Feb 2018 10:04:02 +0000
-Message-ID: <31929.c366504946@nixpkgs.nixlore.dev>
-In-Reply-To: <31929@nixpkgs.nixlore.dev>
-References: <31929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: Add a NixOS service
+Date: Sun, 18 Feb 2018 12:49:50 +0000
+Message-ID: <31880.c366513845@nixpkgs.nixlore.dev>
+In-Reply-To: <31880@nixpkgs.nixlore.dev>
+References: <31880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31929#issuecomment-366504946
-X-GitHub-Login: fikovnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31880#issuecomment-366513845
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used Dropbox via docker. That worked well although no docker icon in a taskbar and no file manager integration.
+@earldouglas Did you make any progress on this?
