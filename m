@@ -1,15 +1,15 @@
-From: "castilma" <castilma@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox 58: does not produce any sound
-Date: Sun, 18 Feb 2018 19:56:27 +0000
-Message-ID: <34822.c366542607@nixpkgs.nixlore.dev>
-In-Reply-To: <34822@nixpkgs.nixlore.dev>
-References: <34822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rust: 1.22.1 -> 1.24.0
+Date: Sun, 18 Feb 2018 19:57:09 +0000
+Message-ID: <35030.c366542668@nixpkgs.nixlore.dev>
+In-Reply-To: <35030@nixpkgs.nixlore.dev>
+References: <35030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34822#issuecomment-366542607
-X-GitHub-Login: castilma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030#issuecomment-366542668
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-17.09.3023.c882c4dd55e
+This will un-break the build of pretty much every large rust package. Looking forward to the merge!
