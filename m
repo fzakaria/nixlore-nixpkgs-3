@@ -1,31 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/74] Python: update package set
-Date: Sun, 18 Feb 2018 16:02:25 +0000
-Message-ID: <35123@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/74] python: aenum: 2.0.9 -> 2.1.0
+Date: Sun, 18 Feb 2018 16:02:26 +0000
+Message-ID: <35123.patch.de88dd2b6e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <35123@nixpkgs.nixlore.dev>
+References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/de88dd2b6e3ca0fc0a9c6ec50579baee502fb9e0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/aenum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35123
-base-commit: 5d4012b0cc48a17b520bfef75007ce0953f6a557
+diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
+index 466c20e19ca5..facf86c58988 100644
+--- a/pkgs/development/python-modules/aenum/default.nix
++++ b/pkgs/development/python-modules/aenum/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "aenum";
+-  version = "2.0.9";
++  version = "2.1.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d98bc55136d696fcf323760c3db0de489da9e41fd51283fa6f90205deb85bf6a";
++    sha256 = "9eb1c8f48ae13c56d22a7227db0e4b1717131b284c6c0db6e4ccca6f5894df95";
+   };
+ 
+   # For Python 3, locale has to be set to en_US.UTF-8 for
