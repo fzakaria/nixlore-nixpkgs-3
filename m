@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/74] python: asana: 0.6.7 -> 0.7.0
-Date: Sun, 18 Feb 2018 16:02:29 +0000
-Message-ID: <35123.patch.17f56b904e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/74] python: asgiref: 2.1.1 -> 2.1.5
+Date: Sun, 18 Feb 2018 16:02:30 +0000
+Message-ID: <35123.patch.c92dcee8bd5c@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/17f56b904e2dcd086893dddf2ed90baf04b2cc5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/c92dcee8bd5c07cde81f9d3fbc5413bc362dc606
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asana/default.nix | 4 ++--
+ pkgs/development/python-modules/asgiref/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
-index 7990ece749b5..91664f76ad10 100644
---- a/pkgs/development/python-modules/asana/default.nix
-+++ b/pkgs/development/python-modules/asana/default.nix
-@@ -4,7 +4,7 @@
- 
+diff --git a/pkgs/development/python-modules/asgiref/default.nix b/pkgs/development/python-modules/asgiref/default.nix
+index a2815fc0c86f..223f53698e95 100644
+--- a/pkgs/development/python-modules/asgiref/default.nix
++++ b/pkgs/development/python-modules/asgiref/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, buildPythonPackage, fetchurl, six }:
  buildPythonPackage rec {
-   pname = "asana";
--  version = "0.6.7";
-+  version = "0.7.0";
+-  version = "2.1.1";
++  version = "2.1.5";
+   pname = "asgiref";
    name = "${pname}-${version}";
  
-   meta = {
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d576601116764050c4cf63b417f1c24700b76cf6686f0e51e6b0b77d450e7973";
-+    sha256 = "a7ff4a78529257a5412e78cafd6b3025523364c0ab628d579f2771dd66b254bc";
+   src = fetchurl {
+     url = "mirror://pypi/a/asgiref/${name}.tar.gz";
+-    sha256 = "112828022d772925b47b22caf8108dadd3b26bb0af719eb01b2c3a807795429d";
++    sha256 = "1a46196df28c67e046a54cc537ce5a8f6a59eb68649f54680d7e4fc3b113ab1b";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ six ];
