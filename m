@@ -1,38 +1,70 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/74] python: zodbpickle: 0.7.0 -> 1.0
-Date: Sun, 18 Feb 2018 16:03:33 +0000
-Message-ID: <35123.patch.2419eb407707@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/74] pythonPackages.hypothesis: 3.27.0 -> 3.45.2
+Date: Sun, 18 Feb 2018 16:03:34 +0000
+Message-ID: <35123.patch.d800601ae5fa@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/2419eb407707ab07e8f51dac39f0bc8c48bc789a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/d800601ae5fa792c3b1582ac28787d324b772b8a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zodbpickle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/hypothesis/default.nix     | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zodbpickle/default.nix b/pkgs/development/python-modules/zodbpickle/default.nix
-index 53dd8680c315..108f5395ece4 100644
---- a/pkgs/development/python-modules/zodbpickle/default.nix
-+++ b/pkgs/development/python-modules/zodbpickle/default.nix
-@@ -5,13 +5,13 @@
- 
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 91939d146887..d5ee59ac2d92 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, python
+-, pythonOlder, pythonAtLeast, enum34
++{ lib, buildPythonPackage, fetchFromGitHub, python
++, isPy3k, attrs, coverage, enum34
+ , doCheck ? true, pytest, pytest_xdist, flake8, flaky, mock
+ }:
  buildPythonPackage rec {
-   pname = "zodbpickle";
--  version = "0.7.0";
-+  version = "1.0";
-   name = "${pname}-${version}";
-   disabled = isPyPy; # https://github.com/zopefoundation/zodbpickle/issues/10
+@@ -9,20 +9,19 @@ buildPythonPackage rec {
+   # pytz fake_factory django numpy pytest
+   # If you need these, you can just add them to your environment.
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "95a247fb17bce980af8d548af70ac5bd1bad22773f242eb8efa24428efa909a8";
-+    sha256 = "3af9169fb1d5901cf6693ab356b0dfda20ad2cacc5673fad59b4449ed50d5399";
-   };
+-  version = "3.27.0";
++  version = "3.45.2";
+   pname = "hypothesis";
+-  name = "${pname}-${version}";
  
-   # fails..
+   # Upstream prefers github tarballs
+   src = fetchFromGitHub {
+     owner = "HypothesisWorks";
+     repo = "hypothesis-python";
+-    rev = "${version}";
+-    sha256 = "1lvhd8jrwajyc5w1alb9vinsi97fjfqpkxkh8g8j527831lig0j0";
+- };
++    rev = version;
++    sha256 = "063sn5m1966gvm3wrlxczdq4vw0r94h3nd9xpr94qxahpg2r4bpb";
++  };
+ 
+-  checkInputs = stdenv.lib.optionals doCheck [ pytest pytest_xdist flake8 flaky mock];
+-  propagatedBuildInputs = stdenv.lib.optionals (pythonOlder "3.4") [ enum34 ];
++  checkInputs = [ pytest pytest_xdist flaky mock ];
++  propagatedBuildInputs = [ attrs coverage ] ++ lib.optional (!isPy3k) [ enum34 ];
+ 
+   inherit doCheck;
+ 
+@@ -32,11 +31,7 @@ buildPythonPackage rec {
+     py.test tests/cover
+   '';
+ 
+-  # Unsupport by upstream on certain versions
+-  # https://github.com/HypothesisWorks/hypothesis-python/issues/477
+-  disabled = pythonOlder "3.4" && pythonAtLeast "2.8";
+-
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A Python library for property based testing";
+     homepage = https://github.com/HypothesisWorks/hypothesis;
+     license = licenses.mpl20;
