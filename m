@@ -1,25 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
-Date: Sun, 18 Feb 2018 21:20:47 +0000
-Message-ID: <35092.c366548708@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2018 21:20:49 +0000
+Message-ID: <35092.c366548711@nixpkgs.nixlore.dev>
 In-Reply-To: <35092@nixpkgs.nixlore.dev>
 References: <35092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366548708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366548711
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=b79fb1de-f6dd-4dbd-9700-176c094ae886)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=f4abd9ab-6175-4246-b52d-51bde69e59ae)
 
 Partial log (click to expand)
 ```
-/nix/store/9c2vy77i4m1vs0gvvy7kxq27019s3vs9-boehm-gc-7.6.4
-/nix/store/gg1zx5isllnikmb8sdw1r3syvgd44371-busybox-1.28.0
-/nix/store/ssg44zkv00g531qx790zk3pvfpw0cg4f-gnumake-4.2.1
-/nix/store/d3l8nf0xmhmsl23a8i08lw9yhfq2r8db-libatomic_ops-7.6.2
-/nix/store/krdvn7jj8sq0yb5kd0adyyr6r0v0knjv-nix-2.0pre5951_690ac7c9
-/nix/store/xlg0qpv6ma7gv7r25yrjih1kknyprw7q-pcre-8.41-bin
+Package ‘busybox-1.28.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/busybox/default.nix:100 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
