@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/74] python: natsort: 5.1.1 -> 5.2.0
-Date: Sun, 18 Feb 2018 16:03:04 +0000
-Message-ID: <35123.patch.07cc52863a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/74] python: numpy: 1.13.3 -> 1.14.0
+Date: Sun, 18 Feb 2018 16:03:05 +0000
+Message-ID: <35123.patch.9bb18f612a20@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/07cc52863a0868ca58b6ba1569d5cb459f162841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/9bb18f612a204cf0de161c04d9eb6756d92b54d6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/natsort/default.nix | 4 ++--
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
-index 8e81f923b916..206caa6f6ba0 100644
---- a/pkgs/development/python-modules/natsort/default.nix
-+++ b/pkgs/development/python-modules/natsort/default.nix
-@@ -18,7 +18,7 @@
- buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "natsort";
--  version = "5.1.1";
-+  version = "5.2.0";
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 2d575d8742aa..f32f417c3917 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -2,13 +2,13 @@
  
-   buildInputs = [
-     hypothesis
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.13.3";
++  version = "1.14.0";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9ffbfb74bf3fc3905be1b9b052ed865675651e38fcd972ed1ed5c64a02f93cbd";
-+    sha256 = "c960082d2145b04723041c4b85092546560538e29664dd197a1344d5b090bc91";
+     extension = "zip";
+-    sha256 = "36ee86d5adbabc4fa2643a073f93d5504bdfed37a149a3a49f4dde259f35a750";
++    sha256 = "3de643935b212307b420248018323a44ec51987a336d1d747c1322afc3c099fb";
    };
  
-   patches = lib.optional (isPy35 || isPy36) ./python-3.6.3-test-failures.patch;
+   disabled = isPyPy;
