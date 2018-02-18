@@ -1,38 +1,32 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/31] nixos: xserver: cleanup LD_LIBRARY_PATH
-Date: Sun, 18 Feb 2018 14:14:37 +0000
-Message-ID: <35115.patch.9f3a21aa1ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/31] xorg.xorgserver: don't use XORG_DRI_DRIVER_PATH
+Date: Sun, 18 Feb 2018 14:14:38 +0000
+Message-ID: <35115.patch.1b96af492cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <35115@nixpkgs.nixlore.dev>
 References: <35115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/9f3a21aa1ec903e39e2a7977235ae6ba0b7a61ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/1b96af492cb85c44556c377b30e718d2e7f391b1
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-X libraries in LD_LIBRARY_PATH seem to not be needed anymore.
-I've tracked this addition as far as I could
-(02cef04c8187f12fd160d5fedf0ec8a928f02639) and they seem to be added for unfree
-NVIDIA and ATI drivers but at least for NVIDIA they are not needed anymore. We
-can add them with patchelf instead if it turns out to be the case with ATI.
+Our patch which adds this envvar has been removed.
 ---
- nixos/modules/services/x11/xserver.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index f96d3c5afbac..a89d446187e0 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -640,9 +640,7 @@ in
- 
-         environment =
-           {
--            XORG_DRI_DRIVER_PATH = "/run/opengl-driver/lib/dri"; # !!! Depends on the driver selected at runtime.
--            LD_LIBRARY_PATH = concatStringsSep ":" (
--              [ "${xorg.libX11.out}/lib" "${xorg.libXext.out}/lib" "/run/opengl-driver/lib" ]
-+            LD_LIBRARY_PATH = concatStringsSep ":" ([ "/run/opengl-driver/lib" ]
-               ++ concatLists (catAttrs "libPath" cfg.drivers));
-           } // cfg.displayManager.job.environment;
- 
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index b0dd33bd25f6..55eb54622d51 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -515,8 +515,6 @@ in
+         ];
+         postInstall = ''
+           rm -fr $out/share/X11/xkb/compiled # otherwise X will try to write in it
+-          wrapProgram $out/bin/Xvfb \
+-            --set XORG_DRI_DRIVER_PATH ${args.mesa}/lib/dri
+           ( # assert() keeps runtime reference xorgserver-dev in xf86-video-intel and others
+             cd "$dev"
+             for f in include/xorg/*.h; do
