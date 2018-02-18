@@ -1,17 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs as service -> replace emacs by emacsclient in relevant .desktop file
-Date: Thu, 15 Feb 2018 19:55:59 +0000
-Message-ID: <30396.c366043045@nixpkgs.nixlore.dev>
-In-Reply-To: <30396@nixpkgs.nixlore.dev>
-References: <30396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam module: enable pam_keyinit.so by default
+Date: Sun, 18 Feb 2018 16:31:42 +0000
+Message-ID: <30333.c366527963@nixpkgs.nixlore.dev>
+In-Reply-To: <30333@nixpkgs.nixlore.dev>
+References: <30333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30396#issuecomment-366043045
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30333#issuecomment-366527963
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right.
-Seems to make sense to add a .desktop file.
-@wucke13 could you do a pull request?
+@fpletz, shall we merge this?
