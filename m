@@ -1,54 +1,31 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] Use gcc 7 for RISC-V support.
-Date: Sun, 18 Feb 2018 05:16:42 +0000
-Message-ID: <35092.patch.3bec78128879@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] Use Linux 4.15 kernel headers for RISC-V support.
+Date: Sun, 18 Feb 2018 05:16:43 +0000
+Message-ID: <35092.patch.1d493f6171e9@nixpkgs.nixlore.dev>
 In-Reply-To: <35092@nixpkgs.nixlore.dev>
 References: <35092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092/commits/3bec7812887923fc3c0c7ab804196c1e086f2acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092/commits/1d493f6171e9a84a3ff7c77745230a7c3910217e
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1b4fbf8c1e6f..0c262e43a693 100644
+index 0c262e43a693..cf8d8d6d5e99 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5784,8 +5784,12 @@ with pkgs;
-   gambit = callPackage ../development/compilers/gambit { };
-   gerbil = callPackage ../development/compilers/gerbil { };
+@@ -12942,7 +12942,7 @@ with pkgs;
  
--  gccFun = callPackage ../development/compilers/gcc/6;
--  gcc = gcc6;
-+  # !!! When updating to gcc7 everywhere we can get rid of the
-+  # isRiscV overrides here and in gccCrossStageStatic
-+  gccFun6 = callPackage ../development/compilers/gcc/6;
-+  gccFun7 = callPackage ../development/compilers/gcc/7;
-+  gccFun = if targetPlatform.isRiscV then gccFun7 else gccFun6;
-+  gcc = if targetPlatform.isRiscV then gcc7 else gcc6;
-   gcc-unwrapped = gcc.cc;
+   inherit (callPackages ../os-specific/linux/kernel-headers { })
+     linuxHeaders_4_4 linuxHeaders_4_15;
+-  linuxHeaders = if hostPlatform.isMusl then linuxHeaders_4_15 else linuxHeaders_4_4;
++  linuxHeaders = if hostPlatform.isMusl || hostPlatform.isRiscV then linuxHeaders_4_15 else linuxHeaders_4_4;
  
-   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
-@@ -5865,6 +5869,7 @@ with pkgs;
-       bintools = binutils-unwrapped;
-       libc = libcCross1;
-     };
-+    isl = if targetPlatform.isRiscV then isl_0_17 else isl_0_14;
-     in wrapCCWith {
-       name = "gcc-cross-wrapper";
-       cc = gccFun {
-@@ -5872,7 +5877,7 @@ with pkgs;
-         inherit noSysDirs;
-         # PGO seems to speed up compilation by gcc by ~10%, see #445 discussion
-         profiledCompiler = with stdenv; (!isDarwin && (isi686 || isx86_64));
--        isl = if !stdenv.isDarwin then isl_0_14 else null;
-+        isl = if !stdenv.isDarwin then isl else null;
+   kernelPatches = callPackage ../os-specific/linux/kernel/patches.nix { };
  
-         # just for stage static
-         crossStageStatic = true;
