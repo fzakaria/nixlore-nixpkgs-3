@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/74] python: CherryPy: 13.1.0 -> 14.0.0
-Date: Sun, 18 Feb 2018 16:02:38 +0000
-Message-ID: <35123.patch.f8f92357b318@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/74] python: ConfigArgParse: 0.12.0 -> 0.13.0
+Date: Sun, 18 Feb 2018 16:02:39 +0000
+Message-ID: <35123.patch.3e6e4ff33b22@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/f8f92357b31810d2593fc4490cec06b82dd2ee5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/3e6e4ff33b22839229853f700484221eafa49da4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cherrypy/default.nix | 4 ++--
+ pkgs/development/python-modules/configargparse/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
-index 5711cdba2b5b..5167cc443194 100644
---- a/pkgs/development/python-modules/cherrypy/default.nix
-+++ b/pkgs/development/python-modules/cherrypy/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/configargparse/default.nix b/pkgs/development/python-modules/configargparse/default.nix
+index 9540b0599315..6a52076252e8 100644
+--- a/pkgs/development/python-modules/configargparse/default.nix
++++ b/pkgs/development/python-modules/configargparse/default.nix
+@@ -2,11 +2,11 @@
+ 
  buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "CherryPy";
--  version = "13.1.0";
-+  version = "14.0.0";
+   pname = "ConfigArgParse";
+-  version = "0.12.0";
++  version = "0.13.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0pb9mfmhns33jq4nrd38mv88ha74fj3q0y2mm8qsjh7ywphvk9ap";
-+    sha256 = "5f5ee020d6547a8d452b3560775ca2374ffe2ff8c0aec1b272e93b6af80d850e";
+-    sha256 = "0fgkiqh6r3rbkdq3k8c48m85g52k96686rw3a6jg4lcncrkpvk98";
++    sha256 = "e6441aa58e23d3d122055808e5e2220fd742dff6e1e51082d2a4e4ed145dd788";
    };
  
-   propagatedBuildInputs = [ cheroot portend routes six ];
+   # no tests in tarball
