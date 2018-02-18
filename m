@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Some QuantStack libraries
-Date: Sun, 18 Feb 2018 15:52:24 +0000
-Message-ID: <35096.rc168956070@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2018 15:52:37 +0000
+Message-ID: <35096.rc168956074@nixpkgs.nixlore.dev>
 In-Reply-To: <35096.patch.828b48aa1f60@nixpkgs.nixlore.dev>
 References: <35096@nixpkgs.nixlore.dev> <35096.patch.828b48aa1f60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35096#discussion_r168956070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35096#discussion_r168956074
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,7 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  pname = "gast";
 > +  version = "0.2.0";
+> +in buildPythonPackage rec {
+> +  name = "${pname}-${version}";
 
-these two should go into `buildPythonPackage`
+and this removed
