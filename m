@@ -1,15 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildkite-agent: 2.1.13 -> 2.6.9
-Date: Sun, 18 Feb 2018 10:20:18 +0000
-Message-ID: <35034.closed.1518949218@nixpkgs.nixlore.dev>
-In-Reply-To: <35034@nixpkgs.nixlore.dev>
-References: <35034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sayonara: init at 1.0.0-git5-20180115
+Date: Sun, 18 Feb 2018 11:04:26 +0000
+Message-ID: <35046.rc168948066@nixpkgs.nixlore.dev>
+In-Reply-To: <35046.rc168935066@nixpkgs.nixlore.dev>
+References: <35046@nixpkgs.nixlore.dev> <35046.rc168935066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35034
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35046#discussion_r168948066
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/audio/sayonara/default.nix b/pkgs/applications/audio/sayonara/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  # [ 65%] Building CXX object src/Components/Engine/CMakeFiles/say_comp_engine.dir/AbstractPipeline.cpp.o
+> +  # /tmp/nix-build-sayonara-player-1.0.0-git5-20180115.drv-0/sayonara-player/src/Components/Engine/AbstractPipeline.cpp:28:32: fatal error: gst/app/gstappsink.h: No such file or directory
+> +  #  #include <gst/app/gstappsink.h>
+> +  NIX_CFLAGS_COMPILE = "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0";
+> +
+> +  cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Release"
+
+Fixed..
