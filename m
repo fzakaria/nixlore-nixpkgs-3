@@ -1,38 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dhcpcd service: fix service dependencies when default gateways are set
-Date: Sun, 18 Feb 2018 19:44:01 +0000
-Message-ID: <35141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dhcpcd service: always want by multi-user
+Date: Sun, 18 Feb 2018 19:44:02 +0000
+Message-ID: <35141.patch.996ed0830e05@nixpkgs.nixlore.dev>
+In-Reply-To: <35141@nixpkgs.nixlore.dev>
+References: <35141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35141/commits/996ed0830e052fb32546ea317eb01d910a975c9e
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix several problems which arise after b1799084147b0b862eeffd7b4bb526de09fd34a5:
-
-* When default gateways were specified the service wasn't wanted by anything at all.
- So always want it by `multi-user.target`.
-* We want to wait for both stacks to be active before declaring that network is active.
-  So either both default gateways must be specified or only IPv4 if IPv6 is disabled.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+When default gateways were specified the service wasn't wanted by anything at
+all before.
 ---
+ nixos/modules/services/networking/dhcpcd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35141
-base-commit: 81081ba670df15726a37a8d823ccee613de68154
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index d283c7624335..f0f8f1324c5b 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -160,7 +160,7 @@ in
+     in
+       { description = "DHCP Client";
+ 
+-        wantedBy = optional (!hasDefaultGatewaySet) "network-online.target";
++        wantedBy = [ "multi-user.target" ] ++ optional (!hasDefaultGatewaySet) "network-online.target";
+         after = [ "network.target" ];
+         wants = [ "network.target" ];
+ 
