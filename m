@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/74] python: backports.functools_lru_cache: 1.4 -> 1.5
-Date: Sun, 18 Feb 2018 16:02:32 +0000
-Message-ID: <35123.patch.5d53dc25e081@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/74] python: bibtexparser: 0.6.2 -> 1.0.1
+Date: Sun, 18 Feb 2018 16:02:33 +0000
+Message-ID: <35123.patch.67250a023c67@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/5d53dc25e08179b33787235738ddbd6e0ff7e202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/67250a023c671c40dee0f20868756084eb02ed77
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/backports_functools_lru_cache/default.nix  | 4 ++--
+ pkgs/development/python-modules/bibtexparser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/backports_functools_lru_cache/default.nix b/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
-index 0def8a2de2a0..bcaa844720bd 100644
---- a/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
-+++ b/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/bibtexparser/default.nix b/pkgs/development/python-modules/bibtexparser/default.nix
+index 74b1062cea44..50e389a9e14b 100644
+--- a/pkgs/development/python-modules/bibtexparser/default.nix
++++ b/pkgs/development/python-modules/bibtexparser/default.nix
+@@ -5,12 +5,12 @@
  
- if !(pythonOlder "3.3") then null else buildPythonPackage rec {
-   pname = "backports.functools_lru_cache";
--  version = "1.4";
-+  version = "1.5";
+ buildPythonPackage rec {
+   pname = "bibtexparser";
+-  version = "0.6.2";
++  version = "1.0.1";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "31f235852f88edc1558d428d890663c49eb4514ffec9f3650e7f3c9e4a12e36f";
-+    sha256 = "9d98697f088eb1b0fa451391f91afb5e3ebde16bbdb272819fd091151fda4f1a";
+-    sha256 = "5888219ac5db1c63ae0ad4db52ec7ad87fe7a32bd60e62ee87bceedb8ebf73b8";
++    sha256 = "cc41cdd8332c2bf44b97daf1f135f4f267c3b744c33976655cd270b66f964c0a";
    };
  
-   buildInputs = [ setuptools_scm ];
+   # No tests in archive
