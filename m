@@ -1,40 +1,39 @@
-From: "Suvash Thapaliya" <suvash@gmail.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker_compose : 1.18.0 -> 1.19.0
-Date: Sun, 18 Feb 2018 17:13:32 +0000
-Message-ID: <35128.patch.f27ade62bd41@nixpkgs.nixlore.dev>
-In-Reply-To: <35128@nixpkgs.nixlore.dev>
-References: <35128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] buildkite-agent service: declarative hooks and extraConfig option
+Date: Sun, 18 Feb 2018 17:16:58 +0000
+Message-ID: <35129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35128/commits/f27ade62bd4143e2523b0c8458dc6d77eeda4423
-X-GitHub-Login: suvash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35129
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Docker Compose to the latest version released. Various bugfixes
-and updates as specified at
-https://github.com/docker/compose/releases/tag/1.19.0
----
- pkgs/development/python-modules/docker_compose/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/docker_compose/default.nix b/pkgs/development/python-modules/docker_compose/default.nix
-index e6be57c8b52d..9cf4f543e7cc 100644
---- a/pkgs/development/python-modules/docker_compose/default.nix
-+++ b/pkgs/development/python-modules/docker_compose/default.nix
-@@ -6,12 +6,12 @@
- , enum34, functools32,
- }:
- buildPythonApplication rec {
--  version = "1.18.0";
-+  version = "1.19.0";
-   pname = "docker-compose";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2930cbfe2685018fbb75377600ab6288861d9955717b3f14212f63950351d379";
-+    sha256 = "02zgbwf0ffiazswhyangdfhnxia2i43a40rbi67sz2nqnzjf09zj";
-   };
- 
-   # lots of networking and other fails
+I thought it would be better to be able to set hook scripts as module options rather than manually creating a directory with script files.
+
+There are other possible settings in the buildkite-agent config file which aren't covered by module options, so I have added an `extraConfig` option to handle those.
+
+There are also other minor tweaks to the module.
+
+The option changes are backwards compatible.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested NixOS module with Buildkite service.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @deepfire @zimbatm @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35129
+base-commit: 8e5ab6e7ac582d2787ba2e10eabbcacf09da270c
