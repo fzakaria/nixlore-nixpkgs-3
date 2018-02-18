@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
-Date: Sun, 18 Feb 2018 08:51:40 +0000
-Message-ID: <35092.c366501350@nixpkgs.nixlore.dev>
-In-Reply-To: <35092@nixpkgs.nixlore.dev>
-References: <35092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] init: Pebble sdk at 4.5
+Date: Sun, 18 Feb 2018 08:57:38 +0000
+Message-ID: <35083.rc168944077@nixpkgs.nixlore.dev>
+In-Reply-To: <35083.patch.42b1577435a5@nixpkgs.nixlore.dev>
+References: <35083@nixpkgs.nixlore.dev> <35083.patch.42b1577435a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366501350
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35083#discussion_r168944077
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=3f6ded17-b04c-4a50-a364-e9bfacf96735)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5897,6 +5897,23 @@ in {
+>      };
+>    };
+>  
+> +  peewee = buildPythonPackage rec {
 
-Partial log (click to expand)
-```
-Package ‘busybox-1.28.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/busybox/default.nix:100 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Please put this in `pkgs/development/python-modules` and use `callPackage`.
+The same is true for the other 3 Python modules.
