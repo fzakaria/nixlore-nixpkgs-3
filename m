@@ -1,32 +1,15 @@
-From: "xeji" <xeji@cat3.de>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] virtmanager: set platforms to linux
-Date: Sun, 18 Feb 2018 22:25:38 +0000
-Message-ID: <35151.patch.1cbccb95a7a0@nixpkgs.nixlore.dev>
-In-Reply-To: <35151@nixpkgs.nixlore.dev>
-References: <35151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rpm: Add Darwin support
+Date: Sun, 18 Feb 2018 22:36:47 +0000
+Message-ID: <35142.c366554443@nixpkgs.nixlore.dev>
+In-Reply-To: <35142@nixpkgs.nixlore.dev>
+References: <35142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151/commits/1cbccb95a7a0fee4bebdeb7b37ae2ecc51d3e685
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142#issuecomment-366554443
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since dependency libvirt-glib currently doesn't build on Darwin
----
- pkgs/applications/virtualization/virt-manager/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index fb573bf6c9eb..9e18a6738c38 100644
---- a/pkgs/applications/virtualization/virt-manager/default.nix
-+++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -61,6 +61,8 @@ python2Packages.buildPythonApplication rec {
-       manages Xen and LXC (linux containers).
-     '';
-     license = licenses.gpl2;
-+    # exclude Darwin since libvirt-glib currently doesn't build there
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ qknight offline fpletz ];
-   };
- }
+The `darwin` tag is added if these paths are touched: https://github.com/NixOS/ofborg/blob/released/config.public.json#L46-L48 which is obviously not sufficient. We may want to remove the darwin tagger for now, before making a smarter tagger for  it.
