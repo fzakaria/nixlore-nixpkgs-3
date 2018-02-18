@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
-Date: Sun, 18 Feb 2018 14:11:58 +0000
-Message-ID: <35092.c366518894@nixpkgs.nixlore.dev>
-In-Reply-To: <35092@nixpkgs.nixlore.dev>
-References: <35092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: init at 1.8.6
+Date: Sun, 18 Feb 2018 14:12:16 +0000
+Message-ID: <35103.c366518916@nixpkgs.nixlore.dev>
+In-Reply-To: <35103@nixpkgs.nixlore.dev>
+References: <35103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366518894
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35103#issuecomment-366518916
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=57682840-55c7-4c9b-876f-00919d05375a)
+Huh, from quick Google™’ing, that `_CFURLResourceIsReachable` symbol is defined in `CoreFoundation`. ¯\\\_(ツ)\_/¯
 
-Partial log (click to expand)
-```
-Package ‘busybox-1.28.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/busybox/default.nix:100 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+I dunno then. Removing darwin.
