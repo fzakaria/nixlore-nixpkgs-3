@@ -1,44 +1,47 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/31] fbida: fix build
-Date: Sun, 18 Feb 2018 14:14:42 +0000
-Message-ID: <35115.patch.b1df037f2503@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/31] cogl: fix build
+Date: Sun, 18 Feb 2018 14:14:43 +0000
+Message-ID: <35115.patch.b88581c8892b@nixpkgs.nixlore.dev>
 In-Reply-To: <35115@nixpkgs.nixlore.dev>
 References: <35115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/b1df037f25030f3e2f481d6568694699eb9883c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/b88581c8892b79e53c5785edd7135a7ce75e8cd6
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/fbida/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/cogl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/fbida/default.nix b/pkgs/applications/graphics/fbida/default.nix
-index 2943b5ef94c0..2e91f7873501 100644
---- a/pkgs/applications/graphics/fbida/default.nix
-+++ b/pkgs/applications/graphics/fbida/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, libjpeg, libexif, libungif, libtiff, libpng, libwebp, libdrm
- , pkgconfig, freetype, fontconfig, which, imagemagick, curl, sane-backends, libXpm
--, epoxy, poppler, lirc }:
-+, epoxy, poppler, mesa_noglu, lirc }:
+diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
+index 0209799f5fcd..c54c7b76c2b9 100644
+--- a/pkgs/development/libraries/cogl/default.nix
++++ b/pkgs/development/libraries/cogl/default.nix
+@@ -1,12 +1,13 @@
+ { stdenv, fetchurl, pkgconfig, libGL, glib, gdk_pixbuf, xorg, libintl
+-, pangoSupport ? true, pango, cairo, gobjectIntrospection, wayland, gnome3
++, pangoSupport ? true, pango, cairo, gobjectIntrospection, wayland
++, mesa_noglu, gnome3
+ , gstreamerSupport ? true, gst_all_1 }:
  
- stdenv.mkDerivation rec {
-   name = "fbida-2.13";
-@@ -11,8 +11,11 @@ stdenv.mkDerivation rec {
-   };
+ let
+   pname = "cogl";
+-  version = "1.22.2";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
++  version = "1.22.2";
  
-   nativeBuildInputs = [ pkgconfig which ];
--  buildInputs = [ libexif libjpeg libpng libungif freetype fontconfig libtiff
--   libwebp imagemagick curl sane-backends libdrm libXpm epoxy poppler lirc ];
-+  buildInputs = [
-+    libexif libjpeg libpng libungif freetype fontconfig libtiff libwebp
-+    imagemagick curl sane-backends libdrm libXpm epoxy poppler lirc
-+    mesa_noglu
-+  ];
-   
-   makeFlags = [ "prefix=$(out)" "verbose=yes" "STRIP=" ];
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+@@ -24,7 +25,7 @@ in stdenv.mkDerivation rec {
+     ++ stdenv.lib.optionals (!stdenv.isDarwin) [ "--enable-gles1" "--enable-gles2" ];
  
+   propagatedBuildInputs = with xorg; [
+-      glib gdk_pixbuf gobjectIntrospection wayland
++      glib gdk_pixbuf gobjectIntrospection wayland mesa_noglu
+       libGL libXrandr libXfixes libXcomposite libXdamage
+     ]
+     ++ stdenv.lib.optionals gstreamerSupport [ gst_all_1.gstreamer
