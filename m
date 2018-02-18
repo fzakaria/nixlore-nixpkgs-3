@@ -1,41 +1,50 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] qemu: use SDL2 as SDL library
-Date: Sun, 18 Feb 2018 14:14:31 +0000
-Message-ID: <35115.patch.ac4a1555cc09@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] qemu: add OpenGL support
+Date: Sun, 18 Feb 2018 14:14:32 +0000
+Message-ID: <35115.patch.b2077845065f@nixpkgs.nixlore.dev>
 In-Reply-To: <35115@nixpkgs.nixlore.dev>
 References: <35115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/ac4a1555cc0979d88b99405801f21712a93e8779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/b2077845065f731c0ff6ca3e5b56792a99c5ff7d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for OpenGL support.
 ---
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 252ed555534b..69bc8e71c164 100644
+index 69bc8e71c164..13cbaec21db7 100644
 --- a/pkgs/applications/virtualization/qemu/default.nix
 +++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -7,7 +7,7 @@
- , numaSupport ? stdenv.isLinux && !stdenv.isArm, numactl
- , seccompSupport ? stdenv.isLinux, libseccomp
- , pulseSupport ? !stdenv.isDarwin, libpulseaudio
--, sdlSupport ? !stdenv.isDarwin, SDL
-+, sdlSupport ? !stdenv.isDarwin, SDL2
- , vncSupport ? true, libjpeg, libpng
+@@ -12,6 +12,7 @@
  , spiceSupport ? !stdenv.isDarwin, spice, spice-protocol
  , usbredirSupport ? spiceSupport, usbredir
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-     ++ optionals seccompSupport [ libseccomp ]
-     ++ optionals numaSupport [ numactl ]
-     ++ optionals pulseSupport [ libpulseaudio ]
--    ++ optionals sdlSupport [ SDL ]
-+    ++ optionals sdlSupport [ SDL2 ]
-     ++ optionals vncSupport [ libjpeg libpng ]
+ , xenSupport ? false, xen
++, openGLSupport ? true, mesa_noglu, epoxy, libdrm
+ , hostCpuOnly ? false
+ , nixosTestRunner ? false
+ }:
+@@ -57,7 +58,8 @@ stdenv.mkDerivation rec {
      ++ optionals spiceSupport [ spice-protocol spice ]
      ++ optionals usbredirSupport [ usbredir ]
+     ++ optionals stdenv.isLinux [ alsaLib libaio libcap_ng libcap attr ]
+-    ++ optionals xenSupport [ xen ];
++    ++ optionals xenSupport [ xen ]
++    ++ optionals openGLSupport [ mesa_noglu epoxy libdrm ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -88,7 +90,8 @@ stdenv.mkDerivation rec {
+     ++ optional hostCpuOnly "--target-list=${hostCpuTargets}"
+     ++ optional stdenv.isDarwin "--enable-cocoa"
+     ++ optional stdenv.isLinux "--enable-linux-aio"
+-    ++ optional xenSupport "--enable-xen";
++    ++ optional xenSupport "--enable-xen"
++    ++ optional openGLSupport "--enable-opengl";
+ 
+   postFixup =
+     ''
