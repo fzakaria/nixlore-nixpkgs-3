@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
-Date: Sun, 18 Feb 2018 08:04:17 +0000
-Message-ID: <35092.c366499187@nixpkgs.nixlore.dev>
-In-Reply-To: <35092@nixpkgs.nixlore.dev>
-References: <35092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Restore linuxManualConfig as linux/kernel/manual-config.nix
+Date: Sun, 18 Feb 2018 08:09:51 +0000
+Message-ID: <35094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366499187
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35094
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=87cdd3f0-6afd-462c-94ee-e5de1bc29f38)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-All tests succeeded
-/nix/store/89r6xyr36sn3jz7skkb3dlaf12xkzzpf-boehm-gc-7.6.4
-/nix/store/gg1zx5isllnikmb8sdw1r3syvgd44371-busybox-1.28.0
-/nix/store/zgz0pxbs0lg5k976459jl11hjqv0k15b-libatomic_ops-7.6.2
-/nix/store/vivy1pybfbi91j7chrk42pin5ypmcrmg-nix-2.0pre5951_690ac7c9
-/nix/store/xlg0qpv6ma7gv7r25yrjih1kknyprw7q-pcre-8.41-bin
-```
+In a recent pull request (https://github.com/NixOS/nixpkgs/pull/34351) the definition of `buildLinux` changed from `linux/kernel/manual-config.nix` to `linux/kernel/generic.nix`. Since `linuxManualConfig` is an alias of `buildLinux`, this means that `linuxManualConfig` now points to `linux/kernel/generic.nix`.
+
+I haven't examined the details of the work in this area, but it reads like a simple oversight. The documentation also doesn't seem to have a section on how to build a manually configured kernel. Is `linuxManualConfig` the intended way?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35094
+base-commit: e4e1f0462f6c7e3d434d654c6276e543c41fff5e
