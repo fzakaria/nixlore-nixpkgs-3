@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: init at 1.8.6
-Date: Sun, 18 Feb 2018 15:41:48 +0000
-Message-ID: <35103.c366524826@nixpkgs.nixlore.dev>
-In-Reply-To: <35103@nixpkgs.nixlore.dev>
-References: <35103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: print failed test logs
+Date: Sun, 18 Feb 2018 15:42:37 +0000
+Message-ID: <35120.c366524887@nixpkgs.nixlore.dev>
+In-Reply-To: <35120@nixpkgs.nixlore.dev>
+References: <35120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35103#issuecomment-366524826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35120#issuecomment-366524887
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35103&attempt_id=db13e958-0794-4fc5-b7e9-2b03e31570f6)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35120&attempt_id=83332b70-3880-4e65-b4f5-2e506c2f6e8d)
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/apsv8rlmpvgizr0f06csflhc7y4yhmdv-rust_serde_derive-1.0.18.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/8mipp70kwp7bkxiz6ylyxlqsfqxlb6pk-rust_crates-io-0.11.0.drv': 30 dependencies couldn't be built
-cannot build derivation '/nix/store/7shhd7gnznc9knnhvz74mz3kr3wjjwsy-rust_docopt-0.8.1.drv': 19 dependencies couldn't be built
-cannot build derivation '/nix/store/1jgbhra3z2hibkkdmwnli3fqr8s028m8-rust_git2-curl-0.7.0.drv': 20 dependencies couldn't be built
-cannot build derivation '/nix/store/prckgsm3fhb9i11vg7x20qg964rg269r-rust_ignore-0.2.2.drv': 18 dependencies couldn't be built
-cannot build derivation '/nix/store/5d4qsbv8545svcay45v4zzdji2b2f4w5-rust_cargo-0.22.0.drv': 78 dependencies couldn't be built
-cannot build derivation '/nix/store/sv5cq2948fpj304v63h8ykd8v21j4l1d-rust_cargo-vendor-0.1.13.drv': 79 dependencies couldn't be built
-cannot build derivation '/nix/store/ydfy23hqwx0mn7cvhfj2zximn21106hl-watchexec-1.8.6-vendor.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/4bl3j0g4nqa61xb57mh97kz68w6cm71l-watchexec-1.8.6.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/4bl3j0g4nqa61xb57mh97kz68w6cm71l-watchexec-1.8.6.drv' failed
+reading manifest template 'MANIFEST.in'
+warning: no directories found matching 'syntax-highlighting'
+warning: no files found matching 'authors.txt'
+writing manifest file 'meson.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
 ```
