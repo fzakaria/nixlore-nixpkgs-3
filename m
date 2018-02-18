@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/74] python: magic-wormhole: 0.10.4 -> 0.10.5
-Date: Sun, 18 Feb 2018 16:03:03 +0000
-Message-ID: <35123.patch.a14a340631cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/74] python: natsort: 5.1.1 -> 5.2.0
+Date: Sun, 18 Feb 2018 16:03:04 +0000
+Message-ID: <35123.patch.07cc52863a08@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/a14a340631cd45dafec9ff2e0b4149d532e035fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/07cc52863a0868ca58b6ba1569d5cb459f162841
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/magic-wormhole/default.nix | 4 ++--
+ pkgs/development/python-modules/natsort/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-index 6afe4cba00d4..9d2d80747a93 100644
---- a/pkgs/development/python-modules/magic-wormhole/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole/default.nix
-@@ -22,12 +22,12 @@
- 
+diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
+index 8e81f923b916..206caa6f6ba0 100644
+--- a/pkgs/development/python-modules/natsort/default.nix
++++ b/pkgs/development/python-modules/natsort/default.nix
+@@ -18,7 +18,7 @@
  buildPythonPackage rec {
-   pname = "magic-wormhole";
--  version = "0.10.4";
-+  version = "0.10.5";
    name = "${pname}-${version}";
+   pname = "natsort";
+-  version = "5.1.1";
++  version = "5.2.0";
+ 
+   buildInputs = [
+     hypothesis
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cd3105975e71bc6437848c7fc9f0b23ef0e0c625c8b19ec66a5ddc727c6d11ae";
-+    sha256 = "9558ea1f3551e535deec3462cd5c8391cb32ebb12ecd8b40b36861dbee4917ee";
+-    sha256 = "9ffbfb74bf3fc3905be1b9b052ed865675651e38fcd972ed1ed5c64a02f93cbd";
++    sha256 = "c960082d2145b04723041c4b85092546560538e29664dd197a1344d5b090bc91";
    };
  
-   checkInputs = [ mock ];
+   patches = lib.optional (isPy35 || isPy36) ./python-3.6.3-test-failures.patch;
