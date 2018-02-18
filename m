@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Zitrax" <Zitrax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonpackages.thrift: 0.9.3 -> 0.10.0
-Date: Sun, 11 Feb 2018 08:30:50 +0000
-Message-ID: <28507.closed.1518337850@nixpkgs.nixlore.dev>
-In-Reply-To: <28507@nixpkgs.nixlore.dev>
-References: <28507@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages stdenv broken on master and unstable, can't find C++ headers?
+Date: Sun, 18 Feb 2018 00:29:02 +0000
+Message-ID: <28223.c366482410@nixpkgs.nixlore.dev>
+In-Reply-To: <28223@nixpkgs.nixlore.dev>
+References: <28223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28507
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28223#issuecomment-366482410
+X-GitHub-Login: Zitrax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this supposed to work now? At least I am having the same problem on unstable(18.03); g++ works but clang fails and does not find the headers. I might have missed something though, rather new to nix.
