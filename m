@@ -1,29 +1,53 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 1.4.3 -> 1.4.4, tested on nixos
-Date: Sun, 18 Feb 2018 11:44:01 +0000
-Message-ID: <35098.c366510104@nixpkgs.nixlore.dev>
-In-Reply-To: <35098@nixpkgs.nixlore.dev>
-References: <35098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: Use response files for cc
+Date: Sun, 18 Feb 2018 11:46:59 +0000
+Message-ID: <35102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35098#issuecomment-366510104
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35102
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35098&attempt_id=57550dc3-c74e-43c2-86a6-02c69d2c2630)
+@Ericson2314, can you please take a look at this.  I have managed
+to get webkitgtk building on macOS with the latest nixpkgs
+but only if I use this change to work around the command line
+argument limits.
 
-Partial log (click to expand)
-```
-writing 2068480 bytes from the immobile space at 0x20300000
-writing 11961712 bytes from the immobile space at 0x21b00000
-done]
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qpfscwic27lwkx3mmi55fzrzv4jaj69y-quicklisp-to-nix-1.0.0
-shrinking /nix/store/qpfscwic27lwkx3mmi55fzrzv4jaj69y-quicklisp-to-nix-1.0.0/bin/quicklisp-to-nix
-patching script interpreter paths in /nix/store/qpfscwic27lwkx3mmi55fzrzv4jaj69y-quicklisp-to-nix-1.0.0
-checking for references to /tmp/nix-build-quicklisp-to-nix-1.0.0.drv-0 in /nix/store/qpfscwic27lwkx3mmi55fzrzv4jaj69y-quicklisp-to-nix-1.0.0...
-error: build of ‘/nix/store/ass93h7wkdy7780lhkvlinvdzp9c4bqr-lisp-pgloader-v3.4.1.drv’, ‘/nix/store/m7m958pzn18jf53xlsz54hx9c277hbyf-lisp-postmodern-20180131-git.drv’ failed
-```
+###### Motivation for this change
+
+This works around issues on OS that has a limited on the number of
+arguments that can be passed to a process.
+
+###### Things done
+
+This change will passes all arguments in a temporary response file,
+but only if we were able to expand response params with
+expandResponseParams (that way we can safely assume there are
+no unexpanded response params).
+
+It also treats -L and -l linker options passed to cc-wrapper.sh
+specially.  It puts these in a response file and adds that file to
+the list of options with `-Wl,@...`.  This helps avoid issues when
+the wrapped cc binary itself calls the linker.
+
+Finally because ld cannot handle response files it shrinks the -L
+options in macos-sierra-reexport-hack.bash using temporary local
+symlinks with short names.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35102
+base-commit: 7c2b2ddd683686f713807d6d0b2f62c71174afac
