@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
-Date: Sun, 18 Feb 2018 14:53:24 +0000
-Message-ID: <35065.c366521587@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2018 14:56:04 +0000
+Message-ID: <35065.c366521765@nixpkgs.nixlore.dev>
 In-Reply-To: <35065@nixpkgs.nixlore.dev>
 References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366521587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366521765
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=784ed549-900d-4cac-8762-1261b10c3e0d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=4ae60726-8d36-4a41-be18-5ce9c38e06e8)
 
 Partial log (click to expand)
 ```
-Package ‘libsmbios-2.4.1’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/os-specific/linux/libsmbios/default.nix:32 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+checking for references to /tmp/nix-build-fwupd-1.0.5.drv-0 in /nix/store/xz62a9z3in94h2casdyx35srgs31mrw1-fwupd-1.0.5-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/81cy44msf0j879gc1b0dlgs2sg4h1fd5-fwupd-1.0.5-installedTests
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/81cy44msf0j879gc1b0dlgs2sg4h1fd5-fwupd-1.0.5-installedTests
+checking for references to /tmp/nix-build-fwupd-1.0.5.drv-0 in /nix/store/81cy44msf0j879gc1b0dlgs2sg4h1fd5-fwupd-1.0.5-installedTests...
+/nix/store/qa52v65499jq372fl3y5nc0768kw7dw4-efibootmgr-15
+/nix/store/yr2iaj97sh1xndj4y47nyg7ipr0v1kb4-fwupd-1.0.5
+/nix/store/hkw69gi94wq50adlpdyqi63iiy5wyk9q-fwupdate-10
+/nix/store/9dmxfskraszbg748bzc3rsz9ibff4rlj-libsmbios-2.4.1
+/nix/store/jxw5md5vdk68iiqzswgnr48d1w6q6jd3-umockdev
 ```
