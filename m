@@ -1,55 +1,54 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] Add riscv{32,64} crossSystems.
-Date: Sun, 18 Feb 2018 05:16:41 +0000
-Message-ID: <35092.patch.e288febee080@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] Use gcc 7 for RISC-V support.
+Date: Sun, 18 Feb 2018 05:16:42 +0000
+Message-ID: <35092.patch.3bec78128879@nixpkgs.nixlore.dev>
 In-Reply-To: <35092@nixpkgs.nixlore.dev>
 References: <35092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092/commits/e288febee0809db7c594ceb42e655dd5d43a6369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092/commits/3bec7812887923fc3c0c7ab804196c1e086f2acd
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/examples.nix  | 8 ++++++++
- lib/systems/platforms.nix | 6 ++++++
- 2 files changed, 14 insertions(+)
+ pkgs/top-level/all-packages.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index f5562e28a09d..bd68ee9460e7 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -68,6 +68,14 @@ rec {
-   musl64 = { config = "x86_64-unknown-linux-musl"; };
-   musl32  = { config = "i686-unknown-linux-musl"; };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b4fbf8c1e6f..0c262e43a693 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5784,8 +5784,12 @@ with pkgs;
+   gambit = callPackage ../development/compilers/gambit { };
+   gerbil = callPackage ../development/compilers/gerbil { };
  
-+  riscv = bits: {
-+    config = "riscv${bits}-unknown-linux-gnu";
-+    platform = platforms.riscv-multiplatform bits;
-+  };
-+  riscv64 = riscv "64";
-+  riscv32 = riscv "32";
-+
-+
-   #
-   # Darwin
-   #
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 58a7afa7679d..3106c05dd5d2 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -541,6 +541,12 @@ rec {
+-  gccFun = callPackage ../development/compilers/gcc/6;
+-  gcc = gcc6;
++  # !!! When updating to gcc7 everywhere we can get rid of the
++  # isRiscV overrides here and in gccCrossStageStatic
++  gccFun6 = callPackage ../development/compilers/gcc/6;
++  gccFun7 = callPackage ../development/compilers/gcc/7;
++  gccFun = if targetPlatform.isRiscV then gccFun7 else gccFun6;
++  gcc = if targetPlatform.isRiscV then gcc7 else gcc6;
+   gcc-unwrapped = gcc.cc;
+ 
+   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
+@@ -5865,6 +5869,7 @@ with pkgs;
+       bintools = binutils-unwrapped;
+       libc = libcCross1;
      };
-   };
++    isl = if targetPlatform.isRiscV then isl_0_17 else isl_0_14;
+     in wrapCCWith {
+       name = "gcc-cross-wrapper";
+       cc = gccFun {
+@@ -5872,7 +5877,7 @@ with pkgs;
+         inherit noSysDirs;
+         # PGO seems to speed up compilation by gcc by ~10%, see #445 discussion
+         profiledCompiler = with stdenv; (!isDarwin && (isi686 || isx86_64));
+-        isl = if !stdenv.isDarwin then isl_0_14 else null;
++        isl = if !stdenv.isDarwin then isl else null;
  
-+  riscv-multiplatform = bits: {
-+    name = "riscv-multiplatform";
-+    kernelArch = "riscv";
-+    bfdEmulation = "elf${bits}lriscv";
-+  };
-+
-   selectBySystem = system: {
-       "i686-linux" = pc32;
-       "x86_64-linux" = pc64;
+         # just for stage static
+         crossStageStatic = true;
