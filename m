@@ -1,41 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/74] pathpy fixup
-Date: Sun, 18 Feb 2018 16:03:09 +0000
-Message-ID: <35123.patch.3439d916086f@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/74] python: pendulum: 1.4.0 -> 1.4.1
+Date: Sun, 18 Feb 2018 16:03:10 +0000
+Message-ID: <35123.patch.8cd737800e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/3439d916086f78fbddbfc8a2733036638a6dd638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/8cd737800e4f457bfc1ebab9c95b0cf7cbd9f6f9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/path.py/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pendulum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/path.py/default.nix b/pkgs/development/python-modules/path.py/default.nix
-index 28da198bd265..53754fd3dc29 100644
---- a/pkgs/development/python-modules/path.py/default.nix
-+++ b/pkgs/development/python-modules/path.py/default.nix
-@@ -5,6 +5,7 @@
- , pytestrunner
- , pytest
- , glibcLocales
-+, packaging
- }:
+diff --git a/pkgs/development/python-modules/pendulum/default.nix b/pkgs/development/python-modules/pendulum/default.nix
+index aa8e2d22b43e..12d5c82d511a 100644
+--- a/pkgs/development/python-modules/pendulum/default.nix
++++ b/pkgs/development/python-modules/pendulum/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-@@ -17,8 +18,8 @@ buildPythonPackage rec {
-     sha256 = "16134e5b287aba4a4125a6722e7837cf2a149fccc5000c500ae6c71a5525488b";
+   pname = "pendulum";
+-  version = "1.4.0";
++  version = "1.4.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e996c34fb101c9c6d88a839c19af74d7c067b92ed3371274efcf4d4b6dc160a6";
++    sha256 = "3f16fb759e6126dd89d49886f8100caa72e5ab36563bc148b4f7eddfa0099c0f";
    };
  
--  checkInputs = [ pytest pytestrunner ];
--  buildInputs = [setuptools_scm glibcLocales ];
-+  checkInputs = [ pytest pytestrunner glibcLocales packaging ];
-+  buildInputs = [ setuptools_scm ];
- 
-   LC_ALL="en_US.UTF-8";
- 
+   propagatedBuildInputs = [ dateutil pytzdata tzlocal ];
