@@ -1,29 +1,18 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode cpptools extensions not working
-Date: Sun, 18 Feb 2018 00:43:56 +0000
-Message-ID: <35088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] stdenv: inherit `src.meta` to allow moving most of `meta` into `src.meta`
+Date: Sun, 18 Feb 2018 00:49:19 +0000
+Message-ID: <35075.c366483401@nixpkgs.nixlore.dev>
+In-Reply-To: <35075@nixpkgs.nixlore.dev>
+References: <35075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35088
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35075#issuecomment-366483401
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Maybe, I'm yet unsure myself. The more I think about it the less I like the "lazy `fetchurl`" patch. Maybe I'll completely change the approach there. Will see in the next couple of days.
 
-The vscode cpptools extension is linked to `/lib64/ld-linux-x86-64.so.2`. 
-```
-$ file ~/.vscode/extensions/ms-vscode.cpptools-0.15.0/bin/Microsoft.VSCode.CPP.Extension.linux 
-/home/dehos/.vscode/extensions/ms-vscode.cpptools-0.15.0/bin/Microsoft.VSCode.CPP.Extension.linux: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.24, BuildID[sha1]=4ab2b1c13cd195245e581b35901048f97acd1dda, not stripped
-```
-
-So the extension fails when editing a C++ file with vscode:
-```
-[Error - 10:41:56 AM] Starting client failed Launching server using command /home/.../.vscode/extensions/ms-vscode.cpptools-0.15.0/bin/Microsoft.VSCode.CPP.Extension.linux failed.
-```
-
-This issue has been reported in the vscode repo (https://github.com/Microsoft/vscode-cpptools/issues/1345) but I think it is more a packaging problem.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35088
+Would be nice if somebody comfortable with networking looked at #27688. Wink, wink :)
+I would love it to be merged before 18.03.
