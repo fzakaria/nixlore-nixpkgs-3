@@ -1,33 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: 6.12.3 -> 6.13.0
-Date: Sun, 18 Feb 2018 14:58:37 +0000
-Message-ID: <35118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: 6.12.3 -> 6.13.0
+Date: Sun, 18 Feb 2018 14:58:38 +0000
+Message-ID: <35118.patch.e02125451954@nixpkgs.nixlore.dev>
+In-Reply-To: <35118@nixpkgs.nixlore.dev>
+References: <35118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35118/commits/e021254519545466b2a4c0f569b80cff6cd6c014
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/v6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc nodejs maintainers @goibhniu @havvy @gilligan @cko
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35118
-base-commit: 246359e8557e6c50f036fd4f9b0a101f60bd51a9
+diff --git a/pkgs/development/web/nodejs/v6.nix b/pkgs/development/web/nodejs/v6.nix
+index 98952801c173..c2ca341751b5 100644
+--- a/pkgs/development/web/nodejs/v6.nix
++++ b/pkgs/development/web/nodejs/v6.nix
+@@ -5,7 +5,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "6.12.3";
+-    sha256 = "1p6w7ngp95lc3ksyklp1mwyq1f02vz62r1h60g1ri00pl8pnfn0s";
++    version = "6.13.0";
++    sha256 = "012dpfqxsrmd3xc4dmq0mik1kab4czf56s8wm2jvm7xjqvi6y5mp";
+     patches = lib.optionals stdenv.isDarwin [ ./no-xcode.patch ];
+   }
