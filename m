@@ -1,30 +1,38 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/31] nixos: opengl: don't override mesa non-drivers in runtime
-Date: Sun, 18 Feb 2018 14:14:45 +0000
-Message-ID: <35115.patch.cc9d875f88d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/31] primusLib: fix path to libglapi
+Date: Sun, 18 Feb 2018 14:14:46 +0000
+Message-ID: <35115.patch.73c16674449e@nixpkgs.nixlore.dev>
 In-Reply-To: <35115@nixpkgs.nixlore.dev>
 References: <35115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/cc9d875f88d0431bb37bebb06ebcf08cbde55d57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/73c16674449e1ce18d355a6d451ee091fe03cf46
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/opengl.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/X11/primus/lib.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
-index 95c6eb03b048..b371af353cf9 100644
---- a/nixos/modules/hardware/opengl.nix
-+++ b/nixos/modules/hardware/opengl.nix
-@@ -14,7 +14,6 @@ let
-     name = "mesa-drivers+txc-${p.mesa_drivers.version}";
-     paths =
-       [ p.mesa_drivers
--        p.mesa_drivers.out # mainly for libGL
-         (if cfg.s3tcSupport then p.libtxc_dxtn else p.libtxc_dxtn_s2tc)
-       ];
-   };
+diff --git a/pkgs/tools/X11/primus/lib.nix b/pkgs/tools/X11/primus/lib.nix
+index dcd50ee9158c..5c4c65bc17a2 100644
+--- a/pkgs/tools/X11/primus/lib.nix
++++ b/pkgs/tools/X11/primus/lib.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, fetchpatch
+-, libX11, libGL
++, libX11, libGL, mesa_noglu
+ , nvidia_x11 ? null
+ , libglvnd
+ }:
+@@ -33,7 +33,7 @@ in stdenv.mkDerivation {
+   makeFlags = [ "LIBDIR=$(out)/lib"
+                 "PRIMUS_libGLa=${aPackage}/lib/libGL.so"
+                 "PRIMUS_libGLd=${libGL}/lib/libGL.so"
+-                "PRIMUS_LOAD_GLOBAL=${libGL}/lib/libglapi.so"
++                "PRIMUS_LOAD_GLOBAL=${mesa_noglu}/lib/libglapi.so"
+               ];
+ 
+   installPhase = ''
