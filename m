@@ -1,39 +1,21 @@
-From: "Ruben Maher" <ruben@maher.fyi>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.65.0 -> 0.66.0
-Date: Sun, 18 Feb 2018 23:46:18 +0000
-Message-ID: <35154.patch.cbc90f3f9861@nixpkgs.nixlore.dev>
-In-Reply-To: <35154@nixpkgs.nixlore.dev>
-References: <35154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: fix cross compilation after switch to gcc 7
+Date: Sun, 18 Feb 2018 23:55:01 +0000
+Message-ID: <35091.c366559888@nixpkgs.nixlore.dev>
+In-Reply-To: <35091@nixpkgs.nixlore.dev>
+References: <35091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35154/commits/cbc90f3f9861bb1b669bab2c522377288774b50a
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35091#issuecomment-366559888
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Perhaps "overrideCC" (or a new variant) should check the platform of the compiler?
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 69ca68351ba1..4a2d298495da 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -4,14 +4,14 @@
- with lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.65.0";
-+  version = "0.66.0";
-   name = "flow-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "00m9wqfqpnv7p2kz0970254jfaqakb12lsnhk95hw47ghfyb2f7p";
-+    sha256 = "0l1sdd1n0llmz8m81vym3zhcn824sr9w46h9jpb7i7wrcm4y410d";
-   };
- 
-   installPhase = ''
+As-is I think more or less all of its usage will result in this sort of breakage, and generally not be very clear why :).
+
+If nothing else, I think it'd make sense to replace all uses of "overrideCC X Y" with "overrideCC X buildPackages.Y"; although perhaps there are a few exceptions.  Does that sound good? I can put together a PR doing so if that'd be useful.
+
+EDIT: I had overrideCC argument order wrong :)
