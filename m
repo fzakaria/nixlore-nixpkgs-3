@@ -1,29 +1,45 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: init at 1.8.6
-Date: Sun, 18 Feb 2018 13:57:12 +0000
-Message-ID: <35103.c366517940@nixpkgs.nixlore.dev>
-In-Reply-To: <35103@nixpkgs.nixlore.dev>
-References: <35103@nixpkgs.nixlore.dev>
+Subject: firehol 3.1.5: any firehol command results in error message
+Date: Sun, 18 Feb 2018 13:58:08 +0000
+Message-ID: <35114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35103#issuecomment-366517940
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35114
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35103&attempt_id=3fab7a8e-f7be-4542-8e3c-7897bb7443a1)
+## Issue description
 
-Partial log (click to expand)
+The `firehol` firewall program in package firehol is unusable, always exits with an error message (see steps to reproduce).
+
+Cause: On startup, `firehol` tries to create the config file `${pkgs.firehol}/etc/firehol/firehol-defaults.conf` and fails since the nix store is read-only.
+
+How to fix: Make `firehol` look for config files in `/etc/firehol` rather than `${pkgs.firehol}/etc/firehol`. This makes sense anyway since a fixed bundled firewall config would not be useful.
+
+I already implemented the fix. PR follows after testing.
+
+### Steps to reproduce
+
+1. install firehol with `onlyQOS=false` to enable the firehol program (the firehol package doesn't install the firehol program by default -  doesn't make sense to me, but that's a separate issue)
 ```
-          clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
-
-
-error: aborting due to previous error
-
-error: Could not compile `watchexec`.
-
-To learn more, run the command again with --verbose.
-builder for '/nix/store/ylfms88alkml3iigmf45gjhl1wmnz1k2-watchexec-1.8.6.drv' failed with exit code 101
-error: build of '/nix/store/ylfms88alkml3iigmf45gjhl1wmnz1k2-watchexec-1.8.6.drv' failed
+# nix-env -i -f '<nixpkgs>' -E 'f: (f {}).firehol.override {onlyQOS=false;}'
 ```
+2. running _any_ firehol command results in this error message:
+```
+# firehol start
+/root/.nix-profile/bin/firehol: line 1410: /nix/store/qc7zdhd0rs0cb0yhaam54rdjrz55zmhz-firehol-3.1.5/etc/firehol/firehol-defaults.conf: Read-only file system
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.81, NixOS, 18.03pre127921.9b25b9347d9 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre127921.9b25b9347d9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35114
