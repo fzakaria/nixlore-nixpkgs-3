@@ -1,32 +1,37 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Kaali" <Kaali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] network-interfaces-scripted service: delay setup if IPv6 is disabled
-Date: Sun, 18 Feb 2018 19:44:04 +0000
-Message-ID: <35141.patch.d77984f571b1@nixpkgs.nixlore.dev>
-In-Reply-To: <35141@nixpkgs.nixlore.dev>
-References: <35141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rpm: Add Darwin support
+Date: Sun, 18 Feb 2018 19:45:59 +0000
+Message-ID: <35142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35141/commits/d77984f571b11811240414d55b61390d9b90b6f1
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142
+X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if IPv6 gateway is set, there's no need to set it early if IPv6 is disabled.
----
- nixos/modules/tasks/network-interfaces-scripted.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 63d07832d105..2687a64ff4c2 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -80,7 +80,7 @@ let
-           else optional (dev != null && dev != "lo" && !config.boot.isContainer) (subsystemDevice dev);
- 
-         hasDefaultGatewaySet = (cfg.defaultGateway != null && cfg.defaultGateway.address != "")
--                            || (cfg.defaultGateway6 != null && cfg.defaultGateway6.address != "");
-+                            || (cfg.enableIPv6 && cfg.defaultGateway6 != null && cfg.defaultGateway6.address != "");
- 
-         networkLocalCommands = {
-           after = [ "network-setup.service" ];
+RPM didn't work on macOS, now it does.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Could not run nox-phase because `.nox/nixpkgs/pkgs/applications/virtualization/qemu/statfs-flags.patch` was missing. Shouldn't break Linux packages as the derivation is the same on Linux.
+
+I'm new to Nix so the "ln -s" solution in this PR might not be the best solution. It was used in other derivations so I picked it. The problem was that rpm tools pointed to `@execution_path/libnss3.dylib`, but I could not fix that with `install_name_tool` because `nss` itself had more of those paths.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35142
+base-commit: 44c4b70f3f9757a7c0cd991a52e18cc93fdd340b
