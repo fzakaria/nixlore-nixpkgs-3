@@ -1,20 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.9.0.326 -> 1.9.0.273, refactor, closes #35136
-Date: Sun, 18 Feb 2018 21:30:15 +0000
-Message-ID: <35140.r97416968@nixpkgs.nixlore.dev>
-In-Reply-To: <35140@nixpkgs.nixlore.dev>
-References: <35140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: 2.2.0 -> 2.3.0
+Date: Sun, 18 Feb 2018 21:32:11 +0000
+Message-ID: <35146.c366549614@nixpkgs.nixlore.dev>
+In-Reply-To: <35146@nixpkgs.nixlore.dev>
+References: <35146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35140#pullrequestreview-97416968
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35146#issuecomment-366549614
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+aarch64 failure is the "/bin/sh" problem, lack of arith expr support.  Don't know if it worked previously, but at least this particular failure should be resolved by fixing/updating that.
 
-This is unfortunate. Let's revert the version, until it's sorted out.
-The refactoring of the `wrapProgram` calls looks fine.
-
-Reviewed-by: bendlas <bendlas@users.noreply.github.com>
+(cc https://github.com/nix-community/aarch64-build-box/issues/17)
