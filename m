@@ -1,38 +1,39 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/31] primusLib: fix path to libglapi
-Date: Sun, 18 Feb 2018 14:14:46 +0000
-Message-ID: <35115.patch.73c16674449e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/31] steam: add libGL to the environment
+Date: Sun, 18 Feb 2018 14:14:47 +0000
+Message-ID: <35115.patch.db17970d4831@nixpkgs.nixlore.dev>
 In-Reply-To: <35115@nixpkgs.nixlore.dev>
 References: <35115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/73c16674449e1ce18d355a6d451ee091fe03cf46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/db17970d48316bc113fcffce6262fb321bacfb22
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also remove duplicate libGLU.
 ---
- pkgs/tools/X11/primus/lib.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/steam/chrootenv.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/X11/primus/lib.nix b/pkgs/tools/X11/primus/lib.nix
-index dcd50ee9158c..5c4c65bc17a2 100644
---- a/pkgs/tools/X11/primus/lib.nix
-+++ b/pkgs/tools/X11/primus/lib.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, fetchpatch
--, libX11, libGL
-+, libX11, libGL, mesa_noglu
- , nvidia_x11 ? null
- , libglvnd
- }:
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation {
-   makeFlags = [ "LIBDIR=$(out)/lib"
-                 "PRIMUS_libGLa=${aPackage}/lib/libGL.so"
-                 "PRIMUS_libGLd=${libGL}/lib/libGL.so"
--                "PRIMUS_LOAD_GLOBAL=${libGL}/lib/libglapi.so"
-+                "PRIMUS_LOAD_GLOBAL=${mesa_noglu}/lib/libglapi.so"
-               ];
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index e896c74ca357..c44a166268cc 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -57,6 +57,7 @@ in buildFHSUserEnv rec {
+     xorg.libXext
+     xorg.libX11
+     xorg.libXfixes
++    libGL
  
-   installPhase = ''
+     # Not formally in runtime but needed by some games
+     gst_all_1.gstreamer
+@@ -144,7 +145,6 @@ in buildFHSUserEnv rec {
+     SDL2_mixer
+     gstreamer
+     gst-plugins-base
+-    libGLU
+     libappindicator-gtk2
+     libcaca
+     libcanberra
