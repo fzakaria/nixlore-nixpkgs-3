@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
-Date: Sun, 18 Feb 2018 14:29:53 +0000
-Message-ID: <35092.c366520043@nixpkgs.nixlore.dev>
-In-Reply-To: <35092@nixpkgs.nixlore.dev>
-References: <35092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
+Date: Sun, 18 Feb 2018 14:37:38 +0000
+Message-ID: <35065.c366520551@nixpkgs.nixlore.dev>
+In-Reply-To: <35065@nixpkgs.nixlore.dev>
+References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366520043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366520551
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=22c94fcd-8d42-44c4-b560-d9d903129892)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=d2ded394-675f-411c-a73d-9ba3ee60fd7e)
 
 Partial log (click to expand)
 ```
-Package ‘busybox-1.28.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/busybox/default.nix:100 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Package ‘efibootmgr-15’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/system/efibootmgr/default.nix:23 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
