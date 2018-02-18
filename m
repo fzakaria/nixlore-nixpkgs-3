@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] init: Pebble sdk at 4.5
-Date: Sun, 18 Feb 2018 08:57:38 +0000
-Message-ID: <35083.rc168944077@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2018 08:58:25 +0000
+Message-ID: <35083.rc168944102@nixpkgs.nixlore.dev>
 In-Reply-To: <35083.patch.42b1577435a5@nixpkgs.nixlore.dev>
 References: <35083@nixpkgs.nixlore.dev> <35083.patch.42b1577435a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35083#discussion_r168944077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35083#discussion_r168944102
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,6 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  peewee = buildPythonPackage rec {
+> +    name = "peewee-2.8.8";
 
-Please put this in `pkgs/development/python-modules` and use `callPackage`.
-The same is true for the other 3 Python modules.
+No `name`. Specify `pname` and `version` instead.
