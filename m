@@ -1,49 +1,40 @@
 From: =?utf-8?q?V=C3=A4in=C3=B6_J=C3=A4rvel=C3=A4?= <vaino.jarvela@reaktor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nss: link libraries with absolute paths on Darwin
-Date: Sun, 18 Feb 2018 19:46:01 +0000
-Message-ID: <35142.patch.aacd3e526799@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rpm: Add Darwin support
+Date: Sun, 18 Feb 2018 19:46:02 +0000
+Message-ID: <35142.patch.2a532e2496f5@nixpkgs.nixlore.dev>
 In-Reply-To: <35142@nixpkgs.nixlore.dev>
 References: <35142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142/commits/aacd3e526799516e46e229e05ee25518063d3419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142/commits/2a532e2496f5b5637598847955cf005689be2bab
 X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/rpm/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 8d799e2c13a0..a8f36af5df58 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, nspr, perl, zlib, sqlite }:
-+{ stdenv, fetchurl, nspr, perl, zlib, sqlite, fixDarwinDylibNames }:
+diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+index 57581091f921..3a56db1e0d3f 100644
+--- a/pkgs/tools/package-management/rpm/default.nix
++++ b/pkgs/tools/package-management/rpm/default.nix
+@@ -18,7 +18,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ cpio zlib bzip2 file libarchive nspr nss db xz python lua ];
  
- let
+   # rpm/rpmlib.h includes popt.h, and then the pkg-config file mentions these as linkage requirements
+-  propagatedBuildInputs = [ popt elfutils nss db bzip2 libarchive libbfd ];
++  propagatedBuildInputs = [ popt nss db bzip2 libarchive libbfd ]
++    ++ stdenv.lib.optional stdenv.isLinux elfutils;
  
-@@ -16,7 +16,8 @@ in stdenv.mkDerivation rec {
-     sha256 = "186x33wsk4mzjz7dzbn8p0py9a0nzkgzpfkdv4rlyy5gghv5vhd3";
+   NIX_CFLAGS_COMPILE = "-I${nspr.dev}/include/nspr -I${nss.dev}/include/nss";
+ 
+@@ -59,6 +60,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     description = "The RPM Package Manager";
+     maintainers = with maintainers; [ copumpkin ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
    };
- 
--  buildInputs = [ perl zlib sqlite ];
-+  buildInputs = [ perl zlib sqlite ]
-+    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
-   propagatedBuildInputs = [ nspr ];
- 
-@@ -33,6 +34,10 @@ in stdenv.mkDerivation rec {
- 
-   patchFlags = "-p0";
- 
-+  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
-+  '';
-+
-   outputs = [ "out" "dev" "tools" ];
- 
-   preConfigure = "cd nss";
+ }
