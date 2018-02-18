@@ -1,37 +1,32 @@
-From: "Kaali" <Kaali@users.noreply.github.com>
+From: =?utf-8?q?V=C3=A4in=C3=B6_J=C3=A4rvel=C3=A4?= <vaino.jarvela@reaktor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rpm: Add Darwin support
-Date: Sun, 18 Feb 2018 19:45:59 +0000
-Message-ID: <35142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nspr: link libraries with absolute paths on Darwin
+Date: Sun, 18 Feb 2018 19:46:00 +0000
+Message-ID: <35142.patch.2a99b51390e9@nixpkgs.nixlore.dev>
+In-Reply-To: <35142@nixpkgs.nixlore.dev>
+References: <35142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142/commits/2a99b51390e9f8b5dfd1629ff51c2951cb94f563
 X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-RPM didn't work on macOS, now it does.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/nspr/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Could not run nox-phase because `.nox/nixpkgs/pkgs/applications/virtualization/qemu/statfs-flags.patch` was missing. Shouldn't break Linux packages as the derivation is the same on Linux.
-
-I'm new to Nix so the "ln -s" solution in this PR might not be the best solution. It was used in other derivations so I picked it. The problem was that rpm tools pointed to `@execution_path/libnss3.dylib`, but I could not fix that with `install_name_tool` because `nss` itself had more of those paths.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35142
-base-commit: 44c4b70f3f9757a7c0cd991a52e18cc93fdd340b
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 2930de508e99..ccb04024f643 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -16,6 +16,9 @@ stdenv.mkDerivation {
+ 
+   preConfigure = ''
+     cd nspr
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
++    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
+   '';
+ 
+   configureFlags = [
