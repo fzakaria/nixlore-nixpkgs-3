@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: print failed test logs
-Date: Sun, 18 Feb 2018 15:42:37 +0000
-Message-ID: <35120.c366524887@nixpkgs.nixlore.dev>
-In-Reply-To: <35120@nixpkgs.nixlore.dev>
-References: <35120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dar: 2.5.9 -> 2.5.14
+Date: Sun, 18 Feb 2018 15:47:35 +0000
+Message-ID: <35122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35120#issuecomment-366524887
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35122
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35120&attempt_id=83332b70-3880-4e65-b4f5-2e506c2f6e8d)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-reading manifest template 'MANIFEST.in'
-warning: no directories found matching 'syntax-highlighting'
-warning: no files found matching 'authors.txt'
-writing manifest file 'meson.egg-info/SOURCES.txt'
-running build_ext
+###### Things done
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35122
+base-commit: 246359e8557e6c50f036fd4f9b0a101f60bd51a9
