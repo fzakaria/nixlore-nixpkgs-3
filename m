@@ -1,23 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firehol 3.1.5: package doesn't include firehol program by default
-Date: Sun, 18 Feb 2018 19:16:45 +0000
-Message-ID: <35139@nixpkgs.nixlore.dev>
+Subject: Re: Clojure doesn't list all dependencies on classpath
+Date: Sun, 18 Feb 2018 19:41:21 +0000
+Message-ID: <35136.c366541532@nixpkgs.nixlore.dev>
+In-Reply-To: <35136@nixpkgs.nixlore.dev>
+References: <35136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35139
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35136#issuecomment-366541532
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The firehol derivation has a parameter `onlyQOS ? true`. 
-So by default, the firehol package only includes `fireqos` (traffic shaping tool) but not `firehol` (firewall).
-
-This is not really what a user expects from a package called "firehol".
-
-I propose changing the default to `onlyQOS ? false` (or eliminate the parameter altogether) to make the `firehol` program available without override. No significant impact on build time or storage, just  few extra files.
-
-/cc maintainer: @geistesk
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35139
+Indeed, it's the version bump causing this. Given that this is a critical bug, I think it should be reverted to the last working version, sadly (I think the new version supports Git for fetching deps).
