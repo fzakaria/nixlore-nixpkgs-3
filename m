@@ -1,39 +1,50 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/31] steam: add libGL to the environment
-Date: Sun, 18 Feb 2018 14:14:47 +0000
-Message-ID: <35115.patch.db17970d4831@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/31] bumblebee: remove X libraries from LD_LIBRARY_PATH
+Date: Sun, 18 Feb 2018 14:14:48 +0000
+Message-ID: <35115.patch.6fc3469f0983@nixpkgs.nixlore.dev>
 In-Reply-To: <35115@nixpkgs.nixlore.dev>
 References: <35115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/db17970d48316bc113fcffce6262fb321bacfb22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35115/commits/6fc3469f098343d18e049e57feecfadd28a439b9
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove duplicate libGLU.
+They seem to no longer be needed.
 ---
- pkgs/games/steam/chrootenv.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/X11/bumblebee/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index e896c74ca357..c44a166268cc 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -57,6 +57,7 @@ in buildFHSUserEnv rec {
-     xorg.libXext
-     xorg.libX11
-     xorg.libXfixes
-+    libGL
+diff --git a/pkgs/tools/X11/bumblebee/default.nix b/pkgs/tools/X11/bumblebee/default.nix
+index 7868c2726ece..8ad1b6f6455e 100644
+--- a/pkgs/tools/X11/bumblebee/default.nix
++++ b/pkgs/tools/X11/bumblebee/default.nix
+@@ -39,7 +39,7 @@ let
+   primus = if useNvidia then primusLib else primusLib.override { nvidia_x11 = null; };
+   primus_i686 = if useNvidia then primusLib_i686 else primusLib_i686.override { nvidia_x11 = null; };
  
-     # Not formally in runtime but needed by some games
-     gst_all_1.gstreamer
-@@ -144,7 +145,6 @@ in buildFHSUserEnv rec {
-     SDL2_mixer
-     gstreamer
-     gst-plugins-base
--    libGLU
-     libappindicator-gtk2
-     libcaca
-     libcanberra
+-  primusLibs = lib.makeLibraryPath ([primus] ++ lib.optional (primusLib_i686 != null) primus_i686);
++  primusLibs = lib.makeLibraryPath ([ primus ] ++ lib.optional (primusLib_i686 != null) primus_i686);
+ 
+   nvidia_x11s = [ nvidia_x11 ]
+                 ++ lib.optional nvidia_x11.useGLVND libglvnd
+@@ -49,7 +49,6 @@ let
+   nvidiaLibs = lib.makeLibraryPath nvidia_x11s;
+ 
+   bbdPath = lib.makeBinPath [ kmod xorgserver ];
+-  bbdLibs = lib.makeLibraryPath [ libX11 libXext ];
+ 
+   xmodules = lib.concatStringsSep "," (map (x: "${x.out or x}/lib/xorg/modules") ([ xorgserver ] ++ lib.optional (!useNvidia) xf86videonouveau));
+ 
+@@ -133,8 +132,7 @@ in stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     wrapProgram "$out/sbin/bumblebeed" \
+-      --prefix PATH : "${bbdPath}" \
+-      --prefix LD_LIBRARY_PATH : "${bbdLibs}"
++      --prefix PATH : "${bbdPath}"
+ 
+     wrapProgram "$out/bin/optirun" \
+       --prefix PATH : "${virtualgl}/bin"
