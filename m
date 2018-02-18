@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial cross-compilation support for RISC-V
-Date: Sun, 18 Feb 2018 10:38:37 +0000
-Message-ID: <35092.c366506841@nixpkgs.nixlore.dev>
-In-Reply-To: <35092@nixpkgs.nixlore.dev>
-References: <35092@nixpkgs.nixlore.dev>
+Subject: systemd-cryptsetup-generator doesn't build for Systemd 237
+Date: Sun, 18 Feb 2018 10:38:57 +0000
+Message-ID: <35097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35092#issuecomment-366506841
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35097
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35092&attempt_id=0e428bfe-866e-45ba-89f3-382ca3eabb39)
+## Issue description
 
-Partial log (click to expand)
+`nix-build -A systemd-cryptsetup-generator` fails with the following error since eb862c48ddc288243c5447e8decc623b10ef165c#diff-dd830f049b8e42facd9261dc425529f1:
+
 ```
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-/nix/store/ijdwa720w7blmf0393ir77zi9hd8lv27-boehm-gc-7.6.4
-/nix/store/n3m5p5a8jzzc4ayzd36jypnyjfdrqiy0-busybox-1.28.0
-/nix/store/qgcjwcqi7h8br5ka34m77gkdgnr618xg-gnumake-4.2.1
-/nix/store/b88xihjy5gsm1nakdj75wwxj631g7psb-libatomic_ops-7.6.2
-/nix/store/j6nxvcvrwq4jy1kl26jqsdd87c68ilnp-nix-2.0pre5951_690ac7c9
-/nix/store/pjjas9yri9jhgaxk1ig71r7m90hvwbqw-pcre-8.41-bin
-/nix/store/ly21v01jwjyc2xz9486whla690d77wix-qemu-2.11.50pre58771_af435b709d
+Build targets in project: 1425
+Found ninja-1.8.2 at /nix/store/d6xvh2izw38695d4dvib2f02nrd0hsn9-ninja-1.8.2/bin/ninja
+building
+make: *** No rule to make target 'built-sources'.  Stop.
+builder for ‘/nix/store/881ggfjna4hbsffa1z1353r3fmk4zk8g-systemd-cryptsetup-generator.drv’ failed with exit code 2
+error: build of ‘/nix/store/881ggfjna4hbsffa1z1353r3fmk4zk8g-systemd-cryptsetup-generator.drv’ failed
 ```
+
+### Steps to reproduce
+
+`nix-build -A systemd-cryptsetup-generator` on master
+
+## Technical details
+
+The systemd build system changed to meson but the systemd-cryptsetup-generator was not updated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35097
