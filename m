@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
-Date: Sun, 18 Feb 2018 14:56:04 +0000
-Message-ID: <35065.c366521765@nixpkgs.nixlore.dev>
-In-Reply-To: <35065@nixpkgs.nixlore.dev>
-References: <35065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nodejs: Add update script
+Date: Sun, 18 Feb 2018 14:56:44 +0000
+Message-ID: <35116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-366521765
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35065&attempt_id=4ae60726-8d36-4a41-be18-5ce9c38e06e8)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-checking for references to /tmp/nix-build-fwupd-1.0.5.drv-0 in /nix/store/xz62a9z3in94h2casdyx35srgs31mrw1-fwupd-1.0.5-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/81cy44msf0j879gc1b0dlgs2sg4h1fd5-fwupd-1.0.5-installedTests
-strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/81cy44msf0j879gc1b0dlgs2sg4h1fd5-fwupd-1.0.5-installedTests
-checking for references to /tmp/nix-build-fwupd-1.0.5.drv-0 in /nix/store/81cy44msf0j879gc1b0dlgs2sg4h1fd5-fwupd-1.0.5-installedTests...
-/nix/store/qa52v65499jq372fl3y5nc0768kw7dw4-efibootmgr-15
-/nix/store/yr2iaj97sh1xndj4y47nyg7ipr0v1kb4-fwupd-1.0.5
-/nix/store/hkw69gi94wq50adlpdyqi63iiy5wyk9q-fwupdate-10
-/nix/store/9dmxfskraszbg748bzc3rsz9ibff4rlj-libsmbios-2.4.1
-/nix/store/jxw5md5vdk68iiqzswgnr48d1w6q6jd3-umockdev
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Made https://github.com/NixOS/nixpkgs/pull/35118/files with the scripts in this PR.
+
+cc nodejs maintainers @goibhniu @havvy @gilligan @cko
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35116
+base-commit: 246359e8557e6c50f036fd4f9b0a101f60bd51a9
