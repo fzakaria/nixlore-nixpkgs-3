@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/74] python: ipywidgets: 7.1.1 -> 7.1.2
-Date: Sun, 18 Feb 2018 16:02:57 +0000
-Message-ID: <35123.patch.f5832814f7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/74] python: jsonpickle: 0.9.5 -> 0.9.6
+Date: Sun, 18 Feb 2018 16:02:58 +0000
+Message-ID: <35123.patch.d48be0a3879b@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/f5832814f7bda3399ac107d57305d1f23db05fbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/d48be0a3879be3940f298630a56df956aace81d6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
+ pkgs/development/python-modules/jsonpickle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
-index b41f70c073c0..c504062cba61 100644
---- a/pkgs/development/python-modules/ipywidgets/default.nix
-+++ b/pkgs/development/python-modules/ipywidgets/default.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/development/python-modules/jsonpickle/default.nix b/pkgs/development/python-modules/jsonpickle/default.nix
+index 2d9f02a5affb..3a0f72377302 100644
+--- a/pkgs/development/python-modules/jsonpickle/default.nix
++++ b/pkgs/development/python-modules/jsonpickle/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "ipywidgets";
--  version = "7.1.1";
-+  version = "7.1.2";
-   name = "${pname}-${version}";
+   pname = "jsonpickle";
+-  version = "0.9.5";
++  version = "0.9.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "69e8c444e99601e6f9b9e9e596c87c19665fc73c2dd05cd507c94f35fba2959d";
-+    sha256 = "4263ce721a1e5b53a84c4595a5e296d270ae0dc534401b536f4dda64e0b0ca02";
+-    sha256 = "cc25dc79571d4ad7db59d05ddb7de0d76a8d598cf6136e1dbeaa9361ebcfe749";
++    sha256 = "545b3bee0d65e1abb4baa1818edcc9ec239aa9f2ffbfde8084d71c056180054f";
    };
  
-   # Tests are not distributed
+   doCheck = false;
