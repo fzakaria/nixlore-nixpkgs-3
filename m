@@ -1,29 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dar: 2.5.9 -> 2.5.14
-Date: Sun, 18 Feb 2018 20:50:04 +0000
-Message-ID: <35122.c366546522@nixpkgs.nixlore.dev>
-In-Reply-To: <35122@nixpkgs.nixlore.dev>
-References: <35122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.16.1 -> 2.16.2
+Date: Sun, 18 Feb 2018 21:00:26 +0000
+Message-ID: <35144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35122#issuecomment-366546522
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35144
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35122&attempt_id=2b826df3-b312-400d-a0b1-535e8402b585)
+https://github.com/git/git/blob/master/Documentation/RelNotes/2.16.2.txt
 
-Partial log (click to expand)
-```
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/PN_backup-root.sh: interpreter directive changed from "/bin/bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/dar_par_test.duc: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/dar_par_create.duc: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/cluster_digital_backups.sh: interpreter directive changed from "/bin/bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/JH-dar-make_user_backup.sh: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/dar_rqck.bash: interpreter directive changed from "/bin/bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/pause_every_n_slice.duc: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14/share/dar/samples/cdbackup.sh: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14...
-/nix/store/97v5vldnvvgpcb1hllnpsbafrnm1j5dk-dar-2.5.14
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35144
+base-commit: dc2b7b9e685815a8b689dc1131ec4078701ec7f9
