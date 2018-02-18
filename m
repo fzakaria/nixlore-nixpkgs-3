@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/74] python: ipyparallel: 6.0.2 -> 6.1.1
-Date: Sun, 18 Feb 2018 16:02:56 +0000
-Message-ID: <35123.patch.f97eac4bd384@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/74] python: ipywidgets: 7.1.1 -> 7.1.2
+Date: Sun, 18 Feb 2018 16:02:57 +0000
+Message-ID: <35123.patch.f5832814f7bd@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/f97eac4bd384a6858ac91da796ba998c7c2cf453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/f5832814f7bda3399ac107d57305d1f23db05fbb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipyparallel/default.nix | 4 ++--
+ pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipyparallel/default.nix b/pkgs/development/python-modules/ipyparallel/default.nix
-index 3e8ea0489207..e4765a29e835 100644
---- a/pkgs/development/python-modules/ipyparallel/default.nix
-+++ b/pkgs/development/python-modules/ipyparallel/default.nix
-@@ -16,12 +16,12 @@
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index b41f70c073c0..c504062cba61 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -14,12 +14,12 @@
  
  buildPythonPackage rec {
-   pname = "ipyparallel";
--  version = "6.0.2";
-+  version = "6.1.1";
+   pname = "ipywidgets";
+-  version = "7.1.1";
++  version = "7.1.2";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7eea4780266252fcc987b220a302d589fbb4d6b0569bd131115a20b31891103d";
-+    sha256 = "f1e03ebb8d17f67f03bafa5d85f220883462f7bd7a97fe904c7d56ffba8534a3";
+-    sha256 = "69e8c444e99601e6f9b9e9e596c87c19665fc73c2dd05cd507c94f35fba2959d";
++    sha256 = "4263ce721a1e5b53a84c4595a5e296d270ae0dc534401b536f4dda64e0b0ca02";
    };
  
-   buildInputs = [ nose ];
+   # Tests are not distributed
