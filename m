@@ -1,20 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodejs: Add update script
-Date: Sun, 18 Feb 2018 15:32:48 +0000
-Message-ID: <35116.c366524184@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2018 15:35:29 +0000
+Message-ID: <35116.r97406812@nixpkgs.nixlore.dev>
 In-Reply-To: <35116@nixpkgs.nixlore.dev>
 References: <35116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116#issuecomment-366524184
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116#pullrequestreview-97406812
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35116&attempt_id=1c92b61f-9005-451f-9126-9814ba3c0777)
+I’m not sure I’m liking this much. Are we soon going to have hundreds of individual custom setups like this?
 
-Partial log (click to expand)
-```
-/nix/store/0qp6kmkrx0mqyqrfj781yw3kp2wbkf7y-nodejs-6.12.3
-```
+If at least the update logic was separate from the derivation itself, but right now that is not the case.
+
+Bumping up a nodejs version is a matter of changing only a few lines and adjusting the sha. I don’t think the extra logic this PR introduces is worth it TBH.
