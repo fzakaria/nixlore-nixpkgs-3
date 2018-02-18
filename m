@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] afl: fix build, by switch to gcc as compiler
-Date: Sun, 18 Feb 2018 02:19:22 +0000
-Message-ID: <34802.c366487297@nixpkgs.nixlore.dev>
-In-Reply-To: <34802@nixpkgs.nixlore.dev>
-References: <34802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry: add option to enable pinentry-emacs
+Date: Sun, 18 Feb 2018 08:07:08 +0000
+Message-ID: <34982.c366499312@nixpkgs.nixlore.dev>
+In-Reply-To: <34982@nixpkgs.nixlore.dev>
+References: <34982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34802#issuecomment-366487297
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34982#issuecomment-366499312
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this (with `afl-gcc`, not `afl-clang` nor `afl-clang-fast`) and seemed to work.
+Is there a good reason not to rely on an actual emacs but just a dummy flag? This appears to need external dependency handling, which seems a bit meh.
