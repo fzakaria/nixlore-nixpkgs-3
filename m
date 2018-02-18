@@ -1,33 +1,32 @@
 From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] Revert "libvirt-glib: should build on Darwin"
-Date: Sun, 18 Feb 2018 22:25:37 +0000
-Message-ID: <35151.patch.bd83899f695b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] virtmanager: set platforms to linux
+Date: Sun, 18 Feb 2018 22:25:38 +0000
+Message-ID: <35151.patch.1cbccb95a7a0@nixpkgs.nixlore.dev>
 In-Reply-To: <35151@nixpkgs.nixlore.dev>
 References: <35151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151/commits/bd83899f695b0f2f54482e0ee3f14303a9d7dfec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151/commits/1cbccb95a7a0fee4bebdeb7b37ae2ecc51d3e685
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... but it doesn't (needs libcap-ng)
-
-This reverts commit 77959471314fb2892ec48d2275e48f839d908d2f.
+since dependency libvirt-glib currently doesn't build on Darwin
 ---
- pkgs/development/libraries/libvirt-glib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/virtualization/virt-manager/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
-index ba4a96d41624..83b2983d9c4b 100644
---- a/pkgs/development/libraries/libvirt-glib/default.nix
-+++ b/pkgs/development/libraries/libvirt-glib/default.nix
-@@ -35,6 +35,6 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+index fb573bf6c9eb..9e18a6738c38 100644
+--- a/pkgs/applications/virtualization/virt-manager/default.nix
++++ b/pkgs/applications/virtualization/virt-manager/default.nix
+@@ -61,6 +61,8 @@ python2Packages.buildPythonApplication rec {
+       manages Xen and LXC (linux containers).
      '';
-     homepage = http://libvirt.org/;
-     license = licenses.lgpl2Plus;
--    platforms = platforms.unix;
+     license = licenses.gpl2;
++    # exclude Darwin since libvirt-glib currently doesn't build there
 +    platforms = platforms.linux;
+     maintainers = with maintainers; [ qknight offline fpletz ];
    };
  }
