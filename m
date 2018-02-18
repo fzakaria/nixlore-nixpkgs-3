@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
-Date: Sun, 18 Feb 2018 16:21:48 +0000
-Message-ID: <34161.c366527348@nixpkgs.nixlore.dev>
-In-Reply-To: <34161@nixpkgs.nixlore.dev>
-References: <34161@nixpkgs.nixlore.dev>
+Subject: Re: `boot.initrd.network.ssh.hostRSAKey` breaks activation if removed
+Date: Sun, 18 Feb 2018 20:17:59 +0000
+Message-ID: <34262.c366544216@nixpkgs.nixlore.dev>
+In-Reply-To: <34262@nixpkgs.nixlore.dev>
+References: <34262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#issuecomment-366527348
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34262#issuecomment-366544216
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34161&attempt_id=5f411adf-87ad-4486-b040-ad08e6323e47)
-
-Partial log (click to expand)
-```
-Package ‘quickder-1.2-6’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/quickder/default.nix:51 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+I ran into this issue while setting up a new nixos machine and was completely puzzled by the error until i figured what was going on. I think at the very least the error could be more helpful.
