@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/74] python: daphne: 2.0.0 -> 2.0.3
-Date: Sun, 18 Feb 2018 16:02:42 +0000
-Message-ID: <35123.patch.6ac32c78f093@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/74] python: dask: 0.16.1 -> 0.17.0
+Date: Sun, 18 Feb 2018 16:02:43 +0000
+Message-ID: <35123.patch.bb7f78de3c79@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/6ac32c78f09385fba66df2c3ed42240ac878df5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/bb7f78de3c794aae15a32a8c04b67d16187194f1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/daphne/default.nix | 4 ++--
+ pkgs/development/python-modules/dask/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/daphne/default.nix b/pkgs/development/python-modules/daphne/default.nix
-index 6fec8bf882c7..86b00ca74085 100644
---- a/pkgs/development/python-modules/daphne/default.nix
-+++ b/pkgs/development/python-modules/daphne/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 79e423d4847b..8a8437767d80 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -12,12 +12,12 @@
+ 
  buildPythonPackage rec {
-   pname = "daphne";
+   pname = "dask";
+-  version = "0.16.1";
++  version = "0.17.0";
    name = "${pname}-${version}";
--  version = "2.0.0";
-+  version = "2.0.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ecd43a2dd889fb74e16bf8b7f67c076c4ec1b36229ce782272e46c50d56174dd";
-+    sha256 = "bb2075ce35ca00f2e5440cc034dfebd5c00d346de62ea45f099db089b868c31f";
+-    sha256 = "07a0609ce053c8c2675037e6d5242899f90ecfb5262e1d0b2d7264fe8814099c";
++    sha256 = "4d2b0754d16ddc3f87026c1fc4fa3b589d7604a41d3f6510268f172abc1d0a5e";
    };
  
-   buildInputs = [ hypothesis ];
+   checkInputs = [ pytest ];
