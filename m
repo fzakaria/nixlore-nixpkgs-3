@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leo-editor: 5.5 -> 5.6
-Date: Sun, 18 Feb 2018 22:56:58 +0000
-Message-ID: <35152.c366555907@nixpkgs.nixlore.dev>
-In-Reply-To: <35152@nixpkgs.nixlore.dev>
-References: <35152@nixpkgs.nixlore.dev>
+Subject: Re: Unable to enable the fwupd-service after upgrade to 1.0.4
+Date: Sun, 18 Feb 2018 22:59:40 +0000
+Message-ID: <35072.c366556092@nixpkgs.nixlore.dev>
+In-Reply-To: <35072@nixpkgs.nixlore.dev>
+References: <35072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35152#issuecomment-366555907
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35072#issuecomment-366556092
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35152&attempt_id=d4c088a5-f6d7-434e-99a6-39ba17cc2eab)
+Hmm, the timeout seems to had been caused by `umockdev` 0.8.13.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/26zh0jcwmlri40z4d8yr86j7fwk73yng-qtmultimedia-5.6.3.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/byzyx1831506l64fkmsxlvnqlg1wzpi1-qtquickcontrols-5.6.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/r79gy18cwa5yzm8gnz2w2vaxx39i0a04-qtsensors-5.6.3.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/qn4jlrk6xpk01wbfm09ghs5l5kgv52zq-qtwebchannel-5.6.3.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/z7n3pgvk15r9xln0an3rgyr6ad35h6ql-qtlocation-5.6.3.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/99bh30przcygzjmh9n2akd3w2bx6zc1d-qtwebengine-5.6.3.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/w2f3q3ml5ag0gdyc8pmnkhbzvr0xbcc5-qtwebkit-5.6.3.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/gnfrmb5f4wj1wfwbhf8h9b4ixha22m5p-python3.6-PyQt-5.10.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/6pv0hlyrdj6bbv8kzmf97fjqjlvh70ff-leo-editor-5.6.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6pv0hlyrdj6bbv8kzmf97fjqjlvh70ff-leo-editor-5.6.drv' failed
-```
+I was able to reproduce your failure when building with sandboxing disabled and the fwupd service not running. **Edit:** Opened an issue https://github.com/hughsie/fwupd/issues/409
