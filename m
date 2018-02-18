@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/74] python: scrypt: 0.8.0 -> 0.8.6
-Date: Sun, 18 Feb 2018 16:03:17 +0000
-Message-ID: <35123.patch.4dedc99ba80e@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/74] python: pytest-mock: 1.6.3 -> 1.7.0
+Date: Sun, 18 Feb 2018 16:03:18 +0000
+Message-ID: <35123.patch.21723f7ebffd@nixpkgs.nixlore.dev>
 In-Reply-To: <35123@nixpkgs.nixlore.dev>
 References: <35123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/4dedc99ba80ed63056684ccab71c9ca3978d766b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35123/commits/21723f7ebffde117ca74a90ac875ba2628a87ba2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py_scrypt/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-mock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py_scrypt/default.nix b/pkgs/development/python-modules/py_scrypt/default.nix
-index bf6300b84119..1b1f758d9413 100644
---- a/pkgs/development/python-modules/py_scrypt/default.nix
-+++ b/pkgs/development/python-modules/py_scrypt/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
+index 7cb5224c60b6..51ec2a1f4cbc 100644
+--- a/pkgs/development/python-modules/pytest-mock/default.nix
++++ b/pkgs/development/python-modules/pytest-mock/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "scrypt";
--  version = "0.8.0";
-+  version = "0.8.6";
-   name = "${pname}-${version}";
- 
+   pname = "pytest-mock";
+-  version = "1.6.3";
++  version = "1.7.0";
+  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0830r3q8f8mc4738ngcvwhv9kih5c6zf87mzkdifzf2h6kss99fl";
-+    sha256 = "f8239b2d47fa1d40bc27efd231dc7083695d10c1c2ac51a99380360741e0362d";
+-    sha256 = "920d1167af5c2c2ad3fa0717d0c6c52e97e97810160c15721ac895cac53abb1c";
++    sha256 = "8ed6c9ac6b7565b226b4da2da48876c9198d76401ec8d9c5e4c69b45423e33f8";
    };
  
-   buildInputs = [ openssl ];
+   propagatedBuildInputs = [ pytest ] ++ lib.optional (!isPy3k) mock;
