@@ -1,29 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.1 -> 2.16.2
-Date: Sun, 18 Feb 2018 21:13:11 +0000
-Message-ID: <35144.c366548166@nixpkgs.nixlore.dev>
-In-Reply-To: <35144@nixpkgs.nixlore.dev>
-References: <35144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.16.1 -> 2.16.2
+Date: Sun, 18 Feb 2018 21:13:41 +0000
+Message-ID: <35147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35144#issuecomment-366548166
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35147
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35144&attempt_id=6cd14ab5-c8fe-4380-be25-e5126cc83458)
+https://github.com/git/git/blob/master/Documentation/RelNotes/2.16.2.txt
 
-Partial log (click to expand)
-```
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/remotes2config.sh: interpreter directive changed from "/bin/sh" to "/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/sh"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/rerere-train.sh: interpreter directive changed from "/bin/sh" to "/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/sh"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/stats/git-common-hash: interpreter directive changed from "/bin/sh" to "/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/sh"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/stats/mailmap.pl: interpreter directive changed from "/usr/bin/perl" to "/nix/store/gl2h89dbn06ccndsswrswwk8zwwc1h95-perl-5.24.3/bin/perl"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/stats/packinfo.pl: interpreter directive changed from "/usr/bin/perl" to "/nix/store/gl2h89dbn06ccndsswrswwk8zwwc1h95-perl-5.24.3/bin/perl"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/thunderbird-patch-inline/appp.sh: interpreter directive changed from "/bin/sh" to "/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/sh"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/update-unicode/update_unicode.sh: interpreter directive changed from "/bin/sh" to "/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/sh"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git/contrib/workdir/git-new-workdir: interpreter directive changed from "/bin/sh" to "/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/sh"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2/share/git-core/templates/hooks/fsmonitor-watchman.sample: interpreter directive changed from "/usr/bin/perl" to "/nix/store/gl2h89dbn06ccndsswrswwk8zwwc1h95-perl-5.24.3/bin/perl"
-/nix/store/ahq6jk5f8v9lpk74l88ib4pyz5qjq6yf-git-2.16.2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35147
+base-commit: d8c2bac68c33788064bfb9be99c7337670f3f8a3
