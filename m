@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix QML designer in Qt Creator
-Date: Sun, 18 Feb 2018 13:46:47 +0000
-Message-ID: <34929.closed.1518961607@nixpkgs.nixlore.dev>
-In-Reply-To: <34929@nixpkgs.nixlore.dev>
-References: <34929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pynacl: ignore timeout in tests
+Date: Sun, 18 Feb 2018 14:54:13 +0000
+Message-ID: <34858.c366521644@nixpkgs.nixlore.dev>
+In-Reply-To: <34858@nixpkgs.nixlore.dev>
+References: <34858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34929
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34858#issuecomment-366521644
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@FRidh Is there any reason why this isn't merged yet?
