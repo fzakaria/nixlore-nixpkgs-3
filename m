@@ -1,50 +1,33 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "xurei" <xurei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mono: add 5.8.108 (current stable)
-Date: Mon, 19 Feb 2018 15:37:50 +0000
-Message-ID: <35181.patch.b645ccbd88ab@nixpkgs.nixlore.dev>
-In-Reply-To: <35181@nixpkgs.nixlore.dev>
-References: <35181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] perl-Gtk2GladeXML: init at 1.007
+Date: Mon, 19 Feb 2018 15:41:04 +0000
+Message-ID: <35182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35181/commits/b645ccbd88ab64f53c4fe3ad5556d0179252d0ec
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35182
+X-GitHub-Login: xurei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mono/5.8.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix         | 5 +++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/compilers/mono/5.8.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/mono/5.8.nix b/pkgs/development/compilers/mono/5.8.nix
-new file mode 100644
-index 000000000000..6db9e19807bb
---- /dev/null
-+++ b/pkgs/development/compilers/mono/5.8.nix
-@@ -0,0 +1,8 @@
-+{ stdenv, callPackage, Foundation, libobjc }:
-+
-+callPackage ./generic-cmake.nix (rec {
-+  inherit Foundation libobjc;
-+  version = "5.8.0.108";
-+  sha256 = "177khb06dfll0pcncr84vvibni7f8m5fgb30ndgsdjk25xfcbmzc";
-+  enableParallelBuilding = false;
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82a908c69fc8..f0bbb634d407 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6511,6 +6511,11 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Foundation;
-   });
- 
-+  mono58 = lowPrio (callPackage ../development/compilers/mono/5.8.nix {
-+    inherit (darwin) libobjc;
-+    inherit (darwin.apple_sdk.frameworks) Foundation;
-+  });
-+
-   monoDLLFixer = callPackage ../build-support/mono-dll-fixer { };
- 
-   mozart-binary = callPackage ../development/compilers/mozart/binary.nix { };
+Add Gtk2::GladeXML module from CPAN.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35182
+base-commit: 7cb7d2a4dcd232f466ae94da0c54c90a55df3495
