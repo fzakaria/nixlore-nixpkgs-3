@@ -1,34 +1,29 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debBuild: install all packages at once to avoid dependency management
-Date: Mon, 19 Feb 2018 13:16:03 +0000
-Message-ID: <35177.patch.c55b2fa7cd31@nixpkgs.nixlore.dev>
-In-Reply-To: <35177@nixpkgs.nixlore.dev>
-References: <35177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: pin voluptuous version
+Date: Mon, 19 Feb 2018 13:35:31 +0000
+Message-ID: <35174.c366694713@nixpkgs.nixlore.dev>
+In-Reply-To: <35174@nixpkgs.nixlore.dev>
+References: <35174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35177/commits/c55b2fa7cd31930c7a1f2b940546abb1c2d67841
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35174#issuecomment-366694713
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/release/debian-build.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35174&attempt_id=cddc0ad1-daf8-4117-a671-b94a0e82d67c)
 
-diff --git a/pkgs/build-support/release/debian-build.nix b/pkgs/build-support/release/debian-build.nix
-index f4bc3e73056d..354d929c9b65 100644
---- a/pkgs/build-support/release/debian-build.nix
-+++ b/pkgs/build-support/release/debian-build.nix
-@@ -78,10 +78,10 @@ vmTools.runInLinuxImage (stdenv.mkDerivation (
-         header "Generated DEB package: $i"
-         dpkg-deb --info "$i"
-         pkgName=$(dpkg-deb -W "$i" | awk '{print $1}')
--        dpkg -i "$i"
-         echo "file deb $i" >> $out/nix-support/hydra-build-products
-         stopNest
-       done
-+      dpkg -i $out/debs/*.deb
- 
-       for i in $extraDebs; do
-         echo "file deb-extra $(ls $i/debs/*.deb | sort | head -1)" >> $out/nix-support/hydra-build-products
+Partial log (click to expand)
+```
+running=/nix/store/pahl1lzrb4sh7afqcwwdzxjri0rrkhxv-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /build/tmp8r_2736i
+running=/nix/store/pahl1lzrb4sh7afqcwwdzxjri0rrkhxv-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /build/tmpoj4kwxr_
+running=/nix/store/pahl1lzrb4sh7afqcwwdzxjri0rrkhxv-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /build/tmpzrdl0u_j
+running=/nix/store/pahl1lzrb4sh7afqcwwdzxjri0rrkhxv-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /build/tmppqatgcxz
+running=/nix/store/pahl1lzrb4sh7afqcwwdzxjri0rrkhxv-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /build/tmpytu0mmlz
+running=/nix/store/pahl1lzrb4sh7afqcwwdzxjri0rrkhxv-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /build/tmpw0_6hyic
+Ran 114 tests in 6.766s
+PASSED (id=0)
+cannot build derivation '/nix/store/xilbr5gng11r8503w5cz1ivnys8va1nx-homeassistant-0.63.3.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/xilbr5gng11r8503w5cz1ivnys8va1nx-homeassistant-0.63.3.drv' failed
+```
