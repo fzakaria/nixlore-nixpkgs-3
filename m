@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{4,5}: musl compat
-Date: Mon, 19 Feb 2018 20:08:41 +0000
-Message-ID: <35195.c366791728@nixpkgs.nixlore.dev>
-In-Reply-To: <35195@nixpkgs.nixlore.dev>
-References: <35195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: bump for minor fix to unbreak seccomp builds
+Date: Mon, 19 Feb 2018 20:11:18 +0000
+Message-ID: <35193.c366792222@nixpkgs.nixlore.dev>
+In-Reply-To: <35193@nixpkgs.nixlore.dev>
+References: <35193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35195#issuecomment-366791728
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35193#issuecomment-366792222
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: access: I think you were asking for it wrong. @domenkozar @rbvermaa which of you is a better repository co-owner to ask?
+@grahamc Any idea what's going on with that darwin failure?
