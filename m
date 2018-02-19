@@ -1,17 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Modern RabbitMQ
-Date: Mon, 19 Feb 2018 18:43:56 +0000
-Message-ID: <34265.c366775135@nixpkgs.nixlore.dev>
-In-Reply-To: <34265@nixpkgs.nixlore.dev>
-References: <34265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm 6: init
+Date: Mon, 19 Feb 2018 19:48:54 +0000
+Message-ID: <34457.c366787843@nixpkgs.nixlore.dev>
+In-Reply-To: <34457@nixpkgs.nixlore.dev>
+References: <34457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34265#issuecomment-366775135
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34457#issuecomment-366787843
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi: I’ve created a PR (#35194) to update to `3.6.15`, with various improvements to the package. Some of them are probably valid for `3.7` as well and should be merged into the `3.7` derivation as well.
+rebased and fixed merge conflicts.  Added testing variants like we have for other versions.
 
-I intend to merge the `3.6` update first, since we should support the latest release of that major release (see above).
+Will be adding musl compat fixes too, now that they're in master as well :+1:.
