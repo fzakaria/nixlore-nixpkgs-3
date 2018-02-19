@@ -1,75 +1,29 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.battery-status: init at v6
-Date: Mon, 19 Feb 2018 19:09:53 +0000
-Message-ID: <35197.patch.4704514dbc20@nixpkgs.nixlore.dev>
-In-Reply-To: <35197@nixpkgs.nixlore.dev>
-References: <35197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: bump for minor fix to unbreak seccomp builds
+Date: Mon, 19 Feb 2018 19:10:10 +0000
+Message-ID: <35193.c366780485@nixpkgs.nixlore.dev>
+In-Reply-To: <35193@nixpkgs.nixlore.dev>
+References: <35193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35197/commits/4704514dbc202b5a5b8a66ca7d027482d463e839
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35193#issuecomment-366780485
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the Battery Status GNOME Shell extension.
----
- .../extensions/battery-status/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 ++-
- 2 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/desktops/gnome-3/extensions/battery-status/default.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35193&attempt_id=76d49ae4-34e8-44d8-ba53-41a55727ada1)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/battery-status/default.nix b/pkgs/desktops/gnome-3/extensions/battery-status/default.nix
-new file mode 100644
-index 000000000000..e1fe15c19d80
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/extensions/battery-status/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "gnome-shell-extension-battery-status-${version}";
-+  version = "6";
-+
-+  src = fetchFromGitHub {
-+    owner = "milliburn";
-+    repo = "gnome-shell-extension-battery_status";
-+    rev = "v${version}";
-+    sha256 = "1w83h863mzffjnmk322xq90qf3y9dzay1w9yw5r0qnbsq1ljl8p4";
-+  };
-+
-+  uuid = "battery_status@milliburn.github.com";
-+
-+  installPhase = ''
-+    mkdir -p $out/share/gnome-shell/extensions
-+    cp -r ${uuid} $out/share/gnome-shell/extensions/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Configurable lightweight battery charge indicator and autohider";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ jonafato ];
-+    homepage = https://github.com/milliburn/gnome-shell-extension-battery_status;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b6f28a66b33..66af9d9480e0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5755,7 +5755,7 @@ with pkgs;
-   compcert = callPackage ../development/compilers/compcert { };
- 
-   cpp-gsl = callPackage ../development/libraries/cpp-gsl { };
--  
-+
-   # Users installing via `nix-env` will likely be using the REPL,
-   # which has a hard dependency on Z3, so make sure it is available.
-   cryptol = haskellPackages.cryptol.overrideDerivation (oldAttrs: {
-@@ -19101,6 +19101,7 @@ with pkgs;
- 
-   gnomeExtensions = {
-     appindicator = callPackage ../desktops/gnome-3/extensions/appindicator { };
-+    battery-status = callPackage ../desktops/gnome-3/extensions/battery-status { };
-     caffeine = callPackage ../desktops/gnome-3/extensions/caffeine { };
-     clipboard-indicator = callPackage ../desktops/gnome-3/extensions/clipboard-indicator { };
-     dash-to-dock = callPackage ../desktops/gnome-3/extensions/dash-to-dock { };
+Partial log (click to expand)
+```
+running test tests/fetchGit.sh... [SKIP]
+running test tests/fetchMercurial.sh... [SKIP]
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+All tests succeeded
+/nix/store/xp8cy89d1r2zfi08m32crky59lzn7i4i-nix-2.0pre5968_a6c0b773
+```
