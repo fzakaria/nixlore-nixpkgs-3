@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.65.0 -> 0.66.0
-Date: Mon, 19 Feb 2018 09:39:14 +0000
-Message-ID: <35154.c366635241@nixpkgs.nixlore.dev>
-In-Reply-To: <35154@nixpkgs.nixlore.dev>
-References: <35154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] virtmanager: 1.4.3 -> 1.5.0, cleanup dependencies
+Date: Mon, 19 Feb 2018 09:39:45 +0000
+Message-ID: <35151.c366635378@nixpkgs.nixlore.dev>
+In-Reply-To: <35151@nixpkgs.nixlore.dev>
+References: <35151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35154#issuecomment-366635241
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151#issuecomment-366635378
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35154&attempt_id=4ea10229-c90e-4f4d-bb4c-69302521a903)
-
-Partial log (click to expand)
-```
-Package ‘flow-0.66.0’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/development/tools/analysis/flow/default.nix:27 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+@GrahamcOfBorg build virtmanager
