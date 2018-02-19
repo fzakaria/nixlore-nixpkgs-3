@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking-interfaces: add preferTempAddress option
-Date: Mon, 19 Feb 2018 09:40:58 +0000
-Message-ID: <34492.c366635668@nixpkgs.nixlore.dev>
-In-Reply-To: <34492@nixpkgs.nixlore.dev>
-References: <34492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: 1.3.1 -> 1.4.1
+Date: Mon, 19 Feb 2018 09:55:58 +0000
+Message-ID: <34420.c366639666@nixpkgs.nixlore.dev>
+In-Reply-To: <34420@nixpkgs.nixlore.dev>
+References: <34420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34492#issuecomment-366635668
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34420#issuecomment-366639666
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `ipv6` test [is broken on master](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.ipv6.x86_64-linux) and reverting this merge fixes it for me locally.  (I didn't look into _why_ it breaks.)
+I have applied the patch of @lukeadams 
+
+Could this PR be considered for merging? @FRidh ?
