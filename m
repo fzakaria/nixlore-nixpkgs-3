@@ -1,15 +1,15 @@
-From: "bsima" <bsima@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing documentation: runCommand
-Date: Sat, 17 Feb 2018 20:10:44 +0000
-Message-ID: <25507.c366468051@nixpkgs.nixlore.dev>
-In-Reply-To: <25507@nixpkgs.nixlore.dev>
-References: <25507@nixpkgs.nixlore.dev>
+Subject: Re: lxd: fails to launch containers
+Date: Mon, 19 Feb 2018 13:49:01 +0000
+Message-ID: <25280.c366698004@nixpkgs.nixlore.dev>
+In-Reply-To: <25280@nixpkgs.nixlore.dev>
+References: <25280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25507#issuecomment-366468051
-X-GitHub-Login: bsima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25280#issuecomment-366698004
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW `runCommand` is defined here: https://github.com/NixOS/nixpkgs/blob/8de132f52da85ee273823c1c89c1be8b5670b906/pkgs/build-support/trivial-builders.nix#L5-L20
+Now https://github.com/NixOS/nixpkgs/pull/34803 has been merged, I believe all you need to do to get lxd up and running is to enable lxd in configuration.nix, `lxd init`, and `lxc profile set default raw.lxc lxc.aa_allow_incomplete=1` AFAIK (would love if someone can confirm this).
