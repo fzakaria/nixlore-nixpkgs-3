@@ -1,15 +1,15 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-ide-engine broken
-Date: Mon, 19 Feb 2018 01:26:16 +0000
-Message-ID: <34447.c366567889@nixpkgs.nixlore.dev>
-In-Reply-To: <34447@nixpkgs.nixlore.dev>
-References: <34447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init libdmg-hfsplus, use instead of xpwn to fix Linux xcode extraction
+Date: Mon, 19 Feb 2018 06:31:42 +0000
+Message-ID: <34503.c366599738@nixpkgs.nixlore.dev>
+In-Reply-To: <34503@nixpkgs.nixlore.dev>
+References: <34503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34447#issuecomment-366567889
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34503#issuecomment-366599738
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another vote, hie-nix working very well! Thank you, @domenkozar. (=
+So much success!  :)
