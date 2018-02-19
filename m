@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rust: 1.22.1 -> 1.24.0
-Date: Mon, 19 Feb 2018 10:50:20 +0000
-Message-ID: <35030.c366653528@nixpkgs.nixlore.dev>
-In-Reply-To: <35030@nixpkgs.nixlore.dev>
-References: <35030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swift: 3.1.1 -> 4.0.3
+Date: Mon, 19 Feb 2018 10:58:45 +0000
+Message-ID: <34893.c366655537@nixpkgs.nixlore.dev>
+In-Reply-To: <34893@nixpkgs.nixlore.dev>
+References: <34893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030#issuecomment-366653528
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34893#issuecomment-366655537
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't debug the `run-make` tests on `aarch64` without a machine where I have root access to get into the sandbox.
+@dtzWill `ar` is pointing to `binutils-wrapper` package while it doesn't contains `ar`. The link should point to `binutils`.
