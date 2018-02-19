@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: bump for minor fix to unbreak seccomp builds
-Date: Mon, 19 Feb 2018 20:11:18 +0000
-Message-ID: <35193.c366792222@nixpkgs.nixlore.dev>
-In-Reply-To: <35193@nixpkgs.nixlore.dev>
-References: <35193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] virtmanager: 1.4.3 -> 1.5.0, cleanup dependencies
+Date: Mon, 19 Feb 2018 20:11:29 +0000
+Message-ID: <35151.c366792260@nixpkgs.nixlore.dev>
+In-Reply-To: <35151@nixpkgs.nixlore.dev>
+References: <35151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35193#issuecomment-366792222
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151#issuecomment-366792260
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Any idea what's going on with that darwin failure?
+@jtojnar so should we exclude darwin in virtmanager for the time being?
