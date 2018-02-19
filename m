@@ -1,60 +1,76 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] pythonPackages.prov: fix build and enable tests
-Date: Mon, 19 Feb 2018 19:12:13 +0000
-Message-ID: <35198.patch.8f93cba89c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] pythonPackages.xdot: move expression
+Date: Mon, 19 Feb 2018 19:12:14 +0000
+Message-ID: <35198.patch.fac32de1db78@nixpkgs.nixlore.dev>
 In-Reply-To: <35198@nixpkgs.nixlore.dev>
 References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/8f93cba89c074ab89a997d846c4a0ee2532c2fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/fac32de1db78aca0be8bd523162bf5e3eced5bdc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests do not actually take 60 minutes.
 ---
- pkgs/development/python-modules/prov/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../python-modules/xdot/default.nix           | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +---------------
+ 2 files changed, 22 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/xdot/default.nix
 
-diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
-index 8866382ea8f2..f5f5b719b060 100644
---- a/pkgs/development/python-modules/prov/default.nix
-+++ b/pkgs/development/python-modules/prov/default.nix
-@@ -7,6 +7,8 @@
- , six
- , pydotplus
- , rdflib
-+, pydot
-+, glibcLocales
- }:
- 
- buildPythonPackage rec {
-@@ -18,6 +20,10 @@ buildPythonPackage rec {
-     sha256 = "640dc158d931403bc6c1a0ad80702caae71f810bac21f90ec605865c8444b7bb";
-   };
- 
-+  prePatch = ''
-+    substituteInPlace setup.py --replace "six==1.10.0" "six>=1.10.0"
-+  '';
+diff --git a/pkgs/development/python-modules/xdot/default.nix b/pkgs/development/python-modules/xdot/default.nix
+new file mode 100644
+index 000000000000..526376a41632
+--- /dev/null
++++ b/pkgs/development/python-modules/xdot/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi
++, wrapGAppsHook, gobjectIntrospection, pygobject3, graphviz, gnome3 }:
 +
-   propagatedBuildInputs = [
-     lxml
-     networkx
-@@ -26,7 +32,15 @@ buildPythonPackage rec {
-     pydotplus
-     rdflib
-   ];
--  doCheck = false; # takes ~60 mins
++buildPythonPackage rec {
++  pname = "xdot";
++  version = "0.9";
 +
-+  checkInputs = [
-+    pydot
-+    glibcLocales
-+  ];
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "01v9vmgdxz1q2m2vq2b4aqx4ycw7grc0l4is673ygvyg9rk02dx3";
++  };
 +
-+  preCheck = ''
-+    export LC_ALL="en_US.utf-8"
-+  '';
++  nativeBuildInputs = [ wrapGAppsHook ];
++  propagatedBuildInputs = [ gobjectIntrospection pygobject3 graphviz gnome3.gtk ];
++
++  meta = with lib; {
++    description = "xdot.py is an interactive viewer for graphs written in Graphviz's dot";
++    homepage = https://github.com/jrfonseca/xdot.py;
++    license = licenses.lgpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1dd911525430..48eb47890f2c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18320,23 +18320,7 @@ EOF
  
-   meta = with stdenv.lib; {
-     description = "A Python library for W3C Provenance Data Model (PROV)";
+   persistent = callPackage ../development/python-modules/persistent {};
+ 
+-  xdot = buildPythonPackage rec {
+-    name = "xdot-0.9";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/x/xdot/${name}.tar.gz";
+-      sha256 = "01v9vmgdxz1q2m2vq2b4aqx4ycw7grc0l4is673ygvyg9rk02dx3";
+-    };
+-
+-    nativeBuildInputs = with pkgs; [ wrapGAppsHook ];
+-    propagatedBuildInputs = with self; [ pkgs.gobjectIntrospection pygobject3 pkgs.graphviz pkgs.gnome3.gtk ];
+-
+-    meta = {
+-      description = "xdot.py is an interactive viewer for graphs written in Graphviz's dot";
+-      homepage = https://github.com/jrfonseca/xdot.py;
+-      license = licenses.lgpl3Plus;
+-    };
+-  };
++  xdot = callPackage ../development/python-modules/xdot { };
+ 
+   zetup = callPackage ../development/python-modules/zetup { };
+ 
