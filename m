@@ -1,39 +1,38 @@
-From: "pjan vandaele" <pjan@pjan.io>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Adds vim-rooter plugin
-Date: Mon, 19 Feb 2018 03:12:02 +0000
-Message-ID: <35165.patch.92b62757739f@nixpkgs.nixlore.dev>
-In-Reply-To: <35165@nixpkgs.nixlore.dev>
-References: <35165@nixpkgs.nixlore.dev>
+Subject: Rock64 SD image support
+Date: Mon, 19 Feb 2018 03:32:03 +0000
+Message-ID: <35166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35165/commits/92b62757739f71ccb76bf92a7f05ff7eac4ae51a
-X-GitHub-Login: pjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35166
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+I'm opening this issue to track my effort to add support for building an SD image for the [Rock64 computer](https://www.pine64.org/?page_id=7147).
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 00f0995e32ab..7cf6e6b596ed 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -3138,6 +3138,16 @@ rec {
- 
-   };
- 
-+  vim-rooter = buildVimPluginFrom2Nix {
-+    name = "vim-rooter-2017-11-20";
-+    src = fetchgit {
-+      url = "git://github.com/airblade/vim-rooter";
-+      rev = "3509dfb80d0076270a04049548738daeedf6dfb9";
-+      sha256 = "03j26fw0dcvcc81fn8hx1prdwlgnd3g340pbxrzgbgxxq5kr0bwl";
-+    };
-+    dependencies = [];
-+
-+  };
- 
-   vim-ruby = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-ruby-2017-06-22";
+Rockchip has a fork of the Linux kernel and u-boot:
+
+* https://github.com/rockchip-linux/kernel
+* https://github.com/rockchip-linux/u-boot
+
+But it looks like most people use ayufan's forks:
+
+* https://github.com/ayufan-rock64/linux-kernel
+* https://github.com/ayufan-rock64/linux-u-boot
+
+He also has some Docker based build scripts:
+
+* https://github.com/ayufan-rock64/linux-build
+
+For now, I'm attempting to work with ayufan's forks.
+
+I used the scripts in linux-build to generate a `.config` to compare with what Nixpkgs currently generates for me:
+
+* https://gist.github.com/cstrahan/bf9654680c980d3ca24d53bbcffd1831
+
+The build currently fails under nix due to inclusion of non existent headers and such. I'm hoping that that boils down to a difference in Kconfig.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35166
