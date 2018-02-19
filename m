@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.65.0 -> 0.66.0
-Date: Mon, 19 Feb 2018 09:42:01 +0000
-Message-ID: <35154.c366635924@nixpkgs.nixlore.dev>
-In-Reply-To: <35154@nixpkgs.nixlore.dev>
-References: <35154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] virtmanager: 1.4.3 -> 1.5.0, cleanup dependencies
+Date: Mon, 19 Feb 2018 09:43:02 +0000
+Message-ID: <35151.c366636191@nixpkgs.nixlore.dev>
+In-Reply-To: <35151@nixpkgs.nixlore.dev>
+References: <35151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35154#issuecomment-366635924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151#issuecomment-366636191
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35154&attempt_id=9849399a-83ed-4d56-8ff9-d67691118ed9)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35151&attempt_id=c6bbd53e-ae02-4924-9898-d9101884bb63)
 
 Partial log (click to expand)
 ```
-cp _build/src/flow.native bin/flow
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0d28zhicw9xg60xdj99fd2pimf3xhm1n-flow-0.66.0
-shrinking /nix/store/0d28zhicw9xg60xdj99fd2pimf3xhm1n-flow-0.66.0/bin/flow
-strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0d28zhicw9xg60xdj99fd2pimf3xhm1n-flow-0.66.0/bin 
-patching script interpreter paths in /nix/store/0d28zhicw9xg60xdj99fd2pimf3xhm1n-flow-0.66.0
-checking for references to /tmp/nix-build-flow-0.66.0.drv-0 in /nix/store/0d28zhicw9xg60xdj99fd2pimf3xhm1n-flow-0.66.0...
-/nix/store/0d28zhicw9xg60xdj99fd2pimf3xhm1n-flow-0.66.0
+Package ‘libvirt-glib-1.0.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/libvirt-glib/default.nix:27 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
