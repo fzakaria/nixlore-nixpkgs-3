@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "wscott" <wscott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox-host: unbreak after #27688
-Date: Mon, 19 Feb 2018 15:57:29 +0000
-Message-ID: <35186.closed.1519055849@nixpkgs.nixlore.dev>
-In-Reply-To: <35186@nixpkgs.nixlore.dev>
-References: <35186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic: uninit
+Date: Mon, 19 Feb 2018 15:58:59 +0000
+Message-ID: <35180.r97590060@nixpkgs.nixlore.dev>
+In-Reply-To: <35180@nixpkgs.nixlore.dev>
+References: <35180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35186
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35180#pullrequestreview-97590060
+X-GitHub-Login: wscott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: wscott <wscott@users.noreply.github.com>
