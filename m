@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/networking-interfaces: add preferTempAddress option
-Date: Mon, 19 Feb 2018 10:32:23 +0000
-Message-ID: <34492.c366649102@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2018 10:41:30 +0000
+Message-ID: <34492.c366651414@nixpkgs.nixlore.dev>
 In-Reply-To: <34492@nixpkgs.nixlore.dev>
 References: <34492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34492#issuecomment-366649102
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34492#issuecomment-366651414
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it checks if there is exactly one address, now there are 2 at least. It's seems trivial to fix.
+Thanks for the very fast fix (< 1h).
