@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sddm: minor refactoring, test both with and without plasma5
-Date: Mon, 19 Feb 2018 15:59:39 +0000
-Message-ID: <35184.c366734669@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2018 15:59:44 +0000
+Message-ID: <35184.c366734687@nixpkgs.nixlore.dev>
 In-Reply-To: <35184@nixpkgs.nixlore.dev>
 References: <35184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35184#issuecomment-366734669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35184#issuecomment-366734687
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35184&attempt_id=44e63475-543d-4745-a9d9-ca4747252010)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35184&attempt_id=f6037b94-981d-4109-908e-f55f95b7e3c4)
 
 Partial log (click to expand)
 ```
-Package ‘sddm-0.17.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/display-managers/sddm/default.nix:58 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+copying path '/nix/store/mkmznigj3airzmn2kxhp6bwm9fhxa0ls-libinput-1.9.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/dly37h6alzsrm6ai02x1bkl3cbr2pqsf-qtbase-5.10.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/37k2mfpf39vp435vipndbsjimzprcpk0-qtbase-5.10.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/9ml5wxprnq0vhw8wpi9my6y6nqhbg27a-qtdeclarative-5.10.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/i6nnv9pj9afswd0g4q9vp9v1cbfxx589-qtsvg-5.10.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/mj5gd6az14lyrj7akf62wiy0f64x8yqn-qtsvg-5.10.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/mzddbzffm0snbdvaryncdxwhhfkiy6lj-qtxmlpatterns-5.10.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/pwdd5zs3b4xj2hvzr3fvaqbap3bjxch5-qtdeclarative-5.10.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/57xxk1k73hsy3c0y3j582nsai2gmxxp8-sddm-0.17.0' from 'https://cache.nixos.org'...
+/nix/store/57xxk1k73hsy3c0y3j582nsai2gmxxp8-sddm-0.17.0
 ```
