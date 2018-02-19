@@ -1,60 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/26] pythonPackages.networkx: 1.11 -> 2.1
-Date: Mon, 19 Feb 2018 19:12:12 +0000
-Message-ID: <35198.patch.46d7d069efb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/26] pythonPackages.prov: fix build and enable tests
+Date: Mon, 19 Feb 2018 19:12:13 +0000
+Message-ID: <35198.patch.8f93cba89c07@nixpkgs.nixlore.dev>
 In-Reply-To: <35198@nixpkgs.nixlore.dev>
 References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/46d7d069efb99445cc0b81d344cd36cf1d76d1f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/8f93cba89c074ab89a997d846c4a0ee2532c2fc7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests do not actually take 60 minutes.
 ---
- .../python-modules/networkx/default.nix          | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/prov/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
-index f6fc4139c858..3388aef9cef1 100644
---- a/pkgs/development/python-modules/networkx/default.nix
-+++ b/pkgs/development/python-modules/networkx/default.nix
-@@ -3,32 +3,24 @@
- , fetchPypi
- , nose
- , decorator
--, isPy36
--, isPyPy
+diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
+index 8866382ea8f2..f5f5b719b060 100644
+--- a/pkgs/development/python-modules/prov/default.nix
++++ b/pkgs/development/python-modules/prov/default.nix
+@@ -7,6 +7,8 @@
+ , six
+ , pydotplus
+ , rdflib
++, pydot
++, glibcLocales
  }:
  
  buildPythonPackage rec {
-   pname = "networkx";
--  version = "1.11";
--
--  # Currently broken on PyPy.
--  # https://github.com/networkx/networkx/pull/1361
--  disabled = isPyPy;
-+  version = "2.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1f74s56xb4ggixiq0vxyfxsfk8p20c7a099lpcf60izv1php03hd";
-+    extension = "zip";
-+    sha256 = "64272ca418972b70a196cb15d9c85a5a6041f09a2f32e0d30c0255f25d458bb1";
+@@ -18,6 +20,10 @@ buildPythonPackage rec {
+     sha256 = "640dc158d931403bc6c1a0ad80702caae71f810bac21f90ec605865c8444b7bb";
    };
  
-   checkInputs = [ nose ];
-   propagatedBuildInputs = [ decorator ];
++  prePatch = ''
++    substituteInPlace setup.py --replace "six==1.10.0" "six>=1.10.0"
++  '';
++
+   propagatedBuildInputs = [
+     lxml
+     networkx
+@@ -26,7 +32,15 @@ buildPythonPackage rec {
+     pydotplus
+     rdflib
+   ];
+-  doCheck = false; # takes ~60 mins
++
++  checkInputs = [
++    pydot
++    glibcLocales
++  ];
++
++  preCheck = ''
++    export LC_ALL="en_US.utf-8"
++  '';
  
--  # 17 failures with 3.6 https://github.com/networkx/networkx/issues/2396#issuecomment-304437299
--  doCheck = !(isPy36);
--
-   meta = {
-     homepage = "https://networkx.github.io/";
-     description = "Library for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks";
-     license = lib.licenses.bsd3;
-   };
--}
-\ No newline at end of file
-+}
+   meta = with stdenv.lib; {
+     description = "A Python library for W3C Provenance Data Model (PROV)";
