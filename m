@@ -1,62 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/26] pythonPackages.text-unidecode: init at 1.1
-Date: Mon, 19 Feb 2018 19:12:21 +0000
-Message-ID: <35198.patch.35ee24f96654@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/26] pythonPackages.faker: 0.8.8 -> 0.8.11
+Date: Mon, 19 Feb 2018 19:12:22 +0000
+Message-ID: <35198.patch.495bb794d12a@nixpkgs.nixlore.dev>
 In-Reply-To: <35198@nixpkgs.nixlore.dev>
 References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/35ee24f9665489c61b5196296c4e3c96454de1e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/495bb794d12a62106c0317c4785ab7369c462fb7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes the build failure by adding a missing dependency and because 0.8.11 allows a newer version of ukpostcodeparser.
 ---
- .../python-modules/text-unidecode/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/text-unidecode/default.nix
+ pkgs/development/python-modules/faker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/text-unidecode/default.nix b/pkgs/development/python-modules/text-unidecode/default.nix
-new file mode 100644
-index 000000000000..79ee34c733bc
---- /dev/null
-+++ b/pkgs/development/python-modules/text-unidecode/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "text-unidecode";
-+  version = "1.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1l081m1w8ibbx684ca71ibdy68iwqsivy6rf6yqvysdclzldbbyh";
-+  };
-+
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  meta = with lib; {
-+    description = "The most basic Text::Unidecode port";
-+    homepage = https://github.com/kmike/text-unidecode;
-+    license = licenses.artistic1;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8cf6998420e9..0ad8cdb5c53d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15973,6 +15973,8 @@ in {
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index 2d459d625d0a..55750f5bf3b4 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi, pythonOlder,
+   # Build inputs
+-  dateutil, six, ipaddress ? null,
++  dateutil, six, text-unidecode, ipaddress ? null,
+   # Test inputs
+   email_validator, nose, mock, ukpostcodeparser }:
  
-   stevedore = callPackage ../development/python-modules/stevedore {};
+@@ -8,12 +8,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
  
-+  text-unidecode = callPackage ../development/python-modules/text-unidecode { };
-+
-   Theano = callPackage ../development/python-modules/Theano rec {
-     cudaSupport = pkgs.config.cudaSupport or false;
-     cudnnSupport = cudaSupport;
+ buildPythonPackage rec {
+   pname = "Faker";
+-  version = "0.8.8";
+-  name = "${pname}-${version}";
++  version = "0.8.11";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e928cf853ef69d7471421f2a3716a1239e43de0fa9855f4016ee0c9f1057328a";
++    sha256 = "126kdy6lj10rwgchzz0lzjabx0zcyskamhn0qib67k69fcksjmq8";
+   };
+ 
+   checkInputs = [
+@@ -26,6 +25,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     dateutil
+     six
++    text-unidecode
+   ] ++ lib.optional (pythonOlder "3.3") ipaddress;
+ 
+   meta = with lib; {
