@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.magic-wormhole: 0.10.4 -> 0.10.5
-Date: Mon, 19 Feb 2018 14:08:58 +0000
-Message-ID: <35175.rc169085327@nixpkgs.nixlore.dev>
-In-Reply-To: <35175.rc169069293@nixpkgs.nixlore.dev>
-References: <35175@nixpkgs.nixlore.dev> <35175.rc169069293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv.mkDerivation: rename `meta.evaluates` -> `meta.available`
+Date: Mon, 19 Feb 2018 14:15:07 +0000
+Message-ID: <35111.merged.1519049707@nixpkgs.nixlore.dev>
+In-Reply-To: <35111@nixpkgs.nixlore.dev>
+References: <35111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35175#discussion_r169085327
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35111
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-> @@ -3,7 +3,6 @@
->  , fetchPypi
->  , pythonAtLeast
->  , nettools
-> -, glibcLocales
-
-No I didn't since I don't use magic-wormhole. I just came across the build failure.
-However, I only ever saw `glibcLocales` added to make the tests run by setting something like `LC_ALL`.
+Merged into master as 7d2642724feba6ceb51ffc9042d6504dca439f84.
