@@ -1,33 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytest-mock: fix build
-Date: Mon, 19 Feb 2018 10:47:41 +0000
-Message-ID: <35170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytest-mock: fix build
+Date: Mon, 19 Feb 2018 10:47:42 +0000
+Message-ID: <35170.patch.8cd528d10de3@nixpkgs.nixlore.dev>
+In-Reply-To: <35170@nixpkgs.nixlore.dev>
+References: <35170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35170/commits/8cd528d10de3e868664c67dd2df8e9f68899039f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This applies the following patch: https://github.com/pytest-dev/pytest-mock/pull/107
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytest-mock/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35170
-base-commit: bbfc9ce376d425db075a3a97c5b1363e2826acbe
+diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
+index 51ec2a1f4cbc..6b852583c7ed 100644
+--- a/pkgs/development/python-modules/pytest-mock/default.nix
++++ b/pkgs/development/python-modules/pytest-mock/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy3k, pytest, mock, setuptools_scm }:
++{ lib, buildPythonPackage, fetchPypi, fetchpatch, isPy3k, pytest, mock, setuptools_scm }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-mock";
+@@ -9,6 +9,11 @@ buildPythonPackage rec {
+     sha256 = "8ed6c9ac6b7565b226b4da2da48876c9198d76401ec8d9c5e4c69b45423e33f8";
+   };
+ 
++  patches = fetchpatch {
++    url = "${meta.homepage}/pull/107.patch";
++    sha256 = "07p7ra6lilfv04wyxc855zmfwxvnpmi9s0v6vh5bx769cj9jwxck";
++  };
++
+   propagatedBuildInputs = [ pytest ] ++ lib.optional (!isPy3k) mock;
+   nativeBuildInputs = [ setuptools_scm ];
+ 
