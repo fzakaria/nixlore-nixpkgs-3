@@ -1,27 +1,26 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] use overlayfs by default for netboot and iso
-Date: Mon, 19 Feb 2018 16:25:17 +0000
-Message-ID: <35188.rc169122334@nixpkgs.nixlore.dev>
-In-Reply-To: <35188.rc169121998@nixpkgs.nixlore.dev>
-References: <35188@nixpkgs.nixlore.dev> <35188.rc169121998@nixpkgs.nixlore.dev>
+Subject: Update MultiMC
+Date: Mon, 19 Feb 2018 16:25:52 +0000
+Message-ID: <35189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35188#discussion_r169122334
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35189
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -311,17 +315,27 @@ in
-> [...]
->          device = "unionfs";
->          options = [ "allow_other" "cow" "nonempty" "chroot=/mnt-root" "max_files=32768" "hide_meta_files" "dirs=/nix/.rw-store=rw:/nix/.ro-store=ro" ];
-> +      }
-> +      else
-> +      { fsType = "overlay";
-> +        device = "overlay";
-> +        options = [
-> +          "lowerdir=/mnt-root/nix/.ro-store"
+## Issue description
+MultiMC in master is on version 0.5.1. The latest is 0.6.1, which has several new features.
 
-The thing is this need to be passed to mount options like so as there's no chroot option.
+### Steps to reproduce
+Look at <https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/multimc/default.nix>.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+I'm on the unstable channel, but I was just looking at the repo, so I don't think this is relevant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35189
