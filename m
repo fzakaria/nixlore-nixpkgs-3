@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: 5.10.0 -> 5.10.1
-Date: Mon, 19 Feb 2018 12:49:47 +0000
-Message-ID: <34993.c366684133@nixpkgs.nixlore.dev>
-In-Reply-To: <34993@nixpkgs.nixlore.dev>
-References: <34993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rust: 1.22.1 -> 1.24.0
+Date: Mon, 19 Feb 2018 13:46:33 +0000
+Message-ID: <35030.c366697389@nixpkgs.nixlore.dev>
+In-Reply-To: <35030@nixpkgs.nixlore.dev>
+References: <35030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34993#issuecomment-366684133
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35030#issuecomment-366697389
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not, no. And realistically won't these next few days.
+@Mic92 couldn't you create a `aarch64` qemu vm to debug the problem?
