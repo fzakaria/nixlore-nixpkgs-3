@@ -1,30 +1,18 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups service: fix printing for chrome
-Date: Mon, 19 Feb 2018 16:40:12 +0000
-Message-ID: <35190.patch.7e6ac06969f7@nixpkgs.nixlore.dev>
-In-Reply-To: <35190@nixpkgs.nixlore.dev>
-References: <35190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: Bump default to 4.15.
+Date: Mon, 19 Feb 2018 16:40:48 +0000
+Message-ID: <35150.c366746092@nixpkgs.nixlore.dev>
+In-Reply-To: <35150@nixpkgs.nixlore.dev>
+References: <35150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35190/commits/7e6ac06969f7abd5470b5ce0f760a3f5cb2ad8c1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35150#issuecomment-366746092
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/printing/cupsd.nix | 1 +
- 1 file changed, 1 insertion(+)
+So I re-introduced the notion of different headers as part of musl work, so as to avoid causing problems (or reviewer burden to "prove" such did not exist) on other configurations/architectures/platforms....
+This especially made sense as early on I was using either patched 4.14 headers or 4.15 RC's which were particularly poorly motivated as a new default :grin:.
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 4c7f58d1d8bc..51ae989b82f5 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -74,6 +74,7 @@ let
-       Listen ${addr}
-     '') cfg.listenAddresses}
-     Listen /var/run/cups/cups.sock
-+    Listen /var/run/cups.sock
- 
-     SetEnv PATH /var/lib/cups/path/lib/cups/filter:/var/lib/cups/path/bin
- 
+Would it make sense to go back to having single version, now that this is merged?
