@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: pin voluptuous version
-Date: Mon, 19 Feb 2018 12:37:39 +0000
-Message-ID: <35174.c366681394@nixpkgs.nixlore.dev>
-In-Reply-To: <35174@nixpkgs.nixlore.dev>
-References: <35174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.magic-wormhole: 0.10.4 -> 0.10.5
+Date: Mon, 19 Feb 2018 12:39:22 +0000
+Message-ID: <35175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35174#issuecomment-366681394
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35175
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35174&attempt_id=f68a8b91-37db-4902-9820-efca41d1c1ba)
+###### Motivation for this change
+magic-wormhole is broken on master
 
-Partial log (click to expand)
-```
-running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3t28w52p
-running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmpldlys8k8
-running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmpa4egxhaz
-running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3bu79e54
-running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3p59pwlm
-running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3btn9ycd
-Ran 114 tests in 0.123s
-PASSED (id=0)
-cannot build derivation ‘/nix/store/yd0vad2s16yl8sdx3vnkw8wv8wf929pf-homeassistant-0.63.3.drv’: 3 dependencies couldn't be built
-error: build of ‘/nix/store/yd0vad2s16yl8sdx3vnkw8wv8wf929pf-homeassistant-0.63.3.drv’ failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @asymmetric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35175
+base-commit: cece81ff58aa7937f45e4ee3443b4a288ae9fcd7
