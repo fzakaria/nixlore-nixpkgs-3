@@ -1,27 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc 8.4: update configuration
-Date: Mon, 19 Feb 2018 21:12:20 +0000
-Message-ID: <35200.rc169172511@nixpkgs.nixlore.dev>
-In-Reply-To: <35200.patch.060f2f99dbb9@nixpkgs.nixlore.dev>
-References: <35200@nixpkgs.nixlore.dev> <35200.patch.060f2f99dbb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
+Date: Mon, 19 Feb 2018 21:12:47 +0000
+Message-ID: <35127.rc169172581@nixpkgs.nixlore.dev>
+In-Reply-To: <35127.patch.6dcf21f400e6@nixpkgs.nixlore.dev>
+References: <35127@nixpkgs.nixlore.dev> <35127.patch.6dcf21f400e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35200#discussion_r169172511
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#discussion_r169172581
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-> @@ -88,12 +88,34 @@ self: super: {
+> diff --git a/pkgs/os-specific/linux/openvswitch/default.nix b/pkgs/os-specific/linux/openvswitch/default.nix
+> @@ -36,26 +37,27 @@ in stdenv.mkDerivation rec {
 > [...]
-> +
-> +  funcmp = overrideCabal super.funcmp_1_9 (drv: {
-> +    ## Needs bump to a versioned attribute
-> +    ##
-> +    ## Needed for (<>) in prelude
-> +    ## Setup: Encountered missing dependencies:
-> +    ## base >=3 && <4.11
-> +    jailbreak       = true;
+> -    substituteInPlace $out/share/openvswitch/scripts/ovs-monitor-ipsec \
+> -      --replace "UnixctlServer.create(None)" "UnixctlServer.create(os.environ['UNIXCTLPATH'])"
+> -    substituteInPlace $out/share/openvswitch/scripts/ovs-monitor-ipsec \
+> -      --replace "self.psk_file" "root_prefix + self.psk_file"
+> -    substituteInPlace $out/share/openvswitch/scripts/ovs-monitor-ipsec \
+> -      --replace "self.cert_dir" "root_prefix + self.cert_dir"
+> -  '';
+> +  # ovs-monitor-ipsec removed in ovs: 2b02d770c4cb381ec32cd4b7b1e991c42b448884
 
-I am surprised that jailbreak is necessary. I released funcmp 1.9 specifically to address ghc 8.4.x compatibility. Did I make a mistake somewhere? According to http://hackage.haskell.org/package/funcmp, the 1.9 version accepts ` base >= 4.5 && < 5`.
+No need to leave this as a comment since the command was removed
