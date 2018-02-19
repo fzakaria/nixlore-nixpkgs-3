@@ -1,24 +1,19 @@
-From: "Kaali" <Kaali@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rpm: Add Darwin support
-Date: Mon, 19 Feb 2018 08:22:05 +0000
-Message-ID: <35142.rc169007825@nixpkgs.nixlore.dev>
-In-Reply-To: <35142.rc169006469@nixpkgs.nixlore.dev>
-References: <35142@nixpkgs.nixlore.dev> <35142.rc169006469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: Bump default to 4.15.
+Date: Mon, 19 Feb 2018 09:03:46 +0000
+Message-ID: <35150.r97472928@nixpkgs.nixlore.dev>
+In-Reply-To: <35150@nixpkgs.nixlore.dev>
+References: <35150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142#discussion_r169007825
-X-GitHub-Login: Kaali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35150#pullrequestreview-97472928
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
-> @@ -18,7 +18,8 @@ stdenv.mkDerivation rec {
->    buildInputs = [ cpio zlib bzip2 file libarchive nspr nss db xz python lua ];
->  
->    # rpm/rpmlib.h includes popt.h, and then the pkg-config file mentions these as linkage requirements
-> -  propagatedBuildInputs = [ popt elfutils nss db bzip2 libarchive libbfd ];
-> +  propagatedBuildInputs = [ popt nss db bzip2 libarchive libbfd ]
-> +    ++ stdenv.lib.optionals stdenv.isLinux elfutils;
+Approved.
 
-Thanks
+Sounds OK to me.  4.14 would feel more natural, as that's longterm and [we plan to switch to it](https://github.com/NixOS/nixpkgs/issues/31640#issuecomment-365316248), but I know of no downside using 4.15 for headers instead.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
