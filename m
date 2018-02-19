@@ -1,54 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] pythonPackages.faker: 0.8.8 -> 0.8.11
-Date: Mon, 19 Feb 2018 19:12:22 +0000
-Message-ID: <35198.patch.495bb794d12a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] pythonPackages.cram: fix tests
+Date: Mon, 19 Feb 2018 19:12:23 +0000
+Message-ID: <35198.patch.e426e3f8371b@nixpkgs.nixlore.dev>
 In-Reply-To: <35198@nixpkgs.nixlore.dev>
 References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/495bb794d12a62106c0317c4785ab7369c462fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/e426e3f8371bc660e86e372c17a220e79c930f24
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build failure by adding a missing dependency and because 0.8.11 allows a newer version of ukpostcodeparser.
 ---
- pkgs/development/python-modules/faker/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cram/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
-index 2d459d625d0a..55750f5bf3b4 100644
---- a/pkgs/development/python-modules/faker/default.nix
-+++ b/pkgs/development/python-modules/faker/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildPythonPackage, fetchPypi, pythonOlder,
-   # Build inputs
--  dateutil, six, ipaddress ? null,
-+  dateutil, six, text-unidecode, ipaddress ? null,
-   # Test inputs
-   email_validator, nose, mock, ukpostcodeparser }:
- 
-@@ -8,12 +8,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
+diff --git a/pkgs/development/python-modules/cram/default.nix b/pkgs/development/python-modules/cram/default.nix
+index c0fc5b177e0a..232a4a19fd85 100644
+--- a/pkgs/development/python-modules/cram/default.nix
++++ b/pkgs/development/python-modules/cram/default.nix
+@@ -1,11 +1,10 @@
+-{stdenv, lib, buildPythonPackage, fetchPypi, coverage, bash, which, writeText}:
++{stdenv, lib, buildPythonPackage, fetchPypi, bash, which, writeText}:
  
  buildPythonPackage rec {
-   pname = "Faker";
--  version = "0.8.8";
 -  name = "${pname}-${version}";
-+  version = "0.8.11";
+   version = "0.7";
+   pname = "cram";
+ 
+-  buildInputs = [ coverage which ];
++  checkInputs = [ which ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e928cf853ef69d7471421f2a3716a1239e43de0fa9855f4016ee0c9f1057328a";
-+    sha256 = "126kdy6lj10rwgchzz0lzjabx0zcyskamhn0qib67k69fcksjmq8";
+@@ -13,20 +12,13 @@ buildPythonPackage rec {
    };
  
-   checkInputs = [
-@@ -26,6 +25,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     dateutil
-     six
-+    text-unidecode
-   ] ++ lib.optional (pythonOlder "3.3") ipaddress;
+   postPatch = ''
++    patchShebangs scripts/cram
+     substituteInPlace tests/test.t \
+       --replace "/bin/bash" "${bash}/bin/bash"
+   '';
  
-   meta = with lib; {
+-  # This testing is copied from Makefile. Simply using `make test` doesn't work
+-  # because it uses the unpatched `scripts/cram` executable which has a bad
+-  # shebang. Also, for some reason, coverage fails on one file so let's just
+-  # ignore that one.
+   checkPhase = ''
+-    # scripts/cram tests
+-    #COVERAGE=${coverage}/bin/coverage $out/bin/cram tests
+-    #${coverage}/bin/coverage report --fail-under=100
+-    COVERAGE=coverage $out/bin/cram tests
+-    coverage report --fail-under=100 --omit="*/_encoding.py,*/__main__.py"
++    scripts/cram tests
+   '';
+ 
+   meta = {
