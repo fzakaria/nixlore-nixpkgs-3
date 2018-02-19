@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pjan" <pjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.1 -> 2.16.2
-Date: Mon, 19 Feb 2018 03:09:50 +0000
-Message-ID: <35147.c366578882@nixpkgs.nixlore.dev>
-In-Reply-To: <35147@nixpkgs.nixlore.dev>
-References: <35147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds vim-rooter plugin
+Date: Mon, 19 Feb 2018 03:12:01 +0000
+Message-ID: <35165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35147#issuecomment-366578882
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35165
+X-GitHub-Login: pjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35147&attempt_id=9ddc43cf-2d22-4e0a-af46-66a55cf67907)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-building of '/nix/store/d0frcwv52h5qyjzxl1mm7251j2xggccd-configd-osx-10.8.5.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/h5pnnclin17bn72yrsbgc8d90i58bgck-python-2.7.14.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/3pirdlqwxnf7ryz1mmk03afzqjay989k-asciidoc-8.6.9.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mizwx5k0hhac8h4z25pc62jfyyn3bh7d-libxml2-2.9.7.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vff5c6i9mcqa86039zs99ss52spwzlq4-libxslt-1.1.32.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/fixjmf0hgwrzq3q6zpfv2bnnmb0hpcf8-xmlto-0.0.28.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/d3l37sqlpimd9i8jrwdfsmj140lacd0i-opensp-1.5.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/8gbls3qdpfx7df5mnkyxjprd08r4r4ly-docbook2X-0.8.8.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/1a1rqh2mdcwrhhrnakjaxjis8qfwp217-git-2.16.2.drv': 5 dependencies couldn't be built
-error: build of '/nix/store/1a1rqh2mdcwrhhrnakjaxjis8qfwp217-git-2.16.2.drv' failed
-```
+Adds a non-listed vim plugin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35165
+base-commit: 2f310cfa8bc5ed74875f53ca82b98b805462304c
