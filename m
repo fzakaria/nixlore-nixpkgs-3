@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: bump for minor fix to unbreak seccomp builds
-Date: Mon, 19 Feb 2018 19:08:56 +0000
-Message-ID: <35193.c366780259@nixpkgs.nixlore.dev>
-In-Reply-To: <35193@nixpkgs.nixlore.dev>
-References: <35193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.battery-status: init at v6
+Date: Mon, 19 Feb 2018 19:09:52 +0000
+Message-ID: <35197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35193#issuecomment-366780259
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35197
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35193&attempt_id=599a9b21-6782-42db-9b62-6e77a27232fe)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-    chmod: changing permissions of '/private/tmp/nix-test/store/vsp6si7iihwzd3imh656a8w0dbg5zl9z-nondeterministic.drv': Operation not permitted
-running test tests/plugins.sh... [FAIL]
-    + set -o pipefail
-    ++ nix eval '(builtins.anotherNull)' --option setting-set true --option plugin-files /private/tmp/nix-build-nix-2.0pre5968_a6c0b773.drv-0/source/tests/plugins/libplugintest.dylib
-    error: opening lock file '/private/tmp/nix-test/var/nix/db/big-lock': Permission denied
-    + res=
-47 out of 50 tests failed
-make: *** [mk/tests.mk:12: installcheck] Error 1
-builder for '/nix/store/k14hxlzbf7q869wzx5axpgv6byn60fsp-nix-2.0pre5968_a6c0b773.drv' failed with exit code 2
-error: build of '/nix/store/k14hxlzbf7q869wzx5axpgv6byn60fsp-nix-2.0pre5968_a6c0b773.drv' failed
-```
+Add the Battery Status GNOME Shell extension.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35197
+base-commit: 4419a311f7af37aa364bcb5a17b66cd7e629c8e3
