@@ -1,27 +1,22 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc 8.4: update configuration
-Date: Mon, 19 Feb 2018 21:42:35 +0000
-Message-ID: <35200.rc169176820@nixpkgs.nixlore.dev>
-In-Reply-To: <35200.rc169172511@nixpkgs.nixlore.dev>
-References: <35200@nixpkgs.nixlore.dev> <35200.rc169172511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use overlayfs by default for netboot and iso
+Date: Mon, 19 Feb 2018 21:42:38 +0000
+Message-ID: <35188.rc169176826@nixpkgs.nixlore.dev>
+In-Reply-To: <35188.patch.0c20feb231eb@nixpkgs.nixlore.dev>
+References: <35188@nixpkgs.nixlore.dev> <35188.patch.0c20feb231eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35200#discussion_r169176820
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35188#discussion_r169176826
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-> @@ -88,12 +88,34 @@ self: super: {
-> [...]
-> +
-> +  funcmp = overrideCabal super.funcmp_1_9 (drv: {
-> +    ## Needs bump to a versioned attribute
-> +    ##
-> +    ## Needed for (<>) in prelude
-> +    ## Setup: Encountered missing dependencies:
-> +    ## base >=3 && <4.11
-> +    jailbreak       = true;
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+> @@ -255,6 +255,10 @@ in
+>        '';
+>      };
+>  
+> +    isoImage.unionfs = mkEnableOption {
 
-The `without overriding 'default'` "explanation" is sufficiently confusing it needs attention, I guess..  It actually means "_without_ overriding anything" or "by _default_", but shell script programming..
+What would be the use case to still use `unionfs`?
