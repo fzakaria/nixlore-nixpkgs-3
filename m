@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixUnstable: bump for minor fix to unbreak seccomp builds
-Date: Mon, 19 Feb 2018 19:06:50 +0000
-Message-ID: <35193.c366779826@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2018 19:08:56 +0000
+Message-ID: <35193.c366780259@nixpkgs.nixlore.dev>
 In-Reply-To: <35193@nixpkgs.nixlore.dev>
 References: <35193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35193#issuecomment-366779826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35193#issuecomment-366780259
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35193&attempt_id=08ab286b-c158-480f-a5e7-51dbe0929cef)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35193&attempt_id=599a9b21-6782-42db-9b62-6e77a27232fe)
 
 Partial log (click to expand)
 ```
-running test tests/fetchGit.sh... [SKIP]
-running test tests/fetchMercurial.sh... [SKIP]
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-All tests succeeded
-/nix/store/n1813017i47fv4yg4dqjl56f79wm36c7-nix-2.0pre5968_a6c0b773
+    chmod: changing permissions of '/private/tmp/nix-test/store/vsp6si7iihwzd3imh656a8w0dbg5zl9z-nondeterministic.drv': Operation not permitted
+running test tests/plugins.sh... [FAIL]
+    + set -o pipefail
+    ++ nix eval '(builtins.anotherNull)' --option setting-set true --option plugin-files /private/tmp/nix-build-nix-2.0pre5968_a6c0b773.drv-0/source/tests/plugins/libplugintest.dylib
+    error: opening lock file '/private/tmp/nix-test/var/nix/db/big-lock': Permission denied
+    + res=
+47 out of 50 tests failed
+make: *** [mk/tests.mk:12: installcheck] Error 1
+builder for '/nix/store/k14hxlzbf7q869wzx5axpgv6byn60fsp-nix-2.0pre5968_a6c0b773.drv' failed with exit code 2
+error: build of '/nix/store/k14hxlzbf7q869wzx5axpgv6byn60fsp-nix-2.0pre5968_a6c0b773.drv' failed
 ```
