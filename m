@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [RDY] pythonPackages.cmd2: 0.7.7 -> 0.8.0
-Date: Mon, 19 Feb 2018 15:55:04 +0000
-Message-ID: <35162.c366733312@nixpkgs.nixlore.dev>
-In-Reply-To: <35162@nixpkgs.nixlore.dev>
-References: <35162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.taskwhisperer: init at v11
+Date: Mon, 19 Feb 2018 15:56:21 +0000
+Message-ID: <35066.rc169114649@nixpkgs.nixlore.dev>
+In-Reply-To: <35066.rc169045369@nixpkgs.nixlore.dev>
+References: <35066@nixpkgs.nixlore.dev> <35066.rc169045369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35162#issuecomment-366733312
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35066#discussion_r169114649
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wow, I 've seen some people asking on IRC and myself trying to pull tox for it to fail. This was able to run the tests but 25 out 191 failed so I still disabled them. I might try to fix some along the way as I develop my app against cmd2 and so far it works great with 0.8 (and I use quite a few features).
+> diff --git a/pkgs/desktops/gnome-3/extensions/taskwhisperer/default.nix b/pkgs/desktops/gnome-3/extensions/taskwhisperer/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    cp *.js $out/share/gnome-shell/extensions/${uuid}
+> +    cp -r extra $out/share/gnome-shell/extensions/${uuid}
+> +    cp -r icons $out/share/gnome-shell/extensions/${uuid}
+> +    cp -r locale $out/share/gnome-shell/extensions/${uuid}
+> +    cp -r schemas $out/share/gnome-shell/extensions/${uuid}
+> +    cp metadata.json $out/share/gnome-shell/extensions/${uuid}
+> +    cp settings.ui $out/share/gnome-shell/extensions/${uuid}
+> +  '';
+
+Fixed.
