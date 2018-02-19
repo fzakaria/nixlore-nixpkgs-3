@@ -1,16 +1,29 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: makeWrapper doesn't work with set +u
-Date: Mon, 19 Feb 2018 03:00:04 +0000
-Message-ID: <35164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.16.1 -> 2.16.2
+Date: Mon, 19 Feb 2018 03:09:50 +0000
+Message-ID: <35147.c366578882@nixpkgs.nixlore.dev>
+In-Reply-To: <35147@nixpkgs.nixlore.dev>
+References: <35147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35164
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35147#issuecomment-366578882
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a calling script has the bash +u option set (which errors when you try to evaluate an undefined variable), calling makeWrapper fails with `/nix/store/kys8yd91kifj8di5pjhaxhf6hgamxqcz-hook/nix-support/setup-hook: line 107: flagsBefore: unbound variable`.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35147&attempt_id=9ddc43cf-2d22-4e0a-af46-66a55cf67907)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35164
+Partial log (click to expand)
+```
+building of '/nix/store/d0frcwv52h5qyjzxl1mm7251j2xggccd-configd-osx-10.8.5.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/h5pnnclin17bn72yrsbgc8d90i58bgck-python-2.7.14.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3pirdlqwxnf7ryz1mmk03afzqjay989k-asciidoc-8.6.9.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/mizwx5k0hhac8h4z25pc62jfyyn3bh7d-libxml2-2.9.7.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/vff5c6i9mcqa86039zs99ss52spwzlq4-libxslt-1.1.32.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/fixjmf0hgwrzq3q6zpfv2bnnmb0hpcf8-xmlto-0.0.28.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/d3l37sqlpimd9i8jrwdfsmj140lacd0i-opensp-1.5.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/8gbls3qdpfx7df5mnkyxjprd08r4r4ly-docbook2X-0.8.8.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/1a1rqh2mdcwrhhrnakjaxjis8qfwp217-git-2.16.2.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/1a1rqh2mdcwrhhrnakjaxjis8qfwp217-git-2.16.2.drv' failed
+```
