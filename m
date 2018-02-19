@@ -1,33 +1,39 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <michael.fellinger@xing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] makeTest: Only allow test names of up to 50 characters
-Date: Mon, 19 Feb 2018 11:19:29 +0000
-Message-ID: <35173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Only allow test names of up to 50 characters
+Date: Mon, 19 Feb 2018 11:19:30 +0000
+Message-ID: <35173.patch.d81136d1dfdc@nixpkgs.nixlore.dev>
+In-Reply-To: <35173@nixpkgs.nixlore.dev>
+References: <35173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35173/commits/d81136d1dfdc7473424d8ea4eb5ccd2a92cca6fd
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/34393
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/lib/testing.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35173
-base-commit: 2a6c7aebcd27acf44149df1433546a7e5d3de420
+diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+index ddab23cce393..05b4f752da40 100644
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -78,7 +78,15 @@ rec {
+     } @ t:
+ 
+     let
+-      testDriverName = "nixos-test-driver-${name}";
++      maxTestNameLen = 50;
++      testNameLen = builtins.stringLength name;
++
++      testDriverName = with builtins;
++        if testNameLen > maxTestNameLen then
++          abort ("The name of the test '${name}' must not be longer than ${toString maxTestNameLen} " +
++            "it's currently ${toString testNameLen} characters long.")
++        else
++          "nixos-test-driver-${name}";
+ 
+       nodes = buildVirtualNetwork (
+         t.nodes or (if t ? machine then { machine = t.machine; } else { }));
