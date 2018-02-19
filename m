@@ -1,24 +1,24 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rpm: Add Darwin support
-Date: Mon, 19 Feb 2018 19:40:40 +0000
-Message-ID: <35142.rc169158949@nixpkgs.nixlore.dev>
-In-Reply-To: <35142.rc169143510@nixpkgs.nixlore.dev>
-References: <35142@nixpkgs.nixlore.dev> <35142.rc169143510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: start dhcpcd even when defaultGateway6 is set
+Date: Mon, 19 Feb 2018 19:41:29 +0000
+Message-ID: <35064.rc169159058@nixpkgs.nixlore.dev>
+In-Reply-To: <35064.rc169157784@nixpkgs.nixlore.dev>
+References: <35064@nixpkgs.nixlore.dev> <35064.rc169157784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142#discussion_r169158949
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35064#discussion_r169159058
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
-> @@ -52,13 +53,20 @@ stdenv.mkDerivation rec {
->      # symlinks produced by build are incorrect
->      ln -sf $out/bin/{rpm,rpmquery}
->      ln -sf $out/bin/{rpm,rpmverify}
-> +  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-> +    cd $out/bin
-> +    ln -s "${nss}/lib/libnss3.dylib"
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -155,8 +155,7 @@ in
+>  
+>      systemd.services.dhcpcd = let
+>        cfgN = config.networking;
+> -      hasDefaultGatewaySet = (cfgN.defaultGateway != null && cfgN.defaultGateway.address != "")
+> -                          || (cfgN.defaultGateway6 != null && cfgN.defaultGateway6.address != "");
+> +      hasDefaultGatewaySet = (cfgN.defaultGateway != null && cfgN.defaultGateway.address != "");
 
-You can add it to this pr if you want, just try to keep the changes in a separate commit per package.
+I'll do this in #35141.
