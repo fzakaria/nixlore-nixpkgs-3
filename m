@@ -1,33 +1,29 @@
-From: "Michael Fellinger" <m.fellinger@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Document the makeTest length restriction
-Date: Mon, 19 Feb 2018 11:19:31 +0000
-Message-ID: <35173.patch.e0737aa8e39c@nixpkgs.nixlore.dev>
-In-Reply-To: <35173@nixpkgs.nixlore.dev>
-References: <35173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powertop: split man page into "man" output
+Date: Mon, 19 Feb 2018 11:25:31 +0000
+Message-ID: <35172.c366661625@nixpkgs.nixlore.dev>
+In-Reply-To: <35172@nixpkgs.nixlore.dev>
+References: <35172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35173/commits/e0737aa8e39c9e5567375d9d29156a037b7cc33b
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35172#issuecomment-366661625
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/testing.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35172&attempt_id=e4180013-5661-4b0c-bdc5-5b4b0f85f453)
 
-diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
-index 05b4f752da40..efcafbaa5554 100644
---- a/nixos/lib/testing.nix
-+++ b/nixos/lib/testing.nix
-@@ -78,6 +78,10 @@ rec {
-     } @ t:
- 
-     let
-+      # A standard store path to the vm monitor is built like this:
-+      #   /tmp/nix-build-vm-test-run-$name.drv-0/vm-state-machine/monitor
-+      # The max filename length of a unix domain socket is 108 bytes.
-+      # This means $name can at most be 50 bytes long.
-       maxTestNameLen = 50;
-       testNameLen = builtins.stringLength name;
- 
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/y6xdx2462a1j2c48wjz98fzmyb6r5nj4-powertop-2.9/sbin
+patching script interpreter paths in /nix/store/y6xdx2462a1j2c48wjz98fzmyb6r5nj4-powertop-2.9
+checking for references to /build in /nix/store/y6xdx2462a1j2c48wjz98fzmyb6r5nj4-powertop-2.9...
+moving /nix/store/y6xdx2462a1j2c48wjz98fzmyb6r5nj4-powertop-2.9/sbin/* to /nix/store/y6xdx2462a1j2c48wjz98fzmyb6r5nj4-powertop-2.9/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/3fkwr11sr93bb62f3x2a0i8hqqva59il-powertop-2.9-man
+gzipping man pages under /nix/store/3fkwr11sr93bb62f3x2a0i8hqqva59il-powertop-2.9-man/share/man/
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/3fkwr11sr93bb62f3x2a0i8hqqva59il-powertop-2.9-man
+checking for references to /build in /nix/store/3fkwr11sr93bb62f3x2a0i8hqqva59il-powertop-2.9-man...
+/nix/store/y6xdx2462a1j2c48wjz98fzmyb6r5nj4-powertop-2.9
+```
