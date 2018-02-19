@@ -1,73 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] pythonPackages.termstyle: 0.1.10 -> 0.1.11
-Date: Mon, 19 Feb 2018 19:12:10 +0000
-Message-ID: <35198.patch.09ae15ea50b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] pythonPackages.rednose: 1.2.1 -> 1.3.0
+Date: Mon, 19 Feb 2018 19:12:11 +0000
+Message-ID: <35198.patch.276fb965324d@nixpkgs.nixlore.dev>
 In-Reply-To: <35198@nixpkgs.nixlore.dev>
 References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/09ae15ea50b5cbd030234d8ba17cf7e6baebc674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/276fb965324d724fb012774401f4d15bce3bfea9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/termstyle/default.nix      | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +--------------
- 2 files changed, 21 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/termstyle/default.nix
+ .../python-modules/rednose/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +------------
+ 2 files changed, 25 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/rednose/default.nix
 
-diff --git a/pkgs/development/python-modules/termstyle/default.nix b/pkgs/development/python-modules/termstyle/default.nix
+diff --git a/pkgs/development/python-modules/rednose/default.nix b/pkgs/development/python-modules/rednose/default.nix
 new file mode 100644
-index 000000000000..0a1c4e764129
+index 000000000000..d9736dcb6f39
 --- /dev/null
-+++ b/pkgs/development/python-modules/termstyle/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/rednose/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, nose, six, colorama, termstyle }:
 +
 +buildPythonPackage rec {
-+  pname = "termstyle";
-+  version = "0.1.11";
++  pname = "rednose";
++  version = "1.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "ef74b83698ea014112040cf32b1a093c1ab3d91c4dd18ecc03ec178fd99c9f9f";
++    sha256 = "6da77917788be277b70259edc0bb92fc6f28fe268b765b4ea88206cc3543a3e1";
 +  };
 +
-+  # Only manual tests
-+  doCheck = false;
++  prePatch = ''
++    substituteInPlace setup.py --replace "six==1.10.0" "six>=1.10.0"
++  '';
++
++  checkInputs = [ six ];
++  propagatedBuildInputs = [ nose colorama termstyle ];
 +
 +  meta = with lib; {
-+    description = "Console colouring for python";
-+    homepage = "https://pypi.python.org/pypi/python-termstyle/0.1.10";
-+    license = licenses.bsdOriginal;
++    description = "A python nose plugin adding color to console results";
++    homepage = https://github.com/JBKahn/rednose;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af1df92efda2..8b0c64012c38 100644
+index 8b0c64012c38..1dd911525430 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20959,21 +20959,7 @@ EOF
-     };
-   };
+@@ -15028,22 +15028,7 @@ in {
  
--  termstyle = buildPythonPackage rec {
--    name = "python-termstyle-${version}";
--    version = "0.1.10";
+   redis = callPackage ../development/python-modules/redis { };
+ 
+-  rednose = buildPythonPackage rec {
+-    name = "rednose-${version}";
+-    version = "1.2.1";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-termstyle/${name}.tar.gz";
--      sha256 = "1qllzkx1alf14zcfapppf8w87si4cpa7lgjmdp3f5idzdyqnnapl";
+-      url = "mirror://pypi/r/rednose/${name}.tar.gz";
+-      sha256 = "0b0bsna217lr1nykyhl5fgjly15zhdvqd4prg4wy1zrgfv7al6m0";
 -    };
 -
 -    meta = {
--      description = "Console colouring for python";
--      homepage = "https://pypi.python.org/pypi/python-termstyle/0.1.10";
--      license = licenses.bsdOriginal;
+-      description = "A python nose plugin adding color to console results.";
 -    };
 -
+-    buildInputs = with self; [ nose six ];
+-    propagatedBuildInputs = with self; [ colorama termstyle ];
 -  };
-+  termstyle = callPackage ../development/python-modules/termstyle { };
++  rednose = callPackage ../development/python-modules/rednose { };
  
-   green = buildPythonPackage rec {
-     name = "green-${version}";
+   reikna = callPackage ../development/python-modules/reikna { };
+ 
