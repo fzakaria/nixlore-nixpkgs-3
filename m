@@ -1,27 +1,20 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
-Date: Mon, 19 Feb 2018 21:12:47 +0000
-Message-ID: <35127.rc169172581@nixpkgs.nixlore.dev>
-In-Reply-To: <35127.patch.6dcf21f400e6@nixpkgs.nixlore.dev>
-References: <35127@nixpkgs.nixlore.dev> <35127.patch.6dcf21f400e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [CI-test] jekyll: Update the dependencies
+Date: Mon, 19 Feb 2018 21:13:02 +0000
+Message-ID: <35199.c366803920@nixpkgs.nixlore.dev>
+In-Reply-To: <35199@nixpkgs.nixlore.dev>
+References: <35199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#discussion_r169172581
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35199#issuecomment-366803920
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/openvswitch/default.nix b/pkgs/os-specific/linux/openvswitch/default.nix
-> @@ -36,26 +37,27 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    substituteInPlace $out/share/openvswitch/scripts/ovs-monitor-ipsec \
-> -      --replace "UnixctlServer.create(None)" "UnixctlServer.create(os.environ['UNIXCTLPATH'])"
-> -    substituteInPlace $out/share/openvswitch/scripts/ovs-monitor-ipsec \
-> -      --replace "self.psk_file" "root_prefix + self.psk_file"
-> -    substituteInPlace $out/share/openvswitch/scripts/ovs-monitor-ipsec \
-> -      --replace "self.cert_dir" "root_prefix + self.cert_dir"
-> -  '';
-> +  # ovs-monitor-ipsec removed in ovs: 2b02d770c4cb381ec32cd4b7b1e991c42b448884
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35199&attempt_id=7f507509-5f4b-42f0-89cd-04251ef8ca58)
 
-No need to leave this as a comment since the command was removed
+Partial log (click to expand)
+```
+/nix/store/84p6mnccvlz8x6a72f3dvkypffhhl9a6-jekyll-3.7.2
+```
