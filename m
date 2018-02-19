@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/networking-interfaces: make static routes configurable
-Date: Mon, 19 Feb 2018 15:54:07 +0000
-Message-ID: <27688.c366733042@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2018 18:45:00 +0000
+Message-ID: <27688.c366775359@nixpkgs.nixlore.dev>
 In-Reply-To: <27688@nixpkgs.nixlore.dev>
 References: <27688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688#issuecomment-366733042
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688#issuecomment-366775359
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #35185.
+Thank you for the fix.
