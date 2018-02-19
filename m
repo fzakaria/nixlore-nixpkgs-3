@@ -1,57 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/26] pythonPackages.natsort: fix tests
-Date: Mon, 19 Feb 2018 19:12:20 +0000
-Message-ID: <35198.patch.d3a347547cf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/26] pythonPackages.text-unidecode: init at 1.1
+Date: Mon, 19 Feb 2018 19:12:21 +0000
+Message-ID: <35198.patch.35ee24f96654@nixpkgs.nixlore.dev>
 In-Reply-To: <35198@nixpkgs.nixlore.dev>
 References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/d3a347547cf65814056de53c046a765e96a82771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/35ee24f9665489c61b5196296c4e3c96454de1e8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A coverage report is definitely not needed for Nixpkgs.
 ---
- pkgs/development/python-modules/natsort/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../python-modules/text-unidecode/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/text-unidecode/default.nix
 
-diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
-index a5940ed6c9f6..3e4b0d1368b7 100644
---- a/pkgs/development/python-modules/natsort/default.nix
-+++ b/pkgs/development/python-modules/natsort/default.nix
-@@ -1,12 +1,9 @@
- { lib
- , buildPythonPackage
- , pythonOlder
--, isPy35
--, isPy36
- , fetchPypi
- , hypothesis
- , pytestcache
--, pytestcov
- , pytestflakes
- , pytestpep8
- , pytest
-@@ -19,10 +16,9 @@ buildPythonPackage rec {
-   pname = "natsort";
-   version = "5.2.0";
+diff --git a/pkgs/development/python-modules/text-unidecode/default.nix b/pkgs/development/python-modules/text-unidecode/default.nix
+new file mode 100644
+index 000000000000..79ee34c733bc
+--- /dev/null
++++ b/pkgs/development/python-modules/text-unidecode/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi, pytest }:
++
++buildPythonPackage rec {
++  pname = "text-unidecode";
++  version = "1.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1l081m1w8ibbx684ca71ibdy68iwqsivy6rf6yqvysdclzldbbyh";
++  };
++
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    py.test
++  '';
++
++  meta = with lib; {
++    description = "The most basic Text::Unidecode port";
++    homepage = https://github.com/kmike/text-unidecode;
++    license = licenses.artistic1;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8cf6998420e9..0ad8cdb5c53d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15973,6 +15973,8 @@ in {
  
--  buildInputs = [
-+  checkInputs = [
-     hypothesis
-     pytestcache
--    pytestcov
-     pytestflakes
-     pytestpep8
-     pytest
-@@ -41,7 +37,7 @@ buildPythonPackage rec {
-   # testing based on project's tox.ini
-   checkPhase = ''
-     pytest --doctest-modules natsort
--    pytest --flakes --pep8 --cov natsort --cov-report term-missing
-+    pytest --flakes --pep8
-   '';
+   stevedore = callPackage ../development/python-modules/stevedore {};
  
-   meta = {
++  text-unidecode = callPackage ../development/python-modules/text-unidecode { };
++
+   Theano = callPackage ../development/python-modules/Theano rec {
+     cudaSupport = pkgs.config.cudaSupport or false;
+     cudnnSupport = cudaSupport;
