@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.1 -> 2.16.2
-Date: Mon, 19 Feb 2018 01:29:55 +0000
-Message-ID: <35147.c366568247@nixpkgs.nixlore.dev>
-In-Reply-To: <35147@nixpkgs.nixlore.dev>
-References: <35147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: Bump default to 4.15.
+Date: Mon, 19 Feb 2018 01:31:56 +0000
+Message-ID: <35150.c366568465@nixpkgs.nixlore.dev>
+In-Reply-To: <35150@nixpkgs.nixlore.dev>
+References: <35150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35147#issuecomment-366568247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35150#issuecomment-366568465
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build git
+Will binaries built using newer headers have problems executing on older kernels?
