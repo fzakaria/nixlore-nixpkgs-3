@@ -1,30 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "xurei" <xurei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] perlPackages.Gtk2: limit to linux
-Date: Mon, 19 Feb 2018 15:41:07 +0000
-Message-ID: <35182.patch.b2f92c5daa95@nixpkgs.nixlore.dev>
-In-Reply-To: <35182@nixpkgs.nixlore.dev>
-References: <35182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-Gtk2TrayIcon: init at 0.06
+Date: Mon, 19 Feb 2018 15:42:09 +0000
+Message-ID: <35183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35182/commits/b2f92c5daa9516fee60f550670b1e670f4bddedc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35183
 X-GitHub-Login: xurei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fc66cc7739ce..4bcf8445a5ea 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6289,6 +6289,7 @@ let self = _self // overrides; _self = with self; {
-       homepage = http://gtk2-perl.sourceforge.net/;
-       description = "Perl interface to the 2.x series of the Gimp Toolkit library";
-       license = stdenv.lib.licenses.lgpl21Plus;
-+      platforms   = stdenv.lib.platforms.linux;
-     };
-   };
- 
+Add Gtk2::TrayIcon module from CPAN.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35183
+base-commit: 1e23a5a6e916ad5992916d7517af7b4fa928c812
