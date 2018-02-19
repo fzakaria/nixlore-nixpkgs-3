@@ -1,76 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] pythonPackages.xdot: move expression
-Date: Mon, 19 Feb 2018 19:12:14 +0000
-Message-ID: <35198.patch.fac32de1db78@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] pythonPackages.green: 2.3.0 -> 2.12.0
+Date: Mon, 19 Feb 2018 19:12:15 +0000
+Message-ID: <35198.patch.2bdee9b0c387@nixpkgs.nixlore.dev>
 In-Reply-To: <35198@nixpkgs.nixlore.dev>
 References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/fac32de1db78aca0be8bd523162bf5e3eced5bdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/2bdee9b0c3877ff8d95239ff80c6bcb1ad8fa213
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xdot/default.nix           | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +---------------
- 2 files changed, 22 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/xdot/default.nix
+ .../python-modules/green/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 27 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/green/default.nix
 
-diff --git a/pkgs/development/python-modules/xdot/default.nix b/pkgs/development/python-modules/xdot/default.nix
+diff --git a/pkgs/development/python-modules/green/default.nix b/pkgs/development/python-modules/green/default.nix
 new file mode 100644
-index 000000000000..526376a41632
+index 000000000000..fa09e4ded214
 --- /dev/null
-+++ b/pkgs/development/python-modules/xdot/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, wrapGAppsHook, gobjectIntrospection, pygobject3, graphviz, gnome3 }:
++++ b/pkgs/development/python-modules/green/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k, colorama, coverage, termstyle, unidecode, mock, backports_shutil_get_terminal_size }:
 +
 +buildPythonPackage rec {
-+  pname = "xdot";
-+  version = "0.9";
++  pname = "green";
++  version = "2.12.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "01v9vmgdxz1q2m2vq2b4aqx4ycw7grc0l4is673ygvyg9rk02dx3";
++    sha256 = "8cdd2934eff754c9664f373ee0d77cb1cb35dbbf3b719b8ae3b059718db875df";
 +  };
 +
-+  nativeBuildInputs = [ wrapGAppsHook ];
-+  propagatedBuildInputs = [ gobjectIntrospection pygobject3 graphviz gnome3.gtk ];
++  prePatch = ''
++    # See https://github.com/CleanCut/green/pull/182
++    substituteInPlace setup.py --replace python-termstyle termstyle
++  '';
++
++  propagatedBuildInputs = [
++    colorama coverage termstyle unidecode
++  ] ++ lib.optionals (!isPy3k) [ mock backports_shutil_get_terminal_size ];
 +
 +  meta = with lib; {
-+    description = "xdot.py is an interactive viewer for graphs written in Graphviz's dot";
-+    homepage = https://github.com/jrfonseca/xdot.py;
-+    license = licenses.lgpl3Plus;
++    description = "Python test runner";
++    homepage = https://github.com/CleanCut/green;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1dd911525430..48eb47890f2c 100644
+index 48eb47890f2c..8cf6998420e9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18320,23 +18320,7 @@ EOF
+@@ -20930,23 +20930,7 @@ EOF
  
-   persistent = callPackage ../development/python-modules/persistent {};
+   termstyle = callPackage ../development/python-modules/termstyle { };
  
--  xdot = buildPythonPackage rec {
--    name = "xdot-0.9";
--
+-  green = buildPythonPackage rec {
+-    name = "green-${version}";
+-    version = "2.3.0";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/x/xdot/${name}.tar.gz";
--      sha256 = "01v9vmgdxz1q2m2vq2b4aqx4ycw7grc0l4is673ygvyg9rk02dx3";
+-      url = "mirror://pypi/g/green/${name}.tar.gz";
+-      sha256 = "1888khfl9yxb8yfxq9b48dxwplqlxx8s0l530z5j7c6bx74v08b4";
 -    };
 -
--    nativeBuildInputs = with pkgs; [ wrapGAppsHook ];
--    propagatedBuildInputs = with self; [ pkgs.gobjectIntrospection pygobject3 pkgs.graphviz pkgs.gnome3.gtk ];
+-    propagatedBuildInputs = with self; [ termstyle colorama ];
+-    buildInputs = with self; [ mock ];
 -
 -    meta = {
--      description = "xdot.py is an interactive viewer for graphs written in Graphviz's dot";
--      homepage = https://github.com/jrfonseca/xdot.py;
--      license = licenses.lgpl3Plus;
+-      description = "Python test runner";
+-      homepage = "https://github.com/CleanCut/green";
+-      license = licenses.mit;
 -    };
 -  };
-+  xdot = callPackage ../development/python-modules/xdot { };
++  green = callPackage ../development/python-modules/green { };
  
-   zetup = callPackage ../development/python-modules/zetup { };
+   topydo = throw "python3Packages.topydo was moved to topydo"; # 2017-09-22
  
