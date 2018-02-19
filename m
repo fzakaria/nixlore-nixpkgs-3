@@ -1,36 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: pin voluptuous version
-Date: Mon, 19 Feb 2018 12:09:09 +0000
-Message-ID: <35174.patch.edee98a9d18e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: pin voluptuous version
+Date: Mon, 19 Feb 2018 12:37:39 +0000
+Message-ID: <35174.c366681394@nixpkgs.nixlore.dev>
 In-Reply-To: <35174@nixpkgs.nixlore.dev>
 References: <35174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35174/commits/edee98a9d18e1e8130b0decc7505e51bf986f2e1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35174#issuecomment-366681394
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35174&attempt_id=f68a8b91-37db-4902-9820-efca41d1c1ba)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index edc3539b0bdf..cb9424ad5cfc 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -28,6 +28,13 @@ let
-           sha256 = "14zbnbn53yvrpv79ch6n02myq9b4winjkaykzi356sfqb7f3d16g";
-         };
-       });
-+      voluptuous = super.voluptuous.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.10.5";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "15i3gaap8ilhpbah1ffc6q415wkvliqxilc6s69a4rinvkw6cx3s";
-+        };
-+      });
-       hass-frontend = super.callPackage ./frontend.nix { };
-     };
-   };
+Partial log (click to expand)
+```
+running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3t28w52p
+running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmpldlys8k8
+running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmpa4egxhaz
+running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3bu79e54
+running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3p59pwlm
+running=/nix/store/wycb0gaw85205vff7csx4hy52vz4qxn8-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp3btn9ycd
+Ran 114 tests in 0.123s
+PASSED (id=0)
+cannot build derivation ‘/nix/store/yd0vad2s16yl8sdx3vnkw8wv8wf929pf-homeassistant-0.63.3.drv’: 3 dependencies couldn't be built
+error: build of ‘/nix/store/yd0vad2s16yl8sdx3vnkw8wv8wf929pf-homeassistant-0.63.3.drv’ failed
+```
