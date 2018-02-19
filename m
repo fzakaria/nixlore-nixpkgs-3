@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{4,5}: musl compat
-Date: Mon, 19 Feb 2018 19:22:36 +0000
-Message-ID: <35195.c366782850@nixpkgs.nixlore.dev>
-In-Reply-To: <35195@nixpkgs.nixlore.dev>
-References: <35195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [RDY] pythonPackages.cmd2: 0.7.7 -> 0.8.0
+Date: Mon, 19 Feb 2018 19:25:31 +0000
+Message-ID: <35162.c366783423@nixpkgs.nixlore.dev>
+In-Reply-To: <35162@nixpkgs.nixlore.dev>
+References: <35162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35195#issuecomment-366782850
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35162#issuecomment-366783423
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0 rebuilds folks, you've got nothing to lose! :smiling_imp:
+@teto Maybe you could open an upstream issue about the failing tests.
