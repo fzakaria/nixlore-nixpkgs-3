@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swift: 3.1.1 -> 4.0.3
-Date: Mon, 19 Feb 2018 03:58:23 +0000
-Message-ID: <34893.c366583561@nixpkgs.nixlore.dev>
-In-Reply-To: <34893@nixpkgs.nixlore.dev>
-References: <34893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
+Date: Mon, 19 Feb 2018 07:37:20 +0000
+Message-ID: <34645.c366609417@nixpkgs.nixlore.dev>
+In-Reply-To: <34645@nixpkgs.nixlore.dev>
+References: <34645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34893#issuecomment-366583561
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#issuecomment-366609417
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know what the cause is, but the 'ar' is a broken link it appears, at least on this branch (haven't tried it post-merge yet).  Is that what you're seeing?
+Oh, right, I looked wrong, into still-failing instead of newly-failing.
