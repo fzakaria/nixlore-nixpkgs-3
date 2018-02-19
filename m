@@ -1,41 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pytest-mock: fix build
-Date: Mon, 19 Feb 2018 10:47:42 +0000
-Message-ID: <35170.patch.8cd528d10de3@nixpkgs.nixlore.dev>
-In-Reply-To: <35170@nixpkgs.nixlore.dev>
-References: <35170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [RDY] pythonPackages.cmd2: 0.7.7 -> 0.8.0
+Date: Mon, 19 Feb 2018 10:50:04 +0000
+Message-ID: <35162.rc169041051@nixpkgs.nixlore.dev>
+In-Reply-To: <35162.patch.dfcba8a8e752@nixpkgs.nixlore.dev>
+References: <35162@nixpkgs.nixlore.dev> <35162.patch.dfcba8a8e752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35170/commits/8cd528d10de3e868664c67dd2df8e9f68899039f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35162#discussion_r169041051
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This applies the following patch: https://github.com/pytest-dev/pytest-mock/pull/107
----
- pkgs/development/python-modules/pytest-mock/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
+> @@ -0,0 +1,25 @@
+> +{stdenv, fetchurl, buildPythonPackage, pyperclip, six, pyparsing}:
+> +buildPythonPackage rec {
+> +  pname = "cmd2";
+> +  version = "0.8.0";
+> +
+> +  src = fetchurl {
 
-diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
-index 51ec2a1f4cbc..6b852583c7ed 100644
---- a/pkgs/development/python-modules/pytest-mock/default.nix
-+++ b/pkgs/development/python-modules/pytest-mock/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, pytest, mock, setuptools_scm }:
-+{ lib, buildPythonPackage, fetchPypi, fetchpatch, isPy3k, pytest, mock, setuptools_scm }:
- 
- buildPythonPackage rec {
-   pname = "pytest-mock";
-@@ -9,6 +9,11 @@ buildPythonPackage rec {
-     sha256 = "8ed6c9ac6b7565b226b4da2da48876c9198d76401ec8d9c5e4c69b45423e33f8";
-   };
- 
-+  patches = fetchpatch {
-+    url = "${meta.homepage}/pull/107.patch";
-+    sha256 = "07p7ra6lilfv04wyxc855zmfwxvnpmi9s0v6vh5bx769cj9jwxck";
-+  };
-+
-   propagatedBuildInputs = [ pytest ] ++ lib.optional (!isPy3k) mock;
-   nativeBuildInputs = [ setuptools_scm ];
- 
+Please use `fetchPypi` instead.
