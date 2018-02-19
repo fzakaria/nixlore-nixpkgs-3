@@ -1,49 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] pythonPackages.mysql_connector_repackaged: uninit
-Date: Mon, 19 Feb 2018 19:12:30 +0000
-Message-ID: <35198.patch.198bdf39b6b6@nixpkgs.nixlore.dev>
-In-Reply-To: <35198@nixpkgs.nixlore.dev>
-References: <35198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replace: split man output
+Date: Mon, 19 Feb 2018 19:14:03 +0000
+Message-ID: <35196.c366781203@nixpkgs.nixlore.dev>
+In-Reply-To: <35196@nixpkgs.nixlore.dev>
+References: <35196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198/commits/198bdf39b6b61e86cc9a50507e47e575aaf93e82
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35196#issuecomment-366781203
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package has last been updated in 2012.
-There is now also pythonPackages.mysql-connector.
----
- pkgs/top-level/python-packages.nix | 18 ------------------
- 1 file changed, 18 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35196&attempt_id=95aaaa15-c780-4c90-be9e-e68b7ff8fc93)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d4a8f4411759..1551973296af 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10814,24 +10814,6 @@ in {
- 
-   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
- 
--  mysql_connector_repackaged = buildPythonPackage rec {
--    name = "mysql-connector-repackaged-0.3.1";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mysql-connector-repackaged/${name}.tar.gz";
--      sha256 = "170fbf11c54def1b5fcc919be0a890b760bb2eca81f56123a5dda0c69b5b099e";
--    };
--
--    # Judging from SyntaxError
--    disabled = isPy3k;
--
--    meta = {
--      maintainers = with maintainers; [ garbas domenkozar ];
--      platforms = platforms.linux;
--    };
--  };
--
--
-   namebench = buildPythonPackage (rec {
-     name = "namebench-1.3.1";
-     disabled = isPy3k || isPyPy;
+Partial log (click to expand)
+```
+strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dq2x377y83i1nj87yg5f4vpbyirgclm4-replace-2.24/bin
+patching script interpreter paths in /nix/store/dq2x377y83i1nj87yg5f4vpbyirgclm4-replace-2.24
+checking for references to /build in /nix/store/dq2x377y83i1nj87yg5f4vpbyirgclm4-replace-2.24...
+shrinking RPATHs of ELF executables and libraries in /nix/store/dx663c25vglr6b5hp9dbdhb67b7xmmvc-replace-2.24-man
+gzipping man pages under /nix/store/dx663c25vglr6b5hp9dbdhb67b7xmmvc-replace-2.24-man/share/man/
+strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/dx663c25vglr6b5hp9dbdhb67b7xmmvc-replace-2.24-man
+checking for references to /build in /nix/store/dx663c25vglr6b5hp9dbdhb67b7xmmvc-replace-2.24-man...
+/nix/store/dq2x377y83i1nj87yg5f4vpbyirgclm4-replace-2.24
+```
