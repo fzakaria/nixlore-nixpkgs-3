@@ -1,23 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman : 5.5.2 -> 5.5.3
-Date: Tue, 20 Feb 2018 07:03:05 +0000
-Message-ID: <35201.rc169230611@nixpkgs.nixlore.dev>
-In-Reply-To: <35201.patch.844c468b8f53@nixpkgs.nixlore.dev>
-References: <35201@nixpkgs.nixlore.dev> <35201.patch.844c468b8f53@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restic: 0.8.1 -> 0.8.2
+Date: Tue, 20 Feb 2018 07:11:12 +0000
+Message-ID: <35212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35201#discussion_r169230611
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35212
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
-> @@ -16,10 +16,15 @@ stdenv.mkDerivation rec {
->  
->    buildPhase = ":";   # nothing to build
->  
-> +  icon = fetchurl {
-> +    url = "https://www.getpostman.com/img-rebrand/logo.png";
+###### Motivation for this change
 
-This looks likely to break in the future.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35212
+base-commit: 507a3a9a39d772c51a76ce4598042d57f45e2ed0
