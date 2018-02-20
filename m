@@ -1,63 +1,75 @@
 From: =?utf-8?q?Nicol=C3=B2_Balzarotti?= <anothersms@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dmenu-python: init at 0.2.1
-Date: Tue, 20 Feb 2018 22:55:43 +0000
-Message-ID: <35252.patch.7c14e8ba0431@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] papis: 0.5.2 -> 0.5.3
+Date: Tue, 20 Feb 2018 22:55:44 +0000
+Message-ID: <35252.patch.43860cc5147c@nixpkgs.nixlore.dev>
 In-Reply-To: <35252@nixpkgs.nixlore.dev>
 References: <35252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35252/commits/7c14e8ba043133a786de4a76060c6095a51abfb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35252/commits/43860cc5147c460f5e6baa993c4f7fff05499c09
 X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dmenu/default.nix          | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/dmenu/default.nix
+ pkgs/tools/misc/papis/default.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dmenu/default.nix b/pkgs/development/python-modules/dmenu/default.nix
-new file mode 100644
-index 000000000000..d7ec8161ef5e
---- /dev/null
-+++ b/pkgs/development/python-modules/dmenu/default.nix
-@@ -0,0 +1,24 @@
-+{ buildPythonPackage, lib, fetchPypi, dmenu }:
-+
-+buildPythonPackage rec {
-+  pname = "dmenu-python";
-+  version = "0.2.1";
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "dmenu";
-+    sha256 = "06v2fq0ciallbib7sbk4kncj0n3gdqp1kz8n5k2669x49wyh34wm";
-+  };
-+
-+  propagatedBuildInputs = [ dmenu ];
-+
-+  # No tests existing
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A Python wrapper for dmenu";
-+    homepage = http://dmenu.readthedocs.io;
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.nico202 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c3e2e99c9432..ba4caee70148 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3922,6 +3922,8 @@ in {
+diff --git a/pkgs/tools/misc/papis/default.nix b/pkgs/tools/misc/papis/default.nix
+index de69712eb5ee..98713c571401 100644
+--- a/pkgs/tools/misc/papis/default.nix
++++ b/pkgs/tools/misc/papis/default.nix
+@@ -1,39 +1,43 @@
+ { buildPythonApplication, lib, fetchFromGitHub
+ , argcomplete, arxiv2bib, beautifulsoup4, bibtexparser
+-, configparser, habanero, papis-python-rofi, pylibgen
+-, prompt_toolkit, pyparser, python_magic, pyyaml
+-, requests, unidecode, urwid, vobject, tkinter
++, configparser, dmenu-python, habanero, papis-python-rofi
++, pylibgen, prompt_toolkit, pyparser, pytest, python_magic
++, pyyaml, requests, unidecode, urwid, vobject, tkinter
+ , vim
+ }:
  
-   discogs_client = callPackage ../development/python-modules/discogs_client { };
+ buildPythonApplication rec {
+   pname = "papis";
+-  version = "0.5.2";
++  version = "0.5.3";
  
-+  dmenu-python = callPackage ../development/python-modules/dmenu { };
+   # Missing tests on Pypi
+   src = fetchFromGitHub {
+     owner = "alejandrogallo";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0cw6ajdaknijka3j2bkkkn0bcxqifk825kq0a0rdbbmc6661pgxb";
++    sha256 = "1yc4ilb7bw099pi2vwawyf8mi0n1kp87wgwgwcwc841ibq62q8ic";
+   };
+ 
+   postPatch = "sed -i 's/configparser>=3.0.0/# configparser>=3.0.0/' setup.py";
+ 
+   propagatedBuildInputs = [
+     argcomplete arxiv2bib beautifulsoup4 bibtexparser
+-    configparser habanero papis-python-rofi pylibgen
+-    prompt_toolkit pyparser python_magic pyyaml
++    configparser dmenu-python habanero papis-python-rofi
++    pylibgen prompt_toolkit pyparser python_magic pyyaml
+     requests unidecode urwid vobject tkinter
+     vim
+   ];
+ 
++  checkInputs = [ pytest ];
 +
-   dnspython = callPackage ../development/python-modules/dnspython { };
-   dns = self.dnspython; # Alias for compatibility, 2017-12-10
+   # Papis tries to create the config folder under $HOME during the tests
+-  preCheck = ''
++  checkPhase = ''
+     mkdir -p check-phase
+     export HOME=$(pwd)/check-phase
+-  '';
  
++    make test
++    make test-non-pythonic
++  '';
+ 
+   meta = {
+     description = "Powerful command-line document and bibliography manager";
