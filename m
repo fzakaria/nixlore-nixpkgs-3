@@ -1,57 +1,29 @@
-From: "Michael Fellinger" <michael.fellinger@xing.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update rubygems version
-Date: Tue, 20 Feb 2018 15:52:03 +0000
-Message-ID: <35224.patch.86f336eead76@nixpkgs.nixlore.dev>
-In-Reply-To: <35224@nixpkgs.nixlore.dev>
-References: <35224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zam-plugins: 3.9 -> 3.10
+Date: Tue, 20 Feb 2018 15:52:06 +0000
+Message-ID: <35130.c367021919@nixpkgs.nixlore.dev>
+In-Reply-To: <35130@nixpkgs.nixlore.dev>
+References: <35130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35224/commits/86f336eead76a2822221a6e86f7296db70ea5b5b
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35130#issuecomment-367021919
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/default.nix      | 7 ++++++-
- pkgs/development/interpreters/ruby/rubygems-src.nix | 4 ++--
- 2 files changed, 8 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35130&attempt_id=8570935a-6b93-41c9-ba12-03b45c708c99)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index a53df02f9b9b..4ebc488d9988 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -136,6 +136,12 @@ let
-           ++ op (stdenv.hostPlatform != stdenv.buildPlatform)
-              "--with-baseruby=${buildRuby}";
- 
-+        preInstall = ''
-+          # Ruby installs gems here itself now.
-+          mkdir -pv "$out/${passthru.gemPath}"
-+          export GEM_HOME="$out/${passthru.gemPath}"
-+        '';
-+
-         installFlags = stdenv.lib.optionalString docSupport "install-doc";
-         # Bundler tries to create this directory
-         postInstall = ''
-@@ -148,7 +154,6 @@ let
-           sed -i '/NROFF/d' $out/lib/ruby/*/*/rbconfig.rb
- 
-           # Bundler tries to create this directory
--          mkdir -pv $out/${passthru.gemPath}
-           mkdir -p $out/nix-support
-           cat > $out/nix-support/setup-hook <<EOF
-           addGemPath() {
-diff --git a/pkgs/development/interpreters/ruby/rubygems-src.nix b/pkgs/development/interpreters/ruby/rubygems-src.nix
-index 99870e6ba2ca..cb36c96a4c52 100644
---- a/pkgs/development/interpreters/ruby/rubygems-src.nix
-+++ b/pkgs/development/interpreters/ruby/rubygems-src.nix
-@@ -1,6 +1,6 @@
- { fetchurl
--, version ? "2.6.13"
--, sha256 ? "1j98ww8cz9y4wwshg7p4i4acrmls3ywkyj1nlkh4k3bywwm50hfh"
-+, version ? "2.7.6"
-+, sha256 ? "1sqy6z1kngq91nxmv1hw4xhw1ycwx9s76hfbpcdlgkm9haji9xv7"
- }:
- fetchurl {
-   url = "http://production.cf.rubygems.org/rubygems/rubygems-${version}.tgz";
+Partial log (click to expand)
+```
+shrinking /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10/lib/lv2/ZamGateX2.lv2/ZamGateX2_dsp.so
+shrinking /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10/lib/lv2/ZamComp.lv2/ZamComp_dsp.so
+shrinking /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10/lib/lv2/ZamComp.lv2/ZamComp_ui.so
+shrinking /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10/lib/lv2/ZamTube.lv2/ZamTube_ui.so
+shrinking /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10/lib/lv2/ZamTube.lv2/ZamTube_dsp.so
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10/lib  /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10/bin 
+patching script interpreter paths in /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10
+checking for references to /tmp/nix-build-zam-plugins-3.10.drv-0 in /nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10...
+/nix/store/dv3y1y6k6v2z14w9xvz1sm6qknprxc4p-zam-plugins-3.10
+```
