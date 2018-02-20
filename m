@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeTest: Only allow test names of up to 50 characters
-Date: Tue, 20 Feb 2018 14:36:17 +0000
-Message-ID: <35173.merged.1519137377@nixpkgs.nixlore.dev>
-In-Reply-To: <35173@nixpkgs.nixlore.dev>
-References: <35173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: init at 1.8.6
+Date: Tue, 20 Feb 2018 14:37:27 +0000
+Message-ID: <35103.c366996764@nixpkgs.nixlore.dev>
+In-Reply-To: <35103@nixpkgs.nixlore.dev>
+References: <35103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35173
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35103#issuecomment-366996764
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c9a8d6805620a6e429b88a92cfa2aa857871dc9.
+Thank you!
