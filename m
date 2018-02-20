@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages update: asn1ate and asn2quickder
-Date: Tue, 20 Feb 2018 12:26:36 +0000
-Message-ID: <34161.c366961967@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 12:27:10 +0000
+Message-ID: <34161.merged.1519129630@nixpkgs.nixlore.dev>
 In-Reply-To: <34161@nixpkgs.nixlore.dev>
 References: <34161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161#issuecomment-366961967
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34161
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34161&attempt_id=007e52fa-e997-4b3d-a773-2571693f153c)
-
-Partial log (click to expand)
-```
-Package ‘quickder-1.2-6’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/quickder/default.nix:53 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Merged into master as 825ff649b59ac3a7aa2ecb099c5f5c655f260178.
