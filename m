@@ -1,29 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: 2017-10-29 -> 1.11.0
-Date: Tue, 20 Feb 2018 21:17:01 +0000
-Message-ID: <35240.c367122332@nixpkgs.nixlore.dev>
-In-Reply-To: <35240@nixpkgs.nixlore.dev>
-References: <35240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgis: get rid of composableDerivation
+Date: Tue, 20 Feb 2018 21:19:37 +0000
+Message-ID: <35243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35240#issuecomment-367122332
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35243
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35240&attempt_id=302001c0-1827-4566-80ad-3124b7cac6ae)
+In this change composableDerivation is removed in favor of
+stdenv.mkDerivation.
 
-Partial log (click to expand)
-```
-/nix/store/z9zg61jxxk2cibmrm3a8mchga8d3zv4i-rustup-1.11.0/bin /build/source
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z9zg61jxxk2cibmrm3a8mchga8d3zv4i-rustup-1.11.0
-shrinking /nix/store/z9zg61jxxk2cibmrm3a8mchga8d3zv4i-rustup-1.11.0/bin/rustup
-strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z9zg61jxxk2cibmrm3a8mchga8d3zv4i-rustup-1.11.0/bin
-patching script interpreter paths in /nix/store/z9zg61jxxk2cibmrm3a8mchga8d3zv4i-rustup-1.11.0
-checking for references to /build in /nix/store/z9zg61jxxk2cibmrm3a8mchga8d3zv4i-rustup-1.11.0...
-/nix/store/z9zg61jxxk2cibmrm3a8mchga8d3zv4i-rustup-1.11.0
-```
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/18763
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35243
+base-commit: 24d28874aaa8602b36d0aa13864eac7900d79460
