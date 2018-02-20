@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] virtmanager: 1.4.3 -> 1.5.0, cleanup dependencies
-Date: Tue, 20 Feb 2018 12:06:21 +0000
-Message-ID: <35151.c366957344@nixpkgs.nixlore.dev>
-In-Reply-To: <35151@nixpkgs.nixlore.dev>
-References: <35151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildkite-agent service: declarative hooks and extraConfig option
+Date: Tue, 20 Feb 2018 12:08:53 +0000
+Message-ID: <35129.c366957934@nixpkgs.nixlore.dev>
+In-Reply-To: <35129@nixpkgs.nixlore.dev>
+References: <35129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151#issuecomment-366957344
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35129#issuecomment-366957934
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build virtmanager
+Thanks @zimbatm @domenkozar :-)
