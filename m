@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] z88dk: init at unstable-2018-02-20
-Date: Tue, 20 Feb 2018 21:54:33 +0000
-Message-ID: <35244.c367133461@nixpkgs.nixlore.dev>
-In-Reply-To: <35244@nixpkgs.nixlore.dev>
-References: <35244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cram: fix tests
+Date: Tue, 20 Feb 2018 21:55:37 +0000
+Message-ID: <35191.c367133759@nixpkgs.nixlore.dev>
+In-Reply-To: <35191@nixpkgs.nixlore.dev>
+References: <35191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35244#issuecomment-367133461
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35191#issuecomment-367133759
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35244&attempt_id=46204fcd-9394-4501-a02a-6cb34d5aec2a)
-
-Partial log (click to expand)
-```
-Package ‘z88dk-20180217’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/compilers/z88dk/default.nix:45 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Included in https://github.com/NixOS/nixpkgs/pull/35198.
