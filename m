@@ -1,66 +1,27 @@
-From: =?utf-8?q?Nicol=C3=B2_Balzarotti?= <anothersms@gmail.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] papis: fix tests
-Date: Tue, 20 Feb 2018 22:55:45 +0000
-Message-ID: <35252.patch.00c59077e215@nixpkgs.nixlore.dev>
-In-Reply-To: <35252@nixpkgs.nixlore.dev>
-References: <35252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcal: init at 1.7
+Date: Tue, 20 Feb 2018 22:56:42 +0000
+Message-ID: <35230.rc169487888@nixpkgs.nixlore.dev>
+In-Reply-To: <35230.rc169474562@nixpkgs.nixlore.dev>
+References: <35230@nixpkgs.nixlore.dev> <35230.rc169474562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35252/commits/00c59077e2156f92c4f0d9af0e9f3fb9cf9a02f8
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35230#discussion_r169487888
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/papis/default.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/science/math/bcal/default.nix b/pkgs/applications/science/math/bcal/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  nativeBuildInputs = [ python3Packages.pytest ];
+> +
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    python3 -m pytest test.py
+> +  '';
+> +
+> +  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
 
-diff --git a/pkgs/tools/misc/papis/default.nix b/pkgs/tools/misc/papis/default.nix
-index 98713c571401..49c57ab8dc90 100644
---- a/pkgs/tools/misc/papis/default.nix
-+++ b/pkgs/tools/misc/papis/default.nix
-@@ -1,4 +1,4 @@
--{ buildPythonApplication, lib, fetchFromGitHub
-+{ buildPythonApplication, lib, fetchFromGitHub, bashInteractive
- , argcomplete, arxiv2bib, beautifulsoup4, bibtexparser
- , configparser, dmenu-python, habanero, papis-python-rofi
- , pylibgen, prompt_toolkit, pyparser, pytest, python_magic
-@@ -12,13 +12,16 @@ buildPythonApplication rec {
- 
-   # Missing tests on Pypi
-   src = fetchFromGitHub {
--    owner = "alejandrogallo";
-+    owner = "papis";
-     repo = pname;
-     rev = "v${version}";
-     sha256 = "1yc4ilb7bw099pi2vwawyf8mi0n1kp87wgwgwcwc841ibq62q8ic";
-   };
- 
--  postPatch = "sed -i 's/configparser>=3.0.0/# configparser>=3.0.0/' setup.py";
-+  postPatch = ''
-+    sed -i 's/configparser>=3.0.0/# configparser>=3.0.0/' setup.py
-+    patchShebangs tests
-+  '';
- 
-   propagatedBuildInputs = [
-     argcomplete arxiv2bib beautifulsoup4 bibtexparser
-@@ -33,10 +36,16 @@ buildPythonApplication rec {
-   # Papis tries to create the config folder under $HOME during the tests
-   checkPhase = ''
-     mkdir -p check-phase
--    export HOME=$(pwd)/check-phase
-+    export PATH=$out/bin:$PATH
-+    # Still don't know why this fails
-+    sed -i 's/--set dir=hello //' tests/bash/test_default.sh
- 
-+    # This test has been disabled since it requires a network connaction
-+    sed -i 's/test_downloader_getter(self):/disabled_test_downloader_getter(self):/' papis/downloaders/tests/test_main.py
-+
-+    export HOME=$(pwd)/check-phase
-     make test
--    make test-non-pythonic
-+    SH=${bashInteractive}/bin/bash make test-non-pythonic
-   '';
- 
-   meta = {
+OK, thank you. Let's see if this works. Additionally, If I'm not mistaken the `-m64` flag leaves us only with `x86_64` systems which is why `aarch64` fails. How would I best go on with specifiying this in the meta section?
