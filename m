@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/eval-config: document NIXOS_EXTRA_MODULE_PATH
-Date: Tue, 20 Feb 2018 15:27:00 +0000
-Message-ID: <31418.c367013447@nixpkgs.nixlore.dev>
-In-Reply-To: <31418@nixpkgs.nixlore.dev>
-References: <31418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] Python language server provider
+Date: Tue, 20 Feb 2018 16:01:28 +0000
+Message-ID: <31180.c367025159@nixpkgs.nixlore.dev>
+In-Reply-To: <31180@nixpkgs.nixlore.dev>
+References: <31180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31418#issuecomment-367013447
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180#issuecomment-367025159
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I haven't received any feedback in a while, I went ahead and squashed the commits. So, I believe it's ready to merge.
+bumped language server to 0.15. Should be ready.
