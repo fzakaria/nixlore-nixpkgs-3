@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [WIP] Python language server provider
-Date: Tue, 20 Feb 2018 17:16:22 +0000
-Message-ID: <31180.rc169393123@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 17:16:34 +0000
+Message-ID: <31180.rc169393178@nixpkgs.nixlore.dev>
 In-Reply-To: <31180@nixpkgs.nixlore.dev>
 References: <31180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180#discussion_r169393123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180#discussion_r169393178
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/python-language-server/default.nix b/pkgs/servers/python-language-server/default.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +  version = "0.15.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1al97fc27fjnd7h6wvx0kk0lr3iygbqwmb1fsx81252sqgw1knxl";
-> +  };
-> +
-> +  postPatch = stdenv.lib.optionalString (!pythonOlder "3.0") ''
+> +    json-rpc
+> +    yapf
+> +    pycodestyle
+> +    pydocstyle
+> +    pyflakes
+> +    pluggy
+> +    rope
+> +  ] ++ stdenv.lib.optionals (pythonOlder "3.0") [ configparser ];
 
-This should not be needed since `python3Packages.callPackage` is used.
+Same here.
