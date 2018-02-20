@@ -1,29 +1,29 @@
-From: "Michael Brantley" <limeytexan@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update perl-POE-1.367-pod_no404s.patch
-Date: Tue, 20 Feb 2018 13:23:06 +0000
-Message-ID: <35218.patch.f7f904a79ede@nixpkgs.nixlore.dev>
-In-Reply-To: <35218@nixpkgs.nixlore.dev>
-References: <35218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arpoison: init at 0.7
+Date: Tue, 20 Feb 2018 13:23:11 +0000
+Message-ID: <35109.c366975730@nixpkgs.nixlore.dev>
+In-Reply-To: <35109@nixpkgs.nixlore.dev>
+References: <35109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35218/commits/f7f904a79edeb080678c8ee6588d9e280f05abea
-X-GitHub-Login: limeytexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35109#issuecomment-366975730
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/perl-modules/perl-POE-1.367-pod_no404s.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35109&attempt_id=4444e774-4bd0-412d-8a09-ae644346cc75)
 
-diff --git a/pkgs/development/perl-modules/perl-POE-1.367-pod_no404s.patch b/pkgs/development/perl-modules/perl-POE-1.367-pod_no404s.patch
-index 46d13e89106a..097a7677e517 100644
---- a/pkgs/development/perl-modules/perl-POE-1.367-pod_no404s.patch
-+++ b/pkgs/development/perl-modules/perl-POE-1.367-pod_no404s.patch
-@@ -1,5 +1,5 @@
- commit 32571a21
--Author: Michael Brantley <brantley@deshaw.com>
-+Author: Michael Brantley <limeytexan@gmail.com>
- Date:   Tue Feb 20 07:07:22 2018 -0500
- 
-     Update old URLs referenced in Pod
+Partial log (click to expand)
+```
+patching sources
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/bash
+gcc -lnet -o arpoison `libnet-config --defines` -I/opt/local/include -L/opt/local/lib arpoison.c
+/nix/store/19cc89zq5n68ibr53izy4zgcr5qg2rza-bash-4.4-p12/bin/bash: gcc: command not found
+make: *** [Makefile:5: arpoison] Error 127
+builder for '/nix/store/fg4fx41nw94ni4mps4w08vwam23sz8ix-arpoison-0.7.drv' failed with exit code 2
+error: build of '/nix/store/fg4fx41nw94ni4mps4w08vwam23sz8ix-arpoison-0.7.drv' failed
+```
