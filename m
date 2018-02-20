@@ -1,43 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
-Date: Tue, 20 Feb 2018 14:07:38 +0000
-Message-ID: <34687.c366987803@nixpkgs.nixlore.dev>
-In-Reply-To: <34687@nixpkgs.nixlore.dev>
-References: <34687@nixpkgs.nixlore.dev>
+Subject: Re: syncthing-inotify is deprecated
+Date: Tue, 20 Feb 2018 15:00:08 +0000
+Message-ID: <34957.c367004471@nixpkgs.nixlore.dev>
+In-Reply-To: <34957@nixpkgs.nixlore.dev>
+References: <34957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#issuecomment-366987803
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34957#issuecomment-367004471
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   a) Fair enough. I didn't know buildPython{Package,Application} was
->   compatible with packages that didn't use distutils/setuptools.
+Synthing apparently plans to offer an [option that does basically the same](https://github.com/syncthing/syncthing/blob/89f929b4b0a8cdd5a6fe2a3803d6da7772611596/gui/default/syncthing/core/syncthingController.js#L1744): Simply set the `fsWatcherEnabled` Option `true` for all folders.
 
-That's what ```format = "other";``` does.
+Since its also an option that you'd generally set for all folders anyways (at least I'd think so), maybe its a good idea in this case. It would probably be less confusing than just having `useInotify` be a noop. Then people would think inotify is used when it is not anymore.
 
->   b,c) Fair enough. Personally I prefer wrapping over patching since it
->   doesn't need to be maintained when the underlying package changes.
-
-Patching allows us to use absolute paths to the dependencies instead of accidentally picking up something from the user's path. There is a bit of a maintenance burden, but it makes things more predictable.
-
->   d) Good catch. Didn't think about that since I don't use libinput-gestures
->   to manage my workspaces.
-
-I just looked through the code for references to ```run```.
-
->   e) Nice, though we probably want to add a way to override the default
->   config file. Maybe an argument?
-
-The application already takes that as an argument.
-
->   f) xdotool is used for the default backwards/forwards gestures
-
-I don't see any mentioning of it in the code.
-
->   I guess d and f mean that it makes more sense to let the user add more
->   tools to the path themselves (another argument?), than to hardcode a few
->   blessed utilities into the package.
-
-We should include the ones that are necessary for the operation. Which ones are optional?
+What do you think @Moredread ?
