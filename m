@@ -1,23 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rpm: Add Darwin support
-Date: Tue, 20 Feb 2018 19:17:00 +0000
-Message-ID: <35142.rc169428910@nixpkgs.nixlore.dev>
-In-Reply-To: <35142.rc169400778@nixpkgs.nixlore.dev>
-References: <35142@nixpkgs.nixlore.dev> <35142.rc169400778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supervise: 1.3.0 -> 1.4.0
+Date: Tue, 20 Feb 2018 19:18:55 +0000
+Message-ID: <35233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142#discussion_r169428910
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35233
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-> @@ -33,6 +33,10 @@ in stdenv.mkDerivation rec {
->  
->    patchFlags = "-p0";
->  
-> +  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-> +    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
+###### Motivation for this change
 
-ah, in that case take a look at [`fixDarwinDylibNames`](https://search.nix.gsc.io/?q=fixDarwinDylibNames&i=nope&files=&repos=), that should handle the fixup for you. (the second part)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35233
+base-commit: af37d08381a5b26e6daddbd2682bcb9a4ddeb2b8
