@@ -1,32 +1,45 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "Michael Brantley" <limeytexan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl-GSSAPI: init at 0.28
-Date: Tue, 20 Feb 2018 14:04:34 +0000
-Message-ID: <35222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl-GSSAPI: init at 0.28
+Date: Tue, 20 Feb 2018 14:04:35 +0000
+Message-ID: <35222.patch.3d1abbe7f4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <35222@nixpkgs.nixlore.dev>
+References: <35222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35222/commits/3d1abbe7f4c1beaf27b293cc0b2d89ee34516be7
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add GSSAPI module from CPAN.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35222
-base-commit: 9095f02876bfcfcc32003a908703604f1414e174
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ee87a49185fd..99dfaf00341a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6292,6 +6292,22 @@ let self = _self // overrides; _self = with self; {
+     buildInputs = [ DataUUID CryptCBC ];
+   };
+ 
++  GSSAPI = buildPerlPackage rec {
++    name = "GSSAPPI-0.28";
++    src = fetchurl {
++      url = "http://search.cpan.org/CPAN/authors/id/A/AG/AGROLMS/GSSAPI-0.28.tar.gz";
++      sha256 = "1mkhwxjjlhr58pd770i9gnf7zy7jj092iv6jfbnb8bvnc5xjr3vx";
++    };
++    buildInputs = [ TestPod ];
++    propagatedBuildInputs = [ pkgs.heimdalFull ];
++    meta = {
++      maintainers = [ maintainers.limeytexan ];
++      description = "Perl extension providing access to the GSSAPIv2 library";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++    makeMakerFlags = "--gssapiimpl ${pkgs.heimdalFull.out}";
++  };
++
+   Gtk2 = buildPerlPackage rec {
+     name = "Gtk2-1.2498";
+     src = fetchurl {
