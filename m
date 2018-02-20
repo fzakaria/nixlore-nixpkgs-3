@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mariadb produces .pc file with borked includedir=
-Date: Tue, 20 Feb 2018 07:27:22 +0000
-Message-ID: <35143.c366888755@nixpkgs.nixlore.dev>
-In-Reply-To: <35143@nixpkgs.nixlore.dev>
-References: <35143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] BuildRustCrate: more general overrides, and handling the "dylib" crate type
+Date: Tue, 20 Feb 2018 07:35:05 +0000
+Message-ID: <35171.c366890119@nixpkgs.nixlore.dev>
+In-Reply-To: <35171@nixpkgs.nixlore.dev>
+References: <35171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35143#issuecomment-366888755
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35171#issuecomment-366890119
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But due to the multiple-outputs stuff going on in the mariadb expression, I need more time to verify the patch.
+@qknight `nox-review wip` passes.
