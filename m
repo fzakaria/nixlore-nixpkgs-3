@@ -1,22 +1,15 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Update and introduce Godot and godot_headers
-Date: Tue, 20 Feb 2018 11:59:34 +0000
-Message-ID: <34971.rc169297188@nixpkgs.nixlore.dev>
-In-Reply-To: <34971.rc168873518@nixpkgs.nixlore.dev>
-References: <34971@nixpkgs.nixlore.dev> <34971.rc168873518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xcpc: init at version 20070122
+Date: Tue, 20 Feb 2018 12:12:57 +0000
+Message-ID: <34965.c366958868@nixpkgs.nixlore.dev>
+In-Reply-To: <34965@nixpkgs.nixlore.dev>
+References: <34965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971#discussion_r169297188
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34965#issuecomment-366958868
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/godot_headers/default.nix b/pkgs/development/libraries/godot_headers/default.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, fetchFromGitHub }:
-> +stdenv.mkDerivation rec {
-> +  name = "godot_headers";
-> +  version = "51bca3bf5d917341f3e15076c5a9191f8a5118ae";
-
-Done!
+i'd wake up here to close PR. 20070122 is official name of this release btw.
