@@ -1,23 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rpm: Add Darwin support
-Date: Tue, 20 Feb 2018 17:42:06 +0000
-Message-ID: <35142.rc169400778@nixpkgs.nixlore.dev>
-In-Reply-To: <35142.patch.aacd3e526799@nixpkgs.nixlore.dev>
-References: <35142@nixpkgs.nixlore.dev> <35142.patch.aacd3e526799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nnn: 1.5 -> 1.6
+Date: Tue, 20 Feb 2018 18:01:56 +0000
+Message-ID: <35227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142#discussion_r169400778
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35227
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-> @@ -33,6 +33,10 @@ in stdenv.mkDerivation rec {
->  
->    patchFlags = "-p0";
->  
-> +  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-> +    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
+###### Motivation for this change
 
-does this work correctly if you need to fixup the install_name afterwards anyway?
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35227
+base-commit: a1526e52b153d85fa6291b1d94d64434ee438708
