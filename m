@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update foo2zjs.
-Date: Tue, 20 Feb 2018 19:14:00 +0000
-Message-ID: <32812.c367086373@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 19:14:43 +0000
+Message-ID: <32812.c367086612@nixpkgs.nixlore.dev>
 In-Reply-To: <32812@nixpkgs.nixlore.dev>
 References: <32812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32812#issuecomment-367086373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32812#issuecomment-367086612
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32812&attempt_id=2aae518a-a4fb-44ec-9d53-ceaf84fd766e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32812&attempt_id=5afac8be-ae29-4d75-b10e-6ece05281486)
 
 Partial log (click to expand)
 ```
-Package ‘foo2zjs-20171202’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/misc/drivers/foo2zjs/default.nix:53 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2slx-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2zjs-pstops: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2oak-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2xqx-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2lava-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2hbpl2-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2hp2600-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/getweb: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+/nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202/bin/foo2ddst-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/fcxliihmhm2ak9z4890gk0qw63zsbrcx-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-foo2zjs-20171202.drv-0 in /nix/store/q4kzmbhr3j6xpww7ia3a10mvirxyb5x6-foo2zjs-20171202...
 ```
