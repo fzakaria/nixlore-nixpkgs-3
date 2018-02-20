@@ -1,13 +1,13 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Xjump: init at 2.9.3
-Date: Tue, 20 Feb 2018 08:20:36 +0000
-Message-ID: <34706.c366899632@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 09:12:39 +0000
+Message-ID: <34706.c366914517@nixpkgs.nixlore.dev>
 In-Reply-To: <34706@nixpkgs.nixlore.dev>
 References: <34706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#issuecomment-366899632
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34706#issuecomment-366914517
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
