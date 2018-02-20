@@ -1,29 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: bump for minor fix to unbreak seccomp builds
-Date: Tue, 20 Feb 2018 03:47:50 +0000
-Message-ID: <35193.c366859500@nixpkgs.nixlore.dev>
-In-Reply-To: <35193@nixpkgs.nixlore.dev>
-References: <35193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: document password-promptless installation
+Date: Tue, 20 Feb 2018 05:00:03 +0000
+Message-ID: <35210.c366867373@nixpkgs.nixlore.dev>
+In-Reply-To: <35210@nixpkgs.nixlore.dev>
+References: <35210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35193#issuecomment-366859500
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35210#issuecomment-366867373
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may have been failing on the other Mac builder in the ofborg network.
-I'm not sure. I'm disappointed it failed.
+Thanks - those darn markdown muscle habits! 😊  
 
-On Feb 19, 2018 4:47 PM, "Shea Levy" <notifications@github.com> wrote:
-
-> Merged #35193 <https://github.com/NixOS/nixpkgs/pull/35193>.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/35193#event-1481352084>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAErrFoSQMEfoWPI6HkPTx3ECwJuQQo4ks5tWevqgaJpZM4SK9BW>
-> .
->
+I'll peruse https://nixos.org/nixos/manual/index.html#sec-writing-documentation a bit before making more docs PRs...
