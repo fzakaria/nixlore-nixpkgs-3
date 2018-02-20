@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: fix build with gcc7, incl. libpqxx update
-Date: Tue, 20 Feb 2018 19:41:39 +0000
-Message-ID: <35125.reopened.1519155699@nixpkgs.nixlore.dev>
-In-Reply-To: <35125@nixpkgs.nixlore.dev>
-References: <35125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: disable mpers (multiple personality) support on aarch64 to fix
+Date: Tue, 20 Feb 2018 19:42:15 +0000
+Message-ID: <35236.c367095330@nixpkgs.nixlore.dev>
+In-Reply-To: <35236@nixpkgs.nixlore.dev>
+References: <35236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35125
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35236#issuecomment-367095330
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Hmm. I'll give this a try and try either this or revert, whichever is better.
