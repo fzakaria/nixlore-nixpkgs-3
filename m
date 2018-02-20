@@ -1,34 +1,34 @@
-From: "dalaing" <dalaing@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: callCabal2nix doesn't seem to work with recent Hydra / restricted eval mode
-Date: Tue, 20 Feb 2018 00:37:30 +0000
-Message-ID: <35207@nixpkgs.nixlore.dev>
+Subject: Default integer size in Fortran
+Date: Tue, 20 Feb 2018 00:41:22 +0000
+Message-ID: <35208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35207
-X-GitHub-Login: dalaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35208
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+In Fortran the default size of an integer can be freely chosen to be either 4 or 8 byte. This leads to an ambiguity in API calls, which can not be easily seen when linking against a Fortran library. For example one can build an application with 8 byte default integer size and link against  library with 4 byte integer size. A derivation which does that will build flawlessly but crash on run time (unless a test catches the mistake). This lead for example to an issue with arpack (https://github.com/NixOS/nixpkgs/issues/33921). For many derivations it is not clearly visible if they are build with 4 or 8 byte integers and most of the time even only one version exists. However, to guarantee that an application is build properly one has to make sure that (1) all inputs are build with the same convention and (2) that the derivation knows which convention the build inputs are using. For example a C program that links against a fortran library does not use the fortran compiler as input but it needs to know which convention has been used.
 
-We updated our NixOS machine that runs Hydra recently, and all of our jobs that use `callCabal2nix` started failing with an error about accessing store paths in restricted mode.
+The question now is how would one solve this in a clean nix way? It would be desirable to avoid or catch this type of problem already at build time.
 
-### Steps to reproduce
+### Proposal
 
-As far as I can tell: use `callCabal2nix` in a job that is being run by Hydra.  
+1. _Decide what the default should be._
+On x86_64-linux the default setting of the compiler is 4 byte integers. However, openblas at the moment assumes per default 8 byte integers and calls its 4 byte version openblasCompat.
+2. _Create a wrapper for gfortran which changes the default to 8 byte (`-fdefault-integer-8`)_
+By changing the input parameter of a derivation one can enforce either a 4 or 8 byte build. Although some derivations set this choice through configure this would at least cover some cases (and set the default on build time properly).
+3. _Introduce a flag that indicates how a package was built._
+~~Openblas already does that by setting `blas64`.  I propose to replace that flag by a more general flag like e.g. `ilp64` (https://en.wikipedia.org/wiki/64-bit_computing#64-bit_data_models) and use it in all derivations that use gfortran.~~ 
+For blas/lapack this has been solved in https://github.com/NixOS/nixpkgs/pull/83888
+4. _Using the above features, build all packages in two versions (or at least allow for it by override)_
+Some packages might not work properly in the 8 byte version without patching (?)
 
-I asked about this on IRC and it seems to be a known problem with the intersection of `callCabal2nix` and Hydra, although I can't find an open issue about it at the moment.
 
-## Technical details
-
-The error looks like this in the logs:
-```
-hydra-eval-jobs returned exit code 1:
-error: access to path '/nix/store/lzb72kqip2q3g5dnx32m0sfpcz1wzd8j-cabal2nix-hedgehog' is forbidden in restricted mode
-(use '--show-trace' to show detailed location information)
-```
-and turns up as an evaluation error on the jobsets page.
+Any thoughts on what would be the best way to resolve this ambiguity?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/35207
+GitHub: https://github.com/NixOS/nixpkgs/issues/35208
