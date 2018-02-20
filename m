@@ -1,23 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pulseaudio-dlna
-Date: Tue, 20 Feb 2018 22:10:13 +0000
-Message-ID: <35245.rc169476798@nixpkgs.nixlore.dev>
-In-Reply-To: <35245.patch.2b3989f2f0a6@nixpkgs.nixlore.dev>
-References: <35245@nixpkgs.nixlore.dev> <35245.patch.2b3989f2f0a6@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 22:10:18 +0000
+Message-ID: <35245.rc169476824@nixpkgs.nixlore.dev>
+In-Reply-To: <35245.patch.583ce2b1a95c@nixpkgs.nixlore.dev>
+References: <35245@nixpkgs.nixlore.dev> <35245.patch.583ce2b1a95c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35245#discussion_r169476798
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35245#discussion_r169476824
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pulseaudio-dlna/default.nix b/pkgs/applications/audio/pulseaudio-dlna/default.nix
-> @@ -0,0 +1,25 @@
-> +{ fetchFromGitHub, stdenv, pythonPackages, lame, opusTools, faac, flac, sox, vorbisTools }:
-> +
-> +pythonPackages.buildPythonApplication rec {
-> +  name = "pulseaudio-dlna";
-> +  version = "2017-11-01";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11319,6 +11319,38 @@ in {
+>      };
+>    });
+>  
+> +  notify2 = buildPythonPackage rec  {
 
-Why not 0.5.2? If you want a development snapshot, you can simply override the version.
+Please add this to a dedicated file in `python-modules` and add a reference here with callPackages as described in the header of this file.
