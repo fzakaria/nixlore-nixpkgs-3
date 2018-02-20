@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bcal: init at 1.7
-Date: Tue, 20 Feb 2018 23:07:38 +0000
-Message-ID: <35230.rc169490172@nixpkgs.nixlore.dev>
-In-Reply-To: <35230.rc169474562@nixpkgs.nixlore.dev>
-References: <35230@nixpkgs.nixlore.dev> <35230.rc169474562@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 23:10:00 +0000
+Message-ID: <35230.merged.1519168200@nixpkgs.nixlore.dev>
+In-Reply-To: <35230@nixpkgs.nixlore.dev>
+References: <35230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35230#discussion_r169490172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35230
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/bcal/default.nix b/pkgs/applications/science/math/bcal/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  nativeBuildInputs = [ python3Packages.pytest ];
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    python3 -m pytest test.py
-> +  '';
-> +
-> +  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-
-https://github.com/jarun/bcal/issues/17
+Merged into master as 03e7929643c77b180f5ede03c6b68c904db86f58.
