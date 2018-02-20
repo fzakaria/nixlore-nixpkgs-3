@@ -1,35 +1,65 @@
-From: "telent" <telent@users.noreply.github.com>
+From: "Daniel Barlow" <dan@telent.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monit: cross-compile, and make openssl optional
-Date: Tue, 20 Feb 2018 22:28:00 +0000
-Message-ID: <35248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monit: cross-compile, and make openssl optional
+Date: Tue, 20 Feb 2018 22:28:01 +0000
+Message-ID: <35248.patch.9cdb7fe72285@nixpkgs.nixlore.dev>
+In-Reply-To: <35248@nixpkgs.nixlore.dev>
+References: <35248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35248/commits/9cdb7fe72285db3369039017c5aa935cccba305d
 X-GitHub-Login: telent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Upstream Monit optionally uses OpenSSL to provide TLS support in its
+builtin admin web server.  Being able to turn off SSL in Nixpkgs'
+monit derivation makes it much easier to build Monit on embedded
+systems.
 
-Upstream Monit optionally uses OpenSSL to provide HTTPS support in its builtin admin web server.  Being able to turn off SSL in Nixpkgs' monit derivation makes it much easier to build Monit on embedded systems - and the resulting package is smaller.
-
-Security implication: if you choose not to build in openssl then you should probably configure Monit to allow HTTP access only from localhost (or over trusted networks only)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Security implication: if you choose not to build in openssl
+then you should probably configure Monit to allow access only from
+localhost.
 ---
+ pkgs/tools/system/monit/default.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35248
-base-commit: af45f08f07aa22ce68d55e46a876766c42aeb586
+diff --git a/pkgs/tools/system/monit/default.nix b/pkgs/tools/system/monit/default.nix
+index 71a4db63c84f..12a0a6f1b99e 100644
+--- a/pkgs/tools/system/monit/default.nix
++++ b/pkgs/tools/system/monit/default.nix
+@@ -1,5 +1,7 @@
+-{stdenv, fetchurl, openssl, bison, flex, pam, zlib, usePAM ? stdenv.isLinux }:
+-
++{stdenv, fetchurl, openssl, bison, flex, pam, zlib, usePAM ? stdenv.isLinux
++ , buildPlatform, hostPlatform }:
++let useSSL = (openssl != null);
++    isCross = ( buildPlatform != hostPlatform ) ; in
+ stdenv.mkDerivation rec {
+   name = "monit-5.23.0";
+ 
+@@ -9,12 +11,19 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ bison flex ];
+-  buildInputs = [ openssl zlib.dev ] ++ stdenv.lib.optionals usePAM [ pam ];
++  buildInputs = [ zlib.dev ] ++
++    stdenv.lib.optionals useSSL [ openssl ] ++
++    stdenv.lib.optionals usePAM [ pam ];
+ 
+-  configureFlags = [
+-    "--with-ssl-incl-dir=${openssl.dev}/include"
+-    "--with-ssl-lib-dir=${openssl.out}/lib"
+-  ] ++ stdenv.lib.optionals (! usePAM) [ "--without-pam" ];
++  configureFlags =
++    if useSSL then [
++      "--with-ssl-incl-dir=${openssl.dev}/include"
++      "--with-ssl-lib-dir=${openssl.out}/lib"
++    ] else [ "--without-ssl" ] ++
++    stdenv.lib.optionals (! usePAM) [ "--without-pam" ] ++
++    # will need to check both these are true for musl
++    stdenv.lib.optionals isCross [ "libmonit_cv_setjmp_available=yes"
++                                   "libmonit_cv_vsnprintf_c99_conformant=yes"];
+ 
+   meta = {
+     homepage = http://mmonit.com/monit/;
