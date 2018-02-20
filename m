@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postman : 5.5.2 -> 5.5.3
-Date: Tue, 20 Feb 2018 22:30:32 +0000
-Message-ID: <35201.rc169481854@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 22:30:50 +0000
+Message-ID: <35201.rc169481935@nixpkgs.nixlore.dev>
 In-Reply-To: <35201.rc169230611@nixpkgs.nixlore.dev>
 References: <35201@nixpkgs.nixlore.dev> <35201.rc169230611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35201#discussion_r169481854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35201#discussion_r169481935
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  icon = fetchurl {
 > +    url = "https://www.getpostman.com/img-rebrand/logo.png";
 
-you could take it from here: https://raw.githubusercontent.com/gilbarbara/logos/b595a2b3ecc933b77aa286bc9b76645a3203920e/logos/postman.svg
+or upload it somewhere like archive.org
