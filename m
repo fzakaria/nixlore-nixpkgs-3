@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] attic: uninit
-Date: Tue, 20 Feb 2018 10:32:03 +0000
-Message-ID: <35180.rc169276382@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 10:33:53 +0000
+Message-ID: <35180.rc169276849@nixpkgs.nixlore.dev>
 In-Reply-To: <35180.rc169274694@nixpkgs.nixlore.dev>
 References: <35180@nixpkgs.nixlore.dev> <35180.rc169274694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35180#discussion_r169276382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35180#discussion_r169276849
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      The <literal>attic</literal> packaged was removed. A maintained fork called
 > +      <link xlink:href="https://www.borgbackup.org/">Borg</link> should be used instead.
 
-I don't think so. The executables have different names.
+But I just spotted a typo: packaged instead of package. Corrected that.
