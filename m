@@ -1,38 +1,35 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature Request: pulseaudio-dlna
-Date: Tue, 20 Feb 2018 18:47:56 +0000
-Message-ID: <35231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mergerfs: 2.23.0 -> 2.23.1
+Date: Tue, 20 Feb 2018 18:54:47 +0000
+Message-ID: <35232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35231
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35232
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Please provide nix package for pulseaudio-dlna.
+Update
 
-https://github.com/masmu/pulseaudio-dlna
+###### Things done
 
-This would allow chromecast support on nixos.
-
-
-### Steps to reproduce
-
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.78, NixOS, 17.09.2905.c1d9aff56e0 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-17.09.2905.c1d9aff56e0"`
- - channels(poelzi): `"nixos-17.09-17.09.2964.3e349a2b98b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/35231
+
+cc @makefu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35232
+base-commit: a1526e52b153d85fa6291b1d94d64434ee438708
