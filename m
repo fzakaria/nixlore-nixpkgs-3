@@ -1,15 +1,27 @@
-From: "xurei" <xurei@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarssr: init at git-2017-12-01
-Date: Tue, 20 Feb 2018 16:58:11 +0000
-Message-ID: <35187.c367044050@nixpkgs.nixlore.dev>
-In-Reply-To: <35187@nixpkgs.nixlore.dev>
-References: <35187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc 8.4: update configuration
+Date: Tue, 20 Feb 2018 17:02:26 +0000
+Message-ID: <35200.rc169388915@nixpkgs.nixlore.dev>
+In-Reply-To: <35200.rc169172511@nixpkgs.nixlore.dev>
+References: <35200@nixpkgs.nixlore.dev> <35200.rc169172511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35187#issuecomment-367044050
-X-GitHub-Login: xurei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35200#discussion_r169388915
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#35183 & #35182 have been merged. The PR has been rebased and is safe to merge now.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+> @@ -88,12 +88,34 @@ self: super: {
+> [...]
+> +
+> +  funcmp = overrideCabal super.funcmp_1_9 (drv: {
+> +    ## Needs bump to a versioned attribute
+> +    ##
+> +    ## Needed for (<>) in prelude
+> +    ## Setup: Encountered missing dependencies:
+> +    ## base >=3 && <4.11
+> +    jailbreak       = true;
+
+You're right, the trimmer has messed up and was building `funcmp-1.8` while attempting to trim the jailbreak override -- that's clearly a bug..
