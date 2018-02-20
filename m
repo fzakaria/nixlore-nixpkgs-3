@@ -1,38 +1,33 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nnn: 1.5 -> 1.6
-Date: Tue, 20 Feb 2018 18:01:57 +0000
-Message-ID: <35227.patch.c919aea22d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <35227@nixpkgs.nixlore.dev>
-References: <35227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racerd: 2017-02-17 -> 2017-09-15
+Date: Tue, 20 Feb 2018 18:17:09 +0000
+Message-ID: <35228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35227/commits/c919aea22d0bf9610e10814907e8e2cf7e2df3d3
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35228
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nnn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-index a2e96593ae2e..d651f9ef3b66 100644
---- a/pkgs/applications/misc/nnn/default.nix
-+++ b/pkgs/applications/misc/nnn/default.nix
-@@ -4,13 +4,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "nnn-${version}";
--  version = "1.5";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "nnn";
-     rev = "v${version}";
--    sha256 = "10gcbklh0cp12293lzlwcplj0in90p95x4fyvg1smg4cxamkibvn";
-+    sha256 = "1yl4k39wkh2ins7fz585kc4cg6fagiswgqkh5g36db1bka3v1kn0";
-   };
- 
-   configFile = optionalString (conf!=null) (builtins.toFile "nnn.h" conf);
+Fixes build with rust 1.24.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35228
+base-commit: a1526e52b153d85fa6291b1d94d64434ee438708
