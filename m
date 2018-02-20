@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mikmod: 3.2.6 -> 3.2.8
-Date: Tue, 20 Feb 2018 19:37:32 +0000
-Message-ID: <35234.c367093879@nixpkgs.nixlore.dev>
-In-Reply-To: <35234@nixpkgs.nixlore.dev>
-References: <35234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ddar: move out of pythonPackages and fix tests
+Date: Tue, 20 Feb 2018 19:38:19 +0000
+Message-ID: <35235.c367094107@nixpkgs.nixlore.dev>
+In-Reply-To: <35235@nixpkgs.nixlore.dev>
+References: <35235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35234#issuecomment-367093879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35235#issuecomment-367094107
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35234&attempt_id=3d4c9bf3-bf9f-4611-85df-2cf7d2ad1f58)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35235&attempt_id=22fbc511-c043-4677-9b53-52d216bef9a0)
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/mikmod-3.2.8'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8k146qs3wjv4fsyv9jqdz8h8ymapj3az-mikmod-3.2.8
-shrinking /nix/store/8k146qs3wjv4fsyv9jqdz8h8ymapj3az-mikmod-3.2.8/bin/mikmod
-gzipping man pages under /nix/store/8k146qs3wjv4fsyv9jqdz8h8ymapj3az-mikmod-3.2.8/share/man/
-strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8k146qs3wjv4fsyv9jqdz8h8ymapj3az-mikmod-3.2.8/bin
-patching script interpreter paths in /nix/store/8k146qs3wjv4fsyv9jqdz8h8ymapj3az-mikmod-3.2.8
-checking for references to /build in /nix/store/8k146qs3wjv4fsyv9jqdz8h8ymapj3az-mikmod-3.2.8...
-/nix/store/8k146qs3wjv4fsyv9jqdz8h8ymapj3az-mikmod-3.2.8
+  it_stores_from_a_file_with_a_name:               [PASS]
+  it_deletes_a_member_in_the_middle_of_the_archive: [PASS]
+  it_does_not_delete_used_blocks:                  [PASS]
+  it_will_not_shell_out_for_source:                [PASS]
+yes: standard output: Broken pipe
+=========================================================
+Tests:   10 | Passed:  10 | Failed:   0
+/nix/store/a6dmjklp36kl3ia3vb370dv0nszhx2hn-ddar-1.0
+/nix/store/hpd1gcf4isx330gh5bacw5yfwigblbdc-roundup-0.0.6
+/nix/store/ldliih4bikksk965kmkrzr65xwvhkddq-shocco-1.0
 ```
