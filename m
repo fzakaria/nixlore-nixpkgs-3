@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] attic: uninit
-Date: Tue, 20 Feb 2018 10:33:53 +0000
-Message-ID: <35180.rc169276849@nixpkgs.nixlore.dev>
-In-Reply-To: <35180.rc169274694@nixpkgs.nixlore.dev>
-References: <35180@nixpkgs.nixlore.dev> <35180.rc169274694@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 10:38:54 +0000
+Message-ID: <35180.merged.1519123134@nixpkgs.nixlore.dev>
+In-Reply-To: <35180@nixpkgs.nixlore.dev>
+References: <35180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35180#discussion_r169276849
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35180
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-> @@ -231,6 +231,14 @@ following incompatible changes:</para>
->        <literal>Option "XkbRules" "base"</literal> may result in broken keyboard layout.
->      </para>
->    </listitem>
-> +  <listitem>
-> +    <para>
-> +      The <literal>attic</literal> packaged was removed. A maintained fork called
-> +      <link xlink:href="https://www.borgbackup.org/">Borg</link> should be used instead.
-
-But I just spotted a typo: packaged instead of package. Corrected that.
+Merged into master as 263a8c721d4ccfc60e49438db9c78fb5b9313d07.
