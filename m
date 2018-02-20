@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgis: get rid of composableDerivation
-Date: Tue, 20 Feb 2018 21:21:55 +0000
-Message-ID: <35243.c367123842@nixpkgs.nixlore.dev>
-In-Reply-To: <35243@nixpkgs.nixlore.dev>
-References: <35243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.2.12 -> 10.2.13
+Date: Tue, 20 Feb 2018 21:24:18 +0000
+Message-ID: <35119.c367124565@nixpkgs.nixlore.dev>
+In-Reply-To: <35119@nixpkgs.nixlore.dev>
+References: <35119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35243#issuecomment-367123842
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35119#issuecomment-367124565
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note the only difference between `default.nix` and `2_3.nix` is the version and the hash so we could just use an override.
-
-Also, we should update to the latest patch release.
+By applying this and the test fix in #35241 all three mysql tests succeed with this version. Thanks!
