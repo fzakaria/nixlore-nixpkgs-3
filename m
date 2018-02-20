@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: Check config syntax validity with `nginx -t` in preStart
-Date: Sat, 17 Feb 2018 09:45:25 +0000
-Message-ID: <24664.merged.1518860725@nixpkgs.nixlore.dev>
-In-Reply-To: <24664@nixpkgs.nixlore.dev>
-References: <24664@nixpkgs.nixlore.dev>
+Subject: Re: Missing man pages for packages with multiple outputs
+Date: Tue, 20 Feb 2018 22:55:12 +0000
+Message-ID: <24717.c367150102@nixpkgs.nixlore.dev>
+In-Reply-To: <24717@nixpkgs.nixlore.dev>
+References: <24717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24664
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24717#issuecomment-367150102
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f00a1514f9ccb5e69cef194a3d8186c0f8dd840e.
+As someone who doesn't know very much about Nix, and who just hit this issue with `tmux` missing a manpage (#35242), is there a simple instruction I can follow to get the tmux manpage right now?
