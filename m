@@ -1,44 +1,29 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racerd: 2017-02-17 -> 2017-09-15
-Date: Tue, 20 Feb 2018 18:17:10 +0000
-Message-ID: <35228.patch.011d3d0dc32d@nixpkgs.nixlore.dev>
-In-Reply-To: <35228@nixpkgs.nixlore.dev>
-References: <35228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpodder: 3.10.0 -> 3.10.1
+Date: Tue, 20 Feb 2018 18:22:29 +0000
+Message-ID: <35215.c367070537@nixpkgs.nixlore.dev>
+In-Reply-To: <35215@nixpkgs.nixlore.dev>
+References: <35215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35228/commits/011d3d0dc32d5b8d763d9f248e1f8e3c7d3debdb
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35215#issuecomment-367070537
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/racerd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35215&attempt_id=389eacc4-b67b-4382-8902-388f3b418bc6)
 
-diff --git a/pkgs/development/tools/rust/racerd/default.nix b/pkgs/development/tools/rust/racerd/default.nix
-index f3cb4e789502..058185acdbe4 100644
---- a/pkgs/development/tools/rust/racerd/default.nix
-+++ b/pkgs/development/tools/rust/racerd/default.nix
-@@ -4,17 +4,17 @@ with rustPlatform;
- 
- buildRustPackage rec {
-   name = "racerd-${version}";
--  version = "2017-02-17";
-+  version = "2017-09-15";
-   src = fetchFromGitHub {
-     owner = "jwilm";
-     repo = "racerd";
--    rev = "e3f3ff010fce2c67195750d9a6a669ffb3c2ac5f";
--    sha256 = "125pmbkjnjh83xwikcwfbb8g150nldz7wh0ly1gv9kl1b521dydk";
-+    rev = "29cd4c6fd2a9301e49931c2e065b2e10c4b587e4";
-+    sha256 = "0knz881mjhd8q2i8ydggaa7lfpiqy11wjmnv5p80n1d8zca6yb7z";
-   };
- 
-   doCheck = false;
- 
--  cargoSha256 = "1h7hm7vkk1grah6pn5ydfi5pzc2kd48lh2kxim5jlvrxhd2dingg";
-+  cargoSha256 = "00gxj98zdkbrc5cxd4w5hk7iwv9a1kwa535hhspx9xd02r4d8rzl";
- 
-   buildInputs = [ makeWrapper ];
- 
+Partial log (click to expand)
+```
+   Compiling rustc_errors v0.0.0 (file:///build/rustc-1.24.0-src/src/librustc_errors)
+   Compiling backtrace v0.3.4
+building of '/nix/store/mvg072gpj8hci2n8y958y4cswhpmhm3b-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/fnj6f8m4vvqwjbws23ck35jb0mm4fv01-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/b83adcrhkgqnsqkfa6cn37xa8cizpl08-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/jp5wan5xj5bhfd9l9y8c69b9jkqqm2r2-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/640jhpn2qkvs91mxl07x91y9n2c4a0mg-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/5xrf6p0r3qhz7nhmkdfj7gxzwkw1ybga-adwaita-icon-theme-3.26.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/swddj59lylpkf2i1knzlm4gpwf4qspl1-gpodder-3.10.1.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/swddj59lylpkf2i1knzlm4gpwf4qspl1-gpodder-3.10.1.drv' failed
+```
