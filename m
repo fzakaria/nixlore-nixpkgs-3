@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spice-gtk: fix usb redirection
-Date: Tue, 20 Feb 2018 12:33:58 +0000
-Message-ID: <35214.c366963675@nixpkgs.nixlore.dev>
-In-Reply-To: <35214@nixpkgs.nixlore.dev>
-References: <35214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rpm: Add Darwin support
+Date: Tue, 20 Feb 2018 12:35:45 +0000
+Message-ID: <35142.c366964118@nixpkgs.nixlore.dev>
+In-Reply-To: <35142@nixpkgs.nixlore.dev>
+References: <35142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35214#issuecomment-366963675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142#issuecomment-366964118
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35214&attempt_id=43ea5ad6-3880-4903-9c4d-715a8051d0f7)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35142&attempt_id=4481ba21-0f1c-4915-aca5-5a5f3ecc33bf)
 
 Partial log (click to expand)
 ```
-Package ‘spice-gtk-0.34’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/spice-gtk/default.nix:54 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7i4j0jljxbnwl3bckh3m7vaw0w70j00z-rpm-4.14.0-dev/lib
+patching script interpreter paths in /nix/store/7i4j0jljxbnwl3bckh3m7vaw0w70j00z-rpm-4.14.0-dev
+checking for references to /build in /nix/store/7i4j0jljxbnwl3bckh3m7vaw0w70j00z-rpm-4.14.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ygzzsqjlhisjj1grmqmsrdkzznp4f5s3-rpm-4.14.0-man
+gzipping man pages under /nix/store/ygzzsqjlhisjj1grmqmsrdkzznp4f5s3-rpm-4.14.0-man/share/man/
+strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/ygzzsqjlhisjj1grmqmsrdkzznp4f5s3-rpm-4.14.0-man
+checking for references to /build in /nix/store/ygzzsqjlhisjj1grmqmsrdkzznp4f5s3-rpm-4.14.0-man...
+/nix/store/6pc27mkrqiby02nhc3pm04clrdc04dhz-rpm-4.14.0
 ```
