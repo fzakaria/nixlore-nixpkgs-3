@@ -1,17 +1,17 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
-Date: Tue, 20 Feb 2018 07:18:25 +0000
-Message-ID: <35127.c366887246@nixpkgs.nixlore.dev>
-In-Reply-To: <35127@nixpkgs.nixlore.dev>
-References: <35127@nixpkgs.nixlore.dev>
+Subject: Re: mariadb produces .pc file with borked includedir=
+Date: Tue, 20 Feb 2018 07:24:53 +0000
+Message-ID: <35143.c366888278@nixpkgs.nixlore.dev>
+In-Reply-To: <35143@nixpkgs.nixlore.dev>
+References: <35143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#issuecomment-366887246
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35143#issuecomment-366888278
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought about `extraOvsctlCmds` too but I didn't want to repeat interface names in multiple places...
+I started a build last night with this patch: https://github.com/bjornfor/nixpkgs/commit/d5299daa9f496fb5f4e41ece6d14d3c467cdcfd8.
 
-Thank you for looking at this ! I have to play with the `slaves` variables a bit to make it work (e.g. for `dhcpcd`, if the attached interface is a virtual or internal then we should be able to do dhcp on it).
+I think both patches fixes the .pc file.
