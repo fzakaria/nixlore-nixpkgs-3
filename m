@@ -1,17 +1,15 @@
 From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Julia Pkgs in NixOS
-Date: Mon, 12 Feb 2018 01:05:55 +0000
-Message-ID: <20649.c364808529@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 07:33:29 +0000
+Message-ID: <20649.c366889814@nixpkgs.nixlore.dev>
 In-Reply-To: <20649@nixpkgs.nixlore.dev>
 References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-364808529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-366889814
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pkg.resolve() starts installing Homebrew.jl. Any suggestion?
-
-Oh I misunderstood. `deps/build.jl` contains `using Homebrew` so that the build just failed.
+Based on @FRidh's work (https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-296804784, thanks @FRidh), I implemented this more: https://github.com/mnacamura/nixpkgs/tree/julia-modules. I'm still puzzled how to treat Homebrew on Darwin (https://github.com/mnacamura/nixpkgs/commit/e78f629837f2c3cc94d213abb72ac65db09587fc).
