@@ -1,27 +1,17 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
-Date: Tue, 20 Feb 2018 00:56:33 +0000
-Message-ID: <34687.rc169197246@nixpkgs.nixlore.dev>
-In-Reply-To: <34687.rc169195616@nixpkgs.nixlore.dev>
-References: <34687@nixpkgs.nixlore.dev> <34687.rc169195616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
+Date: Tue, 20 Feb 2018 00:57:11 +0000
+Message-ID: <34645.c366837664@nixpkgs.nixlore.dev>
+In-Reply-To: <34645@nixpkgs.nixlore.dev>
+References: <34645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#discussion_r169197246
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#issuecomment-366837664
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/libinput-gestures/default.nix b/pkgs/tools/inputmethods/libinput-gestures/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      mkdir -p $out
-> +      $shell libinput-gestures-setup -d "$out" install
-> +      mv "$out/usr/bin" "$out/bin-unwrapped"
-> +      mv "$out/usr/share" "$out/share"
-> +      rmdir "$out/usr"
-> +      mkdir "$out/bin"
-> +      substituteInPlace "$out/share/applications/libinput-gestures.desktop" --replace "/usr" "$out"
-> +      chmod +x "$out/share/applications/libinput-gestures.desktop"
+First pass at putting together an RFC for musl: https://github.com/NixOS/rfcs/pull/23
 
-Yeah.. I was surprised too when I found out.
+WIP, looking for early feedback and any and all willing to serve as co-authors of the RFC.
