@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: fix build with gcc7, incl. libpqxx update
-Date: Tue, 20 Feb 2018 19:40:13 +0000
-Message-ID: <35125.closed.1519155613@nixpkgs.nixlore.dev>
-In-Reply-To: <35125@nixpkgs.nixlore.dev>
-References: <35125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cram: fix tests
+Date: Tue, 20 Feb 2018 19:40:22 +0000
+Message-ID: <35191.c367094742@nixpkgs.nixlore.dev>
+In-Reply-To: <35191@nixpkgs.nixlore.dev>
+References: <35191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35125
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35191#issuecomment-367094742
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build python2.pkgs.cram python3.pkgs.cram
