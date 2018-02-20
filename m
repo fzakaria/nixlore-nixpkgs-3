@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ddar: move out of pythonPackages and fix tests
-Date: Tue, 20 Feb 2018 19:39:00 +0000
-Message-ID: <35235.c367094340@nixpkgs.nixlore.dev>
-In-Reply-To: <35235@nixpkgs.nixlore.dev>
-References: <35235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strace: disable mpers (multiple personality) support on aarch64 to fix
+Date: Tue, 20 Feb 2018 19:39:43 +0000
+Message-ID: <35236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35235#issuecomment-367094340
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35236
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35235&attempt_id=16712ef4-ec8e-41a9-babe-e35194fd45fb)
+This fixes the build on aarch64, but may limit functionality in the long-term
+that would be hidden by avoiding an underlying problem.
 
-Partial log (click to expand)
-```
-  it_stores_from_a_file_with_a_name:               [PASS]
-  it_deletes_a_member_in_the_middle_of_the_archive: [PASS]
-  it_does_not_delete_used_blocks:                  [PASS]
-  it_will_not_shell_out_for_source:                [PASS]
-=========================================================yes: standard output: Broken pipe
+Or maybe this is best.
 
-Tests:   10 | Passed:  10 | Failed:   0
-/nix/store/h7f9f42iyxw4dh215yhwplybz2zwd431-ddar-1.0
-/nix/store/0lg5rfv45kizwhnpddp7lyvh2qz2p89v-roundup-0.0.6
-/nix/store/wqadsavyl3kqn6pd7g52qvy5sssdp7b6-shocco-1.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35236
+base-commit: b60ef32617383e78c32ca3d69754df5a5f550183
