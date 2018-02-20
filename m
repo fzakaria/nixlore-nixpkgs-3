@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] python: updates and fixes
-Date: Tue, 20 Feb 2018 19:42:33 +0000
-Message-ID: <35198.c367095419@nixpkgs.nixlore.dev>
-In-Reply-To: <35198@nixpkgs.nixlore.dev>
-References: <35198@nixpkgs.nixlore.dev>
+Subject: Re: cross-compiling native gcc for AArch64 fails with "unable to emulate HF" error
+Date: Tue, 20 Feb 2018 19:45:46 +0000
+Message-ID: <35106.c367096462@nixpkgs.nixlore.dev>
+In-Reply-To: <35106@nixpkgs.nixlore.dev>
+References: <35106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198#issuecomment-367095419
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35106#issuecomment-367096462
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra job at https://hydra.nixos.org/eval/1434873 for https://github.com/NixOS/nixpkgs/commit/ae66b64f9dfadcfc5654276ba8b561f6c9ec4d3a
+This is a regression. See the cross-stdenv jobs in https://hydra.nixos.org/jobset/nixpkgs/cross-trunk, which require build != host == target GCC. About to board a flight so no time to diagnose further.
