@@ -1,17 +1,15 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
-Date: Tue, 20 Feb 2018 19:29:33 +0000
-Message-ID: <34687.c367091436@nixpkgs.nixlore.dev>
-In-Reply-To: <34687@nixpkgs.nixlore.dev>
-References: <34687@nixpkgs.nixlore.dev>
+Subject: Re: zeal-0.5.0 linked against missing libQt5Core.so.5
+Date: Tue, 20 Feb 2018 19:51:51 +0000
+Message-ID: <35031.c367098315@nixpkgs.nixlore.dev>
+In-Reply-To: <35031@nixpkgs.nixlore.dev>
+References: <35031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#issuecomment-367091436
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35031#issuecomment-367098315
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should include the ones that are necessary for the operation. Which ones are optional?
-
-The config file allows you to map gestures to arbitrary commands. The default configuration (https://github.com/bulletmark/libinput-gestures/blob/master/libinput-gestures.conf) uses xdotool for three-finger swipes to the left and right, as well as for pinches.
+Zeal was updated to 0.6.0 just recently and it also appears the linking is correct (whether from that or the qt commits I'm not sure.) Can you confirm? I'm on 8b1cf100cd8badad6e1b6d4650b904b88aa870db
