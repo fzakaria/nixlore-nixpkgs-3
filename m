@@ -1,23 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeTest: Only allow test names of up to 50 characters
-Date: Tue, 20 Feb 2018 01:49:48 +0000
-Message-ID: <35173.rc169202009@nixpkgs.nixlore.dev>
-In-Reply-To: <35173.patch.e0737aa8e39c@nixpkgs.nixlore.dev>
-References: <35173@nixpkgs.nixlore.dev> <35173.patch.e0737aa8e39c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbedtls: change extension .so -> .dylib on Darwin
+Date: Tue, 20 Feb 2018 01:50:03 +0000
+Message-ID: <35209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35173#discussion_r169202009
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35209
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
-> @@ -78,7 +78,15 @@ rec {
->      } @ t:
->  
->      let
-> -      testDriverName = "nixos-test-driver-${name}";
-> +      maxTestNameLen = 50;
+###### Motivation for this change
 
-Can you document here how you came up with 50?
+Some programs fail to find libraries with extension `.so` on Darwin. If the extension is `.dylib`, they can.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35209
+base-commit: aa50cbcf29161d1dc261b52bae4c3c9025694c9d
