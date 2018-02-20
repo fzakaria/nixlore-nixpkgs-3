@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
-Date: Tue, 20 Feb 2018 01:52:08 +0000
-Message-ID: <34645.c366845015@nixpkgs.nixlore.dev>
-In-Reply-To: <34645@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackage: update all-cabal-hashes snapshot
+Date: Tue, 20 Feb 2018 06:54:58 +0000
+Message-ID: <34870.c366883681@nixpkgs.nixlore.dev>
+In-Reply-To: <34870@nixpkgs.nixlore.dev>
+References: <34870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#issuecomment-366845015
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34870#issuecomment-366883681
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If nixpkgs rejects this SLNOS will happily adopt this patchset. Just sayin'.
+cc @peti
