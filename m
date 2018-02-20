@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mdbook: init at 0.1.3
-Date: Tue, 20 Feb 2018 23:38:40 +0000
-Message-ID: <35250.c367160229@nixpkgs.nixlore.dev>
-In-Reply-To: <35250@nixpkgs.nixlore.dev>
-References: <35250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papis: 0.5.2 -> 0.5.3
+Date: Tue, 20 Feb 2018 23:43:34 +0000
+Message-ID: <35252.c367161239@nixpkgs.nixlore.dev>
+In-Reply-To: <35252@nixpkgs.nixlore.dev>
+References: <35252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35250#issuecomment-367160229
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35252#issuecomment-367161239
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35250&attempt_id=91094d41-3da4-4da5-95f0-0046e105fa55)
-
-Partial log (click to expand)
-```
-cp: -r not specified; omitting directory 'target/release/examples'
-cp: -r not specified; omitting directory 'target/release/build'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8vjzb26m6x7nnxp6sj7gj39qhywp5d2g-mdbook-0.1.3
-shrinking /nix/store/8vjzb26m6x7nnxp6sj7gj39qhywp5d2g-mdbook-0.1.3/bin/mdbook
-strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8vjzb26m6x7nnxp6sj7gj39qhywp5d2g-mdbook-0.1.3/bin
-patching script interpreter paths in /nix/store/8vjzb26m6x7nnxp6sj7gj39qhywp5d2g-mdbook-0.1.3
-checking for references to /build in /nix/store/8vjzb26m6x7nnxp6sj7gj39qhywp5d2g-mdbook-0.1.3...
-/nix/store/8vjzb26m6x7nnxp6sj7gj39qhywp5d2g-mdbook-0.1.3
-```
+@dotlambda done, but there's a failing test on my machine
