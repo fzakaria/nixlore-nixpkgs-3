@@ -1,27 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mbedtls: change extension .so -> .dylib on Darwin
-Date: Tue, 20 Feb 2018 10:42:09 +0000
-Message-ID: <35209.c366937586@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 10:43:07 +0000
+Message-ID: <35209.c366937812@nixpkgs.nixlore.dev>
 In-Reply-To: <35209@nixpkgs.nixlore.dev>
 References: <35209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35209#issuecomment-366937586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35209#issuecomment-366937812
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35209&attempt_id=4b137929-41b2-4c3c-8fb8-3b5882c27646)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35209&attempt_id=66f2815e-8c54-43f0-8b01-e677ae176363)
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.56 MiB download, 3.63 MiB unpacked):
-  /nix/store/abhgcr9x4xvfz9nx44jagnk6nsjizmdm-bcunit-3.0.2
-  /nix/store/c9pdxi7shqr93ll0v2jfxcgpsqypw6wk-bctoolbox-0.6.0
-  /nix/store/riwx86z9pnn00zj9qyz1xihqc95zywad-mbedtls-1.3.20
-copying path '/nix/store/abhgcr9x4xvfz9nx44jagnk6nsjizmdm-bcunit-3.0.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/riwx86z9pnn00zj9qyz1xihqc95zywad-mbedtls-1.3.20' from 'https://cache.nixos.org'...
-copying path '/nix/store/c9pdxi7shqr93ll0v2jfxcgpsqypw6wk-bctoolbox-0.6.0' from 'https://cache.nixos.org'...
-/nix/store/c9pdxi7shqr93ll0v2jfxcgpsqypw6wk-bctoolbox-0.6.0
+shrinking /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1/bin/mbedtls_dtls_client
+shrinking /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1/bin/mbedtls_gen_entropy
+shrinking /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1/lib/libmbedcrypto.so.0
+shrinking /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1/lib/libmbedx509.so.0
+shrinking /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1/lib/libmbedtls.so.10
+strip is /nix/store/adidfx4pa7vmvby0gjqqmiwg2x49yr27-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1/lib  /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1/bin 
+patching script interpreter paths in /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1
+checking for references to /tmp/nix-build-mbedtls-2.6.1.drv-0 in /nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1...
+/nix/store/88bg0di1k2h9gbr4zr3qfmbrk1jaclkw-mbedtls-2.6.1
 ```
