@@ -1,32 +1,68 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulseaudio-dlna
-Date: Tue, 20 Feb 2018 22:06:18 +0000
-Message-ID: <35245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python-notify2: init at 0.3.1
+Date: Tue, 20 Feb 2018 22:06:19 +0000
+Message-ID: <35245.patch.583ce2b1a95c@nixpkgs.nixlore.dev>
+In-Reply-To: <35245@nixpkgs.nixlore.dev>
+References: <35245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35245/commits/583ce2b1a95c7723e1dced6aa629160d050aab05
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Resolves https://github.com/NixOS/nixpkgs/issues/35231
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/notify2/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/notify2/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35245
-base-commit: 75df207068005081bceb59474e752f6a0db50ade
+diff --git a/pkgs/development/python-modules/notify2/default.nix b/pkgs/development/python-modules/notify2/default.nix
+new file mode 100644
+index 000000000000..2d5851929075
+--- /dev/null
++++ b/pkgs/development/python-modules/notify2/default.nix
+@@ -0,0 +1,29 @@
++{ buildPythonPackage
++, lib
++, fetchPypi
++, pygobject3
++, dbus-python
++}:
++
++buildPythonPackage rec {
++  pname = "notify2";
++  version = "0.3.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0z8rrv9rsg1r2qgh2dxj3dfj5xnki98kgi3w839kqby4a26i1yik";
++  };
++
++
++  # Tests require Xorg and Dbus instance
++  doCheck = false;
++  propagatedBuildInputs = [ pygobject3
++                            dbus-python ]; 
++
++  meta = {
++    description = "Pure Python interface to DBus notifications";
++    homepage = https://bitbucket.org/takluyver/pynotify2;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ mog ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0eebd578c3a3..18d8b553bf84 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11319,6 +11319,8 @@ in {
+     };
+   });
+ 
++  notify2 = callPackage ../development/python-modules/notify2 {};
++
+   notmuch = buildPythonPackage rec {
+     name = "python-${pkgs.notmuch.name}";
+ 
