@@ -1,40 +1,17 @@
-From: "Marius Bergmann" <marius@yeai.de>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restic: 0.8.1 -> 0.8.2
-Date: Tue, 20 Feb 2018 07:11:13 +0000
-Message-ID: <35212.patch.c78bcf9f1b82@nixpkgs.nixlore.dev>
-In-Reply-To: <35212@nixpkgs.nixlore.dev>
-References: <35212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
+Date: Tue, 20 Feb 2018 07:18:25 +0000
+Message-ID: <35127.c366887246@nixpkgs.nixlore.dev>
+In-Reply-To: <35127@nixpkgs.nixlore.dev>
+References: <35127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35212/commits/c78bcf9f1b82b005d993ff5e722d89d821933ba1
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#issuecomment-366887246
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/restic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I thought about `extraOvsctlCmds` too but I didn't want to repeat interface names in multiple places...
 
-diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-index b7422e311b09..4a51a65b4065 100644
---- a/pkgs/tools/backup/restic/default.nix
-+++ b/pkgs/tools/backup/restic/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "restic-${version}";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   goPackagePath = "github.com/restic/restic";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "restic";
-     repo = "restic";
-     rev = "v${version}";
--    sha256 = "13pawz031pzyc4ap5kk229cmzj0qjx5x0j1mw7jhwhc4w4ximvl3";
-+    sha256 = "1prk8r0kmcscj79fc53a0qjvik6ygjr50xwnahs0amlyh03pyb46";
-   };
- 
-   buildPhase = ''
+Thank you for looking at this ! I have to play with the `slaves` variables a bit to make it work (e.g. for `dhcpcd`, if the attached interface is a virtual or internal then we should be able to do dhcp on it).
