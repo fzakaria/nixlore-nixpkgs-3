@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racerd: 2017-02-17 -> 2017-09-15
-Date: Tue, 20 Feb 2018 22:21:09 +0000
-Message-ID: <35228.merged.1519165269@nixpkgs.nixlore.dev>
-In-Reply-To: <35228@nixpkgs.nixlore.dev>
-References: <35228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc 8.4: update configuration
+Date: Tue, 20 Feb 2018 22:22:33 +0000
+Message-ID: <35200.rc169479944@nixpkgs.nixlore.dev>
+In-Reply-To: <35200.rc169172511@nixpkgs.nixlore.dev>
+References: <35200@nixpkgs.nixlore.dev> <35200.rc169172511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35228
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35200#discussion_r169479944
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af45f08f07aa22ce68d55e46a876766c42aeb586.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+> @@ -88,12 +88,34 @@ self: super: {
+> [...]
+> +
+> +  funcmp = overrideCabal super.funcmp_1_9 (drv: {
+> +    ## Needs bump to a versioned attribute
+> +    ##
+> +    ## Needed for (<>) in prelude
+> +    ## Setup: Encountered missing dependencies:
+> +    ## base >=3 && <4.11
+> +    jailbreak       = true;
+
+Fixed in https://github.com/deepfire/nh/commit/f58d22ca3e90e288d60f73461b0d79613bee43c6 -- postmortem in https://github.com/deepfire/nh/issues/10
