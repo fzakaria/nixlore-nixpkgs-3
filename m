@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
-Date: Tue, 20 Feb 2018 00:55:49 +0000
-Message-ID: <34687.rc169197174@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2018 00:56:33 +0000
+Message-ID: <34687.rc169197246@nixpkgs.nixlore.dev>
 In-Reply-To: <34687.rc169195616@nixpkgs.nixlore.dev>
 References: <34687@nixpkgs.nixlore.dev> <34687.rc169195616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#discussion_r169197174
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#discussion_r169197246
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      substituteInPlace "$out/share/applications/libinput-gestures.desktop" --replace "/usr" "$out"
 > +      chmod +x "$out/share/applications/libinput-gestures.desktop"
 
-I did not know that. Thanks!
+Yeah.. I was surprised too when I found out.
