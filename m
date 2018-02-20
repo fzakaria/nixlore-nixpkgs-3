@@ -1,16 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] python: updates and fixes
-Date: Tue, 20 Feb 2018 00:04:08 +0000
-Message-ID: <35198.c366830865@nixpkgs.nixlore.dev>
-In-Reply-To: <35198@nixpkgs.nixlore.dev>
-References: <35198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Restore linuxManualConfig as linux/kernel/manual-config.nix
+Date: Tue, 20 Feb 2018 00:22:23 +0000
+Message-ID: <35094.c366833122@nixpkgs.nixlore.dev>
+In-Reply-To: <35094@nixpkgs.nixlore.dev>
+References: <35094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198#issuecomment-366830865
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35094#issuecomment-366833122
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the commtis actually replaces python-termstyle by termstyle, which is a good thing in my opinion.
-However, I still have to fix green, which depends on python-termstyle.
+Indeed - otherwise the existing `linuxPackages_custom` no longer works:
+
+https://github.com/NixOS/nixpkgs/blob/bd7d5b365799a145717d31122ebfd24b51fea117/pkgs/top-level/all-packages.nix#L13292-L13296
+
+Note that it expects to be able to pass `configfile` directly, which is only possible with `linux/kernel/manual-config.nix`.
+
+I'll merge this, as it does appear to be a minor oversight.
