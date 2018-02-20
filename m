@@ -1,49 +1,29 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-cryptsetup-generator: fix compilation with systemd 237
-Date: Tue, 20 Feb 2018 13:57:05 +0000
-Message-ID: <35220.patch.fb549f687568@nixpkgs.nixlore.dev>
-In-Reply-To: <35220@nixpkgs.nixlore.dev>
-References: <35220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiotray-ng: 0.2.0 -> 0.2.1
+Date: Tue, 20 Feb 2018 14:01:21 +0000
+Message-ID: <35219.c366985956@nixpkgs.nixlore.dev>
+In-Reply-To: <35219@nixpkgs.nixlore.dev>
+References: <35219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35220/commits/fb549f687568620d1095c5a37ec70b43159c53a8
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35219#issuecomment-366985956
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #35097
----
- .../linux/systemd/cryptsetup-generator.nix         | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35219&attempt_id=dc98de79-18df-4aa5-8205-46bdf9cfe02c)
 
-diff --git a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-index dc0a23be98fe..f69269347e37 100644
---- a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-+++ b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-@@ -10,21 +10,15 @@ stdenv.lib.overrideDerivation systemd (p: {
-   outputs = [ "out" ];
- 
-   buildPhase = ''
--    make $makeFlags built-sources
--    make $makeFlags systemd-cryptsetup
--    make $makeFlags systemd-cryptsetup-generator
-+    ninja systemd-cryptsetup systemd-cryptsetup-generator
-   '';
- 
--  # For some reason systemd-cryptsetup-generator is a wrapper-script
--  # with the current release of systemd. We want the real one.
--
--  # TODO: Remove `.libs` prefix when the wrapper-script is gone
-   installPhase = ''
-     mkdir -p $out/lib/systemd/
--    cp .libs/systemd-cryptsetup $out/lib/systemd/systemd-cryptsetup
--    cp .libs/*.so $out/lib/
-+    cp systemd-cryptsetup $out/lib/systemd/systemd-cryptsetup
-+    cp src/shared/*.so $out/lib/systemd/
- 
-     mkdir -p $out/lib/systemd/system-generators/
--    cp .libs/systemd-cryptsetup-generator $out/lib/systemd/system-generators/systemd-cryptsetup-generator
-+    cp systemd-cryptsetup-generator $out/lib/systemd/system-generators/systemd-cryptsetup-generator
-   '';
- })
+Partial log (click to expand)
+```
+Package ‘libappindicator-gtk3-12.10.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/libappindicator/default.nix:70 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
