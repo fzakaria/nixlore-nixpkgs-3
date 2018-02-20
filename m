@@ -1,34 +1,35 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mysql: Unbreak initial database creation
-Date: Tue, 20 Feb 2018 20:49:55 +0000
-Message-ID: <35241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mysql: Unbreak initial database creation
+Date: Tue, 20 Feb 2018 20:49:56 +0000
+Message-ID: <35241.patch.059afa0a96f1@nixpkgs.nixlore.dev>
+In-Reply-To: <35241@nixpkgs.nixlore.dev>
+References: <35241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35241/commits/059afa0a96f1c1e047bac490addb97de8224f7d1
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Unbreaks the initial database creation and thus the mysql test.
-#33821 broke it since "\`testdb\`" gets substituted by bash, leading to command not found.
-
-###### Things done
-Use single quotes around the mysql quotations.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/mysql.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35241
-base-commit: 24d28874aaa8602b36d0aa13864eac7900d79460
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 5b7390503552..cfd7b4d3b69b 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -289,10 +289,10 @@ in
+                     # Create initial databases
+                     if ! test -e "${cfg.dataDir}/${database.name}"; then
+                         echo "Creating initial database: ${database.name}"
+-                        ( echo "create database `${database.name}`;"
++                        ( echo 'create database `${database.name}`;'
+ 
+                           ${optionalString (database ? "schema") ''
+-                          echo "use `${database.name}`;"
++                          echo 'use `${database.name}`;'
+ 
+                           if [ -f "${database.schema}" ]
+                           then
