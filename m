@@ -1,33 +1,72 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcal: init at 1.7
-Date: Tue, 20 Feb 2018 18:35:29 +0000
-Message-ID: <35230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcal: init at 1.7
+Date: Tue, 20 Feb 2018 18:35:30 +0000
+Message-ID: <35230.patch.74029a21bf01@nixpkgs.nixlore.dev>
+In-Reply-To: <35230@nixpkgs.nixlore.dev>
+References: <35230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35230/commits/74029a21bf01ac0ebd6d4c16102977da3d1a7dda
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a nice and simple tool for calculating storage addresses and more.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/math/bcal/default.nix             | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/science/math/bcal/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35230
-base-commit: af45f08f07aa22ce68d55e46a876766c42aeb586
+diff --git a/pkgs/applications/science/math/bcal/default.nix b/pkgs/applications/science/math/bcal/default.nix
+new file mode 100644
+index 000000000000..baede83f6514
+--- /dev/null
++++ b/pkgs/applications/science/math/bcal/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, python3Packages }:
++
++with stdenv.lib;
++
++stdenv.mkDerivation rec {
++  name = "bcal-${version}";
++  version = "1.7";
++
++  src = fetchFromGitHub {
++    owner = "jarun";
++    repo = "bcal";
++    rev = "v${version}";
++    sha256 = "08cqp2jysvy743gmwpzkbqhybsb49n65r63z3if53m3y59qg4aw8";
++  };
++
++  nativeBuildInputs = [ python3Packages.pytest ];
++
++  doCheck = true;
++  checkPhase = ''
++    python3 -m pytest test.py
++  '';
++
++  makeFlags = [ "CC=cc" ];
++  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
++
++  meta = {
++    description = "Storage conversion and expression calculator";
++    homepage = https://github.com/jarun/bcal;
++    license = licenses.gpl3;
++    platforms = [ "x86_64-darwin" "x86_64-linux" ];
++    maintainers = with maintainers; [ jfrankenau ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 958f2e0bcb09..f5b2c341d0ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19708,6 +19708,8 @@ with pkgs;
+ 
+   pcalc = callPackage ../applications/science/math/pcalc { };
+ 
++  bcal = callPackage ../applications/science/math/bcal { };
++
+   pspp = callPackage ../applications/science/math/pspp {
+     inherit (gnome3) gtksourceview;
+   };
