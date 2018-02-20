@@ -1,16 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] virtmanager: 1.4.3 -> 1.5.0, cleanup dependencies
-Date: Tue, 20 Feb 2018 14:47:59 +0000
-Message-ID: <35151.c367000380@nixpkgs.nixlore.dev>
-In-Reply-To: <35151@nixpkgs.nixlore.dev>
-References: <35151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multimc: 0.5.1 -> 0.6.1
+Date: Tue, 20 Feb 2018 14:54:44 +0000
+Message-ID: <35221.r97853392@nixpkgs.nixlore.dev>
+In-Reply-To: <35221@nixpkgs.nixlore.dev>
+References: <35221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151#issuecomment-367000380
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35221#pullrequestreview-97853392
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Build fails on linux apparently caused by: rustc-1.24 build timeout.
-@Mic92  could that be related to f61e8d98ff7fbb049ddeea33742bb4b840dafbfa ?
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
