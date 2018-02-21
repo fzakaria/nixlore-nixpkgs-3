@@ -1,15 +1,15 @@
-From: "pierrebeaucamp" <pierrebeaucamp@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Developing golang in nix. Advise needed
-Date: Fri, 22 Dec 2017 18:19:25 +0000
-Message-ID: <13670.c353650561@nixpkgs.nixlore.dev>
-In-Reply-To: <13670@nixpkgs.nixlore.dev>
-References: <13670@nixpkgs.nixlore.dev>
+Subject: Re: apulse doesnt work w/ skype
+Date: Wed, 21 Feb 2018 18:57:43 +0000
+Message-ID: <13895.c367432636@nixpkgs.nixlore.dev>
+In-Reply-To: <13895@nixpkgs.nixlore.dev>
+References: <13895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13670#issuecomment-353650561
-X-GitHub-Login: pierrebeaucamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13895#issuecomment-367432636
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So fyi I'm currently manually doing that symlinking and everything appears to be fine. I'm still somewhat new to nix, so I have no idea how to tell nix-shell to use a custom nixpkgs directory to test out your patch.
+I believe this is solved in the modern version @ben0x539 can you close or confirm problem persists
