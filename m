@@ -1,35 +1,42 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snapraid: 11.1 -> 11.2
-Date: Wed, 21 Feb 2018 12:28:07 +0000
-Message-ID: <35272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snapraid: 11.1 -> 11.2
+Date: Wed, 21 Feb 2018 12:28:08 +0000
+Message-ID: <35272.patch.ac64f9ce70e9@nixpkgs.nixlore.dev>
+In-Reply-To: <35272@nixpkgs.nixlore.dev>
+References: <35272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35272/commits/ac64f9ce70e9b29d8b20c443563b3f02abe67bdf
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/snapraid/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-cc @makefu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35272
-base-commit: 8989a6b0f750931641e7fb0f0bc47cc7af1d3a4a
+diff --git a/pkgs/tools/filesystems/snapraid/default.nix b/pkgs/tools/filesystems/snapraid/default.nix
+index 597be1b0f42f..279d6adf9a22 100644
+--- a/pkgs/tools/filesystems/snapraid/default.nix
++++ b/pkgs/tools/filesystems/snapraid/default.nix
+@@ -2,15 +2,17 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "snapraid-${version}";
+-  version = "11.1";
++  version = "11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "amadvance";
+     repo = "snapraid";
+     rev = "v${version}";
+-    sha256 = "1vgyiagn6qvyyz4jkf8pzlg0w9apb6mzza97a9x03p82fav2afx0";
++    sha256 = "01z8fl3x2j5bnm0rybj7hhch18is6dkwqc43yzwc6418spr4imsd";
+   };
+ 
++  VERSION = version;
++
+   doCheck = true;
+ 
+   nativeBuildInputs = [ autoreconfHook ];
