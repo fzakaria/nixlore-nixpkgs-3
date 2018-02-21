@@ -1,27 +1,15 @@
 From: "svsdep" <svsdep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnomeExtensions.no-title-bar: init at 8
-Date: Wed, 21 Feb 2018 20:59:14 +0000
-Message-ID: <35281.rc169775529@nixpkgs.nixlore.dev>
-In-Reply-To: <35281.rc169742541@nixpkgs.nixlore.dev>
-References: <35281@nixpkgs.nixlore.dev> <35281.rc169742541@nixpkgs.nixlore.dev>
+Date: Wed, 21 Feb 2018 20:59:33 +0000
+Message-ID: <35281.c367470141@nixpkgs.nixlore.dev>
+In-Reply-To: <35281@nixpkgs.nixlore.dev>
+References: <35281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35281#discussion_r169775529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35281#issuecomment-367470141
 X-GitHub-Login: svsdep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix b/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    glib gettext
-> +  ];
-> +
-> +  buildInputs = [
-> +    xorg.xprop xorg.xwininfo
-
-Done.
+Thanks for review! I applied all patched and adjusted the homepage url.
