@@ -1,15 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bioconductor: 3.4 -> 3.6
-Date: Tue, 20 Feb 2018 23:01:43 +0000
-Message-ID: <35023.c367151678@nixpkgs.nixlore.dev>
-In-Reply-To: <35023@nixpkgs.nixlore.dev>
-References: <35023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] z88dk : init at unstable-2018-02-20
+Date: Wed, 21 Feb 2018 00:32:31 +0000
+Message-ID: <35039.rc169504669@nixpkgs.nixlore.dev>
+In-Reply-To: <35039.rc168922235@nixpkgs.nixlore.dev>
+References: <35039@nixpkgs.nixlore.dev> <35039.rc168922235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35023#issuecomment-367151678
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35039#discussion_r169504669
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like GenomicRanges had a version bump since I made the original pull request. Turns out old packages are not available at the url we use for bioc packages, which makes bioc quite fragile.  I've addressed this by adding the archive url to the list of urls searched for packages, which should help prevent breakage whenever a bioc package is update. I've also re-updated all the packages that have changed since my original pull request.
+> diff --git a/pkgs/development/compilers/z88dk/Makefile.patch b/pkgs/development/compilers/z88dk/Makefile.patch
+> @@ -0,0 +1,60 @@
+> [...]
+> + 	    echo '#define EXEC_PREFIX "${EXEC_PREFIX}"' >> src/config.h; \
+> + 	    echo '#define Z88DK_VERSION "unknown-unknown-${version}"' >> src/config.h; \
+> +@@ -103,7 +103,7 @@
+> + 	cd libsrc ; $(MAKE) install
+> + 
+> + install: install-clean
+> +-	install -d $(DESTDIR)/$(prefix) $(DESTDIR)/$(prefix_share)/lib 
+> ++	install -d $(DESTDIR)/$(prefix) $(DESTDIR)/$(prefix_share)/lib
+
+they were pretty quick merging the change btw: https://github.com/z88dk/z88dk/pull/612
