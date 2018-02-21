@@ -1,15 +1,22 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulseaudio-dlna
-Date: Wed, 21 Feb 2018 09:17:43 +0000
-Message-ID: <35245.c367261126@nixpkgs.nixlore.dev>
-In-Reply-To: <35245@nixpkgs.nixlore.dev>
-References: <35245@nixpkgs.nixlore.dev>
+Subject: ncurses: file removed from server
+Date: Wed, 21 Feb 2018 09:18:15 +0000
+Message-ID: <35264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35245#issuecomment-367261126
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35264
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda 2 commits and changes made.
+## Issue description
+
+The file `ncurses-6.0-20171125.tgz` has been removed from `https://invisible-mirror.net/archives/ncurses/current/`. 
+
+- Nixpkgs master
+
+cc @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35264
