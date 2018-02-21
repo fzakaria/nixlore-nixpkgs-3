@@ -1,31 +1,30 @@
 From: "Daniel Kuehn" <daniel@kuehn.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/ceph: Fix typo pkgs.coreutil -> pkgs.coreutils
-Date: Wed, 21 Feb 2018 22:13:30 +0000
-Message-ID: <35299.patch.8b089f83109b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] maintainers: Add myself to maintainers file
+Date: Wed, 21 Feb 2018 22:13:31 +0000
+Message-ID: <35299.patch.29e78ce9a492@nixpkgs.nixlore.dev>
 In-Reply-To: <35299@nixpkgs.nixlore.dev>
 References: <35299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35299/commits/8b089f83109ba38d1b76d195b48705439851758b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35299/commits/29e78ce9a492d8709eb40f54f3aac1c0c97e3fe0
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/ceph.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-index 0f58851c24d5..5de8ae79a246 100644
---- a/nixos/modules/services/network-filesystems/ceph.nix
-+++ b/nixos/modules/services/network-filesystems/ceph.nix
-@@ -26,7 +26,7 @@ let
-       LimitNOFILE = 1048576;
-       LimitNPROC = 1048576;
-       Environment = "CLUSTER=${clusterName}";
--      ExecReload = "${pkgs.coreutil}/bin/kill -HUP $MAINPID";
-+      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-       PrivateDevices = "yes";
-       PrivateTmp = "true";
-       ProtectHome = "true";
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 901875236f2a..44643b5caea0 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -379,6 +379,7 @@
+   ledif = "Adam Fidel <refuse@gmail.com>";
+   leemachin = "Lee Machin <me@mrl.ee>";
+   leenaars = "Michiel Leenaars <ml.software@leenaa.rs>";
++  lejonet = "Daniel Kuehn <daniel@kuehn.se>";
+   leonardoce = "Leonardo Cecchi <leonardo.cecchi@gmail.com>";
+   lethalman = "Luca Bruno <lucabru@src.gnome.org>";
+   lewo = "Antoine Eiche <lewo@abesis.fr>";
