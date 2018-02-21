@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "svsdep" <svsdep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pulseaudio by default, if sound is enabled
-Date: Wed, 21 Feb 2018 21:10:06 +0000
-Message-ID: <35292.c367473223@nixpkgs.nixlore.dev>
-In-Reply-To: <35292@nixpkgs.nixlore.dev>
-References: <35292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.no-title-bar: init at 8
+Date: Wed, 21 Feb 2018 21:10:51 +0000
+Message-ID: <35281.rc169778629@nixpkgs.nixlore.dev>
+In-Reply-To: <35281.rc169742541@nixpkgs.nixlore.dev>
+References: <35281@nixpkgs.nixlore.dev> <35281.rc169742541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35292#issuecomment-367473223
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35281#discussion_r169778629
+X-GitHub-Login: svsdep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr Definitely, but will everyone read the release notes? :smile:
+> diff --git a/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix b/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    glib gettext
+> +  ];
+> +
+> +  buildInputs = [
+> +    xorg.xprop xorg.xwininfo
+
+Done.
