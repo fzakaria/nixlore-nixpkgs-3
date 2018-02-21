@@ -1,92 +1,94 @@
-From: =?utf-8?b?Q2xhZXMgV2FsbGluICjpn4vlmInoqqAp?= <claes.wallin@greatsinodevelopment.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket-minimal: build on darwin
-Date: Wed, 21 Feb 2018 18:53:55 +0000
-Message-ID: <35285.patch.fdbc7448569a@nixpkgs.nixlore.dev>
-In-Reply-To: <35285@nixpkgs.nixlore.dev>
-References: <35285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.no-title-bar: init at 8
+Date: Wed, 21 Feb 2018 18:58:28 +0000
+Message-ID: <35281.rc169742541@nixpkgs.nixlore.dev>
+In-Reply-To: <35281.patch.5118a47baa64@nixpkgs.nixlore.dev>
+References: <35281@nixpkgs.nixlore.dev> <35281.patch.5118a47baa64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35285/commits/fdbc7448569a25a03a2d09f8def1f96a266362f4
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35281#discussion_r169742541
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically, racket compiles and packages too, but it doesn't pass all
-tests yet, so the build fails.
+> diff --git a/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix b/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    glib gettext
+> +  ];
+> +
+> +  buildInputs = [
+> +    xorg.xprop xorg.xwininfo
 
-gcc7Stdenv is GCC 7 with the MacOS-specific adaptations retained.
-Building on MacOS with that works, but we should be using clang.
-
-I'm hoping that the next person wanting to override the compiler
-version in some other derivation sees that attribute and doesn't
-inadvertently break a MacOS build again.
----
- pkgs/development/interpreters/racket/default.nix | 9 +++++++--
- pkgs/development/interpreters/racket/minimal.nix | 2 +-
- pkgs/top-level/all-packages.nix                  | 5 ++++-
- 3 files changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 4a980ec418f0..e3aa3e8a6f5c 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -4,6 +4,7 @@
- , libpng, libtool, mpfr, openssl, pango, poppler
- , readline, sqlite
- , disableDocs ? false
-+, CoreFoundation
- }:
+This will not work – `buildInputs` simply adds the package to `PATH`  and other relevant variables during build so that the build process (e.g. `configure` script) could pick it up. In this case, the path is ignored during build so we need to patch the extension manually:
+```patch
+--- a/decoration.js
++++ b/decoration.js
+@@ -181,7 +181,7 @@
+         let act = win.get_compositor_private();
+         let xwindow = act && act['x-window'];
+         if (xwindow) {
+-            let xwininfo = GLib.spawn_command_line_sync('xwininfo -children -id 0x%x'.format(xwindow));
++            let xwininfo = GLib.spawn_command_line_sync('@xwininfo@ -children -id 0x%x'.format(xwindow));
+             if (xwininfo[0]) {
+                 let str = xwininfo[1].toString();
  
- let
-@@ -47,9 +48,13 @@ stdenv.mkDerivation rec {
+@@ -207,7 +207,7 @@
+         // Try enumerating all available windows and match the title. Note that this
+         // may be necessary if the title contains special characters and `x-window`
+         // is not available.
+-        let result = GLib.spawn_command_line_sync('xprop -root _NET_CLIENT_LIST');
++        let result = GLib.spawn_command_line_sync('@xprop@ -root _NET_CLIENT_LIST');
+         if (result[0]) {
+             let str = result[1].toString();
  
-   FONTCONFIG_FILE = fontsConf;
-   LD_LIBRARY_PATH = libPath;
--  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.cc.isGNU "-lgcc_s";
-+  NIX_LDFLAGS = stdenv.lib.concatStringsSep " " [
-+    (stdenv.lib.optionalString (stdenv.cc.isGNU && ! stdenv.isDarwin) "-lgcc_s")
-+    (stdenv.lib.optionalString stdenv.isDarwin "-framework CoreFoundation")
-+  ];
+@@ -218,7 +218,7 @@
  
--  buildInputs = [ fontconfig libffi libtool makeWrapper sqlite ];
-+  buildInputs = [ fontconfig libffi libtool makeWrapper sqlite ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation ];
+             // For each window ID, check if the title matches the desired title.
+             for (var i = 0; i < windowList.length; ++i) {
+-                let cmd = 'xprop -id "' + windowList[i] + '" _NET_WM_NAME _NO_TITLE_BAR_ORIGINAL_STATE';
++                let cmd = '@xprop@ -id "' + windowList[i] + '" _NET_WM_NAME _NO_TITLE_BAR_ORIGINAL_STATE';
+                 let result = GLib.spawn_command_line_sync(cmd);
  
-   preConfigure = ''
-     unset AR
-diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
-index 6bac9a0f3414..c63d0040cfee 100644
---- a/pkgs/development/interpreters/racket/minimal.nix
-+++ b/pkgs/development/interpreters/racket/minimal.nix
-@@ -14,6 +14,6 @@ racket.overrideAttrs (oldAttrs: rec {
-       as well as libraries that live in collections. In particular, raco
-       and the pkg library are still bundled.
-     '';
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
-   };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b643ab1f6eb6..75788ace0396 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5822,6 +5822,8 @@ with pkgs;
-     extraBuildInputs = lib.optional hostPlatform.isDarwin clang.cc;
-   };
+                 if (result[0]) {
+@@ -258,7 +258,7 @@
+         }
  
-+  gcc7Stdenv = overrideCC gccStdenv gcc7;
-+
-   wrapCCMulti = cc:
-     if system == "x86_64-linux" then let
-       # Binutils with glibc multi
-@@ -7102,7 +7104,8 @@ with pkgs;
-     # racket 6.11 doesn't build with gcc6 + recent glibc:
-     # https://github.com/racket/racket/pull/1886
-     # https://github.com/NixOS/nixpkgs/pull/31017#issuecomment-343574769
--    stdenv = overrideCC stdenv gcc7;
-+    stdenv = if stdenv.isDarwin then stdenv else gcc7Stdenv;
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation;
-   };
-   racket-minimal = callPackage ../development/interpreters/racket/minimal.nix { };
+         let id = this._guessWindowXID(win);
+-        let cmd = 'xprop -id ' + id;
++        let cmd = '@xprop@ -id ' + id;
  
+         let xprops = GLib.spawn_command_line_sync(cmd);
+         if (!xprops[0]) {
+@@ -277,7 +277,7 @@
+         m = str.match(/^_GTK_HIDE_TITLEBAR_WHEN_MAXIMIZED(\(CARDINAL\))? = ([0-9]+)$/m);
+         if (m) {
+             let state = !!parseInt(m[2]);
+-            cmd = ['xprop', '-id', id,
++            cmd = ['@xprop@', '-id', id,
+                   '-f', '_NO_TITLE_BAR_ORIGINAL_STATE', '32c',
+                   '-set', '_NO_TITLE_BAR_ORIGINAL_STATE',
+                   (state ? '0x1' : '0x0')];
+@@ -358,7 +358,7 @@
+         let winXID = this._guessWindowXID(win);
+         if (winXID == null)
+             return;
+-        let cmd = ['xprop', '-id', winXID,
++        let cmd = ['@xprop@', '-id', winXID,
+                    '-f', '_GTK_HIDE_TITLEBAR_WHEN_MAXIMIZED', '32c',
+                    '-set', '_GTK_HIDE_TITLEBAR_WHEN_MAXIMIZED',
+                    (hide ? '0x1' : '0x0')];
+```
+```nix
+patches = [
+  (substituteAll {
+    src = ./fix-paths.patch;
+    xprop = "${xorg.xprop}/bin/xprop";
+    xwininfo = "${xorg.xwininfo}/bin/xwininfo";
+  })
+];
+```
