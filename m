@@ -1,41 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] hstr: 1.23 -> 1.24
-Date: Wed, 21 Feb 2018 13:27:45 +0000
-Message-ID: <35273.patch.9380acf8d3ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] http-prompt: 0.11.0 -> 0.11.1
+Date: Wed, 21 Feb 2018 13:27:46 +0000
+Message-ID: <35273.patch.dc3689499048@nixpkgs.nixlore.dev>
 In-Reply-To: <35273@nixpkgs.nixlore.dev>
 References: <35273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35273/commits/9380acf8d3eaea15002a40c85bc8b08952a1f43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35273/commits/dc3689499048969eb2b078366048dfe939a760a1
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hstr/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/http-prompt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/hstr/default.nix b/pkgs/applications/misc/hstr/default.nix
-index 3c4f409d18f1..6b62b418d786 100644
---- a/pkgs/applications/misc/hstr/default.nix
-+++ b/pkgs/applications/misc/hstr/default.nix
-@@ -1,15 +1,12 @@
- { stdenv, fetchurl, readline, ncurses }:
+diff --git a/pkgs/tools/networking/http-prompt/default.nix b/pkgs/tools/networking/http-prompt/default.nix
+index fd7caf927653..b1f83c8b2161 100644
+--- a/pkgs/tools/networking/http-prompt/default.nix
++++ b/pkgs/tools/networking/http-prompt/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, pythonPackages, httpie }:
  
--let
--  version = "1.23";
--in
- stdenv.mkDerivation rec {
--
--  name = "hstr-${version}";
-+  name    = "hstr-${version}";
-+  version = "1.24";
+ pythonPackages.buildPythonApplication rec {
+-  version = "0.11.0";
++  version = "0.11.1";
+   name = "http-prompt";
  
-   src = fetchurl {
-     url = "https://github.com/dvorka/hstr/releases/download/${version}/hh-${version}-src.tgz";
--    sha256 = "1hnira256p7sdilx34mnkji7gi2jcl98zz4izqxsqmnzj8ghhzkv";
-+    sha256 = "0w8is777fwq6r17zhl9xwrv9f7vanllzjiasx1pg6pxvppq7rh0x";
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     repo = "http-prompt";
+     owner = "eliangcs";
+-    sha256 = "0arl85880nnyfx8cvpzm6cr8nalhyrkz5zqfr628p487rwqv45ip";
++    sha256 = "0gi76wcn6lxkd74ljpbyhr7ylhq6sm8z7h66dnfmpsw4nhw49178";
    };
  
-   buildInputs = [ readline ncurses ];
+   propagatedBuildInputs = with pythonPackages; [
