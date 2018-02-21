@@ -1,27 +1,17 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] papis: 0.5.2 -> 0.5.3
-Date: Wed, 21 Feb 2018 12:46:47 +0000
-Message-ID: <35252.rc169625214@nixpkgs.nixlore.dev>
-In-Reply-To: <35252.rc169622785@nixpkgs.nixlore.dev>
-References: <35252@nixpkgs.nixlore.dev> <35252.rc169622785@nixpkgs.nixlore.dev>
+Subject: Re: ncurses: file removed from server
+Date: Wed, 21 Feb 2018 12:50:49 +0000
+Message-ID: <35264.c367315784@nixpkgs.nixlore.dev>
+In-Reply-To: <35264@nixpkgs.nixlore.dev>
+References: <35264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35252#discussion_r169625214
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35264#issuecomment-367315784
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/papis/default.nix b/pkgs/tools/misc/papis/default.nix
-> @@ -1,40 +1,52 @@
-> [...]
-> +
->    # Papis tries to create the config folder under $HOME during the tests
-> -  preCheck = ''
-> +  checkPhase = ''
->      mkdir -p check-phase
-> +    patchShebangs tests
-> +    sed -i "s|^papis |$out/bin/papis |" tests/bash/test_default.sh
-> +    sed -i "s|papis |$out/bin/papis |" tests/bash/test_help.sh
+I don't think we can use gnu mirrors for this unless it's an actual release (not a snapshot). See what's available [here](ftp://ftp.gnu.org/gnu/ncurses/) to see what I mean.
 
-better thanks
+(cc #34477)
