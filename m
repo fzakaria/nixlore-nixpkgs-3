@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_poppler:_0.56.0_=E2=86=92_0.62.0?=
-Date: Wed, 21 Feb 2018 22:30:08 +0000
-Message-ID: <34541.c367498817@nixpkgs.nixlore.dev>
-In-Reply-To: <34541@nixpkgs.nixlore.dev>
-References: <34541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Improve parallels-tools
+Date: Wed, 21 Feb 2018 22:49:25 +0000
+Message-ID: <34070.c367504253@nixpkgs.nixlore.dev>
+In-Reply-To: <34070@nixpkgs.nixlore.dev>
+References: <34070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34541#issuecomment-367498817
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34070#issuecomment-367504253
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just waiting for a next wave of staging merges.
+That's definitely in line with how every other NixOS module does it... no idea why it didn't occur to me to expose a package override.
