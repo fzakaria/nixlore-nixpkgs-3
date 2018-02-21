@@ -1,33 +1,43 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Logkeys: Update and add `device` option to service
-Date: Wed, 21 Feb 2018 17:28:32 +0000
-Message-ID: <35280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] logkeys: 2017-10-10 -> 2018-01-22
+Date: Wed, 21 Feb 2018 17:28:33 +0000
+Message-ID: <35280.patch.c26bf1cb6004@nixpkgs.nixlore.dev>
+In-Reply-To: <35280@nixpkgs.nixlore.dev>
+References: <35280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35280/commits/c26bf1cb6004e2f4d3535c8def72bf9963fea071
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update the package and add the `device` option to specify it manually if needed
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/logkeys/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35280
-base-commit: ec2e601871c9eab2056b7ce02f5ac85a70b5314e
+diff --git a/pkgs/tools/security/logkeys/default.nix b/pkgs/tools/security/logkeys/default.nix
+index e30ad30a4dc1..8a73d056b1ed 100644
+--- a/pkgs/tools/security/logkeys/default.nix
++++ b/pkgs/tools/security/logkeys/default.nix
+@@ -1,13 +1,14 @@
+-{ stdenv, fetchgit, autoconf, automake, which, procps, kbd }:
++{ stdenv, fetchFromGitHub, autoconf, automake, which, procps, kbd }:
+ 
+ stdenv.mkDerivation rec {
+   name = "logkeys-${version}";
+-  version = "2017-10-10";
++  version = "2018-01-22";
+ 
+-  src = fetchgit {
+-    url = https://github.com/kernc/logkeys;
+-    rev = "5c368327a2cd818efaed4794633c260b90b87abf";
+-    sha256 = "0akj7j775y9c0p53zq5v12jk3fy030fpdvn5m1x9w4rdj47vxdpg";
++  src = fetchFromGitHub {
++    owner = "kernc";
++    repo = "logkeys";
++    rev = "7a9f19fb6b152d9f00a0b3fe29ab266ff1f88129";
++    sha256 = "1k6kj0913imwh53lh6hrhqmrpygqg2h462raafjsn7gbd3vkgx8n";
+   };
+ 
+   buildInputs = [ autoconf automake which procps kbd ];
