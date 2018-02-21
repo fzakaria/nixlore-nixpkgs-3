@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "svsdep" <svsdep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pulseaudio by default, if sound is enabled
-Date: Wed, 21 Feb 2018 20:58:28 +0000
-Message-ID: <35292.c367469852@nixpkgs.nixlore.dev>
-In-Reply-To: <35292@nixpkgs.nixlore.dev>
-References: <35292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.no-title-bar: init at 8
+Date: Wed, 21 Feb 2018 20:59:09 +0000
+Message-ID: <35281.rc169775490@nixpkgs.nixlore.dev>
+In-Reply-To: <35281.rc169742666@nixpkgs.nixlore.dev>
+References: <35281@nixpkgs.nixlore.dev> <35281.rc169742666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35292#issuecomment-367469852
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35281#discussion_r169775490
+X-GitHub-Login: svsdep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we're at the sound topic: I wonder if it's better to disable sound by default but enable it in the template configuration.nix from `nixos-generate-config`. This will be a breaking change and hard to detect however, so it could make some desktop users angry that don't explicitly enable sound.
+> diff --git a/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix b/pkgs/desktops/gnome-3/extensions/no-title-bar/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  makeFlags = [ "INSTALLBASE=$(out)/share/gnome-shell/extensions" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Integrates maximized windows with the top panel";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ svsdep ];
+> +    platforms = platforms.linux;
+> +    homepage = https://github.com/franglais125/no-title-bar/;
+
+Done.
