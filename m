@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross glibc retains references to static gcc
-Date: Wed, 21 Feb 2018 14:26:39 +0000
-Message-ID: <35251.c367342749@nixpkgs.nixlore.dev>
-In-Reply-To: <35251@nixpkgs.nixlore.dev>
-References: <35251@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: pulseaudio-dlna
+Date: Wed, 21 Feb 2018 14:36:41 +0000
+Message-ID: <35231.closed.1519223801@nixpkgs.nixlore.dev>
+In-Reply-To: <35231@nixpkgs.nixlore.dev>
+References: <35231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35251#issuecomment-367342749
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35231
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't appear to happen on non-cross based on the `glibc-2.27` branch
+Closed.
