@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Mozilla sops to the latest version
-Date: Wed, 21 Feb 2018 16:42:14 +0000
-Message-ID: <35277.c367389300@nixpkgs.nixlore.dev>
-In-Reply-To: <35277@nixpkgs.nixlore.dev>
-References: <35277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-iCal-Parser: init at 1.21
+Date: Wed, 21 Feb 2018 16:42:52 +0000
+Message-ID: <35276.c367389498@nixpkgs.nixlore.dev>
+In-Reply-To: <35276@nixpkgs.nixlore.dev>
+References: <35276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35277#issuecomment-367389300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35276#issuecomment-367389498
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35277&attempt_id=41ac38b0-e82e-4398-a22f-f2d158dbe4aa)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35276&attempt_id=992f8791-064e-4b1b-9aa6-6f0a5b54e0f8)
 
 Partial log (click to expand)
 ```
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/google.golang.org/grpc/vet.sh: interpreter directive changed from "/bin/bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/google.golang.org/genproto/regen.sh: interpreter directive changed from "/bin/bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/golang.org/x/sys/plan9/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/golang.org/x/sys/plan9/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/golang.org/x/sys/plan9/mksysnum_plan9.sh: interpreter directive changed from "/bin/sh" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/sh"
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-/nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2/share/go/src/go.mozilla.org/sops/vendor/gopkg.in/urfave/cli.v1/autocomplete/bash_autocomplete: interpreter directive changed from " /bin/bash" to "/nix/store/shjmvsnwrlg7rd8m0kzgpygqq4if312z-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/yd74wxchvfif10i32z89f8ykg8bcmyyd-sops-3.0.2...
-/nix/store/0vz123vx8minzn5i20wvccn0xsgrw8ls-sops-3.0.2-bin
+post-installation fixup
+Moving /nix/store/lfg5y3qisl92z05rci0kr670ws5y1nn3-perl-iCal-Parser-1.21/share/man/man3 to /nix/store/13cinh1acd6zjwfsw6zffvkx8bwgyvww-perl-iCal-Parser-1.21-devdoc/share/man/man3
+Removing empty /nix/store/lfg5y3qisl92z05rci0kr670ws5y1nn3-perl-iCal-Parser-1.21/share/man/ and (possibly) its parents
+strip is /nix/store/v8ifq0hapblpr2z0hx4wvwg02w4aczqy-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lfg5y3qisl92z05rci0kr670ws5y1nn3-perl-iCal-Parser-1.21/lib
+patching script interpreter paths in /nix/store/lfg5y3qisl92z05rci0kr670ws5y1nn3-perl-iCal-Parser-1.21
+gzipping man pages under /nix/store/13cinh1acd6zjwfsw6zffvkx8bwgyvww-perl-iCal-Parser-1.21-devdoc/share/man/
+strip is /nix/store/v8ifq0hapblpr2z0hx4wvwg02w4aczqy-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/13cinh1acd6zjwfsw6zffvkx8bwgyvww-perl-iCal-Parser-1.21-devdoc
+/nix/store/lfg5y3qisl92z05rci0kr670ws5y1nn3-perl-iCal-Parser-1.21
 ```
