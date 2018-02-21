@@ -1,34 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No icons in KDE applications running outside Plasma
-Date: Wed, 21 Feb 2018 12:49:35 +0000
-Message-ID: <25762.c367315495@nixpkgs.nixlore.dev>
-In-Reply-To: <25762@nixpkgs.nixlore.dev>
-References: <25762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Janestreet 0.9
+Date: Wed, 21 Feb 2018 16:22:53 +0000
+Message-ID: <25658.c367382661@nixpkgs.nixlore.dev>
+In-Reply-To: <25658@nixpkgs.nixlore.dev>
+References: <25658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25762#issuecomment-367315495
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-367382661
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel i've tried to set it with `qt5ct` but i see this error message:
-
-```
-nix-shell -p qt5ct
-```
-
-inside this shell:
-```
-qt5ct 
-This application failed to start because it could not find or load the Qt platform plugin "xcb"
-in "".
-
-Reinstalling the application may fix this problem.
-Aborted
-```
-
-```
-nixos-version 
-18.03pre124015.f59a0f7f1a6 (Impala)
-```
+I've been working to get a project that depends on core_kernel 0.10.0, and ended up bumping *many* packages up to 0.10.0. Considering the sheer number of packages that need bumping moving forward, is there any consensus on how to organize the janeStreet set? Is mechanically updating all packages up to 0.10.0 viable compatibility-wise? In that case, I've already done half the job, so I believe it'll be relatively easy.
