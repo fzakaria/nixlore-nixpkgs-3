@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mplayer no pulseaudio support available
-Date: Wed, 21 Feb 2018 14:19:04 +0000
-Message-ID: <35258.c367340419@nixpkgs.nixlore.dev>
-In-Reply-To: <35258@nixpkgs.nixlore.dev>
-References: <35258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix haxor news
+Date: Wed, 21 Feb 2018 14:23:17 +0000
+Message-ID: <35274.c367341679@nixpkgs.nixlore.dev>
+In-Reply-To: <35274@nixpkgs.nixlore.dev>
+References: <35274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35258#issuecomment-367340419
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35274#issuecomment-367341679
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe you want [`packageOverrides`](https://nixos.org/nixos/manual/#sec-customising-packages)
-
-```nix
-nixpkgs.config = {
-  packageOverrides = super: {
-    mplayer = super.mplayer.override {
-      pulseSupport = true;
-    };
-  };
-};
-```
-
-or [overlays](https://github.com/NixOS/nixpkgs/blob/1e94ef5af39be1e2d1fa98779fd1b8657eaf84e3/doc/overlays.xml#L87-L132).
+This is ugly and buggy. I'll push my latest state and then close this PR. May someone else dig into that, but the relevance of the package is not enough (for me) to dig deeper. I'm already trying for over 1 hours now... I don't care anymore!
