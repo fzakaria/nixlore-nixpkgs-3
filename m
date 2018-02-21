@@ -1,38 +1,30 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "Alexander Krupenkin" <mail@akru.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Parity: ethereum client
-Date: Wed, 21 Feb 2018 09:17:11 +0000
-Message-ID: <35263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] maintainers: add akru
+Date: Wed, 21 Feb 2018 09:17:12 +0000
+Message-ID: <35263.patch.da370c43af81@nixpkgs.nixlore.dev>
+In-Reply-To: <35263@nixpkgs.nixlore.dev>
+References: <35263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35263/commits/da370c43af81861c28a4edfd359e4213c5958d5e
 X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> This is clean version of #34441.
-
-Added two versions of Parity ethereum client (https://parity.io):
-
-* parity v1.8.11
-* parity-beta v1.9.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35263
-base-commit: 75df207068005081bceb59474e752f6a0db50ade
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index d9da0afcdb99..2fb4183bda1e 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -33,6 +33,7 @@
+   ak = "Alexander Kjeldaas <ak@formalprivacy.com>";
+   akaWolf = "Artjom Vejsel <akawolf0@gmail.com>";
+   akc = "Anders Claesson <akc@akc.is>";
++  akru = "Alexander Krupenkin <mail@akru.me>";
+   alexvorobiev = "Alex Vorobiev <alexander.vorobiev@gmail.com";
+   algorith = "Dries Van Daele <dries_van_daele@telenet.be>";
+   alibabzo = "Alistair Bill <alistair.bill@gmail.com>";
