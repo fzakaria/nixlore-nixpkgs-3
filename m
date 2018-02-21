@@ -1,32 +1,45 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-wide: spelling error s/propogatedBuildInputs/propagatedBuildInputs/
-Date: Wed, 21 Feb 2018 09:32:20 +0000
-Message-ID: <35265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] found spelling errors for propagatedBuildInputs via my own mispelled grep query
+Date: Wed, 21 Feb 2018 09:32:21 +0000
+Message-ID: <35265.patch.113fa5e6ab41@nixpkgs.nixlore.dev>
+In-Reply-To: <35265@nixpkgs.nixlore.dev>
+References: <35265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35265/commits/113fa5e6ab411b749a75ea4ac55c087cf1066c40
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In working to get a different pr in I came across these mispellings of propagatedBuildInputs.. I haven't tested these just fixed the variable so it would be used correctly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/calcurse/default.nix               | 2 +-
+ pkgs/development/python-modules/backports_csv/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35265
-base-commit: 75df207068005081bceb59474e752f6a0db50ade
+diff --git a/pkgs/applications/misc/calcurse/default.nix b/pkgs/applications/misc/calcurse/default.nix
+index d4b07cb91dcd..8800ebd83ca0 100644
+--- a/pkgs/applications/misc/calcurse/default.nix
++++ b/pkgs/applications/misc/calcurse/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   pythonEnv = python3Packages.python.buildEnv.override {
+     extraLibs = [ python3Packages.httplib2 ];
+   };
+-  propogatedBuildInputs = [ pythonEnv ];
++  propagatedBuildInputs = [ pythonEnv ];
+ 
+   postInstall = ''
+     substituteInPlace $out/bin/calcurse-caldav --replace /usr/bin/python3 ${pythonEnv}/bin/python3
+diff --git a/pkgs/development/python-modules/backports_csv/default.nix b/pkgs/development/python-modules/backports_csv/default.nix
+index 5f2e90e50b8d..479792a7ca59 100644
+--- a/pkgs/development/python-modules/backports_csv/default.nix
++++ b/pkgs/development/python-modules/backports_csv/default.nix
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "1imzbrradkfn8s2m1qcimyn74dn1mz2p3j381jljn166rf2i6hlc";
+   };
+ 
+-  propogatedBuildInputs = [ future ];
++  propagatedBuildInputs = [ future ];
+ 
+   meta = with stdenv.lib; {
+     description = "Backport of Python 3 csv module";
