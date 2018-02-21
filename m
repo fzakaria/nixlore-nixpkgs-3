@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [RDY] pythonPackages.cmd2: 0.7.7 -> 0.8.0
-Date: Wed, 21 Feb 2018 00:50:54 +0000
-Message-ID: <35162.c367175056@nixpkgs.nixlore.dev>
-In-Reply-To: <35162@nixpkgs.nixlore.dev>
-References: <35162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timewarrior: 1.1.0 -> 1.1.1
+Date: Wed, 21 Feb 2018 01:21:24 +0000
+Message-ID: <35257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35162#issuecomment-367175056
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35257
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35162&attempt_id=b7803c77-78f9-463a-b477-427aadaa1953)
+###### Motivation for this change
+[Timewarrior 1.1.1 is released. This is a bug fix release and we recommend that everyoe upgrade to 1.1.1.](https://taskwarrior.org/news/news.20180203.2.html)
 
-Partial log (click to expand)
-```
-Installing collected packages: cmd2
-Successfully installed cmd2-0.8.0
-/build/cmd2-0.8.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/iscs06pzs186w1ji0gjvy4g7jga0ibmp-python2.7-cmd2-0.8.0
-strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/iscs06pzs186w1ji0gjvy4g7jga0ibmp-python2.7-cmd2-0.8.0/lib
-patching script interpreter paths in /nix/store/iscs06pzs186w1ji0gjvy4g7jga0ibmp-python2.7-cmd2-0.8.0
-checking for references to /build in /nix/store/iscs06pzs186w1ji0gjvy4g7jga0ibmp-python2.7-cmd2-0.8.0...
-/nix/store/iscs06pzs186w1ji0gjvy4g7jga0ibmp-python2.7-cmd2-0.8.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35257
+base-commit: e2a7975b7adfeb379bc09049f2a07d34e9aba43e
