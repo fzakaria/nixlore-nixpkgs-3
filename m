@@ -1,24 +1,15 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket-minimal: build on darwin
-Date: Wed, 21 Feb 2018 19:21:49 +0000
-Message-ID: <35285.rc169749153@nixpkgs.nixlore.dev>
-In-Reply-To: <35285.rc169744564@nixpkgs.nixlore.dev>
-References: <35285@nixpkgs.nixlore.dev> <35285.rc169744564@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: pulseaudio-dlna
+Date: Wed, 21 Feb 2018 19:22:36 +0000
+Message-ID: <35231.c367440202@nixpkgs.nixlore.dev>
+In-Reply-To: <35231@nixpkgs.nixlore.dev>
+References: <35231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35285#discussion_r169749153
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35231#issuecomment-367440202
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-> @@ -47,9 +48,13 @@ stdenv.mkDerivation rec {
->  
->    FONTCONFIG_FILE = fontsConf;
->    LD_LIBRARY_PATH = libPath;
-> -  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.cc.isGNU "-lgcc_s";
-> +  NIX_LDFLAGS = stdenv.lib.concatStringsSep " " [
-> +    (stdenv.lib.optionalString (stdenv.cc.isGNU && ! stdenv.isDarwin) "-lgcc_s")
-
-(on darwin)
+thank you very much for packaging it. very speedy :) :+1:
