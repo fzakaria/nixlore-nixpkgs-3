@@ -1,17 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: disable mpers (multiple personality) support on aarch64 to fix
-Date: Wed, 21 Feb 2018 16:57:01 +0000
-Message-ID: <35236.c367394361@nixpkgs.nixlore.dev>
-In-Reply-To: <35236@nixpkgs.nixlore.dev>
-References: <35236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Parity: ethereum client
+Date: Wed, 21 Feb 2018 16:58:17 +0000
+Message-ID: <35263.rc169706159@nixpkgs.nixlore.dev>
+In-Reply-To: <35263.patch.442e4454bb78@nixpkgs.nixlore.dev>
+References: <35263@nixpkgs.nixlore.dev> <35263.patch.442e4454bb78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35236#issuecomment-367394361
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35263#discussion_r169706159
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect, I wasn't thrilled about the `"=no"` bit myself, `check` (assuming it does what it sounds, how is this not the default??) sounds great.
+> diff --git a/pkgs/applications/altcoins/parity/beta.nix b/pkgs/applications/altcoins/parity/beta.nix
+> @@ -0,0 +1,7 @@
+> +let
+> +  version     = "1.9.3";
+> +  sha256      = "19qyp6kafnnfhdnbq745v8zybnqizjzzc3k4701ly9hf0dvx53ka";
+> +  cargoSha256 = "1vdvqs6ligp5fkw5s7v44vwqwz5dqa0ipilx0piz6swz0drilima";
+> +  patches     = [ ./patches/vendored-sources-1.9.patch ];
 
-Thanks!
+Maybe I should just accept #34034
+Probably we could add a flag to explicitly unlock git repo support. Then we know, which packages we need to fix in case there breakage in `cargo-vendor`
