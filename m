@@ -1,15 +1,15 @@
-From: "Kaali" <Kaali@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rpm: Add Darwin support
-Date: Wed, 21 Feb 2018 19:25:29 +0000
-Message-ID: <35142.c367441151@nixpkgs.nixlore.dev>
-In-Reply-To: <35142@nixpkgs.nixlore.dev>
-References: <35142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mdbook: init at 0.1.3
+Date: Wed, 21 Feb 2018 19:29:00 +0000
+Message-ID: <35250.c367442288@nixpkgs.nixlore.dev>
+In-Reply-To: <35250@nixpkgs.nixlore.dev>
+References: <35250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35142#issuecomment-367441151
-X-GitHub-Login: Kaali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35250#issuecomment-367442288
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m really new at Nix. Just trying it out. You were one of the most helpful and active reviewers I’ve seen. Thanks for all the help with this PR.
+@GrahamcOfBorg build mdbook
