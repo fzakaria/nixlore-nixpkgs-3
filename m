@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_poppler:_0.56.0_=E2=86=92_0.62.0?=
-Date: Wed, 21 Feb 2018 22:23:58 +0000
-Message-ID: <34541.c367496870@nixpkgs.nixlore.dev>
+Date: Wed, 21 Feb 2018 22:30:08 +0000
+Message-ID: <34541.c367498817@nixpkgs.nixlore.dev>
 In-Reply-To: <34541@nixpkgs.nixlore.dev>
 References: <34541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34541#issuecomment-367496870
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34541#issuecomment-367498817
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks OK.  Is it waiting for something?
+Just waiting for a next wave of staging merges.
