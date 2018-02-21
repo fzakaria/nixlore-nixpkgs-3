@@ -1,42 +1,27 @@
-From: "Vladyslav M" <dywedir@protonmail.ch>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep: 0.8.0 -> 0.8.1
-Date: Wed, 21 Feb 2018 18:37:35 +0000
-Message-ID: <35283.patch.70cc99005ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <35283@nixpkgs.nixlore.dev>
-References: <35283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iperf3: remove upstreamed patches and workarounds (musl)
+Date: Wed, 21 Feb 2018 18:37:46 +0000
+Message-ID: <35284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35283/commits/70cc99005ea6ed57b255d3b0fd9ac3ef9e1a285b
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35284
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ripgrep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index a93ec8e4e4c9..11355bb6df1d 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "ripgrep-${version}";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = "ripgrep";
-     rev = "${version}";
--    sha256 = "0ha46vhma2diqxfgasdc9gwlkcrlhc4l65nayvdy4m2ah5bm4qp6";
-+    sha256 = "1h7k9ik723qzplwl0a5i0anzdr115wwklfgp0n11p4k2ckh7nygn";
-   };
- 
--  cargoSha256 = "0q44qa9myrzg42q0lvclpk5nypmf0q7v3xy5nnsb28j3imvcrs4p";
-+  cargoSha256 = "1gld93dxfm4vyiz1b43smbdhxmyzdk2236ksp8vw1zb1yyzn83nf";
- 
-   nativeBuildInputs = [ asciidoc docbook_xsl libxslt ];
- 
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35284
+base-commit: 539f26cb39c16f5e365753eee80a3bd369fc8001
