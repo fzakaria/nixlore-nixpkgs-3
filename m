@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncurses: file removed from server
-Date: Wed, 21 Feb 2018 09:36:04 +0000
-Message-ID: <35264.c367266148@nixpkgs.nixlore.dev>
-In-Reply-To: <35264@nixpkgs.nixlore.dev>
-References: <35264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: spelling error s/propogatedBuildInputs/propagatedBuildInputs/
+Date: Wed, 21 Feb 2018 09:40:18 +0000
+Message-ID: <35265.merged.1519206018@nixpkgs.nixlore.dev>
+In-Reply-To: <35265@nixpkgs.nixlore.dev>
+References: <35265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35264#issuecomment-367266148
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35265
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg I saw you modified `ncurses` on staging (3d24ae9b4426bb8adfcb08de57be21fdf0a377f8). Is it possible to use the GNU mirror instead?
+Merged into master as 8254f2ead1dbac3cca6822b966f957db13cfcf9a.
