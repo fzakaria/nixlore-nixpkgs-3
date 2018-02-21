@@ -1,21 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncurses6: 20171125 -> 6.1
-Date: Wed, 21 Feb 2018 15:26:13 +0000
-Message-ID: <34477.c367362608@nixpkgs.nixlore.dev>
-In-Reply-To: <34477@nixpkgs.nixlore.dev>
-References: <34477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_poppler:_0.56.0_=E2=86=92_0.62.0?=
+Date: Wed, 21 Feb 2018 22:23:58 +0000
+Message-ID: <34541.c367496870@nixpkgs.nixlore.dev>
+In-Reply-To: <34541@nixpkgs.nixlore.dev>
+References: <34541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34477#issuecomment-367362608
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34541#issuecomment-367496870
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re:squishyball, I remember now how I managed to not send that upstream.
-
-Here's a rebased branch with the fixes: https://github.com/dtzWill/nixpkgs/tree/fix/squishyball
-
-However the patch URL's are from a reworked debian-patches script..... and even so are likely unstable :(.
-
-Anyway just sharing in case someone comes looking for whatever it was I was referring to :).
+This looks OK.  Is it waiting for something?
