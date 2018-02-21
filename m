@@ -1,29 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva, libva-utils and vaapiIntel: 2.0.0 -> 2.1.0 (VA-API: 1.0.0 -> 1.1.0)
-Date: Wed, 21 Feb 2018 03:48:30 +0000
-Message-ID: <35259.c367204980@nixpkgs.nixlore.dev>
-In-Reply-To: <35259@nixpkgs.nixlore.dev>
-References: <35259@nixpkgs.nixlore.dev>
+Subject: Stack on 17.09 #c882c4d fails on `stack new` complaining about AesonException
+Date: Wed, 21 Feb 2018 04:12:39 +0000
+Message-ID: <35260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35259#issuecomment-367204980
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35260
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35259&attempt_id=ced5d7d1-5731-4806-b9fd-0330089ec1e3)
+## Issue description
 
-Partial log (click to expand)
+When using 17.09 https://github.com/NixOS/nixpkgs-channels/commit/c882c4dd55e36dda57532fb830fad0882c4d770b and running `stack new` inside a nix-shell, it reports:
+
 ```
-patching script interpreter paths in /nix/store/xjcwwahwf46jy84vk6z6nihk1f7czk2w-libva-2.1.0-dev
-checking for references to /build in /nix/store/xjcwwahwf46jy84vk6z6nihk1f7czk2w-libva-2.1.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/wk9xyihr27h8p8ai8vji9by9g01bwgdy-libva-2.1.0
-shrinking /nix/store/wk9xyihr27h8p8ai8vji9by9g01bwgdy-libva-2.1.0/lib/libva-drm.so.2.100.0
-shrinking /nix/store/wk9xyihr27h8p8ai8vji9by9g01bwgdy-libva-2.1.0/lib/libva.so.2.100.0
-strip is /nix/store/skd6ix5ipkyhxzq7naylj4digawakl4j-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wk9xyihr27h8p8ai8vji9by9g01bwgdy-libva-2.1.0/lib
-patching script interpreter paths in /nix/store/wk9xyihr27h8p8ai8vji9by9g01bwgdy-libva-2.1.0
-checking for references to /build in /nix/store/wk9xyihr27h8p8ai8vji9by9g01bwgdy-libva-2.1.0...
-/nix/store/xjcwwahwf46jy84vk6z6nihk1f7czk2w-libva-2.1.0-dev
+AesonException "Error in $.packages.cassava.constraints.flags['bytestring--lt-0_10_4']: Invalid flag name: \"bytestring--lt-0_10_4\""
 ```
+
+When I made my nix-shell instead use the latest commit hash in nixpkgs-unstable https://github.com/NixOS/nixpkgs-channels/commit/8b1cf100cd8badad6e1b6d4650b904b88aa870db, it works without problems.
+
+The main issue appears that `stack 1.5.1` simply has this error, and they recommend people to update their stack. Perhaps 17.09 should have its stack upgraded? https://github.com/fpco/stackage/issues/3132
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.11, Matrix Central, noversion`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(cmcdragonkai): `""`
+ - channels(root): `""`
+ - nixpkgs: `/nix/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35260
