@@ -1,42 +1,35 @@
-From: "Robert Danitz" <robert@advancedtelematic.com>
+From: "suvash" <suvash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl-iCal-Parser: init at 1.21
-Date: Wed, 21 Feb 2018 15:36:53 +0000
-Message-ID: <35276.patch.ee01a291a00b@nixpkgs.nixlore.dev>
-In-Reply-To: <35276@nixpkgs.nixlore.dev>
-References: <35276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Mozilla sops to the latest version
+Date: Wed, 21 Feb 2018 15:44:05 +0000
+Message-ID: <35277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35276/commits/ee01a291a00b17f14dfdc6b912accd49f1fa5e31
-X-GitHub-Login: rdanitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35277
+X-GitHub-Login: suvash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add iCal::Parser module from CPAN.
----
- pkgs/top-level/perl-packages.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ee87a49185fd..361319b9ecf9 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7043,6 +7043,18 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  iCalParser = buildPerlPackage rec {
-+    name = "iCal-Parser-1.21";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/R/RI/RIXED/${name}.tar.gz";
-+      sha256 = "0d7939a644a8e67017ec7239d3d9604f3986bb9a4ff80be68fe7299ebfd2270c";
-+    };
-+    propagatedBuildInputs = [ DateTimeFormatICal FreezeThaw IOString TextvFileasData ];
-+    meta = {
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   "if" = null;
- 
-   # For backwards compatibility.
+Update Mozilla Sops to the latest release.
+
+###### Things done
+
+Only updated the tags as specified on the Mozilla Repo and tested locally
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35277
+base-commit: 230282f1cdc29d596630a4f4480c55aef332a72e
