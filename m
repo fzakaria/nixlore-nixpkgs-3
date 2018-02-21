@@ -1,47 +1,29 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timewarrior: 1.1.0 -> 1.1.1
-Date: Wed, 21 Feb 2018 01:21:25 +0000
-Message-ID: <35257.patch.8c15bdd00944@nixpkgs.nixlore.dev>
-In-Reply-To: <35257@nixpkgs.nixlore.dev>
-References: <35257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mdbook: init at 0.1.3
+Date: Wed, 21 Feb 2018 01:34:36 +0000
+Message-ID: <35250.c367183540@nixpkgs.nixlore.dev>
+In-Reply-To: <35250@nixpkgs.nixlore.dev>
+References: <35250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35257/commits/8c15bdd009446f220dd64c2633dcac23f2d71e81
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35250#issuecomment-367183540
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/timewarrior/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35250&attempt_id=12e40ca7-efa0-42bd-90ab-f79b87507e0f)
 
-diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
-index f6dd7cb8c232..b2dcd418fb26 100644
---- a/pkgs/applications/misc/timewarrior/default.nix
-+++ b/pkgs/applications/misc/timewarrior/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "timewarrior-${version}";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   enableParallelBuilding = true;
- 
-   src = fetchurl {
-     url = "https://taskwarrior.org/download/timew-${version}.tar.gz";
--    sha256 = "0jnwj8lflr6nlch2j2hkmgpdqq3zbdd2sfpi5iwiabljk25v9iq9";
-+    sha256 = "1jfcfzdwk5qqhxznj1bgy0sx3lnp3z5lqr9kch9a7iazwmi9lz8z";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     description = "A command-line time tracker";
-     homepage = https://tasktools.org/projects/timewarrior.html;
-     license = licenses.mit;
--    maintainers = with maintainers; [ matthiasbeyer ];
-+    maintainers = with maintainers; [ matthiasbeyer mrVanDalo ];
-     platforms = platforms.linux;
-   };
- }
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/d6adqr78k0r3dkbwdw1aw2dvmg0qpbv6-rust_serde_derive-1.0.18.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/1srab01w45mf8sq84v490z7g2x393240-rust_crates-io-0.11.0.drv': 30 dependencies couldn't be built
+cannot build derivation '/nix/store/ysgr8mc5x5jn23zlx8526zrywdhymqms-rust_docopt-0.8.1.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/k45a8czj6hhkp3gdfzf9msn6wczy9z36-rust_git2-curl-0.7.0.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/f94xyc6glqgzmy3pq9rjrcg2j6arjimd-rust_ignore-0.2.2.drv': 18 dependencies couldn't be built
+cannot build derivation '/nix/store/31a3lv5912r9z23snbq8zry9cqn0jji4-rust_cargo-0.22.0.drv': 78 dependencies couldn't be built
+cannot build derivation '/nix/store/l336s50mcqp3qabawxwdy4rsk5p6hmhc-rust_cargo-vendor-0.1.13.drv': 79 dependencies couldn't be built
+cannot build derivation '/nix/store/rac5c9l9iiql1jh3lg3snd2v07k4f21s-mdbook-0.1.3-vendor.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5ifj3li7v7c7g9i82ws24v6wdc8nd4v2-mdbook-0.1.3.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/5ifj3li7v7c7g9i82ws24v6wdc8nd4v2-mdbook-0.1.3.drv' failed
+```
