@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross glibc retains references to static gcc
-Date: Wed, 21 Feb 2018 02:11:01 +0000
-Message-ID: <35251.c367190271@nixpkgs.nixlore.dev>
-In-Reply-To: <35251@nixpkgs.nixlore.dev>
-References: <35251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papis: 0.5.2 -> 0.5.3
+Date: Wed, 21 Feb 2018 02:16:55 +0000
+Message-ID: <35252.c367191474@nixpkgs.nixlore.dev>
+In-Reply-To: <35252@nixpkgs.nixlore.dev>
+References: <35252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35251#issuecomment-367190271
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35252#issuecomment-367191474
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhh. I bet this relates to how I had to nuke more refs in make-bootstrap-tools when I combined the native and cross versions.
+@nico202 This is because that test is attempting to use networking (which is not available in the build environment).
 
-I'm on my phone, so try `git log`ing that to see what I changed and then look there.
+You can skip that test.
