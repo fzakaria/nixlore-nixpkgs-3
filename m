@@ -1,36 +1,36 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] postgresql94: 9.4.15 -> 9.4.16
-Date: Wed, 21 Feb 2018 15:06:59 +0000
-Message-ID: <35275.patch.10ef07fd628a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] postgresql95: 9.5.10 -> 9.5.11
+Date: Wed, 21 Feb 2018 15:07:00 +0000
+Message-ID: <35275.patch.67e45dfd58c3@nixpkgs.nixlore.dev>
 In-Reply-To: <35275@nixpkgs.nixlore.dev>
 References: <35275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35275/commits/10ef07fd628a9a3a3de11bc4f0975467ec92d8b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35275/commits/67e45dfd58c3780adbcbeb671f574b11a3a1afc3
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://www.postgresql.org/docs/9.4/static/release-9-4-16.html for
-release information
+See https://www.postgresql.org/docs/9.5/static/release-9-5-11.html for
+release information.
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index a607ff6fe8d1..c0b2228a46b9 100644
+index c0b2228a46b9..751d2bb12e14 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -99,9 +99,9 @@ in {
-   };
- 
-   postgresql94 = common {
--    version = "9.4.15";
-+    version = "9.4.16";
-     psqlSchema = "9.4";
--    sha256 = "1i5c67gg4fj38hk07h6w6m4mqak84bhnblqsjbpiamg4x33v7gqj";
-+    sha256 = "10ay2cy3m4g66jwvxknc0f0w6mv2v7vm0dzkq92s9n7446v65g6w";
+@@ -105,9 +105,9 @@ in {
    };
  
    postgresql95 = common {
+-    version = "9.5.10";
++    version = "9.5.11";
+     psqlSchema = "9.5";
+-    sha256 = "10gjfn16bhzkmlqfsn384w49db0j39bg3n4majwxdpjd17g7lpcl";
++    sha256 = "1pf8fwx8a6vn344b80a1bf2p4hjg06sh69kb2qwswxbsw9scv0l1";
+   };
+ 
+   postgresql96 = common {
