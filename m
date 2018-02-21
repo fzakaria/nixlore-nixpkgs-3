@@ -1,15 +1,24 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcursor themes: added the comix, flatbed, gruppled, polar and premium xcursor themes
-Date: Tue, 20 Feb 2018 22:56:12 +0000
-Message-ID: <26365.closed.1519167372@nixpkgs.nixlore.dev>
-In-Reply-To: <26365@nixpkgs.nixlore.dev>
-References: <26365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autorandr: 855c18b -> 1.1
+Date: Wed, 21 Feb 2018 16:35:10 +0000
+Message-ID: <26296.c367386822@nixpkgs.nixlore.dev>
+In-Reply-To: <26296@nixpkgs.nixlore.dev>
+References: <26296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26365
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26296#issuecomment-367386822
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@gnidorah when trying to use this service I get:
+
+```
+Feb 21 10:27:16 Morbo systemd[1]: Starting autorandr execution hook...
+Feb 21 10:27:16 Morbo autorandr[26523]: /bin/sh: xrandr: command not found
+Feb 21 10:27:16 Morbo autorandr[26523]: Failed to run xrandr (line 439)
+Feb 21 10:27:16 Morbo autorandr[26523]: Running autorandr as grahamc for display :0
+```
+
+any ideas on what is up?
