@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cil: fix build on Darwin
-Date: Wed, 21 Feb 2018 20:08:52 +0000
-Message-ID: <35282.merged.1519243732@nixpkgs.nixlore.dev>
-In-Reply-To: <35282@nixpkgs.nixlore.dev>
-References: <35282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papis: 0.5.2 -> 0.5.3
+Date: Wed, 21 Feb 2018 20:10:29 +0000
+Message-ID: <35252.c367455496@nixpkgs.nixlore.dev>
+In-Reply-To: <35252@nixpkgs.nixlore.dev>
+References: <35252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35282
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35252#issuecomment-367455496
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7418eb68ff2cf462df452557017bb9b8bd5945fb.
+@dotlambda thanks a lot, it seems to be ok now
