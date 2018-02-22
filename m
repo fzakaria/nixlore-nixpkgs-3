@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic: 0.1.6 -> 0.1.7
-Date: Thu, 22 Feb 2018 21:37:39 +0000
-Message-ID: <35365.c367830610@nixpkgs.nixlore.dev>
-In-Reply-To: <35365@nixpkgs.nixlore.dev>
-References: <35365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: make systemd-nspawn work out of the box on a NixOS root filesystem
+Date: Thu, 22 Feb 2018 21:44:03 +0000
+Message-ID: <35364.c367832495@nixpkgs.nixlore.dev>
+In-Reply-To: <35364@nixpkgs.nixlore.dev>
+References: <35364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35365#issuecomment-367830610
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364#issuecomment-367832495
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tectonic
+Requesting reviews from @palmeida and @rhendric to see how good this works.
