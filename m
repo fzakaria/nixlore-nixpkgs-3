@@ -1,29 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: Drop 4_x release
-Date: Thu, 22 Feb 2018 03:28:20 +0000
-Message-ID: <35309.c367556210@nixpkgs.nixlore.dev>
-In-Reply-To: <35309@nixpkgs.nixlore.dev>
-References: <35309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc7: fix native and cross-musl build, sync w/gcc6 fixes
+Date: Thu, 22 Feb 2018 03:28:41 +0000
+Message-ID: <35310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35309#issuecomment-367556210
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35310
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35309&attempt_id=a0742d4f-cf85-497d-9054-2b499092e161)
+These configurations of gcc7 occur during bootstrap
+and so weren't tested previously.  Fix them like on gcc6.
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310/lib  /nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310/bin 
-patching script interpreter paths in /nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310
-/nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310/bin/opa-plugin-browser: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310/bin/.opa-wrapped: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310/bin/opa-plugin-builder: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310/bin/opa-create: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-opa-4310.drv-0 in /nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310...
-/nix/store/8izpzvflj7p0xxy7jb4vg3gqyzfgxpd2-nixui-0.2.1
-/nix/store/wdd4ma2x1dz36wc08g78n536glzv075q-nodejs-6.13.0
-/nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35310
+base-commit: 1cacfe357b580dd6e9882d89cffa0f23eb8b8f4a
