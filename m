@@ -1,27 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: embed path to xrandr
-Date: Thu, 22 Feb 2018 09:33:59 +0000
-Message-ID: <35314.rc169898469@nixpkgs.nixlore.dev>
-In-Reply-To: <35314.patch.e17a222f9485@nixpkgs.nixlore.dev>
-References: <35314@nixpkgs.nixlore.dev> <35314.patch.e17a222f9485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] go: Remove old versions 1.6 and 1.7
+Date: Thu, 22 Feb 2018 09:37:57 +0000
+Message-ID: <35327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35314#discussion_r169898469
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35327
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-> @@ -2,19 +2,23 @@
-> [...]
->  in
->    stdenv.mkDerivation {
->      name = "autorandr-${version}";
->  
->      buildInputs = [ python ];
-> -    nativeBuildInputs = [ makeWrapper ];
-> +
-> +    # no wrapper, as autorandr --batch does os.environ.clear()
+###### Motivation for this change
+Both of these versions are EOL and not used by anything in nixpkgs.
 
-Not environ.clear, but it inherits PATH from other processes running in x11 sessions, as I discovered later.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35327
+base-commit: 1fa60974e723bdcf7073d23399d506c4cbd7bb32
