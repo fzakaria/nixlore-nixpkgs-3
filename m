@@ -1,39 +1,45 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] go_1_6: Go 1.6 is EOL
-Date: Thu, 22 Feb 2018 09:37:59 +0000
-Message-ID: <35327.patch.804a21ea0063@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] go_1_7: Go 1.7 is EOL
+Date: Thu, 22 Feb 2018 09:38:00 +0000
+Message-ID: <35327.patch.b144524ec8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <35327@nixpkgs.nixlore.dev>
 References: <35327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35327/commits/804a21ea0063fbe8da20eb9404bf4ef275381147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35327/commits/b144524ec8dc30da11eb05ed097eb1ec885d3619
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/1.6.nix         | 168 ------------------
- .../compilers/go/fix-systime-1.6.patch        |  45 -----
- .../compilers/go/remove-tools-1.5.patch       |  48 -----
+ pkgs/development/compilers/go/1.7.nix         | 168 ------------------
+ .../compilers/go/remove-tools-1.7.patch       |  35 ----
  pkgs/top-level/all-packages.nix               |   8 -
- 4 files changed, 269 deletions(-)
- delete mode 100644 pkgs/development/compilers/go/1.6.nix
- delete mode 100644 pkgs/development/compilers/go/fix-systime-1.6.patch
- delete mode 100644 pkgs/development/compilers/go/remove-tools-1.5.patch
+ 3 files changed, 211 deletions(-)
+ delete mode 100644 pkgs/development/compilers/go/1.7.nix
+ delete mode 100644 pkgs/development/compilers/go/remove-tools-1.7.patch
 
-diff --git a/pkgs/development/compilers/go/1.6.nix b/pkgs/development/compilers/go/1.6.nix
+diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
 deleted file mode 100644
-index 0eebc92ee594..000000000000
---- a/pkgs/development/compilers/go/1.6.nix
+index 82ed9b53c60f..000000000000
+--- a/pkgs/development/compilers/go/1.7.nix
 +++ /dev/null
 @@ -1,168 +0,0 @@
--{ stdenv, lib, fetchurl, tzdata, iana-etc, go_bootstrap, runCommand
+-{ stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
 -, perl, which, pkgconfig, patch, fetchpatch
--, pcre
+-, pcre, cacert
 -, Security, Foundation, bash }:
 -
 -let
+-
+-  inherit (stdenv.lib) optional optionals optionalString;
+-
+-  clangHack = writeScriptBin "clang" ''
+-    #!${stdenv.shell}
+-    exec ${stdenv.cc}/bin/clang "$@" 2> >(sed '/ld: warning:.*ignoring unexpected dylib file/ d' 1>&2)
+-  '';
+-
 -  goBootstrap = runCommand "go-bootstrap" {} ''
 -    mkdir $out
 -    cp -rf ${go_bootstrap}/* $out/
@@ -41,47 +47,33 @@ index 0eebc92ee594..000000000000
 -    find $out -name "*.c" -delete
 -    cp -rf $out/bin/* $out/share/go/bin/
 -  '';
+-
 -in
 -
 -stdenv.mkDerivation rec {
 -  name = "go-${version}";
--  version = "1.6.4";
+-  version = "1.7.6";
 -
--  src = fetchurl {
--    url = "https://github.com/golang/go/archive/go${version}.tar.gz";
--    sha256 = "1212pijypippg3sq9c9645kskq4ib73y1f8cv0ka6n279smk0mq9";
+-  src = fetchFromGitHub {
+-    owner = "golang";
+-    repo = "go";
+-    rev = "go${version}";
+-    sha256 = "1gacjwbs1qbx8x84746qdxx2xwylirvd31ybgagfglfsl77vi4m2";
 -  };
 -
 -  # perl is used for testing go vet
 -  nativeBuildInputs = [ perl which pkgconfig patch ];
--  buildInputs = [ pcre ];
--  propagatedBuildInputs = lib.optionals stdenv.isDarwin [
--    Security Foundation
--  ];
+-  buildInputs = [ cacert pcre ];
+-  propagatedBuildInputs = optionals stdenv.isDarwin [ Security Foundation ];
 -
 -  hardeningDisable = [ "all" ];
 -
--  # I'm not sure what go wants from its 'src', but the go installation manual
--  # describes an installation keeping the src.
--  preUnpack = ''
--    topdir=$PWD
--    mkdir -p $out/share
--    cd $out/share
--  '';
--
 -  prePatch = ''
--    # Ensure that the source directory is named go
--    cd ..
--    if [ ! -d go ]; then
--      mv * go
--    fi
--
--    cd go
 -    patchShebangs ./ # replace /bin/bash
 -
--    # This script produces another script at run time,
+-    # This source produces shell script at run time,
 -    # and thus it is not corrected by patchShebangs.
--    substituteInPlace misc/cgo/testcarchive/test.bash \
+-    substituteInPlace misc/cgo/testcarchive/carchive_test.go \
 -      --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
 -
 -    # Disabling the 'os/http/net' tests (they want files not available in
@@ -107,51 +99,50 @@ index 0eebc92ee594..000000000000
 -
 -    sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
 -    sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
--  '' + lib.optionalString stdenv.isLinux ''
+-
+-    # Disable cgo lookup tests not works, they depend on resolver
+-    rm src/net/cgo_unix_test.go
+-
+-  '' + optionalString stdenv.isLinux ''
 -    sed -i 's,/usr/share/zoneinfo/,${tzdata}/share/zoneinfo/,' src/time/zoneinfo_unix.go
--  '' + lib.optionalString stdenv.isDarwin ''
+-  '' + optionalString stdenv.isDarwin ''
 -    substituteInPlace src/race.bash --replace \
 -      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
 -    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
 -    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
 -    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
--    sed -i '/TestCgoLookupIP/areturn' src/net/cgo_unix_test.go
+-
 -    sed -i '/TestChdirAndGetwd/areturn' src/os/os_test.go
 -    sed -i '/TestRead0/areturn' src/os/os_test.go
 -    sed -i '/TestNohup/areturn' src/os/signal/signal_test.go
--    rm src/crypto/x509/root_darwin_test.go src/crypto/x509/verify_test.go
+-    sed -i '/TestCurrent/areturn' src/os/user/user_test.go
+-    sed -i '/TestSystemRoots/areturn' src/crypto/x509/root_darwin_test.go
 -
 -    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/areturn' src/cmd/go/go_test.go
 -    sed -i '/TestBuildDashIInstallsDependencies/areturn' src/cmd/go/go_test.go
 -
 -    sed -i '/TestDisasmExtld/areturn' src/cmd/objdump/objdump_test.go
 -
+-    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
+-    sed -i 's/unrecognized/unknown/' src/cmd/go/build.go
+-
 -    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
 -
 -    sed -i '1 a\exit 0' misc/cgo/errors/test.bash
--
--    mkdir $topdir/dirtyhacks
--    cat <<EOF > $topdir/dirtyhacks/clang
--    #!${bash}/bin/bash
--    $(type -P clang) "\$@" 2> >(sed '/ld: warning:.*ignoring unexpected dylib file/ d' 1>&2)
--    exit $?
--    EOF
--    chmod +x $topdir/dirtyhacks/clang
--    PATH=$topdir/dirtyhacks:$PATH
 -  '';
 -
--  patches = [
--    ./remove-tools-1.5.patch
--    ./creds-test.patch
--    ./fix-systime-1.6.patch
+-  patches =
+-    [ ./remove-tools-1.7.patch
+-      ./ssl-cert-file.patch
+-      ./creds-test.patch
 -
--    # This test checks for the wrong thing with recent tzdata. It's been fixed in master but the patch
--    # actually works on old versions too.
--    (fetchpatch {
--      url    = "https://github.com/golang/go/commit/91563ced5897faf729a34be7081568efcfedda31.patch";
--      sha256 = "1ny5l3f8a9dpjjrnjnsplb66308a0x13sa0wwr4j6yrkc8j4qxqi";
--    })
--  ];
+-      # This test checks for the wrong thing with recent tzdata. It's been fixed in master but the patch
+-      # actually works on old versions too.
+-      (fetchpatch {
+-        url    = "https://github.com/golang/go/commit/91563ced5897faf729a34be7081568efcfedda31.patch";
+-        sha256 = "1ny5l3f8a9dpjjrnjnsplb66308a0x13sa0wwr4j6yrkc8j4qxqi";
+-      })
+-    ];
 -
 -  GOOS = if stdenv.isDarwin then "darwin" else "linux";
 -  GOARCH = if stdenv.isDarwin then "amd64"
@@ -160,7 +151,7 @@ index 0eebc92ee594..000000000000
 -           else if stdenv.isArm then "arm"
 -           else if stdenv.isAarch64 then "arm64"
 -           else throw "Unsupported system";
--  GOARM = stdenv.lib.optionalString (stdenv.system == "armv5tel-linux") "5";
+-  GOARM = optionalString (stdenv.system == "armv5tel-linux") "5";
 -  GO386 = 387; # from Arch: don't assume sse2 on i686
 -  CGO_ENABLED = 1;
 -  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
@@ -169,18 +160,25 @@ index 0eebc92ee594..000000000000
 -  # just want the generic `cc` here.
 -  CC = if stdenv.isDarwin then "clang" else "cc";
 -
+-  configurePhase = ''
+-    mkdir -p $out/share/go/bin
+-    export GOROOT=$out/share/go
+-    export GOBIN=$GOROOT/bin
+-    export PATH=$GOBIN:$PATH
+-  '';
+-
+-  postConfigure = optionalString stdenv.isDarwin ''
+-    export PATH=${clangHack}/bin:$PATH
+-  '';
+-
 -  installPhase = ''
--    mkdir -p "$out/bin"
--    export GOROOT="$(pwd)/"
--    export GOBIN="$out/bin"
--    export PATH="$GOBIN:$PATH"
--    cd ./src
--    echo Building
--    ./all.bash
+-    cp -r . $GOROOT
+-    ( cd $GOROOT/src && ./all.bash )
 -  '';
 -
 -  preFixup = ''
 -    rm -r $out/share/go/pkg/bootstrap
+-    ln -s $out/share/go/bin $out/bin
 -  '';
 -
 -  setupHook = ./setup-hook.sh;
@@ -188,7 +186,7 @@ index 0eebc92ee594..000000000000
 -  disallowedReferences = [ go_bootstrap ];
 -
 -  meta = with stdenv.lib; {
--    branch = "1.6";
+-    branch = "1.7";
 -    homepage = http://golang.org/;
 -    description = "The Go Programming language";
 -    license = licenses.bsd3;
@@ -196,81 +194,17 @@ index 0eebc92ee594..000000000000
 -    platforms = platforms.linux ++ platforms.darwin;
 -  };
 -}
-diff --git a/pkgs/development/compilers/go/fix-systime-1.6.patch b/pkgs/development/compilers/go/fix-systime-1.6.patch
+diff --git a/pkgs/development/compilers/go/remove-tools-1.7.patch b/pkgs/development/compilers/go/remove-tools-1.7.patch
 deleted file mode 100644
-index e4a3932001e5..000000000000
---- a/pkgs/development/compilers/go/fix-systime-1.6.patch
+index b53e48e1a515..000000000000
+--- a/pkgs/development/compilers/go/remove-tools-1.7.patch
 +++ /dev/null
-@@ -1,45 +0,0 @@
--diff --git a/src/runtime/sys_darwin_amd64.s b/src/runtime/sys_darwin_amd64.s
--index e09b906ba5..fa8ff2f65c 100644
----- a/src/runtime/sys_darwin_amd64.s
--+++ b/src/runtime/sys_darwin_amd64.s
--@@ -157,6 +157,7 @@ systime:
-- 	// Fall back to system call (usually first call in this thread).
-- 	MOVQ	SP, DI
-- 	MOVQ	$0, SI
--+	MOVQ	$0, DX  // required as of Sierra; Issue 16570
-- 	MOVL	$(0x2000000+116), AX
-- 	SYSCALL
-- 	CMPQ	AX, $0
--diff --git a/src/syscall/syscall_darwin_amd64.go b/src/syscall/syscall_darwin_amd64.go
--index 70b53b87f4..79083117b6 100644
----- a/src/syscall/syscall_darwin_amd64.go
--+++ b/src/syscall/syscall_darwin_amd64.go
--@@ -26,14 +26,21 @@ func NsecToTimeval(nsec int64) (tv Timeval) {
-- }
-- 
-- //sysnb	gettimeofday(tp *Timeval) (sec int64, usec int32, err error)
---func Gettimeofday(tv *Timeval) (err error) {
---	// The tv passed to gettimeofday must be non-nil
---	// but is otherwise unused.  The answers come back
---	// in the two registers.
--+func Gettimeofday(tv *Timeval) error {
--+	// The tv passed to gettimeofday must be non-nil.
--+	// Before macOS Sierra (10.12), tv was otherwise unused and
--+	// the answers came back in the two registers.
--+	// As of Sierra, gettimeofday return zeros and populates
--+	// tv itself.
-- 	sec, usec, err := gettimeofday(tv)
---	tv.Sec = sec
---	tv.Usec = usec
---	return err
--+	if err != nil {
--+		return err
--+	}
--+	if sec != 0 || usec != 0 {
--+		tv.Sec = sec
--+		tv.Usec = usec
--+	}
--+	return nil
-- }
-- 
-- func SetKevent(k *Kevent_t, fd, mode, flags int) {
-diff --git a/pkgs/development/compilers/go/remove-tools-1.5.patch b/pkgs/development/compilers/go/remove-tools-1.5.patch
-deleted file mode 100644
-index 5aad4b4abc3f..000000000000
---- a/pkgs/development/compilers/go/remove-tools-1.5.patch
-+++ /dev/null
-@@ -1,48 +0,0 @@
--diff --git a/src/cmd/go/pkg.go b/src/cmd/go/pkg.go
--index 61e3d8d..b8422ad 100644
----- a/src/cmd/go/pkg.go
--+++ b/src/cmd/go/pkg.go
--@@ -678,7 +678,7 @@ var goTools = map[string]targetDir{
-- 	"cmd/trace":                            toTool,
-- 	"cmd/vet":                              toTool,
-- 	"cmd/yacc":                             toTool,
---	"golang.org/x/tools/cmd/godoc":         toBin,
--+	"nixos.org/x/tools/cmd/godoc":          toBin,
-- 	"code.google.com/p/go.tools/cmd/cover": stalePath,
-- 	"code.google.com/p/go.tools/cmd/godoc": stalePath,
-- 	"code.google.com/p/go.tools/cmd/vet":   stalePath,
+@@ -1,35 +0,0 @@
 -diff --git a/src/go/build/build.go b/src/go/build/build.go
--index 496fe11..8c81dbd 100644
+-index 9706b8b..f250751 100644
 ---- a/src/go/build/build.go
 -+++ b/src/go/build/build.go
--@@ -1388,7 +1388,7 @@ func init() {
+-@@ -1513,7 +1513,7 @@ func init() {
 - }
 - 
 - // ToolDir is the directory containing build tools.
@@ -280,11 +214,11 @@ index 5aad4b4abc3f..000000000000
 - // IsLocalImport reports whether the import path is
 - // a local import path, like ".", "..", "./foo", or "../foo".
 -diff --git a/src/runtime/extern.go b/src/runtime/extern.go
--index d346362..fb22b6e 100644
+-index 441dcd9..a50277e 100644
 ---- a/src/runtime/extern.go
 -+++ b/src/runtime/extern.go
--@@ -194,6 +194,17 @@ func GOROOT() string {
-- 	return defaultGoroot
+-@@ -230,6 +230,17 @@ func GOROOT() string {
+- 	return sys.DefaultGoroot
 - }
 - 
 -+// GOTOOLDIR returns the root of the Go tree.
@@ -302,28 +236,28 @@ index 5aad4b4abc3f..000000000000
 - // It is either the commit hash and date at the time of the build or,
 - // when possible, a release tag like "go1.3".
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87e11668d7b6..0e12ff17fbd0 100644
+index 0e12ff17fbd0..908122a3b5d2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -6200,10 +6200,6 @@ with pkgs;
        inherit (darwin.apple_sdk.frameworks) Security;
      };
  
--  go_1_6 = callPackage ../development/compilers/go/1.6.nix {
+-  go_1_7 = callPackage ../development/compilers/go/1.7.nix {
 -    inherit (darwin.apple_sdk.frameworks) Security Foundation;
 -  };
 -
-   go_1_7 = callPackage ../development/compilers/go/1.7.nix {
+   go_1_8 = callPackage ../development/compilers/go/1.8.nix {
      inherit (darwin.apple_sdk.frameworks) Security Foundation;
    };
-@@ -11854,10 +11850,6 @@ with pkgs;
+@@ -11850,10 +11846,6 @@ with pkgs;
  
    ### DEVELOPMENT / GO MODULES
  
--  buildGo16Package = callPackage ../development/go-modules/generic {
--    go = go_1_6;
+-  buildGo17Package = callPackage ../development/go-modules/generic {
+-    go = go_1_7;
 -  };
 -
-   buildGo17Package = callPackage ../development/go-modules/generic {
-     go = go_1_7;
+   buildGo18Package = callPackage ../development/go-modules/generic {
+     go = go_1_8;
    };
