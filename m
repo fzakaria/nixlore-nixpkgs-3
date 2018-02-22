@@ -1,38 +1,63 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] packagekit: 1.1.7 -> 1.1.8
-Date: Thu, 22 Feb 2018 04:44:58 +0000
-Message-ID: <35316.patch.49a8b3d22cdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] packagekit-qt: init at 1.0.1
+Date: Thu, 22 Feb 2018 04:44:59 +0000
+Message-ID: <35316.patch.353b00f2962b@nixpkgs.nixlore.dev>
 In-Reply-To: <35316@nixpkgs.nixlore.dev>
 References: <35316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35316/commits/49a8b3d22cddc13fab952d29ca4a90672b87c9e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35316/commits/353b00f2962b8ad23854e039571b6f053e10bc33
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/packagekit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../package-management/packagekit/qt.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/package-management/packagekit/qt.nix
 
-diff --git a/pkgs/tools/package-management/packagekit/default.nix b/pkgs/tools/package-management/packagekit/default.nix
-index 78ef19706d18..4f027560547f 100644
---- a/pkgs/tools/package-management/packagekit/default.nix
-+++ b/pkgs/tools/package-management/packagekit/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "packagekit-${version}";
--  version = "1.1.7";
-+  version = "1.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "hughsie";
-     repo = "PackageKit";
-     rev = "PACKAGEKIT_${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "076rrczmyhapj87pxqldsar5pbz4mid6cm9l1n91zh2q403chdkb";
-+    sha256 = "0bn9flsjbzlwmlbv2gphqwgzy9sx8ahch28z6dzgak4csbz5wcws";
+diff --git a/pkgs/tools/package-management/packagekit/qt.nix b/pkgs/tools/package-management/packagekit/qt.nix
+new file mode 100644
+index 000000000000..c38ef25f3548
+--- /dev/null
++++ b/pkgs/tools/package-management/packagekit/qt.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig
++, qtbase, qttools, packagekit }:
++
++stdenv.mkDerivation rec {
++  name = "packagekit-qt-${version}";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner  = "hughsie";
++    repo   = "PackageKit-Qt";
++    rev    = "v${version}";
++    sha256 = "1ls6mn9abpwzw5wjgmslc5h9happj3516y1q67imppczk8g9h2yk";
++  };
++
++  buildInputs = [ packagekit ];
++
++  nativeBuildInputs = [ cmake pkgconfig qttools ];
++
++  enableParallelBuilding = true;
++
++  meta = packagekit.meta // {
++    description = "System to facilitate installing and updating packages - Qt";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 911c13fbe29b..091bc24bc4b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4017,6 +4017,8 @@ with pkgs;
+     nix = nixUnstable;
    };
  
-   buildInputs = [ glib polkit systemd python gobjectIntrospection vala_0_38 ]
++  packagekit-qt = libsForQt5.callPackage ../tools/package-management/packagekit/qt.nix { };
++
+   packetdrill = callPackage ../tools/networking/packetdrill { };
+ 
+   padthv1 = callPackage ../applications/audio/padthv1 { };
