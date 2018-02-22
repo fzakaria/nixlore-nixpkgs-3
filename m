@@ -1,27 +1,32 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Patchwork
-Date: Thu, 22 Feb 2018 14:45:47 +0000
-Message-ID: <35334.rc169979136@nixpkgs.nixlore.dev>
-In-Reply-To: <35334.rc169965609@nixpkgs.nixlore.dev>
-References: <35334@nixpkgs.nixlore.dev> <35334.rc169965609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-cross: add nix and nixUnstable
+Date: Thu, 22 Feb 2018 14:58:06 +0000
+Message-ID: <35338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#discussion_r169979136
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35338
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/patchwork/default.nix b/pkgs/applications/networking/instant-messengers/patchwork/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  nodejs = nodejs-8_x;
-> +
-> +  yarn2nix = (import (fetchFromGitHub {
-> +    owner = "moretea";
-> +    repo = "yarn2nix";
-> +    rev = "d6e05a521bd92b2647bb7e853363d234f21b2cfd";
-> +    sha256 = "1nvpii9p41vrb6zvr8rqcvmycrl6lnzzaif85qj1aavizncgb4wy";
-> +  }) {
+Essential software for every platform! :)
 
-I'm quite sure he's OK with it. The only reason not to include it is that a new yarn2nix nix emerged that is even more powerful: https://github.com/Profpatsch/yarn2nix
+'nix' won't work for now,
+but add it anyway so later this tests "stable" nix 2.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35338
+base-commit: 12f20b3d0c10ebfb27f1035960550f3caeac34c3
