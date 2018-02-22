@@ -1,23 +1,38 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cocoa problems when trying to build gst-plugins-bad-1.12.3 on macOS / Darwin
-Date: Thu, 22 Feb 2018 17:38:03 +0000
-Message-ID: <35322.c367760036@nixpkgs.nixlore.dev>
-In-Reply-To: <35322@nixpkgs.nixlore.dev>
-References: <35322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] go: Remove old version 1.8
+Date: Thu, 22 Feb 2018 17:52:24 +0000
+Message-ID: <35350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35322#issuecomment-367760036
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35350
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this!
+###### Motivation for this change
+Follow up PR to https://github.com/NixOS/nixpkgs/pull/35327
 
-Some things that can help:
+According to https://golang.org/doc/devel/release.html#policy only the two latest releases are supported and 1.10 is out.
 
-- add ```-fno-objc-arc```  to NIX_COMPILE_CFLAGS/NIX_LDFLAGS
-- try applying patches and configureFlags from [MacPorts](https://github.com/macports/macports-ports/blob/master/gnome/gstreamer1-gst-plugins-bad/Portfile) and [Homebrew](https://github.com/Homebrew/homebrew-core/blob/master/Formula/gst-plugins-bad.rb)
-- try setting NIX_DEBUG=true in the environment to get what the actual Clang call is (there's probably a flag there that shouldn't be there)
+###### Things done
 
-Also gst-plugins-bad might not actually be needed by mopidy. You could try temporarily disabling it to see how mopidy deals with it (we sometimes disable dependencies only on Darwin with ```++ stdenv.lib.optional stdenv.isDarwin gst-plugins-bad``` in buildInputs).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc go maintainers @cstrahan @orivej @wkennington
+cc perkeep maintainer @cstrahan
+cc cockroachdb maintainer @rushmorem
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35350
+base-commit: d328ba753ef3d2aa567ff0dfcdb19cecb97cd81c
