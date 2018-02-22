@@ -1,15 +1,15 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oath-toolkit fails to build
-Date: Thu, 22 Feb 2018 10:41:09 +0000
-Message-ID: <35326.c367641224@nixpkgs.nixlore.dev>
-In-Reply-To: <35326@nixpkgs.nixlore.dev>
-References: <35326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodejs: Drop 4_x release
+Date: Thu, 22 Feb 2018 10:41:30 +0000
+Message-ID: <35309.c367641327@nixpkgs.nixlore.dev>
+In-Reply-To: <35309@nixpkgs.nixlore.dev>
+References: <35309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35326#issuecomment-367641224
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35309#issuecomment-367641327
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found this patch: https://bugzilla.redhat.com/show_bug.cgi?id=1419536 . Will send a PR.
+Sounds OK to me.  /cc maintainers: @cillianderoiste, @havvy, @gilligan, @cko.
