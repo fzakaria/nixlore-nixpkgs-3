@@ -1,19 +1,19 @@
-From: "lfam" <lfam@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go_1_10: init at 1.10 and set as default
-Date: Thu, 22 Feb 2018 18:42:43 +0000
-Message-ID: <35330.c367779447@nixpkgs.nixlore.dev>
-In-Reply-To: <35330@nixpkgs.nixlore.dev>
-References: <35330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jupyter: add ijavascript kernel
+Date: Thu, 22 Feb 2018 18:47:26 +0000
+Message-ID: <35290.c367780839@nixpkgs.nixlore.dev>
+In-Reply-To: <35290@nixpkgs.nixlore.dev>
+References: <35290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35330#issuecomment-367779447
-X-GitHub-Login: lfam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35290#issuecomment-367780839
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+I upgraded it to a Node 8 package because a user probably wants the latest feature in the REPL.
 
-I noticed that Go 1.10 has a new "build caching" mechanism, briefly described at `go help cache`. I wonder if anything needs to be adjusted in how Nix builds Go software to take advantage of it?
+> Just got me thinking, if we start adding a lot of different kernels, we might want to make them disabled by default and add an override flag to make them enabled?
 
-In Guix, I found that the new Go cache validator was not choosing to re-use built Go objects but instead rebuilt all the dependencies from scratch during each package build.
+Agreed, but I lack the Nix knowledge to know how.
