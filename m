@@ -1,17 +1,26 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: IOTA wallet
-Date: Wed, 21 Feb 2018 10:07:41 +0000
-Message-ID: <32644.c367274919@nixpkgs.nixlore.dev>
-In-Reply-To: <32644@nixpkgs.nixlore.dev>
-References: <32644@nixpkgs.nixlore.dev>
+Subject: Re: SoftEther VPN is broken
+Date: Thu, 22 Feb 2018 14:43:51 +0000
+Message-ID: <32581.c367702180@nixpkgs.nixlore.dev>
+In-Reply-To: <32581@nixpkgs.nixlore.dev>
+References: <32581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32644#issuecomment-367274919
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32581#issuecomment-367702180
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying to package it but it did't work, had some problems with Electron.
-
-At the moment there is a new IOTA wallet in development called [Trinity](https://blog.iota.org/iota-trinity-wallet-next-steps-12922a53f8d2), so i would wait for this.
+@yegortimoshenko Yep it should be polished to be simpler. Something like this works
+```nix
+services.softether = {
+  enable = true;
+  vpnclient.enable = true;
+};
+```
+Next
+```bash
+# does needed stateful dir initialization, otherwise only triggered by network.target
+sudo systemctl start vpnclient
+```
