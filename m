@@ -1,17 +1,17 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Patchwork
-Date: Thu, 22 Feb 2018 13:24:05 +0000
-Message-ID: <35334.c367679255@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2018 13:33:25 +0000
+Message-ID: <35334.c367681738@nixpkgs.nixlore.dev>
 In-Reply-To: <35334@nixpkgs.nixlore.dev>
 References: <35334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-367679255
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-367681738
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately the derivation can't be built using npm2nix, so I had to make a yarn.lock file. I could in theory host it somewhere else and download it, but not sure what a good place for that would be.
+Same PR is fine, just good practice and makes it more manageable (to cherrypick, revert, ...)
 
-I can split up electron update into a separate commit. I don't think it'll cause much problems.
+If the file can be fetched without IFD, then definitely let's find a different home for it.  Otherwise every single channel updates for forever will include a copy of it! Haha
