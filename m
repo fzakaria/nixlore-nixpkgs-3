@@ -1,20 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go_1_10: init at 1.10 and set as default
-Date: Thu, 22 Feb 2018 12:08:44 +0000
-Message-ID: <35330.c367661361@nixpkgs.nixlore.dev>
-In-Reply-To: <35330@nixpkgs.nixlore.dev>
-References: <35330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodejs: Add update script
+Date: Thu, 22 Feb 2018 12:15:20 +0000
+Message-ID: <35116.c367662778@nixpkgs.nixlore.dev>
+In-Reply-To: <35116@nixpkgs.nixlore.dev>
+References: <35116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35330#issuecomment-367661361
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116#issuecomment-367662778
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35330&attempt_id=23b53097-6d7d-43d4-a904-b357194b714e)
+@adisbladis Yes, i get that. It’s just that i find the added boilerplate scripting going on pretty “meh”. 
 
-Partial log (click to expand)
-```
-/nix/store/43na3cvik8spnkx2ilf36bv6y4x3735x-go-1.10
-```
+Is that really the approach for all packages in the future?
