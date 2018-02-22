@@ -1,15 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.8.0 -> 0.8.3
-Date: Thu, 22 Feb 2018 13:00:36 +0000
-Message-ID: <35225.c367673318@nixpkgs.nixlore.dev>
-In-Reply-To: <35225@nixpkgs.nixlore.dev>
-References: <35225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connman: fix build with upstream patch
+Date: Thu, 22 Feb 2018 13:02:06 +0000
+Message-ID: <35333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35225#issuecomment-367673318
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35333
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is sandbox enabled on Aarch64? It looks like the command failing shouldn't really be arch-dependent…
+This is needed for newer kernels, apparently.
+
+###### Motivation for this change
+
+Fixes #35332 on my NixOS system.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35333
+base-commit: 6b707cfa0a90e5c577ab66637d315d786ccb7f1d
