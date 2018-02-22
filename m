@@ -1,40 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SoftEther: dataDir attribute overriding doesn't work
-Date: Thu, 22 Feb 2018 15:12:14 +0000
-Message-ID: <35339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] yarn2nix: Init at 0.1.0
+Date: Thu, 22 Feb 2018 15:13:52 +0000
+Message-ID: <35340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35339
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35340
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-cc @rick68
+This is required to be able to build derivations using `mkYarnPackage` and `mkYarnModules`.
+Unfortunately this means copying most of the source from the https://github.com/moretea/yarn2nix project, since It's not possible to load remote derivations yet.
 
-`services.softether.dataDir` option is broken: `vpnserver[6214]: /nix/store/jl00fxkmwlhab1rsljnqci6pqm5r82ay-softether-4.20/bin/vpnserver: line 2: /var/lib/softether/vpnserver/vpnserver: No such file or directory`
+###### Things done
 
-### Steps to reproduce
-
-Use module like
-```nix
-services.softether = {
-  enable = true;
-  dataDir = "/tmp/softether";
-};
-```
-or test via nixpkgs alone
-
-1. `nix-build --no-out-link -E 'with import <nixpkgs> {}; (pkgs.lib.overrideDerivation pkgs.softether (attrs: { dataDir = "/tmp/softether"; }))'`
-2.  No /tmp/softether in $out `ls /nix/store/z80pn1vllp1lq5qjf1ddwn2w05mj9525-softether-4.20
-bin/  var/`
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/35339
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35340
+base-commit: c2fbd472a4ebaae739257a3df93aef25f19dd04f
