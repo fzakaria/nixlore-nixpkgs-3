@@ -1,35 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-cross: add nix and nixUnstable
-Date: Thu, 22 Feb 2018 14:58:07 +0000
-Message-ID: <35338.patch.6daf813b1cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <35338@nixpkgs.nixlore.dev>
-References: <35338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go_1_10: init at 1.10 and set as default
+Date: Thu, 22 Feb 2018 15:01:34 +0000
+Message-ID: <35330.c367707948@nixpkgs.nixlore.dev>
+In-Reply-To: <35330@nixpkgs.nixlore.dev>
+References: <35330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35338/commits/6daf813b1cd84a8e9c96b252df95a33fcf7d7255
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35330#issuecomment-367707948
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Essential software for every platform! :)
+@zimbatm We just dropped 1.6 and 1.7 earlier today (https://github.com/NixOS/nixpkgs/pull/35327) so once this is merged we have 1.8, 1.9 and 1.10 (+bootstrap).
 
-'nix' won't work for now,
-but add it anyway so later this tests "stable" nix 2.
----
- pkgs/top-level/release-cross.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 74394379b399..be6dd89bf7dd 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -16,6 +16,8 @@ let
-     buildPackages.binutils = nativePlatforms;
-     gmp = nativePlatforms;
-     libcCross = nativePlatforms;
-+    nix = nativePlatforms;
-+    nixUnstable = nativePlatforms;
-   };
- 
-   gnuCommon = lib.recursiveUpdate common {
+I would like to drop 1.8 before the 18.03 release too (only the 2 latest releases are supported by upstream) but dropping 1.8 is currently blocked by `perkeep` which does not build with go 1.9+.
