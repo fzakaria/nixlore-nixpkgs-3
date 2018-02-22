@@ -1,27 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bflyblue" <bflyblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Patchwork
-Date: Thu, 22 Feb 2018 14:14:24 +0000
-Message-ID: <35334.rc169966092@nixpkgs.nixlore.dev>
-In-Reply-To: <35334.patch.36e5d73f250e@nixpkgs.nixlore.dev>
-References: <35334@nixpkgs.nixlore.dev> <35334.patch.36e5d73f250e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] SABnzbd 2.3.2
+Date: Thu, 22 Feb 2018 14:15:53 +0000
+Message-ID: <35336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#discussion_r169966092
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35336
+X-GitHub-Login: bflyblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/patchwork/default.nix b/pkgs/applications/networking/instant-messengers/patchwork/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    pkgs = import path {};
-> +    yarn = yarn.override { inherit nodejs; };
-> +  });
-> +
-> +  nodeHeaders = fetchurl {
-> +    url = "https://nodejs.org/download/release/v${nodejs.version}/node-v${nodejs.version}-headers.tar.gz";
-> +    sha256 = "1993kcghzr56zmw5sdj8wr8c42mna25806bcjknfxnh62zl4hwpg";
-> +  };
+###### Motivation for this change
 
-I'm doing the exact same thing in another project and it breaks every time I update nixpkgs and the nodejs has been bumped. I think the nodejs package should export the headers in another output like `nodejs.dev`
+New stable version of SABnzbd.
+Added the sabyenc module which is a new (optional) dependency in SABnzbd 2.0+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35336
+base-commit: 844a494d809a9414a7850072c7d0f8f8f45710b2
