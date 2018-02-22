@@ -1,31 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autorandr: embed path to xrandr
-Date: Thu, 22 Feb 2018 04:20:21 +0000
-Message-ID: <35314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appstream: 0.10.6 -> 0.11.8 (and add appstream-qt)
+Date: Thu, 22 Feb 2018 04:20:22 +0000
+Message-ID: <35308.rc169851610@nixpkgs.nixlore.dev>
+In-Reply-To: <35308.patch.57ce02b574aa@nixpkgs.nixlore.dev>
+References: <35308@nixpkgs.nixlore.dev> <35308.patch.57ce02b574aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35314
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35308#discussion_r169851610
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
+> @@ -1,37 +1,55 @@
+> [...]
+> +      sha256 = "1ffgbdfg80yq5vahjrvdd4f8xsp32ksm9vyasfmc7hzhx294s78w";
+> +    })
+> +  ];
+> +
+>    nativeBuildInputs = [
+> -    cmake pkgconfig gettext intltool
+> -    xmlto docbook_xsl docbook_xml_dtd_45
+> +    meson ninja pkgconfig gettext intltool
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35314
-base-commit: 41ce36b7eae57c373798701f4b22b0a88e100d88
+`intltool` should not be needed https://github.com/ximion/appstream/blob/d0286cb4ccba233f74668954040ae42948b3aeda/NEWS#L498
