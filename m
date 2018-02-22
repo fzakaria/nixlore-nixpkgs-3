@@ -1,23 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitless: 0.8.5 -> 0.8.6
-Date: Thu, 22 Feb 2018 23:09:54 +0000
-Message-ID: <35357.rc170122596@nixpkgs.nixlore.dev>
-In-Reply-To: <35357.patch.6a9b6a4213d5@nixpkgs.nixlore.dev>
-References: <35357@nixpkgs.nixlore.dev> <35357.patch.6a9b6a4213d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: make systemd-nspawn work out of the box on a NixOS root filesystem
+Date: Thu, 22 Feb 2018 23:13:01 +0000
+Message-ID: <35364.r98763639@nixpkgs.nixlore.dev>
+In-Reply-To: <35364@nixpkgs.nixlore.dev>
+References: <35364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35357#discussion_r170122596
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364#pullrequestreview-98763639
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
-> @@ -1,14 +1,14 @@
->  { fetchFromGitHub, pythonPackages, stdenv }:
->  
->  pythonPackages.buildPythonApplication rec {
-> -  ver = "0.8.5";
-> +  ver = "0.8.6";
+Approved.
 
-`version`
+Looks good if this fixes the issue. :)
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
