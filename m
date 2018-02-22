@@ -1,20 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] kerberos_server: allow choosing MIT or Heimdal
-Date: Tue, 20 Feb 2018 19:31:23 +0000
-Message-ID: <31832.c367091977@nixpkgs.nixlore.dev>
-In-Reply-To: <31832@nixpkgs.nixlore.dev>
-References: <31832@nixpkgs.nixlore.dev>
+Subject: Re: Linux 4.14 breakage tracking issue
+Date: Thu, 22 Feb 2018 00:44:40 +0000
+Message-ID: <31640.c367528730@nixpkgs.nixlore.dev>
+In-Reply-To: <31640@nixpkgs.nixlore.dev>
+References: <31640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31832#issuecomment-367091977
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31640#issuecomment-367528730
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.31832&attempt_id=24d9d644-a0fe-4509-a62d-6c7fe44df9ef)
-
-Partial log (click to expand)
-```
-error: attribute 'kerberos' in selection path 'tests.kerberos.mit' not found
-```
+Yes, we keep all kernels supported upstream, i.e. [six longterm branches](https://www.kernel.org/category/releases.html) now from which two are to be dropped soon.  4.14 is default in master now.
