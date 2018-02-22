@@ -1,27 +1,27 @@
 From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] piwik is now matomo
-Date: Thu, 22 Feb 2018 20:50:56 +0000
-Message-ID: <34028.rc170088944@nixpkgs.nixlore.dev>
-In-Reply-To: <34028.rc165243649@nixpkgs.nixlore.dev>
-References: <34028@nixpkgs.nixlore.dev> <34028.rc165243649@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2018 21:04:51 +0000
+Message-ID: <34028.rc170092524@nixpkgs.nixlore.dev>
+In-Reply-To: <34028.rc165244921@nixpkgs.nixlore.dev>
+References: <34028@nixpkgs.nixlore.dev> <34028.rc165244921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34028#discussion_r170088944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34028#discussion_r170092524
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+> @@ -160,6 +160,52 @@ following incompatible changes:</para>
 > [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  # make-localhost-default-database-server.patch:
-> +  #   This changes the default value of the database server field
-> +  #   from 127.0.0.1 to localhost.
-> +  #   unix socket authentication only works with localhost,
-> +  #   but password-based SQL authentication works with both.
-> +  # TODO: is upstream interested in this?
+> +            access to the database and to change the <literal>username</literal> to <literal>matomo</literal>
+> +            in the <literal>[database]</literal> section of <filename>/var/lib/matomo/config/config.ini.php</filename>.
+> +          </para>
+> +        </listitem>
+> +        <listitem>
+> +          <para>
+> +            You should probably rename your database to keep things clean,
+> +            but this is not strictly required and not enforced.
 
-Maybe they're more sceptical, though, as 127.0.0.1 could be considered more failsafe or something. :laughing: This requires that `localhost` resolves properly to `::1` and `127.0.0.1` and such. (It's not too long ago when NixOS itself had no such entries in `/etc/hosts` as well…) Also this could be bad if MySQL is not listening on IPv6. I'll eventually try what they think, though, the PR would be simple enough. :slightly_smiling_face:
+:+1: I phrased this too hard, there's no assumption by matomo source code or by the NixOS package how the database is named, and I don't expect there'll be one from the matomo side ever, meaning you're totaly free to name your database `banana` if you like. This is merely a reminder by me, to reduce suprises with the user's backup scripts or something. I came up with a weaker wording that hopefully gets this across better!
