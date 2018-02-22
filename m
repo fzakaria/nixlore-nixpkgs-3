@@ -1,239 +1,329 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] go: Remove unused patches
-Date: Thu, 22 Feb 2018 09:37:58 +0000
-Message-ID: <35327.patch.9ea5a00a4b8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] go_1_6: Go 1.6 is EOL
+Date: Thu, 22 Feb 2018 09:37:59 +0000
+Message-ID: <35327.patch.804a21ea0063@nixpkgs.nixlore.dev>
 In-Reply-To: <35327@nixpkgs.nixlore.dev>
 References: <35327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35327/commits/9ea5a00a4b8e08cbff3749ea5ed6ba5f703f6761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35327/commits/804a21ea0063fbe8da20eb9404bf4ef275381147
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/go/new-binutils.patch           | 194 ------------------
- pkgs/development/compilers/go/strip.patch     |  12 --
- 2 files changed, 206 deletions(-)
- delete mode 100644 pkgs/development/compilers/go/new-binutils.patch
- delete mode 100644 pkgs/development/compilers/go/strip.patch
+ pkgs/development/compilers/go/1.6.nix         | 168 ------------------
+ .../compilers/go/fix-systime-1.6.patch        |  45 -----
+ .../compilers/go/remove-tools-1.5.patch       |  48 -----
+ pkgs/top-level/all-packages.nix               |   8 -
+ 4 files changed, 269 deletions(-)
+ delete mode 100644 pkgs/development/compilers/go/1.6.nix
+ delete mode 100644 pkgs/development/compilers/go/fix-systime-1.6.patch
+ delete mode 100644 pkgs/development/compilers/go/remove-tools-1.5.patch
 
-diff --git a/pkgs/development/compilers/go/new-binutils.patch b/pkgs/development/compilers/go/new-binutils.patch
+diff --git a/pkgs/development/compilers/go/1.6.nix b/pkgs/development/compilers/go/1.6.nix
 deleted file mode 100644
-index a547e3ab9b9a..000000000000
---- a/pkgs/development/compilers/go/new-binutils.patch
+index 0eebc92ee594..000000000000
+--- a/pkgs/development/compilers/go/1.6.nix
 +++ /dev/null
-@@ -1,194 +0,0 @@
--https://github.com/golang/go/issues/13114
--https://gnats.netbsd.org/50777
+@@ -1,168 +0,0 @@
+-{ stdenv, lib, fetchurl, tzdata, iana-etc, go_bootstrap, runCommand
+-, perl, which, pkgconfig, patch, fetchpatch
+-, pcre
+-, Security, Foundation, bash }:
 -
----- a/src/cmd/6l/asm.c	2015-09-23 06:20:05.000000000 +0200
--+++ b/src/cmd/6l/asm.c	2016-03-10 21:00:29.032083210 +0100
--@@ -118,6 +118,8 @@
-- 		return;
-- 	
-- 	case 256 + R_X86_64_GOTPCREL:
--+	case 256 + R_X86_64_GOTPCRELX:
--+	case 256 + R_X86_64_REX_GOTPCRELX:
-- 		if(targ->type != SDYNIMPORT) {
-- 			// have symbol
-- 			if(r->off >= 2 && s->p[r->off-2] == 0x8b) {
----- a/src/cmd/8l/asm.c	2015-09-23 06:20:05.000000000 +0200
--+++ b/src/cmd/8l/asm.c	2016-03-10 21:02:16.702064080 +0100
--@@ -115,6 +115,7 @@
-- 		return;		
-- 	
-- 	case 256 + R_386_GOT32:
--+	case 256 + R_386_GOT32X:
-- 		if(targ->type != SDYNIMPORT) {
-- 			// have symbol
-- 			if(r->off >= 2 && s->p[r->off-2] == 0x8b) {
----- a/src/cmd/ld/elf.h	2015-09-23 06:20:05.000000000 +0200
--+++ b/src/cmd/ld/elf.h	2016-03-10 21:00:29.033083211 +0100
--@@ -478,32 +478,47 @@
--  * Relocation types.
--  */
-- 
---#define	R_X86_64_NONE	0	/* No relocation. */
---#define	R_X86_64_64	1	/* Add 64 bit symbol value. */
---#define	R_X86_64_PC32	2	/* PC-relative 32 bit signed sym value. */
---#define	R_X86_64_GOT32	3	/* PC-relative 32 bit GOT offset. */
---#define	R_X86_64_PLT32	4	/* PC-relative 32 bit PLT offset. */
---#define	R_X86_64_COPY	5	/* Copy data from shared object. */
---#define	R_X86_64_GLOB_DAT 6	/* Set GOT entry to data address. */
---#define	R_X86_64_JMP_SLOT 7	/* Set GOT entry to code address. */
---#define	R_X86_64_RELATIVE 8	/* Add load address of shared object. */
---#define	R_X86_64_GOTPCREL 9	/* Add 32 bit signed pcrel offset to GOT. */
---#define	R_X86_64_32	10	/* Add 32 bit zero extended symbol value */
---#define	R_X86_64_32S	11	/* Add 32 bit sign extended symbol value */
---#define	R_X86_64_16	12	/* Add 16 bit zero extended symbol value */
---#define	R_X86_64_PC16	13	/* Add 16 bit signed extended pc relative symbol value */
---#define	R_X86_64_8	14	/* Add 8 bit zero extended symbol value */
---#define	R_X86_64_PC8	15	/* Add 8 bit signed extended pc relative symbol value */
---#define	R_X86_64_DTPMOD64 16	/* ID of module containing symbol */
---#define	R_X86_64_DTPOFF64 17	/* Offset in TLS block */
---#define	R_X86_64_TPOFF64 18	/* Offset in static TLS block */
---#define	R_X86_64_TLSGD	19	/* PC relative offset to GD GOT entry */
---#define	R_X86_64_TLSLD	20	/* PC relative offset to LD GOT entry */
---#define	R_X86_64_DTPOFF32 21	/* Offset in TLS block */
---#define	R_X86_64_GOTTPOFF 22	/* PC relative offset to IE GOT entry */
---#define	R_X86_64_TPOFF32 23	/* Offset in static TLS block */
---
---#define	R_X86_64_COUNT	24	/* Count of defined relocation types. */
--+#define	R_X86_64_NONE           0
--+#define	R_X86_64_64             1
--+#define	R_X86_64_PC32           2
--+#define	R_X86_64_GOT32          3
--+#define	R_X86_64_PLT32          4
--+#define	R_X86_64_COPY           5
--+#define	R_X86_64_GLOB_DAT       6
--+#define	R_X86_64_JMP_SLOT       7
--+#define	R_X86_64_RELATIVE       8
--+#define	R_X86_64_GOTPCREL       9
--+#define	R_X86_64_32             10
--+#define	R_X86_64_32S            11
--+#define	R_X86_64_16             12
--+#define	R_X86_64_PC16           13
--+#define	R_X86_64_8              14
--+#define	R_X86_64_PC8            15
--+#define	R_X86_64_DTPMOD64       16
--+#define	R_X86_64_DTPOFF64       17
--+#define	R_X86_64_TPOFF64        18
--+#define	R_X86_64_TLSGD          19
--+#define	R_X86_64_TLSLD          20
--+#define	R_X86_64_DTPOFF32       21
--+#define	R_X86_64_GOTTPOFF       22
--+#define	R_X86_64_TPOFF32        23
--+#define	R_X86_64_PC64           24
--+#define	R_X86_64_GOTOFF64       25
--+#define	R_X86_64_GOTPC32        26
--+#define	R_X86_64_GOT64          27
--+#define	R_X86_64_GOTPCREL64     28
--+#define	R_X86_64_GOTPC64        29
--+#define	R_X86_64_GOTPLT64       30
--+#define	R_X86_64_PLTOFF64       31
--+#define	R_X86_64_SIZE32         32
--+#define	R_X86_64_SIZE64         33
--+#define	R_X86_64_GOTPC32_TLSDEC 34
--+#define	R_X86_64_TLSDESC_CALL   35
--+#define	R_X86_64_TLSDESC        36
--+#define	R_X86_64_IRELATIVE      37
--+#define	R_X86_64_PC32_BND       40
--+#define	R_X86_64_GOTPCRELX      41
--+#define	R_X86_64_REX_GOTPCRELX  42
-- 
-- 
-- #define	R_ALPHA_NONE		0	/* No reloc */
--@@ -581,39 +596,42 @@
-- #define	R_ARM_COUNT		38	/* Count of defined relocation types. */
-- 
-- 
---#define	R_386_NONE	0	/* No relocation. */
---#define	R_386_32	1	/* Add symbol value. */
---#define	R_386_PC32	2	/* Add PC-relative symbol value. */
---#define	R_386_GOT32	3	/* Add PC-relative GOT offset. */
---#define	R_386_PLT32	4	/* Add PC-relative PLT offset. */
---#define	R_386_COPY	5	/* Copy data from shared object. */
---#define	R_386_GLOB_DAT	6	/* Set GOT entry to data address. */
---#define	R_386_JMP_SLOT	7	/* Set GOT entry to code address. */
---#define	R_386_RELATIVE	8	/* Add load address of shared object. */
---#define	R_386_GOTOFF	9	/* Add GOT-relative symbol address. */
---#define	R_386_GOTPC	10	/* Add PC-relative GOT table address. */
---#define	R_386_TLS_TPOFF	14	/* Negative offset in static TLS block */
---#define	R_386_TLS_IE	15	/* Absolute address of GOT for -ve static TLS */
---#define	R_386_TLS_GOTIE	16	/* GOT entry for negative static TLS block */
---#define	R_386_TLS_LE	17	/* Negative offset relative to static TLS */
---#define	R_386_TLS_GD	18	/* 32 bit offset to GOT (index,off) pair */
---#define	R_386_TLS_LDM	19	/* 32 bit offset to GOT (index,zero) pair */
---#define	R_386_TLS_GD_32	24	/* 32 bit offset to GOT (index,off) pair */
---#define	R_386_TLS_GD_PUSH 25	/* pushl instruction for Sun ABI GD sequence */
---#define	R_386_TLS_GD_CALL 26	/* call instruction for Sun ABI GD sequence */
---#define	R_386_TLS_GD_POP 27	/* popl instruction for Sun ABI GD sequence */
---#define	R_386_TLS_LDM_32 28	/* 32 bit offset to GOT (index,zero) pair */
---#define	R_386_TLS_LDM_PUSH 29	/* pushl instruction for Sun ABI LD sequence */
---#define	R_386_TLS_LDM_CALL 30	/* call instruction for Sun ABI LD sequence */
---#define	R_386_TLS_LDM_POP 31	/* popl instruction for Sun ABI LD sequence */
---#define	R_386_TLS_LDO_32 32	/* 32 bit offset from start of TLS block */
---#define	R_386_TLS_IE_32	33	/* 32 bit offset to GOT static TLS offset entry */
---#define	R_386_TLS_LE_32	34	/* 32 bit offset within static TLS block */
---#define	R_386_TLS_DTPMOD32 35	/* GOT entry containing TLS index */
---#define	R_386_TLS_DTPOFF32 36	/* GOT entry containing TLS offset */
---#define	R_386_TLS_TPOFF32 37	/* GOT entry of -ve static TLS offset */
---
---#define	R_386_COUNT	38	/* Count of defined relocation types. */
--+#define	R_386_NONE          0
--+#define	R_386_32            1
--+#define	R_386_PC32          2
--+#define	R_386_GOT32         3
--+#define	R_386_PLT32         4
--+#define	R_386_COPY          5
--+#define	R_386_GLOB_DAT      6
--+#define	R_386_JMP_SLOT      7
--+#define	R_386_RELATIVE      8
--+#define	R_386_GOTOFF        9
--+#define	R_386_GOTPC         10
--+#define	R_386_TLS_TPOFF     14
--+#define	R_386_TLS_IE        15
--+#define	R_386_TLS_GOTIE     16
--+#define	R_386_TLS_LE        17
--+#define	R_386_TLS_GD        18
--+#define	R_386_TLS_LDM       19
--+#define	R_386_TLS_GD_32     24
--+#define	R_386_TLS_GD_PUSH   25
--+#define	R_386_TLS_GD_CALL   26
--+#define	R_386_TLS_GD_POP    27
--+#define	R_386_TLS_LDM_32    28
--+#define	R_386_TLS_LDM_PUSH  29
--+#define	R_386_TLS_LDM_CALL  30
--+#define	R_386_TLS_LDM_POP   31
--+#define	R_386_TLS_LDO_32    32
--+#define	R_386_TLS_IE_32     33
--+#define	R_386_TLS_LE_32     34
--+#define	R_386_TLS_DTPMOD32  35
--+#define	R_386_TLS_DTPOFF32  36
--+#define	R_386_TLS_TPOFF32   37
--+#define	R_386_TLS_GOTDESC   39
--+#define	R_386_TLS_DESC_CALL 40
--+#define	R_386_TLS_DESC      41
--+#define	R_386_IRELATIVE     42
--+#define	R_386_GOT32X        43
-- 
-- #define	R_PPC_NONE		0	/* No relocation. */
-- #define	R_PPC_ADDR32		1
----- a/src/cmd/ld/ldelf.c	2015-09-23 06:20:05.000000000 +0200
--+++ b/src/cmd/ld/ldelf.c	2016-03-10 21:00:29.033083211 +0100
--@@ -888,12 +888,15 @@
-- 	case R('6', R_X86_64_PC32):
-- 	case R('6', R_X86_64_PLT32):
-- 	case R('6', R_X86_64_GOTPCREL):
--+	case R('6', R_X86_64_GOTPCRELX):
--+	case R('6', R_X86_64_REX_GOTPCRELX):
-- 	case R('8', R_386_32):
-- 	case R('8', R_386_PC32):
-- 	case R('8', R_386_GOT32):
-- 	case R('8', R_386_PLT32):
-- 	case R('8', R_386_GOTOFF):
-- 	case R('8', R_386_GOTPC):
--+	case R('8', R_386_GOT32X):
-- 		*siz = 4;
-- 		break;
-- 	case R('6', R_X86_64_64):
-diff --git a/pkgs/development/compilers/go/strip.patch b/pkgs/development/compilers/go/strip.patch
+-let
+-  goBootstrap = runCommand "go-bootstrap" {} ''
+-    mkdir $out
+-    cp -rf ${go_bootstrap}/* $out/
+-    chmod -R u+w $out
+-    find $out -name "*.c" -delete
+-    cp -rf $out/bin/* $out/share/go/bin/
+-  '';
+-in
+-
+-stdenv.mkDerivation rec {
+-  name = "go-${version}";
+-  version = "1.6.4";
+-
+-  src = fetchurl {
+-    url = "https://github.com/golang/go/archive/go${version}.tar.gz";
+-    sha256 = "1212pijypippg3sq9c9645kskq4ib73y1f8cv0ka6n279smk0mq9";
+-  };
+-
+-  # perl is used for testing go vet
+-  nativeBuildInputs = [ perl which pkgconfig patch ];
+-  buildInputs = [ pcre ];
+-  propagatedBuildInputs = lib.optionals stdenv.isDarwin [
+-    Security Foundation
+-  ];
+-
+-  hardeningDisable = [ "all" ];
+-
+-  # I'm not sure what go wants from its 'src', but the go installation manual
+-  # describes an installation keeping the src.
+-  preUnpack = ''
+-    topdir=$PWD
+-    mkdir -p $out/share
+-    cd $out/share
+-  '';
+-
+-  prePatch = ''
+-    # Ensure that the source directory is named go
+-    cd ..
+-    if [ ! -d go ]; then
+-      mv * go
+-    fi
+-
+-    cd go
+-    patchShebangs ./ # replace /bin/bash
+-
+-    # This script produces another script at run time,
+-    # and thus it is not corrected by patchShebangs.
+-    substituteInPlace misc/cgo/testcarchive/test.bash \
+-      --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
+-
+-    # Disabling the 'os/http/net' tests (they want files not available in
+-    # chroot builds)
+-    rm src/net/{listen,parse}_test.go
+-    rm src/syscall/exec_linux_test.go
+-    # !!! substituteInPlace does not seems to be effective.
+-    # The os test wants to read files in an existing path. Just don't let it be /usr/bin.
+-    sed -i 's,/usr/bin,'"`pwd`", src/os/os_test.go
+-    sed -i 's,/bin/pwd,'"`type -P pwd`", src/os/os_test.go
+-    # Disable the unix socket test
+-    sed -i '/TestShutdownUnix/areturn' src/net/net_test.go
+-    # Disable the hostname test
+-    sed -i '/TestHostname/areturn' src/os/os_test.go
+-    # ParseInLocation fails the test
+-    sed -i '/TestParseInSydney/areturn' src/time/format_test.go
+-    # Remove the api check as it never worked
+-    sed -i '/src\/cmd\/api\/run.go/ireturn nil' src/cmd/dist/test.go
+-    # Remove the coverage test as we have removed this utility
+-    sed -i '/TestCoverageWithCgo/areturn' src/cmd/go/go_test.go
+-    # Remove the timezone naming test
+-    sed -i '/TestLoadFixed/areturn' src/time/time_test.go
+-
+-    sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
+-    sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
+-  '' + lib.optionalString stdenv.isLinux ''
+-    sed -i 's,/usr/share/zoneinfo/,${tzdata}/share/zoneinfo/,' src/time/zoneinfo_unix.go
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace src/race.bash --replace \
+-      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+-    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+-    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
+-    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
+-    sed -i '/TestCgoLookupIP/areturn' src/net/cgo_unix_test.go
+-    sed -i '/TestChdirAndGetwd/areturn' src/os/os_test.go
+-    sed -i '/TestRead0/areturn' src/os/os_test.go
+-    sed -i '/TestNohup/areturn' src/os/signal/signal_test.go
+-    rm src/crypto/x509/root_darwin_test.go src/crypto/x509/verify_test.go
+-
+-    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/areturn' src/cmd/go/go_test.go
+-    sed -i '/TestBuildDashIInstallsDependencies/areturn' src/cmd/go/go_test.go
+-
+-    sed -i '/TestDisasmExtld/areturn' src/cmd/objdump/objdump_test.go
+-
+-    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+-
+-    sed -i '1 a\exit 0' misc/cgo/errors/test.bash
+-
+-    mkdir $topdir/dirtyhacks
+-    cat <<EOF > $topdir/dirtyhacks/clang
+-    #!${bash}/bin/bash
+-    $(type -P clang) "\$@" 2> >(sed '/ld: warning:.*ignoring unexpected dylib file/ d' 1>&2)
+-    exit $?
+-    EOF
+-    chmod +x $topdir/dirtyhacks/clang
+-    PATH=$topdir/dirtyhacks:$PATH
+-  '';
+-
+-  patches = [
+-    ./remove-tools-1.5.patch
+-    ./creds-test.patch
+-    ./fix-systime-1.6.patch
+-
+-    # This test checks for the wrong thing with recent tzdata. It's been fixed in master but the patch
+-    # actually works on old versions too.
+-    (fetchpatch {
+-      url    = "https://github.com/golang/go/commit/91563ced5897faf729a34be7081568efcfedda31.patch";
+-      sha256 = "1ny5l3f8a9dpjjrnjnsplb66308a0x13sa0wwr4j6yrkc8j4qxqi";
+-    })
+-  ];
+-
+-  GOOS = if stdenv.isDarwin then "darwin" else "linux";
+-  GOARCH = if stdenv.isDarwin then "amd64"
+-           else if stdenv.system == "i686-linux" then "386"
+-           else if stdenv.system == "x86_64-linux" then "amd64"
+-           else if stdenv.isArm then "arm"
+-           else if stdenv.isAarch64 then "arm64"
+-           else throw "Unsupported system";
+-  GOARM = stdenv.lib.optionalString (stdenv.system == "armv5tel-linux") "5";
+-  GO386 = 387; # from Arch: don't assume sse2 on i686
+-  CGO_ENABLED = 1;
+-  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-
+-  # The go build actually checks for CC=*/clang and does something different, so we don't
+-  # just want the generic `cc` here.
+-  CC = if stdenv.isDarwin then "clang" else "cc";
+-
+-  installPhase = ''
+-    mkdir -p "$out/bin"
+-    export GOROOT="$(pwd)/"
+-    export GOBIN="$out/bin"
+-    export PATH="$GOBIN:$PATH"
+-    cd ./src
+-    echo Building
+-    ./all.bash
+-  '';
+-
+-  preFixup = ''
+-    rm -r $out/share/go/pkg/bootstrap
+-  '';
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  disallowedReferences = [ go_bootstrap ];
+-
+-  meta = with stdenv.lib; {
+-    branch = "1.6";
+-    homepage = http://golang.org/;
+-    description = "The Go Programming language";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ cstrahan wkennington ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/development/compilers/go/fix-systime-1.6.patch b/pkgs/development/compilers/go/fix-systime-1.6.patch
 deleted file mode 100644
-index 7b036802d51c..000000000000
---- a/pkgs/development/compilers/go/strip.patch
+index e4a3932001e5..000000000000
+--- a/pkgs/development/compilers/go/fix-systime-1.6.patch
 +++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/src/cmd/go/build.go b/src/cmd/go/build.go
--index 0b14725..a7608ce 100644
----- a/src/cmd/go/build.go
--+++ b/src/cmd/go/build.go
--@@ -2310,6 +2310,7 @@ func (gcToolchain) ld(b *builder, root *action, out string, allactions []*action
-- 		}
-- 	}
-- 	var ldflags []string
--+	ldflags = append(ldflags, "-s")
-- 	if buildContext.InstallSuffix != "" {
-- 		ldflags = append(ldflags, "-installsuffix", buildContext.InstallSuffix)
-- 	}
+@@ -1,45 +0,0 @@
+-diff --git a/src/runtime/sys_darwin_amd64.s b/src/runtime/sys_darwin_amd64.s
+-index e09b906ba5..fa8ff2f65c 100644
+---- a/src/runtime/sys_darwin_amd64.s
+-+++ b/src/runtime/sys_darwin_amd64.s
+-@@ -157,6 +157,7 @@ systime:
+- 	// Fall back to system call (usually first call in this thread).
+- 	MOVQ	SP, DI
+- 	MOVQ	$0, SI
+-+	MOVQ	$0, DX  // required as of Sierra; Issue 16570
+- 	MOVL	$(0x2000000+116), AX
+- 	SYSCALL
+- 	CMPQ	AX, $0
+-diff --git a/src/syscall/syscall_darwin_amd64.go b/src/syscall/syscall_darwin_amd64.go
+-index 70b53b87f4..79083117b6 100644
+---- a/src/syscall/syscall_darwin_amd64.go
+-+++ b/src/syscall/syscall_darwin_amd64.go
+-@@ -26,14 +26,21 @@ func NsecToTimeval(nsec int64) (tv Timeval) {
+- }
+- 
+- //sysnb	gettimeofday(tp *Timeval) (sec int64, usec int32, err error)
+--func Gettimeofday(tv *Timeval) (err error) {
+--	// The tv passed to gettimeofday must be non-nil
+--	// but is otherwise unused.  The answers come back
+--	// in the two registers.
+-+func Gettimeofday(tv *Timeval) error {
+-+	// The tv passed to gettimeofday must be non-nil.
+-+	// Before macOS Sierra (10.12), tv was otherwise unused and
+-+	// the answers came back in the two registers.
+-+	// As of Sierra, gettimeofday return zeros and populates
+-+	// tv itself.
+- 	sec, usec, err := gettimeofday(tv)
+--	tv.Sec = sec
+--	tv.Usec = usec
+--	return err
+-+	if err != nil {
+-+		return err
+-+	}
+-+	if sec != 0 || usec != 0 {
+-+		tv.Sec = sec
+-+		tv.Usec = usec
+-+	}
+-+	return nil
+- }
+- 
+- func SetKevent(k *Kevent_t, fd, mode, flags int) {
+diff --git a/pkgs/development/compilers/go/remove-tools-1.5.patch b/pkgs/development/compilers/go/remove-tools-1.5.patch
+deleted file mode 100644
+index 5aad4b4abc3f..000000000000
+--- a/pkgs/development/compilers/go/remove-tools-1.5.patch
++++ /dev/null
+@@ -1,48 +0,0 @@
+-diff --git a/src/cmd/go/pkg.go b/src/cmd/go/pkg.go
+-index 61e3d8d..b8422ad 100644
+---- a/src/cmd/go/pkg.go
+-+++ b/src/cmd/go/pkg.go
+-@@ -678,7 +678,7 @@ var goTools = map[string]targetDir{
+- 	"cmd/trace":                            toTool,
+- 	"cmd/vet":                              toTool,
+- 	"cmd/yacc":                             toTool,
+--	"golang.org/x/tools/cmd/godoc":         toBin,
+-+	"nixos.org/x/tools/cmd/godoc":          toBin,
+- 	"code.google.com/p/go.tools/cmd/cover": stalePath,
+- 	"code.google.com/p/go.tools/cmd/godoc": stalePath,
+- 	"code.google.com/p/go.tools/cmd/vet":   stalePath,
+-diff --git a/src/go/build/build.go b/src/go/build/build.go
+-index 496fe11..8c81dbd 100644
+---- a/src/go/build/build.go
+-+++ b/src/go/build/build.go
+-@@ -1388,7 +1388,7 @@ func init() {
+- }
+- 
+- // ToolDir is the directory containing build tools.
+--var ToolDir = filepath.Join(runtime.GOROOT(), "pkg/tool/"+runtime.GOOS+"_"+runtime.GOARCH)
+-+var ToolDir = runtime.GOTOOLDIR()
+- 
+- // IsLocalImport reports whether the import path is
+- // a local import path, like ".", "..", "./foo", or "../foo".
+-diff --git a/src/runtime/extern.go b/src/runtime/extern.go
+-index d346362..fb22b6e 100644
+---- a/src/runtime/extern.go
+-+++ b/src/runtime/extern.go
+-@@ -194,6 +194,17 @@ func GOROOT() string {
+- 	return defaultGoroot
+- }
+- 
+-+// GOTOOLDIR returns the root of the Go tree.
+-+// It uses the GOTOOLDIR environment variable, if set,
+-+// or else the root used during the Go build.
+-+func GOTOOLDIR() string {
+-+	s := gogetenv("GOTOOLDIR")
+-+	if s != "" {
+-+		return s
+-+	}
+-+	return GOROOT() + "/pkg/tool/" + GOOS + "_" + GOARCH
+-+}
+-+
+- // Version returns the Go tree's version string.
+- // It is either the commit hash and date at the time of the build or,
+- // when possible, a release tag like "go1.3".
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87e11668d7b6..0e12ff17fbd0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6200,10 +6200,6 @@ with pkgs;
+       inherit (darwin.apple_sdk.frameworks) Security;
+     };
+ 
+-  go_1_6 = callPackage ../development/compilers/go/1.6.nix {
+-    inherit (darwin.apple_sdk.frameworks) Security Foundation;
+-  };
+-
+   go_1_7 = callPackage ../development/compilers/go/1.7.nix {
+     inherit (darwin.apple_sdk.frameworks) Security Foundation;
+   };
+@@ -11854,10 +11850,6 @@ with pkgs;
+ 
+   ### DEVELOPMENT / GO MODULES
+ 
+-  buildGo16Package = callPackage ../development/go-modules/generic {
+-    go = go_1_6;
+-  };
+-
+   buildGo17Package = callPackage ../development/go-modules/generic {
+     go = go_1_7;
+   };
