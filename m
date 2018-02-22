@@ -1,17 +1,37 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: fix cross compilation after switch to gcc 7
-Date: Thu, 22 Feb 2018 03:04:29 +0000
-Message-ID: <35091.c367552647@nixpkgs.nixlore.dev>
-In-Reply-To: <35091@nixpkgs.nixlore.dev>
-References: <35091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] appstream: 0.10.6 -> 0.11.8 (and add appstream-qt)
+Date: Thu, 22 Feb 2018 03:07:35 +0000
+Message-ID: <35308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35091#issuecomment-367552647
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35308
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bgamari How do you reproduce this? Building a cross compiler or cross compiling GCC?
+###### Motivation for this change
 
-I've successfully cross compiled a kernel for armv7l after the GCC 7 merge earlier today.
+appstream-qt is needed for KDE discover and possibly others
+
+The appstream upgrade causes a very large rebuild.
+
+Another option is of course to use an override for the ```-qt``` version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35308
+base-commit: 41ce36b7eae57c373798701f4b22b0a88e100d88
