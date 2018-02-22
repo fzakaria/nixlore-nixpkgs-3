@@ -1,15 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xautolock service failed to execute locker
-Date: Thu, 22 Feb 2018 23:11:21 +0000
-Message-ID: <34371.closed.1519341081@nixpkgs.nixlore.dev>
-In-Reply-To: <34371@nixpkgs.nixlore.dev>
-References: <34371@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs master breaks nixops
+Date: Thu, 22 Feb 2018 23:55:31 +0000
+Message-ID: <34253.c367863490@nixpkgs.nixlore.dev>
+In-Reply-To: <34253@nixpkgs.nixlore.dev>
+References: <34253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34371
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34253#issuecomment-367863490
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+nixops now fails because `system.nixosVersion` was renamed to `system.nixos.version`. Who is currently maintaining nixops?
