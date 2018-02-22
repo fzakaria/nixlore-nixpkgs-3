@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apulse doesnt work w/ skype
-Date: Wed, 21 Feb 2018 18:57:43 +0000
-Message-ID: <13895.c367432636@nixpkgs.nixlore.dev>
-In-Reply-To: <13895@nixpkgs.nixlore.dev>
-References: <13895@nixpkgs.nixlore.dev>
+Subject: Re: Compiz is broken
+Date: Thu, 22 Feb 2018 23:20:58 +0000
+Message-ID: <13735.closed.1519341658@nixpkgs.nixlore.dev>
+In-Reply-To: <13735@nixpkgs.nixlore.dev>
+References: <13735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13895#issuecomment-367432636
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13735
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is solved in the modern version @ben0x539 can you close or confirm problem persists
+Closed.
