@@ -1,17 +1,23 @@
-From: "gwils" <gwils@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackage: update all-cabal-hashes snapshot
-Date: Thu, 22 Feb 2018 04:22:14 +0000
-Message-ID: <34870.c367563175@nixpkgs.nixlore.dev>
-In-Reply-To: <34870@nixpkgs.nixlore.dev>
-References: <34870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discover: init at 5.15.3
+Date: Thu, 22 Feb 2018 04:40:59 +0000
+Message-ID: <34756.rc169853413@nixpkgs.nixlore.dev>
+In-Reply-To: <34756.rc167219449@nixpkgs.nixlore.dev>
+References: <34756@nixpkgs.nixlore.dev> <34756.rc167219449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34870#issuecomment-367563175
-X-GitHub-Login: gwils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#discussion_r169853413
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again @peti !
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15009,7 +15009,7 @@ with pkgs;
+>    inherit (gnome3) evince;
+>    evolution_data_server = gnome3.evolution_data_server;
+>  
+> -  keepass = callPackage ../applications/misc/keepass { 
+> +  keepass = callPackage ../applications/misc/keepass {
 
-Is there a way to automate this so that it is updated more frequently? Alternatively, I can keep making pull requests like this one whenever there are changes that I would like nix to know about.
+Your call, folks don't seem to be particular about this.
