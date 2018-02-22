@@ -1,86 +1,40 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib: modules: propagate `highestPrio`
-Date: Thu, 22 Feb 2018 21:46:38 +0000
-Message-ID: <35366.patch.92f64fcae2b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos: version: produce a warning when no `stateVersion` is explicitly set
+Date: Thu, 22 Feb 2018 21:46:39 +0000
+Message-ID: <35366.patch.ce37e1377f3d@nixpkgs.nixlore.dev>
 In-Reply-To: <35366@nixpkgs.nixlore.dev>
 References: <35366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35366/commits/92f64fcae2b79f14d011cf03995ab01e997bb3a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35366/commits/ce37e1377f3d156ffc170d40b74881366493f6c1
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ nixos/modules/misc/version.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 654c4c588de6..f7d522cad397 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -310,6 +310,7 @@ rec {
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 6af584250a70..275e17f0ce0c 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ options, config, lib, pkgs, ... }:
  
-     in opt //
-       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-+        inherit (res.defsFinal') highestPrio;
-         definitions = map (def: def.value) res.defsFinal;
-         files = map (def: def.file) res.defsFinal;
-         inherit (res) isDefined;
-@@ -317,7 +318,7 @@ rec {
+ with lib;
  
-   # Merge definitions of a value of a given type.
-   mergeDefinitions = loc: type: defs: rec {
--    defsFinal =
-+    defsFinal' =
-       let
-         # Process mkMerge and mkIf properties.
-         defs' = concatMap (m:
-@@ -325,15 +326,20 @@ rec {
-         ) defs;
+@@ -78,6 +78,11 @@ in
  
-         # Process mkOverride properties.
--        defs'' = filterOverrides defs';
-+        defs'' = filterOverrides' defs';
+   config = {
  
-         # Sort mkOrder properties.
-         defs''' =
-           # Avoid sorting if we don't have to.
--          if any (def: def.value._type or "" == "order") defs''
--          then sortProperties defs''
--          else defs'';
--      in defs''';
-+          if any (def: def.value._type or "" == "order") defs''.values
-+          then sortProperties defs''.values
-+          else defs''.values;
-+      in {
-+        values = defs''';
-+        inherit (defs'') highestPrio;
-+      };
++    warnings = lib.optional (options.system.stateVersion.highestPrio == 1001) ''
++      You don't have `system.stateVersion` explicitly set. Expect things to break.
++      See release notes and grep for "stateVersion" in `nixpkgs/nixos` tree.
++    '';
 +
-+    defsFinal = defsFinal'.values;
- 
-     # Type-check the remaining definitions, and merge them.
-     mergedValue = foldl' (res: def:
-@@ -416,13 +422,18 @@ rec {
- 
-      Note that "z" has the default priority 100.
-   */
--  filterOverrides = defs:
-+  filterOverrides = defs: (filterOverrides' defs).values;
-+
-+  filterOverrides' = defs:
-     let
-       defaultPrio = 100;
-       getPrio = def: if def.value._type or "" == "override" then def.value.priority else defaultPrio;
-       highestPrio = foldl' (prio: def: min (getPrio def) prio) 9999 defs;
-       strip = def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
--    in concatMap (def: if getPrio def == highestPrio then [(strip def)] else []) defs;
-+    in {
-+      values = concatMap (def: if getPrio def == highestPrio then [(strip def)] else []) defs;
-+      inherit highestPrio;
-+    };
- 
-   /* Sort a list of properties.  The sort priority of a property is
-      1000 by default, but can be overridden by wrapping the property
+     system.nixos = {
+       # These defaults are set here rather than up there so that
+       # changing them would not rebuild the manual
