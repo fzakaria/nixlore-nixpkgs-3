@@ -1,19 +1,20 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jupyter: add ijavascript kernel
-Date: Thu, 22 Feb 2018 18:47:26 +0000
-Message-ID: <35290.c367780839@nixpkgs.nixlore.dev>
-In-Reply-To: <35290@nixpkgs.nixlore.dev>
-References: <35290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pulseaudio by default, if sound is enabled
+Date: Thu, 22 Feb 2018 18:52:26 +0000
+Message-ID: <35292.c367782384@nixpkgs.nixlore.dev>
+In-Reply-To: <35292@nixpkgs.nixlore.dev>
+References: <35292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35290#issuecomment-367780839
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35292#issuecomment-367782384
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I upgraded it to a Node 8 package because a user probably wants the latest feature in the REPL.
+> I will create a separate pull request to disable sound by default if stateVersion >= 18.03
 
-> Just got me thinking, if we start adding a lot of different kernels, we might want to make them disabled by default and add an override flag to make them enabled?
+> But since NixOS currently has no way do switch flags to `false` without breaking configurations I'm strongly against any of this.
 
-Agreed, but I lack the Nix knowledge to know how.
+I'm sure I won't be alone in this. Just sayin'.
+`stateVersion` is a hack nobody uses. Just sayin'.
