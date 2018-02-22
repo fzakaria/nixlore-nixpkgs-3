@@ -1,140 +1,104 @@
 From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/etc: Make symlinks relative instead of absolute so that the links can be followed if the NixOS installation is not mounted as filesystem root. In particular, this makes /etc/os-release adhere to the standard: https://www.freedesktop.org/software/systemd/man/os-release.html Fixes #28833.
-Date: Thu, 22 Feb 2018 21:13:12 +0000
-Message-ID: <35364.patch.266e084ff618@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/container: Make images systemd-nspawn compatible out of the box by adding /etc/os-release to the image and putting init at the /sbin/init standard location.
+Date: Thu, 22 Feb 2018 21:13:13 +0000
+Message-ID: <35364.patch.ba45d51858b7@nixpkgs.nixlore.dev>
 In-Reply-To: <35364@nixpkgs.nixlore.dev>
 References: <35364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364/commits/266e084ff61869b111f22cadda7fccf710fae436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364/commits/ba45d51858b7e88764011eec017782a7b4d7d97e
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1903.xml |  8 ++++++++
- nixos/lib/make-system-tarball.sh           |  2 +-
- nixos/modules/system/etc/make-etc.sh       | 15 ++++++++++-----
- nixos/modules/system/etc/setup-etc.pl      | 12 ++++++++++--
- 4 files changed, 29 insertions(+), 8 deletions(-)
+ nixos/doc/manual/release-notes/rl-1903.xml  | 20 ++++++++++++++++++++
+ nixos/modules/profiles/docker-container.nix | 18 +++++++++++++++---
+ 2 files changed, 35 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index c1649edcf236..1f363ada7d7b 100644
+index 1f363ada7d7b..95e111480516 100644
 --- a/nixos/doc/manual/release-notes/rl-1903.xml
 +++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -244,6 +244,14 @@
-       <option>services.kubernetes.addons.dns.replicas</option>.
+@@ -123,6 +123,15 @@
+      <literal>users.users.yourusername.extraGroups = ["video"];</literal>).
      </para>
     </listitem>
 +   <listitem>
-+    <para>
-+     Symlinks in <filename>/etc</filename> are now relative instead of absolute,
-+     so that the links can be followed if the NixOS installation is not mounted as filesystem root.
-+     In particular, this makes <filename>/etc/os-release</filename> adhere to
-+     <link xlink:href="https://www.freedesktop.org/software/systemd/man/os-release.html">the standard</link>.
-+    </para>
++     <para>
++       The path of the init script in the docker image and the container tarballs changed from <filename>/init</filename> to <filename>/sbin/init</filename>.
++       This is one of the default search locations for <literal>lxc</literal> and <literal>systemd-nspawn</literal>
++       and removes the need for workarounds.
++       For docker, this should only affect you don't directly call another program
++       through <option>dockerTools.buildImage.config.Cmd</option>.
++     </para>
++   </listitem>
+    <listitem>
+     <para>
+      Buildbot now supports Python 3 and its packages have been moved to
+@@ -252,6 +261,17 @@
+      <link xlink:href="https://www.freedesktop.org/software/systemd/man/os-release.html">the standard</link>.
+     </para>
+    </listitem>
++   <listitem>
++     <para>
++      Running NixOS container tarballs via systemd-nspawn is now supported out of the box, even on non-NixOS hosts:
++      <screen language="commands"># nix-build nixos/release.nix -A containerTarball.x86_64-linux
++# sudo mkdir -p /var/lib/machines/mynixos
++# sudo tar -C /var/lib/machines/mynixos -xf result/tarball/nixos-system-x86_64-linux.tar.xz
++# sudo systemd-nspawn --boot --machine mynixos</screen>
++      Alternatively to building a <literal>containerTarball</literal> yourself, you can download them from
++      <link xlink:href="https://hydra.nixos.org/search?query=containerTarball">hydra</link>.
++     </para>
 +   </listitem>
    </itemizedlist>
   </section>
  </section>
-diff --git a/nixos/lib/make-system-tarball.sh b/nixos/lib/make-system-tarball.sh
-index 1a52a284a257..856fa8cd50e0 100644
---- a/nixos/lib/make-system-tarball.sh
-+++ b/nixos/lib/make-system-tarball.sh
-@@ -43,7 +43,7 @@ for ((n = 0; n < ${#objects[*]}; n++)); do
-     symlink=${symlinks[$n]}
-     if test "$symlink" != "none"; then
-         mkdir -p $(dirname ./$symlink)
--        ln -s $object ./$symlink
-+        ln -s --relative ./$object ./$symlink
-     fi
- done
+diff --git a/nixos/modules/profiles/docker-container.nix b/nixos/modules/profiles/docker-container.nix
+index 7031d7d1d593..59ee90e48318 100644
+--- a/nixos/modules/profiles/docker-container.nix
++++ b/nixos/modules/profiles/docker-container.nix
+@@ -15,13 +15,22 @@ in {
  
-diff --git a/nixos/modules/system/etc/make-etc.sh b/nixos/modules/system/etc/make-etc.sh
-index 1ca4c3046f0e..9c0520e92fc2 100644
---- a/nixos/modules/system/etc/make-etc.sh
-+++ b/nixos/modules/system/etc/make-etc.sh
-@@ -10,6 +10,11 @@ users_=($users)
- groups_=($groups)
- set +f
- 
-+# Create relative symlinks, so that the links can be followed if
-+# the NixOS installation is not mounted as filesystem root.
-+# Absolute symlinks violate the os-release format
-+# at https://www.freedesktop.org/software/systemd/man/os-release.html
-+# and break e.g. systemd-nspawn and os-prober.
- for ((i = 0; i < ${#targets_[@]}; i++)); do
-     source="${sources_[$i]}"
-     target="${targets_[$i]}"
-@@ -19,14 +24,14 @@ for ((i = 0; i < ${#targets_[@]}; i++)); do
-         # If the source name contains '*', perform globbing.
-         mkdir -p $out/etc/$target
-         for fn in $source; do
--            ln -s "$fn" $out/etc/$target/
-+            ln -s --relative "$fn" $out/etc/$target/
-         done
- 
-     else
--        
+   # Create the tarball
+   system.build.tarball = pkgs.callPackage ../../lib/make-system-tarball.nix {
 +
-         mkdir -p $out/etc/$(dirname $target)
-         if ! [ -e $out/etc/$target ]; then
--            ln -s $source $out/etc/$target
-+            ln -s --relative $source $out/etc/$target
-         else
-             echo "duplicate entry $target -> $source"
-             if test "$(readlink $out/etc/$target)" != "$source"; then
-@@ -34,13 +39,13 @@ for ((i = 0; i < ${#targets_[@]}; i++)); do
-                 exit 1
-             fi
-         fi
--        
+     contents = [];
 +
-         if test "${modes_[$i]}" != symlink; then
-             echo "${modes_[$i]}"  > $out/etc/$target.mode
-             echo "${users_[$i]}"  > $out/etc/$target.uid
-             echo "${groups_[$i]}" > $out/etc/$target.gid
-         fi
--        
-+
-     fi
- done
+     extraArgs = "--owner=0";
  
-diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
-index eed20065087f..6cbf0e17793d 100644
---- a/nixos/modules/system/etc/setup-etc.pl
-+++ b/nixos/modules/system/etc/setup-etc.pl
-@@ -4,6 +4,7 @@ use File::Copy;
- use File::Path;
- use File::Basename;
- use File::Slurp;
-+use File::Spec;
+-    # Add init script to image
+     storeContents = [
++      # Add init script to image
+       { object = config.system.build.toplevel + "/init";
+-        symlink = "/init";
++        # use /sbin/init instead of /init as it's the default location of lxc and systemd-nspawn
++        symlink = "/sbin/init";
++      }
++      # Add /etc/os-release from nix store upfront, so that it is there prior first boot.
++      # for docker, this is only informative and not required, but for lxc, which also
++      # imports this code, it is required when started with systemd-nspawn.
++      { object = config.environment.etc."os-release".source;
++        symlink = "/etc/os-release";
+       }
+     ] ++ (pkgs2storeContents [ pkgs.stdenv ]);
  
- my $etc = $ARGV[0] or die;
- my $static = "/etc/static";
-@@ -12,7 +13,13 @@ sub atomicSymlink {
-     my ($source, $target) = @_;
-     my $tmp = "$target.tmp";
-     unlink $tmp;
--    symlink $source, $tmp or return 0;
-+    # Create relative symlinks, so that the links can be followed if
-+    # the NixOS installation is not mounted as filesystem root.
-+    # Absolute symlinks violate the os-release format
-+    # at https://www.freedesktop.org/software/systemd/man/os-release.html
-+    # and break e.g. systemd-nspawn and os-prober.
-+    my $rel = File::Spec->abs2rel($source, dirname $target);
-+    symlink $rel, $tmp or return 0;
-     rename $tmp, $target or return 0;
-     return 1;
+@@ -30,6 +39,9 @@ in {
+   };
+ 
+   boot.isContainer = true;
++  # TODO: /sbin/init handling could probably done through this,
++  # but this is not enough for /sbin/init to land in the image
++  # boot.loader.initScript.enable = true;
+   boot.postBootCommands =
+     ''
+       # After booting, register the contents of the Nix store in the Nix
+@@ -45,6 +57,6 @@ in {
+ 
+   # Install new init script
+   system.activationScripts.installInitScript = ''
+-    ln -fs $systemConfig/init /init
++    ln -fs --relative $systemConfig/init /sbin/init
+   '';
  }
-@@ -30,7 +37,8 @@ sub isStatic {
- 
-     if (-l $path) {
-         my $target = readlink $path;
--        return substr($target, 0, length "/etc/static/") eq "/etc/static/";
-+        my $rel = File::Spec->abs2rel("/etc/static", dirname $path);
-+        return substr($target, 0, length $rel) eq $rel;
-     }
- 
-     if (-d $path) {
