@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go: Remove old versions 1.6 and 1.7
-Date: Thu, 22 Feb 2018 10:33:37 +0000
-Message-ID: <35327.r98515599@nixpkgs.nixlore.dev>
-In-Reply-To: <35327@nixpkgs.nixlore.dev>
-References: <35327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor: Add pyblake2, click, libusb1 and ecdsa as propagatedBuildInput
+Date: Thu, 22 Feb 2018 10:35:51 +0000
+Message-ID: <35328.merged.1519295751@nixpkgs.nixlore.dev>
+In-Reply-To: <35328@nixpkgs.nixlore.dev>
+References: <35328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35327#pullrequestreview-98515599
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35328
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Merged into master as 52e419bb2f93a9f5b8611dc10efd8715eff6c501.
