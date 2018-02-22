@@ -1,38 +1,86 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos: properly disable sound by default, if stateVersion > 18.03
-Date: Thu, 22 Feb 2018 21:46:37 +0000
-Message-ID: <35366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib: modules: propagate `highestPrio`
+Date: Thu, 22 Feb 2018 21:46:38 +0000
+Message-ID: <35366.patch.92f64fcae2b7@nixpkgs.nixlore.dev>
+In-Reply-To: <35366@nixpkgs.nixlore.dev>
+References: <35366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35366/commits/92f64fcae2b79f14d011cf03995ab01e997bb3a5
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#35355 done properly:
-
-- no breaking of existing configs,
-- no sneaking in any PulseAudio-related changes.
-
-The change to `lib` is somewhat ugly because the original impl is and other places in `nixos` depend on those functions and their semantics. I made a minimal possible change that doesn't break anything existing. Lets refactor (and break custom `.merge` for custom types) later if anyone cares.
-
-Closes #35319 and closes #35355.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix | 27 +++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35366
-base-commit: 664cb083e756d3db1ea6b8433d3fa1d88046c6bd
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 654c4c588de6..f7d522cad397 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -310,6 +310,7 @@ rec {
+ 
+     in opt //
+       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
++        inherit (res.defsFinal') highestPrio;
+         definitions = map (def: def.value) res.defsFinal;
+         files = map (def: def.file) res.defsFinal;
+         inherit (res) isDefined;
+@@ -317,7 +318,7 @@ rec {
+ 
+   # Merge definitions of a value of a given type.
+   mergeDefinitions = loc: type: defs: rec {
+-    defsFinal =
++    defsFinal' =
+       let
+         # Process mkMerge and mkIf properties.
+         defs' = concatMap (m:
+@@ -325,15 +326,20 @@ rec {
+         ) defs;
+ 
+         # Process mkOverride properties.
+-        defs'' = filterOverrides defs';
++        defs'' = filterOverrides' defs';
+ 
+         # Sort mkOrder properties.
+         defs''' =
+           # Avoid sorting if we don't have to.
+-          if any (def: def.value._type or "" == "order") defs''
+-          then sortProperties defs''
+-          else defs'';
+-      in defs''';
++          if any (def: def.value._type or "" == "order") defs''.values
++          then sortProperties defs''.values
++          else defs''.values;
++      in {
++        values = defs''';
++        inherit (defs'') highestPrio;
++      };
++
++    defsFinal = defsFinal'.values;
+ 
+     # Type-check the remaining definitions, and merge them.
+     mergedValue = foldl' (res: def:
+@@ -416,13 +422,18 @@ rec {
+ 
+      Note that "z" has the default priority 100.
+   */
+-  filterOverrides = defs:
++  filterOverrides = defs: (filterOverrides' defs).values;
++
++  filterOverrides' = defs:
+     let
+       defaultPrio = 100;
+       getPrio = def: if def.value._type or "" == "override" then def.value.priority else defaultPrio;
+       highestPrio = foldl' (prio: def: min (getPrio def) prio) 9999 defs;
+       strip = def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
+-    in concatMap (def: if getPrio def == highestPrio then [(strip def)] else []) defs;
++    in {
++      values = concatMap (def: if getPrio def == highestPrio then [(strip def)] else []) defs;
++      inherit highestPrio;
++    };
+ 
+   /* Sort a list of properties.  The sort priority of a property is
+      1000 by default, but can be overridden by wrapping the property
