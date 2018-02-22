@@ -1,29 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass-keepassrpc: init at 1.7.3.1
-Date: Thu, 22 Feb 2018 02:41:32 +0000
-Message-ID: <35291.c367549006@nixpkgs.nixlore.dev>
-In-Reply-To: <35291@nixpkgs.nixlore.dev>
-References: <35291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pulseaudio by default, if sound is enabled
+Date: Thu, 22 Feb 2018 02:42:08 +0000
+Message-ID: <35292.c367549108@nixpkgs.nixlore.dev>
+In-Reply-To: <35292@nixpkgs.nixlore.dev>
+References: <35292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35291#issuecomment-367549006
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35292#issuecomment-367549108
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35291&attempt_id=37daaaac-bb3f-4ca1-b35c-4bb894e00fd8)
+> While we're at the sound topic: I wonder if it's better to disable sound by default but enable it in the template configuration.nix from nixos-generate-config. This will be a breaking change and hard to detect however, so it could make some desktop users angry that don't explicitly enable sound.
 
-Partial log (click to expand)
-```
-Package ‘keepassrpc-1.7.3.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/keepass-plugins/keepassrpc/default.nix:13 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+@fpletz We should enable sound if `config.services.xserver.enable` is `true`.
+That would be a pretty smooth transition for most people who want sound.
