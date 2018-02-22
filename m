@@ -1,25 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: disable sound by default, if stateVersion >= 18.03
-Date: Thu, 22 Feb 2018 19:24:46 +0000
-Message-ID: <35355.rc170066202@nixpkgs.nixlore.dev>
-In-Reply-To: <35355.patch.f3728987d6c3@nixpkgs.nixlore.dev>
-References: <35355@nixpkgs.nixlore.dev> <35355.patch.f3728987d6c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitless: 0.8.5 -> 0.8.6
+Date: Thu, 22 Feb 2018 19:29:36 +0000
+Message-ID: <35357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35355#discussion_r170066202
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35357
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
-> @@ -78,7 +77,9 @@ in
->  
->    ###### implementation
->  
-> -  config = mkIf config.sound.enable {
-> +  config = {
-> +      sound.enable = mkDefault !(versionAtLeast config.system.stateVersion "18.03")
-> +    } // mkIf config.sound.enable {
+###### Motivation for this change
+version bump.
 
-I'm not sure, but you _might_ need to wrap the `mkIf config.sound.enable { ... }` in `(...)`.
+###### Things done
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35357
+base-commit: cbed7cdaf0d922ed0ef0a0881ee7caac29698e83
