@@ -1,24 +1,35 @@
-From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lisp-modules generation broke/flaky?
-Date: Thu, 22 Feb 2018 17:05:20 +0000
-Message-ID: <32344.c367749642@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2018 17:35:54 +0000
+Message-ID: <32344.c367759351@nixpkgs.nixlore.dev>
 In-Reply-To: <32344@nixpkgs.nixlore.dev>
 References: <32344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32344#issuecomment-367749642
-X-GitHub-Login: SquircleSpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32344#issuecomment-367759351
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries.  Take your time.  I'm unblocked, now.
+>We can't require that every system in a given asd be compiled.  The simple-date dependency cycle
 
-An important thing to note is that my branch doesn't (yet?) generate derivations for pre-compiled lisp code.  The simple-date dependency cycle has me convinced that our current solution for pre-compilation is prone to breakage.  We can't require that every system in a given asd be compiled.  The simple-date dependency cycle is a good example why we can't.
+Maybe it is the other way round — sometimes we want to precompile everything in a tarball, not just a single ASD file.
 
-Here are the options I considered.
+>We can change how ASDF searches (they have a list of system-locator functions that you can add to), but I'm hesitant to go down that road.
 
-- Generate one nix derivation for each lisp system contained within the asd files.  Unfortunately, during system lookup, ASDF stops when it finds the first asd file that could contain the desired system.  So, having multiple packages provide asd files with the same name isn't an option.  We can change how ASDF searches (they have a list of system-locator functions that you can add to), but I'm hesitant to go down that road.  Seems like we're likely to run into other problems.
-- Use ASDF's ability to compile a system into a single fasl (compile-bundle-op).  I'm not sure how to get ASDF to automagically use those bundled fasls or whether they are well behaved.  For example, suppose we have bundles for systems A and B.  Let's say B depends on A.  If we load B, do we automatically get the effect of loading A?  Will loading A cause redefinition warnings?  I need to investigate this more.  If we can't get ASDF to transparently load our pre-compiled system, I'm imagining we might have a nix function like sbclWithPackages that takes in a set of lispPackages.  When you run SBCL, it would load the pre-compiled systems before passing control over to you.  If you choose not to use sbclWithPackages and instead depend directly on SBCL and the lispPackages, you just won't benefit from pre-compilation.
+If we go that way, we would probably need to ask the upstream. I do expect upstream to give some advice and not ignore us, but it may be complicated.
 
-I'm thinking the second one is much less likely to have unanticipated difficulties.
+>- Use ASDF's ability to compile a system into a single fasl (compile-bundle-op).
+
+I wouldn't expect automagic to work there…
+
+>If you choose not to use sbclWithPackages and instead depend directly on SBCL and the lispPackages, you just won't benefit from pre-compilation.
+
+I wonder if `sbclWithPackages` could be obtained as a cheap side-effect of some attempts to do a better precompilation.
+
+Also, does `ironclad` package get shared between two different `sbclWithPackages` instances?
+
+
+
+An approach not among the ones you list: hack *output-translation-function*: we don't care which copy of the ASDF file gets loaded, as long as the precompiled files are found. Every Lisp package would store its file list in nix-support, these would get loaded at the same time as ASDF search path is initialised; when looking for an output translation we say that for everything inside Nix store the proper answer is also in the Nix store, but maybe in a different store path.
