@@ -1,29 +1,24 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autorandr: embed path to xrandr
-Date: Thu, 22 Feb 2018 07:43:59 +0000
-Message-ID: <35314.c367593803@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2018 07:44:07 +0000
+Message-ID: <35314.c367593830@nixpkgs.nixlore.dev>
 In-Reply-To: <35314@nixpkgs.nixlore.dev>
 References: <35314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35314#issuecomment-367593803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35314#issuecomment-367593830
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35314&attempt_id=10c12192-268e-4432-aadc-8b07ff7c2f6e)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35314&attempt_id=cc11b2b5-b553-479b-81ce-d90a67108f15)
 
 Partial log (click to expand)
 ```
-    udevadm control --reload-rules
-
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8xkyd70rdbrsxv96cwr64jzpr85ssqhh-autorandr-1.4
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8xkyd70rdbrsxv96cwr64jzpr85ssqhh-autorandr-1.4/lib  /nix/store/8xkyd70rdbrsxv96cwr64jzpr85ssqhh-autorandr-1.4/bin
-patching script interpreter paths in /nix/store/8xkyd70rdbrsxv96cwr64jzpr85ssqhh-autorandr-1.4
-/nix/store/8xkyd70rdbrsxv96cwr64jzpr85ssqhh-autorandr-1.4/bin/autorandr: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9yr86q335k2k5ccznfcxsw0dq11zrwsw-python3-3.6.4/bin/python"
-checking for references to /build in /nix/store/8xkyd70rdbrsxv96cwr64jzpr85ssqhh-autorandr-1.4...
-/nix/store/8xkyd70rdbrsxv96cwr64jzpr85ssqhh-autorandr-1.4
+error: while evaluating the attribute 'installPhase' of the derivation 'autorandr-1.4' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/stdenv/generic/make-derivation.nix:148:11:
+while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:113:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13698:13:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:72:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:117:8:
+while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/systemd/default.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:74:12:
+assertion failed at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/systemd/default.nix:13:1
 ```
