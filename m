@@ -1,78 +1,93 @@
 From: "Sam Parkinson" <sam@sam.today>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] elementary-cmake-modules: init at 319ec5336...
-Date: Thu, 22 Feb 2018 05:54:18 +0000
-Message-ID: <35317.patch.421534efe5a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] regextester: init at 0.1.7
+Date: Thu, 22 Feb 2018 05:54:19 +0000
+Message-ID: <35317.patch.13b88875639f@nixpkgs.nixlore.dev>
 In-Reply-To: <35317@nixpkgs.nixlore.dev>
 References: <35317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35317/commits/421534efe5a2a4f603becb0789a808fbea7a181c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35317/commits/13b88875639f7b90990366ac3fafba98f5be7460
 X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elementary-cmake-modules/default.nix      | 28 +++++++++++++++++++
- .../elementary-cmake-modules/setup-hook.sh    |  4 +++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/elementary-cmake-modules/default.nix
- create mode 100644 pkgs/development/libraries/elementary-cmake-modules/setup-hook.sh
+ .../applications/misc/regextester/default.nix | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/applications/misc/regextester/default.nix
 
-diff --git a/pkgs/development/libraries/elementary-cmake-modules/default.nix b/pkgs/development/libraries/elementary-cmake-modules/default.nix
+diff --git a/pkgs/applications/misc/regextester/default.nix b/pkgs/applications/misc/regextester/default.nix
 new file mode 100644
-index 000000000000..5287db756094
+index 000000000000..c1b1cfb48a28
 --- /dev/null
-+++ b/pkgs/development/libraries/elementary-cmake-modules/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig }:
++++ b/pkgs/applications/misc/regextester/default.nix
+@@ -0,0 +1,54 @@
++{ stdenv
++, fetchFromGitHub
++, gettext
++, libxml2
++, pkgconfig
++, gtk3
++, granite
++, gnome3
++, cmake
++, ninja
++, vala
++, elementary-cmake-modules
++, wrapGAppsHook }:
 +
-+stdenv.mkDerivation {
-+  name = "elementary-cmake-modules";
++stdenv.mkDerivation rec {
++  name = "regextester-${version}";
++  version = "0.1.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "elementary";
-+    repo = "cmake-modules";
-+    rev = "319ec5336e9f05f3f22b886cc2053ef3d4b6599e";
-+    sha256 = "191hhvdxyqvh9axzndaqld7vrmv7xkn0czks908zhb2zpjhv9rby";
++    owner = "artemanufrij";
++    repo = "regextester";
++    rev = version;
++    sha256 = "07shdm10dc7jz2hka5dc51yp81a0dgc47nmkrp6fs6r9wqx0j30n";
 +  };
 +
-+  prePatch = ''
-+    substituteInPlace CMakeLists.txt  \
-+      --replace ' ''${CMAKE_ROOT}/Modules' " $out/lib/cmake"
-+  '';
++  XDG_DATA_DIRS = stdenv.lib.concatStringsSep ":" [
++    "${granite}/share"
++    "${gnome3.libgee}/share"
++  ];
 +
-+  propagatedBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [
++    pkgconfig
++    wrapGAppsHook
++    vala
++    cmake
++    ninja
++    gettext
++    libxml2
++    elementary-cmake-modules
++  ];
++  buildInputs = [
++    gtk3
++    granite
++    gnome3.libgee
++  ];
 +
-+  setupHook = ./setup-hook.sh;
-+
-+  meta = with lib; {
-+    platforms = platforms.linux ++ platforms.darwin;
-+    homepage = https://github.com/elementary/cmake-modules;
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.samdroid-apps ];
++  meta = with stdenv.lib; {
++    description = "A desktop application to test regular expressions interactively";
++    homepage = https://github.com/artemanufrij/regextester;
++    maintainers = with maintainers; [ samdroid-apps ];
++    platforms = platforms.linux;
++    license = licenses.gpl2Plus;
 +  };
 +}
-diff --git a/pkgs/development/libraries/elementary-cmake-modules/setup-hook.sh b/pkgs/development/libraries/elementary-cmake-modules/setup-hook.sh
-new file mode 100644
-index 000000000000..6408ac471577
---- /dev/null
-+++ b/pkgs/development/libraries/elementary-cmake-modules/setup-hook.sh
-@@ -0,0 +1,4 @@
-+_elementaryCMakeEnvHook() {
-+  cmakeFlagsArray+=(-DCMAKE_MODULE_PATH=@out@/lib/cmake)
-+}
-+addEnvHooks "$targetOffset" _elementaryCMakeEnvHook
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab45ff497fe5..271d29638ce7 100644
+index 271d29638ce7..0cbe4ba51379 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9065,6 +9065,7 @@ with pkgs;
-   gnome-sharp = callPackage ../development/libraries/gnome-sharp {};
+@@ -7117,6 +7117,8 @@ with pkgs;
  
-   granite = callPackage ../development/libraries/granite { };
-+  elementary-cmake-modules = callPackage ../development/libraries/elementary-cmake-modules { };
+   red = callPackage ../development/interpreters/red { };
  
-   gtk2 = callPackage ../development/libraries/gtk+/2.x.nix {
-     cupsSupport = config.gtk2.cups or stdenv.isLinux;
++  regextester = callPackage ../applications/misc/regextester { };
++
+   regina = callPackage ../development/interpreters/regina { };
+ 
+   inherit (ocamlPackages) reason;
