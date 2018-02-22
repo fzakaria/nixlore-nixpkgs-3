@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic: 0.1.6 -> 0.1.7
-Date: Thu, 22 Feb 2018 23:20:47 +0000
-Message-ID: <35365.merged.1519341647@nixpkgs.nixlore.dev>
-In-Reply-To: <35365@nixpkgs.nixlore.dev>
-References: <35365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grip: 4.3.2 -> 4.4.0, patch to handle front matter
+Date: Thu, 22 Feb 2018 23:30:52 +0000
+Message-ID: <35345.c367858809@nixpkgs.nixlore.dev>
+In-Reply-To: <35345@nixpkgs.nixlore.dev>
+References: <35345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35365
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367858809
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7035d7f199bb8ed96b8fc26a3cf33684c0d0f3b2.
+Sure thing!
+
+Or that's what I thought, but there's already a top-level attribute "grip" and I'm not sure what to call this.
+(I was also changing it to use buildPythonApplication since it's an app..)
+
+Thoughts?
