@@ -1,27 +1,27 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geckodriver is broken on master
-Date: Thu, 22 Feb 2018 14:09:24 +0000
-Message-ID: <35301.c367691631@nixpkgs.nixlore.dev>
-In-Reply-To: <35301@nixpkgs.nixlore.dev>
-References: <35301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Patchwork
+Date: Thu, 22 Feb 2018 14:12:36 +0000
+Message-ID: <35334.rc169965609@nixpkgs.nixlore.dev>
+In-Reply-To: <35334.patch.36e5d73f250e@nixpkgs.nixlore.dev>
+References: <35334@nixpkgs.nixlore.dev> <35334.patch.36e5d73f250e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35301#issuecomment-367691631
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#discussion_r169965609
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke with the update `rust: 1.22.1 -> 1.24.0`
-```
-f61e8d98ff7fbb049ddeea33742bb4b840dafbfa is the first bad commit
-commit f61e8d98ff7fbb049ddeea33742bb4b840dafbfa
-Author: Jörg Thalheim <Mic92@users.noreply.github.com>
-Date:   Tue Feb 20 09:59:26 2018 +0000
+> diff --git a/pkgs/applications/networking/instant-messengers/patchwork/default.nix b/pkgs/applications/networking/instant-messengers/patchwork/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  nodejs = nodejs-8_x;
+> +
+> +  yarn2nix = (import (fetchFromGitHub {
+> +    owner = "moretea";
+> +    repo = "yarn2nix";
+> +    rev = "d6e05a521bd92b2647bb7e853363d234f21b2cfd";
+> +    sha256 = "1nvpii9p41vrb6zvr8rqcvmycrl6lnzzaif85qj1aavizncgb4wy";
+> +  }) {
 
-     rust: 1.22.1 -> 1.24.0
-
-:040000 040000 521ca4d4146d24dc66877b6c99db34af34f622aa 1aaab27b45ccc7c60d8c11f6e7f6e3ace93743ee M   pkgs
-bisect run success
-```
-Found with `git bisect run nix-build . -A geckodriver`
+last time I checked import from derivation was not allowed on Hydra, we would have import yarn2nix into nixpkgs first
