@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QEMU has no option to be compiled w/ GTK support
-Date: Mon, 19 Feb 2018 15:06:23 +0000
-Message-ID: <30889.c366719799@nixpkgs.nixlore.dev>
-In-Reply-To: <30889@nixpkgs.nixlore.dev>
-References: <30889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchwork: init at 3.8.0 (WIP)
+Date: Thu, 22 Feb 2018 09:31:14 +0000
+Message-ID: <31052.c367620292@nixpkgs.nixlore.dev>
+In-Reply-To: <31052@nixpkgs.nixlore.dev>
+References: <31052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30889#issuecomment-366719799
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31052#issuecomment-367620292
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Will do.
+Since I packaged a couple of electron apps already, I'll give it a try today.
