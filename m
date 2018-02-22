@@ -1,32 +1,29 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo: unbreak aarch64 build
-Date: Thu, 22 Feb 2018 11:47:43 +0000
-Message-ID: <35331.patch.a7ab32ba9884@nixpkgs.nixlore.dev>
-In-Reply-To: <35331@nixpkgs.nixlore.dev>
-References: <35331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go_1_10: init at 1.10 and set as default
+Date: Thu, 22 Feb 2018 11:48:15 +0000
+Message-ID: <35330.c367656708@nixpkgs.nixlore.dev>
+In-Reply-To: <35330@nixpkgs.nixlore.dev>
+References: <35330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35331/commits/a7ab32ba9884a27d438bc9affe47d5d1af3695df
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35330#issuecomment-367656708
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/cargo.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35330&attempt_id=dda3f639-5095-4779-af5a-71e8cc683cbd)
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index fecf80a44853..46caabf33917 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -19,6 +19,9 @@ rustPlatform.buildRustPackage rec {
- 
-   passthru.rustc = rustc;
- 
-+  # changes hash of vendor directory otherwise on aarch64
-+  dontUpdateAutotoolsGnuConfigScripts = if stdenv.isAarch64 then "1" else null;
-+
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ cacert file curl python openssl cmake zlib makeWrapper libgit2 ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation libiconv ];
+Partial log (click to expand)
+```
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fkr7d6kwj3vbfh12685lmd81x17kiy7p-go-md2man-1.0.6-bin/bin
+patching script interpreter paths in /nix/store/fkr7d6kwj3vbfh12685lmd81x17kiy7p-go-md2man-1.0.6-bin
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/c80f43925fgqid6v0703j2lx6l7iw7qm-direnv-2.14.0
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/ab9i4l9r0pkdsjkxgxpl27mnrxarh800-go-md2man-1.0.6
+cannot build derivation '/nix/store/d28jgxpbi6dyglcmkc2raig9qyr9lxyl-docker-17.12.0-ce.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/d28jgxpbi6dyglcmkc2raig9qyr9lxyl-docker-17.12.0-ce.drv' failed
+```
