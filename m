@@ -1,22 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nodejs: Drop 4_x release
-Date: Thu, 22 Feb 2018 09:32:27 +0000
-Message-ID: <35309.c367620627@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2018 09:32:32 +0000
+Message-ID: <35309.c367620666@nixpkgs.nixlore.dev>
 In-Reply-To: <35309@nixpkgs.nixlore.dev>
 References: <35309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35309#issuecomment-367620627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35309#issuecomment-367620666
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35309&attempt_id=2e134d1a-04af-4369-bbe8-36c3d365e0cf)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35309&attempt_id=7d8b85a5-ad0e-422d-8a6c-a15a4771b12f)
 
 Partial log (click to expand)
 ```
-/nix/store/8izpzvflj7p0xxy7jb4vg3gqyzfgxpd2-nixui-0.2.1
-/nix/store/wdd4ma2x1dz36wc08g78n536glzv075q-nodejs-6.13.0
-/nix/store/ni0988ksbvv96l74cslddm8yylpl2pih-opa-4310
+Package ‘nwjs-0.12.3’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/tools/node-webkit/nw12.nix:55 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
