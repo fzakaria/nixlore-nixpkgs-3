@@ -1,37 +1,52 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] config.sound: Disable sound by default
-Date: Thu, 22 Feb 2018 07:26:38 +0000
-Message-ID: <35319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] config.sound: Disable sound by default
+Date: Thu, 22 Feb 2018 07:26:39 +0000
+Message-ID: <35319.patch.53585c8776c4@nixpkgs.nixlore.dev>
+In-Reply-To: <35319@nixpkgs.nixlore.dev>
+References: <35319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35319/commits/53585c8776c4d6a89c221142711f4d3534549862
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In https://github.com/NixOS/nixpkgs/pull/35292 @fpletz brought up the imo very good idea to disable sound by default.
-
-Per my proposal here: https://github.com/NixOS/nixpkgs/pull/35292#issuecomment-367549108 I enable sound if `services.xserver.enable` is `true`.
-This gives most users the desired effect, desktop users get working sound and server users will not get `alsaUtils` or any ALSA services.
-
-If you feel like you dont belong in either category it's simple enough to enable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1803.xml | 8 ++++++++
+ nixos/modules/services/audio/alsa.nix      | 3 ++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35319
-base-commit: 41ce36b7eae57c373798701f4b22b0a88e100d88
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index ce58c4dc95b0..b5776df3a136 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -373,6 +373,14 @@ following incompatible changes:</para>
+       and <literal>stopJob</literal> provide an optional <literal>$user</literal> argument for that purpose.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      Sound is now disabled by default.
++
++      It can be enabled by setting <option>sound.enable</option> to <literal>true</literal>
++      It will be enabled for you if <option>services.xserver.enable</option> is set to <literal>true</literal>
++    </para>
++  </listitem>
+ </itemizedlist>
+ 
+ </section>
+diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
+index acf48d3c3d03..96290cdc0a3f 100644
+--- a/nixos/modules/services/audio/alsa.nix
++++ b/nixos/modules/services/audio/alsa.nix
+@@ -21,7 +21,8 @@ in
+ 
+       enable = mkOption {
+         type = types.bool;
+-        default = true;
++        default = config.services.xserver.enable;
++        defaultText = "config.services.xserver.enable";
+         description = ''
+           Whether to enable ALSA sound.
+         '';
