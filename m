@@ -1,17 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: 9 -> 11
-Date: Thu, 22 Feb 2018 09:12:21 +0000
-Message-ID: <35325.c367614784@nixpkgs.nixlore.dev>
-In-Reply-To: <35325@nixpkgs.nixlore.dev>
-References: <35325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] python: updates and fixes
+Date: Thu, 22 Feb 2018 09:17:40 +0000
+Message-ID: <35198.merged.1519291060@nixpkgs.nixlore.dev>
+In-Reply-To: <35198@nixpkgs.nixlore.dev>
+References: <35198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35325#issuecomment-367614784
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`linuxHeaders_4_15` was dropped in https://github.com/NixOS/nixpkgs/commit/fd0f15f11c0d2bc84d1c364f438f6301b452551c
-
-Just replace `linuxHeaders_4_15` with `linuxHeaders` :)
+Merged into staging as 743a33a6be74e759e049dd6706a25fd095973310.
