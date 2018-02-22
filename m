@@ -1,34 +1,41 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezor: Add pyblake2, click, libusb1 and ecdsa as propagatedBuildInput
-Date: Thu, 22 Feb 2018 10:18:29 +0000
-Message-ID: <35328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezor: Add pyblake2, click, libusb1 and ecdsa as propagatedBuildInput
+Date: Thu, 22 Feb 2018 10:18:30 +0000
+Message-ID: <35328.patch.b846847a3292@nixpkgs.nixlore.dev>
+In-Reply-To: <35328@nixpkgs.nixlore.dev>
+References: <35328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35328/commits/b846847a3292e885c78a0e4117bf02cd7759439a
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/trezor/python-trezor/commits/master/setup.py added lots of dependencies since 0.7.x, which didn't get included in the recent version bump https://github.com/NixOS/nixpkgs/commit/38116c692c748f9975333ca9f7d6754f81541475
-
-###### Things done
-Build and run bin/trezorctl successfully.
-Note that electrum is still broken, and would require a new release after this commit https://github.com/spesmilo/electrum/pull/3621
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/trezor/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35328
-base-commit: 1c67ee4ff6b3b0b500197713631e5dce5bbbce06
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index d283465b43c5..16fc8530a0da 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, fetchPypi, buildPythonPackage, protobuf, hidapi, ecdsa, mnemonic
+-, requests
++{ lib, fetchPypi, buildPythonPackage,
++  protobuf, hidapi, ecdsa, mnemonic, requests, pyblake2, click, libusb1
+ }:
+ 
+ buildPythonPackage rec {
+@@ -12,9 +12,7 @@ buildPythonPackage rec {
+     sha256 = "2dd01e11d669cb8f5e40fcf1748bcabc41fb5f41edb010fc807dc3088f9bd7de";
+   };
+ 
+-  propagatedBuildInputs = [ protobuf hidapi requests mnemonic ];
+-
+-  buildInputs = [ ecdsa ];
++  propagatedBuildInputs = [ protobuf hidapi ecdsa mnemonic requests pyblake2 click libusb1 ];
+ 
+   # There are no actual tests: "ImportError: No module named tests"
+   doCheck = false;
