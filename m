@@ -1,21 +1,29 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] discover: init at 5.15.3
-Date: Thu, 22 Feb 2018 03:24:06 +0000
-Message-ID: <34756.c367555607@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2018 03:31:17 +0000
+Message-ID: <34756.c367556617@nixpkgs.nixlore.dev>
 In-Reply-To: <34756@nixpkgs.nixlore.dev>
 References: <34756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#issuecomment-367555607
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#issuecomment-367556617
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I haven't given up completely on this yet. 
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34756&attempt_id=a17b9f00-f37c-4b62-a34b-4a942dd217ca)
 
-Discover can be used to handle things obtained through "Get New Hot Stuff" such as icons, wallpapers, plasma widgets and so on. When (if?) we get flatpak support at some point, discover can be used for that too. And should anyone decide to write a nix-env backend that would be an option as well.
-
-In my opinion, the "Get Hot New Stuff" use-case is sufficiently strong to include discover.
-
-Note: The appstream bits are included in #35308.
+Partial log (click to expand)
+```
+shrinking /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2/lib/plasma-discover/libDiscoverCommon.so
+shrinking /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2/lib/plasma-discover/libDiscoverNotifiers.so
+shrinking /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2/lib/qt-5.10/plugins/discover/kns-backend.so
+shrinking /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2/lib/qt-5.10/qml/org/kde/discovernotifier/libDiscoverNotifierDeclarativePlugin.so
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2/lib  /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2/bin 
+patching script interpreter paths in /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2
+checking for references to /tmp/nix-build-discover-5.12.2.drv-0 in /nix/store/vyr3y080vyvzyp6jrz5fa0qvr2jjpz15-discover-5.12.2...
+postPatchMkspecs
+postPatchMkspecs
+```
