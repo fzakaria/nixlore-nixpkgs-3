@@ -1,29 +1,54 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] python: updates and fixes
-Date: Thu, 22 Feb 2018 02:09:27 +0000
-Message-ID: <35198.c367543591@nixpkgs.nixlore.dev>
-In-Reply-To: <35198@nixpkgs.nixlore.dev>
-References: <35198@nixpkgs.nixlore.dev>
+Subject: Depending on a lisp package in lispPackages doesn't make the package's asd files available to ASDF
+Date: Thu, 22 Feb 2018 02:22:06 +0000
+Message-ID: <35306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198#issuecomment-367543591
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35306
+X-GitHub-Login: SquircleSpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35198&attempt_id=88aa5fe1-9ab3-4e82-8d62-ba785fc43e8d)
+## Issue description
 
-Partial log (click to expand)
+I have a simple derivation that depends on some lispPackages.  Here's a distilled version.
+
 ```
-cannot build derivation ‘/nix/store/3gwyapiz7s2j8f3d0x51kfypabcl34pl-gpsbabel-1.5.4.drv’: 4 dependencies couldn't be built
-cannot build derivation ‘/nix/store/wacsmfj8xhc3ic3axvma0b6421v1d4fq-gtk+-2.24.32.drv’: 18 dependencies couldn't be built
-cannot build derivation ‘/nix/store/pb1hbr7ivlgjwqk0cphviqszphr905fa-python2.7-urllib3-1.22.drv’: 13 dependencies couldn't be built
-cannot build derivation ‘/nix/store/x5p6hwb3dkk4x0gkfw1dm211lw620d2p-libglade-2.6.4.drv’: 7 dependencies couldn't be built
-cannot build derivation ‘/nix/store/yqk3fnbgq6zgn1ww5155b9jr5hq38pb6-python2.7-requests-2.18.4.drv’: 12 dependencies couldn't be built
-cannot build derivation ‘/nix/store/db8ijlh8ymnmg7b9mnbmx990amikrch3-python2.7-Sphinx-1.7.0.drv’: 25 dependencies couldn't be built
-cannot build derivation ‘/nix/store/3aa05csxd3w9sksjdl168qj53kbcangn-python2.7-pygtk-2.24.0.drv’: 12 dependencies couldn't be built
-cannot build derivation ‘/nix/store/jqd6q9s9n0g6z7dmg4xbgjwran3r0j3g-python2.7-matplotlib-2.1.2.drv’: 25 dependencies couldn't be built
-cannot build derivation ‘/nix/store/anm0yfdx10bvyr1q6qb7m25s9smb8x5r-pytrainer-1.11.0.drv’: 15 dependencies couldn't be built
-error: build of ‘/nix/store/anm0yfdx10bvyr1q6qb7m25s9smb8x5r-pytrainer-1.11.0.drv’ failed
+# default.nix
+{ pkgs ? import ../nixpkgs {} }:
+pkgs.stdenv.mkDerivation rec {
+  name = "test";
+  src = ./.;
+  env = pkgs.buildEnv { name = name; paths = buildInputs; };
+  buildInputs = [
+    pkgs.lispPackages.fset
+    sbcl
+  ];
+  LD_LIBRARY_PATH = "${pkgs.stdenv.lib.makeLibraryPath buildInputs}";
+}
 ```
+
+Before 4db842f465f06f16a64eb2651cd863b5b44b2b74, I could run nix-shell and the following command would work.
+
+```
+sbcl --eval '(require :asdf)' --eval '(asdf:load-system :fset)'
+```
+
+Post 4db842f465f06f16a64eb2651cd863b5b44b2b74, the above command does not successfully load fset. 
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.80, NixOS, 17.09.2968.b34a5f6d874 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(brad): `""`
+ - channels(root): `"nixos-17.09.2968.b34a5f6d874"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35306
