@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sit: init at 0.1.2
-Date: Thu, 22 Feb 2018 13:59:27 +0000
-Message-ID: <35329.merged.1519307967@nixpkgs.nixlore.dev>
-In-Reply-To: <35329@nixpkgs.nixlore.dev>
-References: <35329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] virtmanager: 1.4.3 -> 1.5.0, cleanup dependencies
+Date: Thu, 22 Feb 2018 14:06:10 +0000
+Message-ID: <35151.c367690718@nixpkgs.nixlore.dev>
+In-Reply-To: <35151@nixpkgs.nixlore.dev>
+References: <35151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35329
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35151#issuecomment-367690718
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 844a494d809a9414a7850072c7d0f8f8f45710b2.
+@GrahamcOfBorg build virtmanager
