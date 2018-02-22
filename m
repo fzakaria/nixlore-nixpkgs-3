@@ -1,15 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] python: updates and fixes
-Date: Thu, 22 Feb 2018 09:17:40 +0000
-Message-ID: <35198.merged.1519291060@nixpkgs.nixlore.dev>
-In-Reply-To: <35198@nixpkgs.nixlore.dev>
-References: <35198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: 9 -> 11
+Date: Thu, 22 Feb 2018 09:18:53 +0000
+Message-ID: <35325.rc169894339@nixpkgs.nixlore.dev>
+In-Reply-To: <35325.patch.eb5ad9bb0cb5@nixpkgs.nixlore.dev>
+References: <35325@nixpkgs.nixlore.dev> <35325.patch.eb5ad9bb0cb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35198
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35325#discussion_r169894339
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 743a33a6be74e759e049dd6706a25fd095973310.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1047,7 +1047,10 @@ with pkgs;
+>  
+>    devmem2 = callPackage ../os-specific/linux/devmem2 { };
+>  
+> -  dbus-broker = callPackage ../os-specific/linux/dbus-broker {};
+> +  # dbus-broker needs kernel 4.14+
+> +  dbus-broker = callPackage ../os-specific/linux/dbus-broker {
+> +    linuxHeaders = linuxHeaders_4_15;
+
+Just delete this line. There is only `linuxHeaders` by now, which is equal to `linuxHeaders_4_15`.
