@@ -1,20 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic: 0.1.6 -> 0.1.7
-Date: Thu, 22 Feb 2018 21:46:01 +0000
-Message-ID: <35365.c367833036@nixpkgs.nixlore.dev>
-In-Reply-To: <35365@nixpkgs.nixlore.dev>
-References: <35365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos: properly disable sound by default, if stateVersion > 18.03
+Date: Thu, 22 Feb 2018 21:46:37 +0000
+Message-ID: <35366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35365#issuecomment-367833036
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35366
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35365&attempt_id=ae0fa8b8-451d-4481-8a86-361913ae22fa)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/aydl596y2x1qmfdkf27jxnrn1nynafsb-tectonic-0.1.7
-```
+#35355 done properly:
+
+- no breaking of existing configs,
+- no sneaking in any PulseAudio-related changes.
+
+The change to `lib` is somewhat ugly because the original impl is and other places in `nixos` depend on those functions and their semantics. I made a minimal possible change that doesn't break anything existing. Lets refactor (and break custom `.merge` for custom types) later if anyone cares.
+
+Closes #35319 and closes #35355.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35366
+base-commit: 664cb083e756d3db1ea6b8433d3fa1d88046c6bd
