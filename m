@@ -1,19 +1,29 @@
-From: "vitiral" <vitiral@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newbie help/documentation: what to do when switching to the unstable channel in nixos?
-Date: Fri, 23 Feb 2018 23:33:55 +0000
-Message-ID: <35411.c368169742@nixpkgs.nixlore.dev>
-In-Reply-To: <35411@nixpkgs.nixlore.dev>
-References: <35411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: install pkg_config files on darwin
+Date: Fri, 23 Feb 2018 23:39:59 +0000
+Message-ID: <35349.c368170901@nixpkgs.nixlore.dev>
+In-Reply-To: <35349@nixpkgs.nixlore.dev>
+References: <35349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35411#issuecomment-368169742
-X-GitHub-Login: vitiral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35349#issuecomment-368170901
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so there is no way around using nix-channel (except the rebuild-twice solution you mention) except a local git repo, which honestly sounds reasonable to me. Can that option be added to the guide to be more clear?
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35349&attempt_id=be80d52a-05a8-420f-a90d-8abd330c374e)
 
-Thanks for the clarification on `autoUpgrade` and `stateVersion`. It is _crazy awesome_ to me that `stateVersion` allows you to use _unstable packages_ but simultaneously _preserve stable "configuration defaults"_. That is super cool. However, searching through the current manual I can't find your quote :frowning: 
-
-Regardless, can that information be placed more front-and-center in upgrading? Thanks a ton!
+Partial log (click to expand)
+```
+cannot build derivation ‘/nix/store/x6s44lqbpmkll7cf07kg98kqbhwcrkq2-gsettings-desktop-schemas-3.24.1.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/r9isd3k1yq8kkrs4097l31g0yyzmdr65-json-glib-1.4.2.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/asmi5kl9n6bqdh39s829qx739kh3pk51-pango-1.40.14.drv’: 3 dependencies couldn't be built
+cannot build derivation ‘/nix/store/0zxxzdmvqq6kpdbvibhndd5smvaiwv6j-at-spi2-atk-2.26.1.drv’: 2 dependencies couldn't be built
+cannot build derivation ‘/nix/store/56lk0wr6j9xh78h662qyqbdd9ppqz38s-graphviz-2.40.1.drv’: 2 dependencies couldn't be built
+cannot build derivation ‘/nix/store/scp38fb7hf0417bswl23mlzipgrqx0zk-gtk+3-3.22.26.drv’: 9 dependencies couldn't be built
+cannot build derivation ‘/nix/store/2fgpklamk8yayc8h3ajc0svgyhg856lc-vala-0.38.4.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/c6ksr7b59hcswx4c8ny019qnifj8909d-dconf-0.26.1.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/29g91ixwqm92y8sbrs8vm9ql41adp38b-qtbase-5.10.0.drv’: 4 dependencies couldn't be built
+error: build of ‘/nix/store/29g91ixwqm92y8sbrs8vm9ql41adp38b-qtbase-5.10.0.drv’ failed
+```
