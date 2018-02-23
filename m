@@ -1,10 +1,12 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: =?utf-8?b?Q2xhZXMgV2FsbGluICjpn4vlmInoqqAp?= <claes.wallin@greatsinodevelopment.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] racket: on darwin, use libiconv
-Date: Fri, 23 Feb 2018 23:51:14 +0000
-Message-ID: <35429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] racket: on darwin, use libiconv
+Date: Fri, 23 Feb 2018 23:51:15 +0000
+Message-ID: <35429.patch.2f8f18986ae6@nixpkgs.nixlore.dev>
+In-Reply-To: <35429@nixpkgs.nixlore.dev>
+References: <35429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35429/commits/2f8f18986ae661dd73f6c74dfcbbdb276a5354f3
 X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +16,38 @@ Without libiconv, racket doesn't support UTF-16, and this breaks one
 of the tests.
 
 Closes #34576
-
-###### Motivation for this change
-
-Make racket build on Darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [] NixOS
-   - [✓] macOS
-   - [✓] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [✓] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [✓] Tested execution of all binary files (usually in `./result/bin/`)
-- [✓] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-The binaries that require `libX11.6.dylib` in the library path for dynamic loading don't run, but I think that's in scope for another commit.
-
-On Linux side this commit introduces zero change to derivations.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35429
-base-commit: db0abe98bfa7adad39912edad44743de030f8300
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index e3aa3e8a6f5c..61e50253e9ad 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -1,6 +1,8 @@
+ { stdenv, fetchurl, makeFontsConf, makeWrapper
+ , cairo, coreutils, fontconfig, freefont_ttf
+-, glib, gmp, gtk2, libedit, libffi, libjpeg
++, glib, gmp, gtk2, libedit, libffi
++, libiconv
++, libjpeg
+ , libpng, libtool, mpfr, openssl, pango, poppler
+ , readline, sqlite
+ , disableDocs ? false
+@@ -54,7 +56,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [ fontconfig libffi libtool makeWrapper sqlite ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation ];
++    ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv CoreFoundation ];
+ 
+   preConfigure = ''
+     unset AR
+@@ -92,6 +94,6 @@ stdenv.mkDerivation rec {
+     homepage = http://racket-lang.org/;
+     license = licenses.lgpl3;
+     maintainers = with maintainers; [ kkallio henrytill vrthra ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-darwin" "x86_64-linux" ];
+   };
+ }
