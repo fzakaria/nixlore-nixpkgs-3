@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Update and introduce Godot and godot_headers
-Date: Fri, 23 Feb 2018 19:25:12 +0000
-Message-ID: <34971.c368113553@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2018 20:10:12 +0000
+Message-ID: <34971.c368125334@nixpkgs.nixlore.dev>
 In-Reply-To: <34971@nixpkgs.nixlore.dev>
 References: <34971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971#issuecomment-368113553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971#issuecomment-368125334
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34971&attempt_id=4c2c7a7f-b031-4f55-bcc2-b3faf558089e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34971&attempt_id=1a97138f-41a4-434a-9658-30c9d96e74c9)
 
 Partial log (click to expand)
 ```
-scons: *** [thirdparty/thekla_atlas/nvmesh/param/SingleFaceMap.x11.tools.64.o] Error 1
-scons: *** [thirdparty/thekla_atlas/nvmesh/param/AtlasPacker.x11.tools.64.o] Error 1
-scons: *** [thirdparty/thekla_atlas/nvmesh/weld/VertexWeld.x11.tools.64.o] Error 1
-scons: *** [thirdparty/thekla_atlas/nvmesh/param/Util.x11.tools.64.o] Error 1
-scons: *** [thirdparty/thekla_atlas/nvmesh/weld/Snap.x11.tools.64.o] Error 1
-scons: *** [thirdparty/thekla_atlas/nvmesh/param/AtlasBuilder.x11.tools.64.o] Error 1
-scons: *** [thirdparty/thekla_atlas/thekla/thekla_atlas.x11.tools.64.o] Error 1
-scons: building terminated because of errors.
-builder for '/nix/store/gy7y6bmdhsz6nmfvsjsa6g4kgg7bsbbr-godot-3.0.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/gy7y6bmdhsz6nmfvsjsa6g4kgg7bsbbr-godot-3.0.drv' failed
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ggnlh061ikdr36xh5ay1ak7yrnkzix0v-godot-3.0
+shrinking /nix/store/ggnlh061ikdr36xh5ay1ak7yrnkzix0v-godot-3.0/bin/godot
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ggnlh061ikdr36xh5ay1ak7yrnkzix0v-godot-3.0/bin 
+patching script interpreter paths in /nix/store/ggnlh061ikdr36xh5ay1ak7yrnkzix0v-godot-3.0
+checking for references to /tmp/nix-build-godot-3.0.drv-0 in /nix/store/ggnlh061ikdr36xh5ay1ak7yrnkzix0v-godot-3.0...
+/nix/store/ggnlh061ikdr36xh5ay1ak7yrnkzix0v-godot-3.0
+/nix/store/j0lzvrk0yysazx8kdraxyrf1zrm5gwa1-godot_headers
 ```
