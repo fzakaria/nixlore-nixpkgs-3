@@ -1,35 +1,611 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: Refactor to generic builder
-Date: Fri, 23 Feb 2018 06:33:39 +0000
-Message-ID: <35381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: Refactor to generic builder
+Date: Fri, 23 Feb 2018 06:33:40 +0000
+Message-ID: <35381.patch.41198f4ad1e0@nixpkgs.nixlore.dev>
+In-Reply-To: <35381@nixpkgs.nixlore.dev>
+References: <35381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35381/commits/41198f4ad1e0bec7cce7da7adbd17be980716131
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The go versions build process is more similar than different.
-I'm not sure why this causes darwin rebuilds currently.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.10.nix    | 177 +-------------------
+ pkgs/development/compilers/go/1.9.nix     | 194 ++--------------------
+ pkgs/development/compilers/go/generic.nix | 181 ++++++++++++++++++++
+ 3 files changed, 203 insertions(+), 349 deletions(-)
+ create mode 100644 pkgs/development/compilers/go/generic.nix
 
-cc @cstrahan @orivej @velovix @mic92
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35381
-base-commit: 0b3a5b567a04895a28af1a7f37ede5f32fc8e99a
+diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
+index 145f6a17978d..28c007b06018 100644
+--- a/pkgs/development/compilers/go/1.10.nix
++++ b/pkgs/development/compilers/go/1.10.nix
+@@ -1,118 +1,14 @@
+-{ stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
+-, perl, which, pkgconfig, patch, procps
+-, pcre, cacert, llvm
+-, Security, Foundation, bash
+-, makeWrapper, git, subversion, mercurial, bazaar }:
++{ Security, Foundation, callPackage }:
+ 
+ let
+-
+-  inherit (stdenv.lib) optional optionals optionalString;
+-
+-  clangHack = writeScriptBin "clang" ''
+-    #!${stdenv.shell}
+-    exec ${stdenv.cc}/bin/clang "$@" 2> >(sed '/ld: warning:.*ignoring unexpected dylib file/ d' 1>&2)
+-  '';
+-
+-  goBootstrap = runCommand "go-bootstrap" {} ''
+-    mkdir $out
+-    cp -rf ${go_bootstrap}/* $out/
+-    chmod -R u+w $out
+-    find $out -name "*.c" -delete
+-    cp -rf $out/bin/* $out/share/go/bin/
+-  '';
++  buildGo = callPackage ./generic.nix {
++    inherit Security Foundation;
++  };
+ 
+ in
+-
+-stdenv.mkDerivation rec {
+-  name = "go-${version}";
++buildGo {
+   version = "1.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "golang";
+-    repo = "go";
+-    rev = "go${version}";
+-    sha256 = "1dzs1mz3zxgg1qyi2lrlxdz1lsvazxvmj9cb69pgqnwjlh3jpw0l";
+-  };
+-
+-  # perl is used for testing go vet
+-  nativeBuildInputs = [ perl which pkgconfig patch makeWrapper ]
+-    ++ optionals stdenv.isLinux [ procps ];
+-  buildInputs = [ cacert pcre ]
+-    ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
+-  propagatedBuildInputs = optionals stdenv.isDarwin [ Security Foundation ];
+-
+-  hardeningDisable = [ "all" ];
+-
+-  prePatch = ''
+-    patchShebangs ./ # replace /bin/bash
+-
+-    # This source produces shell script at run time,
+-    # and thus it is not corrected by patchShebangs.
+-    substituteInPlace misc/cgo/testcarchive/carchive_test.go \
+-      --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
+-
+-    # Disabling the 'os/http/net' tests (they want files not available in
+-    # chroot builds)
+-    rm src/net/{listen,parse}_test.go
+-    rm src/syscall/exec_linux_test.go
+-
+-    # !!! substituteInPlace does not seems to be effective.
+-    # The os test wants to read files in an existing path. Just don't let it be /usr/bin.
+-    sed -i 's,/usr/bin,'"`pwd`", src/os/os_test.go
+-    sed -i 's,/bin/pwd,'"`type -P pwd`", src/os/os_test.go
+-    # Disable the unix socket test
+-    sed -i '/TestShutdownUnix/areturn' src/net/net_test.go
+-    # Disable the hostname test
+-    sed -i '/TestHostname/areturn' src/os/os_test.go
+-    # ParseInLocation fails the test
+-    sed -i '/TestParseInSydney/areturn' src/time/format_test.go
+-    # Remove the api check as it never worked
+-    sed -i '/src\/cmd\/api\/run.go/ireturn nil' src/cmd/dist/test.go
+-    # Remove the coverage test as we have removed this utility
+-    sed -i '/TestCoverageWithCgo/areturn' src/cmd/go/go_test.go
+-    # Remove the timezone naming test
+-    sed -i '/TestLoadFixed/areturn' src/time/time_test.go
+-    # Remove disable setgid test
+-    sed -i '/TestRespectSetgidDir/areturn' src/cmd/go/internal/work/build_test.go
+-    # Remove cert tests that conflict with NixOS's cert resolution
+-    sed -i '/TestEnvVars/areturn' src/crypto/x509/root_unix_test.go
+-
+-    sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
+-    sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
+-
+-    # Disable cgo lookup tests not works, they depend on resolver
+-    rm src/net/cgo_unix_test.go
+-
+-  '' + optionalString stdenv.isLinux ''
+-    sed -i 's,/usr/share/zoneinfo/,${tzdata}/share/zoneinfo/,' src/time/zoneinfo_unix.go
+-  '' + optionalString stdenv.isArm ''
+-    sed -i '/TestCurrent/areturn' src/os/user/user_test.go
+-    echo '#!${stdenv.shell}' > misc/cgo/testplugin/test.bash
+-  '' + optionalString stdenv.isDarwin ''
+-    substituteInPlace src/race.bash --replace \
+-      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+-    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+-    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
+-    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
+-
+-    sed -i '/TestChdirAndGetwd/areturn' src/os/os_test.go
+-    sed -i '/TestCredentialNoSetGroups/areturn' src/os/exec/exec_posix_test.go
+-    sed -i '/TestCurrent/areturn' src/os/user/user_test.go
+-    sed -i '/TestNohup/areturn' src/os/signal/signal_test.go
+-    sed -i '/TestRead0/areturn' src/os/os_test.go
+-    sed -i '/TestSystemRoots/areturn' src/crypto/x509/root_darwin_test.go
+-
+-    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/areturn' src/cmd/go/go_test.go
+-    sed -i '/TestBuildDashIInstallsDependencies/areturn' src/cmd/go/go_test.go
+-
+-    sed -i '/TestDisasmExtld/areturn' src/cmd/objdump/objdump_test.go
+-
+-    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
+-
+-    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+-  '';
+-
++  sha256 = "1dzs1mz3zxgg1qyi2lrlxdz1lsvazxvmj9cb69pgqnwjlh3jpw0l";
+   patches = [
+     ./remove-tools-1.9.patch
+     ./ssl-cert-file-1.9.patch
+@@ -121,65 +17,4 @@ stdenv.mkDerivation rec {
+     ./go-1.9-skip-flaky-19608.patch
+     ./go-1.9-skip-flaky-20072.patch
+   ];
+-
+-  postPatch = optionalString stdenv.isDarwin ''
+-    echo "substitute hardcoded dsymutil with ${llvm}/bin/llvm-dsymutil"
+-    substituteInPlace "src/cmd/link/internal/ld/lib.go" --replace dsymutil ${llvm}/bin/llvm-dsymutil
+-  '';
+-
+-  GOOS = if stdenv.isDarwin then "darwin" else "linux";
+-  GOARCH = if stdenv.isDarwin then "amd64"
+-           else if stdenv.system == "i686-linux" then "386"
+-           else if stdenv.system == "x86_64-linux" then "amd64"
+-           else if stdenv.isArm then "arm"
+-           else if stdenv.isAarch64 then "arm64"
+-           else throw "Unsupported system";
+-  GOARM = optionalString (stdenv.system == "armv5tel-linux") "5";
+-  GO386 = 387; # from Arch: don't assume sse2 on i686
+-  CGO_ENABLED = 1;
+-  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-  # Hopefully avoids test timeouts on Hydra
+-  GO_TEST_TIMEOUT_SCALE = 3;
+-
+-  # The go build actually checks for CC=*/clang and does something different, so we don't
+-  # just want the generic `cc` here.
+-  CC = if stdenv.isDarwin then "clang" else "cc";
+-
+-  configurePhase = ''
+-    mkdir -p $out/share/go/bin
+-    export GOROOT=$out/share/go
+-    export GOBIN=$GOROOT/bin
+-    export PATH=$GOBIN:$PATH
+-    ulimit -a
+-  '';
+-
+-  postConfigure = optionalString stdenv.isDarwin ''
+-    export PATH=${clangHack}/bin:$PATH
+-  '';
+-
+-  installPhase = ''
+-    cp -r . $GOROOT
+-    ( cd $GOROOT/src && ./all.bash )
+-
+-    # (https://github.com/golang/go/wiki/GoGetTools)
+-    wrapProgram $out/share/go/bin/go --prefix PATH ":" "${stdenv.lib.makeBinPath [ git subversion mercurial bazaar ]}"
+-  '';
+-
+-  preFixup = ''
+-    rm -r $out/share/go/pkg/bootstrap
+-    ln -s $out/share/go/bin $out/bin
+-  '';
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  disallowedReferences = [ go_bootstrap ];
+-
+-  meta = with stdenv.lib; {
+-    branch = "1.9";
+-    homepage = http://golang.org/;
+-    description = "The Go Programming language";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ cstrahan orivej velovix mic92 ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
+ }
+diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
+index c866212170c4..01e9967bf3cd 100644
+--- a/pkgs/development/compilers/go/1.9.nix
++++ b/pkgs/development/compilers/go/1.9.nix
+@@ -1,187 +1,25 @@
+-{ stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
+-, perl, which, pkgconfig, patch, procps
+-, pcre, cacert, llvm
+-, Security, Foundation, bash
+-, makeWrapper, git, subversion, mercurial, bazaar }:
++{ Security, Foundation, callPackage }:
+ 
+ let
+-
+-  inherit (stdenv.lib) optional optionals optionalString;
+-
+-  clangHack = writeScriptBin "clang" ''
+-    #!${stdenv.shell}
+-    exec ${stdenv.cc}/bin/clang "$@" 2> >(sed '/ld: warning:.*ignoring unexpected dylib file/ d' 1>&2)
+-  '';
+-
+-  goBootstrap = runCommand "go-bootstrap" {} ''
+-    mkdir $out
+-    cp -rf ${go_bootstrap}/* $out/
+-    chmod -R u+w $out
+-    find $out -name "*.c" -delete
+-    cp -rf $out/bin/* $out/share/go/bin/
+-  '';
++  buildGo = callPackage ./generic.nix {
++    inherit Security Foundation;
++  };
+ 
+ in
+-
+-stdenv.mkDerivation rec {
+-  name = "go-${version}";
++buildGo {
+   version = "1.9.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "golang";
+-    repo = "go";
+-    rev = "go${version}";
+-    sha256 = "15d9lfiy1cjfz6nqnig5884ykqckx58cynd1bva1xna7bwcwwp2r";
+-  };
+-
+-  # perl is used for testing go vet
+-  nativeBuildInputs = [ perl which pkgconfig patch makeWrapper ]
+-    ++ optionals stdenv.isLinux [ procps ];
+-  buildInputs = [ cacert pcre ]
+-    ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
+-  propagatedBuildInputs = optionals stdenv.isDarwin [ Security Foundation ];
+-
+-  hardeningDisable = [ "all" ];
+-
+-  prePatch = ''
+-    patchShebangs ./ # replace /bin/bash
+-
+-    # This source produces shell script at run time,
+-    # and thus it is not corrected by patchShebangs.
+-    substituteInPlace misc/cgo/testcarchive/carchive_test.go \
+-      --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
+-
+-    # Disabling the 'os/http/net' tests (they want files not available in
+-    # chroot builds)
+-    rm src/net/{listen,parse}_test.go
+-    rm src/syscall/exec_linux_test.go
+-
+-    # !!! substituteInPlace does not seems to be effective.
+-    # The os test wants to read files in an existing path. Just don't let it be /usr/bin.
+-    sed -i 's,/usr/bin,'"`pwd`", src/os/os_test.go
+-    sed -i 's,/bin/pwd,'"`type -P pwd`", src/os/os_test.go
+-    # Disable the unix socket test
+-    sed -i '/TestShutdownUnix/areturn' src/net/net_test.go
+-    # Disable the hostname test
+-    sed -i '/TestHostname/areturn' src/os/os_test.go
+-    # ParseInLocation fails the test
+-    sed -i '/TestParseInSydney/areturn' src/time/format_test.go
+-    # Remove the api check as it never worked
+-    sed -i '/src\/cmd\/api\/run.go/ireturn nil' src/cmd/dist/test.go
+-    # Remove the coverage test as we have removed this utility
+-    sed -i '/TestCoverageWithCgo/areturn' src/cmd/go/go_test.go
+-    # Remove the timezone naming test
+-    sed -i '/TestLoadFixed/areturn' src/time/time_test.go
+-    # Remove disable setgid test
+-    sed -i '/TestRespectSetgidDir/areturn' src/cmd/go/internal/work/build_test.go
+-    # Remove cert tests that conflict with NixOS's cert resolution
+-    sed -i '/TestEnvVars/areturn' src/crypto/x509/root_unix_test.go
+-
+-    sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
+-    sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
+-
+-    # Disable cgo lookup tests not works, they depend on resolver
+-    rm src/net/cgo_unix_test.go
+-
+-  '' + optionalString stdenv.isLinux ''
+-    sed -i 's,/usr/share/zoneinfo/,${tzdata}/share/zoneinfo/,' src/time/zoneinfo_unix.go
+-  '' + optionalString stdenv.isArm ''
+-    sed -i '/TestCurrent/areturn' src/os/user/user_test.go
+-    echo '#!${stdenv.shell}' > misc/cgo/testplugin/test.bash
+-  '' + optionalString stdenv.isDarwin ''
+-    substituteInPlace src/race.bash --replace \
+-      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+-    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+-    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
+-    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
+-
+-    sed -i '/TestChdirAndGetwd/areturn' src/os/os_test.go
+-    sed -i '/TestCredentialNoSetGroups/areturn' src/os/exec/exec_posix_test.go
+-    sed -i '/TestCurrent/areturn' src/os/user/user_test.go
+-    sed -i '/TestNohup/areturn' src/os/signal/signal_test.go
+-    sed -i '/TestRead0/areturn' src/os/os_test.go
+-    sed -i '/TestSystemRoots/areturn' src/crypto/x509/root_darwin_test.go
+-
+-    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/areturn' src/cmd/go/go_test.go
+-    sed -i '/TestBuildDashIInstallsDependencies/areturn' src/cmd/go/go_test.go
+-
+-    sed -i '/TestDisasmExtld/areturn' src/cmd/objdump/objdump_test.go
+-
+-    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
+-
+-    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
++  sha256 = "15d9lfiy1cjfz6nqnig5884ykqckx58cynd1bva1xna7bwcwwp2r";
++  patches = [
++    ./remove-tools-1.9.patch
++    ./ssl-cert-file-1.9.patch
++    ./creds-test-1.9.patch
++    ./remove-test-pie-1.9.patch
++    ./go-1.9-skip-flaky-19608.patch
++    ./go-1.9-skip-flaky-20072.patch
++  ];
++  # Extra whitespace line is to not change output hash
++  extraPrePatch = ''
+ 
+     sed -i '1 a\exit 0' misc/cgo/errors/test.bash
+   '';
+-
+-  patches =
+-    [ ./remove-tools-1.9.patch
+-      ./ssl-cert-file-1.9.patch
+-      ./creds-test-1.9.patch
+-      ./remove-test-pie-1.9.patch
+-      ./go-1.9-skip-flaky-19608.patch
+-      ./go-1.9-skip-flaky-20072.patch
+-    ];
+-
+-  postPatch = optionalString stdenv.isDarwin ''
+-    echo "substitute hardcoded dsymutil with ${llvm}/bin/llvm-dsymutil"
+-    substituteInPlace "src/cmd/link/internal/ld/lib.go" --replace dsymutil ${llvm}/bin/llvm-dsymutil
+-  '';
+-
+-  GOOS = if stdenv.isDarwin then "darwin" else "linux";
+-  GOARCH = if stdenv.isDarwin then "amd64"
+-           else if stdenv.system == "i686-linux" then "386"
+-           else if stdenv.system == "x86_64-linux" then "amd64"
+-           else if stdenv.isArm then "arm"
+-           else if stdenv.isAarch64 then "arm64"
+-           else throw "Unsupported system";
+-  GOARM = optionalString (stdenv.system == "armv5tel-linux") "5";
+-  GO386 = 387; # from Arch: don't assume sse2 on i686
+-  CGO_ENABLED = 1;
+-  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-  # Hopefully avoids test timeouts on Hydra
+-  GO_TEST_TIMEOUT_SCALE = 3;
+-
+-  # The go build actually checks for CC=*/clang and does something different, so we don't
+-  # just want the generic `cc` here.
+-  CC = if stdenv.isDarwin then "clang" else "cc";
+-
+-  configurePhase = ''
+-    mkdir -p $out/share/go/bin
+-    export GOROOT=$out/share/go
+-    export GOBIN=$GOROOT/bin
+-    export PATH=$GOBIN:$PATH
+-    ulimit -a
+-  '';
+-
+-  postConfigure = optionalString stdenv.isDarwin ''
+-    export PATH=${clangHack}/bin:$PATH
+-  '';
+-
+-  installPhase = ''
+-    cp -r . $GOROOT
+-    ( cd $GOROOT/src && ./all.bash )
+-
+-    # (https://github.com/golang/go/wiki/GoGetTools)
+-    wrapProgram $out/share/go/bin/go --prefix PATH ":" "${stdenv.lib.makeBinPath [ git subversion mercurial bazaar ]}"
+-  '';
+-
+-  preFixup = ''
+-    rm -r $out/share/go/pkg/bootstrap
+-    ln -s $out/share/go/bin $out/bin
+-  '';
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  disallowedReferences = [ go_bootstrap ];
+-
+-  meta = with stdenv.lib; {
+-    branch = "1.9";
+-    homepage = http://golang.org/;
+-    description = "The Go Programming language";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ cstrahan orivej wkennington ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
+ }
+diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+new file mode 100644
+index 000000000000..e0d2cc98b0df
+--- /dev/null
++++ b/pkgs/development/compilers/go/generic.nix
+@@ -0,0 +1,181 @@
++{ stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
++, perl, which, pkgconfig, patch, procps
++, pcre, cacert, llvm
++, Security, Foundation, bash
++, makeWrapper, git, subversion, mercurial, bazaar }:
++
++{ version, sha256, patches ? [], extraPrePatch ? ""}:
++
++let
++
++  inherit (stdenv.lib) optional optionals optionalString;
++
++  clangHack = writeScriptBin "clang" ''
++    #!${stdenv.shell}
++    exec ${stdenv.cc}/bin/clang "$@" 2> >(sed '/ld: warning:.*ignoring unexpected dylib file/ d' 1>&2)
++  '';
++
++  goBootstrap = runCommand "go-bootstrap" {} ''
++    mkdir $out
++    cp -rf ${go_bootstrap}/* $out/
++    chmod -R u+w $out
++    find $out -name "*.c" -delete
++    cp -rf $out/bin/* $out/share/go/bin/
++  '';
++
++in
++
++stdenv.mkDerivation rec {
++  name = "go-${version}";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "golang";
++    repo = "go";
++    rev = "go${version}";
++    inherit sha256;
++  };
++
++  # perl is used for testing go vet
++  nativeBuildInputs = [ perl which pkgconfig patch makeWrapper ]
++    ++ optionals stdenv.isLinux [ procps ];
++  buildInputs = [ cacert pcre ]
++    ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++  propagatedBuildInputs = optionals stdenv.isDarwin [ Security Foundation ];
++
++  hardeningDisable = [ "all" ];
++
++  prePatch = ''
++    patchShebangs ./ # replace /bin/bash
++
++    # This source produces shell script at run time,
++    # and thus it is not corrected by patchShebangs.
++    substituteInPlace misc/cgo/testcarchive/carchive_test.go \
++      --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
++
++    # Disabling the 'os/http/net' tests (they want files not available in
++    # chroot builds)
++    rm src/net/{listen,parse}_test.go
++    rm src/syscall/exec_linux_test.go
++
++    # !!! substituteInPlace does not seems to be effective.
++    # The os test wants to read files in an existing path. Just don't let it be /usr/bin.
++    sed -i 's,/usr/bin,'"`pwd`", src/os/os_test.go
++    sed -i 's,/bin/pwd,'"`type -P pwd`", src/os/os_test.go
++    # Disable the unix socket test
++    sed -i '/TestShutdownUnix/areturn' src/net/net_test.go
++    # Disable the hostname test
++    sed -i '/TestHostname/areturn' src/os/os_test.go
++    # ParseInLocation fails the test
++    sed -i '/TestParseInSydney/areturn' src/time/format_test.go
++    # Remove the api check as it never worked
++    sed -i '/src\/cmd\/api\/run.go/ireturn nil' src/cmd/dist/test.go
++    # Remove the coverage test as we have removed this utility
++    sed -i '/TestCoverageWithCgo/areturn' src/cmd/go/go_test.go
++    # Remove the timezone naming test
++    sed -i '/TestLoadFixed/areturn' src/time/time_test.go
++    # Remove disable setgid test
++    sed -i '/TestRespectSetgidDir/areturn' src/cmd/go/internal/work/build_test.go
++    # Remove cert tests that conflict with NixOS's cert resolution
++    sed -i '/TestEnvVars/areturn' src/crypto/x509/root_unix_test.go
++
++    sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
++    sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
++
++    # Disable cgo lookup tests not works, they depend on resolver
++    rm src/net/cgo_unix_test.go
++
++  '' + optionalString stdenv.isLinux ''
++    sed -i 's,/usr/share/zoneinfo/,${tzdata}/share/zoneinfo/,' src/time/zoneinfo_unix.go
++  '' + optionalString stdenv.isArm ''
++    sed -i '/TestCurrent/areturn' src/os/user/user_test.go
++    echo '#!${stdenv.shell}' > misc/cgo/testplugin/test.bash
++  '' + optionalString stdenv.isDarwin ''
++    substituteInPlace src/race.bash --replace \
++      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
++    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
++    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
++    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
++
++    sed -i '/TestChdirAndGetwd/areturn' src/os/os_test.go
++    sed -i '/TestCredentialNoSetGroups/areturn' src/os/exec/exec_posix_test.go
++    sed -i '/TestCurrent/areturn' src/os/user/user_test.go
++    sed -i '/TestNohup/areturn' src/os/signal/signal_test.go
++    sed -i '/TestRead0/areturn' src/os/os_test.go
++    sed -i '/TestSystemRoots/areturn' src/crypto/x509/root_darwin_test.go
++
++    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/areturn' src/cmd/go/go_test.go
++    sed -i '/TestBuildDashIInstallsDependencies/areturn' src/cmd/go/go_test.go
++
++    sed -i '/TestDisasmExtld/areturn' src/cmd/objdump/objdump_test.go
++
++    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
++
++    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
++    ${extraPrePatch}
++  '';
++
++  inherit patches;
++
++  postPatch = optionalString stdenv.isDarwin ''
++    echo "substitute hardcoded dsymutil with ${llvm}/bin/llvm-dsymutil"
++    substituteInPlace "src/cmd/link/internal/ld/lib.go" --replace dsymutil ${llvm}/bin/llvm-dsymutil
++  '';
++
++  GOOS = if stdenv.isDarwin then "darwin" else "linux";
++  GOARCH = if stdenv.isDarwin then "amd64"
++           else if stdenv.system == "i686-linux" then "386"
++           else if stdenv.system == "x86_64-linux" then "amd64"
++           else if stdenv.isArm then "arm"
++           else if stdenv.isAarch64 then "arm64"
++           else throw "Unsupported system";
++  GOARM = optionalString (stdenv.system == "armv5tel-linux") "5";
++  GO386 = 387; # from Arch: don't assume sse2 on i686
++  CGO_ENABLED = 1;
++  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
++  # Hopefully avoids test timeouts on Hydra
++  GO_TEST_TIMEOUT_SCALE = 3;
++
++  # The go build actually checks for CC=*/clang and does something different, so we don't
++  # just want the generic `cc` here.
++  CC = if stdenv.isDarwin then "clang" else "cc";
++
++  configurePhase = ''
++    mkdir -p $out/share/go/bin
++    export GOROOT=$out/share/go
++    export GOBIN=$GOROOT/bin
++    export PATH=$GOBIN:$PATH
++    ulimit -a
++  '';
++
++  postConfigure = optionalString stdenv.isDarwin ''
++    export PATH=${clangHack}/bin:$PATH
++  '';
++
++  installPhase = ''
++    cp -r . $GOROOT
++    ( cd $GOROOT/src && ./all.bash )
++
++    # (https://github.com/golang/go/wiki/GoGetTools)
++    wrapProgram $out/share/go/bin/go --prefix PATH ":" "${stdenv.lib.makeBinPath [ git subversion mercurial bazaar ]}"
++  '';
++
++  preFixup = ''
++    rm -r $out/share/go/pkg/bootstrap
++    ln -s $out/share/go/bin $out/bin
++  '';
++
++  setupHook = ./setup-hook.sh;
++
++  disallowedReferences = [ go_bootstrap ];
++
++  meta = with stdenv.lib; {
++    branch = concatStringsSep "." (take 2 (splitString "." version));
++    homepage = http://golang.org/;
++    description = "The Go Programming language";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ cstrahan orivej velovix mic92 ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
