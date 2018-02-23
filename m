@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: apply patch for CVE-2018-6544
-Date: Fri, 23 Feb 2018 19:12:32 +0000
-Message-ID: <35414.c368109886@nixpkgs.nixlore.dev>
-In-Reply-To: <35414@nixpkgs.nixlore.dev>
-References: <35414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mupdf: bump to 1.12.0, apply CVE patch, add darwin support
+Date: Fri, 23 Feb 2018 19:13:26 +0000
+Message-ID: <35417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35414#issuecomment-368109886
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35417
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35414&attempt_id=d6737e8c-fec0-4d66-9015-a070efb8a858)
+###### Motivation for this change
+contains patch from https://github.com/NixOS/nixpkgs/pull/35414 , plus bump to 1.12.0
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/5iavrh01ff6n627pc248zvc3wn9hlh9r-mupdf-1.12.0-dev
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j2q0sjridrks9zm676gnr8fan8m0vfdq-mupdf-1.12.0/lib
-patching script interpreter paths in /nix/store/j2q0sjridrks9zm676gnr8fan8m0vfdq-mupdf-1.12.0
-gzipping man pages under /nix/store/vprjza277rswm0b20l22yiqvmyi1fyis-mupdf-1.12.0-man/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/vprjza277rswm0b20l22yiqvmyi1fyis-mupdf-1.12.0-man
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/rhyy1f7s9j5a37lx7a8xvmkx33mzzh1q-mupdf-1.12.0-doc
-/nix/store/r629k3d482l4j6kik6xqam42krw6s875-mupdf-1.12.0-bin
-```
+roundup at https://github.com/NixOS/nixpkgs/issues/35409
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35417
+base-commit: d30d30c47cafd749baf73ec84d7e715a0384b7c0
