@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awsebcli: clean up derivation
-Date: Fri, 23 Feb 2018 07:24:43 +0000
-Message-ID: <35380.r98827807@nixpkgs.nixlore.dev>
-In-Reply-To: <35380@nixpkgs.nixlore.dev>
-References: <35380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grip: 4.3.2 -> 4.4.0, patch to handle front matter
+Date: Fri, 23 Feb 2018 07:31:12 +0000
+Message-ID: <35345.c367932090@nixpkgs.nixlore.dev>
+In-Reply-To: <35345@nixpkgs.nixlore.dev>
+References: <35345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35380#pullrequestreview-98827807
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367932090
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Oh, well hooray then! Updated accordingly, thanks!
