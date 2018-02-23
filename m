@@ -1,33 +1,16 @@
-From: "wisut hantanong" <wizzup@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] winetricks: 20171222 -> 20180217
-Date: Fri, 23 Feb 2018 07:53:25 +0000
-Message-ID: <35384.patch.317da085aa80@nixpkgs.nixlore.dev>
-In-Reply-To: <35384@nixpkgs.nixlore.dev>
-References: <35384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Refactor to generic builder
+Date: Fri, 23 Feb 2018 07:54:53 +0000
+Message-ID: <35381.c367936086@nixpkgs.nixlore.dev>
+In-Reply-To: <35381@nixpkgs.nixlore.dev>
+References: <35381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35384/commits/317da085aa80d3c34f20ed5488af0a0d3dd85610
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35381#issuecomment-367936086
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index c276a24b1832..a84165ccedef 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -58,8 +58,8 @@ in rec {
- 
-   winetricks = fetchFromGitHub rec {
-     # https://github.com/Winetricks/winetricks/releases
--    version = "20171222";
--    sha256 = "04risg44kqq8z9nsflw7m7dqykw2aii8m8j495z6fgb7p0pi8ny9";
-+    version = "20180217";
-+    sha256 = "0k3vlsqjbzys5dfbxwgw76al8gh44jsjqkc06va103frkrgjxvc5";
-     owner = "Winetricks";
-     repo = "winetricks";
-     rev = version;
+Mhm. I am not sure if those generic approaches are very useful when building different versions of compilers. It is not very common, that you change something in a compiler expression after it has been added to nixpkgs. Sometimes abstraction is cool if you can change something in a central place, but it can be also make things harder to read. Or like the Rob Pike say: A little copying is better then a little dependency [quote](https://www.youtube.com/watch?v=PAAkCSZUG1c&t=9m28s)
+What is your experience from updating the llvm infrastructure in nixpkgs? @dtzWill
