@@ -1,27 +1,25 @@
-From: "vitiral" <vitiral@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: newbie help/documentation: what to do when switching to the unstable channel in nixos?
-Date: Fri, 23 Feb 2018 18:01:24 +0000
-Message-ID: <35411@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_syncthing-gtk:_0.9.2.7_=E2=86=92_0.9.3?=
+Date: Fri, 23 Feb 2018 18:02:43 +0000
+Message-ID: <35410.c368089920@nixpkgs.nixlore.dev>
+In-Reply-To: <35410@nixpkgs.nixlore.dev>
+References: <35410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35411
-X-GitHub-Login: vitiral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35410#issuecomment-368089920
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mostly a bit of newbie confusion, hopefully this report can be used to improve the guides as well.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35410&attempt_id=396e6056-2bff-4aa1-83a4-494d42925c63)
 
-The [NixOS manual for upgrading](https://nixos.org/nixos/manual/#sec-upgrading) states that you should use `nix-channel --add {channel} nixos` followed by `nixos-rebuild switch --upgrade`, which works _great_. It later states in the next sub-section that you should use `system.autoUpgrade.channel = {channel};` and `system.autoUpgrade.enable = true;`
-
-Here are my problems:
-- I don't want to depend on a command for specifying my channel -- I want to do it the "nix way" and specify it in my `configuration.nix`. It is not obvious how to do this if I don't want `autoUpgrade` (see below).
-- I would like to use `unstable` but _not_ use `autoUpgrade`. How do I do so? Do I set `system.stateVersion = "unstable"`? Can I specify a "specific date" for `unstable`?
-- using `nix-channel --add` did _not_ change my `system.stateVersion`. Even worse, that statement has warnings in the automatically generated `configuration.nix` telling you not to change it until you are told to do so... but I was never told to do so. When/how should I change it for this case?
-- If I _were_ interested in `autoUpgrade = true` should I _delete_ `system.stateVersion` when I use `autoUpgrade`? What should be done? it is not clear how these configs interact.
-- How do I specify my channels as unstable "the nix way"? I would really like to avoid using `nix-channel --add` at all if possible and set the channels in `configuration.nix`.
-
-Thanks!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35411
+Partial log (click to expand)
+```
+error: while evaluating the attribute 'patches' of the derivation 'syncthing-gtk-0.9.3' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/stdenv/generic/make-derivation.nix:148:11:
+while evaluating the attribute 'killall' of the derivation 'paths.patch' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/stdenv/generic/make-derivation.nix:148:11:
+while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:113:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:4313:12:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:72:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:117:8:
+while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/psmisc/default.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:74:12:
+assertion failed at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/psmisc/default.nix:3:1
+```
