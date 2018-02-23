@@ -1,29 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Groonga: 7.1.0 -> 8.0.0
-Date: Fri, 23 Feb 2018 07:49:20 +0000
-Message-ID: <35382.c367935096@nixpkgs.nixlore.dev>
-In-Reply-To: <35382@nixpkgs.nixlore.dev>
-References: <35382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] winetricks: 20171222 -> 20180217
+Date: Fri, 23 Feb 2018 07:53:24 +0000
+Message-ID: <35384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35382#issuecomment-367935096
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35384
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35382&attempt_id=8be47096-b898-4470-ad96-72d2ab6ec707)
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0/share/groonga/examples/dictionary/gene95/gene-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0/share/groonga/examples/dictionary/eijiro/eijiro-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0/share/groonga/examples/dictionary/edict/edict-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0...
-moving /nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0/sbin/* to /nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0/bin
-running install tests
-Groonga 8.0.0 [linux-gnu,aarch64,utf8,match-escalation-threshold=0,nfkc,mecab,onigmo,epoll]
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-configure options: < '--disable-static' '--disable-dependency-tracking' '--prefix=/nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0' 'CC=gcc' 'CXX=g++' 'PKG_CONFIG_PATH=/nix/store/izzww96jknhzp2j01m976yynh6rxwgz4-kytea-0.4.7/lib/pkgconfig:/nix/store/28kwa02i8805agq28x1bs87k7mcw7ph4-libedit-20160903-3.1-dev/lib/pkgconfig:/nix/store/jh7aq2ri0wcsyphzxpfr481a3bf3l9s7-ncurses-6.0-20171125-dev/lib/pkgconfig'>
-/nix/store/pyv7vdpmnn9s347bxfl08zs4n7fvk7k7-groonga-8.0.0
-```
+---
+
+~~~~
+$ nix-shell -I nixpkgs=/nix/nixpkgs -p winetricks --run 'winetricks --version'
+20180217 - sha256sum: 54b9e96790d07b05dac265c35414bf89547829a49efe0c1ec9d3ddadf578d016
+~~~~
+
+Side note: Should `wineUnstable` be update to [3.2](https://dl.winehq.org/wine/source/3.x/) as well? The current [version](https://github.com/NixOS/nixpkgs/blob/a3c96fd4de3dc95a074919abce71620266d823b9/pkgs/misc/emulators/wine/sources.nix#L40) is 3.0 as same as `wineStable`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35384
+base-commit: a3c96fd4de3dc95a074919abce71620266d823b9
