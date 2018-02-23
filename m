@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] grip: 4.3.2 -> 4.4.0, patch to handle front matter
-Date: Fri, 23 Feb 2018 07:37:43 +0000
-Message-ID: <35345.c367933170@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2018 07:37:53 +0000
+Message-ID: <35345.c367933197@nixpkgs.nixlore.dev>
 In-Reply-To: <35345@nixpkgs.nixlore.dev>
 References: <35345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367933170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367933197
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35345&attempt_id=c884f28a-a861-4d99-afbb-f4a91d316a32)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35345&attempt_id=cd01948f-8802-4248-9099-dae9dfd7b0af)
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/6gpkacrvvaaay1adlcb4b09jrqplq6hq-libgnomecanvas-2.30.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/kw6mzcy9g0ksb58sn6rkm7b0f60ad0f9-ORBit2-2.14.19' from 'https://cache.nixos.org'...
-copying path '/nix/store/nw3zgig6rmzzhb9vlf0vmkqysm5ggnl8-gconf-2.32.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/wqwvvhzqcx38mi5wlsxmzdqnxm4h4vpp-libbonobo-2.32.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/1p4xm2zc8m241jkvlyr2pfvrgjhgkc23-gnome-vfs-2.24.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/dap6sxj43ykqirkqgph42x7a8wi1j61s-libgnome-2.32.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/1syv087rj083z56n9z5xk33sh7ala6zi-libbonoboui-2.24.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/bqr1k9zkh0ymvfrfmlaxvxq3wgfgcp24-libgnomeui-2.24.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/rn3b4ha66lfsgq8m7mhwshja8clqfrm5-grip-3.3.1' from 'https://cache.nixos.org'...
-/nix/store/rn3b4ha66lfsgq8m7mhwshja8clqfrm5-grip-3.3.1
+Package ‘grip-3.3.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/grip/default.nix:19 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
