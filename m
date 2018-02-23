@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cups-zj-58: init at 2018-02-22
-Date: Fri, 23 Feb 2018 17:04:12 +0000
-Message-ID: <35401.c368071608@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2018 17:04:19 +0000
+Message-ID: <35401.c368071656@nixpkgs.nixlore.dev>
 In-Reply-To: <35401@nixpkgs.nixlore.dev>
 References: <35401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35401#issuecomment-368071608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35401#issuecomment-368071656
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35401&attempt_id=fdd9a6e4-fbb3-4ab4-8c67-727c7168b901)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35401&attempt_id=2e30e299-a5c6-418a-b6bd-55a74ee833c6)
 
 Partial log (click to expand)
 ```
