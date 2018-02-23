@@ -1,10 +1,12 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/rust: make use of abandoned cargoUpdateHook
-Date: Fri, 23 Feb 2018 04:28:22 +0000
-Message-ID: <35377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/rust: make use of abandoned cargoUpdateHook
+Date: Fri, 23 Feb 2018 04:28:23 +0000
+Message-ID: <35377.patch.e1aecec4cd4c@nixpkgs.nixlore.dev>
+In-Reply-To: <35377@nixpkgs.nixlore.dev>
+References: <35377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35377/commits/e1aecec4cd4c98756839631efa3637fe8124d1cc
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,23 +32,20 @@ in the crate vendoring process. I suppose that's what it was for
 in there in the first place.
 
 This patch restores this hook and makes it usable again.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/fetchcargo.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35377
-base-commit: 8afcfb2bb6681c56ecf21e056d91d6748d953997
+diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+index d03d85c07888..42a3ac27cb5b 100644
+--- a/pkgs/build-support/rust/fetchcargo.nix
++++ b/pkgs/build-support/rust/fetchcargo.nix
+@@ -21,6 +21,8 @@ stdenv.mkDerivation {
+ 
+     export CARGO_HOME=$(mktemp -d cargo-home.XXX)
+ 
++    ${cargoUpdateHook}
++
+     cargo vendor
+ 
+     cp -ar vendor $out
