@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-zj-58: init at 2018-02-22
-Date: Fri, 23 Feb 2018 22:43:11 +0000
-Message-ID: <35401.c368159783@nixpkgs.nixlore.dev>
-In-Reply-To: <35401@nixpkgs.nixlore.dev>
-References: <35401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: patch broken go version check
+Date: Fri, 23 Feb 2018 22:46:29 +0000
+Message-ID: <35425.c368160455@nixpkgs.nixlore.dev>
+In-Reply-To: <35425@nixpkgs.nixlore.dev>
+References: <35425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35401#issuecomment-368159783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35425#issuecomment-368160455
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no problem.
+@GrahamcOfBorg build kubernetes
