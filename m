@@ -1,50 +1,91 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/26] bomi: fix condition
-Date: Fri, 23 Feb 2018 04:04:28 +0000
-Message-ID: <35374.patch.802b87d5d271@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/26] chromium: fix condition
+Date: Fri, 23 Feb 2018 04:04:29 +0000
+Message-ID: <35374.patch.b2f22145b55e@nixpkgs.nixlore.dev>
 In-Reply-To: <35374@nixpkgs.nixlore.dev>
 References: <35374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35374/commits/802b87d5d2712a6e4ad7cb8fb2e395ad222071d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35374/commits/b2f22145b55e1969d4f5aadde560c060e5c48c54
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/bomi/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix          | 1 -
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix  | 6 +++---
+ pkgs/applications/networking/browsers/chromium/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                            | 1 -
+ 3 files changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/bomi/default.nix b/pkgs/applications/video/bomi/default.nix
-index a9e2654f731b..da23c4505499 100644
---- a/pkgs/applications/video/bomi/default.nix
-+++ b/pkgs/applications/video/bomi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, perl, python, which
-+{ config, stdenv, fetchFromGitHub, fetchpatch, pkgconfig, perl, python, which
- , libX11, libxcb, mesa
- , qtbase, qtdeclarative, qtquickcontrols, qttools, qtx11extras, qmake, makeWrapper
- , libchardet
-@@ -15,7 +15,7 @@
- , libbluray
- , jackSupport ? false, jack ? null
- , portaudioSupport ? false, portaudio ? null
--, pulseSupport ? true, libpulseaudio ? null
-+, pulseSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
- , cddaSupport ? false, libcdda ? null
- , youtubeSupport ? true, youtube-dl ? null
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index bb5a7046dd49..083c83034b45 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -28,7 +28,7 @@
+ , gnomeKeyringSupport ? false, libgnome_keyring3 ? null
+ , proprietaryCodecs ? true
+ , cupsSupport ? true
+-, pulseSupport ? false, libpulseaudio ? null
++, pulseaudioSupport ? false, libpulseaudio ? null
+ 
+ , upstream-info
  }:
+@@ -131,7 +131,7 @@ let
+     ] ++ optional gnomeKeyringSupport libgnome_keyring3
+       ++ optionals gnomeSupport [ gnome.GConf libgcrypt ]
+       ++ optionals cupsSupport [ libgcrypt cups ]
+-      ++ optional pulseSupport libpulseaudio;
++      ++ optional pulseaudioSupport libpulseaudio;
+ 
+     patches = [
+       ./patches/nix_plugin_paths_52.patch
+@@ -245,7 +245,7 @@ let
+       proprietary_codecs = true;
+       enable_hangout_services_extension = true;
+       ffmpeg_branding = "Chrome";
+-    } // optionalAttrs pulseSupport {
++    } // optionalAttrs pulseaudioSupport {
+       use_pulseaudio = true;
+       link_pulseaudio = true;
+     } // (extraAttrs.gnFlags or {}));
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 426161475369..aa9d5dc065ca 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -1,4 +1,4 @@
+-{ newScope, stdenv, makeWrapper, makeDesktopItem, ed
++{ config, newScope, stdenv, makeWrapper, makeDesktopItem, ed
+ , glib, gtk3, gnome3, gsettings_desktop_schemas
+ 
+ # package customization
+@@ -11,7 +11,7 @@
+ , enablePepperFlash ? false
+ , enableWideVine ? false
+ , cupsSupport ? true
+-, pulseSupport ? false
++, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
+ , commandLineArgs ? ""
+ }:
+ 
+@@ -23,7 +23,7 @@ let
+ 
+     mkChromiumDerivation = callPackage ./common.nix {
+       inherit enableNaCl enableHotwording gnomeSupport gnome
+-              gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport
++              gnomeKeyringSupport proprietaryCodecs cupsSupport pulseaudioSupport
+               enableWideVine;
+     };
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a20eb1a7445..290507a0119a 100644
+index 290507a0119a..64db6494bef0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14652,7 +14652,6 @@ with pkgs;
+@@ -14736,7 +14736,6 @@ with pkgs;
  
-   bomi = libsForQt5.callPackage ../applications/video/bomi {
-     youtube-dl = pythonPackages.youtube-dl;
+   chromium = callPackage ../applications/networking/browsers/chromium {
+     channel = "stable";
 -    pulseSupport = config.pulseaudio or true;
-     ffmpeg = ffmpeg_2;
-   };
- 
+     enablePepperFlash = config.chromium.enablePepperFlash or false;
+     enableWideVine = config.chromium.enableWideVine or false;
+     gnome = gnome2;
