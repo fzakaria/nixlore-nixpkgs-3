@@ -1,15 +1,33 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golint: 20160428 -> 20180208
-Date: Fri, 23 Feb 2018 04:38:26 +0000
-Message-ID: <35375.merged.1519360706@nixpkgs.nixlore.dev>
-In-Reply-To: <35375@nixpkgs.nixlore.dev>
-References: <35375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.pixel-saver: remove
+Date: Fri, 23 Feb 2018 04:44:03 +0000
+Message-ID: <35378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35375
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35378
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e38284d3324d050872bafd4c8cf50b589168c480.
+###### Motivation for this change
+
+This extension is being replaced by gnomeExtensions.no-title-bar in #35281.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35378
+base-commit: 5118a47baa64f853ff5f208e48b3e214d44a7447
