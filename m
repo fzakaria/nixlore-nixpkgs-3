@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.3.2 -> 2.3.3
-Date: Thu, 22 Feb 2018 23:36:07 +0000
-Message-ID: <32323.c367859847@nixpkgs.nixlore.dev>
-In-Reply-To: <32323@nixpkgs.nixlore.dev>
-References: <32323@nixpkgs.nixlore.dev>
+Subject: Re: nixos/fwupd: prevent build during evaluation
+Date: Fri, 23 Feb 2018 16:22:48 +0000
+Message-ID: <32142.closed.1519402968@nixpkgs.nixlore.dev>
+In-Reply-To: <32142@nixpkgs.nixlore.dev>
+References: <32142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32323#issuecomment-367859847
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32142
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed.
