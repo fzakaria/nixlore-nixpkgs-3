@@ -1,19 +1,32 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "carlsverre" <carlsverre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epoxy: 1.3.1 -> 1.5.0, add mesa to libepoxy runpath as fallback
-Date: Fri, 23 Feb 2018 04:20:33 +0000
-Message-ID: <35369.r98809147@nixpkgs.nixlore.dev>
-In-Reply-To: <35369@nixpkgs.nixlore.dev>
-References: <35369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golint: 20160428 -> 20180208
+Date: Fri, 23 Feb 2018 04:22:25 +0000
+Message-ID: <35375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35369#pullrequestreview-98809147
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35375
+X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Golint is very out of date
 
-Thanks! Looks fine. But please rebase and target staging for this PR as it's a mass rebuild.
+###### Things done
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35375
+base-commit: 8afcfb2bb6681c56ecf21e056d91d6748d953997
