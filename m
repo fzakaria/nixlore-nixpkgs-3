@@ -1,27 +1,29 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kubernetes broken
-Date: Fri, 23 Feb 2018 15:59:23 +0000
-Message-ID: <35403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-zj-58: init at 2018-02-22
+Date: Fri, 23 Feb 2018 16:01:22 +0000
+Message-ID: <35401.c368051730@nixpkgs.nixlore.dev>
+In-Reply-To: <35401@nixpkgs.nixlore.dev>
+References: <35401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35403
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35401#issuecomment-368051730
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-#35330 broke building Kubernetes.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35401&attempt_id=8c439dd3-0da3-44d0-98d4-7a651a68dabf)
 
+Partial log (click to expand)
 ```
-Detected go version: go version go1.10 linux/amd64.
-Kubernetes requires go1.9.1 or greater.
-Please install go1.9.1 or later.
+gcc  -o rastertozj rastertozj.o -lcupsimage -lcups
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3b7k9wmdjbgkicacnpijl7kh1mbp3klg-cups-zj-58-2018-02-22
+shrinking /nix/store/3b7k9wmdjbgkicacnpijl7kh1mbp3klg-cups-zj-58-2018-02-22/lib/cups/filter/rastertozj
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3b7k9wmdjbgkicacnpijl7kh1mbp3klg-cups-zj-58-2018-02-22/lib 
+patching script interpreter paths in /nix/store/3b7k9wmdjbgkicacnpijl7kh1mbp3klg-cups-zj-58-2018-02-22
+checking for references to /tmp/nix-build-cups-zj-58-2018-02-22.drv-0 in /nix/store/3b7k9wmdjbgkicacnpijl7kh1mbp3klg-cups-zj-58-2018-02-22...
+/nix/store/3b7k9wmdjbgkicacnpijl7kh1mbp3klg-cups-zj-58-2018-02-22
 ```
-
-`all-packages.nix` probably just needs a `go = go_1_9;`.
-
-Edit: Please do make sure the K8s tests work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35403
