@@ -1,26 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS system misconfiguration: ldconfig -p has exit status 1
-Date: Fri, 23 Feb 2018 13:32:53 +0000
-Message-ID: <35387.c368009827@nixpkgs.nixlore.dev>
-In-Reply-To: <35387@nixpkgs.nixlore.dev>
-References: <35387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.curtsies: fix build
+Date: Fri, 23 Feb 2018 13:39:57 +0000
+Message-ID: <35394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35387#issuecomment-368009827
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35394
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also not sure what's best. I do know that if NixOS would be the only operating system in the world, that we would just delete the `-p` flag from ldconfig. 
+###### Motivation for this change
+It's missing a dependency apparently.
 
-Back in the real world lots of scripts seem to use the `-p` flag, although generally these scripts will only work on a single operating system anyway.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (none, library)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result from searching for `"ldconfig -p"` on GitHub. 
-```
-13,033 code results
-```
+---
 
-Since technically `the current cache` is undefined, `ldconfig -p` has https://en.wikipedia.org/wiki/Undefined_behavior and its current behavior (exiting with exitstatus 1) is valid too.
-
-It would be nicer to have an empty cache, because then the program has no source of undefined behavior anymore.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35394
+base-commit: 098c7f3d945c36f6eb57f41aeed9638e2561ad18
