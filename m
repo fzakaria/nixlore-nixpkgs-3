@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 37 (release-17.09)
-Date: Fri, 23 Feb 2018 18:04:34 +0000
-Message-ID: <35409.c368090411@nixpkgs.nixlore.dev>
-In-Reply-To: <35409@nixpkgs.nixlore.dev>
-References: <35409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc: enable invitations
+Date: Fri, 23 Feb 2018 18:18:53 +0000
+Message-ID: <35405.merged.1519409933@nixpkgs.nixlore.dev>
+In-Reply-To: <35405@nixpkgs.nixlore.dev>
+References: <35405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35409#issuecomment-368090411
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35405
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dnsmasq fixed in https://github.com/NixOS/nixpkgs/commit/d30d30c47cafd749baf73ec84d7e715a0384b7c0
+Merged into master as 2b838f3d4d0a5708f6536bf70afaf2af02954608.
