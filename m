@@ -1,15 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mupdf: bump to 1.12.0, apply CVE patch, add darwin support
-Date: Fri, 23 Feb 2018 19:22:28 +0000
-Message-ID: <35417.merged.1519413748@nixpkgs.nixlore.dev>
-In-Reply-To: <35417@nixpkgs.nixlore.dev>
-References: <35417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ctypes: 0.11.5 -> 0.13.1
+Date: Fri, 23 Feb 2018 19:23:54 +0000
+Message-ID: <35418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35417
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35418
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as 81f1de01fd66d01da031deb6058e20f23cf14d10.
+###### Motivation for this change
+
+Update.
+
+This is not exactly the released version: it also includes a patch to fix the build with nix.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35418
+base-commit: cda0f9fedef64f08fdd97ca81d48a5aaea047006
