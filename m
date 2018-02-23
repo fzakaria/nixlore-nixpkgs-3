@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadbeefPlugins.opus: init at 0.8
-Date: Fri, 23 Feb 2018 23:54:09 +0000
-Message-ID: <35428.c368173050@nixpkgs.nixlore.dev>
-In-Reply-To: <35428@nixpkgs.nixlore.dev>
-References: <35428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: install pkg_config files on darwin
+Date: Fri, 23 Feb 2018 23:54:28 +0000
+Message-ID: <35349.c368173096@nixpkgs.nixlore.dev>
+In-Reply-To: <35349@nixpkgs.nixlore.dev>
+References: <35349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35428#issuecomment-368173050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35349#issuecomment-368173096
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35428&attempt_id=8306af1f-12c5-42e8-806e-a24b33dbec81)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35349&attempt_id=cd5fe369-5102-4be4-b6d2-d384cc0006c6)
 
 Partial log (click to expand)
 ```
-adplug/fmopl.c:599:2: note: within this loop
-  for (i = 60;i < 76;i++)
-  ^~~
-make[2]: Leaving directory '/build/deadbeef-0.7.2/plugins/adplug'
-make[1]: *** [Makefile:769: all-recursive] Error 1
-make[1]: Leaving directory '/build/deadbeef-0.7.2'
-make: *** [Makefile:527: all] Error 2
-builder for '/nix/store/j98h0ny3yfr908ddzx3ppw1wr4qg32jn-deadbeef-0.7.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/wf0gdza28ip1r39n8g8ww619xabdsihh-deadbeef-opus-plugin-0.8.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/wf0gdza28ip1r39n8g8ww619xabdsihh-deadbeef-opus-plugin-0.8.drv' failed
+Removing empty /nix/store/dsz2nkhvj0k1pfkqw93577wb1ifkwza7-qtbase-5.10.0/bin/ and (possibly) its parents
+Moving /nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin/bin/uic to /nix/store/vhva9x7j147wypk2kdxvdk7j21kh6i2r-qtbase-5.10.0-dev/bin/uic
+rmdir: failed to remove '/nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin/bin': Directory not empty
+updateToolPath: Updating `/nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin/bin/uic' in `/nix/store/vhva9x7j147wypk2kdxvdk7j21kh6i2r-qtbase-5.10.0-dev/lib/cmake/Qt5Widgets/Qt5WidgetsConfigExtras.cmake\'...
+updateToolPath: Updating `/nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin/bin/moc' in `/nix/store/vhva9x7j147wypk2kdxvdk7j21kh6i2r-qtbase-5.10.0-dev/lib/cmake/Qt5Core/Qt5CoreConfigExtras.cmake\'...
+updateToolPath: Updating `/nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin/bin/qmake' in `/nix/store/vhva9x7j147wypk2kdxvdk7j21kh6i2r-qtbase-5.10.0-dev/lib/cmake/Qt5Core/Qt5CoreConfigExtras.cmake\'...
+updateToolPath: Updating `/nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin/bin/rcc' in `/nix/store/vhva9x7j147wypk2kdxvdk7j21kh6i2r-qtbase-5.10.0-dev/lib/cmake/Qt5Core/Qt5CoreConfigExtras.cmake\'...
+Moving /nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin/bin to /nix/store/vhva9x7j147wypk2kdxvdk7j21kh6i2r-qtbase-5.10.0-dev/bin
+rmdir: failed to remove '/nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin': Directory not empty
+/nix/store/m3ayfkhn83w1dghzacmypm2xx7zp5akz-qtbase-5.10.0-bin
 ```
