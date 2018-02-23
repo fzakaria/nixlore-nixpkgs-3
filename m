@@ -1,21 +1,15 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Theano cleanup
-Date: Tue, 13 Feb 2018 01:41:25 +0000
-Message-ID: <26580.c365123339@nixpkgs.nixlore.dev>
-In-Reply-To: <26580@nixpkgs.nixlore.dev>
-References: <26580@nixpkgs.nixlore.dev>
+Subject: Re: all distrho plugins segfault Ardour and jalv
+Date: Fri, 23 Feb 2018 13:40:22 +0000
+Message-ID: <26623.c368011539@nixpkgs.nixlore.dev>
+In-Reply-To: <26623@nixpkgs.nixlore.dev>
+References: <26623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#issuecomment-365123339
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26623#issuecomment-368011539
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another month so figured I would post again.
-
-Any chance this can be merged?
-
-As far as I know, it's good to go.
-
-Thanks!  -Tyson
+This seems to be fixed now.
