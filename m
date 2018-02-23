@@ -1,46 +1,38 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libpqxx: 4.0.1 -> 6.1.0
-Date: Fri, 23 Feb 2018 15:35:12 +0000
-Message-ID: <35400.patch.fe2e4ac8e594@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] aws-sdk-cpp: 1.3.22 -> 1.4.4
+Date: Fri, 23 Feb 2018 15:35:13 +0000
+Message-ID: <35400.patch.f91d22e17cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <35400@nixpkgs.nixlore.dev>
 References: <35400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35400/commits/fe2e4ac8e59471c15ed5ca68b5277efad8e6f58b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35400/commits/f91d22e17cfa2adf20400e8f61cff9e49ebd718a
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpqxx/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
-index 51cb1c48e54c..2a2058cc8253 100644
---- a/pkgs/development/libraries/libpqxx/default.nix
-+++ b/pkgs/development/libraries/libpqxx/default.nix
-@@ -1,14 +1,17 @@
--{ lib, stdenv, fetchurl, postgresql, python2, gnused }:
-+{ lib, stdenv, fetchFromGitHub, postgresql, python2, gnused, doxygen, xmlto }:
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index cd42652e091a..17fb1d4fc04e 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -15,13 +15,13 @@ let
+         else throw "Unsupported system!";
+ in stdenv.mkDerivation rec {
+   name = "aws-sdk-cpp-${version}";
+-  version = "1.3.22";
++  version = "1.4.4";
  
- stdenv.mkDerivation rec {
--  name = "libpqxx-4.0.1";
-+  name = "libpqxx-${version}";
-+  version = "6.1.0";
- 
--  src = fetchurl {
--    url = "http://pqxx.org/download/software/libpqxx/${name}.tar.gz";
--    sha256 = "0f6wxspp6rx12fkasanb0z2g2gc8dhcfwnxagx8wwqbpg6ifsz09";
-+  src = fetchFromGitHub {
-+    owner = "jtv";
-+    repo = "libpqxx";
-+    rev = version;
-+    sha256 = "1dv96h10njg115216n2zm6fsvi4kb502hmhhn8cjhlfbxr9vc84q";
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-sdk-cpp";
+     rev = version;
+-    sha256 = "0sdgy8kqhxnw7n0sw4m3p3ay7yic3rhad5ab8m5lbx61ad9bq3c2";
++    sha256 = "07wcxrb2ng31q8p3mbb6wd5sl704kyzgb0iwa5kr6a4n4c1g824k";
    };
  
--  buildInputs = [ postgresql python2 gnused ];
-+  buildInputs = [ postgresql python2 gnused doxygen xmlto ];
- 
-   preConfigure = ''
-     patchShebangs .
+   # FIXME: might be nice to put different APIs in different outputs
