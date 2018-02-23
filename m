@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs as service -> replace emacs by emacsclient in relevant .desktop file
-Date: Thu, 22 Feb 2018 18:56:04 +0000
-Message-ID: <30396.c367783497@nixpkgs.nixlore.dev>
-In-Reply-To: <30396@nixpkgs.nixlore.dev>
-References: <30396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyloggingpp: 9.95.0 -> 9.96.0
+Date: Fri, 23 Feb 2018 12:12:07 +0000
+Message-ID: <30337.merged.1519387927@nixpkgs.nixlore.dev>
+In-Reply-To: <30337@nixpkgs.nixlore.dev>
+References: <30337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30396#issuecomment-367783497
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30337
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wucke13 I wouldn't know any of the top of my head, sorry.
+Merged into master as 4ec94f679c55a3fed5a618eb3a2092404a0fb885.
