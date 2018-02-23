@@ -1,15 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geckodriver is broken on master
-Date: Fri, 23 Feb 2018 12:08:40 +0000
-Message-ID: <35301.c367992451@nixpkgs.nixlore.dev>
-In-Reply-To: <35301@nixpkgs.nixlore.dev>
-References: <35301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add autokey application
+Date: Fri, 23 Feb 2018 12:17:13 +0000
+Message-ID: <35392.rc170237499@nixpkgs.nixlore.dev>
+In-Reply-To: <35392.patch.faf0faab9dc6@nixpkgs.nixlore.dev>
+References: <35392@nixpkgs.nixlore.dev> <35392.patch.faf0faab9dc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35301#issuecomment-367992451
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35392#discussion_r170237499
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could, but unfortunately I'm not on my computer over the weekend (vacation) ... so if this can wait until monday, I can try. But as this breaks master I'd suggest you try yourself... if you can't find the right patch, I guess rolling back to the last version which worked should do the job short-term.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -598,6 +598,8 @@ with pkgs;
+>  
+>    autorevision = callPackage ../tools/misc/autorevision { };
+>  
+> +  autokey = callPackage ../tools/x11/autokey { };
+
+Looks like it should be `X11` not `x11`.
