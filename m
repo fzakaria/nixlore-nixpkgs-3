@@ -1,32 +1,31 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Tom Bereknyei" <tom@dds.mil>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinc: enable invitations
-Date: Fri, 23 Feb 2018 17:01:44 +0000
-Message-ID: <35405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinc: enable invitations
+Date: Fri, 23 Feb 2018 17:01:45 +0000
+Message-ID: <35405.patch.034d3fae3d9c@nixpkgs.nixlore.dev>
+In-Reply-To: <35405@nixpkgs.nixlore.dev>
+References: <35405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35405/commits/034d3fae3d9cd840831940e57c4bfe110734ebee
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Permission for the invitation folder must be set for the same reason the hosts folder must be set.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/tinc.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35405
-base-commit: 51c6ca064371e7e27c23408b6d79e3e46d588234
+diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+index adb80ea29840..e3c9b5282b8c 100644
+--- a/nixos/modules/services/networking/tinc.nix
++++ b/nixos/modules/services/networking/tinc.nix
+@@ -178,6 +178,8 @@ in
+         preStart = ''
+           mkdir -p /etc/tinc/${network}/hosts
+           chown tinc.${network} /etc/tinc/${network}/hosts
++          mkdir -p /etc/tinc/${network}/invitations
++          chown tinc.${network} /etc/tinc/${network}/invitations
+ 
+           # Determine how we should generate our keys
+           if type tinc >/dev/null 2>&1; then
