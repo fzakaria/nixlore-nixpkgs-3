@@ -1,19 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grip: 4.3.2 -> 4.4.0, patch to handle front matter
-Date: Fri, 23 Feb 2018 07:41:07 +0000
-Message-ID: <35345.r98830951@nixpkgs.nixlore.dev>
-In-Reply-To: <35345@nixpkgs.nixlore.dev>
-References: <35345@nixpkgs.nixlore.dev>
+Subject: Re: geckodriver is broken on master
+Date: Fri, 23 Feb 2018 07:45:22 +0000
+Message-ID: <35301.c367934418@nixpkgs.nixlore.dev>
+In-Reply-To: <35301@nixpkgs.nixlore.dev>
+References: <35301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#pullrequestreview-98830951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35301#issuecomment-367934418
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I can't even merge, feel free to do that :)
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+@jraygauthier Do you know which commit on their side removed the slog dependency? Can we maybe use that commit as a patch?
