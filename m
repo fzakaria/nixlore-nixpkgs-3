@@ -1,29 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.bin: fix compatibility with poppler 0.62
-Date: Fri, 23 Feb 2018 08:50:41 +0000
-Message-ID: <35370.c367947429@nixpkgs.nixlore.dev>
-In-Reply-To: <35370@nixpkgs.nixlore.dev>
-References: <35370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.4 -> 2.2.5
+Date: Fri, 23 Feb 2018 08:52:00 +0000
+Message-ID: <35386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35370#issuecomment-367947429
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35386
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35370&attempt_id=623134be-335c-4891-aa76-166517c5078d)
+This is a maintenance release. Should probably be ported to stable.
 
-Partial log (click to expand)
-```
-'/nix/store/zgjnfjmdb0c8h6mdfpngsphxzxqmi8n8-texlive-combined-basic-2017/bin/rungs' -> '/nix/store/jix2s1zdq4r0jc4363aa2dcyz3szzi0q-texlive-scripts-2017/scripts/texlive/rungs.tlu'
-'/nix/store/zgjnfjmdb0c8h6mdfpngsphxzxqmi8n8-texlive-combined-basic-2017/bin/updmap-sys' -> '/nix/store/iyjl1qvcf2l6kaz5wa20mld8bxpayic0-tetex-3.0/scripts/texlive/updmap-sys.sh'
-'/nix/store/zgjnfjmdb0c8h6mdfpngsphxzxqmi8n8-texlive-combined-basic-2017/bin/updmap-user' -> '/nix/store/iyjl1qvcf2l6kaz5wa20mld8bxpayic0-tetex-3.0/scripts/texlive/updmap-user.sh'
-Wrapping './bin/fmtutil-user' and patching shebang '/bin/sh'
-Wrapping './bin/mptopdf' and patching weird perl shebang
-Wrapping './bin/pdfatfi' and patching shebang '/usr/bin/env perl'
-Wrapping './bin/rungs' Warning: unknown shebang '/usr/bin/env texlua' in '/nix/store/jix2s1zdq4r0jc4363aa2dcyz3szzi0q-texlive-scripts-2017/scripts/texlive/rungs.tlu'
-Wrapping './bin/simpdftex' and patching shebang '/bin/sh'
-Wrapping './bin/updmap-user' and patching shebang '/bin/sh'
-/nix/store/zgjnfjmdb0c8h6mdfpngsphxzxqmi8n8-texlive-combined-basic-2017
-```
+See http://lists.gnu.org/archive/html/info-gnu/2018-02/msg00005.html
+for release information
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35386
+base-commit: 8d490ca9934d0c01e1e9ade455657e54e2e843c0
