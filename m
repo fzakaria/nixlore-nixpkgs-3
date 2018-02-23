@@ -1,15 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx/modules: use eustas' brotli module, google one is abandoned
-Date: Fri, 23 Feb 2018 16:13:09 +0000
-Message-ID: <34943.merged.1519402389@nixpkgs.nixlore.dev>
-In-Reply-To: <34943@nixpkgs.nixlore.dev>
-References: <34943@nixpkgs.nixlore.dev>
+Subject: Re: hwdb fails to build during nixos-rebuild on 17.09 channel
+Date: Fri, 23 Feb 2018 16:29:48 +0000
+Message-ID: <35020.c368060658@nixpkgs.nixlore.dev>
+In-Reply-To: <35020@nixpkgs.nixlore.dev>
+References: <35020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34943
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35020#issuecomment-368060658
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 22b5aebe9d29bee21f246ca68b1dbdd24266154d.
+That's suspicious, and it doesn't happen for me on that commit.  I'm getting a different derivation hash, probably because of some different options, but none of these should result into the error, IMHO.  I suspect FS corruption.
+
+In your place I'd try 
+```
+nix-store --verify-path /nix/store/4lczhf3yxjrgankyky6ydiq7wvwsaax6-systemd-234
+```
+or maybe on the whole nix store
+```
+nix-store --verify --check-contents
+```
