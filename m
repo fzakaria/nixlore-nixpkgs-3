@@ -1,35 +1,43 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.magic-wormhole: patch the call to 'locale'
-Date: Fri, 23 Feb 2018 09:29:44 +0000
-Message-ID: <35388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.magic-wormhole: patch the call to 'locale'
+Date: Fri, 23 Feb 2018 09:29:45 +0000
+Message-ID: <35388.patch.9170269542b0@nixpkgs.nixlore.dev>
+In-Reply-To: <35388@nixpkgs.nixlore.dev>
+References: <35388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35388/commits/9170269542b03901f16db3c4519c19c4d98e374f
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As it says in the comment, this ensures we can build `magic-wormhole` on Linux, where we already have a `locale` binary.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/magic-wormhole/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-cc @asymmetric (maintainer)
-cc @risicle (removed the previous comment)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35388
-base-commit: 72a9606be08e3c0f9130c3fe961c118449fb8683
+diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+index cef68a332cd9..7d170345dbbe 100644
+--- a/pkgs/development/python-modules/magic-wormhole/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole/default.nix
+@@ -17,6 +17,7 @@
+ , ipaddress
+ , txtorcon
+ , nettools
++, glibc
+ , glibcLocales
+ , mock
+ , magic-wormhole-transit-relay
+@@ -38,6 +39,12 @@ buildPythonPackage rec {
+   postPatch = ''
+     sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
+     sed -i -e "s|if (os.path.dirname(os.path.abspath(wormhole))|if not os.path.abspath(wormhole).startswith('/nix/store') and (os.path.dirname(os.path.abspath(wormhole))|" src/wormhole/test/test_cli.py
++
++    # magic-wormhole will attempt to find all available locales by running
++    # 'locale -a'.  If we're building on Linux, then this may result in us
++    # running the system's locale binary instead of the one from Nix, so let's
++    # ensure we patch this.
++    sed -i -e 's|getProcessOutputAndValue("locale"|getProcessOutputAndValue("${glibc}/bin/locale"|' src/wormhole/test/test_cli.py
+   '' + lib.optionalString (pythonAtLeast "3.3") ''
+     sed -i -e 's|"ipaddress",||' setup.py
+   '';
