@@ -1,20 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mupdf: apply patch for CVE-2018-6544
-Date: Fri, 23 Feb 2018 19:13:59 +0000
-Message-ID: <35414.c368110301@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2018 19:14:32 +0000
+Message-ID: <35414.merged.1519413272@nixpkgs.nixlore.dev>
 In-Reply-To: <35414@nixpkgs.nixlore.dev>
 References: <35414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35414#issuecomment-368110301
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35414
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35414&attempt_id=885e5772-8022-48de-a0a7-f553e2384fbe)
-
-Partial log (click to expand)
-```
-error: attribute ‘mpdf’ in selection path ‘mpdf’ not found
-```
+Merged into master as cda0f9fedef64f08fdd97ca81d48a5aaea047006.
