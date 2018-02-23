@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] softether module: fix dataDir option
-Date: Fri, 23 Feb 2018 12:27:30 +0000
-Message-ID: <35343.rc170239328@nixpkgs.nixlore.dev>
-In-Reply-To: <35343.patch.c6cd69341afe@nixpkgs.nixlore.dev>
-References: <35343@nixpkgs.nixlore.dev> <35343.patch.c6cd69341afe@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2018 12:29:22 +0000
+Message-ID: <35343.rc170239670@nixpkgs.nixlore.dev>
+In-Reply-To: <35343.rc170239328@nixpkgs.nixlore.dev>
+References: <35343@nixpkgs.nixlore.dev> <35343.rc170239328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35343#discussion_r170239328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35343#discussion_r170239670
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = platforms.linux;
 > +    platforms = filter (p: p != "aarch64-linux") platforms.linux;
 
-The compiler options restricts softether to exactly `x86_64-linux`. So just put `platforms = ['x86_64-linux'];` here.
+I was not precise when I said disabling `aarch64`.
