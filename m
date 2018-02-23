@@ -1,40 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micro: 1.3.4 -> 1.4.0
-Date: Fri, 23 Feb 2018 17:14:59 +0000
-Message-ID: <35407.patch.749d0e7f3a90@nixpkgs.nixlore.dev>
-In-Reply-To: <35407@nixpkgs.nixlore.dev>
-References: <35407@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 37 (master)
+Date: Fri, 23 Feb 2018 17:18:13 +0000
+Message-ID: <35408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35407/commits/749d0e7f3a90f31199ae10e0391472b127d028a0
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35408
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/micro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Scanned nixos/release-combined.nix @ 831ef47. Filtered out previously reported CVEs. May contain false positives.
 
-diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
-index bea1e18e0612..f1c1e3dcac70 100644
---- a/pkgs/applications/editors/micro/default.nix
-+++ b/pkgs/applications/editors/micro/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage  rec {
-   name = "micro-${version}";
--  version = "1.3.4";
-+  version = "1.4.0";
- 
-   goPackagePath = "github.com/zyedidia/micro";
- 
-@@ -10,7 +10,7 @@ buildGoPackage  rec {
-     owner = "zyedidia";
-     repo = "micro";
-     rev = "v${version}";
--    sha256 = "1giyp2xk2rb6vdyfnj5wa7qb9fwbcmmwm16wdlnmq7xnp7qamdkw";
-+    sha256 = "0w1rmh81h28n1jlb05k89i751h498i6p883hrsjr70hvrwq5zjpb";
-     fetchSubmodules = true;
-   };
- 
+### dnsmasq-2.78 ([search](https://search.nix.gsc.io/?q=dnsmasq&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=dnsmasq+in%3Apath&type=Code))
+ - [x] [CVE-2017-15107](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-15107)
+
+### mupdf-1.12.0 ([search](https://search.nix.gsc.io/?q=mupdf&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mupdf+in%3Apath&type=Code))
+ - [x] [CVE-2018-6544](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-6544)
+
+### wildmidi-0.4.2 ([search](https://search.nix.gsc.io/?q=wildmidi&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wildmidi+in%3Apath&type=Code))
+ - [x] [CVE-2017-11661](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-11661)
+ - [x] [CVE-2017-11662](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-11662)
+ - [x] [CVE-2017-11663](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-11663)
+ - [x] [CVE-2017-11664](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-11664)
+
+### zziplib-0.13.67 ([search](https://search.nix.gsc.io/?q=zziplib&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=zziplib+in%3Apath&type=Code))
+ - [x] [CVE-2018-6381](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-6381)
+ - [x] [CVE-2018-6484](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-6484)
+ - [x] [CVE-2018-6540](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-6540)
+ - [x] [CVE-2018-6541](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-6541)
+ - [x] [CVE-2018-6542](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-6542)
+
+Cc: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7, @grahamc, @adisbladis, @fpletz
+
+Contact @ckauhaus for any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35408
