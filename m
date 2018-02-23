@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musl dynamic linked binary use glibc dynamic linker (not musl)
-Date: Thu, 22 Feb 2018 16:00:22 +0000
-Message-ID: <25178.c367727773@nixpkgs.nixlore.dev>
-In-Reply-To: <25178@nixpkgs.nixlore.dev>
-References: <25178@nixpkgs.nixlore.dev>
+Subject: Re: Missing documentation: runCommand
+Date: Fri, 23 Feb 2018 17:34:20 +0000
+Message-ID: <25507.c368081325@nixpkgs.nixlore.dev>
+In-Reply-To: <25507@nixpkgs.nixlore.dev>
+References: <25507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-367727773
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25507#issuecomment-368081325
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed. If the RFC passes, this is fixed for good, if the RFC fails (heaven forbid) this is won't-fix, so either way this is done.
+Could someone with editorial wisdom suggest a good place to document runCommand, and perhaps list other trivial commands that could be documented? I was going to throw something together, but I wasn't even sure if it should go in the Nix manual or the Nixpkgs manual. Thanks!
