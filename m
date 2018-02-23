@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dhcp: 4.3.4 -> 4.3.6
-Date: Fri, 23 Feb 2018 17:20:18 +0000
-Message-ID: <33620.c368076953@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2018 17:44:48 +0000
+Message-ID: <33620.c368084704@nixpkgs.nixlore.dev>
 In-Reply-To: <33620@nixpkgs.nixlore.dev>
 References: <33620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33620#issuecomment-368076953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33620#issuecomment-368084704
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33620&attempt_id=336d45ef-f3e4-4dcd-95ff-d415d33eb0c3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.33620&attempt_id=d65ea01b-f3b1-41e2-b637-f2b602a68eaa)
 
 Partial log (click to expand)
 ```
-  /nix/store/49a280pvnwrprc2qbsvlh7l6f08d1dg8-python-2.7.14.drv
-  /nix/store/b642az6lc12mv1nqs107dh1jrak3zw0n-w3m-0.5.3+git20161120.drv
-  /nix/store/ifrfwvjxk96b0irs5ry72lc3yw251yn2-libxml2-2.9.7.drv
-  /nix/store/rfgx48c65ca554d5siiy46srfads3a9j-libxslt-1.1.32.drv
-  /nix/store/pqslrph5m28ciz6vwy8pd29diszri111-xmlto-0.0.28.drv
-  /nix/store/fidbyn9hzmavmlrkyw8m8ixd7rd6xrmq-opensp-1.5.2.drv
-  /nix/store/qgw41y085lrsmm63gcj3qygldbyjh8f9-iputils-20161105.drv
-  /nix/store/fnnri08msl2khh3vrg1237dqy4mr8c56-dhcp-4.3.6.drv
-waiting for locks or build slots...
-/nix/store/pxw4mypj487wd530b9ryv18d60q36f6a-dhcp-4.3.6
+shrinking /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/sbin/dhcrelay
+shrinking /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/bin/omshell
+gzipping man pages under /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/share/man/
+strip is /nix/store/97ahf6sg6mwnl98bksrjvbp4zb4yq44n-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/lib  /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/bin  /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/sbin 
+patching script interpreter paths in /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6
+/nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/sbin/.dhclient-script-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/7a4n7n43ncr78pqn9zm40z5zzfp4pg2b-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-dhcp-4.3.6.drv-0 in /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6...
+moving /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/sbin/* to /nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6/bin
+/nix/store/qkdh0zc1nrn9mzhxyh52jsg7yhml6jvx-dhcp-4.3.6
 ```
