@@ -1,17 +1,20 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] grip: 4.3.2 -> 4.4.0, patch to handle front matter
-Date: Fri, 23 Feb 2018 07:45:31 +0000
-Message-ID: <35345.c367934443@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2018 07:47:04 +0000
+Message-ID: <35345.c367934705@nixpkgs.nixlore.dev>
 In-Reply-To: <35345@nixpkgs.nixlore.dev>
 References: <35345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367934443
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367934705
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there's no rush on this and out of respect for code ownership, I'll defer to brave sir @FRidh.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35345&attempt_id=1713ff72-87d5-48a4-bcab-85353b986648)
 
-Thanks for the review, one day I'll be good at python packaging PR's! :).
+Partial log (click to expand)
+```
+/nix/store/qksdkg4s1l7cx8fba6qmhyq7wfxl5877-grip-3.3.1
+```
