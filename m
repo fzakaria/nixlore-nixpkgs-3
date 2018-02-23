@@ -1,27 +1,27 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yarn2nix: Init at 0.1.0
-Date: Fri, 23 Feb 2018 11:31:27 +0000
-Message-ID: <35340.rc170229875@nixpkgs.nixlore.dev>
-In-Reply-To: <35340.rc170227304@nixpkgs.nixlore.dev>
-References: <35340@nixpkgs.nixlore.dev> <35340.rc170227304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: fix build with gcc7, incl. libpqxx update
+Date: Fri, 23 Feb 2018 11:31:31 +0000
+Message-ID: <35125.rc170229886@nixpkgs.nixlore.dev>
+In-Reply-To: <35125.rc170221239@nixpkgs.nixlore.dev>
+References: <35125@nixpkgs.nixlore.dev> <35125.rc170221239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35340#discussion_r170229875
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35125#discussion_r170229886
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix/default.nix
-> @@ -0,0 +1,202 @@
+> diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+> @@ -79,16 +79,17 @@ in releaseTools.nixBuild rec {
 > [...]
-> +
-> +        mkdir -p $out
-> +        cp -r node_modules $out/node_modules
-> +        cp -r . $out/node_modules/${pname}
-> +        rm -rf $out/node_modules/${pname}/node_modules
-> +
-> +        mkdir $out/bin
-> +        node ${"${src}/nix/fixup_bin.js"} $out ${lib.concatStringsSep " " publishBinsFor_}
+> +      }).overrideAttrs (attrs: {
+>          src = fetchFromGitHub {
+>            owner = "edolstra";
+>            repo = "aws-sdk-cpp";
+>            rev = "local";
+>            sha256 = "1vhgsxkhpai9a7dk38q4r239l6dsz2jvl8hii24c194lsga3g84h";
+>          };
+> +        patches = attrs.patches or [] ++ [ ./aws-sdk-cpp-gcc7.patch ];
 
-I really don't want to spread this out into 3 locations, I already reverted moving all of yarn2nix into nixpkgs to instead only put the `.nix` files in.
+No.  It's a different source and doesn't need it.
