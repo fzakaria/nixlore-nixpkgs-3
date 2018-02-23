@@ -1,23 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vitiral" <vitiral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Support mopidy on Darwin
-Date: Fri, 23 Feb 2018 23:32:13 +0000
-Message-ID: <35419.rc170393758@nixpkgs.nixlore.dev>
-In-Reply-To: <35419.rc170386001@nixpkgs.nixlore.dev>
-References: <35419@nixpkgs.nixlore.dev> <35419.rc170386001@nixpkgs.nixlore.dev>
+Subject: Re: newbie help/documentation: what to do when switching to the unstable channel in nixos?
+Date: Fri, 23 Feb 2018 23:33:55 +0000
+Message-ID: <35411.c368169742@nixpkgs.nixlore.dev>
+In-Reply-To: <35411@nixpkgs.nixlore.dev>
+References: <35411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35419#discussion_r170393758
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35411#issuecomment-368169742
+X-GitHub-Login: vitiral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-> @@ -15,7 +15,9 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ]; # to deal with propagatedBuildInputs
->  
-> -  configureFlags = "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt";
-> +  configureFlags = "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt";
+Okay, so there is no way around using nix-channel (except the rebuild-twice solution you mention) except a local git repo, which honestly sounds reasonable to me. Can that option be added to the guide to be more clear?
 
-Yes see 55932c1beca26c7b5b7c259d95f6eb80644150a7 for reasoning. I'm not sure if anything is installed in /etc/ssl by default on macOS though.
+Thanks for the clarification on `autoUpgrade` and `stateVersion`. It is _crazy awesome_ to me that `stateVersion` allows you to use _unstable packages_ but simultaneously _preserve stable "configuration defaults"_. That is super cool. However, searching through the current manual I can't find your quote :frowning: 
+
+Regardless, can that information be placed more front-and-center in upgrading? Thanks a ton!
