@@ -1,15 +1,15 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Update and introduce Godot and godot_headers
-Date: Fri, 23 Feb 2018 20:20:19 +0000
-Message-ID: <34971.c368127818@nixpkgs.nixlore.dev>
-In-Reply-To: <34971@nixpkgs.nixlore.dev>
-References: <34971@nixpkgs.nixlore.dev>
+Subject: Re: darwin: racket broken since 6.10 introduced back in August
+Date: Fri, 23 Feb 2018 20:46:35 +0000
+Message-ID: <34576.c368133746@nixpkgs.nixlore.dev>
+In-Reply-To: <34576@nixpkgs.nixlore.dev>
+References: <34576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34971#issuecomment-368127818
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34576#issuecomment-368133746
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be supported on Darwin, but I haven't been able to test.
+It was the lack of a `libiconv`. Patch incoming.
