@@ -1,17 +1,21 @@
-From: "boronine" <boronine@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildPerlModule` broken on Darwin due to shebang character limit
-Date: Fri, 23 Feb 2018 21:03:15 +0000
-Message-ID: <35353.c368137771@nixpkgs.nixlore.dev>
-In-Reply-To: <35353@nixpkgs.nixlore.dev>
-References: <35353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [WIP] pkgs: pulseaudio -> pressureaudio; nixos: override when running a daemon
+Date: Fri, 23 Feb 2018 21:20:29 +0000
+Message-ID: <35374.c368141741@nixpkgs.nixlore.dev>
+In-Reply-To: <35374@nixpkgs.nixlore.dev>
+References: <35374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35353#issuecomment-368137771
-X-GitHub-Login: boronine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35374#issuecomment-368141741
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I seem to have fixed the bug, but stumbled upon an unrelated Perl/Darwin bug which stops me properly testing my fix. Going to try to tackle that first, or make another issue if I can't.
+> System-wide `LD_LIBRARY_PATH` turned out to be a fragile approach, IMHO, and we'd like to get rid of it for OpenGL.
 
-If someone is interested in the shebang issue in the meantime, see my branch here where I am using `wrapProgram` to inject dependencies via environment variable `PERL5LIB`: https://github.com/boronine/nixpkgs/commit/b011dfad042cea19d0b123ccd81d22a4582cd0d5
+And replace it with what? Whatever you replace it with, this can use the same mechanism.
+
+I think most of `config.pulseaudio` patches from this branch should be squashed and merged into master with some cleanups (will do later).
+
+As to the general idea, it works well, but the whole thing together doesn't work as well as I want because many apps start using `apulse` instead of pure ALSA, which is tolerable, but is not what I want. I'm working on a better thing ATM.
