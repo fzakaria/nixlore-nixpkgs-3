@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grip: 4.3.2 -> 4.4.0, patch to handle front matter
-Date: Fri, 23 Feb 2018 06:53:27 +0000
-Message-ID: <35345.c367926052@nixpkgs.nixlore.dev>
-In-Reply-To: <35345@nixpkgs.nixlore.dev>
-References: <35345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.plasma5.user-manager: init
+Date: Fri, 23 Feb 2018 06:56:06 +0000
+Message-ID: <35379.merged.1519368966@nixpkgs.nixlore.dev>
+In-Reply-To: <35379@nixpkgs.nixlore.dev>
+References: <35379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367926052
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35379
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I didn't mean moving it to all-packages.nix, just creating a default.nix in python-modules/grip/.
-It is indeed an app and a library, see API section in their README.
+Merged into master as a3c96fd4de3dc95a074919abce71620266d823b9.
