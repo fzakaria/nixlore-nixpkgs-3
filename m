@@ -1,17 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Support mopidy on Darwin
-Date: Fri, 23 Feb 2018 22:40:17 +0000
-Message-ID: <35419.r99074363@nixpkgs.nixlore.dev>
-In-Reply-To: <35419@nixpkgs.nixlore.dev>
-References: <35419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-zj-58: init at 2018-02-22
+Date: Fri, 23 Feb 2018 22:42:53 +0000
+Message-ID: <35401.merged.1519425773@nixpkgs.nixlore.dev>
+In-Reply-To: <35401@nixpkgs.nixlore.dev>
+References: <35401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35419#pullrequestreview-99074363
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35401
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Merged into master as eb05f92c08f378efa5ce0f2eafddaf40088b840e.
