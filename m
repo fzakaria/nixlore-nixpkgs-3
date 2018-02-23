@@ -1,37 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newbie help/documentation: what to do when switching to the unstable channel in nixos?
-Date: Fri, 23 Feb 2018 23:50:50 +0000
-Message-ID: <35411.c368172579@nixpkgs.nixlore.dev>
-In-Reply-To: <35411@nixpkgs.nixlore.dev>
-References: <35411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] racket: on darwin, use libiconv
+Date: Fri, 23 Feb 2018 23:51:14 +0000
+Message-ID: <35429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35411#issuecomment-368172579
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35429
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, so there is no way around using nix-channel (except the rebuild-twice solution you mention) except a local git repo, which honestly sounds reasonable to me.
+Without libiconv, racket doesn't support UTF-16, and this breaks one
+of the tests.
 
-Well, you can also set the `NIX_PATH` ad-hoc, using `-I` flags, so you could have completely declarative system configuration with channel commit stored in a script and using that script exclusively:
+Closes #34576
 
-```
-#!/bin/sh
+###### Motivation for this change
 
-# Go to https://howoldis.herokuapp.com/ for obtaining a fresh commit in a channel
-HASH="c2fbd472a4ebaae739257a3df93aef25f19dd04f"
-nixos-rebuild -I nixos-config=configuration.nix -I nixpkgs=https://github.com/NixOS/nixpkgs-channels/archive/$HASH.tar.gz "$@"
-```
+Make racket build on Darwin.
 
-Then you would call `sudo ./nixos-rebuild switch`. Updating a channel would mean changing the hash. Then you would not need `nix-channel` at all.
+###### Things done
 
-> However, searching through the current manual I can't find your quote :frowning: 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [] NixOS
+   - [✓] macOS
+   - [✓] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [✓] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [✓] Tested execution of all binary files (usually in `./result/bin/`)
+- [✓] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It is in `man configuration.nix` (https://nixos.org/nixos/manual/options.html).
+---
 
-> Regardless, can that information be placed more front-and-center in upgrading?
+The binaries that require `libX11.6.dylib` in the library path for dynamic loading don't run, but I think that's in scope for another commit.
 
-I do not see `stateVersion` in the manual so I would keep the description to options chapter. Maybe add something like the following to the generated `configuration.nix`:
+On Linux side this commit introduces zero change to derivations.
 
-> For more informations about the options listed below, see  `man configuration.nix` or https://nixos.org/nixos/manual/options.html
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35429
+base-commit: db0abe98bfa7adad39912edad44743de030f8300
