@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grip: 4.3.2 -> 4.4.0, patch to handle front matter
-Date: Fri, 23 Feb 2018 07:31:12 +0000
-Message-ID: <35345.c367932090@nixpkgs.nixlore.dev>
-In-Reply-To: <35345@nixpkgs.nixlore.dev>
-References: <35345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Groonga: 7.1.0 -> 8.0.0
+Date: Fri, 23 Feb 2018 07:31:37 +0000
+Message-ID: <35382.c367932167@nixpkgs.nixlore.dev>
+In-Reply-To: <35382@nixpkgs.nixlore.dev>
+References: <35382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35345#issuecomment-367932090
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35382#issuecomment-367932167
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, well hooray then! Updated accordingly, thanks!
+@grahamcofborg build groonga
