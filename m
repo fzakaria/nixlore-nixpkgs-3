@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: Refactor to generic builder
-Date: Fri, 23 Feb 2018 06:48:44 +0000
-Message-ID: <35381.c367925358@nixpkgs.nixlore.dev>
-In-Reply-To: <35381@nixpkgs.nixlore.dev>
-References: <35381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Groonga: 7.1.0 -> 8.0.0
+Date: Fri, 23 Feb 2018 06:52:23 +0000
+Message-ID: <35382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35381#issuecomment-367925358
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35382
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35381&attempt_id=e34dcef0-f7e6-49ae-9cc4-11ad43da7a38)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
+Version Bump
 
-ALL TESTS PASSED
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
-Installed Go for darwin/amd64 in /nix/store/2h3y3gc6c9ir9nr7j33i2i11ascpcakp-go-1.10/share/go
-Installed commands in /nix/store/2h3y3gc6c9ir9nr7j33i2i11ascpcakp-go-1.10/share/go/bin
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2h3y3gc6c9ir9nr7j33i2i11ascpcakp-go-1.10/bin
-patching script interpreter paths in /nix/store/2h3y3gc6c9ir9nr7j33i2i11ascpcakp-go-1.10
-/nix/store/2h3y3gc6c9ir9nr7j33i2i11ascpcakp-go-1.10
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35382
+base-commit: 0b3a5b567a04895a28af1a7f37ede5f32fc8e99a
