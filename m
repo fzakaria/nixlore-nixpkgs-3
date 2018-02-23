@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: add gobjectIntrospection to nativeBuildInputs
-Date: Fri, 23 Feb 2018 02:19:11 +0000
-Message-ID: <35335.c367889231@nixpkgs.nixlore.dev>
-In-Reply-To: <35335@nixpkgs.nixlore.dev>
-References: <35335@nixpkgs.nixlore.dev>
+Subject: Re: `disabledModules = [ "services/mail/rspamd.nix" ]` evaluation error
+Date: Fri, 23 Feb 2018 02:21:01 +0000
+Message-ID: <35286.c367889532@nixpkgs.nixlore.dev>
+In-Reply-To: <35286@nixpkgs.nixlore.dev>
+References: <35286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35335#issuecomment-367889231
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35286#issuecomment-367889532
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should probably go to staging, though.
+I've a change coming up that removes the rmilter module because it's deprecated upstream. The same can be accomplished with rspamd proxy workers.
+
+What are your changes to the rspamd module that you want to PR? We should get that into 18.03. ;)
