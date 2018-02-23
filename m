@@ -1,19 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib, treewide: Add missing MIPS arches, and fix existing usage
-Date: Fri, 23 Feb 2018 22:11:04 +0000
-Message-ID: <35247.c368153178@nixpkgs.nixlore.dev>
-In-Reply-To: <35247@nixpkgs.nixlore.dev>
-References: <35247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: fix gcc 7.3 support
+Date: Fri, 23 Feb 2018 22:11:21 +0000
+Message-ID: <35420.c368153235@nixpkgs.nixlore.dev>
+In-Reply-To: <35420@nixpkgs.nixlore.dev>
+References: <35420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35247#issuecomment-368153178
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35420#issuecomment-368153235
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do, because it saves me sorting out what a reasonable configuration might be if I wanted to quickly test targeting mips32 O:).
-
-But that's not a great reason-- I think ideally a suitable "basic" configuration (setting kernelArch) would be automagically inferred from the basic triple?
-
-Anyway don't think this should block on account of any of this, I was just eager to give it a go :).
+Hmm, both of my machines failed `nox-review`
+```
+make[1]: *** [/tmp/nix-build-libreoffice-5.3.6.1.drv-0/libreoffice-5.3.6.1/postprocess/CustomTarget_images.mk:37: /tmp/nix-build-libreoffice-5.3.6.1.drv-0/libreoffice-5.3.6.1/workdir/CustomTarget/postprocess/images/images_breeze_dark.zip] Error 5
+make: *** [Makefile:267: build] Error 2
+note: build failure may have been caused by lack of free disk space
+builder for ‘/nix/store/lzbk658mdq61cndrmqrzmqyc6mj273aa-libreoffice-5.3.6.1.drv’ failed with exit code 2
+error: build of ‘/nix/store/lzbk658mdq61cndrmqrzmqyc6mj273aa-libreoffice-5.3.6.1.drv’ failed
+```
+Not sure what is the cause of the failure.
