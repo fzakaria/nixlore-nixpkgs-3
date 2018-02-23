@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixnote2: init at 2.0.2
-Date: Fri, 23 Feb 2018 04:59:36 +0000
-Message-ID: <35217.c367910198@nixpkgs.nixlore.dev>
-In-Reply-To: <35217@nixpkgs.nixlore.dev>
-References: <35217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva, libva-utils and vaapiIntel: 2.0.0 -> 2.1.0 (VA-API: 1.0.0 -> 1.1.0)
+Date: Fri, 23 Feb 2018 05:00:45 +0000
+Message-ID: <35259.c367910348@nixpkgs.nixlore.dev>
+In-Reply-To: <35259@nixpkgs.nixlore.dev>
+References: <35259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35217#issuecomment-367910198
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35259#issuecomment-367910348
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35217&attempt_id=7397fc48-45cc-4e2b-a5aa-c5a5365a943a)
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rn5diyhizc9kglyhzh6n9bndr695m1rg-nixnote2-2.0.2
-shrinking /nix/store/rn5diyhizc9kglyhzh6n9bndr695m1rg-nixnote2-2.0.2/bin/nixnote2
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rn5diyhizc9kglyhzh6n9bndr695m1rg-nixnote2-2.0.2/bin
-patching script interpreter paths in /nix/store/rn5diyhizc9kglyhzh6n9bndr695m1rg-nixnote2-2.0.2
-checking for references to /build in /nix/store/rn5diyhizc9kglyhzh6n9bndr695m1rg-nixnote2-2.0.2...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/rn5diyhizc9kglyhzh6n9bndr695m1rg-nixnote2-2.0.2
-```
+Are there other large rebuilds pending with which this should be merged to avoid rebuilding the world twice?
