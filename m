@@ -1,29 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.4 -> 2.2.5
-Date: Fri, 23 Feb 2018 09:00:52 +0000
-Message-ID: <35386.c367949882@nixpkgs.nixlore.dev>
-In-Reply-To: <35386@nixpkgs.nixlore.dev>
-References: <35386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: make systemd-nspawn work out of the box on a NixOS root filesystem
+Date: Fri, 23 Feb 2018 09:25:17 +0000
+Message-ID: <35364.c367955434@nixpkgs.nixlore.dev>
+In-Reply-To: <35364@nixpkgs.nixlore.dev>
+References: <35364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35386#issuecomment-367949882
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364#issuecomment-367955434
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35386&attempt_id=ad6fe502-7230-40fb-804b-3933acd11116)
+@palmeida confirmed this works for os-prober, but for nspawn, this is only enough for filesystems that were already booted once. The containerTarball generation code needs to copy /etc/os-release as well.
 
-Partial log (click to expand)
+The easiest way to achieve that would be to add something like:
 ```
-unpacking source archive /nix/store/274ybwcy66hgy7kpw2h5a06pvwizp6qf-gnupg-2.2.5.tar.bz2
-source root is gnupg-2.2.5
-setting SOURCE_DATE_EPOCH to timestamp 1519310206 of file gnupg-2.2.5/ChangeLog
-patching sources
-applying patch /nix/store/l4dddswgwcnf925c5r3zkaay38wc7j44-fix-libusb-include-path.patch
-patching file configure
-patch: **** malformed patch at line 12:         CPPFLAGS="-I${_incdir} ${CPPFLAGS}"
+contents = [ { source = etc."os-release"; target = "/etc/os-release"; } ];
+```
+in the code for the docker container at
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/profiles/docker-container.nix#L20
+which is used for lxc-based containerTarball as well, or for lxc only at https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/lxc-container.nix .
 
-builder for '/nix/store/ilkb7b8hs8fnmckn7c3wfyj10p2k3yq0-gnupg-2.2.5.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/ilkb7b8hs8fnmckn7c3wfyj10p2k3yq0-gnupg-2.2.5.drv' failed
-```
+Not sure what makes more sense, though, especially I have no idea whether you want `/etc/os-release` in a Docker image. Doing research on that matter now. @offlinehacker @dezgeg opinions?
