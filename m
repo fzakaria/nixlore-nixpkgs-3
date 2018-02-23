@@ -1,39 +1,32 @@
-From: "xeji" <xeji@cat3.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] epoxy: 1.3.1 -> 1.5.0
-Date: Fri, 23 Feb 2018 01:32:23 +0000
-Message-ID: <35369.patch.980dd6314176@nixpkgs.nixlore.dev>
-In-Reply-To: <35369@nixpkgs.nixlore.dev>
-References: <35369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive.bin: fix compatibility with poppler 0.62
+Date: Fri, 23 Feb 2018 02:02:12 +0000
+Message-ID: <35370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35369/commits/980dd631417683a15b2e0c36193e8aaf9f239c50
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35370
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/epoxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Fixes texlive-bin build after https://github.com/NixOS/nixpkgs/pull/34541.
 
-diff --git a/pkgs/development/libraries/epoxy/default.nix b/pkgs/development/libraries/epoxy/default.nix
-index c3cc5b2cd065..dfb6fe27b638 100644
---- a/pkgs/development/libraries/epoxy/default.nix
-+++ b/pkgs/development/libraries/epoxy/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "epoxy-${version}";
--  version = "1.3.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "anholt";
-     repo = "libepoxy";
--    rev = "v${version}";
--    sha256 = "0dfkd4xbp7v5gwsf6qwaraz54yzizf3lj5ymyc0msjn0adq3j5yl";
-+    rev = "${version}";
-+    sha256 = "1ixpqb10pmdy3n9nxd5inflig9dal5502ggadcns5b58j6jr0yv0";
-   };
- 
-   outputs = [ "out" "dev" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35370
+base-commit: 8d490ca9934d0c01e1e9ade455657e54e2e843c0
