@@ -1,29 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] udisks: point to udisks2
+Subject: [PATCH 1/1] alembic: 1.7.4 -> 1.7.5
 Date: Sat, 24 Feb 2018 22:27:45 +0000
-Message-ID: <35492.c368265307@nixpkgs.nixlore.dev>
-In-Reply-To: <35492@nixpkgs.nixlore.dev>
-References: <35492@nixpkgs.nixlore.dev>
+Message-ID: <35495.patch.f4e82e498381@nixpkgs.nixlore.dev>
+In-Reply-To: <35495@nixpkgs.nixlore.dev>
+References: <35495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35492#issuecomment-368265307
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35495/commits/f4e82e498381d1d229377f0dd5cdb3a17d5fc303
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35492&attempt_id=059e4c62-380c-434f-adcd-bcb8f3f351b4)
+Semi-automatic update; builds on NixOS
+---
+ pkgs/development/libraries/alembic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5/bin
-patching script interpreter paths in /nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5
-/nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5/bin/spacefm-installer: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5...
-Wrapping program /nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5/bin/spacefm-installer
-Wrapping program /nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5/bin/spacefm
-Wrapping program /nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5/bin/spacefm-auth
-/nix/store/rdr27ybzf0c521f72k3s58la6sfbf71g-spacefm-1.0.5
-/nix/store/17iam1i41fjxrjyhgqp6jgwss0kmbv0z-udisks-2.1.6
-/nix/store/9qmbdp4c57fjdn7clbqs8cypr2jfzw5i-udisks-glue-1.3.5
-```
+diff --git a/pkgs/development/libraries/alembic/default.nix b/pkgs/development/libraries/alembic/default.nix
+index a185f19a9a16..bcf819702da9 100644
+--- a/pkgs/development/libraries/alembic/default.nix
++++ b/pkgs/development/libraries/alembic/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec
+ {
+   name = "alembic-${version}";
+-  version = "1.7.4";
++  version = "1.7.5";
+ 
+   src = fetchFromGitHub {
+     owner = "alembic";
+     repo = "alembic";
+     rev = "${version}";
+-    sha256 = "00r6d8xk2sq5hdl5lp14nhyh1b2d68fxpzbm69fk6iq2f2gv0iqv";
++    sha256 = "1p5zd9kdwnrwg604bq79ianc5bw6mx6i5d7yc4r11xrbphlc9m1g";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "lib" ];
