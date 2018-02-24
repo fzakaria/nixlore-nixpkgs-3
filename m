@@ -1,29 +1,27 @@
-From: "vitiral" <vitiral@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (nix.package = pkgs.nixUnstable) running basic nix-shell or nix-repl commands causes user to be logged out
-Date: Sat, 24 Feb 2018 20:14:00 +0000
-Message-ID: <35485.c368256485@nixpkgs.nixlore.dev>
-In-Reply-To: <35485@nixpkgs.nixlore.dev>
-References: <35485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequeler: init at 0.5.3
+Date: Sat, 24 Feb 2018 20:14:23 +0000
+Message-ID: <35472.rc170431309@nixpkgs.nixlore.dev>
+In-Reply-To: <35472.rc170424218@nixpkgs.nixlore.dev>
+References: <35472@nixpkgs.nixlore.dev> <35472.rc170424218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35485#issuecomment-368256485
-X-GitHub-Login: vitiral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472#discussion_r170431309
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I am using `nix.package = pkgs.nixUnstable;` and am using the new `nix` binary.
+> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Alecaddd";
+> +    repo = "sequeler";
+> +    rev = "v${version}";
+> +    sha256 = "0m5zwl9jfdl1dzd1ymlwx7rx5cr9fdx06sbnidaajh33z02zaph0";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkgconfig vala ];
 
-Removing those lines, I can now get the technical details (and `nix-repl` works as well)
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"                                                       1 ↵
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.20, NixOS, 18.03pre129076.831ef4756e3 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre129076.831ef4756e3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-```
+I've tried to put cmake before or after ninja in that list, no difference :/
