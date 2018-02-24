@@ -1,36 +1,21 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imlib2: 1.4.10 -> 1.5.0
-Date: Sat, 24 Feb 2018 10:42:17 +0000
-Message-ID: <35460.patch.c5c46f525855@nixpkgs.nixlore.dev>
-In-Reply-To: <35460@nixpkgs.nixlore.dev>
-References: <35460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [WIP] pkgs: pulseaudio -> pressureaudio; nixos: override when running a daemon
+Date: Sat, 24 Feb 2018 10:45:29 +0000
+Message-ID: <35374.c368219387@nixpkgs.nixlore.dev>
+In-Reply-To: <35374@nixpkgs.nixlore.dev>
+References: <35374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35460/commits/c5c46f5258555ddc5415b4082b65ddb98e801cf8
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35374#issuecomment-368219387
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/imlib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I can see the reasoning behind glvnd - you can have multiple screens and LD_LIBRARY_PATH is not per-screen.
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 54c70197af4d..18b42ea4b4fa 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -5,11 +5,11 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  name = "imlib2-1.4.10";
-+  name = "imlib2-1.5.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/enlightenment/${name}.tar.bz2";
--    sha256 = "0wm2q2xlkbm71k7mw2jyzbxgzylrkcj5yh6nq58w5gybhp98qs9z";
-+    sha256 = "0kg28b5wp886hiy12v7abdybrvlymb7g3nvg0ysn2y8h883s5w8m";
-   };
- 
-   buildInputs = [ libjpeg libtiff giflib libpng bzip2 freetype libid3tag ]
+Note, however, that we will still need an out-of-band way to provide vendor libGLs to glvnd (or else setting it up will cause only-for-your-system mass-rebuild, so no determinism added here) and it will still do the same thing internally (I mean, all it does is just dynamically links those functions).
+
+What is the reasoning behind your argument against this? You can't run two PulseAudio daemons at the same time.
+
+Also not that GL and this PR are not the two users of the mechanism. "sane" module in NixOS does this for the same reason.
