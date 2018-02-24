@@ -1,25 +1,35 @@
-From: "Kaali" <Kaali@users.noreply.github.com>
+From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Support mopidy on Darwin
-Date: Sat, 24 Feb 2018 05:22:31 +0000
-Message-ID: <35419.rc170411976@nixpkgs.nixlore.dev>
-In-Reply-To: <35419.rc170386001@nixpkgs.nixlore.dev>
-References: <35419@nixpkgs.nixlore.dev> <35419.rc170386001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/tomcat: allow verbatim config override
+Date: Sat, 24 Feb 2018 05:29:19 +0000
+Message-ID: <35443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35419#discussion_r170411976
-X-GitHub-Login: Kaali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35443
+X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-> @@ -15,7 +15,9 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ]; # to deal with propagatedBuildInputs
->  
-> -  configureFlags = "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt";
-> +  configureFlags = "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt";
+###### Motivation for this change
 
-As far as I know, macOS uses a patched OpenSSL, which looks for the keys in KeyChain. So there really is no certificates file. Homebrew handles this by generating OpenSSL certificate bundle from KeyChain on install.  Macports seems to just use curl ca-certs.
+I am attempting to use NixOS to replace several Amazon Linux Tomcat systems. The current tomcat module in NixOS doesn't allow for configuration overrides similar to other modules (see: nginx https://github.com/NixOS/nixpkgs/blob/release-17.09/nixos/modules/services/web-servers/nginx/default.nix#L314-L322 ).  The other two additions are patterns used in many enterprise tomcat deployments that:
+* allow you to create log directories such as 'info/' and 'error/' in the logs directory (logback/slf4j expects the configuration/deployment system to create these directories if your logback.xml uses it, it won't create them for you)
+* pass environment variables to tomcat which can be used to set certain configuration inside your applications
 
-It seems like they are only updated when those packages are reinstalled. It might break the philosophy of Nix (as far as I understand it), but should there be a way to keep up an external state for this situation?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35443
+base-commit: c8b1b341237da7c05a38e91c6c0203d3709b2075
