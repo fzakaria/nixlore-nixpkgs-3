@@ -1,50 +1,35 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "boronine" <boronine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pamix: 1.5 -> 1.6
-Date: Sat, 24 Feb 2018 02:24:49 +0000
-Message-ID: <35437.patch.84c1de3d487d@nixpkgs.nixlore.dev>
-In-Reply-To: <35437@nixpkgs.nixlore.dev>
-References: <35437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.TextBibTeX: fix dylib path for Darwin
+Date: Sat, 24 Feb 2018 02:35:31 +0000
+Message-ID: <35438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35437/commits/84c1de3d487d4cb0a54c35761f8069995e1d15e6
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35438
+X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pamix/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/pamix/default.nix b/pkgs/applications/audio/pamix/default.nix
-index dbf3cd92b5d0..cc4a781ef66c 100644
---- a/pkgs/applications/audio/pamix/default.nix
-+++ b/pkgs/applications/audio/pamix/default.nix
-@@ -1,19 +1,23 @@
- { stdenv, fetchFromGitHub
--, autoreconfHook, autoconf-archive, pkgconfig
-+, pkgconfig, cmake
- , libpulseaudio, ncurses }:
- 
- stdenv.mkDerivation rec {
-   name = "pamix-${version}";
--  version = "1.5";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner  = "patroclos";
-     repo   = "pamix";
-     rev    = version;
--    sha256 = "1d6b0iv8p73bwq88kdaanm4igvmp9rkq082vyaxpc67mz398yjbp";
-+    sha256 = "1d44ggnwkf2gff62959pj45v3a2k091q8v154wc5pmzamam458wp";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook autoconf-archive pkgconfig ];
-+  preConfigure = ''
-+    substituteInPlace CMakeLists.txt --replace "/etc" "$out/etc/xdg"
-+  '';
-+
-+  nativeBuildInputs = [ cmake pkgconfig ];
-   buildInputs = [ libpulseaudio ncurses ];
- 
-   meta = with stdenv.lib; {
+The package `pkgs.perlPackages.TextBibTeX` didn't work on Darwin due to the (common) dylib location issue.
+
+###### Things done
+
+This package comes with a 1 dylib and 3 executables. I used `install_name_tool` to patch the binaries to switch the dylib location from the build directory (wrong) to the final Nix store directory (right).
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35438
+base-commit: e9fdcc9662557a57241150967ff5b9676d88d673
