@@ -1,42 +1,17 @@
-From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gthumb: fixed mime types
-Date: Sat, 24 Feb 2018 09:51:02 +0000
-Message-ID: <35456.patch.114a8f159b62@nixpkgs.nixlore.dev>
-In-Reply-To: <35456@nixpkgs.nixlore.dev>
-References: <35456@nixpkgs.nixlore.dev>
+Subject: Re: gthumb 3.6.0: requires shared-mime-info to display pictures
+Date: Sat, 24 Feb 2018 09:51:39 +0000
+Message-ID: <35216.c368216315@nixpkgs.nixlore.dev>
+In-Reply-To: <35216@nixpkgs.nixlore.dev>
+References: <35216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35456/commits/114a8f159b6226d48e04b49c180b009d272de176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35216#issuecomment-368216315
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gthumb/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
-index 161e89151249..0b461e1109c7 100644
---- a/pkgs/applications/graphics/gthumb/default.nix
-+++ b/pkgs/applications/graphics/gthumb/default.nix
-@@ -1,7 +1,7 @@
- { stdenv,  fetchurl, gnome3, itstool, libxml2, pkgconfig, intltool,
-   exiv2, libjpeg, libtiff, gstreamer, libraw, libsoup, libsecret,
-   libchamplain, librsvg, libwebp, json_glib, webkit, lcms2, bison,
--  flex, hicolor_icon_theme, wrapGAppsHook }:
-+  flex, hicolor_icon_theme, wrapGAppsHook, shared_mime_info }:
- 
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  preFixup = ''
-+    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared_mime_info}/share")
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Apps/gthumb;
-     description = "Image browser and viewer for GNOME";
+Sorry @xeji, too busy this week.
+This bug is related to #12280 
+I've already do a pull request, please check if that solve it
