@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bwm-ng: fix build error with gcc7
-Date: Sat, 24 Feb 2018 08:56:22 +0000
-Message-ID: <35431.c368212875@nixpkgs.nixlore.dev>
-In-Reply-To: <35431@nixpkgs.nixlore.dev>
-References: <35431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ctypes: 0.11.5 -> 0.13.1
+Date: Sat, 24 Feb 2018 08:56:36 +0000
+Message-ID: <35418.c368212892@nixpkgs.nixlore.dev>
+In-Reply-To: <35418@nixpkgs.nixlore.dev>
+References: <35418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35431#issuecomment-368212875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35418#issuecomment-368212892
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35431&attempt_id=8784cf5c-d6ac-4488-8255-fc890530bd46)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35418&attempt_id=67ce6238-e564-4811-9d20-7ab6f08cdd28)
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/bwm-ng-0.6.1'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lr72cdrvhjbchdp4jxhg980vfws9z9sg-bwm-ng-0.6.1
-shrinking /nix/store/lr72cdrvhjbchdp4jxhg980vfws9z9sg-bwm-ng-0.6.1/bin/bwm-ng
-gzipping man pages under /nix/store/lr72cdrvhjbchdp4jxhg980vfws9z9sg-bwm-ng-0.6.1/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lr72cdrvhjbchdp4jxhg980vfws9z9sg-bwm-ng-0.6.1/bin
-patching script interpreter paths in /nix/store/lr72cdrvhjbchdp4jxhg980vfws9z9sg-bwm-ng-0.6.1
-checking for references to /build in /nix/store/lr72cdrvhjbchdp4jxhg980vfws9z9sg-bwm-ng-0.6.1...
-/nix/store/lr72cdrvhjbchdp4jxhg980vfws9z9sg-bwm-ng-0.6.1
+critparser_impl.y:93:15: error: 'union YYMINORTYPE' has no member named 'yy'; did you mean 'yy0'?
+make[2]: *** [libcudf/CMakeFiles/cudf-lib.dir/build.make:196: libcudf/CMakeFiles/cudf-lib.dir/src/critparser_impl.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:122: libcudf/CMakeFiles/cudf-lib.dir/all] Error 2
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/rapbhqk9v93zwd8gs40swl2pjxwkacnw-aspcud-1.9.1.drv' failed with exit code 2
+cannot build derivation '/nix/store/qh40ql71z8ikmng8h29qx1mc2a5fynxb-opam-1.2.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/v6h3a0w39s7jnyf4svp909p3837g90ns-ocaml4.04.2-topkg-0.9.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ls97i5gl9njxm6pv365kvrlz436wil40-ocaml4.04.2-integers-0.2.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/brlxk5ias8hw08ha37r89a2m95rkwrh6-ocaml-ctypes-0.13.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/brlxk5ias8hw08ha37r89a2m95rkwrh6-ocaml-ctypes-0.13.1.drv' failed
 ```
