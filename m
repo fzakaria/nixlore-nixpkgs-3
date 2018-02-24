@@ -1,15 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nautilus: fixed mime types
-Date: Sat, 24 Feb 2018 18:22:00 +0000
-Message-ID: <35458.merged.1519496520@nixpkgs.nixlore.dev>
-In-Reply-To: <35458@nixpkgs.nixlore.dev>
-References: <35458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 2.7.0 -> 3.3.4
+Date: Sat, 24 Feb 2018 18:29:23 +0000
+Message-ID: <35481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35458
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35481
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7a6c54851f09f24077c28713af94d4ba099ae38.
+
+###### Motivation for this change
+Upgrade gitkraken to 3.3.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35481
+base-commit: 9f4b1ee6867a2734f7b22d67d7b13fdb4e52e715
