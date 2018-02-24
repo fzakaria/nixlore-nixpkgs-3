@@ -1,87 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sequeler: init at 0.5.3
-Date: Sat, 24 Feb 2018 15:18:14 +0000
-Message-ID: <35472.c368235256@nixpkgs.nixlore.dev>
-In-Reply-To: <35472@nixpkgs.nixlore.dev>
-References: <35472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valentina: init at 0.6.0.0a
+Date: Sat, 24 Feb 2018 15:24:54 +0000
+Message-ID: <35473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472#issuecomment-368235256
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35473
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was my attempt at packaging it few days ago:
+###### Motivation for this change
 
-```patch
---- /dev/null
-+++ b/pkgs/applications/misc/sequeler/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, ninja
-+, pkgconfig
-+, vala
-+, gettext
-+, libxml2
-+, gobjectIntrospection
-+, wrapGAppsHook
-+, gtk3
-+, glib
-+, granite
-+, gnome3
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "sequeler-${version}";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Alecaddd";
-+    repo = "sequeler";
-+    rev = "v${version}";
-+    sha256 = "1gphmd56kib757rwblsx9m2a4qqbm6pm9bjj8mh5xcc9jhws9vrj";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkgconfig
-+    vala
-+    gobjectIntrospection
-+    gettext
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    glib
-+    granite
-+    gnome3.libgee
-+    libxml2 # required by libgda
-+    gnome3.libgda
-+    gnome3.gtksourceview
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Friendly SQL Client";
-+    homepage =  https://github.com/Alecaddd/sequeler;
-+    maintainers = with maintainers; [ jtojnar ];
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+  };
-+}
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4606,6 +4606,8 @@
- 
-   seqdiag = pythonPackages.seqdiag;
- 
-+  sequeler = callPackage ../applications/misc/sequeler { };
-+
-   screenfetch = callPackage ../tools/misc/screenfetch { };
- 
-   sg3_utils = callPackage ../tools/system/sg3_utils { };
-```
+An open source sewing pattern drafting software
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35473
+base-commit: afe11c592970efd82fd739f62f0079c3df7173f9
