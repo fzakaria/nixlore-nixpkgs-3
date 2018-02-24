@@ -1,15 +1,15 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub-ldapauthenticator: init at 1.1
-Date: Sat, 24 Feb 2018 20:39:57 +0000
-Message-ID: <35467.c368258493@nixpkgs.nixlore.dev>
-In-Reply-To: <35467@nixpkgs.nixlore.dev>
-References: <35467@nixpkgs.nixlore.dev>
+Subject: Re: newbie help/documentation: what to do when switching to the unstable channel in nixos?
+Date: Sat, 24 Feb 2018 20:47:41 +0000
+Message-ID: <35411.c368259044@nixpkgs.nixlore.dev>
+In-Reply-To: <35411@nixpkgs.nixlore.dev>
+References: <35411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35467#issuecomment-368258493
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35411#issuecomment-368259044
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda  - whoopsy, been a little sloppy there! Fixed now, hopefully.
+Wiki actually has a nice example [How to fetch Nixpkgs with an empty NIX_PATH](https://nixos.wiki/wiki/How_to_fetch_Nixpkgs_with_an_empty_NIX_PATH)
