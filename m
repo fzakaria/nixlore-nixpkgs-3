@@ -1,48 +1,26 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPG: No pinentry
-Date: Sat, 24 Feb 2018 11:11:26 +0000
-Message-ID: <35464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus: fixed mime types
+Date: Sat, 24 Feb 2018 11:12:05 +0000
+Message-ID: <35458.rc170418782@nixpkgs.nixlore.dev>
+In-Reply-To: <35458.patch.b7a6c54851f0@nixpkgs.nixlore.dev>
+References: <35458@nixpkgs.nixlore.dev> <35458.patch.b7a6c54851f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35458#discussion_r170418782
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Changing `pinentry-program` to an alternative pinentry in `~/.gnupg/gpg-agent.conf` results in gpg not being able to find the pinentry.
-I specifically tried with pinentry-kwallet and pinentry-qt
+> diff --git a/pkgs/desktops/gnome-3/core/nautilus/default.nix b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+> @@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
+>        # Thumbnailers
+>        --prefix XDG_DATA_DIRS : "${gdk_pixbuf}/share"
+>        --prefix XDG_DATA_DIRS : "${librsvg}/share"
+> +      --prefix XDG_DATA_DIRS : "${shared_mime_info}/share"
 
-### Steps to reproduce
-add
+How about?
+
 ```
-...
-pinentry-program /home/<user>/.nix-profile/bin/pinentry-kwallet
-...
+       --prefix XDG_DATA_DIRS : "${gdk_pixbuf}/share:${librsvg}/share:${shared_mime_info}/share"
 ```
-to `~/.gnupg/gpg-agent.conf`
-
-(I don't really know which of these is actually necessary)
-```
-$ gpgconf --reload gpg-agent
-$ gpg-connect-agent /bye
-
-$ gpg-connect-agent <<EOT
-GET_CONFIRMATION Hello
-EOT
-
-> ERR 67108949 No pinentry <GPG Agent>
-```
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.82, NixOS, 17.09.3031.d09e425aea3 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-unstable-18.03pre127921.9b25b9347d9, nixos-17.09.3031.d09e425aea3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35464
