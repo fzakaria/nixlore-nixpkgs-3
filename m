@@ -1,36 +1,17 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Release notes: mention removal of pump.io module
-Date: Sat, 24 Feb 2018 09:02:16 +0000
-Message-ID: <35454.patch.c95ef47c5122@nixpkgs.nixlore.dev>
-In-Reply-To: <35454@nixpkgs.nixlore.dev>
-References: <35454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: fix gcc 7.3 support
+Date: Sat, 24 Feb 2018 09:30:12 +0000
+Message-ID: <35420.c368214972@nixpkgs.nixlore.dev>
+In-Reply-To: <35420@nixpkgs.nixlore.dev>
+References: <35420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35454/commits/c95ef47c51226acfe5a36bb6895fdd88f63d35ec
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35420#issuecomment-368214972
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1803.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+> note: build failure may have been caused by lack of free disk space
 
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-index 29b252753830..42603d0ee7ce 100644
---- a/nixos/doc/manual/release-notes/rl-1803.xml
-+++ b/nixos/doc/manual/release-notes/rl-1803.xml
-@@ -296,6 +296,13 @@ following incompatible changes:</para>
-       <literal>nodejs-4_x</literal>, <literal>nodejs-slim-4_x</literal> and <literal>nodePackages_4_x</literal> are removed.
-     </para>
-   </listitem>
-+  <listitem>
-+    <para>
-+      The <literal>pump.io</literal> NixOS module was removed.
-+      It is now maintained as an
-+      <link xlink:href="https://github.com/rvl/pump.io-nixos">external module</link>.
-+    </para>
-+  </listitem>
- </itemizedlist>
- 
- </section>
+Too small `/tmp`?
