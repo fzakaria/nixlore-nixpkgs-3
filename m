@@ -1,19 +1,21 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: disable sound by default, if stateVersion >= 18.03
-Date: Sat, 24 Feb 2018 22:22:11 +0000
-Message-ID: <35355.c368264988@nixpkgs.nixlore.dev>
-In-Reply-To: <35355@nixpkgs.nixlore.dev>
-References: <35355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] advancecomp: 2.0 -> 2.1
+Date: Sat, 24 Feb 2018 22:22:46 +0000
+Message-ID: <35493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35355#issuecomment-368264988
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35493
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it would break every NixOS desktop's user sound after an update, which IMO is not justified by a small closure size benefit in default server setups.
+Semi-automatic update
+-[x] built on NixOS
+-[x] checked binaries run on NixOS
 
-Exactly my original concern in the parent thread and above here. Thanks for chipping in.
+The binaries say "vnone" when the version is displayed but this isn't a regression from our 2.0 package (it does the same thing).
 
-I still think this should be reverted.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35493
+base-commit: f027e82e76dd258583d3903e09e14ff31b26835f
