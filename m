@@ -1,21 +1,16 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Wed, 21 Feb 2018 17:07:48 +0000
-Message-ID: <25658.rc169709304@nixpkgs.nixlore.dev>
-In-Reply-To: <25658.patch.99a55979cc6e@nixpkgs.nixlore.dev>
-References: <25658@nixpkgs.nixlore.dev> <25658.patch.99a55979cc6e@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2018 02:31:16 +0000
+Message-ID: <25658.c368191618@nixpkgs.nixlore.dev>
+In-Reply-To: <25658@nixpkgs.nixlore.dev>
+References: <25658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#discussion_r169709304
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-368191618
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage.nix b/pkgs/development/ocaml-modules/janestreet/janePackage.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, ocaml, jbuilder, findlib }:
-> +
-> +{ name, version ? "0.9.0", buildInputs ? [], hash, meta, ...}@args:
-
-@mt-caret If you change all the package versions at once you should start by changing the default argument here.
+I've managed to get ocaml-ng.ocamlPackages_4_06.janeStreet built (excluding a few exceptions), but the problem now is that ocamlPackages (OCaml 4.04) fails to build across the board. I believe bumping ocamlPackages to 4.06 is one solution, but entails *much more* work than anticipated and probably breaks a multitude of packages. How do you think we should proceed?
+@Zimmi48 @vbgl
