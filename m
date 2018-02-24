@@ -1,31 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] udisks: point to udisks2
-Date: Sat, 24 Feb 2018 22:15:46 +0000
-Message-ID: <35492.patch.0a288a262029@nixpkgs.nixlore.dev>
-In-Reply-To: <35492@nixpkgs.nixlore.dev>
-References: <35492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequeler: init at 0.5.3
+Date: Sat, 24 Feb 2018 22:19:35 +0000
+Message-ID: <35472.rc170434141@nixpkgs.nixlore.dev>
+In-Reply-To: <35472.rc170424218@nixpkgs.nixlore.dev>
+References: <35472@nixpkgs.nixlore.dev> <35472.rc170424218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35492/commits/0a288a262029e0a8f3d3f9a5365cbd285df31f69
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472#discussion_r170434141
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Alecaddd";
+> +    repo = "sequeler";
+> +    rev = "v${version}";
+> +    sha256 = "0m5zwl9jfdl1dzd1ymlwx7rx5cr9fdx06sbnidaajh33z02zaph0";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkgconfig vala ];
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a09996f256d..528949195ffe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13805,7 +13805,7 @@ with pkgs;
- 
-   udisks1 = callPackage ../os-specific/linux/udisks/1-default.nix { };
-   udisks2 = callPackage ../os-specific/linux/udisks/2-default.nix { };
--  udisks = udisks1;
-+  udisks = udisks2;
- 
-   udisks_glue = callPackage ../os-specific/linux/udisks-glue { };
- 
+Ah, missed that. Seems to build fine without it. Added ninja as well and amended my commit :)
