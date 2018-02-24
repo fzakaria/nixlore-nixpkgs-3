@@ -1,29 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub-ldapauthenticator: init at 1.1
-Date: Sat, 24 Feb 2018 16:09:09 +0000
-Message-ID: <35467.rc170424986@nixpkgs.nixlore.dev>
-In-Reply-To: <35467.patch.23b6f5e22962@nixpkgs.nixlore.dev>
-References: <35467@nixpkgs.nixlore.dev> <35467.patch.23b6f5e22962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geeqie: 1.3 -> 1.4
+Date: Sat, 24 Feb 2018 16:09:12 +0000
+Message-ID: <35462.rc170424988@nixpkgs.nixlore.dev>
+In-Reply-To: <35462.rc170423607@nixpkgs.nixlore.dev>
+References: <35462@nixpkgs.nixlore.dev> <35462.rc170423607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35467#discussion_r170424986
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35462#discussion_r170424988
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
+> @@ -1,23 +1,24 @@
 > [...]
-> +  };
-> +
-> +  # No tests in archive
-> +  doCheck = false;
-> +   
-> +  propagatedBuildInputs = [ jupyterhub ldap3 ];
-> +
-> +  disabled = pythonOlder "3.4";
+>    };
+>  
+> -  preConfigure = "./autogen.sh";
+> +  # Do not build the changelog as this requires markdown.
+> +  patches = [ ./geeqie-no-changelog.patch ];
+>  
+> -  configureFlags = [ "--enable-gps" ];
+> +  preConfigure = "./autogen.sh";
 
-Why that? The README says
-
-> I've only tested with python3 - anyone willing to test with python2 is welcome to do so! There's no reason it shouldn't work.
+Looks like it. The `--enable-gps` flag however was renamed and enabled by default anyway which is why I removed it. It would be probably best to still add `NOCONFIGURE` in case someone would want to enable or disable a feature in the future.
