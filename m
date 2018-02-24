@@ -1,150 +1,111 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] androidenv: Clean up whitespace
-Date: Sat, 24 Feb 2018 03:00:42 +0000
-Message-ID: <35441.patch.fe5ae8b5507f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] androidenv: Better platform conditionals
+Date: Sat, 24 Feb 2018 03:00:43 +0000
+Message-ID: <35441.patch.7748972763c7@nixpkgs.nixlore.dev>
 In-Reply-To: <35441@nixpkgs.nixlore.dev>
 References: <35441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35441/commits/fe5ae8b5507fb195346522c9a8f689b73a0d39ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35441/commits/7748972763c7db9589a3b7dc1bca4f9b688009e6
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/mobile/androidenv/default.nix | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ .../mobile/androidenv/androidndk.nix          |  2 +-
+ .../mobile/androidenv/androidndk_r8e.nix      |  2 +-
+ .../development/mobile/androidenv/default.nix | 20 +++++++++++++------
+ .../mobile/androidenv/platform-tools.nix      |  9 +++++++--
+ 4 files changed, 23 insertions(+), 10 deletions(-)
 
+diff --git a/pkgs/development/mobile/androidenv/androidndk.nix b/pkgs/development/mobile/androidenv/androidndk.nix
+index 8ef58471d6a0..81ec5732b9a2 100644
+--- a/pkgs/development/mobile/androidenv/androidndk.nix
++++ b/pkgs/development/mobile/androidenv/androidndk.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   phases = "buildPhase";
+ 
+-  buildInputs = [ p7zip makeWrapper ];
++  nativeBuildInputs = [ p7zip makeWrapper ];
+ 
+   buildCommand = let
+     bin_path = "$out/bin";
+diff --git a/pkgs/development/mobile/androidenv/androidndk_r8e.nix b/pkgs/development/mobile/androidenv/androidndk_r8e.nix
+index ccf22d6b9536..271a18e4ee06 100644
+--- a/pkgs/development/mobile/androidenv/androidndk_r8e.nix
++++ b/pkgs/development/mobile/androidenv/androidndk_r8e.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   phases = "buildPhase";
+ 
+-  buildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   buildCommand = let
+     bin_path = "$out/bin";
 diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-index 470fb31b03b0..2e8b5d286aca 100644
+index 2e8b5d286aca..98531eeb069e 100644
 --- a/pkgs/development/mobile/androidenv/default.nix
 +++ b/pkgs/development/mobile/androidenv/default.nix
-@@ -4,7 +4,7 @@ rec {
+@@ -1,8 +1,10 @@
+-{pkgs, pkgs_i686, includeSources ? true}:
++{ buildPackages, pkgs, pkgs_i686, targetPackages
++, includeSources ? true
++}:
+ 
+ rec {
    platformTools = import ./platform-tools.nix {
-     inherit (pkgs) stdenv fetchurl unzip zlib;
+-    inherit (pkgs) stdenv fetchurl unzip zlib;
++    inherit buildPackages pkgs;
    };
--  
-+
+ 
    buildTools = import ./build-tools.nix {
-     inherit (pkgs) stdenv fetchurl unzip zlib file;
-     stdenv_32bit = pkgs_i686.stdenv;
-@@ -12,11 +12,11 @@ rec {
-     ncurses_32bit = pkgs_i686.ncurses5;
-     ncurses = pkgs.ncurses5;
+@@ -214,14 +216,20 @@ rec {
    };
--  
-+
-   support = import ./support.nix {
-     inherit (pkgs) stdenv fetchurl unzip;
-   };
--  
-+
-   supportRepository = import ./support-repository.nix {
-     inherit (pkgs) stdenv fetchurl unzip;
-   };
-@@ -47,18 +47,18 @@ rec {
-     inherit (pkgs) stdenv fetchurl unzip makeWrapper;
-     inherit (pkgs) zlib glxinfo freetype fontconfig glib gtk2 atk mesa file alsaLib jdk coreutils libpulseaudio dbus;
-     inherit (pkgs.xorg) libX11 libXext libXrender libxcb libXau libXdmcp libXtst xkeyboardconfig;
--    
-+
-     inherit platformTools buildTools support supportRepository platforms sysimages addons sources includeSources;
--    
-+
-     stdenv_32bit = pkgs_i686.stdenv;
-   };
--  
-+
-   androidsdk_2_1 = androidsdk {
-     platformVersions = [ "7" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_2_2 = androidsdk {
-     platformVersions = [ "8" ];
-     abiVersions = [ "armeabi-v7a" ];
-@@ -70,49 +70,49 @@ rec {
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_3_0 = androidsdk {
-     platformVersions = [ "11" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_3_1 = androidsdk {
-     platformVersions = [ "12" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_3_2 = androidsdk {
-     platformVersions = [ "13" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_4_0 = androidsdk {
-     platformVersions = [ "14" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_4_0_3 = androidsdk {
-     platformVersions = [ "15" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_4_1 = androidsdk {
-     platformVersions = [ "16" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_4_2 = androidsdk {
-     platformVersions = [ "17" ];
-     abiVersions = [ "armeabi-v7a" ];
-     useGoogleAPIs = true;
-   };
--  
-+
-   androidsdk_4_3 = androidsdk {
-     platformVersions = [ "18" ];
-     abiVersions = [ "armeabi-v7a" "x86" ];
-@@ -152,7 +152,7 @@ rec {
-     useExtraSupportLibs = true;
-     useGooglePlayServices = true;
-   };
--  
-+
-   androidsdk_6_0 = androidsdk {
-     platformVersions = [ "23" ];
-     abiVersions = [ "armeabi-v7a" "x86" "x86_64"];
-@@ -224,12 +224,12 @@ rec {
-     inherit (pkgs) coreutils file findutils gawk gnugrep gnused jdk which;
+ 
+   androidndk = import ./androidndk.nix {
+-    inherit (pkgs) stdenv fetchurl zlib ncurses p7zip lib makeWrapper;
+-    inherit (pkgs) coreutils file findutils gawk gnugrep gnused jdk which;
++    inherit (buildPackages)
++      p7zip makeWrapper;
++    inherit (pkgs)
++      stdenv fetchurl zlib ncurses lib
++      coreutils file findutils gawk gnugrep gnused jdk which;
      inherit platformTools;
    };
--  
-+
-   buildApp = import ./build-app.nix {
-     inherit (pkgs) stdenv jdk ant gnumake gawk file which;
-     inherit androidsdk androidndk;
+ 
+   androidndk_r8e = import ./androidndk_r8e.nix {
+-    inherit (pkgs) stdenv fetchurl zlib ncurses lib makeWrapper;
+-    inherit (pkgs) coreutils file findutils gawk gnugrep gnused jdk which;
++    inherit (buildPackages)
++      makeWrapper;
++    inherit (pkgs)
++      stdenv fetchurl zlib ncurses lib
++      coreutils file findutils gawk gnugrep gnused jdk which;
+     inherit platformTools;
    };
--  
+ 
+diff --git a/pkgs/development/mobile/androidenv/platform-tools.nix b/pkgs/development/mobile/androidenv/platform-tools.nix
+index fe75655c02bd..f5e579942846 100644
+--- a/pkgs/development/mobile/androidenv/platform-tools.nix
++++ b/pkgs/development/mobile/androidenv/platform-tools.nix
+@@ -1,4 +1,9 @@
+-{stdenv, zlib, fetchurl, unzip}:
++{ buildPackages, pkgs }:
 +
-   emulateApp = import ./emulate-app.nix {
-     inherit (pkgs) stdenv;
-     inherit androidsdk;
++let
++  inherit (buildPackages) fetchurl unzip;
++  inherit (pkgs) stdenv zlib;
++in
+ 
+ stdenv.mkDerivation rec {
+   version = "26.0.2";
+@@ -42,5 +47,5 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  buildInputs = [ unzip ];
++  nativeBuildInputs = [ unzip ];
+ }
