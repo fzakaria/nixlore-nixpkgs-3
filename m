@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxkbcommon:_0.7.2_=E2=86=92_0.8.0?=
-Date: Sat, 24 Feb 2018 21:30:59 +0000
-Message-ID: <34429.merged.1519507859@nixpkgs.nixlore.dev>
-In-Reply-To: <34429@nixpkgs.nixlore.dev>
-References: <34429@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs master breaks nixops
+Date: Sat, 24 Feb 2018 21:36:11 +0000
+Message-ID: <34253.c368262155@nixpkgs.nixlore.dev>
+In-Reply-To: <34253@nixpkgs.nixlore.dev>
+References: <34253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34429
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34253#issuecomment-368262155
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2c59b40de4cd85a8a837f4f8a68f9bd04bc12101.
+cc @rbvermaa actually can you? :)
