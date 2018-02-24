@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: init at 2018-02-23
-Date: Sat, 24 Feb 2018 22:36:05 +0000
-Message-ID: <35490.c368265724@nixpkgs.nixlore.dev>
-In-Reply-To: <35490@nixpkgs.nixlore.dev>
-References: <35490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks: point to udisks2
+Date: Sat, 24 Feb 2018 22:37:24 +0000
+Message-ID: <35492.c368265814@nixpkgs.nixlore.dev>
+In-Reply-To: <35492@nixpkgs.nixlore.dev>
+References: <35492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35490#issuecomment-368265724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35492#issuecomment-368265814
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35490&attempt_id=12c81ee8-59af-4848-a1ea-de5676a0232f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35492&attempt_id=21692bc5-4306-4a07-b582-da7239992df0)
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23
-shrinking /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23/bin/rpcs3
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23/bin 
-patching script interpreter paths in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23
-checking for references to /tmp/nix-build-rpcs3-2018-02-23.drv-0 in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23...
-postPatchMkspecs
-/nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23
+stripping (with command strip and flags -S) in /nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5/bin 
+patching script interpreter paths in /nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5
+/nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5/bin/spacefm-installer: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-spacefm-1.0.5.drv-0 in /nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5...
+Wrapping program /nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5/bin/spacefm-installer
+Wrapping program /nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5/bin/spacefm-auth
+Wrapping program /nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5/bin/spacefm
+/nix/store/8jq3l052xb6nhyqls96ya7w26b6yka8r-spacefm-1.0.5
+/nix/store/c6n87zp110q7cb0rx5cjdj0zl2s24y6l-udisks-2.1.6
+/nix/store/26vnh3cjbj2icchfpsqi9wqgwcp35yb0-udisks-glue-1.3.5
 ```
