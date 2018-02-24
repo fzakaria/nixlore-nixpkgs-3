@@ -1,143 +1,83 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nix-daemon.nix: Updates for Nix 2.0
-Date: Sat, 24 Feb 2018 13:00:07 +0000
-Message-ID: <35468.patch.de02b5e53bd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixUnstable: 1.12pre5873_b76e282d -> 2.0pre5889_c287d731
+Date: Sat, 24 Feb 2018 13:00:08 +0000
+Message-ID: <35468.patch.fd16136601b1@nixpkgs.nixlore.dev>
 In-Reply-To: <35468@nixpkgs.nixlore.dev>
 References: <35468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35468/commits/de02b5e53bd94b7f433ef7547c28fd68f0e19fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35468/commits/fd16136601b106632b684e3b46efae1f10762402
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* The environment variables NIX_CONF_DIR, NIX_BUILD_HOOK and
-  NIX_REMOTE are no longer needed.
-
-* A /bin/sh (from busybox) is provided by default in sandboxes.
-
-* Various options were renamed.
-
-(cherry picked from commit 700e21d6dac4683ef40f20127a6eb2a74b9bd8c6)
+(cherry picked from commit 75a20284f4c2257f9017d15265c277885b732828)
 ---
- nixos/modules/services/misc/nix-daemon.nix | 58 ++++++++++++----------
- 1 file changed, 31 insertions(+), 27 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index efa3b5b6bd76..a0b7f1013a7c 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -8,7 +8,7 @@ let
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index cb621c9e22e3..bdad32fc6afd 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -39,7 +39,7 @@ let
+     inherit name src;
+     version = lib.getVersion name;
  
-   nix = cfg.package.out;
+-    is112 = lib.versionAtLeast version "1.12pre";
++    is20 = lib.versionAtLeast version "2.0pre";
  
--  isNix112 = versionAtLeast (getVersion nix) "1.12pre";
-+  isNix20 = versionAtLeast (getVersion nix) "2.0pre";
+     VERSION_SUFFIX = lib.optionalString fromGit suffix;
  
-   makeNixBuildUser = nr:
-     { name = "nixbld${toString nr}";
-@@ -26,32 +26,40 @@ let
+@@ -47,15 +47,15 @@ let
  
-   nixConf =
-     let
--      # If we're using sandbox for builds, then provide /bin/sh in
--      # the sandbox as a bind-mount to bash. This means we also need to
--      # include the entire closure of bash.
-+      # In Nix < 2.0, If we're using sandbox for builds, then provide
-+      # /bin/sh in the sandbox as a bind-mount to bash. This means we
-+      # also need to include the entire closure of bash. Nix >= 2.0
-+      # provides a /bin/sh by default.
-       sh = pkgs.stdenv.shell;
-       binshDeps = pkgs.writeReferencesToFile sh;
-     in
--      pkgs.runCommand "nix.conf" {extraOptions = cfg.extraOptions; } ''
--        extraPaths=$(for i in $(cat ${binshDeps}); do if test -d $i; then echo $i; fi; done)
-+      pkgs.runCommand "nix.conf" { extraOptions = cfg.extraOptions; inherit binshDeps; } ''
-+        ${optionalString (!isNix20) ''
-+          extraPaths=$(for i in $(cat binshDeps); do if test -d $i; then echo $i; fi; done)
-+        ''}
-         cat > $out <<END
-         # WARNING: this file is generated from the nix.* options in
-         # your NixOS configuration, typically
-         # /etc/nixos/configuration.nix.  Do not edit it!
-         build-users-group = nixbld
--        build-max-jobs = ${toString (cfg.maxJobs)}
--        build-cores = ${toString (cfg.buildCores)}
--        build-use-sandbox = ${if (builtins.isBool cfg.useSandbox) then boolToString cfg.useSandbox else cfg.useSandbox}
--        build-sandbox-paths = ${toString cfg.sandboxPaths} /bin/sh=${sh} $(echo $extraPaths)
--        binary-caches = ${toString cfg.binaryCaches}
--        trusted-binary-caches = ${toString cfg.trustedBinaryCaches}
--        binary-cache-public-keys = ${toString cfg.binaryCachePublicKeys}
-+        ${if isNix20 then "max-jobs" else "build-max-jobs"} = ${toString (cfg.maxJobs)}
-+        ${if isNix20 then "cores" else "build-cores"} = ${toString (cfg.buildCores)}
-+        ${if isNix20 then "sandbox" else "build-use-sandbox"} = ${if (builtins.isBool cfg.useSandbox) then boolToString cfg.useSandbox else cfg.useSandbox}
-+        ${if isNix20 then "extra-sandbox-paths" else "build-sandbox-paths"} = ${toString cfg.sandboxPaths} ${optionalString (!isNix20) "/bin/sh=${sh} $(echo $extraPaths)"}
-+        ${if isNix20 then "substituters" else "binary-caches"} = ${toString cfg.binaryCaches}
-+        ${if isNix20 then "trusted-substituters" else "trusted-binary-caches"} = ${toString cfg.trustedBinaryCaches}
-+        ${if isNix20 then "trusted-public-keys" else "binary-cache-public-keys"} = ${toString cfg.binaryCachePublicKeys}
-         auto-optimise-store = ${boolToString cfg.autoOptimiseStore}
--        ${optionalString cfg.requireSignedBinaryCaches ''
--          signed-binary-caches = *
-+        ${if isNix20 then ''
-+          require-sigs = ${if cfg.requireSignedBinaryCaches then "true" else "false"}
-+        '' else ''
-+          signed-binary-caches = ${if cfg.requireSignedBinaryCaches then "*" else ""}
-         ''}
-         trusted-users = ${toString cfg.trustedUsers}
-         allowed-users = ${toString cfg.allowedUsers}
-+        ${optionalString (isNix20 && !cfg.distributedBuilds) ''
-+          builders =
-+        ''}
-         $extraOptions
-         END
-       '';
-@@ -376,8 +384,9 @@ in
-     systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
+     nativeBuildInputs =
+       [ pkgconfig ]
+-      ++ lib.optionals (!is112) [ perl ]
++      ++ lib.optionals (!is20) [ perl ]
+       ++ lib.optionals fromGit [ autoreconfHook autoconf-archive bison flex libxml2 libxslt docbook5 docbook5_xsl ];
  
-     systemd.services.nix-daemon =
--      { path = [ nix pkgs.openssl.bin pkgs.utillinux config.programs.ssh.package ]
--          ++ optionals cfg.distributedBuilds [ pkgs.gzip ];
-+      { path = [ nix pkgs.utillinux ]
-+          ++ optionals cfg.distributedBuilds [ config.programs.ssh.package pkgs.gzip ]
-+          ++ optionals (!isNix20) [ pkgs.openssl.bin ];
+     buildInputs = [ curl openssl sqlite xz ]
+       ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
+       ++ lib.optionals fromGit [ brotli ] # Since 1.12
+       ++ lib.optional stdenv.isLinux libseccomp
+-      ++ lib.optional ((stdenv.isLinux || stdenv.isDarwin) && is112)
+-          (aws-sdk-cpp-1_3.override {
++      ++ lib.optional ((stdenv.isLinux || stdenv.isDarwin) && is20)
++          (aws-sdk-cpp.override {
+             apis = ["s3"];
+             customMemoryManagement = false;
+           });
+@@ -78,11 +78,11 @@ let
+         "--disable-init-state"
+         "--enable-gc"
+       ]
+-      ++ lib.optionals (!is112) [
++      ++ lib.optionals (!is20) [
+         "--with-dbi=${perlPackages.DBI}/${perl.libPrefix}"
+         "--with-dbd-sqlite=${perlPackages.DBDSQLite}/${perl.libPrefix}"
+         "--with-www-curl=${perlPackages.WWWCurl}/${perl.libPrefix}"
+-      ] ++ lib.optionals (is112 && stdenv.isLinux) [
++      ] ++ lib.optionals (is20 && stdenv.isLinux) [
+         "--with-sandbox-shell=${sh}/bin/busybox"
+       ];
  
-         environment = cfg.envVars
-           // { CURL_CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt"; }
-@@ -395,10 +404,9 @@ in
-       };
+@@ -173,13 +173,13 @@ in rec {
+   }) // { perl-bindings = nixStable; };
  
-     nix.envVars =
--      { NIX_CONF_DIR = "/etc/nix";
--      }
-+      optionalAttrs (!isNix20) {
-+        NIX_CONF_DIR = "/etc/nix";
- 
--      // optionalAttrs (!isNix112) {
-         # Enable the copy-from-other-stores substituter, which allows
-         # builds to be sped up by copying build results from remote
-         # Nix stores.  To do this, mount the remote file system on a
-@@ -406,12 +414,8 @@ in
-         NIX_OTHER_STORES = "/run/nix/remote-stores/*/nix";
-       }
- 
--      // optionalAttrs cfg.distributedBuilds {
--        NIX_BUILD_HOOK =
--          if isNix112 then
--            "${nix}/libexec/nix/build-remote"
--          else
--            "${nix}/libexec/nix/build-remote.pl";
-+      // optionalAttrs (cfg.distributedBuilds && !isNix20) {
-+        NIX_BUILD_HOOK = "${nix}/libexec/nix/build-remote.pl";
-       };
- 
-     # Set up the environment variables for running Nix.
-@@ -419,7 +423,7 @@ in
-       { NIX_PATH = concatStringsSep ":" cfg.nixPath;
-       };
- 
--    environment.extraInit =
-+    environment.extraInit = optionalString (!isNix20)
-       ''
-         # Set up secure multi-user builds: non-root users build through the
-         # Nix daemon.
+   nixUnstable = (lib.lowPrio (common rec {
+-    name = "nix-unstable-1.12${suffix}";
+-    suffix = "pre5873_b76e282d";
++    name = "nix-2.0${suffix}";
++    suffix = "pre5889_c287d731";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "b76e282da8824b679368370e43c994e588994a9a";
+-      sha256 = "11clfc8fh8q8s3k4canmn36xhh3zcl2zd8wwddp4pdvdal16b5n6";
++      rev = "c287d7312103bae5e154c0c4dd493371a22ea207";
++      sha256 = "1dwhz93dlk62prh3wfwf8vxfcqjdn21wk0ms65kf5r8ahkfgpgq4";
+     };
+     fromGit = true;
+   })) // { perl-bindings = perl-bindings { nix = nixUnstable; }; };
