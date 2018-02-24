@@ -1,27 +1,29 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sequeler: init at 0.5.3
-Date: Sat, 24 Feb 2018 22:19:35 +0000
-Message-ID: <35472.rc170434141@nixpkgs.nixlore.dev>
-In-Reply-To: <35472.rc170424218@nixpkgs.nixlore.dev>
-References: <35472@nixpkgs.nixlore.dev> <35472.rc170424218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: init at 2018-02-23
+Date: Sat, 24 Feb 2018 22:21:27 +0000
+Message-ID: <35490.c368264942@nixpkgs.nixlore.dev>
+In-Reply-To: <35490@nixpkgs.nixlore.dev>
+References: <35490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472#discussion_r170434141
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35490#issuecomment-368264942
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Alecaddd";
-> +    repo = "sequeler";
-> +    rev = "v${version}";
-> +    sha256 = "0m5zwl9jfdl1dzd1ymlwx7rx5cr9fdx06sbnidaajh33z02zaph0";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig vala ];
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35490&attempt_id=8d82faa1-fad3-4dcf-8aa3-1f2dedf076af)
 
-Ah, missed that. Seems to build fine without it. Added ninja as well and amended my commit :)
+Partial log (click to expand)
+```
+  /build/rpcs3-41bd072/build/rpcs3/cotire/rpcs3_CXX_prefix.hxx.
+Call Stack (most recent call first):
+  cmake_modules/cotire.cmake:3558 (cotire_precompile_prefix_header)
+
+
+make[2]: *** [rpcs3/CMakeFiles/rpcs3.dir/build.make:64: rpcs3/cotire/rpcs3_CXX_prefix.hxx.gch] Error 1
+make[1]: *** [CMakeFiles/Makefile2:145: rpcs3/CMakeFiles/rpcs3.dir/all] Error 2
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/2dr1ndmq75kd83j7xb6ybvyjlsi0izlb-rpcs3-2018-02-23.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/2dr1ndmq75kd83j7xb6ybvyjlsi0izlb-rpcs3-2018-02-23.drv' failed
+```
