@@ -1,77 +1,52 @@
-From: "lassulus" <lassulus@lassul.us>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rtl8814au: init at 4.3.21
-Date: Sat, 24 Feb 2018 13:51:28 +0000
-Message-ID: <35470.patch.0ab8bf61affb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtl8814au: nitpicks
+Date: Sat, 24 Feb 2018 13:51:29 +0000
+Message-ID: <35470.patch.e115dac5fcf9@nixpkgs.nixlore.dev>
 In-Reply-To: <35470@nixpkgs.nixlore.dev>
 References: <35470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35470/commits/0ab8bf61affb83ebe1a32e4b0854c59b8f0e70bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35470/commits/e115dac5fcf968720d4a57e4defffc161a71d6cb
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rtl8814au/default.nix | 38 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/os-specific/linux/rtl8814au/default.nix
+ pkgs/os-specific/linux/rtl8814au/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
-new file mode 100644
-index 000000000000..b4da1da3d90a
---- /dev/null
+index b4da1da3d90a..99b42fc74007 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
 +++ b/pkgs/os-specific/linux/rtl8814au/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, fetchpatch, kernel }:
-+
-+stdenv.mkDerivation rec {
-+  name = "rtl8814au-${kernel.version}-${version}";
-+  version = "4.3.21";
-+
-+  src = fetchFromGitHub {
-+    owner = "zebulon2";
-+    repo = "rtl8814au";
-+    rev = "a58c56a5a6cb99ffb872f07cb67b68197911854f";
-+    sha256 = "1ffm67da183nz009gm5v9w1bab081hrm113kk8knl9s5qbqnn13q";
-+  };
-+
-+  buildInputs = kernel.moduleBuildDependencies;
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
-+
-+  prePatch = ''
-+    substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
-+    substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
-+    substituteInPlace ./Makefile --replace /sbin/depmod \#
-+    substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  '';
-+
-+  preInstall = ''
-+    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  '';
-+
-+  meta = {
-+    description = "Realtek 8814AU USB WiFi driver";
-+    homepage = https://github.com/zebulon2/rtl8814au;
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = [ stdenv.lib.maintainers.lassulus ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8b4e46ceb39..cb7e4073ce60 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13257,6 +13257,8 @@ with pkgs;
+@@ -18,21 +18,22 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
  
-     rtl8812au = callPackage ../os-specific/linux/rtl8812au { };
+   prePatch = ''
+-    substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
+-    substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
+-    substituteInPlace ./Makefile --replace /sbin/depmod \#
+-    substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++    substituteInPlace ./Makefile \
++      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
++      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
++      --replace /sbin/depmod \# \
++      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
  
-+    rtl8814au = callPackage ../os-specific/linux/rtl8814au { };
-+
-     rtlwifi_new = callPackage ../os-specific/linux/rtlwifi_new { };
+   preInstall = ''
+     mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
  
-     openafs = callPackage ../servers/openafs/module.nix { };
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Realtek 8814AU USB WiFi driver";
+     homepage = https://github.com/zebulon2/rtl8814au;
+-    license = stdenv.lib.licenses.gpl2;
+-    maintainers = [ stdenv.lib.maintainers.lassulus ];
++    license = licenses.gpl2;
++    maintainers = [ maintainers.lassulus ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
+   };
+ }
