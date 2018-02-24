@@ -1,35 +1,38 @@
-From: "boronine" <boronine@users.noreply.github.com>
+From: "Alexei Boronine" <alexei@boronine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.TextBibTeX: fix dylib path for Darwin
-Date: Sat, 24 Feb 2018 02:35:31 +0000
-Message-ID: <35438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.TextBibTex: fix dylib path for Darwin
+Date: Sat, 24 Feb 2018 02:35:32 +0000
+Message-ID: <35438.patch.e8a336b154c0@nixpkgs.nixlore.dev>
+In-Reply-To: <35438@nixpkgs.nixlore.dev>
+References: <35438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35438/commits/e8a336b154c09bc139f689843d81c1d554a9ae9f
 X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The package `pkgs.perlPackages.TextBibTeX` didn't work on Darwin due to the (common) dylib location issue.
-
-###### Things done
-
-This package comes with a 1 dylib and 3 executables. I used `install_name_tool` to patch the binaries to switch the dylib location from the build directory (wrong) to the final Nix store directory (right).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35438
-base-commit: e9fdcc9662557a57241150967ff5b9676d88d673
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ed13a00b6fc7..c1e29bb7f438 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14573,6 +14573,15 @@ let self = _self // overrides; _self = with self; {
+       sha256 = "0dig1zlglm8rwm8fhnz087lx6gixj9jx10kxn1fx3swdkfblhsmf";
+     };
+     perlPreHook = "export LD=$CC";
++    perlPostHook = stdenv.lib.optionalString stdenv.isDarwin ''
++      oldPath="$(pwd)/btparse/src/libbtparse.dylib"
++      newPath="$out/lib/libbtparse.dylib"
++
++      install_name_tool -id "$newPath" "$newPath"
++      install_name_tool -change "$oldPath" "$newPath" "$out/bin/biblex"
++      install_name_tool -change "$oldPath" "$newPath" "$out/bin/bibparse"
++      install_name_tool -change "$oldPath" "$newPath" "$out/bin/dumpnames"
++    '';
+     meta = {
+       description = "Interface to read and parse BibTeX files";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
