@@ -1,27 +1,27 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geeqie: 1.3 -> 1.4
-Date: Sat, 24 Feb 2018 16:04:58 +0000
-Message-ID: <35462.rc170424908@nixpkgs.nixlore.dev>
-In-Reply-To: <35462.rc170423558@nixpkgs.nixlore.dev>
-References: <35462@nixpkgs.nixlore.dev> <35462.rc170423558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.py_stringmatching: init at 0.4.0
+Date: Sat, 24 Feb 2018 16:05:40 +0000
+Message-ID: <35471.rc170424919@nixpkgs.nixlore.dev>
+In-Reply-To: <35471.patch.0eb46505c3b9@nixpkgs.nixlore.dev>
+References: <35471@nixpkgs.nixlore.dev> <35471.patch.0eb46505c3b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35462#discussion_r170424908
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35471#discussion_r170424919
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
-> @@ -1,23 +1,24 @@
+> diff --git a/pkgs/development/python-modules/py_stringmatching/default.nix b/pkgs/development/python-modules/py_stringmatching/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
->    src = fetchurl {
->      url = "http://geeqie.org/${name}.tar.xz";
-> -    sha256 = "0gzc82sy66pbsmq7lnmq4y37zqad1zfwfls3ik3dmfm8s5nmcvsb";
-> +    sha256 = "0ciygvcxb78pqg59r6p061mkbpvkgv2rv3r79j3kgv3kalb3ln2w";
->    };
->  
-> -  preConfigure = "./autogen.sh";
-> +  # Do not build the changelog as this requires markdown.
+> +
+> +  # No tests in archive
+> +  doCheck = false;
+> +   
+> +  propagatedBuildInputs = [ numpy six ];
+> +
+> +  meta = with lib; {
+> +    description = "This project seeks to build a Python software package that consists of a comprehensive and scalable set of string tokenizers (such as alphabetical tokenizers, whitespace tokenizers) and string similarity measures (such as edit distance, Jaccard, TF/IDF).";
 
-You are right. My comment there is wrong. I will remove it when 1.4.1 is released.
+Too long. This could be a `longDescription`. Also please split it into multiple lines.
