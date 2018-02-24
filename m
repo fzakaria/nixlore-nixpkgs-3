@@ -1,27 +1,33 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "axgfn" <axgfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sequeler: init at 0.5.3
-Date: Sat, 24 Feb 2018 20:14:23 +0000
-Message-ID: <35472.rc170431309@nixpkgs.nixlore.dev>
-In-Reply-To: <35472.rc170424218@nixpkgs.nixlore.dev>
-References: <35472@nixpkgs.nixlore.dev> <35472.rc170424218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mblaze: 0.3.1 -> 0.3.2
+Date: Sat, 24 Feb 2018 20:20:47 +0000
+Message-ID: <35486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472#discussion_r170431309
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35486
+X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Alecaddd";
-> +    repo = "sequeler";
-> +    rev = "v${version}";
-> +    sha256 = "0m5zwl9jfdl1dzd1ymlwx7rx5cr9fdx06sbnidaajh33z02zaph0";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig vala ];
+###### Motivation for this change
 
-I've tried to put cmake before or after ninja in that list, no difference :/
+The new release contains a fix for a buffer overflow bug, documentation improvements, and other smaller changes.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35486
+base-commit: 2ea8f8acdf6c5869299c2d8c210824ccbac5fef3
