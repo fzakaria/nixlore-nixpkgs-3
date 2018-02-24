@@ -1,63 +1,21 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libiconv, ncurses: Add optional flags for minimal android variant
-Date: Sat, 24 Feb 2018 07:52:32 +0000
-Message-ID: <35451.patch.3a672cb7d219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Android Cross compilation
+Date: Sat, 24 Feb 2018 08:00:56 +0000
+Message-ID: <35451.c368209500@nixpkgs.nixlore.dev>
 In-Reply-To: <35451@nixpkgs.nixlore.dev>
 References: <35451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35451/commits/3a672cb7d2194f859bf8b576359488ddb088aca5
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35451#issuecomment-368209500
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libiconv/default.nix | 5 +++--
- pkgs/development/libraries/ncurses/default.nix  | 4 ++++
- 2 files changed, 7 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35451&attempt_id=0955b58b-4093-4af0-9dd0-fa64c9a756d5)
 
-diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
-index 091c6377cb1c..b55fc18cb69b 100644
---- a/pkgs/development/libraries/libiconv/default.nix
-+++ b/pkgs/development/libraries/libiconv/default.nix
-@@ -1,5 +1,6 @@
- { fetchurl, stdenv, lib
- , buildPlatform, hostPlatform
-+, enableStatic ? stdenv.hostPlatform.useAndroidPrebuilt
- }:
- 
- # assert !stdenv.isLinux || hostPlatform != buildPlatform; # TODO: improve on cross
-@@ -19,8 +20,8 @@ stdenv.mkDerivation rec {
-         sed '/^_GL_WARN_ON_USE (gets/d' -i srclib/stdio.in.h
-       '';
- 
--  configureFlags =
--    lib.optional stdenv.isFreeBSD "--with-pic";
-+  configureFlags = lib.optional stdenv.isFreeBSD "--with-pic"
-+    ++ lib.optional enableStatic "--enable-static";
- 
-   meta = {
-     description = "An iconv(3) implementation";
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index d63536e75f06..f8a35e41cd61 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -3,6 +3,8 @@
- , abiVersion
- , mouseSupport ? false
- , unicode ? true
-+, enableStatic ? stdenv.hostPlatform.useAndroidPrebuilt
-+, withCxx ? !stdenv.hostPlatform.useAndroidPrebuilt
- 
- , gpm
- 
-@@ -36,6 +38,8 @@ stdenv.mkDerivation rec {
-     "--enable-pc-files"
-     "--enable-symlinks"
-   ] ++ lib.optional unicode "--enable-widec"
-+    ++ lib.optional enableStatic "--enable-static"
-+    ++ lib.optional (!withCxx) "--without-cxx"
-     ++ lib.optional (abiVersion == "5") "--with-abi-version=5";
- 
-   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
+Partial log (click to expand)
+```
+/nix/store/csms6c387h6d0fydplyg8hmhgfqngj75-glibc-iconv-2.26-131
+/nix/store/nrkvd447jbjv9k9vil17vc09vb19jv5m-ncurses-6.0-20171125
+```
