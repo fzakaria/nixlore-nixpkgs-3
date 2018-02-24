@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add .gitattributes file
-Date: Sat, 24 Feb 2018 03:33:51 +0000
-Message-ID: <35427.c368195986@nixpkgs.nixlore.dev>
-In-Reply-To: <35427@nixpkgs.nixlore.dev>
-References: <35427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] android sdk, libibert, libbfd: Clean ups
+Date: Sat, 24 Feb 2018 04:07:24 +0000
+Message-ID: <35441.rc170410483@nixpkgs.nixlore.dev>
+In-Reply-To: <35441@nixpkgs.nixlore.dev>
+References: <35441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35427#issuecomment-368195986
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35441#discussion_r170410483
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another attribute Git supports is "merge". We may want to set "merge=union" for pkgs/top-level/all-packages.nix to make merge conflict handling a little smarter when there are two versions of the file.
+> diff --git a/pkgs/development/compilers/openjdk/bootstrap.nix b/pkgs/development/compilers/openjdk/bootstrap.nix
+> @@ -40,13 +41,13 @@ let
+> [...]
+> -      patchelf --set-rpath "${glibc.out}/lib:$LIBDIRS" $i || true
+> +      patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux*.so.2 $i || true
+> +      patchelf --set-rpath "${stdenv.cc.libc}/lib:$LIBDIRS" $i || true
+>      done
+>  
+>      find $out -name \*.so\* | while read lib; do
+> -      patchelf --set-interpreter ${glibc.out}/lib/ld-linux*.so.2 $lib || true
+> -      patchelf --set-rpath "${glibc.out}/lib:${stdenv.cc.cc.lib}/lib:$LIBDIRS" $lib || true
+
+Is this OK?
