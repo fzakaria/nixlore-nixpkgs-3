@@ -1,20 +1,29 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (nix.package = pkgs.nixUnstable) running basic nix-shell or nix-repl commands causes user to be logged out
-Date: Sat, 24 Feb 2018 22:33:33 +0000
-Message-ID: <35485.c368265609@nixpkgs.nixlore.dev>
-In-Reply-To: <35485@nixpkgs.nixlore.dev>
-References: <35485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: init at 2018-02-23
+Date: Sat, 24 Feb 2018 22:36:05 +0000
+Message-ID: <35490.c368265724@nixpkgs.nixlore.dev>
+In-Reply-To: <35490@nixpkgs.nixlore.dev>
+References: <35490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35485#issuecomment-368265609
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35490#issuecomment-368265724
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: looks like I'm unable to reproduce at 831ef4756e372bfff77332713ae319daa3a42742 (ie. the same as OP).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35490&attempt_id=12c81ee8-59af-4848-a1ea-de5676a0232f)
 
-Does this work to get the nix-info out (might tell us something)?
+Partial log (click to expand)
 ```
-nix run nixpkgs.nix-info --command nix-info -m
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23
+shrinking /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23/bin/rpcs3
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23/bin 
+patching script interpreter paths in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23
+checking for references to /tmp/nix-build-rpcs3-2018-02-23.drv-0 in /nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23...
+postPatchMkspecs
+/nix/store/aq44h6g08b1bxkfwzry1ppv0vpfnbr0f-rpcs3-2018-02-23
 ```
