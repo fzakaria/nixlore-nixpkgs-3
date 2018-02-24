@@ -1,27 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] android sdk, libibert, libbfd: Clean ups
-Date: Sat, 24 Feb 2018 04:07:24 +0000
-Message-ID: <35441.rc170410483@nixpkgs.nixlore.dev>
-In-Reply-To: <35441@nixpkgs.nixlore.dev>
-References: <35441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notmuch: Fix configure invocation
+Date: Sat, 24 Feb 2018 04:26:42 +0000
+Message-ID: <35442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35441#discussion_r170410483
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35442
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/bootstrap.nix b/pkgs/development/compilers/openjdk/bootstrap.nix
-> @@ -40,13 +41,13 @@ let
-> [...]
-> -      patchelf --set-rpath "${glibc.out}/lib:$LIBDIRS" $i || true
-> +      patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux*.so.2 $i || true
-> +      patchelf --set-rpath "${stdenv.cc.libc}/lib:$LIBDIRS" $i || true
->      done
->  
->      find $out -name \*.so\* | while read lib; do
-> -      patchelf --set-interpreter ${glibc.out}/lib/ld-linux*.so.2 $lib || true
-> -      patchelf --set-rpath "${glibc.out}/lib:${stdenv.cc.cc.lib}/lib:$LIBDIRS" $lib || true
+###### Motivation for this change
+Notmuch currently doesn't build.
 
-Is this OK?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35442
+base-commit: 02ba80a3393c3fdeae697a3146dbcc8448b9c4a6
