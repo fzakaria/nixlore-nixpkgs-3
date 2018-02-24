@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avidemux: rewrite derivation
-Date: Sat, 24 Feb 2018 10:26:29 +0000
-Message-ID: <35080.c368218379@nixpkgs.nixlore.dev>
-In-Reply-To: <35080@nixpkgs.nixlore.dev>
-References: <35080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: 1.11 -> 1.13
+Date: Sat, 24 Feb 2018 10:28:19 +0000
+Message-ID: <35324.c368218486@nixpkgs.nixlore.dev>
+In-Reply-To: <35324@nixpkgs.nixlore.dev>
+References: <35324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35080#issuecomment-368218379
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35324#issuecomment-368218486
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great @abbradar .
-Btw is there anything that keeps us from merging? :)
+Ah, right.  I thought you just retargeted the PR without any commit changes.
