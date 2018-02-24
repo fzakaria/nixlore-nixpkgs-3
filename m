@@ -1,25 +1,19 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: Calibre with plugins
-Date: Sat, 24 Feb 2018 09:51:52 +0000
-Message-ID: <35457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.magic-wormhole: 0.10.4 -> 0.10.5
+Date: Sat, 24 Feb 2018 09:55:10 +0000
+Message-ID: <35175.rc170417436@nixpkgs.nixlore.dev>
+In-Reply-To: <35175.rc170414770@nixpkgs.nixlore.dev>
+References: <35175@nixpkgs.nixlore.dev> <35175.rc170414770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35457
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35175#discussion_r170417436
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calibre supports plugins, and it is designed to be modified with a large collection of plugins. Currently, I can install plugins normally with `calibre-customize -a someplugin.zip` and it installs it under my home directory. However, I would like to manage the installation and updating of these plugins with nix.
+> diff --git a/pkgs/development/python-modules/magic-wormhole/transit-relay.nix b/pkgs/development/python-modules/magic-wormhole/transit-relay.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildPythonPackage, fetchPypi, twisted, mock }:
 
-I'm not entirely sure how to achieve this, if even possible. Perhaps, Calibre derivation could have an option `plugins` which is a list of nix packages that are Calibre plugins. Those zip files would then be added under `lib/calibre/calibre/plugins/` in Calibre nix store (not sure though if the plugins work if added there, or is it builtin plugins only). Or `calibreWithPlugins` which would combine `calibre` package and the plugins and wraps them as a one Calibre package.
-
-I'll just put here a few plugins I'm interested in:
-- https://github.com/aroig/metadata-sources
-- https://github.com/aroig/metadata-readers
-- https://www.mobileread.com/forums/showpost.php?p=3339191&postcount=1
-
-I could work on this but it's a bit unclear to me what would be the best way to implement this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35457
+done
