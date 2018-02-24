@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sequeler: init at 0.5.3
-Date: Sat, 24 Feb 2018 19:47:16 +0000
-Message-ID: <35472.rc170430594@nixpkgs.nixlore.dev>
-In-Reply-To: <35472.rc170424218@nixpkgs.nixlore.dev>
-References: <35472@nixpkgs.nixlore.dev> <35472.rc170424218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.TextBibTeX: fix dylib path for Darwin
+Date: Sat, 24 Feb 2018 19:48:15 +0000
+Message-ID: <35438.c368254569@nixpkgs.nixlore.dev>
+In-Reply-To: <35438@nixpkgs.nixlore.dev>
+References: <35438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472#discussion_r170430594
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35438#issuecomment-368254569
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Alecaddd";
-> +    repo = "sequeler";
-> +    rev = "v${version}";
-> +    sha256 = "0m5zwl9jfdl1dzd1ymlwx7rx5cr9fdx06sbnidaajh33z02zaph0";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig vala ];
-
-It is depends on the order, I think. See my package above.
+I'm no good with Darwin stuff.
