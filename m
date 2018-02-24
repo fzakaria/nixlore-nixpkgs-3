@@ -1,27 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geeqie: 1.3 -> 1.4
-Date: Sat, 24 Feb 2018 15:14:51 +0000
-Message-ID: <35462.rc170423607@nixpkgs.nixlore.dev>
-In-Reply-To: <35462.patch.a3f856b85dba@nixpkgs.nixlore.dev>
-References: <35462@nixpkgs.nixlore.dev> <35462.patch.a3f856b85dba@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sequeler: init at 0.5.3
+Date: Sat, 24 Feb 2018 15:15:06 +0000
+Message-ID: <35472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35462#discussion_r170423607
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
-> @@ -1,23 +1,24 @@
-> [...]
->    };
->  
-> -  preConfigure = "./autogen.sh";
-> +  # Do not build the changelog as this requires markdown.
-> +  patches = [ ./geeqie-no-changelog.patch ];
->  
-> -  configureFlags = [ "--enable-gps" ];
-> +  preConfigure = "./autogen.sh";
+###### Motivation for this change
+It seems like a nice package.
 
-I think you are supposed to add `NOCONFIGURE=1` before `./autogen.sh`. That way configuration will actually be done during `configurePhase`.
+*cc* @jtojnar maybe?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35472
+base-commit: f027e82e76dd258583d3903e09e14ff31b26835f
