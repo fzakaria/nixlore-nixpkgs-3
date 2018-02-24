@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "boronine" <boronine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv, bash: fixing info pages and stuff
-Date: Sat, 24 Feb 2018 02:49:50 +0000
-Message-ID: <35071.r99099303@nixpkgs.nixlore.dev>
-In-Reply-To: <35071@nixpkgs.nixlore.dev>
-References: <35071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.TextBibTeX: fix dylib path for Darwin
+Date: Sat, 24 Feb 2018 02:49:55 +0000
+Message-ID: <35438.c368192984@nixpkgs.nixlore.dev>
+In-Reply-To: <35438@nixpkgs.nixlore.dev>
+References: <35438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35071#pullrequestreview-99099303
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35438#issuecomment-368192984
+X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I like the look of this a lot! Would you mind making the stage naming in Darwin work the same way? (I think it only names cc-wrapper right now or something.)
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Forgot to patch `.bundle` file in original commit. Fixed and re-tested.
