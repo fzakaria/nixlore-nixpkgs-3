@@ -1,39 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] advancecomp: 2.0 -> 2.1
-Date: Sat, 24 Feb 2018 22:22:47 +0000
-Message-ID: <35493.patch.7bfccd7c24db@nixpkgs.nixlore.dev>
-In-Reply-To: <35493@nixpkgs.nixlore.dev>
-References: <35493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks: point to udisks2
+Date: Sat, 24 Feb 2018 22:24:03 +0000
+Message-ID: <35492.c368265083@nixpkgs.nixlore.dev>
+In-Reply-To: <35492@nixpkgs.nixlore.dev>
+References: <35492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35493/commits/7bfccd7c24dbd052029523228d0fab1f94027470
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35492#issuecomment-368265083
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update; builds on NixOS
----
- pkgs/tools/compression/advancecomp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35492&attempt_id=e9cb82cb-6e58-4793-b6cf-2a36173808e1)
 
-diff --git a/pkgs/tools/compression/advancecomp/default.nix b/pkgs/tools/compression/advancecomp/default.nix
-index 31ce1a986fb0..db1e1dbfd857 100644
---- a/pkgs/tools/compression/advancecomp/default.nix
-+++ b/pkgs/tools/compression/advancecomp/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "advancecomp-${version}";
--  version = "2.0";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "amadvance";
-     repo = "advancecomp";
-     rev = "v${version}";
--    sha256 = "1lvrcxcxbxac47j0ml11nikx38zan7bbr3dfjssm52r5v4cmh8j9";
-+    sha256 = "1pd6czamamrd0ppk5a3a65hcgdlqwja98aandhqiajhnibwldv8x";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Partial log (click to expand)
+```
+Package ‘spacefm-1.0.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/spacefm/default.nix:38 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
