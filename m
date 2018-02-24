@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gthumb: fixed mime types
-Date: Sat, 24 Feb 2018 13:31:52 +0000
-Message-ID: <35456.c368228700@nixpkgs.nixlore.dev>
-In-Reply-To: <35456@nixpkgs.nixlore.dev>
-References: <35456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/tomcat: allow verbatim config override
+Date: Sat, 24 Feb 2018 13:31:54 +0000
+Message-ID: <35443.rc170421313@nixpkgs.nixlore.dev>
+In-Reply-To: <35443.rc170421294@nixpkgs.nixlore.dev>
+References: <35443@nixpkgs.nixlore.dev> <35443.rc170421294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35456#issuecomment-368228700
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35443#discussion_r170421313
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35456&attempt_id=db98c23b-04d8-47ac-8b83-4a6d45e7bf54)
+> diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+> @@ -275,94 +292,80 @@ in
+> [...]
+> +        User = cfg.user;
+> +        Environment=[
+> +          "CATALINA_BASE=${cfg.baseDir}"
+> +          "CATALINA_PID=/run/tomcat/tomcat.pid"
+> +          "JAVA_HOME=${cfg.jdk}"
+> +          "CATALINA_OPTS=${cfg.catalinaOpts}"
+> +          "ERRFILE=SYSLOG"
+> +          "OUTFILE=SYSLOG"
 
-Partial log (click to expand)
-```
-[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGForeignObjectElement.cpp.o
-[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGGElement.cpp.o
-[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGGlyphElement.cpp.o
-[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGGlyphRefElement.cpp.o
-[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGGradientElement.cpp.o
-[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGGraphicsElement.cpp.o
-[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGHKernElement.cpp.o
-building of '/nix/store/w97rh4yqvkcljgzl705bhhl1v55pq9jd-webkitgtk-2.18.6.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/6dq1q4krix47yrigpibcr76ir7sin8d2-gthumb-3.6.0.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/6dq1q4krix47yrigpibcr76ir7sin8d2-gthumb-3.6.0.drv' failed
-```
+Changing the logging scheme, should be probably guarded by `stateVersion`
