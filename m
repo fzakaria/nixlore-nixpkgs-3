@@ -1,15 +1,33 @@
-From: "boronine" <boronine@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildPerlModule` broken on Darwin due to shebang character limit
-Date: Sat, 24 Feb 2018 02:37:21 +0000
-Message-ID: <35353.c368192166@nixpkgs.nixlore.dev>
-In-Reply-To: <35353@nixpkgs.nixlore.dev>
-References: <35353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] janeStreet: 0.9.0 -> 0.10.0 [WIP]
+Date: Sat, 24 Feb 2018 02:44:36 +0000
+Message-ID: <35439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35353#issuecomment-368192166
-X-GitHub-Login: boronine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35439
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second bug fixed here: https://github.com/NixOS/nixpkgs/pull/35438
+###### Motivation for this change
+
+Attempt to update janeStreet packages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35439
+base-commit: 9d937e3fc8013f335ca5c2de94de26a00b6d84d7
