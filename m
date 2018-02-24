@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python bibtexparser broken on unstable
-Date: Sat, 24 Feb 2018 23:36:08 +0000
-Message-ID: <35430.c368269088@nixpkgs.nixlore.dev>
-In-Reply-To: <35430@nixpkgs.nixlore.dev>
-References: <35430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciinema: 1.4.0 -> 2.0.0
+Date: Sat, 24 Feb 2018 23:40:27 +0000
+Message-ID: <35503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35430#issuecomment-368269088
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35503
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please try if this is fixed in staging?
+Semi-automatic update
+- [x] built on NixOS
+- [x] ran and tested binary on NixOS version also matches 2.0.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35503
+base-commit: 48283de6419313a488c129815f7015174ce8db44
