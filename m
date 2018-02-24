@@ -1,30 +1,42 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gthumb: fixed mime types
-Date: Sat, 24 Feb 2018 09:51:01 +0000
-Message-ID: <35456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gthumb: fixed mime types
+Date: Sat, 24 Feb 2018 09:51:02 +0000
+Message-ID: <35456.patch.114a8f159b62@nixpkgs.nixlore.dev>
+In-Reply-To: <35456@nixpkgs.nixlore.dev>
+References: <35456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35456/commits/114a8f159b6226d48e04b49c180b009d272de176
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed #35216
-Related to #12280
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/gthumb/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35456
-base-commit: 4caf9dc1c7d2d744aeee7cb8c3bb9d26b5851a30
+diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
+index 161e89151249..0b461e1109c7 100644
+--- a/pkgs/applications/graphics/gthumb/default.nix
++++ b/pkgs/applications/graphics/gthumb/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv,  fetchurl, gnome3, itstool, libxml2, pkgconfig, intltool,
+   exiv2, libjpeg, libtiff, gstreamer, libraw, libsoup, libsecret,
+   libchamplain, librsvg, libwebp, json_glib, webkit, lcms2, bison,
+-  flex, hicolor_icon_theme, wrapGAppsHook }:
++  flex, hicolor_icon_theme, wrapGAppsHook, shared_mime_info }:
+ 
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared_mime_info}/share")
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Apps/gthumb;
+     description = "Image browser and viewer for GNOME";
