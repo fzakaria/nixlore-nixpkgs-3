@@ -1,81 +1,87 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sequeler: init at 0.5.3
-Date: Sat, 24 Feb 2018 15:15:08 +0000
-Message-ID: <35472.patch.5a20ebb79f38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequeler: init at 0.5.3
+Date: Sat, 24 Feb 2018 15:18:14 +0000
+Message-ID: <35472.c368235256@nixpkgs.nixlore.dev>
 In-Reply-To: <35472@nixpkgs.nixlore.dev>
 References: <35472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472/commits/5a20ebb79f38c0784195525cd33f45b6ca8a0c39
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35472#issuecomment-368235256
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sequeler/default.nix | 40 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 +++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/misc/sequeler/default.nix
+This was my attempt at packaging it few days ago:
 
-diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
-new file mode 100644
-index 000000000000..9c86c6090a6a
+```patch
 --- /dev/null
 +++ b/pkgs/applications/misc/sequeler/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub
-+, cmake, ninja, pkgconfig, vala, gobjectIntrospection, gettext, wrapGAppsHook
-+, gtk3, glib, granite, libgee, libgda, gtksourceview, libxml2 }:
+@@ -0,0 +1,55 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, ninja
++, pkgconfig
++, vala
++, gettext
++, libxml2
++, gobjectIntrospection
++, wrapGAppsHook
++, gtk3
++, glib
++, granite
++, gnome3
++}:
 +
-+
-+let
-+  version = "0.5.3";
-+  sqlGda = libgda.override {
-+    mysqlSupport = true;
-+    postgresSupport = true;
-+  };
-+
-+in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
 +  name = "sequeler-${version}";
++  version = "0.5.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "Alecaddd";
 +    repo = "sequeler";
 +    rev = "v${version}";
-+    sha256 = "0m5zwl9jfdl1dzd1ymlwx7rx5cr9fdx06sbnidaajh33z02zaph0";
++    sha256 = "1gphmd56kib757rwblsx9m2a4qqbm6pm9bjj8mh5xcc9jhws9vrj";
 +  };
 +
-+  nativeBuildInputs = [ cmake ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook ];
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkgconfig
++    vala
++    gobjectIntrospection
++    gettext
++    wrapGAppsHook
++  ];
 +
-+  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 ];
++  buildInputs = [
++    gtk3
++    glib
++    granite
++    gnome3.libgee
++    libxml2 # required by libgda
++    gnome3.libgda
++    gnome3.gtksourceview
++  ];
 +
 +  meta = with stdenv.lib; {
 +    description = "Friendly SQL Client";
-+    longDescription = ''
-+      Sequeler is a native Linux SQL client built in Vala and Gtk. It allows you
-+      to connect to your local and remote databases, write SQL in a handy text
-+      editor with language recognition, and visualize SELECT results in a
-+      Gtk.Grid Widget.
-+    '';
-+    homepage = https://github.com/Alecaddd/sequeler;
++    homepage =  https://github.com/Alecaddd/sequeler;
++    maintainers = with maintainers; [ jtojnar ];
 +    license = licenses.gpl3;
-+    maintainers = [ maintainers.etu ];
 +    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f0827e4839d..b1b8ab57eec6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20712,6 +20712,10 @@ with pkgs;
+@@ -4606,6 +4606,8 @@
  
-   iterm2 = callPackage ../applications/misc/iterm2 {};
+   seqdiag = pythonPackages.seqdiag;
  
-+  sequeler = callPackage ../applications/misc/sequeler {
-+    inherit (gnome3) gtksourceview libgda libgee;
-+  };
++  sequeler = callPackage ../applications/misc/sequeler { };
 +
-   sequelpro = callPackage ../applications/misc/sequelpro {};
+   screenfetch = callPackage ../tools/misc/screenfetch { };
  
-   maphosts = callPackage ../tools/networking/maphosts {};
+   sg3_utils = callPackage ../tools/system/sg3_utils { };
+```
