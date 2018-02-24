@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grass: compiles with libLAS
-Date: Fri, 23 Feb 2018 19:05:26 +0000
-Message-ID: <29082.c368107860@nixpkgs.nixlore.dev>
-In-Reply-To: <29082@nixpkgs.nixlore.dev>
-References: <29082@nixpkgs.nixlore.dev>
+Subject: Re: ZHF for darwin 17.09
+Date: Sat, 24 Feb 2018 13:56:15 +0000
+Message-ID: <29221.c368230061@nixpkgs.nixlore.dev>
+In-Reply-To: <29221@nixpkgs.nixlore.dev>
+References: <29221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29082#issuecomment-368107860
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29221#issuecomment-368230061
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a rebase
+We'll soon start another round for 18.03.
