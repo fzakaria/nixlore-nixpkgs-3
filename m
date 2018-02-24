@@ -1,31 +1,52 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exiftool: 10.60 -> 10.80
-Date: Sat, 24 Feb 2018 09:31:33 +0000
-Message-ID: <35455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exiftool: 10.60 -> 10.80
+Date: Sat, 24 Feb 2018 09:31:34 +0000
+Message-ID: <35455.patch.045046389a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <35455@nixpkgs.nixlore.dev>
+References: <35455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35455/commits/045046389a9ccd98cc76c7947e3b95cd8c817b9e
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.sno.phy.queensu.ca/~phil/exiftool/history.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35455
-base-commit: cd550944a29bbf06eecca16d8d0a86de0f1b4b19
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ee87a49185fd..f86c8320c256 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6318,7 +6318,7 @@ let self = _self // overrides; _self = with self; {
+       description = "Create user interfaces directly from Glade XML files";
+     };
+   };
+-  
++
+   Gtk2TrayIcon = buildPerlPackage rec {
+     name = "Gtk2-TrayIcon-0.06";
+     src = fetchurl {
+@@ -7458,16 +7458,16 @@ let self = _self // overrides; _self = with self; {
+ 
+   ImageExifTool = buildPerlPackage rec {
+     name = "Image-ExifTool-${version}";
+-    version = "10.60";
++    version = "10.80";
+ 
+     src = fetchurl {
+-      url = "http://www.sno.phy.queensu.ca/~phil/exiftool/${name}.tar.gz";
+-      sha256 = "1ymcnxf8miw0c1nadpxmvzabmaz837afrwp1k5khhv0s1vv8h2fz";
++      url = "https://www.sno.phy.queensu.ca/~phil/exiftool/${name}.tar.gz";
++      sha256 = "14rwr5wk2snqv4yva6fax1gfsdv88941n237m0wyzn3n0xh9dy5w";
+     };
+ 
+     meta = with stdenv.lib; {
+       description = "ExifTool, a tool to read, write and edit EXIF meta information";
+-      homepage = http://www.sno.phy.queensu.ca/~phil/exiftool/;
++      homepage = https://www.sno.phy.queensu.ca/~phil/exiftool/;
+ 
+       longDescription = ''
+         ExifTool is a platform-independent Perl library plus a command-line
