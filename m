@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redundant option for specifying ip address?
-Date: Sat, 24 Feb 2018 11:35:27 +0000
-Message-ID: <34257.c368222307@nixpkgs.nixlore.dev>
-In-Reply-To: <34257@nixpkgs.nixlore.dev>
-References: <34257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [WIP] Proof of concept: Provide default libGL aliases
+Date: Sat, 24 Feb 2018 15:33:29 +0000
+Message-ID: <34461.c368236341@nixpkgs.nixlore.dev>
+In-Reply-To: <34461@nixpkgs.nixlore.dev>
+References: <34461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34257#issuecomment-368222307
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34461#issuecomment-368236341
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR has been merged. In 18.03 the only options will be `networking.interfaces.<name?>.ipv{4,6}.addresses`.
+@vcunat I perform libGL/libGLU transition for most packages. Take a look please.  This PR shouldn't affect most hashes
