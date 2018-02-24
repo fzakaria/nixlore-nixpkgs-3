@@ -1,35 +1,198 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing,qsyncthingtray: remove syncthing-inotify
-Date: Sat, 24 Feb 2018 00:10:23 +0000
-Message-ID: <35432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing,qsyncthingtray: remove syncthing-inotify
+Date: Sat, 24 Feb 2018 00:10:24 +0000
+Message-ID: <35432.patch.5643128ff2ad@nixpkgs.nixlore.dev>
+In-Reply-To: <35432@nixpkgs.nixlore.dev>
+References: <35432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35432/commits/5643128ff2ad22e5011747b63ba1f70e034c80d6
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-syncthing-inotify is deprecated and replaced by the new syncthing "fswatcher" feature.
-
-Fixes #34957
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+syncthing-inotify is replaced by the new syncthing "fswatcher" feature.
 ---
+ .../modules/services/networking/syncthing.nix | 30 ++++-----------
+ .../misc/qsyncthingtray/default.nix           |  3 +-
+ .../networking/syncthing/inotify-deps.nix     | 21 -----------
+ .../networking/syncthing/inotify.nix          | 37 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 8 insertions(+), 85 deletions(-)
+ delete mode 100644 pkgs/applications/networking/syncthing/inotify-deps.nix
+ delete mode 100644 pkgs/applications/networking/syncthing/inotify.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35432
-base-commit: 7d37688d66bf830767ae39724406abd78347fcfb
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index dcdc203bdc62..e485c073cbdd 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -16,12 +16,6 @@ in {
+         available on http://127.0.0.1:8384/.
+       '';
+ 
+-      useInotify = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = "Provide syncthing-inotify as a service.";
+-      };
+-
+       systemService = mkOption {
+         type = types.bool;
+         default = true;
+@@ -90,6 +84,12 @@ in {
+     };
+   };
+ 
++  imports = [
++    (mkRemovedOptionModule ["services" "syncthing" "useInotify"] ''
++      This option was removed because syncthing now has the inotify functionality included under the name "fswatcher".
++      It can be enabled on a per-folder basis through the webinterface.
++    '')
++  ];
+ 
+   ###### implementation
+ 
+@@ -100,8 +100,7 @@ in {
+       allowedUDPPorts = [ 21027 ];
+     };
+ 
+-    systemd.packages = [ pkgs.syncthing ]
+-                       ++ lib.optional cfg.useInotify pkgs.syncthing-inotify;
++    systemd.packages = [ pkgs.syncthing ];
+ 
+     users = mkIf (cfg.user == defaultUser) {
+       extraUsers."${defaultUser}" =
+@@ -125,7 +124,6 @@ in {
+           STNOUPGRADE = "yes";
+           inherit (cfg) all_proxy;
+         } // config.networking.proxy.envVars;
+-        wants = mkIf cfg.useInotify [ "syncthing-inotify.service" ];
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           Restart = "on-failure";
+@@ -141,20 +139,6 @@ in {
+       syncthing-resume = {
+         wantedBy = [ "suspend.target" ];
+       };
+-
+-      syncthing-inotify = mkIf (cfg.systemService && cfg.useInotify) {
+-        description = "Syncthing Inotify File Watcher service";
+-        after = [ "network.target" "syncthing.service" ];
+-        requires = [ "syncthing.service" ];
+-        wantedBy = [ "multi-user.target" ];
+-        serviceConfig = {
+-          SuccessExitStatus = "2";
+-          RestartForceExitStatus = "3";
+-          Restart = "on-failure";
+-          User = cfg.user;
+-          ExecStart = "${pkgs.syncthing-inotify.bin}/bin/syncthing-inotify -home=${cfg.dataDir} -logflags=0";
+-        };
+-      };
+     };
+   };
+ }
+diff --git a/pkgs/applications/misc/qsyncthingtray/default.nix b/pkgs/applications/misc/qsyncthingtray/default.nix
+index 763435da564d..88628c63c9ce 100644
+--- a/pkgs/applications/misc/qsyncthingtray/default.nix
++++ b/pkgs/applications/misc/qsyncthingtray/default.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation, stdenv, lib, fetchFromGitHub, fetchpatch, procps ? null
+ , qtbase, qtwebengine, qtwebkit
+ , cmake
+-, syncthing, syncthing-inotify ? null
++, syncthing
+ , preferQWebView ? false
+ , preferNative   ? true }:
+ 
+@@ -34,7 +34,6 @@ mkDerivation rec {
+     ${lib.optionalString stdenv.isLinux ''
+       substituteInPlace includes/platforms/linux/posixUtils.hpp \
+         --replace '"/usr/local/bin/syncthing"'         '"${syncthing}/bin/syncthing"' \
+-        --replace '"/usr/local/bin/syncthing-inotify"' '"${syncthing-inotify}/bin/syncthing-inotify"' \
+         --replace '"pgrep -x'                          '"${procps}/bin/pgrep -x'
+     ''}
+ 
+diff --git a/pkgs/applications/networking/syncthing/inotify-deps.nix b/pkgs/applications/networking/syncthing/inotify-deps.nix
+deleted file mode 100644
+index e5e554db67b8..000000000000
+--- a/pkgs/applications/networking/syncthing/inotify-deps.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.0
+-[
+-  {
+-    goPackagePath = "github.com/syncthing/syncthing";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/syncthing/syncthing";
+-      rev = "d0061c172caecd3baf61f3ff720f56fdb805186e";
+-      sha256 = "08cn0ym4arjppbnfn2b37crarwmiqbj4yjr7kinhdxx9gqm5wkj1";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/sys";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/sys";
+-      rev = "fb4cac33e3196ff7f507ab9b2d2a44b0142f5b5a";
+-      sha256 = "1y5lx3f7rawfxrqg0s2ndgbjjjaml3rn3f27h9w9c5mw3xk7lrgj";
+-    };
+-  }
+-]
+diff --git a/pkgs/applications/networking/syncthing/inotify.nix b/pkgs/applications/networking/syncthing/inotify.nix
+deleted file mode 100644
+index e33501a17158..000000000000
+--- a/pkgs/applications/networking/syncthing/inotify.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  name = "syncthing-inotify-${version}";
+-  version = "0.8.6";
+-
+-  goPackagePath = "github.com/syncthing/syncthing-inotify";
+-
+-  src = fetchFromGitHub {
+-    owner  = "syncthing";
+-    repo   = "syncthing-inotify";
+-    rev    = "v${version}";
+-    sha256 = "0z1zpb7av4q5nj2d4yda9jcbjdz4yj3823c29y73yf0gfp26lppl";
+-  };
+-
+-  goDeps = ./inotify-deps.nix;
+-
+-  postInstall = ''
+-    mkdir -p $bin/lib/systemd/{system,user}
+-
+-    substitute $src/etc/linux-systemd/system/syncthing-inotify@.service \
+-               $bin/lib/systemd/system/syncthing-inotify@.service \
+-               --replace /usr/bin/syncthing-inotify $bin/bin/syncthing-inotify
+-
+-    substitute $src/etc/linux-systemd/user/syncthing-inotify.service \
+-               $bin/lib/systemd/user/syncthing-inotify.service \
+-               --replace /usr/bin/syncthing-inotify $bin/bin/syncthing-inotify
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/syncthing/syncthing-inotify;
+-    description = "File watcher intended for use with Syncthing";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ joko peterhoeg ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a537468db5a..b91dc7535dfc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17525,8 +17525,6 @@ with pkgs;
+ 
+   syncthing-gtk = python2Packages.callPackage ../applications/networking/syncthing-gtk { };
+ 
+-  syncthing-inotify = callPackage ../applications/networking/syncthing/inotify.nix { };
+-
+   syncthing-tray = callPackage ../applications/misc/syncthing-tray { };
+ 
+   # linux only by now
