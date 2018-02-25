@@ -1,38 +1,59 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] audacity: 2.2.1 -> 2.2.2
-Date: Sun, 25 Feb 2018 19:53:42 +0000
-Message-ID: <35579.patch.6f5edbc410be@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] gnu-efi: Fix aarch64 cross-build
+Date: Sun, 25 Feb 2018 19:53:43 +0000
+Message-ID: <35579.patch.0ac6d4aeb6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/6f5edbc410beccccc2010c5d10eff62712bd9d6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/0ac6d4aeb6ae3cb2bd1ad402fd165396e263c251
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update; builds on NixOS
 ---
- pkgs/applications/audio/audacity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/systems/inspect.nix                        |  3 ++-
+ pkgs/development/libraries/gnu-efi/default.nix | 15 ++++++++-------
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-index 100bb1c54fd1..b0c47972e385 100644
---- a/pkgs/applications/audio/audacity/default.nix
-+++ b/pkgs/applications/audio/audacity/default.nix
-@@ -7,12 +7,12 @@
- with stdenv.lib;
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index fd4128c586df..63311a9703de 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -38,7 +38,8 @@ rec {
  
- stdenv.mkDerivation rec {
--  version = "2.2.1";
-+  version = "2.2.2";
-   name = "audacity-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/audacity/audacity/archive/Audacity-${version}.tar.gz";
--    sha256 = "1n05r8b4rnf9fas0py0is8cm97s3h65dgvqkk040aym5d1x6wd7z";
-+    sha256 = "18q7i77ynihx7xp45lz2lv0k0wrh6736pcrivlpwrxjgbvyqx7km";
+     Kexecable    = map (family: { kernel = kernels.linux; cpu.family = family; })
+                      [ "x86" "arm" "aarch64" "mips" ];
+-    Efi          = map (family: { cpu.family = family; }) [ "x86" "arm" ];
++    Efi          = map (family: { cpu.family = family; })
++                     [ "x86" "arm" "aarch64" ];
    };
  
-   preConfigure = /* we prefer system-wide libs */ ''
+   matchAnyAttrs = patterns:
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index 6691928c021e..a46abe3b4f7c 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -15,13 +15,14 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "PREFIX=\${out}"
+-    "CC=gcc"
+-    "AS=as"
+-    "LD=ld"
+-    "AR=ar"
+-    "RANLIB=ranlib"
+-    "OBJCOPY=objcopy"
+-  ] ++ stdenv.lib.optional stdenv.isArm "ARCH=arm";
++    "CC=${stdenv.cc.targetPrefix}gcc"
++    "AS=${stdenv.cc.targetPrefix}as"
++    "LD=${stdenv.cc.targetPrefix}ld"
++    "AR=${stdenv.cc.targetPrefix}ar"
++    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
++    "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
++  ] ++ stdenv.lib.optional stdenv.isArm "ARCH=arm"
++    ++ stdenv.lib.optional stdenv.isAarch64 "ARCH=aarch64";
+ 
+   meta = with stdenv.lib; {
+     description = "GNU EFI development toolchain";
