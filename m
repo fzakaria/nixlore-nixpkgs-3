@@ -1,17 +1,16 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] installer: Makes iso image compatible with *wrong* UEFI.
-Date: Sun, 25 Feb 2018 05:35:47 +0000
-Message-ID: <35528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] installer: Makes iso image compatible with *wrong* UEFI.
+Date: Sun, 25 Feb 2018 05:35:48 +0000
+Message-ID: <35528.patch.290f0f0451d0@nixpkgs.nixlore.dev>
+In-Reply-To: <35528@nixpkgs.nixlore.dev>
+References: <35528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35528/commits/290f0f0451d0525a0b0da0811ceac8ae83c14889
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 This change will help users with arguably broken UEFI implementations.
 It has been reported that at least one specific motherboard has this
@@ -37,20 +36,22 @@ See:
 
   * https://wiki.archlinux.org/index.php/Unified_Extensible_Firmware_Interface#UEFI_boot_loader_does_not_show_up_in_firmware_menu
   * https://logs.nix.samueldr.com/nixos/2018-02-25#1519530841-1519530628;
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I couldn't verify whether the installer would boot on such hardware, but the file is at the expected location.
 ---
+ nixos/modules/installer/cd-dvd/iso-image.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35528
-base-commit: 3c57e770cf7756804ca51ce75ea235705c170c71
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index 811449e9fe7e..befe2f29031b 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -81,6 +81,10 @@ let
+     cp -v ${pkgs.systemd}/lib/systemd/boot/efi/systemd-boot${targetArch}.efi $out/EFI/boot/boot${targetArch}.efi
+     mkdir -p $out/loader/entries
+ 
++    # Compatibility with *bad UEFI*
++    mkdir -p $out/EFI/Microsoft/Boot
++    cp $out/EFI/boot/boot${targetArch}.efi $out/EFI/Microsoft/Boot/bootmgfw.efi
++
+     cat << EOF > $out/loader/entries/nixos-iso.conf
+     title NixOS ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}
+     linux /boot/${config.system.boot.loader.kernelFile}
