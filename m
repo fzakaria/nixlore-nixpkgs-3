@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: Fix for HFS+ 1s date resolution issue
-Date: Sat, 24 Feb 2018 21:31:00 +0000
-Message-ID: <34878.merged.1519507860@nixpkgs.nixlore.dev>
-In-Reply-To: <34878@nixpkgs.nixlore.dev>
-References: <34878@nixpkgs.nixlore.dev>
+Subject: Re: hwdb fails to build during nixos-rebuild on 17.09 channel
+Date: Sun, 25 Feb 2018 06:11:00 +0000
+Message-ID: <35020.c368286447@nixpkgs.nixlore.dev>
+In-Reply-To: <35020@nixpkgs.nixlore.dev>
+References: <35020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34878
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35020#issuecomment-368286447
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6ad745209fd03543d59f5ef60487e3afbdcf49f6.
+A `nix-store --verify --repair`  or `nix-store --repair-path` though I would expect to fix such issues.
