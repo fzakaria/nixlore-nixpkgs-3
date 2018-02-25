@@ -1,39 +1,77 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] btrfs-progs: Fix cross-compiling
-Date: Sun, 25 Feb 2018 19:53:03 +0000
-Message-ID: <35579.patch.c2911034c32c@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] rtl8814au: init at 4.3.21
+Date: Sun, 25 Feb 2018 19:53:04 +0000
+Message-ID: <35579.patch.0ab8bf61affb@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/c2911034c32c25e3588f5fdfd9b1a3097076aacb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/0ab8bf61affb83ebe1a32e4b0854c59b8f0e70bc
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/btrfs-progs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/rtl8814au/default.nix | 38 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/rtl8814au/default.nix
 
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index 46c5bc6071f5..fb24e1394b7b 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
-     sha256 = "1palnddw3d50kyflwk1j4xapbc6jniid6j5i9dsr8l8a7nkv7ich";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [
--    attr acl zlib libuuid e2fsprogs lzo
--    asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt zstd
-+  nativeBuildInputs = [
-+    pkgconfig asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt
-   ];
- 
-+  buildInputs = [ attr acl zlib libuuid e2fsprogs lzo zstd ];
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+new file mode 100644
+index 000000000000..b4da1da3d90a
+--- /dev/null
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub, fetchpatch, kernel }:
 +
-   # gcc bug with -O1 on ARM with gcc 4.8
-   # This should be fine on all platforms so apply universally
-   patchPhase = "sed -i s/-O1/-O2/ configure";
++stdenv.mkDerivation rec {
++  name = "rtl8814au-${kernel.version}-${version}";
++  version = "4.3.21";
++
++  src = fetchFromGitHub {
++    owner = "zebulon2";
++    repo = "rtl8814au";
++    rev = "a58c56a5a6cb99ffb872f07cb67b68197911854f";
++    sha256 = "1ffm67da183nz009gm5v9w1bab081hrm113kk8knl9s5qbqnn13q";
++  };
++
++  buildInputs = kernel.moduleBuildDependencies;
++
++  hardeningDisable = [ "pic" ];
++
++  NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
++
++  prePatch = ''
++    substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
++    substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
++    substituteInPlace ./Makefile --replace /sbin/depmod \#
++    substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  preInstall = ''
++    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  meta = {
++    description = "Realtek 8814AU USB WiFi driver";
++    homepage = https://github.com/zebulon2/rtl8814au;
++    license = stdenv.lib.licenses.gpl2;
++    maintainers = [ stdenv.lib.maintainers.lassulus ];
++    platforms = [ "x86_64-linux" "i686-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8b4e46ceb39..cb7e4073ce60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13257,6 +13257,8 @@ with pkgs;
+ 
+     rtl8812au = callPackage ../os-specific/linux/rtl8812au { };
+ 
++    rtl8814au = callPackage ../os-specific/linux/rtl8814au { };
++
+     rtlwifi_new = callPackage ../os-specific/linux/rtlwifi_new { };
+ 
+     openafs = callPackage ../servers/openafs/module.nix { };
