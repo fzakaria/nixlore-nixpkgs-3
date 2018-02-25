@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "dv-blk" <dv-blk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs as service -> replace emacs by emacsclient in relevant .desktop file
-Date: Sat, 24 Feb 2018 22:30:30 +0000
-Message-ID: <30396.c368265465@nixpkgs.nixlore.dev>
-In-Reply-To: <30396@nixpkgs.nixlore.dev>
-References: <30396@nixpkgs.nixlore.dev>
+Subject: Re: Xserver/awesome buggy video output when changing resolution of screen
+Date: Sun, 25 Feb 2018 20:48:12 +0000
+Message-ID: <30502.c368343183@nixpkgs.nixlore.dev>
+In-Reply-To: <30502@nixpkgs.nixlore.dev>
+References: <30502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30396#issuecomment-368265465
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30502#issuecomment-368343183
+X-GitHub-Login: dv-blk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an attempt to resolve this, a04f052211c36bc797db71871a40d62b4fa3ac3f . However, I have no clue how to test this?
+Thanks for the update! This has been fixed up for me too.
