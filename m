@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfdg: 3.0.2 -> 3.0.9
-Date: Sun, 25 Feb 2018 22:29:03 +0000
-Message-ID: <35585.patch.b69d2795a9e2@nixpkgs.nixlore.dev>
-In-Reply-To: <35585@nixpkgs.nixlore.dev>
-References: <35585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] certstrap: 1.0.1 -> 1.1.1
+Date: Sun, 25 Feb 2018 22:29:26 +0000
+Message-ID: <35586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35585/commits/b69d2795a9e25890e70c08d381da3164793bc6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35586
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +13,17 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 3.0.9 with grep in /nix/store/b7l7794afvg9xgymkd6c3lwk5r4qnahc-cfdg-3.0.9
-- found 3.0.9 in filename of file in /nix/store/b7l7794afvg9xgymkd6c3lwk5r4qnahc-cfdg-3.0.9
----
- pkgs/tools/graphics/cfdg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap -h` got 0 exit code
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap --help` got 0 exit code
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap help` got 0 exit code
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap -v` and found version 1.1.1
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap --version` and found version 1.1.1
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap -h` and found version 1.1.1
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap --help` and found version 1.1.1
+- ran `/nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin/bin/certstrap help` and found version 1.1.1
+- found 1.1.1 with grep in /nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin
+- found 1.1.1 in filename of file in /nix/store/ysm8fw6liwvqvnwk4yds5xz5md7vi42y-certstrap-1.1.1-bin
 
-diff --git a/pkgs/tools/graphics/cfdg/default.nix b/pkgs/tools/graphics/cfdg/default.nix
-index 8c53882ff1b2..a4d49edcb447 100644
---- a/pkgs/tools/graphics/cfdg/default.nix
-+++ b/pkgs/tools/graphics/cfdg/default.nix
-@@ -2,9 +2,9 @@
- 
- stdenv.mkDerivation rec {
-   name = "cfdg-${version}";
--  version = "3.0.2";
-+  version = "3.0.9";
-   src = fetchurl {
--    sha256 = "1pd1hjippbhad8l4s4lsglykh22i24qfrgmnxrsx71bvcqbr356p";
-+    sha256 = "1jqpinz6ri4a2l04mf2z1ljalkdk1m07hj47lqkh8gbf2slfs0jl";
-     url = "http://www.contextfreeart.org/download/ContextFreeSource${version}.tgz";
-   };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35586
+base-commit: 48479b66df73c669ccd1d339f233e88e478f02d7
