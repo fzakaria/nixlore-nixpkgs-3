@@ -1,34 +1,33 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docker: pin go to 1.9
-Date: Sun, 25 Feb 2018 12:57:11 +0000
-Message-ID: <35539.patch.d61a6324616a@nixpkgs.nixlore.dev>
-In-Reply-To: <35539@nixpkgs.nixlore.dev>
-References: <35539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prosody module: add dataDir option
+Date: Sun, 25 Feb 2018 13:03:54 +0000
+Message-ID: <35540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35539/commits/d61a6324616a5f7654a069ee16a6b92b129818b1
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35540
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the version used upstream, see:
-https://github.com/moby/moby/pull/35739
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d9167636d12..bb88737804ff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14925,7 +14925,8 @@ with pkgs;
-   dmtx-utils = callPackage (callPackage ../tools/graphics/dmtx-utils) {
-   };
- 
--  inherit (callPackage ../applications/virtualization/docker { })
-+  # go 1.9 pin until https://github.com/moby/moby/pull/35739
-+  inherit (callPackage ../applications/virtualization/docker { go = go_1_9; })
-     docker_17_12
-     docker_18_02;
- 
+Allow user to use custom path for stateful data directory.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35540
+base-commit: 4e645a2781bfc40ca72221781b62a20f148bc8c0
