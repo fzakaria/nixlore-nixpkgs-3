@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_Merge_pull_request_#35524_from_ryantm/auto-upda?= =?utf-8?q?te/autojump-22.5.0-to-=E2=80=A6?=
-Date: Sun, 25 Feb 2018 19:54:00 +0000
-Message-ID: <35579.patch.3147a257a052@nixpkgs.nixlore.dev>
-In-Reply-To: <35579@nixpkgs.nixlore.dev>
-References: <35579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindfs: 1.12.6 -> 1.13.9
+Date: Sun, 25 Feb 2018 20:12:53 +0000
+Message-ID: <35563.c368340514@nixpkgs.nixlore.dev>
+In-Reply-To: <35563@nixpkgs.nixlore.dev>
+References: <35563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/3147a257a052fb47b2eaf01e48c89612c61a6ca6
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35563#issuecomment-368340514
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3147a257a052fb47b2eaf01e48c89612c61a6ca6 is a merge and has no patch of its own.]
+@ryantm  can you ask for borg access? https://github.com/NixOS/ofborg/pull/83/files
