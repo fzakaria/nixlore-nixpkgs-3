@@ -1,29 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browserpass: 2.0.10 -> 2.0.11
-Date: Sun, 25 Feb 2018 21:28:47 +0000
-Message-ID: <35574.c368346355@nixpkgs.nixlore.dev>
-In-Reply-To: <35574@nixpkgs.nixlore.dev>
-References: <35574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildLuaPackage: propagate modules paths with a setupHook
+Date: Sun, 25 Feb 2018 21:29:13 +0000
+Message-ID: <35580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35574#issuecomment-368346355
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35580
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35574&attempt_id=31d66a03-b7f7-4d3d-8d29-a6cf7d841b13)
+Solves #25830, thanks @orbekk for inspiration with #25846
 
-Partial log (click to expand)
-```
-/private/tmp/nix-build-browserpass-2.0.11.drv-0/go /private/tmp/nix-build-browserpass-2.0.11.drv-0
-/private/tmp/nix-build-browserpass-2.0.11.drv-0
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jjrq26xgwyywwy1p1k1bv4v579fxzvxp-browserpass-2.0.11-bin/lib  /nix/store/jjrq26xgwyywwy1p1k1bv4v579fxzvxp-browserpass-2.0.11-bin/bin
-patching script interpreter paths in /nix/store/jjrq26xgwyywwy1p1k1bv4v579fxzvxp-browserpass-2.0.11-bin
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/jyqnrj77c4h2k13l5x8xsm1ybbmxm9cr-browserpass-2.0.11
-/nix/store/jyqnrj77c4h2k13l5x8xsm1ybbmxm9cr-browserpass-2.0.11/share/go/src/github.com/dannyvankooten/browserpass/install.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
-/nix/store/jjrq26xgwyywwy1p1k1bv4v579fxzvxp-browserpass-2.0.11-bin
-```
+###### Motivation for this change
+
+Tried to use few lua modules with my project with nix-shell, then I hit #25830. Modules are "useless" without proper export paths.
+
+This patch solves exporting properly.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35580
+base-commit: 7817d879eb8ab5fb9807d40aace2b101ed462528
