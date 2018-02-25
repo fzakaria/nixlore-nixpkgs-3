@@ -1,41 +1,34 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auctex: 11.90 -> 12.1
-Date: Sun, 25 Feb 2018 02:38:14 +0000
-Message-ID: <35518.patch.b27eee31ea11@nixpkgs.nixlore.dev>
-In-Reply-To: <35518@nixpkgs.nixlore.dev>
-References: <35518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-wide: autorename gnome packages to use dashes
+Date: Sun, 25 Feb 2018 02:57:12 +0000
+Message-ID: <35519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35518/commits/b27eee31ea11a9eef9f15e7c2a7ed02fbccf841f
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35519
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update; builds on NixOS
----
- pkgs/tools/typesetting/tex/auctex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Closes: https://github.com/NixOS/nixpkgs/issues/32804
 
-diff --git a/pkgs/tools/typesetting/tex/auctex/default.nix b/pkgs/tools/typesetting/tex/auctex/default.nix
-index a0c6a66634b0..1ab009458405 100644
---- a/pkgs/tools/typesetting/tex/auctex/default.nix
-+++ b/pkgs/tools/typesetting/tex/auctex/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, emacs, texlive, ghostscript }:
-  
- let auctex = stdenv.mkDerivation ( rec {
--  version = "11.90";
-+  version = "12.1";
-   name = "${pname}-${version}";
- 
-   # Make this a valid tex(live-new) package;
-@@ -14,7 +14,7 @@ let auctex = stdenv.mkDerivation ( rec {
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${name}.tar.gz";
--    sha256 = "13zimbyar3159arrcklmnmjxjvibrjpkac6d53mfv03pwpc2y8rw";
-+    sha256 = "1d2x59jw42hr81fma195bniqyhvp5ig5q0xmywbkcy59f16wlp69";
-   };
- 
-   buildInputs = [ emacs texlive.combined.scheme-basic ghostscript ];
+The only rebuild should be `plasma-nm`, where patch has been modified.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35519
+base-commit: 20c5476a8bf09330e438f6d083bd4e197fefd17e
