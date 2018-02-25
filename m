@@ -1,31 +1,105 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix mitmproxy
-Date: Sun, 25 Feb 2018 01:45:51 +0000
-Message-ID: <35514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mitmproxy: 2017-10-31 -> 3.0.2
+Date: Sun, 25 Feb 2018 01:45:52 +0000
+Message-ID: <35514.patch.85dda553faf5@nixpkgs.nixlore.dev>
+In-Reply-To: <35514@nixpkgs.nixlore.dev>
+References: <35514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35514/commits/85dda553faf554ee30a4610cdb013a4f7bfe67b3
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#35499 
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using (none)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/mitmproxy/default.nix | 57 ++++++++-------------
+ 1 file changed, 22 insertions(+), 35 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35514
-base-commit: 48283de6419313a488c129815f7015174ce8db44
+diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
+index 131021704a22..c969119e1d76 100644
+--- a/pkgs/tools/networking/mitmproxy/default.nix
++++ b/pkgs/tools/networking/mitmproxy/default.nix
+@@ -1,60 +1,47 @@
+-{ stdenv, fetchpatch, fetchFromGitHub, fetchurl, python3, glibcLocales }:
+-
+-let
+-  # When overrides are not needed, then only remove the contents of this set.
+-  packageOverrides = self: super: {
+-    ldap3 = super.ldap3.overridePythonAttrs (oldAttrs: rec {
+-      version = "2.3";
+-      src = oldAttrs.src.override {
+-        inherit version;
+-        sha256 = "c056b3756076e15aa71c963c7c5a44d5d9bbd430263ee49598d4454223a766ac";
+-      };
+-    });
+-    pyasn1 = super.pyasn1.overridePythonAttrs (oldAttrs: rec {
+-      version = "0.3.7";
+-      src = oldAttrs.src.override {
+-        inherit version;
+-        sha256 = "187f2a66d617683f8e82d5c00033b7c8a0287e1da88a9d577aebec321cad4965";
+-      };
+-    });
+-  };
++{ stdenv, fetchFromGitHub, python3Packages, glibcLocales }:
+ 
+-  pythonPackages = (python3.override {inherit packageOverrides; }).pkgs;
+-in with pythonPackages;
++with python3Packages;
+ 
+ buildPythonPackage rec {
+-  baseName = "mitmproxy";
+-  name = "${baseName}-unstable-2017-10-31";
++  pname = "mitmproxy";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+-    owner = baseName;
+-    repo = baseName;
+-    rev = "80a8eaa708ea31dd9c5e7e1ab6b02c69079039c0";
++    owner  = pname;
++    repo   = pname;
++    rev    = "v${version}";
+     sha256 = "0rvwm11yryzlp3c1i42rk2iv1m38yn6r83k41jb51hwg6wzbwzvw";
+   };
+ 
++  postPatch = ''
++    # remove dependency constraints
++    sed 's/>=\([0-9]\.\?\)\+\( \?, \?<\([0-9]\.\?\)\+\)\?//' -i setup.py
++  '';
++
+   checkPhase = ''
+     export HOME=$(mktemp -d)
++    export LC_CTYPE=en_US.UTF-8
+     # test_echo resolves hostnames
+-    LC_CTYPE=en_US.UTF-8 pytest -k 'not test_echo and not test_find_unclaimed_URLs '
++    pytest -k 'not test_echo and not test_find_unclaimed_URLs '
+   '';
+ 
+   propagatedBuildInputs = [
+     blinker click certifi cryptography
+-    h2 hyperframe
+-    kaitaistruct passlib pyasn1 pyopenssl
+-    pyparsing pyperclip requests ruamel_yaml tornado
+-    urwid brotlipy sortedcontainers ldap3
++    h2 hyperframe kaitaistruct passlib
++    pyasn1 pyopenssl pyparsing pyperclip
++    requests ruamel_yaml tornado urwid
++    brotlipy sortedcontainers ldap3
+   ];
+ 
+   buildInputs = [
+-    beautifulsoup4 flask pytest pytestrunner glibcLocales
++    beautifulsoup4 flask pytest
++    pytestrunner glibcLocales
+   ];
+ 
+   meta = with stdenv.lib; {
+     description = "Man-in-the-middle proxy";
+-    homepage = https://mitmproxy.org/;
+-    license = licenses.mit;
++    homepage    = https://mitmproxy.org/;
++    license     = licenses.mit;
+     maintainers = with maintainers; [ fpletz kamilchm ];
+   };
+ }
