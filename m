@@ -1,41 +1,57 @@
 From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] ghc841 | uri-bytestring: TH boundaries fix author made no PR yet
-Date: Sun, 25 Feb 2018 19:53:33 +0000
-Message-ID: <35579.patch.65169aac881f@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] ghc841 | x509/x509-store: SMP fix PR unmerged
+Date: Sun, 25 Feb 2018 19:53:34 +0000
+Message-ID: <35579.patch.00b24f7a69fd@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/65169aac881f9837380b6e342f056f3c681e6fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/00b24f7a69fd7bc8c76b9298ceafc7bddb29929b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-8.4.x.nix      | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../configuration-ghc-8.4.x.nix               | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index 33221dbfde1a..d6f5b2674492 100644
+index d6f5b2674492..1ba2634ebe42 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -465,6 +465,18 @@ self: super: {
-     prePatch        = "cd core; ";
+@@ -490,6 +490,34 @@ self: super: {
+     };
    });
  
-+  ## Unmerged.  PR: https://github.com/Soostone/uri-bytestring/pull/0
-+  uri-bytestring = overrideCabal super.uri-bytestring (drv: {
-+    ## Setup: Encountered missing dependencies:
-+    ## template-haskell >=2.9 && <2.13
++  ## Unmerged.  PR: https://github.com/vincenthz/hs-certificate/pull/89
++  x509 = overrideCabal super.x509 (drv: {
++    ##     • No instance for (Semigroup DistinguishedName)
++    ##         arising from the superclasses of an instance declaration
++    ##     • In the instance declaration for ‘Monoid DistinguishedName’
 +    src = pkgs.fetchFromGitHub {
-+      owner  = "koenigmaximilian";
-+      repo   = "uri-bytestring";
-+      rev    = "105d5855bbf9c78d1e48394677b42a058e242fc9";
-+      sha256 = "144hr12k0d61zpgxv62vwlzy6bfs01fqh7qr4qsbv457sznmbb9d";
++      owner  = "bgamari";
++      repo   = "hs-certificate";
++      rev    = "2c5f54ba69c8a0531d10f9b37542bf958ede54c9";
++      sha256 = "1fakr9gqz8k62rnjdsslfavbqrhn92jq9mahyc91f9zhisxp5kdf";
 +    };
++    prePatch        = "cd x509; ";
 +  });
 +
-   ## Unmerged.  PR: https://github.com/ivan-m/wl-pprint-text/pull/17
-   wl-pprint-text = overrideCabal super.wl-pprint-text (drv: {
-     ##     Ambiguous occurrence ‘<>’
++  ## Unmerged.  PR: https://github.com/vincenthz/hs-certificate/pull/89
++  x509-store = overrideCabal super.x509-store (drv: {
++    ##     • No instance for (Semigroup CertificateStore)
++    ##         arising from the superclasses of an instance declaration
++    ##     • In the instance declaration for ‘Monoid CertificateStore’
++    src = pkgs.fetchFromGitHub {
++      owner  = "bgamari";
++      repo   = "hs-certificate";
++      rev    = "2c5f54ba69c8a0531d10f9b37542bf958ede54c9";
++      sha256 = "1fakr9gqz8k62rnjdsslfavbqrhn92jq9mahyc91f9zhisxp5kdf";
++    };
++    prePatch        = "cd x509-store; ";
++  });
++
+ 
+   ## Non-code, configuration-only change
+ 
