@@ -1,139 +1,146 @@
 From: "Brian Olsen" <brian@maven-group.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/dovecot: test sieveScripts option
-Date: Sun, 25 Feb 2018 11:28:15 +0000
-Message-ID: <35536.patch.f1781ee7e20a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dovecot_pigeonhole: patch and builder for precompiled sieve scripts
+Date: Sun, 25 Feb 2018 11:28:16 +0000
+Message-ID: <35536.patch.d63fe23be038@nixpkgs.nixlore.dev>
 In-Reply-To: <35536@nixpkgs.nixlore.dev>
 References: <35536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536/commits/f1781ee7e20a5e674efedf82a91ac7f0cb9e01f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536/commits/d63fe23be038a6ad2cf9fa82213122467a999621
 X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/dovecot.nix | 73 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 67 insertions(+), 6 deletions(-)
+ .../pigeonhole/0001-binary-mtime.patch        | 39 +++++++++++++++++++
+ .../dovecot/plugins/pigeonhole/compile.nix    | 38 ++++++++++++++++++
+ .../dovecot/plugins/pigeonhole/default.nix    |  7 +++-
+ pkgs/top-level/all-packages.nix               |  1 +
+ 4 files changed, 84 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/mail/dovecot/plugins/pigeonhole/0001-binary-mtime.patch
+ create mode 100644 pkgs/servers/mail/dovecot/plugins/pigeonhole/compile.nix
 
-diff --git a/nixos/tests/dovecot.nix b/nixos/tests/dovecot.nix
-index 5439387807fd..6b76e9330327 100644
---- a/nixos/tests/dovecot.nix
-+++ b/nixos/tests/dovecot.nix
-@@ -3,13 +3,42 @@ import ./make-test-python.nix {
+diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/0001-binary-mtime.patch b/pkgs/servers/mail/dovecot/plugins/pigeonhole/0001-binary-mtime.patch
+new file mode 100644
+index 000000000000..39a37dab8407
+--- /dev/null
++++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/0001-binary-mtime.patch
+@@ -0,0 +1,39 @@
++From 31287bdc3487c3a710a27a3c1721bf88bfa23210 Mon Sep 17 00:00:00 2001
++From: Brian Olsen <brian@maven-group.org>
++Date: Sun, 4 Feb 2018 04:36:03 +0100
++Subject: [PATCH] When binary and script have same mtime count as up-to-date
++
++---
++ src/lib-sieve/storage/file/sieve-file-script.c | 2 +-
++ src/lib-sieve/storage/ldap/sieve-ldap-script.c | 2 +-
++ 2 files changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/lib-sieve/storage/file/sieve-file-script.c b/src/lib-sieve/storage/file/sieve-file-script.c
++index 3c4ec606..27d1bd04 100644
++--- a/src/lib-sieve/storage/file/sieve-file-script.c
+++++ b/src/lib-sieve/storage/file/sieve-file-script.c
++@@ -493,7 +493,7 @@ static int sieve_file_script_binary_read_metadata
++ 
++ 	if ( bstat->st_mtime < sstat->st_mtime ||
++ 		(bstat->st_mtime == sstat->st_mtime &&
++-			ST_MTIME_NSEC(*bstat) <= ST_MTIME_NSEC(*sstat)) ) {
+++			ST_MTIME_NSEC(*bstat) < ST_MTIME_NSEC(*sstat)) ) {
++ 		if ( svinst->debug ) {
++ 			e_debug(script->event,
++ 				"Sieve binary `%s' is not newer "
++diff --git a/src/lib-sieve/storage/ldap/sieve-ldap-script.c b/src/lib-sieve/storage/ldap/sieve-ldap-script.c
++index 1c732db0..4a1f74ff 100644
++--- a/src/lib-sieve/storage/ldap/sieve-ldap-script.c
+++++ b/src/lib-sieve/storage/ldap/sieve-ldap-script.c
++@@ -132,7 +132,7 @@ static int sieve_ldap_script_binary_read_metadata
++ 	string_t *dn, *modattr;
++ 
++ 	/* config file changed? */
++-	if ( bmtime <= lstorage->set_mtime ) {
+++	if ( bmtime < lstorage->set_mtime ) {
++ 		if ( svinst->debug ) {
++ 			e_debug(script->event,
++ 				"Sieve binary `%s' is not newer "
++-- 
++2.39.3 (Apple Git-145)
++
+diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/compile.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/compile.nix
+new file mode 100644
+index 000000000000..8b4d321c159d
+--- /dev/null
++++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/compile.nix
+@@ -0,0 +1,38 @@
++{dovecot_pigeonhole, lib, writeText }:
++{ name, plugins ? [], extensions ? [], globalExtensions ? [], meta ? {}, nativeBuildInputs ? [], ... } @ args:
++with lib;
++let
++  config = writeText "buildSieveScripts-${name}-config" ''
++    plugin {
++      ${optionalString (plugins != [])
++        "sieve_plugins = ${concatStringsSep " " (map (e: "sieve_${e}") plugins)}"}
++      ${optionalString (extensions != [])
++        "sieve_extensions = ${concatStringsSep " " extensions}"}
++      ${optionalString (globalExtensions != [])
++        "sieve_global_extensions = ${concatStringsSep " " globalExtensions}"}
++    }
++  '';
++in
++
++dovecot_pigeonhole.stdenv.mkDerivation (args // {
++  inherit name;
++  nativeBuildInputs = nativeBuildInputs ++ [ dovecot_pigeonhole ];
++  installPhase = ''
++    mkdir -p "$out/sieve/"
++    for k in $(find * -name \*.sieve); do
++      mkdir -p "$out/sieve/$(dirname "$k")"
++      cp -a "$k" "$out/sieve/$k"
++      if [[ ! -L "$k" ]]; then
++        echo "Compiling $k"
++        touch -m --date=@0 "$out/sieve/$k"
++      else
++        echo "Compiling $k -> $(readlink -f "$k")"
++      fi
++      sievec -c "${config}" "$out/sieve/$k"
++    done
++  '' + (args.installPhase or "");
++
++  meta = {
++    platforms = dovecot_pigeonhole.meta.platforms or lib.platforms.all;
++  } // meta;
++})
+diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+index a8cfeb9eb749..2bd3fd27dc84 100644
+--- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
++++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, dovecot, openssl }:
++{ lib, stdenv, fetchpatch, fetchurl, dovecot, openssl }:
+ let
+   dovecotMajorMinor = lib.versions.majorMinor dovecot.version;
+ in stdenv.mkDerivation rec {
+@@ -12,6 +12,11 @@ in stdenv.mkDerivation rec {
  
-   nodes.machine = { pkgs, ... }: {
-     imports = [ common/user-account.nix ];
--    services.postfix.enable = true;
-+    users.users.timmy = {
-+      isNormalUser = true;
-+      description = "Timmy Foobar";
-+      password = "foobar";
-+    };
-+    services.postfix = {
-+      enable = true;
-+      rootAlias = "timmy";
-+      extraConfig = "mailbox_transport = lmtp:unix:/var/run/dovecot2/lmtp";
-+    };
-     services.dovecot2 = {
-       enable = true;
--      protocols = [ "imap" "pop3" ];
-+      protocols = [ "imap" "pop3" "lmtp" "sieve" ];
-       modules = [ pkgs.dovecot_pigeonhole ];
-       mailUser = "vmail";
-       mailGroup = "vmail";
-+      mailboxes.Junk = {
-+        specialUse = "Junk";
-+        auto = "subscribe";
-+      };
-+      extraConfig = ''
-+        mail_debug = yes
-+
-+        protocol lmtp {
-+          postmaster_address = root@localhost
-+          auth_username_format = %n
-+          mail_plugins = $mail_plugins sieve
-+        }
-+      '';
-+      sieveScripts.before = pkgs.writeText "before.sieve" ''
-+        require "fileinto";
-+        if header :is "X-Spam" "Yes" {
-+          fileinto "Junk";
-+          stop;
-+        }
-+      '';
-     };
-     environment.systemPackages = let
-       sendTestMail = pkgs.writeScriptBin "send-testmail" ''
-@@ -35,6 +64,19 @@ import ./make-test-python.nix {
-         MAIL
-       '';
+   buildInputs = [ dovecot openssl ];
  
-+      sendTestMail2 = pkgs.writeScriptBin "send-testmail2" ''
-+        #!${pkgs.runtimeShell}
++  patches = [
++    # Fix mtime comparison so that scripts can be precompiled
++    ./0001-binary-mtime.patch
++  ];
 +
-+        exec sendmail -vt <<MAIL
-+        From: root@localhost
-+        To: alice@localhost
-+        Subject: Very spammy!
-+        X-Spam: Yes
-+
-+        This is spam!
-+        MAIL
-+      '';
-+
-       testImap = pkgs.writeScriptBin "test-imap" ''
-         #!${pkgs.python3.interpreter}
-         import imaplib
-@@ -42,12 +84,32 @@ import ./make-test-python.nix {
-         with imaplib.IMAP4('localhost') as imap:
-           imap.login('alice', 'foobar')
-           imap.select()
--          status, refs = imap.search(None, 'ALL')
-+          status, data = imap.search(None, 'ALL')
-           assert status == 'OK'
-+          assert len(data) == 1
-+          refs = data[0].split()
-+          print(refs)
-+          for num in refs:
-+            status, msg = imap.fetch(num, 'BODY[TEXT]')
-+            print(msg[0][1].decode("utf-8"))
-           assert len(refs) == 1
-           status, msg = imap.fetch(refs[0], 'BODY[TEXT]')
-           assert status == 'OK'
-           assert msg[0][1].strip() == b'Hello world!'
-+
-+          imap.select(mailbox='Junk')
-+          status, data = imap.search(None, 'ALL')
-+          assert status == 'OK'
-+          assert len(data) == 1
-+          refs = data[0].split()
-+          print(refs)
-+          for num in refs:
-+            status, msg = imap.fetch(num, 'BODY[TEXT]')
-+            print(msg[0][1].decode("utf-8"))
-+          assert len(refs) == 1
-+          status, msg = imap.fetch(refs[0], 'BODY[TEXT]')
-+          assert status == 'OK'
-+          assert msg[0][1].strip() == b'This is spam!'
-       '';
+   preConfigure = ''
+     substituteInPlace src/managesieve/managesieve-settings.c --replace \
+       ".executable = \"managesieve\"" \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fcff0c1abea0..b2d42a003bb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26343,6 +26343,7 @@ with pkgs;
+   dovecot = callPackage ../servers/mail/dovecot { };
+   dovecot_pigeonhole = callPackage ../servers/mail/dovecot/plugins/pigeonhole { };
+   dovecot_fts_xapian = callPackage ../servers/mail/dovecot/plugins/fts_xapian { };
++  buildSieveScripts = callPackage ../servers/mail/dovecot/plugins/pigeonhole/compile.nix { };
  
-       testPop = pkgs.writeScriptBin "test-pop" ''
-@@ -66,15 +128,14 @@ import ./make-test-python.nix {
-         finally:
-           pop.quit()
-       '';
--
--    in [ sendTestMail sendTestMailViaDeliveryAgent testImap testPop ];
-+    in [ sendTestMail sendTestMailViaDeliveryAgent sendTestMail2 testImap testPop ];
-   };
--
-   testScript = ''
-     machine.wait_for_unit("postfix.service")
-     machine.wait_for_unit("dovecot2.service")
-     machine.succeed("send-testmail")
-     machine.succeed("send-lda")
-+    machine.succeed("send-testmail2")
-     machine.wait_until_fails('[ "$(postqueue -p)" != "Mail queue is empty" ]')
-     machine.succeed("test-imap")
-     machine.succeed("test-pop")
+   dspam = callPackage ../servers/mail/dspam { };
+ 
