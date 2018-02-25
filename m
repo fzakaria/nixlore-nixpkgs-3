@@ -1,57 +1,105 @@
-From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] ghc841 | x509/x509-store: SMP fix PR unmerged
-Date: Sun, 25 Feb 2018 19:53:34 +0000
-Message-ID: <35579.patch.00b24f7a69fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] mitmproxy: 2017-10-31 -> 3.0.2
+Date: Sun, 25 Feb 2018 19:53:35 +0000
+Message-ID: <35579.patch.85dda553faf5@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/00b24f7a69fd7bc8c76b9298ceafc7bddb29929b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/85dda553faf554ee30a4610cdb013a4f7bfe67b3
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-8.4.x.nix               | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ pkgs/tools/networking/mitmproxy/default.nix | 57 ++++++++-------------
+ 1 file changed, 22 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index d6f5b2674492..1ba2634ebe42 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -490,6 +490,34 @@ self: super: {
-     };
-   });
+diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
+index 131021704a22..c969119e1d76 100644
+--- a/pkgs/tools/networking/mitmproxy/default.nix
++++ b/pkgs/tools/networking/mitmproxy/default.nix
+@@ -1,60 +1,47 @@
+-{ stdenv, fetchpatch, fetchFromGitHub, fetchurl, python3, glibcLocales }:
+-
+-let
+-  # When overrides are not needed, then only remove the contents of this set.
+-  packageOverrides = self: super: {
+-    ldap3 = super.ldap3.overridePythonAttrs (oldAttrs: rec {
+-      version = "2.3";
+-      src = oldAttrs.src.override {
+-        inherit version;
+-        sha256 = "c056b3756076e15aa71c963c7c5a44d5d9bbd430263ee49598d4454223a766ac";
+-      };
+-    });
+-    pyasn1 = super.pyasn1.overridePythonAttrs (oldAttrs: rec {
+-      version = "0.3.7";
+-      src = oldAttrs.src.override {
+-        inherit version;
+-        sha256 = "187f2a66d617683f8e82d5c00033b7c8a0287e1da88a9d577aebec321cad4965";
+-      };
+-    });
+-  };
++{ stdenv, fetchFromGitHub, python3Packages, glibcLocales }:
  
-+  ## Unmerged.  PR: https://github.com/vincenthz/hs-certificate/pull/89
-+  x509 = overrideCabal super.x509 (drv: {
-+    ##     • No instance for (Semigroup DistinguishedName)
-+    ##         arising from the superclasses of an instance declaration
-+    ##     • In the instance declaration for ‘Monoid DistinguishedName’
-+    src = pkgs.fetchFromGitHub {
-+      owner  = "bgamari";
-+      repo   = "hs-certificate";
-+      rev    = "2c5f54ba69c8a0531d10f9b37542bf958ede54c9";
-+      sha256 = "1fakr9gqz8k62rnjdsslfavbqrhn92jq9mahyc91f9zhisxp5kdf";
-+    };
-+    prePatch        = "cd x509; ";
-+  });
+-  pythonPackages = (python3.override {inherit packageOverrides; }).pkgs;
+-in with pythonPackages;
++with python3Packages;
+ 
+ buildPythonPackage rec {
+-  baseName = "mitmproxy";
+-  name = "${baseName}-unstable-2017-10-31";
++  pname = "mitmproxy";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+-    owner = baseName;
+-    repo = baseName;
+-    rev = "80a8eaa708ea31dd9c5e7e1ab6b02c69079039c0";
++    owner  = pname;
++    repo   = pname;
++    rev    = "v${version}";
+     sha256 = "0rvwm11yryzlp3c1i42rk2iv1m38yn6r83k41jb51hwg6wzbwzvw";
+   };
+ 
++  postPatch = ''
++    # remove dependency constraints
++    sed 's/>=\([0-9]\.\?\)\+\( \?, \?<\([0-9]\.\?\)\+\)\?//' -i setup.py
++  '';
 +
-+  ## Unmerged.  PR: https://github.com/vincenthz/hs-certificate/pull/89
-+  x509-store = overrideCabal super.x509-store (drv: {
-+    ##     • No instance for (Semigroup CertificateStore)
-+    ##         arising from the superclasses of an instance declaration
-+    ##     • In the instance declaration for ‘Monoid CertificateStore’
-+    src = pkgs.fetchFromGitHub {
-+      owner  = "bgamari";
-+      repo   = "hs-certificate";
-+      rev    = "2c5f54ba69c8a0531d10f9b37542bf958ede54c9";
-+      sha256 = "1fakr9gqz8k62rnjdsslfavbqrhn92jq9mahyc91f9zhisxp5kdf";
-+    };
-+    prePatch        = "cd x509-store; ";
-+  });
-+
+   checkPhase = ''
+     export HOME=$(mktemp -d)
++    export LC_CTYPE=en_US.UTF-8
+     # test_echo resolves hostnames
+-    LC_CTYPE=en_US.UTF-8 pytest -k 'not test_echo and not test_find_unclaimed_URLs '
++    pytest -k 'not test_echo and not test_find_unclaimed_URLs '
+   '';
  
-   ## Non-code, configuration-only change
+   propagatedBuildInputs = [
+     blinker click certifi cryptography
+-    h2 hyperframe
+-    kaitaistruct passlib pyasn1 pyopenssl
+-    pyparsing pyperclip requests ruamel_yaml tornado
+-    urwid brotlipy sortedcontainers ldap3
++    h2 hyperframe kaitaistruct passlib
++    pyasn1 pyopenssl pyparsing pyperclip
++    requests ruamel_yaml tornado urwid
++    brotlipy sortedcontainers ldap3
+   ];
  
+   buildInputs = [
+-    beautifulsoup4 flask pytest pytestrunner glibcLocales
++    beautifulsoup4 flask pytest
++    pytestrunner glibcLocales
+   ];
+ 
+   meta = with stdenv.lib; {
+     description = "Man-in-the-middle proxy";
+-    homepage = https://mitmproxy.org/;
+-    license = licenses.mit;
++    homepage    = https://mitmproxy.org/;
++    license     = licenses.mit;
+     maintainers = with maintainers; [ fpletz kamilchm ];
+   };
+ }
