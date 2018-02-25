@@ -1,64 +1,46 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] libgcrypt: Fix cross-compilation
-Date: Sun, 25 Feb 2018 19:53:45 +0000
-Message-ID: <35579.patch.1c1a6dfd239f@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] ghc841 | text-lens: new failure with bumped GHC
+Date: Sun, 25 Feb 2018 19:53:46 +0000
+Message-ID: <35579.patch.673785d18a53@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/1c1a6dfd239f519fdc25a3178464befb70a3b5f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/673785d18a532ccf8041a9eab7ea360e11cb77bb
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgcrypt/default.nix | 13 ++++++++++++-
- pkgs/stdenv/generic/default.nix                  |  2 ++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-ghc-8.4.x.nix   | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index 45564d64861d..a02aefb0a742 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, gettext, libgpgerror, enableCapabilities ? false, libcap }:
-+{ stdenv, fetchurl, gettext, libgpgerror, enableCapabilities ? false, libcap
-+, buildPackages
-+}:
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 1ba2634ebe42..e98e50c7bce0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -685,12 +685,19 @@ self: super: {
+     jailbreak       = true;
+   });
  
- assert enableCapabilities -> stdenv.isLinux;
++  ## Issue: https://github.com/ChrisPenner/rasa/issues/54
+   text-lens = overrideCabal super.text-lens (drv: {
++    ## Failures:
++    ##   test/Spec.hs:136:
++    ##   1) TextLens.range gets "" if invalid range
++    ##        uncaught exception: ErrorCall (Data.Text.Array.new: size overflow
++    ##        CallStack (from HasCallStack):
++    ##          error, called at libraries/text/Data/Text/Array.hs:132:20 in text-1.2.3.0:Data.Text.Array)
++    ## Randomized with seed 2114194349
++    ## Finished in 0.0017 seconds
++    doCheck         = false;
+     ## Setup: Encountered missing dependencies:
+-    ## base >=4.9.0.0 && <4.10,
+-    ## extra >=1.4.10 && <1.5,
+-    ## hspec >=2.2.4 && <2.3,
+-    ## lens ==4.14.*
++    ## extra >=1.4.10 && <1.5, lens ==4.14.*
+     jailbreak       = true;
+   });
  
-@@ -19,10 +21,19 @@ stdenv.mkDerivation rec {
-   # The build enables -O2 by default for everything else.
-   hardeningDisable = stdenv.lib.optional stdenv.cc.isClang "fortify";
- 
-+  depsBuildBuild = stdenv.lib.optional stdenv.isCross buildPackages.stdenv.cc;
-+
-   buildInputs = [ libgpgerror ]
-     ++ stdenv.lib.optional stdenv.isDarwin gettext
-     ++ stdenv.lib.optional enableCapabilities libcap;
- 
-+  preConfigure = if stdenv.isCross then ''
-+    # This is intentional: gpg-error-config is a shell script that will work during the build
-+    mkdir -p "$NIX_BUILD_TOP"/bin
-+    ln -s ${libgpgerror.dev}/bin/gpg-error-config "$NIX_BUILD_TOP/bin"
-+    export PATH="$NIX_BUILD_TOP/bin:$PATH"
-+  '' else null;
-+
-   # Make sure libraries are correct for .pc and .la files
-   # Also make sure includes are fixed for callers who don't use libgpgcrypt-config
-   postFixup = ''
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index d5885193b9bc..42288e6245e4 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -135,6 +135,8 @@ let
-       inherit overrides;
- 
-       inherit cc;
-+
-+      isCross = targetPlatform != buildPlatform;
-     }
- 
-     # Propagate any extra attributes.  For instance, we use this to
