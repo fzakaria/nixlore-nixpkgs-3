@@ -1,35 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPackages should not know about the top-level targetPlatform
-Date: Sun, 25 Feb 2018 23:24:52 +0000
-Message-ID: <35543.c368355117@nixpkgs.nixlore.dev>
-In-Reply-To: <35543@nixpkgs.nixlore.dev>
-References: <35543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awsebcli: clean up derivation
+Date: Sun, 25 Feb 2018 23:54:02 +0000
+Message-ID: <35380.rc170473875@nixpkgs.nixlore.dev>
+In-Reply-To: <35380.rc170180773@nixpkgs.nixlore.dev>
+References: <35380@nixpkgs.nixlore.dev> <35380.rc170180773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35543#issuecomment-368355117
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35380#discussion_r170473875
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Erm, generally the check for "is cross-compiling" is `hostPlatform != buildPlatform'.
+> diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
+> @@ -2,70 +2,52 @@
+> [...]
+>        });
+>  
+> -      docker = super.docker.overridePythonAttrs (oldAttrs: rec {
+> +      docker = super.docker.overridePythonAttrs (oldAttrs: {
+> +        src = super.fetchPypi {
+>            pname = "docker-py";
+>            version = "1.7.2";
+> -          name = "${pname}-${version}";
 
-The Nixpkgs manual helps explain these, although even so they're a bit hard to follow :innocent:.
-
-However, from the manual, `nativeBuildInputs`:
-
-> A list of dependencies whose host platform is the new derivation's build platform, and target platform is the new derivation's host platform.
-
-So, for building perl that runs on RISC-V (host=riscv, build=x86_64), nativeBuildInputs will give you packages that are:
-host == (new derivation's build) == x86_64 -- that is, it will run on the current builder
-target == (new derivation's host) == RISC-V -- that is, the compiler will generate code for RISC-V.
-
-So the fact that `nativeBuildInputs = [ ...compiler-package ];` gives you a cross-compiler is not surprising.
-
-What *is* surprising is that `depsBuildBuild = [ ... ];` doesn't work., since according to docs depsBuildBuild is:
-
-> A list of dependencies whose host and target platforms are the new derivation's build platform. This means a -1 host and -1 target offset from the new derivation's platforms. They are programs/libraries used at build time that furthermore produce programs/libraries also used at build time. If the dependency doesn't care about the target platform (i.e. isn't a compiler or similar tool), put it in nativeBuildInputs instead.
-
-Actually, would `depsBuildBuild = [ gcc6 ]` work? I think that's the intended usage?
-
-Anyway I think this is clearly a source of confusion and we should try to sort this out.  Hopefully @Ericson2314 will be by soon :).
+You're right that `docker-py` is no longer required.  `docker` is now an optional dependency.  Even though it's an optional dependency the script is a bit evil, it will try and install `docker` using `pip` if you run a command that requires it.  I'm not sure how to resolve this though, because the `docker` in `nixpkgs` requires a version of `requests` that `awsebcli` is not satisified with.  I'll remove it for now.
