@@ -1,32 +1,45 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] GHC 8.4 configuration: more package fixes
-Date: Sun, 25 Feb 2018 01:14:20 +0000
-Message-ID: <35511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ghc841 | http-api-data: SMP fix not on hackage yet
+Date: Sun, 25 Feb 2018 01:14:21 +0000
+Message-ID: <35511.patch.746b36c863f2@nixpkgs.nixlore.dev>
+In-Reply-To: <35511@nixpkgs.nixlore.dev>
+References: <35511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35511/commits/746b36c863f2bc85c5d04c2c5dfa0b68bb8054cf
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-More package fixes for GHC 8.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-ghc-8.4.x.nix  | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35511
-base-commit: 48283de6419313a488c129815f7015174ce8db44
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 5837c592186b..d0fb811f2a1f 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -212,6 +212,22 @@ self: super: {
+     };
+   });
+ 
++  ## Upstreamed, awaiting a Hackage release
++  http-api-data = overrideCabal super.http-api-data (drv: {
++    ##     • No instance for (Semigroup Form)
++    ##         arising from the 'deriving' clause of a data type declaration
++    ##       Possible fix:
++    src = pkgs.fetchFromGitHub {
++      owner  = "fizruk";
++      repo   = "http-api-data";
++      rev    = "83aac9540f4a304927c601c5db12f4dc2bf93816";
++      sha256 = "14hy13szr09vsisxi25a4qfajqjwznvn222bqk55dcdlnrgf0zi9";
++    };
++    ## Setup: Encountered missing dependencies:
++    ## base >=4.7 && <4.11
++    jailbreak       = true;
++  });
++
+   ## Upstreamed, awaiting a Hackage release
+   lambdacube-compiler = overrideCabal super.lambdacube-compiler (drv: {
+     ## Setup: Encountered missing dependencies:
