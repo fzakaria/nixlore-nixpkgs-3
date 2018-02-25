@@ -1,23 +1,24 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glm: fix gcc 7.3 support
-Date: Sun, 25 Feb 2018 05:52:00 +0000
-Message-ID: <35420.c368285666@nixpkgs.nixlore.dev>
-In-Reply-To: <35420@nixpkgs.nixlore.dev>
-References: <35420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] racket: on darwin, use libiconv
+Date: Sun, 25 Feb 2018 06:23:00 +0000
+Message-ID: <35429.c368286910@nixpkgs.nixlore.dev>
+In-Reply-To: <35429@nixpkgs.nixlore.dev>
+References: <35429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35420#issuecomment-368285666
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35429#issuecomment-368286910
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the mess, in fact we still need to patch `0.9.5`.
+Oh. What do I do to fix this? I set `build-use-sandbox = relaxed` and reloaded the nix-daemon service, and now I'm getting:
 
-We should patch the `glm-0.9.5`, not update to `glm-0.9.9-a2` because:
+```
+building path(s) ‘/nix/store/cs447fnh7r560wgqrsc6qxdpg648cmm9-racket-6.12’
+/nix/store/0igxxngigjgfkgg3cw547n92b8bpg6b1-stdenv-darwin/setup: fork: Operation not permitted
+```
 
-- `openrw`, `kicad-unstable`, `gource`, and `logstalgia`: they depend on `glm`, currently fails to build on master, works if we patch `0.9.5`, fails if we update glm to `0.9.9-a2`
-- `slop` and `maim`: depend on `glm`, currently fails to build on master, works if we patch `0.9.5` or update to `0.9.9-a2`
-- `libreoffice`, `odpdown`, `arx-libertatis` and `libreoffice`: depend on `glm`, always success to build
+https://github.com/NixOS/nix/issues/759 seems to say this is a problem that was fixed two years ago. Has it come back or am I doing something wrong?
 
-So the only way to make all packages depends on `glm` builds with gcc 7.3, is to patch glm `0.9.5`
+It may be relevant that `nix-info -m` claims  `- multi-user?: no` when I'm running with `sandbox = relaxed`? Or is that normal?
