@@ -1,52 +1,60 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] paper-icon-theme: build GTK icon cache
-Date: Sun, 25 Feb 2018 19:52:58 +0000
-Message-ID: <35579.patch.09b54dec1d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] papirus-icon-theme: build GTK icon cache
+Date: Sun, 25 Feb 2018 19:52:59 +0000
+Message-ID: <35579.patch.cd4afaca45e8@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/09b54dec1d678dc8a75cbc078377abf9c420494f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/cd4afaca45e8f6451fc94f0b973d7c4a0cd49d92
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/paper-icon-theme/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../data/icons/papirus-icon-theme/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/data/icons/paper-icon-theme/default.nix b/pkgs/data/icons/paper-icon-theme/default.nix
-index f161d6fbbd67..f49009e76f3e 100644
---- a/pkgs/data/icons/paper-icon-theme/default.nix
-+++ b/pkgs/data/icons/paper-icon-theme/default.nix
-@@ -1,18 +1,24 @@
--{ stdenv, fetchFromGitHub, autoreconfHook }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, gtk3 }:
+diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
+index ef817a2e3f47..ec3c671e2fd9 100644
+--- a/pkgs/data/icons/papirus-icon-theme/default.nix
++++ b/pkgs/data/icons/papirus-icon-theme/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, gtk3 }:
  
  stdenv.mkDerivation rec {
--  name = "${package-name}-${version}";
--  package-name = "paper-icon-theme";
-+  name = "${pname}-${version}";
-+  pname = "paper-icon-theme";
-   version = "2017-11-20";
- 
+   name = "papirus-icon-theme-${version}";
+@@ -7,20 +7,25 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "snwh";
--    repo = package-name;
-+    repo = pname;
-     rev = "af0296ecc872ad723fad7dca6e7e89eb85cbb3a8";
-     sha256 = "18a9zl9lbw9gc3zas49w329xrps4slvkp4nv815nlnmimz8dj85m";
+     owner = "PapirusDevelopmentTeam";
+     repo = "papirus-icon-theme";
+-    rev = "${version}";
++    rev = version;
+     sha256 = "10q7ppizzqi8c564jydqivia43gp4j1z984igfyym2mdwdw71mzq";
    };
  
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook gtk3 ];
+-  dontBuild = true;
++  nativeBuildInputs = [ gtk3 ];
+ 
+   installPhase = ''
+-     install -dm 755 $out/share/icons
+-     cp -dr Papirus{,-Dark,-Light} $out/share/icons/
+-     cp -dr ePapirus $out/share/icons/
++     mkdir -p $out/share/icons
++     mv {,e}Papirus* $out/share/icons
++  '';
 +
 +  postFixup = ''
 +    for theme in $out/share/icons/*; do
 +      gtk-update-icon-cache $theme
 +    done
-+  '';
+   '';
  
    meta = with stdenv.lib; {
-     description = "Modern icon theme designed around bold colours and simple geometric shapes";
+-    description = "Papirus icon theme for Linux";
++    description = "Papirus icon theme";
+     homepage = https://github.com/PapirusDevelopmentTeam/papirus-icon-theme;
+     license = licenses.lgpl3;
+     platforms = platforms.all;
