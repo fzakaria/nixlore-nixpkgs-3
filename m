@@ -1,24 +1,29 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] racket: on darwin, use libiconv
-Date: Sun, 25 Feb 2018 06:23:00 +0000
-Message-ID: <35429.c368286910@nixpkgs.nixlore.dev>
-In-Reply-To: <35429@nixpkgs.nixlore.dev>
-References: <35429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_syncthing-gtk:_0.9.2.7_=E2=86=92_0.9.3?=
+Date: Sun, 25 Feb 2018 06:32:57 +0000
+Message-ID: <35410.c368287299@nixpkgs.nixlore.dev>
+In-Reply-To: <35410@nixpkgs.nixlore.dev>
+References: <35410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35429#issuecomment-368286910
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35410#issuecomment-368287299
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. What do I do to fix this? I set `build-use-sandbox = relaxed` and reloaded the nix-daemon service, and now I'm getting:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35410&attempt_id=d0efc426-0917-4adf-9553-9d55cb23dda4)
 
+Partial log (click to expand)
 ```
-building path(s) ‘/nix/store/cs447fnh7r560wgqrsc6qxdpg648cmm9-racket-6.12’
-/nix/store/0igxxngigjgfkgg3cw547n92b8bpg6b1-stdenv-darwin/setup: fork: Operation not permitted
+writing dependency_links to syncthing_gtk.egg-info/dependency_links.txt
+reading manifest file 'syncthing_gtk.egg-info/SOURCES.txt'
+writing manifest file 'syncthing_gtk.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/6dic3qxvckpw1lb8pzyg3a83bxks7mjr-syncthing-gtk-0.9.3
 ```
-
-https://github.com/NixOS/nix/issues/759 seems to say this is a problem that was fixed two years ago. Has it come back or am I doing something wrong?
-
-It may be relevant that `nix-info -m` claims  `- multi-user?: no` when I'm running with `sandbox = relaxed`? Or is that normal?
