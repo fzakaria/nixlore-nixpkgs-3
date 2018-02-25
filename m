@@ -1,20 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Pin go to 1.9
-Date: Sun, 25 Feb 2018 18:23:37 +0000
-Message-ID: <35539.c368331768@nixpkgs.nixlore.dev>
-In-Reply-To: <35539@nixpkgs.nixlore.dev>
-References: <35539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
+Date: Sun, 25 Feb 2018 18:29:27 +0000
+Message-ID: <35127.c368332205@nixpkgs.nixlore.dev>
+In-Reply-To: <35127@nixpkgs.nixlore.dev>
+References: <35127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35539#issuecomment-368331768
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#issuecomment-368332205
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35539&attempt_id=3ca73008-80d3-42f4-b248-8b81f1feb3d5)
+Since we are on the subject of openvswitch, do you know of limitations regarding usage of `systemd-networkd` with `networking.vswitches` (I know it is forbidden by nixos, but I don't know why) ?
 
-Partial log (click to expand)
-```
-/nix/store/83jvxj8r3qkmi3fkfnzvfvyp66n6k10l-docker-17.12.0-ce
-```
+(I am planning on supporting both `networking.useNetworkd` and `networking.vswitches` at the same time because I need it for my setup)
