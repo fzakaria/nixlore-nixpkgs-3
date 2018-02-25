@@ -1,57 +1,46 @@
 From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ghc841 | x509/x509-store: SMP fix PR unmerged
-Date: Sun, 25 Feb 2018 01:14:24 +0000
-Message-ID: <35511.patch.00b24f7a69fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ghc841 | text-lens: new failure with bumped GHC
+Date: Sun, 25 Feb 2018 01:14:25 +0000
+Message-ID: <35511.patch.673785d18a53@nixpkgs.nixlore.dev>
 In-Reply-To: <35511@nixpkgs.nixlore.dev>
 References: <35511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35511/commits/00b24f7a69fd7bc8c76b9298ceafc7bddb29929b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35511/commits/673785d18a532ccf8041a9eab7ea360e11cb77bb
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-8.4.x.nix               | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ .../haskell-modules/configuration-ghc-8.4.x.nix   | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index d6f5b2674492..1ba2634ebe42 100644
+index 1ba2634ebe42..e98e50c7bce0 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -490,6 +490,34 @@ self: super: {
-     };
+@@ -685,12 +685,19 @@ self: super: {
+     jailbreak       = true;
    });
  
-+  ## Unmerged.  PR: https://github.com/vincenthz/hs-certificate/pull/89
-+  x509 = overrideCabal super.x509 (drv: {
-+    ##     • No instance for (Semigroup DistinguishedName)
-+    ##         arising from the superclasses of an instance declaration
-+    ##     • In the instance declaration for ‘Monoid DistinguishedName’
-+    src = pkgs.fetchFromGitHub {
-+      owner  = "bgamari";
-+      repo   = "hs-certificate";
-+      rev    = "2c5f54ba69c8a0531d10f9b37542bf958ede54c9";
-+      sha256 = "1fakr9gqz8k62rnjdsslfavbqrhn92jq9mahyc91f9zhisxp5kdf";
-+    };
-+    prePatch        = "cd x509; ";
-+  });
-+
-+  ## Unmerged.  PR: https://github.com/vincenthz/hs-certificate/pull/89
-+  x509-store = overrideCabal super.x509-store (drv: {
-+    ##     • No instance for (Semigroup CertificateStore)
-+    ##         arising from the superclasses of an instance declaration
-+    ##     • In the instance declaration for ‘Monoid CertificateStore’
-+    src = pkgs.fetchFromGitHub {
-+      owner  = "bgamari";
-+      repo   = "hs-certificate";
-+      rev    = "2c5f54ba69c8a0531d10f9b37542bf958ede54c9";
-+      sha256 = "1fakr9gqz8k62rnjdsslfavbqrhn92jq9mahyc91f9zhisxp5kdf";
-+    };
-+    prePatch        = "cd x509-store; ";
-+  });
-+
- 
-   ## Non-code, configuration-only change
++  ## Issue: https://github.com/ChrisPenner/rasa/issues/54
+   text-lens = overrideCabal super.text-lens (drv: {
++    ## Failures:
++    ##   test/Spec.hs:136:
++    ##   1) TextLens.range gets "" if invalid range
++    ##        uncaught exception: ErrorCall (Data.Text.Array.new: size overflow
++    ##        CallStack (from HasCallStack):
++    ##          error, called at libraries/text/Data/Text/Array.hs:132:20 in text-1.2.3.0:Data.Text.Array)
++    ## Randomized with seed 2114194349
++    ## Finished in 0.0017 seconds
++    doCheck         = false;
+     ## Setup: Encountered missing dependencies:
+-    ## base >=4.9.0.0 && <4.10,
+-    ## extra >=1.4.10 && <1.5,
+-    ## hspec >=2.2.4 && <2.3,
+-    ## lens ==4.14.*
++    ## extra >=1.4.10 && <1.5, lens ==4.14.*
+     jailbreak       = true;
+   });
  
