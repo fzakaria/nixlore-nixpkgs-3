@@ -1,25 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: Work around cross-compilation issue with gcc 7
-Date: Sun, 25 Feb 2018 13:29:41 +0000
-Message-ID: <35529.rc170452950@nixpkgs.nixlore.dev>
-In-Reply-To: <35529.rc170442142@nixpkgs.nixlore.dev>
-References: <35529@nixpkgs.nixlore.dev> <35529.rc170442142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/containers: add extraFlags option
+Date: Sun, 25 Feb 2018 13:33:03 +0000
+Message-ID: <35541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170452950
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35541
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -133,7 +133,9 @@ let
->        sha256 = "072j491rpz2qx2sngbg4flqh4lx5865zyql7b9lqm6s1kknjdrh8";
->      };
->  
-> -    nativeBuildInputs = [ buildPackages.stdenv.cc ];
-> +    # Hacky! But not sure how else we can access a native-targeted gcc6
-> +    # https://github.com/arsv/perl-cross/issues/60
-> +    nativeBuildInputs = [ buildPackages.buildPackages.gcc6 ];
+###### Motivation for this change
 
-This is at least what we do in (some) other cases when a build needs to compile stuff to use it during the build already.
+This new option allows the user to pass arbitrary extra flags to systemd-nspawn when starting a container (similar to extraFlags / extraConfig options in many other modules).
+
+My main use cases for this are dropping capabilities and private user namespaces.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35541
+base-commit: 905059d869058741b046f63cfbaba75d4e727570
