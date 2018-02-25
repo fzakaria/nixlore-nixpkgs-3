@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pytest-mock: fix Python 3 compatibility
-Date: Sun, 25 Feb 2018 07:55:37 +0000
-Message-ID: <35517.c368290619@nixpkgs.nixlore.dev>
-In-Reply-To: <35517@nixpkgs.nixlore.dev>
-References: <35517@nixpkgs.nixlore.dev>
+Subject: Re: mitmproxy broken on unstable
+Date: Sun, 25 Feb 2018 07:57:52 +0000
+Message-ID: <35499.c368290700@nixpkgs.nixlore.dev>
+In-Reply-To: <35499@nixpkgs.nixlore.dev>
+References: <35499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35517#issuecomment-368290619
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35499#issuecomment-368290700
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already fixed in staging
+Closing because of #35514
