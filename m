@@ -1,59 +1,45 @@
-From: "volth" <volth@volth.com>
+From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] jdk: use oraclejdk on aarch64
-Date: Sun, 25 Feb 2018 19:53:30 +0000
-Message-ID: <35579.patch.b5c200bc25a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] ghc841 | http-api-data: SMP fix not on hackage yet
+Date: Sun, 25 Feb 2018 19:53:31 +0000
+Message-ID: <35579.patch.746b36c863f2@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/b5c200bc25a3c4eec0ce413ed08e5f819d759050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/746b36c863f2bc85c5d04c2c5dfa0b68bb8054cf
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ .../haskell-modules/configuration-ghc-8.4.x.nix  | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e8158ec3a47..fa048ea1377b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6304,22 +6304,30 @@ with pkgs;
-     (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
-       (openjdk7.jre // { outputs = [ "jre" ]; }));
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 5837c592186b..d0fb811f2a1f 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -212,6 +212,22 @@ self: super: {
+     };
+   });
  
--  jdk8 = if stdenv.isArm then oraclejdk8 else openjdk8 // { outputs = [ "out" ]; };
--  jre8 = if stdenv.isArm then oraclejre8 else lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
-+  jdk8 = if stdenv.isArm || stdenv.isAarch64 then oraclejdk8 else openjdk8 // { outputs = [ "out" ]; };
-+  jre8 = if stdenv.isArm || stdenv.isAarch64 then oraclejre8 else lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
-     (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
-       (openjdk8.jre // { outputs = [ "jre" ]; }));
-   jre8_headless =
--    if stdenv.isDarwin then jre8 else
-+    if stdenv.isArm || stdenv.isAarch64 then
-+      oraclejre8
-+    else if stdenv.isDarwin then
-+      jre8
-+    else
-       lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}-headless"
-         (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
-           ((openjdk8.override { minimal = true; }).jre // { outputs = [ "jre" ]; }));
- 
--  jdk9 = openjdk9 // { outputs = [ "out" ]; };
--  jre9 = lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}"
-+  jdk9 = if stdenv.isArm || stdenv.isAarch64 then oraclejdk9 else openjdk9 // { outputs = [ "out" ]; };
-+  jre9 = if stdenv.isArm || stdenv.isAarch64 then oraclejre9 else lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}"
-     (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
-       (openjdk9.jre // { outputs = [ "jre" ]; }));
-   jre9_headless =
--    if stdenv.isDarwin then jre9 else
-+    if stdenv.isArm || stdenv.isAarch64 then
-+      oraclejre9
-+    else if stdenv.isDarwin then
-+      jre9
-+    else
-       lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}-headless"
-         (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
-           ((openjdk9.override { minimal = true; }).jre // { outputs = [ "jre" ]; }));
++  ## Upstreamed, awaiting a Hackage release
++  http-api-data = overrideCabal super.http-api-data (drv: {
++    ##     • No instance for (Semigroup Form)
++    ##         arising from the 'deriving' clause of a data type declaration
++    ##       Possible fix:
++    src = pkgs.fetchFromGitHub {
++      owner  = "fizruk";
++      repo   = "http-api-data";
++      rev    = "83aac9540f4a304927c601c5db12f4dc2bf93816";
++      sha256 = "14hy13szr09vsisxi25a4qfajqjwznvn222bqk55dcdlnrgf0zi9";
++    };
++    ## Setup: Encountered missing dependencies:
++    ## base >=4.7 && <4.11
++    jailbreak       = true;
++  });
++
+   ## Upstreamed, awaiting a Hackage release
+   lambdacube-compiler = overrideCabal super.lambdacube-compiler (drv: {
+     ## Setup: Encountered missing dependencies:
