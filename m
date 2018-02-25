@@ -1,46 +1,55 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] arc-icon-theme: build GTK icon cache
-Date: Sun, 25 Feb 2018 19:52:48 +0000
-Message-ID: <35579.patch.ed7259b781ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] elementary-icon-theme: use CMake, build GTK icon cache
+Date: Sun, 25 Feb 2018 19:52:49 +0000
+Message-ID: <35579.patch.5a22c587eb88@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/ed7259b781ea365eb4366be483cf4d759c3a7904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/5a22c587eb884387ea0a7b8ef7a5f68d01ab8c80
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/arc-icon-theme/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../icons/elementary-icon-theme/default.nix   | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/data/icons/arc-icon-theme/default.nix b/pkgs/data/icons/arc-icon-theme/default.nix
-index 91e379de223a..84bf45a52bbe 100644
---- a/pkgs/data/icons/arc-icon-theme/default.nix
-+++ b/pkgs/data/icons/arc-icon-theme/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, moka-icon-theme }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, gtk3, moka-icon-theme }:
+diff --git a/pkgs/data/icons/elementary-icon-theme/default.nix b/pkgs/data/icons/elementary-icon-theme/default.nix
+index 77d29d52507e..db4b5ea6387b 100644
+--- a/pkgs/data/icons/elementary-icon-theme/default.nix
++++ b/pkgs/data/icons/elementary-icon-theme/default.nix
+@@ -1,26 +1,19 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, cmake, gtk3 }:
  
  stdenv.mkDerivation rec {
-   name = "${package-name}-${version}";
-@@ -12,14 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1ch3hp08qri93510hypzz6m2x4xgg2h15wvnhjwh1x1s1b7jvxjd";
++  name = "elementary-icon-theme-${version}";
+   version = "4.3.1";
+ 
+-  package-name = "elementary-icon-theme";
+-
+-  name = "${package-name}-${version}";
+-
+   src = fetchurl {
+     url = "https://launchpad.net/elementaryicons/4.x/${version}/+download/${name}.tar.xz";
+     sha256 = "1rp22igvnx71l94j5a6px142329djhk2psm1wfgbhdxbj23hw9kb";
    };
  
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook gtk3 moka-icon-theme ];
+-  dontBuild = true;
++  nativeBuildInputs = [ cmake gtk3 ];
++
++  postPatch = "cat > volumeicon/CMakeLists.txt";
++  postFixup = "gtk-update-icon-cache $out/share/icons/elementary";
  
--  buildInputs = [ moka-icon-theme ];
-+  postFixup = "gtk-update-icon-cache $out/share/icons/Arc";
+-  installPhase = ''
+-    install -dm 755 $out/share/{icons,doc/$name}
+-    cp -dr --no-preserve='ownership' . $out/share/icons/Elementary/
+-    mv $out/share/icons/Elementary/{AUTHORS,CONTRIBUTORS,README.md} \
+-      $out/share/doc/$name/
+-    rm $out/share/icons/Elementary/{COPYING,pre-commit}
+-  '';
  
    meta = with stdenv.lib; {
-     description = "Arc icon theme";
-     homepage = https://github.com/horst3180/arc-icon-theme;
--    license = with licenses; [ gpl3 ];
-+    license = licenses.gpl3;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ romildo ];
-   };
+     description = "Elementary icon theme";
