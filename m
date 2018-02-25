@@ -1,59 +1,55 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] faba-mono-icons: build GTK icon cache
-Date: Sun, 25 Feb 2018 19:52:52 +0000
-Message-ID: <35579.patch.c087641f64a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] moka-icon-theme: build GTK icon cache
+Date: Sun, 25 Feb 2018 19:52:53 +0000
+Message-ID: <35579.patch.cc3bd7654017@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/c087641f64a7a4f0afbd91a9d2b91448914df41d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/cc3bd7654017405d2a1e911ab2c104c421f3786b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/faba-mono-icons/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/data/icons/moka-icon-theme/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/data/icons/faba-mono-icons/default.nix b/pkgs/data/icons/faba-mono-icons/default.nix
-index 3a871e86d9d1..bdb6f651e6a5 100644
---- a/pkgs/data/icons/faba-mono-icons/default.nix
-+++ b/pkgs/data/icons/faba-mono-icons/default.nix
-@@ -1,25 +1,29 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, moka-icon-theme  }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, gtk3, moka-icon-theme }:
+diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
+index 5ac2a13be4d1..f3180db54dcf 100644
+--- a/pkgs/data/icons/moka-icon-theme/default.nix
++++ b/pkgs/data/icons/moka-icon-theme/default.nix
+@@ -1,25 +1,25 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, faba-icon-theme }:
++{ stdenv, fetchFromGitHub, autoreconfHook, faba-icon-theme, gtk3 }:
  
  stdenv.mkDerivation rec {
 -  name = "${package-name}-${version}";
--  package-name = "faba-mono-icons";
+-  package-name = "moka-icon-theme";
 +  name = "${pname}-${version}";
-+  pname = "faba-mono-icons";
-   version = "2016-04-30";
++  pname = "moka-icon-theme";
+   version = "5.3.6";
  
    src = fetchFromGitHub {
      owner = "snwh";
 -    repo = package-name;
 +    repo = pname;
-     rev = "2006c5281eb988c799068734f289a85443800cda";
-     sha256 = "0nisfl92y6hrbakp9qxi0ygayl6avkzrhwirg6854bwqjy2dvjv9";
+     rev = "v${version}";
+     sha256 = "17f8k8z8xvib4hkxq0cw9j7bhdpqpv5frrkyc4sbyildcbavzzbr";
    };
  
 -  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook gtk3 moka-icon-theme ];
+-
+-  buildInputs = [ faba-icon-theme ];
++  nativeBuildInputs = [ autoreconfHook faba-icon-theme gtk3 ];
  
--  buildInputs = [ moka-icon-theme ];
-+  postFixup = ''
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache $theme
-+    done
-+  '';
+   postPatch = ''
+     substituteInPlace Makefile.am --replace '$(DESTDIR)'/usr $out
+   '';
  
++  postFixup = "gtk-update-icon-cache $out/share/icons/Moka";
++
    meta = with stdenv.lib; {
-     description = "The full set of Faba monochrome panel icons";
+     description = "An icon theme designed with a minimal flat style using simple geometry and bright colours";
      homepage = https://snwh.org/moka;
--    license = with licenses; [ gpl3 ];
-+    license = licenses.gpl3;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ romildo ];
-   };
