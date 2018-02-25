@@ -1,13 +1,13 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: Work around cross-compilation issue with gcc 7
-Date: Sun, 25 Feb 2018 13:38:33 +0000
-Message-ID: <35529.rc170453349@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 13:39:57 +0000
+Message-ID: <35529.rc170453406@nixpkgs.nixlore.dev>
 In-Reply-To: <35529.rc170442142@nixpkgs.nixlore.dev>
 References: <35529@nixpkgs.nixlore.dev> <35529.rc170442142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170453349
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170453406
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/arsv/perl-cross/issues/60
 > +    nativeBuildInputs = [ buildPackages.buildPackages.gcc6 ];
 
-@vcunat That's what was here, but I specifically need gcc6
+I didn't see `depsBuildBuild` here.
