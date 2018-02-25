@@ -1,39 +1,42 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] autorevision: 1.20 -> 1.21
-Date: Sun, 25 Feb 2018 19:53:50 +0000
-Message-ID: <35579.patch.65681c98b30c@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] ghc841 | tar: upstream fix not on Hackage yet
+Date: Sun, 25 Feb 2018 19:53:51 +0000
+Message-ID: <35579.patch.18fa78c539a1@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/65681c98b30cda94246820fccec67a975b59d305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/18fa78c539a1ce1b9e57a1c87ccb3c5d293eec1b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update.
-
-- [x] built on NixOS
 ---
- pkgs/tools/misc/autorevision/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-ghc-8.4.x.nix     | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/tools/misc/autorevision/default.nix b/pkgs/tools/misc/autorevision/default.nix
-index 02caf6e33f99..75c7b258a449 100644
---- a/pkgs/tools/misc/autorevision/default.nix
-+++ b/pkgs/tools/misc/autorevision/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index e98e50c7bce0..6def68bd2a26 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -282,6 +282,19 @@ self: super: {
+     };
+   });
  
- stdenv.mkDerivation rec {
-   name = "autorevision-${version}";
--  version = "1.20";
-+  version = "1.21";
- 
-   src = fetchurl {
-     url = "https://github.com/Autorevision/autorevision/releases/download/v%2F${version}/autorevision-${version}.tgz";
--    sha256 = "1xlp7wn2vv17rp848ai272sifi6fmwdr6dg4im53hrf32j3gzlhy";
-+    sha256 = "07ssirjy2mgbqxr792n3rqa408hm7qnhwfjzd73rqfwvjcahy1q8";
-   };
- 
-   buildInputs = [
++  ## Upstreamed, awaiting a Hackage release
++  tar = overrideCabal super.tar (drv: {
++    ##     • No instance for (Semigroup (Entries e))
++    ##         arising from the superclasses of an instance declaration
++    ##     • In the instance declaration for ‘Monoid (Entries e)’
++    src = pkgs.fetchFromGitHub {
++      owner  = "haskell";
++      repo   = "tar";
++      rev    = "abf2ccb8f7da0514343a0b2624cabebe081bdfa8";
++      sha256 = "0s33lgrr574i1r7zc1jqahnwx3dv47ny30mbx5zfpdzjw0jdl5ny";
++    };
++  });
++
+   ## Upstreamed, awaiting a Hackage release
+   th-desugar = overrideCabal super.th-desugar (drv: {
+     ##     • Could not deduce (MonadIO (DsM q))
