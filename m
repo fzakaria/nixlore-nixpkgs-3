@@ -1,46 +1,42 @@
 From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ghc841 | text-lens: new failure with bumped GHC
-Date: Sun, 25 Feb 2018 01:14:25 +0000
-Message-ID: <35511.patch.673785d18a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] ghc841 | tar: upstream fix not on Hackage yet
+Date: Sun, 25 Feb 2018 01:14:26 +0000
+Message-ID: <35511.patch.18fa78c539a1@nixpkgs.nixlore.dev>
 In-Reply-To: <35511@nixpkgs.nixlore.dev>
 References: <35511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35511/commits/673785d18a532ccf8041a9eab7ea360e11cb77bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35511/commits/18fa78c539a1ce1b9e57a1c87ccb3c5d293eec1b
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-8.4.x.nix   | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../haskell-modules/configuration-ghc-8.4.x.nix     | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index 1ba2634ebe42..e98e50c7bce0 100644
+index e98e50c7bce0..6def68bd2a26 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -685,12 +685,19 @@ self: super: {
-     jailbreak       = true;
+@@ -282,6 +282,19 @@ self: super: {
+     };
    });
  
-+  ## Issue: https://github.com/ChrisPenner/rasa/issues/54
-   text-lens = overrideCabal super.text-lens (drv: {
-+    ## Failures:
-+    ##   test/Spec.hs:136:
-+    ##   1) TextLens.range gets "" if invalid range
-+    ##        uncaught exception: ErrorCall (Data.Text.Array.new: size overflow
-+    ##        CallStack (from HasCallStack):
-+    ##          error, called at libraries/text/Data/Text/Array.hs:132:20 in text-1.2.3.0:Data.Text.Array)
-+    ## Randomized with seed 2114194349
-+    ## Finished in 0.0017 seconds
-+    doCheck         = false;
-     ## Setup: Encountered missing dependencies:
--    ## base >=4.9.0.0 && <4.10,
--    ## extra >=1.4.10 && <1.5,
--    ## hspec >=2.2.4 && <2.3,
--    ## lens ==4.14.*
-+    ## extra >=1.4.10 && <1.5, lens ==4.14.*
-     jailbreak       = true;
-   });
- 
++  ## Upstreamed, awaiting a Hackage release
++  tar = overrideCabal super.tar (drv: {
++    ##     • No instance for (Semigroup (Entries e))
++    ##         arising from the superclasses of an instance declaration
++    ##     • In the instance declaration for ‘Monoid (Entries e)’
++    src = pkgs.fetchFromGitHub {
++      owner  = "haskell";
++      repo   = "tar";
++      rev    = "abf2ccb8f7da0514343a0b2624cabebe081bdfa8";
++      sha256 = "0s33lgrr574i1r7zc1jqahnwx3dv47ny30mbx5zfpdzjw0jdl5ny";
++    };
++  });
++
+   ## Upstreamed, awaiting a Hackage release
+   th-desugar = overrideCabal super.th-desugar (drv: {
+     ##     • Could not deduce (MonadIO (DsM q))
