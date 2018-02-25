@@ -1,34 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strata-cli: init at 0.2.31
-Date: Mon, 14 Dec 2026 14:04:23 +0000
-Message-ID: <602326.c7701537121@nixpkgs.nixlore.dev>
-In-Reply-To: <602326@nixpkgs.nixlore.dev>
-References: <602326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] biboumi: 6.1 -> 7.2
+Date: Sun, 25 Feb 2018 17:08:20 +0000
+Message-ID: <35556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602326#issuecomment-7701537121
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35556
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Semi-automatic update. These checks were performed:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602326`
-Commit: `4c4ce52ff55c802b4a400e04387fd4c27032b7a8`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- strata-cli
+- built on NixOS
+- ran `/nix/store/d4rnh4qnwvfxx48nnjvgb928pjy600f5-biboumi-7.2/bin/biboumi --help` got 0 exit code
+- found 7.2 with grep in /nix/store/d4rnh4qnwvfxx48nnjvgb928pjy600f5-biboumi-7.2
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- strata-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/35556
+base-commit: 140b16360283da00df173bdc61d05181d979a4b8
