@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: 5.5 -> 5.6
-Date: Sun, 25 Feb 2018 21:53:42 +0000
-Message-ID: <35570.c368348404@nixpkgs.nixlore.dev>
-In-Reply-To: <35570@nixpkgs.nixlore.dev>
-References: <35570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrfs-progs: 4.14.1 -> 4.15.1
+Date: Sun, 25 Feb 2018 21:55:31 +0000
+Message-ID: <35582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35570#issuecomment-368348404
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35582
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35570&attempt_id=4c493e79-3329-44d1-941e-7c1ca60d8a13)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-shrinking /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/lib/brltty/libbrlttybvs.so
-shrinking /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/lib/python3.6/site-packages/brlapi.cpython-36m-x86_64-linux-gnu.so
-shrinking /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/lib/libbrlapi.so.0.6.7
-gzipping man pages under /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/lib  /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin 
-patching script interpreter paths in /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6
-/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/etc/brltty/Contraction/latex-access.ctb: interpreter directive changed from "/usr/bin/python" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python"
-checking for references to /tmp/nix-build-brltty-5.6.drv-0 in /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6...
-/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6
-```
+- built on NixOS
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs --help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs --version` and found version 4.15.1
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs version` and found version 4.15.1
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/mkfs.btrfs --help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/mkfs.btrfs -V` and found version 4.15.1
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/mkfs.btrfs --version` and found version 4.15.1
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs-debug-tree help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs-image --help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs-find-root --help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfstune --help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/btrfs-convert --help` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/fsck.btrfs -h` got 0 exit code
+- ran `/nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1/bin/fsck.btrfs --help` got 0 exit code
+- found 4.15.1 with grep in /nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1
+- found 4.15.1 in filename of file in /nix/store/23glaba4yda3cyjixsxni52i2grvi799-btrfs-progs-4.15.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35582
+base-commit: 0479e913094af56ae270a0adcbbe027bfe27488e
