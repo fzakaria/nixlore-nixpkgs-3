@@ -1,42 +1,70 @@
-From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] ghc841: bump to 20180224
-Date: Sun, 25 Feb 2018 19:53:47 +0000
-Message-ID: <35579.patch.624366d407e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] Only build libseccomp on supported systems
+Date: Sun, 25 Feb 2018 19:53:48 +0000
+Message-ID: <35579.patch.3c57e770cf77@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/624366d407e9da2e1b55c044c47e7e8c5f0bc6d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/3c57e770cf7756804ca51ce75ea235705c170c71
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.4.1.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/systems/inspect.nix                       | 2 ++
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 4 +++-
+ 3 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.4.1.nix b/pkgs/development/compilers/ghc/8.4.1.nix
-index e7ec9be16b69..930aefc9e12c 100644
---- a/pkgs/development/compilers/ghc/8.4.1.nix
-+++ b/pkgs/development/compilers/ghc/8.4.1.nix
-@@ -24,7 +24,7 @@
-   # platform). Static libs are always built.
-   enableShared ? true
- 
--, version ? "8.4.0.20180204"
-+, version ? "8.4.0.20180224"
- , # Whether to backport https://phabricator.haskell.org/D4388 for
-   # deterministic profiling symbol names, at the cost of a slightly
-   # non-standard GHC API
-@@ -77,8 +77,8 @@ stdenv.mkDerivation rec {
- 
-   src = fetchgit {
-     url = "git://git.haskell.org/ghc.git";
--    rev = "111737cd218751f06ea58d3cf2c7c144265b5dfc";
--    sha256 = "0ksp0k3sp928aq2cv6whgbfmjnr7l2j10diha13nncksp4byf0s9";
-+    rev = "a1e15c8f59092ef2d11be7966bd20688d8dc01e6";
-+    sha256 = "1pimf5ryl76r3vwnc2n0qzk4yh7zckp2r2g5rlz8nbddsws2v893";
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 63311a9703de..ff8f60001175 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -40,6 +40,8 @@ rec {
+                      [ "x86" "arm" "aarch64" "mips" ];
+     Efi          = map (family: { cpu.family = family; })
+                      [ "x86" "arm" "aarch64" ];
++    Seccomputable = map (family: { kernel = kernels.linux; cpu.family = family; })
++                      [ "x86" "arm" "aarch64" "mips" ];
    };
  
-   enableParallelBuilding = true;
+   matchAnyAttrs = patterns:
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index e8eb3050c6d3..06696a41324c 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -30,7 +30,7 @@ let
+     buildInputs = [ curl openssl sqlite xz bzip2 ]
+       ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
+       ++ lib.optionals fromGit [ brotli ] # Since 1.12
+-      ++ lib.optional (stdenv.isLinux && !hostPlatform.isRiscV) libseccomp
++      ++ lib.optional (hostPlatform.isSeccomputable) libseccomp
+       ++ lib.optional ((stdenv.isLinux || stdenv.isDarwin) && is20)
+           (aws-sdk-cpp.override {
+             apis = ["s3"];
+@@ -57,7 +57,7 @@ let
+           hostPlatform != buildPlatform && hostPlatform ? nix && hostPlatform.nix ? system
+       ) ''--with-system=${hostPlatform.nix.system}''
+          # RISC-V support in progress https://github.com/seccomp/libseccomp/pull/50
+-      ++ lib.optional hostPlatform.isRiscV "--disable-seccomp-sandboxing";
++      ++ lib.optional (!hostPlatform.isSeccomputable) "--disable-seccomp-sandboxing";
+ 
+     makeFlags = "profiledir=$(out)/etc/profile.d";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6674eab36d69..cdc888fba438 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9644,7 +9644,9 @@ with pkgs;
+ 
+   libgroove = callPackage ../development/libraries/libgroove { };
+ 
+-  libseccomp = callPackage ../development/libraries/libseccomp { };
++  libseccomp =  if hostPlatform.isSeccomputable
++                  then callPackage ../development/libraries/libseccomp { }
++                else null;
+ 
+   libsecret = callPackage ../development/libraries/libsecret { };
+ 
