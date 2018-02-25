@@ -1,25 +1,26 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: Work around cross-compilation issue with gcc 7
-Date: Sun, 25 Feb 2018 05:41:19 +0000
-Message-ID: <35529.rc170442142@nixpkgs.nixlore.dev>
-In-Reply-To: <35529.patch.168b131de499@nixpkgs.nixlore.dev>
-References: <35529@nixpkgs.nixlore.dev> <35529.patch.168b131de499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] babeltrace: 1.5.3 -> 1.5.4
+Date: Sun, 25 Feb 2018 05:41:59 +0000
+Message-ID: <35530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170442142
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35530
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -133,7 +133,9 @@ let
->        sha256 = "072j491rpz2qx2sngbg4flqh4lx5865zyql7b9lqm6s1kknjdrh8";
->      };
->  
-> -    nativeBuildInputs = [ buildPackages.stdenv.cc ];
-> +    # Hacky! But not sure how else we can access a native-targeted gcc6
-> +    # https://github.com/arsv/perl-cross/issues/60
-> +    nativeBuildInputs = [ buildPackages.buildPackages.gcc6 ];
+Semi-automatic update. The following tests were automatically performed:
 
-@Ericson2314 can we do better than this?
+- built on NixOS
+- ran `/nix/store/kcq8gh0l8v2m71pyz5qqh8hiwnrfkwl6-babeltrace-1.5.4/bin/babeltrace -h` got 0 exit code
+- ran `/nix/store/kcq8gh0l8v2m71pyz5qqh8hiwnrfkwl6-babeltrace-1.5.4/bin/babeltrace --help` got 0 exit code
+- ran `/nix/store/kcq8gh0l8v2m71pyz5qqh8hiwnrfkwl6-babeltrace-1.5.4/bin/babeltrace -h` and found version 1.5.4
+- ran `/nix/store/kcq8gh0l8v2m71pyz5qqh8hiwnrfkwl6-babeltrace-1.5.4/bin/babeltrace --help` and found version 1.5.4
+- ran `/nix/store/kcq8gh0l8v2m71pyz5qqh8hiwnrfkwl6-babeltrace-1.5.4/bin/babeltrace-log -h` got 0 exit code
+- ran `/nix/store/kcq8gh0l8v2m71pyz5qqh8hiwnrfkwl6-babeltrace-1.5.4/bin/babeltrace-log -h` and found version 1.5.4
+- found 1.5.4 with grep in /nix/store/kcq8gh0l8v2m71pyz5qqh8hiwnrfkwl6-babeltrace-1.5.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35530
+base-commit: a60774c00b9936bebb977698493214790d1b2bdb
