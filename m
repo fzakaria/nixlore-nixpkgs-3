@@ -1,48 +1,52 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] icu58: Fix evaluation
-Date: Sun, 25 Feb 2018 19:53:06 +0000
-Message-ID: <35579.patch.80cb13b728a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] rtl8814au: nitpicks
+Date: Sun, 25 Feb 2018 19:53:07 +0000
+Message-ID: <35579.patch.e115dac5fcf9@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/80cb13b728a0d3cd8d8a561c3193886d9862ec81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/e115dac5fcf968720d4a57e4defffc161a71d6cb
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/icu/58.nix | 4 ++--
- pkgs/top-level/all-packages.nix       | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/rtl8814au/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/icu/58.nix b/pkgs/development/libraries/icu/58.nix
-index e5b80f4b2700..f7763ba49da1 100644
---- a/pkgs/development/libraries/icu/58.nix
-+++ b/pkgs/development/libraries/icu/58.nix
-@@ -1,4 +1,4 @@
--args @ { stdenv, fetchurl, fetchpatch, fixDarwinDylibNames }:
-+fetchurl:
- let
-   keywordFix = fetchurl {
-     url = "http://bugs.icu-project.org/trac/changeset/39484?format=diff";
-@@ -11,4 +11,4 @@ import ./base.nix {
-   sha256 = "036shcb3f8bm1lynhlsb4kpjm9s9c2vdiir01vg216rs2l8482ib";
-   patches = [ keywordFix ];
-   patchFlags = "-p4";
--} args
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8b4e46ceb39..82c577d0c4ea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9210,7 +9210,7 @@ with pkgs;
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+index b4da1da3d90a..99b42fc74007 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -18,21 +18,22 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
  
-   hyena = callPackage ../development/libraries/hyena { };
+   prePatch = ''
+-    substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
+-    substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
+-    substituteInPlace ./Makefile --replace /sbin/depmod \#
+-    substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++    substituteInPlace ./Makefile \
++      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
++      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
++      --replace /sbin/depmod \# \
++      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
  
--  icu58 = callPackage ../development/libraries/icu/58.nix {
-+  icu58 = callPackage (import ../development/libraries/icu/58.nix fetchurl) {
-     nativeBuildRoot = buildPackages.icu58.override { buildRootOnly = true; };
-   } //
-     (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+   preInstall = ''
+     mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Realtek 8814AU USB WiFi driver";
+     homepage = https://github.com/zebulon2/rtl8814au;
+-    license = stdenv.lib.licenses.gpl2;
+-    maintainers = [ stdenv.lib.maintainers.lassulus ];
++    license = licenses.gpl2;
++    maintainers = [ maintainers.lassulus ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
+   };
+ }
