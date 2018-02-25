@@ -1,80 +1,50 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] rpcs3: init at 2018-02-23
-Date: Sun, 25 Feb 2018 19:53:27 +0000
-Message-ID: <35579.patch.68504184269b@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] libffi: Add RISC-V patch.
+Date: Sun, 25 Feb 2018 19:53:28 +0000
+Message-ID: <35579.patch.48283de64193@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/68504184269b1226bcb8f4052d3267e774fa1993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/48283de6419313a488c129815f7015174ce8db44
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/rpcs3/default.nix | 41 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/misc/emulators/rpcs3/default.nix
+ pkgs/development/libraries/libffi/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
-new file mode 100644
-index 000000000000..140149bde495
---- /dev/null
-+++ b/pkgs/misc/emulators/rpcs3/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, lib, fetchgit, cmake, pkgconfig
-+, qtbase, openal, glew, llvm_4, vulkan-loader, libpng, ffmpeg, libevdev
-+, pulseaudioSupport ? true, libpulseaudio
-+, waylandSupport ? true, wayland
-+, alsaSupport ? true, alsaLib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "rpcs3-${version}";
-+  version = "2018-02-23";
-+
-+  src = fetchgit {
-+    url = "https://github.com/RPCS3/rpcs3";
-+    rev = "41bd07274f15b8f1be2475d73c3c75ada913dabb";
-+    sha256 = "1v28m64ahakzj4jzjkmdd7y8q75pn9wjs03vprbnl0z6wqavqn0x";
-+  };
-+
-+  cmakeFlags = [
-+    "-DUSE_SYSTEM_LIBPNG=ON"
-+    "-DUSE_SYSTEM_FFMPEG=ON"
-+    "-DUSE_NATIVE_INSTRUCTIONS=OFF"
-+  ];
-+
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+
-+  buildInputs = [
-+    qtbase openal glew llvm_4 vulkan-loader libpng ffmpeg libevdev
-+  ] ++ lib.optional pulseaudioSupport libpulseaudio
-+    ++ lib.optional alsaSupport alsaLib
-+    ++ lib.optional waylandSupport wayland;
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "PS3 emulator/debugger";
-+    homepage = "https://rpcs3.net/";
-+    maintainers = with maintainers; [ abbradar ];
-+    license = licenses.gpl2;
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a35f01546e44..3e8158ec3a47 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17197,6 +17197,8 @@ with pkgs;
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 1339be451c29..50cf8526c362 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, fetchpatch,  dejagnu, doCheck ? false
+-, buildPlatform, hostPlatform
++, buildPlatform, hostPlatform, autoreconfHook
+ }:
  
-   rofi-menugen = callPackage ../applications/misc/rofi-menugen { };
+ stdenv.mkDerivation rec {
+@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+       url = "https://git.alpinelinux.org/cgit/aports/plain/main/libffi/gnu-linux-define.patch?id=bb024fd8ec6f27a76d88396c9f7c5c4b5800d580";
+       sha256 = "11pvy3xkhyvnjfyy293v51f1xjy3x0azrahv1nw9y9mw8bifa2j2";
+     })
++    ++ stdenv.lib.optional hostPlatform.isRiscV (fetchpatch {
++      name = "riscv-support.patch";
++      url = https://github.com/sorear/libffi-riscv/commit/e46492e8bb1695a19bc1053ed869e6c2bab02ff2.patch;
++      sha256 = "1vl1vbvdkigs617kckxvj8j4m2cwg62kxm1clav1w5rnw9afxg0y";
++    })
+     ++ stdenv.lib.optionals stdenv.isMips [
+       (fetchpatch {
+         name = "0001-mips-Use-compiler-internal-define-for-linux.patch";
+@@ -37,6 +42,8 @@ stdenv.mkDerivation rec {
  
-+  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
+   buildInputs = stdenv.lib.optional doCheck dejagnu;
+ 
++  nativeBuildInputs = stdenv.lib.optional hostPlatform.isRiscV autoreconfHook;
 +
-   rstudio = libsForQt5.callPackage ../applications/editors/rstudio { };
- 
-   rsync = callPackage ../applications/networking/sync/rsync {
+   configureFlags = [
+     "--with-gcc-arch=generic" # no detection of -march= or -mtune=
+     "--enable-pax_emutramp"
