@@ -1,15 +1,25 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: Work around cross-compilation issue with gcc 7
-Date: Sun, 25 Feb 2018 13:23:26 +0000
-Message-ID: <35529.merged.1519565006@nixpkgs.nixlore.dev>
-In-Reply-To: <35529@nixpkgs.nixlore.dev>
-References: <35529@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 13:28:46 +0000
+Message-ID: <35529.rc170452925@nixpkgs.nixlore.dev>
+In-Reply-To: <35529.rc170442142@nixpkgs.nixlore.dev>
+References: <35529@nixpkgs.nixlore.dev> <35529.rc170442142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170452925
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 168b131de4997433885aaf796896f636f40defef.
+> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+> @@ -133,7 +133,9 @@ let
+>        sha256 = "072j491rpz2qx2sngbg4flqh4lx5865zyql7b9lqm6s1kknjdrh8";
+>      };
+>  
+> -    nativeBuildInputs = [ buildPackages.stdenv.cc ];
+> +    # Hacky! But not sure how else we can access a native-targeted gcc6
+> +    # https://github.com/arsv/perl-cross/issues/60
+> +    nativeBuildInputs = [ buildPackages.buildPackages.gcc6 ];
+
+`depsBuildBuild = [ buildPackages.stdenv.cc ];` I think, though I'm still not sure in cross stuff.
