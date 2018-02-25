@@ -1,62 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brltty: 5.5 -> 5.6
-Date: Sun, 25 Feb 2018 18:52:22 +0000
-Message-ID: <35570.patch.8754bfd87046@nixpkgs.nixlore.dev>
-In-Reply-To: <35570@nixpkgs.nixlore.dev>
-References: <35570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: ship with development headers
+Date: Sun, 25 Feb 2018 18:56:24 +0000
+Message-ID: <35568.c368334517@nixpkgs.nixlore.dev>
+In-Reply-To: <35568@nixpkgs.nixlore.dev>
+References: <35568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35570/commits/8754bfd8704674d24fc26c0ebe3b6007b3940899
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35568#issuecomment-368334517
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35568&attempt_id=0dc93254-1f60-49c8-ac62-5d21f756f2fb)
 
-- built on NixOS
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-ctb -h` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-ctb --help` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty -h` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty --help` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty help` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty -V` and found version 5.6
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty -v` and found version 5.6
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty --version` and found version 5.6
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty version` and found version 5.6
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty -h` and found version 5.6
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty --help` and found version 5.6
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty help` and found version 5.6
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-trtxt -h` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-trtxt --help` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-ttb -h` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-ttb --help` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-atb -h` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-atb --help` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-ktb -h` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-ktb --help` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-tune -h` got 0 exit code
-- ran `/nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6/bin/brltty-tune --help` got 0 exit code
-- found 5.6 with grep in /nix/store/4zz86z1wi6k5nny7wiyqngpm8d94k9r7-brltty-5.6
----
- pkgs/tools/misc/brltty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/brltty/default.nix b/pkgs/tools/misc/brltty/default.nix
-index 8dbcd08fba6e..6635f2931955 100644
---- a/pkgs/tools/misc/brltty/default.nix
-+++ b/pkgs/tools/misc/brltty/default.nix
-@@ -4,11 +4,11 @@ assert alsaSupport -> alsaLib != null;
- assert systemdSupport -> systemd != null;
- 
- stdenv.mkDerivation rec {
--  name = "brltty-5.5";
-+  name = "brltty-5.6";
- 
-   src = fetchurl {
-     url = "http://brltty.com/archive/${name}.tar.gz";
--    sha256 = "0slrqanwj9cm7ql0rpb296xq676zrc1sjyr13lh5lygp4b8qfpci";
-+    sha256 = "06by51n35w0jq14w1vimxk3ssrlmiiw49wpxw29rasc106mpysfn";
-   };
- 
-   nativeBuildInputs = [ pkgconfig python3.pkgs.cython ];
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/337mwnh184war0hf7gpn7k90k7qjxc2p-nodejs-6.13.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/337mwnh184war0hf7gpn7k90k7qjxc2p-nodejs-6.13.0/lib  /nix/store/337mwnh184war0hf7gpn7k90k7qjxc2p-nodejs-6.13.0/bin 
+patching script interpreter paths in /nix/store/337mwnh184war0hf7gpn7k90k7qjxc2p-nodejs-6.13.0
+checking for references to /tmp/nix-build-nodejs-6.13.0.drv-0 in /nix/store/337mwnh184war0hf7gpn7k90k7qjxc2p-nodejs-6.13.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/132qa5in1lp3kq8q43hq8m31mclcwbkq-nodejs-6.13.0-dev
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/132qa5in1lp3kq8q43hq8m31mclcwbkq-nodejs-6.13.0-dev/bin 
+patching script interpreter paths in /nix/store/132qa5in1lp3kq8q43hq8m31mclcwbkq-nodejs-6.13.0-dev
+checking for references to /tmp/nix-build-nodejs-6.13.0.drv-0 in /nix/store/132qa5in1lp3kq8q43hq8m31mclcwbkq-nodejs-6.13.0-dev...
+```
