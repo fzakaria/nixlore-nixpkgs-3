@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adding photoflow
-Date: Sun, 25 Feb 2018 16:36:26 +0000
-Message-ID: <35545.rc170458472@nixpkgs.nixlore.dev>
-In-Reply-To: <35545.patch.f3045a5af010@nixpkgs.nixlore.dev>
-References: <35545@nixpkgs.nixlore.dev> <35545.patch.f3045a5af010@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 16:36:48 +0000
+Message-ID: <35545.rc170458480@nixpkgs.nixlore.dev>
+In-Reply-To: <35545.rc170458472@nixpkgs.nixlore.dev>
+References: <35545@nixpkgs.nixlore.dev> <35545.rc170458472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r170458472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r170458480
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ gettext glib libxml2 pkgconfig swig automake gobjectIntrospection cmake libtiff libjpeg fftw exiv2 lensfun gtkmm2 libraw lcms2 libexif vips expat pcre pugixml ];
 
-Tools used for building the software (`gettext libxml2 pkgconfig swig automake gobjectIntrospection cmake`) should go to `nativeBuildInputs`.
+Also when using `cmake`, you should also add `ninja`.
