@@ -1,35 +1,51 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu: add optional virglrenderer and opengl support
-Date: Sun, 25 Feb 2018 17:40:55 +0000
-Message-ID: <35564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qemu: add optional virglrenderer and opengl support
+Date: Sun, 25 Feb 2018 17:40:56 +0000
+Message-ID: <35564.patch.2c107a2a94df@nixpkgs.nixlore.dev>
+In-Reply-To: <35564@nixpkgs.nixlore.dev>
+References: <35564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35564/commits/2c107a2a94df0f6935ce3ddf572bd14d1c7c0b0b
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new build options `virglrendererSupport` and `openglSupport` to enable 3d accelerated virtio graphics for qemu guests. Both options are disabled by default for now (closure size).
-
-virglrendererSupport depends on #35226 to build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+options: virglrendererSupport and openglSupport
+(both disabled by default)
 ---
+ pkgs/applications/virtualization/qemu/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35564
-base-commit: c544e9a10ff96768d78a093362e45aceca24ec69
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 00303be12da2..63d112f39c46 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -10,6 +10,8 @@
+ , sdlSupport ? !stdenv.isDarwin, SDL
+ , vncSupport ? true, libjpeg, libpng
+ , spiceSupport ? !stdenv.isDarwin, spice, spice-protocol
++, virglrendererSupport ? false, virglrenderer
++, openglSupport ? virglrendererSupport, mesa_noglu, libdrm, epoxy
+ , usbredirSupport ? spiceSupport, usbredir
+ , xenSupport ? false, xen
+ , hostCpuOnly ? false
+@@ -55,6 +57,8 @@ stdenv.mkDerivation rec {
+     ++ optionals sdlSupport [ SDL ]
+     ++ optionals vncSupport [ libjpeg libpng ]
+     ++ optionals spiceSupport [ spice-protocol spice ]
++    ++ optionals virglrendererSupport [ virglrenderer ]
++    ++ optionals openglSupport [ mesa_noglu libdrm epoxy ]
+     ++ optionals usbredirSupport [ usbredir ]
+     ++ optionals stdenv.isLinux [ alsaLib libaio libcap_ng libcap attr ]
+     ++ optionals xenSupport [ xen ];
+@@ -80,6 +84,8 @@ stdenv.mkDerivation rec {
+     ++ optional numaSupport "--enable-numa"
+     ++ optional seccompSupport "--enable-seccomp"
+     ++ optional spiceSupport "--enable-spice"
++    ++ optional virglrendererSupport "--enable-virglrenderer"
++    ++ optional openglSupport "--enable-opengl"
+     ++ optional usbredirSupport "--enable-usb-redir"
+     ++ optional hostCpuOnly "--target-list=${hostCpuTargets}"
+     ++ optional stdenv.isDarwin "--enable-cocoa"
