@@ -1,26 +1,32 @@
 From: "vitiral" <vitiral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: (nix.package = pkgs.nixUnstable) running basic nix-shell or nix-repl commands causes user to be logged out
-Date: Sun, 25 Feb 2018 03:30:22 +0000
-Message-ID: <35485.c368280104@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 03:32:31 +0000
+Message-ID: <35485.c368280202@nixpkgs.nixlore.dev>
 In-Reply-To: <35485@nixpkgs.nixlore.dev>
 References: <35485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35485#issuecomment-368280104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35485#issuecomment-368280202
 X-GitHub-Login: vitiral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After switching back and running the suggested command:
+`nix-shell -p nix-info --run "nix-info -m"` no longer causes the logout behavior...
 
+This doesn't either:
 ```
-# nix run nixpkgs.nix-info --command nix-info -m | tee output.log 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.20, NixOS, 18.03pre129076.831ef4756e3 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre129076.831ef4756e3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+$ nix repl
+nix-repl> :l <nixpkgs>
+Added 8486 variables.
+
+nix-repl> d = derivation { name = "myname"; builder = "${coreutils}/bin/true"; system = builtins.currentSystem; }
+
+nix-repl> :b d
+these derivations will be built:
+  /nix/store/8qffj0frsd2ns9dcjskk0ga7d78b5rxr-myname.drv
+building '/nix/store/8qffj0frsd2ns9dcjskk0ga7d78b5rxr-myname.drv'...
+builder for '/nix/store/8qffj0frsd2ns9dcjskk0ga7d78b5rxr-myname.drv' failed to produce output path '/nix/store/b783ggvxbq41ksn2hj548fx5j7np73iq-myname'
+error: build of '/nix/store/8qffj0frsd2ns9dcjskk0ga7d78b5rxr-myname.drv' failed
 ```
+I have _no idea_ what was wrong
