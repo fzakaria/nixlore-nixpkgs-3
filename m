@@ -1,46 +1,42 @@
 From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] ghc841 | text-lens: new failure with bumped GHC
-Date: Sun, 25 Feb 2018 19:53:46 +0000
-Message-ID: <35579.patch.673785d18a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] ghc841: bump to 20180224
+Date: Sun, 25 Feb 2018 19:53:47 +0000
+Message-ID: <35579.patch.624366d407e9@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/673785d18a532ccf8041a9eab7ea360e11cb77bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/624366d407e9da2e1b55c044c47e7e8c5f0bc6d8
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-8.4.x.nix   | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/ghc/8.4.1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index 1ba2634ebe42..e98e50c7bce0 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -685,12 +685,19 @@ self: super: {
-     jailbreak       = true;
-   });
+diff --git a/pkgs/development/compilers/ghc/8.4.1.nix b/pkgs/development/compilers/ghc/8.4.1.nix
+index e7ec9be16b69..930aefc9e12c 100644
+--- a/pkgs/development/compilers/ghc/8.4.1.nix
++++ b/pkgs/development/compilers/ghc/8.4.1.nix
+@@ -24,7 +24,7 @@
+   # platform). Static libs are always built.
+   enableShared ? true
  
-+  ## Issue: https://github.com/ChrisPenner/rasa/issues/54
-   text-lens = overrideCabal super.text-lens (drv: {
-+    ## Failures:
-+    ##   test/Spec.hs:136:
-+    ##   1) TextLens.range gets "" if invalid range
-+    ##        uncaught exception: ErrorCall (Data.Text.Array.new: size overflow
-+    ##        CallStack (from HasCallStack):
-+    ##          error, called at libraries/text/Data/Text/Array.hs:132:20 in text-1.2.3.0:Data.Text.Array)
-+    ## Randomized with seed 2114194349
-+    ## Finished in 0.0017 seconds
-+    doCheck         = false;
-     ## Setup: Encountered missing dependencies:
--    ## base >=4.9.0.0 && <4.10,
--    ## extra >=1.4.10 && <1.5,
--    ## hspec >=2.2.4 && <2.3,
--    ## lens ==4.14.*
-+    ## extra >=1.4.10 && <1.5, lens ==4.14.*
-     jailbreak       = true;
-   });
+-, version ? "8.4.0.20180204"
++, version ? "8.4.0.20180224"
+ , # Whether to backport https://phabricator.haskell.org/D4388 for
+   # deterministic profiling symbol names, at the cost of a slightly
+   # non-standard GHC API
+@@ -77,8 +77,8 @@ stdenv.mkDerivation rec {
  
+   src = fetchgit {
+     url = "git://git.haskell.org/ghc.git";
+-    rev = "111737cd218751f06ea58d3cf2c7c144265b5dfc";
+-    sha256 = "0ksp0k3sp928aq2cv6whgbfmjnr7l2j10diha13nncksp4byf0s9";
++    rev = "a1e15c8f59092ef2d11be7966bd20688d8dc01e6";
++    sha256 = "1pimf5ryl76r3vwnc2n0qzk4yh7zckp2r2g5rlz8nbddsws2v893";
+   };
+ 
+   enableParallelBuilding = true;
