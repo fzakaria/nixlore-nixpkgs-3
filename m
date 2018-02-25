@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbc: 2.9.5 -> 2.9.9
-Date: Sun, 25 Feb 2018 22:14:06 +0000
-Message-ID: <35583.c368350028@nixpkgs.nixlore.dev>
-In-Reply-To: <35583@nixpkgs.nixlore.dev>
-References: <35583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: ship with development headers
+Date: Sun, 25 Feb 2018 22:22:24 +0000
+Message-ID: <35568.c368350655@nixpkgs.nixlore.dev>
+In-Reply-To: <35568@nixpkgs.nixlore.dev>
+References: <35568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35583#issuecomment-368350028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35568#issuecomment-368350655
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35583&attempt_id=c149650d-4213-4528-bd3a-49fbb3743006)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35568&attempt_id=8e609cbc-1e64-4684-8d59-979656e4f4cd)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9/lib/libClpSolver.so.1.13.11
-shrinking /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9/lib/libClp.so.1.13.11
-shrinking /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9/lib/libOsiCommonTests.so.1.12.9
-shrinking /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9/lib/libOsi.so.1.12.9
-shrinking /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9/lib/libCoinUtils.so.3.10.14
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9/lib  /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9/bin
-patching script interpreter paths in /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9
-checking for references to /build in /nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9...
-/nix/store/jcwmm6ax246vk2v3fajxnybarpmppk45-cbc-2.9.9
+/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/lib/node_modules/npm/scripts/maketest: interpreter directive changed from "/usr/bin/env node" to "/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin/node"
+/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/lib/node_modules/npm/scripts/index-build.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin/node"
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0
+shrinking /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin/node
+gzipping man pages under /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/lib  /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin 
+patching script interpreter paths in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0
+checking for references to /tmp/nix-build-nodejs-6.13.0.drv-0 in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0...
 ```
