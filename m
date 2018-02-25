@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_syncthing-gtk:_0.9.2.7_=E2=86=92_0.9.3?=
-Date: Sun, 25 Feb 2018 05:28:30 +0000
-Message-ID: <35410.c368284761@nixpkgs.nixlore.dev>
-In-Reply-To: <35410@nixpkgs.nixlore.dev>
-References: <35410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sit: 0.1.2 -> 0.1.3
+Date: Sun, 25 Feb 2018 05:30:35 +0000
+Message-ID: <35526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35410#issuecomment-368284761
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35526
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35410&attempt_id=8b1a636d-5810-488c-877b-bfd567283955)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-writing top-level names to syncthing_gtk.egg-info/top_level.txt
-writing dependency_links to syncthing_gtk.egg-info/dependency_links.txt
-reading manifest file 'syncthing_gtk.egg-info/SOURCES.txt'
-writing manifest file 'syncthing_gtk.egg-info/SOURCES.txt'
-running build_ext
+New release
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+###### Things done
 
-OK
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35526
+base-commit: 3c57e770cf7756804ca51ce75ea235705c170c71
