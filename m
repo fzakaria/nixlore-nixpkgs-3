@@ -1,23 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fail to build scikit-learn. tests fail.
-Date: Sun, 25 Feb 2018 09:24:33 +0000
-Message-ID: <35436.c368295165@nixpkgs.nixlore.dev>
-In-Reply-To: <35436@nixpkgs.nixlore.dev>
-References: <35436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.py_stringmatching: init at 0.4.0
+Date: Sun, 25 Feb 2018 09:26:02 +0000
+Message-ID: <35471.rc170446977@nixpkgs.nixlore.dev>
+In-Reply-To: <35471.patch.0eb46505c3b9@nixpkgs.nixlore.dev>
+References: <35471@nixpkgs.nixlore.dev> <35471.patch.0eb46505c3b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35436#issuecomment-368295165
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35471#discussion_r170446977
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, glad to hear you're able to use the sklearn package now.
+> diff --git a/pkgs/development/python-modules/py_stringmatching/default.nix b/pkgs/development/python-modules/py_stringmatching/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  checkInputs = [ nose ];
+> +   
+> +  propagatedBuildInputs = [ numpy six ];
+> +
+> +  meta = with lib; {
+> +    description = "A Python string matching library including string tokenizers and string similarity measures.";
 
-My mistake with an empty `checkPhase`. Overriding `checkPhase = "true";` would work however.
-
-I had a closer look at the text of the test failure message. Firstly, it is a doctest not a normal test. Secondly, the only difference is whitespace. [Apparently][1], numpy have changed their array `__repr__` formatting in 1.14. And we have recently updated numpy in commit 9bb18f612a204cf0de161c04d9eb6756d92b54d6.
-
-I think the best course of action would be to make a nixpkgs pull request disabling scikitlearn doctests unconditionally (i.e. not just darwin), like you have done. Then raise an issue with scikit-learn. Ideally we should run doctests. Maybe there is a better way of invoking the tests.
-
-[1]: https://mail.python.org/pipermail/numpy-discussion/2017-June/076947.html
+No period. See https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes.
