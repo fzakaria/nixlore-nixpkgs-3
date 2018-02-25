@@ -1,33 +1,36 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhall: passthru dhall prelude
-Date: Sun, 25 Feb 2018 18:22:47 +0000
-Message-ID: <35558.rc170461729@nixpkgs.nixlore.dev>
-In-Reply-To: <35558.patch.4b7032806159@nixpkgs.nixlore.dev>
-References: <35558@nixpkgs.nixlore.dev> <35558.patch.4b7032806159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: ship with development headers
+Date: Sun, 25 Feb 2018 18:24:02 +0000
+Message-ID: <35568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35558#discussion_r170461729
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35568
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/dhall/default.nix b/pkgs/development/interpreters/dhall/default.nix
-> @@ -0,0 +1,18 @@
-> +{ haskell, haskellPackages, stdenv }:
-> +
-> +let
-> +  static = haskell.lib.justStaticExecutables haskellPackages.dhall;
-> +
-> +in static.overrideAttrs (old: {
-> +  passthru = old.passthru or {} // {
-> +    prelude = stdenv.mkDerivation {
+###### Motivation for this change
 
-I think you can use `runCommand` instead of `stdenv.mkDerivation`.  Besides simplifying the expression it also involves an unnecessary build-time dependence on the C compiler:
+the headers are used by node-gyp to build C extensions and need to match
+the exact node version that is going to be used at runtime.
 
-```nix
-prelude = runCommand "dhall-prelude" {} ''
-  mkdir $out
-  cp -r ${old.src}/Prelude/* $out/
-''
-```
+This allows to install the headers in other node build environment like yarn2nix
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35568
+base-commit: a4e388c978a680865374515a152f5919ce3b8d62
