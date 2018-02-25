@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Only build libseccomp on supported systems
-Date: Sun, 25 Feb 2018 04:21:13 +0000
-Message-ID: <35522.merged.1519532473@nixpkgs.nixlore.dev>
-In-Reply-To: <35522@nixpkgs.nixlore.dev>
-References: <35522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: autorename gnome packages to use dashes
+Date: Sun, 25 Feb 2018 04:24:59 +0000
+Message-ID: <35519.c368282259@nixpkgs.nixlore.dev>
+In-Reply-To: <35519@nixpkgs.nixlore.dev>
+References: <35519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35522
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35519#issuecomment-368282259
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c57e770cf7756804ca51ce75ea235705c170c71.
+I checked it once more and did not found any issues except for missing gnome-2 aliases, which I have now added.
