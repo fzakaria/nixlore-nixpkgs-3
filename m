@@ -1,41 +1,39 @@
 From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] ghc841 | tls: SMP fix unmerged
-Date: Sun, 25 Feb 2018 19:53:32 +0000
-Message-ID: <35579.patch.2201ba1a5ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] ghc841 | uri-bytestring: TH boundaries fix author made no PR yet
+Date: Sun, 25 Feb 2018 19:53:33 +0000
+Message-ID: <35579.patch.65169aac881f@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/2201ba1a5ba94d33765e065cf753c793b2cf0722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/65169aac881f9837380b6e342f056f3c681e6fac
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-8.4.x.nix    | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../haskell-modules/configuration-ghc-8.4.x.nix      | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index d0fb811f2a1f..33221dbfde1a 100644
+index 33221dbfde1a..d6f5b2674492 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -451,6 +451,20 @@ self: super: {
-     };
+@@ -465,6 +465,18 @@ self: super: {
+     prePatch        = "cd core; ";
    });
  
-+  ## Unmerged.  PR: https://github.com/vincenthz/hs-tls/pull/270
-+  tls = overrideCabal super.tls (drv: {
-+    ##     • No instance for (Semigroup Credentials)
-+    ##         arising from the superclasses of an instance declaration
-+    ##     • In the instance declaration for ‘Monoid Credentials’
++  ## Unmerged.  PR: https://github.com/Soostone/uri-bytestring/pull/0
++  uri-bytestring = overrideCabal super.uri-bytestring (drv: {
++    ## Setup: Encountered missing dependencies:
++    ## template-haskell >=2.9 && <2.13
 +    src = pkgs.fetchFromGitHub {
-+      owner  = "ocheron";
-+      repo   = "hs-tls";
-+      rev    = "763656fbc6c2edabb43fc63d8717960f4b26e6e7";
-+      sha256 = "0v7f9b78w6prkbscdx5ggjixll9z1zfqzm5x0ap4wvynnflkspqb";
++      owner  = "koenigmaximilian";
++      repo   = "uri-bytestring";
++      rev    = "105d5855bbf9c78d1e48394677b42a058e242fc9";
++      sha256 = "144hr12k0d61zpgxv62vwlzy6bfs01fqh7qr4qsbv457sznmbb9d";
 +    };
-+    prePatch        = "cd core; ";
 +  });
 +
    ## Unmerged.  PR: https://github.com/ivan-m/wl-pprint-text/pull/17
