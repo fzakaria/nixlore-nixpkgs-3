@@ -1,55 +1,34 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] moka-icon-theme: build GTK icon cache
-Date: Sun, 25 Feb 2018 19:52:53 +0000
-Message-ID: <35579.patch.cc3bd7654017@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] hicolor_icon_theme: platforms.unix
+Date: Sun, 25 Feb 2018 19:52:54 +0000
+Message-ID: <35579.patch.4593cc2317bf@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/cc3bd7654017405d2a1e911ab2c104c421f3786b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/4593cc2317bf77d0af22cef0fbc410b0a66846a7
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/moka-icon-theme/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/data/icons/hicolor-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
-index 5ac2a13be4d1..f3180db54dcf 100644
---- a/pkgs/data/icons/moka-icon-theme/default.nix
-+++ b/pkgs/data/icons/moka-icon-theme/default.nix
-@@ -1,25 +1,25 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, faba-icon-theme }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, faba-icon-theme, gtk3 }:
+diff --git a/pkgs/data/icons/hicolor-icon-theme/default.nix b/pkgs/data/icons/hicolor-icon-theme/default.nix
+index e5a3faf7742b..9cc14c7bc94c 100644
+--- a/pkgs/data/icons/hicolor-icon-theme/default.nix
++++ b/pkgs/data/icons/hicolor-icon-theme/default.nix
+@@ -10,9 +10,9 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "${package-name}-${version}";
--  package-name = "moka-icon-theme";
-+  name = "${pname}-${version}";
-+  pname = "moka-icon-theme";
-   version = "5.3.6";
+   setupHook = ./setup-hook.sh;
  
-   src = fetchFromGitHub {
-     owner = "snwh";
--    repo = package-name;
-+    repo = pname;
-     rev = "v${version}";
-     sha256 = "17f8k8z8xvib4hkxq0cw9j7bhdpqpv5frrkyc4sbyildcbavzzbr";
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Default fallback theme used by implementations of the icon theme specification";
+     homepage = https://icon-theme.freedesktop.org/releases/;
+-    platforms = with stdenv.lib.platforms; linux ++ darwin;
++    platforms = platforms.unix;
    };
- 
--  nativeBuildInputs = [ autoreconfHook ];
--
--  buildInputs = [ faba-icon-theme ];
-+  nativeBuildInputs = [ autoreconfHook faba-icon-theme gtk3 ];
- 
-   postPatch = ''
-     substituteInPlace Makefile.am --replace '$(DESTDIR)'/usr $out
-   '';
- 
-+  postFixup = "gtk-update-icon-cache $out/share/icons/Moka";
-+
-   meta = with stdenv.lib; {
-     description = "An icon theme designed with a minimal flat style using simple geometry and bright colours";
-     homepage = https://snwh.org/moka;
+ }
