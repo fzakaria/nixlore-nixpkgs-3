@@ -1,27 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pythonPackages.cairocffi:_0.7.2_=E2=86=92_0.8.0?=
-Date: Sun, 25 Feb 2018 09:11:09 +0000
-Message-ID: <35527.rc170446619@nixpkgs.nixlore.dev>
-In-Reply-To: <35527.rc170444985@nixpkgs.nixlore.dev>
-References: <35527@nixpkgs.nixlore.dev> <35527.rc170444985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.py_stringmatching: init at 0.4.0
+Date: Sun, 25 Feb 2018 09:20:06 +0000
+Message-ID: <35471.c368294895@nixpkgs.nixlore.dev>
+In-Reply-To: <35471@nixpkgs.nixlore.dev>
+References: <35471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35527#discussion_r170446619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35471#issuecomment-368294895
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cairocffi/default.nix b/pkgs/development/python-modules/cairocffi/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  checkPhase = ''
-> +    py.test $out/${python.sitePackages}
-> +  '';
-> +
-> +  # FIXME: make gdk_pixbuf dependency optional
-> +  # Happens with 0.7.1 and 0.7.2
-> +  # OSError: dlopen() failed to load a library: gdk_pixbuf-2.0 / gdk_pixbuf-2.0-0
-
-Maybe @avnik and @FRidh, who wrote these comments, can tell us more.
+@GrahamcOfBorg build python2.pkgs.py_stringmatching python3.pkgs.py_stringmatching
