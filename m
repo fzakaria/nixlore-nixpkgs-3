@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: 5.5 -> 5.6
-Date: Sun, 25 Feb 2018 21:47:13 +0000
-Message-ID: <35570.c368347901@nixpkgs.nixlore.dev>
-In-Reply-To: <35570@nixpkgs.nixlore.dev>
-References: <35570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bro: 2.5.2 -> 2.5.3
+Date: Sun, 25 Feb 2018 21:52:02 +0000
+Message-ID: <35573.c368348274@nixpkgs.nixlore.dev>
+In-Reply-To: <35573@nixpkgs.nixlore.dev>
+References: <35573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35570#issuecomment-368347901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35573#issuecomment-368348274
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35570&attempt_id=2f7ca627-af0f-4502-8bc4-c5fd744d40db)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35573&attempt_id=0cd5a3c9-8488-4140-a2af-22c7dae08b43)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6/bin/brltty-trtxt
-shrinking /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6/bin/brltty
-shrinking /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6/bin/brltty-ctb
-gzipping man pages under /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6/lib  /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6/bin
-patching script interpreter paths in /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6
-/nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6/etc/brltty/Contraction/latex-access.ctb: interpreter directive changed from "/usr/bin/python" to "/nix/store/9yr86q335k2k5ccznfcxsw0dq11zrwsw-python3-3.6.4/bin/python"
-checking for references to /build in /nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6...
-/nix/store/49apc8vsyvadjg56lklg96si5qcgkcg6-brltty-5.6
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3
+shrinking /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3/bin/binpac
+shrinking /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3/bin/bro
+gzipping man pages under /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3/lib  /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3/bin 
+patching script interpreter paths in /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3
+/nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3/bin/bro-config: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-bro-2.5.3.drv-0 in /nix/store/l58hq30xhskjp4cvqpjjdxzjqi9q21wi-bro-2.5.3...
 ```
