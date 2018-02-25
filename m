@@ -1,77 +1,62 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] rtl8814au: init at 4.3.21
-Date: Sun, 25 Feb 2018 19:53:04 +0000
-Message-ID: <35579.patch.0ab8bf61affb@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] gptfdisk: Fix cross-compilation
+Date: Sun, 25 Feb 2018 19:53:05 +0000
+Message-ID: <35579.patch.f51a7ddd11f8@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/0ab8bf61affb83ebe1a32e4b0854c59b8f0e70bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/f51a7ddd11f8a496460056fd5e929af00b5fb6a4
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rtl8814au/default.nix | 38 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/os-specific/linux/rtl8814au/default.nix
+ .../system/gptfdisk/cross-makefile.patch      | 20 +++++++++++++++++++
+ pkgs/tools/system/gptfdisk/default.nix        |  4 +++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/system/gptfdisk/cross-makefile.patch
 
-diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+diff --git a/pkgs/tools/system/gptfdisk/cross-makefile.patch b/pkgs/tools/system/gptfdisk/cross-makefile.patch
 new file mode 100644
-index 000000000000..b4da1da3d90a
+index 000000000000..0b87de0a17a0
 --- /dev/null
-+++ b/pkgs/os-specific/linux/rtl8814au/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, fetchpatch, kernel }:
++++ b/pkgs/tools/system/gptfdisk/cross-makefile.patch
+@@ -0,0 +1,20 @@
++commit a5381e8aaa67647a4ba0fb41b951125ae309b078
++Author: Shea Levy <shea@shealevy.com>
++Date:   Sat Feb 24 08:35:54 2018 -0500
 +
-+stdenv.mkDerivation rec {
-+  name = "rtl8814au-${kernel.version}-${version}";
-+  version = "4.3.21";
++    Makefile: Don't hard-code CC and CXX.
++    
++    These variables should be provided by the Make implementation and the
++    build environment. In particular, this fixes cross-compilation of
++    gptfdisk.
 +
-+  src = fetchFromGitHub {
-+    owner = "zebulon2";
-+    repo = "rtl8814au";
-+    rev = "a58c56a5a6cb99ffb872f07cb67b68197911854f";
-+    sha256 = "1ffm67da183nz009gm5v9w1bab081hrm113kk8knl9s5qbqnn13q";
-+  };
-+
-+  buildInputs = kernel.moduleBuildDependencies;
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
-+
-+  prePatch = ''
-+    substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
-+    substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
-+    substituteInPlace ./Makefile --replace /sbin/depmod \#
-+    substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  '';
-+
-+  preInstall = ''
-+    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  '';
-+
-+  meta = {
-+    description = "Realtek 8814AU USB WiFi driver";
-+    homepage = https://github.com/zebulon2/rtl8814au;
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = [ stdenv.lib.maintainers.lassulus ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8b4e46ceb39..cb7e4073ce60 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13257,6 +13257,8 @@ with pkgs;
++diff --git a/Makefile b/Makefile
++index a3576b3..d76fab4 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -1,5 +1,3 @@
++-CC=gcc
++-CXX=g++
++ CFLAGS+=-D_FILE_OFFSET_BITS=64
++ #CXXFLAGS+=-Wall -D_FILE_OFFSET_BITS=64 -D USE_UTF16
++ CXXFLAGS+=-Wall -D_FILE_OFFSET_BITS=64
+diff --git a/pkgs/tools/system/gptfdisk/default.nix b/pkgs/tools/system/gptfdisk/default.nix
+index f9fba2dde91d..4d7bcc365660 100644
+--- a/pkgs/tools/system/gptfdisk/default.nix
++++ b/pkgs/tools/system/gptfdisk/default.nix
+@@ -10,8 +10,10 @@ stdenv.mkDerivation rec {
+     url = "mirror://sourceforge/gptfdisk/${name}.tar.gz";
+     sha256 = "0p0vr67lnqdsgdv2y144xmjqa1a2nijrrd3clc8dc2f46pn5mzc9";
+   };
++  # https://sourceforge.net/p/gptfdisk/code/merge-requests/9/
++  patches = [ ./cross-makefile.patch ];
  
-     rtl8812au = callPackage ../os-specific/linux/rtl8812au { };
- 
-+    rtl8814au = callPackage ../os-specific/linux/rtl8814au { };
-+
-     rtlwifi_new = callPackage ../os-specific/linux/rtlwifi_new { };
- 
-     openafs = callPackage ../servers/openafs/module.nix { };
+-  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
++  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace Makefile.mac --replace \
+       "-mmacosx-version-min=10.4" "-mmacosx-version-min=10.6"
+     substituteInPlace Makefile.mac --replace \
