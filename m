@@ -1,24 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kube-proxy is broken by iptables 1.6.1 -> 1.6.2
-Date: Sun, 25 Feb 2018 14:02:12 +0000
-Message-ID: <35544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody module: add dataDir option
+Date: Sun, 25 Feb 2018 14:03:42 +0000
+Message-ID: <35540.r99143972@nixpkgs.nixlore.dev>
+In-Reply-To: <35540@nixpkgs.nixlore.dev>
+References: <35540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35544
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35540#pullrequestreview-99143972
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-This is mostly a reminder to follow up on what upstream decides to do.
+Approved.
 
-Since iptables 1.6.2, iptables-restore fails instead of ignoring erroneous arguments, specifically `-w5` which kube-proxy has been (erroneously) using instead of `-w 5`. This causes its firewall rules to fail along with k8s networking in general.
+Looks good, I haven't tested it though.
 
-https://github.com/kubernetes/kubernetes/issues/58956
-
-### Steps to reproduce
-Run eg. the dns.multinode test.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35544
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
