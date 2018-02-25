@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: 2.2.1 -> 2.2.2
-Date: Sun, 25 Feb 2018 10:49:12 +0000
-Message-ID: <35523.c368299589@nixpkgs.nixlore.dev>
-In-Reply-To: <35523@nixpkgs.nixlore.dev>
-References: <35523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sit: 0.1.2 -> 0.1.3
+Date: Sun, 25 Feb 2018 10:50:43 +0000
+Message-ID: <35526.c368299680@nixpkgs.nixlore.dev>
+In-Reply-To: <35526@nixpkgs.nixlore.dev>
+References: <35526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35523#issuecomment-368299589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35526#issuecomment-368299680
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35523&attempt_id=c6653ccb-222e-4f3b-9fa1-a7e42b7fbaf2)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35526&attempt_id=6a98ca57-23e3-4757-a5c8-01f5b00ca5d9)
 
 Partial log (click to expand)
 ```
-../JavaScriptCore/wtf/PassRefPtr.h:59:13:   required from 'void WTF::derefIfNotNull(T*) [with T = WebCore::Frame]'
-../JavaScriptCore/wtf/RefPtr.h:58:49:   required from 'WTF::RefPtr<T>::~RefPtr() [with T = WebCore::Frame]'
-page/FrameTree.h:37:29:   required from here
-../JavaScriptCore/wtf/RefCounted.h:141:13: warning: deleting object of polymorphic class type 'WebCore::Frame' which has non-virtual destructor might cause undefined behavior [-Wdelete-non-virtual-dtor]
-             delete static_cast<T*>(this);
-             ^~~~~~
-building of '/nix/store/2cppdmviczszzy7z22c3rsmhwkydfdky-qt-4.8.7.drv' timed out after 3200 seconds
-cannot build derivation '/nix/store/s3z2n2rr867ca65szxabk00yphy8qsbl-suil-qt4-0.10.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/lwql416m2qgq5advncvpn8xzrflm140h-audacity-2.2.2.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/lwql416m2qgq5advncvpn8xzrflm140h-audacity-2.2.2.drv' failed
+cp: -r not specified; omitting directory 'target/release/deps'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/47k6azs7g5s2rn172g20r0jxrvsm12gg-sit-0.1.3
+shrinking /nix/store/47k6azs7g5s2rn172g20r0jxrvsm12gg-sit-0.1.3/bin/sit
+shrinking /nix/store/47k6azs7g5s2rn172g20r0jxrvsm12gg-sit-0.1.3/bin/sit-web
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/47k6azs7g5s2rn172g20r0jxrvsm12gg-sit-0.1.3/bin
+patching script interpreter paths in /nix/store/47k6azs7g5s2rn172g20r0jxrvsm12gg-sit-0.1.3
+checking for references to /build in /nix/store/47k6azs7g5s2rn172g20r0jxrvsm12gg-sit-0.1.3...
+/nix/store/47k6azs7g5s2rn172g20r0jxrvsm12gg-sit-0.1.3
 ```
