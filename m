@@ -1,95 +1,96 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "Vasyl Solovei" <svsdep@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] geeqie: 1.3 -> 1.4
-Date: Sun, 25 Feb 2018 19:52:42 +0000
-Message-ID: <35579.patch.a3f856b85dba@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] keepass: bring back and update plugins load patches Plugins loading was broken as those patches were removed in latest release. I brought patches back and updated them onto 2.38 release code base.
+Date: Sun, 25 Feb 2018 19:52:43 +0000
+Message-ID: <35579.patch.e3c5cf39bcfd@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/a3f856b85dba488816875a58c0a1dc47e86b0c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/e3c5cf39bcfd8b66017f91ef29bc90f5e4584a67
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This closes #35446.
 ---
- pkgs/applications/graphics/geeqie/default.nix | 21 +++++++++++--------
- .../graphics/geeqie/geeqie-no-changelog.patch | 14 +++++++++++++
- 2 files changed, 26 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/graphics/geeqie/geeqie-no-changelog.patch
+ pkgs/applications/misc/keepass/default.nix    | 29 +++++++++++++++----
+ .../misc/keepass/keepass-plugins-load.patch   |  1 +
+ .../misc/keepass/keepass-plugins.patch        | 13 +++++++++
+ 3 files changed, 37 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/applications/misc/keepass/keepass-plugins-load.patch
+ create mode 100644 pkgs/applications/misc/keepass/keepass-plugins.patch
 
-diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
-index 1e8f0e209c06..8815ed418030 100644
---- a/pkgs/applications/graphics/geeqie/default.nix
-+++ b/pkgs/applications/graphics/geeqie/default.nix
-@@ -1,23 +1,24 @@
--{ stdenv, fetchurl, pkgconfig, autoconf, automake, gtk2, libpng, exiv2
--, lcms, intltool, gettext, fbida
-+{ stdenv, fetchurl, pkgconfig, autoconf, automake, gettext, intltool
-+, gtk3, lcms2, exiv2, libchamplain, clutter_gtk, ffmpegthumbnailer, fbida
- }:
+diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
+index 911be6721acb..5e492fc621fe 100644
+--- a/pkgs/applications/misc/keepass/default.nix
++++ b/pkgs/applications/misc/keepass/default.nix
+@@ -1,12 +1,6 @@
+ { stdenv, lib, fetchurl, buildDotnetPackage, substituteAll, makeWrapper, makeDesktopItem,
+   unzip, icoutils, gtk2, xorg, xdotool, xsel, plugins ? [] }:
  
- stdenv.mkDerivation rec {
-   name = "geeqie-${version}";
--  version = "1.3";
-+  version = "1.4";
- 
-   src = fetchurl {
-     url = "http://geeqie.org/${name}.tar.xz";
--    sha256 = "0gzc82sy66pbsmq7lnmq4y37zqad1zfwfls3ik3dmfm8s5nmcvsb";
-+    sha256 = "0ciygvcxb78pqg59r6p061mkbpvkgv2rv3r79j3kgv3kalb3ln2w";
-   };
- 
--  preConfigure = "./autogen.sh";
-+  # Do not build the changelog as this requires markdown.
-+  patches = [ ./geeqie-no-changelog.patch ];
- 
--  configureFlags = [ "--enable-gps" ];
-+  preConfigure = "./autogen.sh";
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig autoconf automake gettext intltool ];
-   buildInputs = [
--    autoconf automake gtk2 libpng exiv2 lcms intltool gettext
-+    gtk3 lcms2 exiv2 libchamplain clutter_gtk ffmpegthumbnailer fbida
+-# KeePass looks for plugins in under directory in which KeePass.exe is
+-# located. It follows symlinks where looking for that directory, so
+-# buildEnv is not enough to bring KeePass and plugins together.
+-#
+-# This derivation patches KeePass to search for plugins in specified
+-# plugin derivations in the Nix store and nowhere else.
+ with builtins; buildDotnetPackage rec {
+   baseName = "keepass";
+   version = "2.38";
+@@ -29,6 +23,29 @@ with builtins; buildDotnetPackage rec {
+     })
    ];
  
-   postInstall = ''
-@@ -27,6 +28,8 @@ stdenv.mkDerivation rec {
-         -e '1 a export PATH=${stdenv.lib.makeBinPath [ exiv2 fbida ]}:$PATH'
-   '';
- 
-+  enableParallelBuilding = true;
++  # KeePass looks for plugins in under directory in which KeePass.exe is
++  # located. It follows symlinks where looking for that directory, so
++  # buildEnv is not enough to bring KeePass and plugins together.
++  #
++  # This derivation patches KeePass to search for plugins in specified
++  # plugin derivations in the Nix store and nowhere else.
++  pluginLoadPathsPatch =
++    let outputLc = toString (add 7 (length plugins));
++        patchTemplate = readFile ./keepass-plugins.patch;
++        loadTemplate  = readFile ./keepass-plugins-load.patch;
++        loads =
++          lib.concatStrings
++            (map
++              (p: replaceStrings ["$PATH$"] [ (unsafeDiscardStringContext (toString p)) ] loadTemplate)
++              plugins);
++    in replaceStrings ["$OUTPUT_LC$" "$DO_LOADS$"] [outputLc loads] patchTemplate;
 +
-   meta = with stdenv.lib; {
-     description = "Lightweight GTK+ based image viewer";
- 
-@@ -45,7 +48,7 @@ stdenv.mkDerivation rec {
- 
-     homepage = http://geeqie.sourceforge.net;
- 
--    maintainers = with maintainers; [ pSub ];
-+    maintainers = with maintainers; [ jfrankenau pSub ];
-     platforms = platforms.gnu;
-   };
- }
-diff --git a/pkgs/applications/graphics/geeqie/geeqie-no-changelog.patch b/pkgs/applications/graphics/geeqie/geeqie-no-changelog.patch
++  passAsFile = [ "pluginLoadPathsPatch" ];
++  postPatch = ''
++    sed -i 's/\r*$//' KeePass/Forms/MainForm.cs
++    patch -p1 <$pluginLoadPathsPatchPath
++  '';
++
+   preConfigure = ''
+     rm -rvf Build/*
+     find . -name "*.sln" -print -exec sed -i 's/Format Version 10.00/Format Version 11.00/g' {} \;
+diff --git a/pkgs/applications/misc/keepass/keepass-plugins-load.patch b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
 new file mode 100644
-index 000000000000..1b8833b135f3
+index 000000000000..ca52e7ef191a
 --- /dev/null
-+++ b/pkgs/applications/graphics/geeqie/geeqie-no-changelog.patch
-@@ -0,0 +1,14 @@
-+--- geeqie-1.4.orig/Makefile.am	2017-12-31 07:31:21.000000000 -0500
-++++ geeqie-1.4/Makefile.am	2018-01-01 15:05:58.742068166 -0500
-+@@ -10,9 +10,9 @@
-+ readmedir = @readmedir@
++++ b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
+@@ -0,0 +1 @@
+++			m_pluginManager.LoadAllPlugins("$PATH$/lib/dotnet/keepass", SearchOption.TopDirectoryOnly, new string[] {});
+diff --git a/pkgs/applications/misc/keepass/keepass-plugins.patch b/pkgs/applications/misc/keepass/keepass-plugins.patch
+new file mode 100644
+index 000000000000..cde6e7252bc3
+--- /dev/null
++++ b/pkgs/applications/misc/keepass/keepass-plugins.patch
+@@ -0,0 +1,13 @@
++diff --git a/KeePass/Forms/MainForm.cs b/KeePass/Forms/MainForm.cs
++index 3d5fca0..4c3f3d4 100644
++--- a/KeePass/Forms/MainForm.cs
+++++ b/KeePass/Forms/MainForm.cs
++@@ -406,7 +406,$OUTPUT_LC$ @@ namespace KeePass.Forms
++ 			m_pluginManager.Initialize(m_pluginDefaultHost);
 + 
-+ if HAVE_MARKDOWN
-+-readme_DATA = README.md COPYING ChangeLog TODO README.lirc AUTHORS README.html ChangeLog.html
-++readme_DATA = README.md COPYING TODO README.lirc AUTHORS README.html
-+ else
-+-readme_DATA = README.md COPYING ChangeLog TODO README.lirc AUTHORS ChangeLog.html
-++readme_DATA = README.md COPYING TODO README.lirc AUTHORS
-+ endif
++ 			m_pluginManager.UnloadAllPlugins();
++-			if(AppPolicy.Current.Plugins) m_pluginManager.LoadAllPlugins();
++$DO_LOADS$+
 + 
-+ desktopdir = $(datadir)/applications
++ 			// Delete old files *after* loading plugins (when timestamps
++ 			// of loaded plugins have been updated already)
