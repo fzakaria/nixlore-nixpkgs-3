@@ -1,59 +1,44 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhall: passthru dhall prelude
-Date: Sun, 25 Feb 2018 17:18:02 +0000
-Message-ID: <35558.patch.4b7032806159@nixpkgs.nixlore.dev>
-In-Reply-To: <35558@nixpkgs.nixlore.dev>
-References: <35558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binaryen: 42 -> 44
+Date: Sun, 25 Feb 2018 17:19:12 +0000
+Message-ID: <35559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35558/commits/4b7032806159634a6ef8675358ad86676ec9734d
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35559
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it possible to reference `dhall.prelude`, the same version that comes with
-the dhall exetutable’s source code.
----
- .../development/interpreters/dhall/default.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix                |  2 +-
- 2 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/interpreters/dhall/default.nix
+Semi-automatic update. These checks were performed:
 
-diff --git a/pkgs/development/interpreters/dhall/default.nix b/pkgs/development/interpreters/dhall/default.nix
-new file mode 100644
-index 000000000000..8e1df36e4127
---- /dev/null
-+++ b/pkgs/development/interpreters/dhall/default.nix
-@@ -0,0 +1,18 @@
-+{ haskell, haskellPackages, stdenvNoCC }:
-+
-+let
-+  static = haskell.lib.justStaticExecutables haskellPackages.dhall;
-+
-+in static.overrideAttrs (old: {
-+  passthru = old.passthru or {} // {
-+    prelude = stdenvNoCC.mkDerivation {
-+      name = "dhall-prelude";
-+      inherit (old) src;
-+      phases = [ "unpackPhase" "installPhase" ];
-+      installPhase = ''
-+        mkdir $out
-+        cp -r Prelude/* $out/
-+      '';
-+    };
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4da70b518b1c..dec799c4b05a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6817,7 +6817,7 @@ with pkgs;
- 
-   clooj = callPackage ../development/interpreters/clojure/clooj.nix { };
- 
--  dhall = haskell.lib.justStaticExecutables haskellPackages.dhall;
-+  dhall = callPackage ../development/interpreters/dhall { };
- 
-   dhall-nix = haskell.lib.justStaticExecutables haskellPackages.dhall-nix;
- 
+- built on NixOS
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-shell -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-shell --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-opt -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-opt --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-merge -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-merge --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-metadce -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-metadce --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/asm2wasm -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/asm2wasm --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm2asm -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm2asm --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/s2wasm -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/s2wasm --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-emscripten-finalize -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-emscripten-finalize --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-as -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-as --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-dis -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-dis --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-ctor-eval -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-ctor-eval --help` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-reduce -h` got 0 exit code
+- ran `/nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44/bin/wasm-reduce --help` got 0 exit code
+- found 44 with grep in /nix/store/1vkah592g2qsd97hnx0g9w7sgayf8zwv-binaryen-44
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35559
+base-commit: c544e9a10ff96768d78a093362e45aceca24ec69
