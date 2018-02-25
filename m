@@ -1,37 +1,29 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-nix: 2017-04-30 -> 2018-02-25
-Date: Sun, 25 Feb 2018 16:19:39 +0000
-Message-ID: <35553.patch.e03bae0f0c11@nixpkgs.nixlore.dev>
-In-Reply-To: <35553@nixpkgs.nixlore.dev>
-References: <35553@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_udisks2:_2.1.6_=E2=86=92_2.7.6?=
+Date: Sun, 25 Feb 2018 16:21:56 +0000
+Message-ID: <35551.c368322435@nixpkgs.nixlore.dev>
+In-Reply-To: <35551@nixpkgs.nixlore.dev>
+References: <35551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35553/commits/e03bae0f0c1113f8ff324f7447dace2a55a91faa
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35551#issuecomment-368322435
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35551&attempt_id=6eeddefb-368b-4af6-bb8a-2ed0c90fc920)
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 7cf6e6b596ed..b98dcf7fe2a8 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -492,11 +492,11 @@ rec {
-   };
- 
-   vim-nix = buildVimPluginFrom2Nix { # created by nix#NixDerivation
--    name = "vim-nix-2017-04-30";
-+    name = "vim-nix-2018-02-25";
-     src = fetchgit {
-       url = "https://github.com/LnL7/vim-nix";
--      rev = "867488a04c2ddc47f0f235f37599a06472fea299";
--      sha256 = "1mwc06z9q45cigyxd0r9qnfs4ph6lbcwx50rf5lmpavakcn3vqir";
-+      rev = "36c5feb514930e8fb8e2f4567d6b0d9e806fc2eb";
-+      sha256 = "1v0vm0h5j6zzwhm5gw3xcmckswma3a5kxyli34i8hy14yli0ff3d";
-     };
-     dependencies = [];
- 
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/4jfjdsz1nqdm5bgb3mbffds8vi42lb83-udisks-2.7.6-dev
+checking for references to /build in /nix/store/4jfjdsz1nqdm5bgb3mbffds8vi42lb83-udisks-2.7.6-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/00430bi6jmyvx23gv9i2x3y9x5aqfhhy-udisks-2.7.6-devdoc
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/00430bi6jmyvx23gv9i2x3y9x5aqfhhy-udisks-2.7.6-devdoc
+checking for references to /build in /nix/store/00430bi6jmyvx23gv9i2x3y9x5aqfhhy-udisks-2.7.6-devdoc...
+/nix/store/kh0m0fdb5mv96wvwq2z8qnx1cds5qk28-libblockdev-2.16
+/nix/store/m5pzqv4mj7mwajhg90kwcmvb2v22y7jn-libbytesize-1.2
+/nix/store/4s35xcgr4bafj7rmmw0s4k09hzxfik8f-udisks-2.7.6
+/nix/store/794sz6v3whzjvlp2wz1qbc51hi96299x-volume_key-0.3.9
+```
