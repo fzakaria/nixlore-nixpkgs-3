@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ndppd module: init
-Date: Sun, 25 Feb 2018 11:19:05 +0000
-Message-ID: <35533.rc170449659@nixpkgs.nixlore.dev>
-In-Reply-To: <35533.patch.d3422ed3ab99@nixpkgs.nixlore.dev>
-References: <35533@nixpkgs.nixlore.dev> <35533.patch.d3422ed3ab99@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 11:20:43 +0000
+Message-ID: <35533.rc170449702@nixpkgs.nixlore.dev>
+In-Reply-To: <35533.rc170449659@nixpkgs.nixlore.dev>
+References: <35533@nixpkgs.nixlore.dev> <35533.rc170449659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35533#discussion_r170449659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35533#discussion_r170449702
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.string;
 > +        default = "1111::/113";
 
-Here too.
+You can use `2001:DB8::/32` here, which is reserved for documentation and never used in the internet.
