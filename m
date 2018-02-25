@@ -1,15 +1,46 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] Merge pull request #35447 from svsdep/keepass-plugins-patch-back
-Date: Sun, 25 Feb 2018 19:52:47 +0000
-Message-ID: <35579.patch.9c065623d512@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] arc-icon-theme: build GTK icon cache
+Date: Sun, 25 Feb 2018 19:52:48 +0000
+Message-ID: <35579.patch.ed7259b781ea@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/9c065623d5129d1966aad73b2196a244d7759694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/ed7259b781ea365eb4366be483cf4d759c3a7904
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9c065623d5129d1966aad73b2196a244d7759694 is a merge and has no patch of its own.]
+---
+ pkgs/data/icons/arc-icon-theme/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/icons/arc-icon-theme/default.nix b/pkgs/data/icons/arc-icon-theme/default.nix
+index 91e379de223a..84bf45a52bbe 100644
+--- a/pkgs/data/icons/arc-icon-theme/default.nix
++++ b/pkgs/data/icons/arc-icon-theme/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, moka-icon-theme }:
++{ stdenv, fetchFromGitHub, autoreconfHook, gtk3, moka-icon-theme }:
+ 
+ stdenv.mkDerivation rec {
+   name = "${package-name}-${version}";
+@@ -12,14 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1ch3hp08qri93510hypzz6m2x4xgg2h15wvnhjwh1x1s1b7jvxjd";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook gtk3 moka-icon-theme ];
+ 
+-  buildInputs = [ moka-icon-theme ];
++  postFixup = "gtk-update-icon-cache $out/share/icons/Arc";
+ 
+   meta = with stdenv.lib; {
+     description = "Arc icon theme";
+     homepage = https://github.com/horst3180/arc-icon-theme;
+-    license = with licenses; [ gpl3 ];
++    license = licenses.gpl3;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ romildo ];
+   };
