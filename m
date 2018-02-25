@@ -1,42 +1,23 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: ship with development headers
-Date: Sun, 25 Feb 2018 19:38:30 +0000
-Message-ID: <35568.c368337878@nixpkgs.nixlore.dev>
-In-Reply-To: <35568@nixpkgs.nixlore.dev>
-References: <35568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cachefilesd: 0.10.9 -> 0.10.10
+Date: Sun, 25 Feb 2018 19:51:10 +0000
+Message-ID: <35577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35568#issuecomment-368337878
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35577
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nodejs package already has an /include/node folder but it's missing some files:
-```
-0a1
-> android-ifaddrs.h
-12a14,30
-> openssl
-> pthread-barrier.h
-> stdint-msvc2008.h
-> tree.h
-> uv-aix.h
-> uv-bsd.h
-> uv-darwin.h
-> uv-errno.h
-> uv.h
-> uv-linux.h
-> uv-os390.h
-> uv-posix.h
-> uv-sunos.h
-> uv-threadpool.h
-> uv-unix.h
-> uv-version.h
-> uv-win.h
-21a40,41
-> zconf.h
-> zlib.h
-```
+Semi-automatic update. These checks were performed:
 
-Maybe there is a way to generate those at build time..
+- built on NixOS
+- ran `/nix/store/x64h5av7wnk88kjcs1rk3cv5lv1rqhcv-cachefilesd-0.10.10/bin/cachefilesd -v` and found version 0.10.10
+- ran `/nix/store/x64h5av7wnk88kjcs1rk3cv5lv1rqhcv-cachefilesd-0.10.10/bin/cachefilesd --version` and found version 0.10.10
+- found 0.10.10 with grep in /nix/store/x64h5av7wnk88kjcs1rk3cv5lv1rqhcv-cachefilesd-0.10.10
+- found 0.10.10 in filename of file in /nix/store/x64h5av7wnk88kjcs1rk3cv5lv1rqhcv-cachefilesd-0.10.10
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35577
+base-commit: 0e086dd1c1f2fcfb35634ef778f692d601722c9a
