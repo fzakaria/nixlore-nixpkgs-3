@@ -1,81 +1,80 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] sequeler: init at 0.5.3
-Date: Sun, 25 Feb 2018 19:53:26 +0000
-Message-ID: <35579.patch.3dfe50ffb651@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] rpcs3: init at 2018-02-23
+Date: Sun, 25 Feb 2018 19:53:27 +0000
+Message-ID: <35579.patch.68504184269b@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/3dfe50ffb651f1bf33e0cadc9f736552c969f87a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/68504184269b1226bcb8f4052d3267e774fa1993
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/sequeler/default.nix | 40 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 +++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/misc/sequeler/default.nix
+ pkgs/misc/emulators/rpcs3/default.nix | 41 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/misc/emulators/rpcs3/default.nix
 
-diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
+diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
 new file mode 100644
-index 000000000000..9c86c6090a6a
+index 000000000000..140149bde495
 --- /dev/null
-+++ b/pkgs/applications/misc/sequeler/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub
-+, cmake, ninja, pkgconfig, vala, gobjectIntrospection, gettext, wrapGAppsHook
-+, gtk3, glib, granite, libgee, libgda, gtksourceview, libxml2 }:
++++ b/pkgs/misc/emulators/rpcs3/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, lib, fetchgit, cmake, pkgconfig
++, qtbase, openal, glew, llvm_4, vulkan-loader, libpng, ffmpeg, libevdev
++, pulseaudioSupport ? true, libpulseaudio
++, waylandSupport ? true, wayland
++, alsaSupport ? true, alsaLib
++}:
 +
++stdenv.mkDerivation rec {
++  name = "rpcs3-${version}";
++  version = "2018-02-23";
 +
-+let
-+  version = "0.5.3";
-+  sqlGda = libgda.override {
-+    mysqlSupport = true;
-+    postgresSupport = true;
++  src = fetchgit {
++    url = "https://github.com/RPCS3/rpcs3";
++    rev = "41bd07274f15b8f1be2475d73c3c75ada913dabb";
++    sha256 = "1v28m64ahakzj4jzjkmdd7y8q75pn9wjs03vprbnl0z6wqavqn0x";
 +  };
 +
-+in stdenv.mkDerivation rec {
-+  name = "sequeler-${version}";
++  cmakeFlags = [
++    "-DUSE_SYSTEM_LIBPNG=ON"
++    "-DUSE_SYSTEM_FFMPEG=ON"
++    "-DUSE_NATIVE_INSTRUCTIONS=OFF"
++  ];
 +
-+  src = fetchFromGitHub {
-+    owner = "Alecaddd";
-+    repo = "sequeler";
-+    rev = "v${version}";
-+    sha256 = "0m5zwl9jfdl1dzd1ymlwx7rx5cr9fdx06sbnidaajh33z02zaph0";
-+  };
++  nativeBuildInputs = [ cmake pkgconfig ];
 +
-+  nativeBuildInputs = [ cmake ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook ];
++  buildInputs = [
++    qtbase openal glew llvm_4 vulkan-loader libpng ffmpeg libevdev
++  ] ++ lib.optional pulseaudioSupport libpulseaudio
++    ++ lib.optional alsaSupport alsaLib
++    ++ lib.optional waylandSupport wayland;
 +
-+  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 ];
++  enableParallelBuilding = true;
 +
 +  meta = with stdenv.lib; {
-+    description = "Friendly SQL Client";
-+    longDescription = ''
-+      Sequeler is a native Linux SQL client built in Vala and Gtk. It allows you
-+      to connect to your local and remote databases, write SQL in a handy text
-+      editor with language recognition, and visualize SELECT results in a
-+      Gtk.Grid Widget.
-+    '';
-+    homepage = https://github.com/Alecaddd/sequeler;
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.etu ];
-+    platforms = platforms.linux;
++    description = "PS3 emulator/debugger";
++    homepage = "https://rpcs3.net/";
++    maintainers = with maintainers; [ abbradar ];
++    license = licenses.gpl2;
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6bda20ba31b8..a35f01546e44 100644
+index a35f01546e44..3e8158ec3a47 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20710,6 +20710,10 @@ with pkgs;
+@@ -17197,6 +17197,8 @@ with pkgs;
  
-   iterm2 = callPackage ../applications/misc/iterm2 {};
+   rofi-menugen = callPackage ../applications/misc/rofi-menugen { };
  
-+  sequeler = callPackage ../applications/misc/sequeler {
-+    inherit (gnome3) gtksourceview libgda libgee;
-+  };
++  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
 +
-   sequelpro = callPackage ../applications/misc/sequelpro {};
+   rstudio = libsForQt5.callPackage ../applications/editors/rstudio { };
  
-   maphosts = callPackage ../tools/networking/maphosts {};
+   rsync = callPackage ../applications/networking/sync/rsync {
