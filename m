@@ -1,34 +1,64 @@
-From: "velovix" <velovix@users.noreply.github.com>
+From: "Tyler Compton" <xaviosx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxterminal: switch to using GTK3
-Date: Sun, 25 Feb 2018 08:38:32 +0000
-Message-ID: <35531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxterminal: switch to using GTK3
+Date: Sun, 25 Feb 2018 08:38:33 +0000
+Message-ID: <35531.patch.4b9b82c038de@nixpkgs.nixlore.dev>
+In-Reply-To: <35531@nixpkgs.nixlore.dev>
+References: <35531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35531/commits/4b9b82c038de4ef2ecb570c7027b98fecb76bde0
 X-GitHub-Login: velovix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The version of VTE that uses GTK2 is not maintained, so using lxterminal with GTK2 means dealing with a lot of bugs that have already been fixed in newer VTE versions. I actually meant to set up lxterminal to use GTK3 in the first place, but didn't realize that wasn't the default until
+The version of VTE that uses GTK2 is not maintained, so using lxterminal
+with GTK2 means dealing with a lot of bugs that have already been fixed
+in newer VTE versions. I actually meant to set up lxterminal to use GTK3
+in the first place, but didn't realize that wasn't the default until
 now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/lxterminal/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35531
-base-commit: 2cc5ac2299ab14f6763c0a8f63b4c2e5c1998f7b
+diff --git a/pkgs/applications/misc/lxterminal/default.nix b/pkgs/applications/misc/lxterminal/default.nix
+index a514b0ff63dd..0a2a051223ac 100644
+--- a/pkgs/applications/misc/lxterminal/default.nix
++++ b/pkgs/applications/misc/lxterminal/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, automake, autoconf, intltool, pkgconfig, gtk2, vte
++{ stdenv, fetchurl, automake, autoconf, intltool, pkgconfig, gtk3, vte
+ , libxslt, docbook_xml_dtd_412, docbook_xml_xslt, libxml2, findXMLCatalogs
+ }:
+ 
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--enable-man"
++    "--enable-gtk3"
+   ];
+ 
+   nativeBuildInputs = [
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
+     libxslt docbook_xml_dtd_412 docbook_xml_xslt libxml2 findXMLCatalogs
+   ];
+ 
+-  buildInputs = [ gtk2 vte ];
++  buildInputs = [ gtk3 vte ];
+ 
+   patches = [
+     ./respect-xml-catalog-files-var.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cdc888fba438..f5563685c361 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17612,7 +17612,7 @@ with pkgs;
+   };
+ 
+   lxterminal = callPackage ../applications/misc/lxterminal {
+-    vte = gnome2.vte;
++    vte = gnome3.vte;
+   };
+ 
+   deepin-terminal = callPackage ../applications/misc/deepin-terminal {
