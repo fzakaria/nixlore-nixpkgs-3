@@ -1,34 +1,39 @@
-From: "obadz" <obadz-git@obadz.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] citrix_receiver: fix build errors in recent version
-Date: Sun, 25 Feb 2018 19:53:02 +0000
-Message-ID: <35579.patch.29542830a862@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] btrfs-progs: Fix cross-compiling
+Date: Sun, 25 Feb 2018 19:53:03 +0000
+Message-ID: <35579.patch.c2911034c32c@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/29542830a862c6256183a148f5c9a2bf981e4ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/c2911034c32c25e3588f5fdfd9b1a3097076aacb
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-./linuxx64/hinst: line 1286: syntax error: you disabled math support for $((arith)) syntax
-
-(See #33556)
 ---
- pkgs/applications/networking/remote/citrix-receiver/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/citrix-receiver/default.nix b/pkgs/applications/networking/remote/citrix-receiver/default.nix
-index 6f87e55e8ea3..643ef32f6eb2 100644
---- a/pkgs/applications/networking/remote/citrix-receiver/default.nix
-+++ b/pkgs/applications/networking/remote/citrix-receiver/default.nix
-@@ -169,7 +169,7 @@ let
-           ./${prefixWithBitness}/hinst
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index 46c5bc6071f5..fb24e1394b7b 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1palnddw3d50kyflwk1j4xapbc6jniid6j5i9dsr8l8a7nkv7ich";
+   };
  
-         # Run the installer...
--        ./${prefixWithBitness}/hinst CDROM "`pwd`"
-+        bash ./${prefixWithBitness}/hinst CDROM "`pwd`"
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [
+-    attr acl zlib libuuid e2fsprogs lzo
+-    asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt zstd
++  nativeBuildInputs = [
++    pkgconfig asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt
+   ];
  
-         echo "Deleting broken links..."
-         for link in `find $ICAInstDir -type l `
++  buildInputs = [ attr acl zlib libuuid e2fsprogs lzo zstd ];
++
+   # gcc bug with -O1 on ARM with gcc 4.8
+   # This should be fine on all platforms so apply universally
+   patchPhase = "sed -i s/-O1/-O2/ configure";
