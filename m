@@ -1,33 +1,50 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] buildGoPackage: disable go 1.10 cache
-Date: Sun, 25 Feb 2018 19:52:29 +0000
-Message-ID: <35579.patch.aafd5a63eaa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] pamix: 1.5 -> 1.6
+Date: Sun, 25 Feb 2018 19:52:30 +0000
+Message-ID: <35579.patch.84c1de3d487d@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/aafd5a63eaa3c37294ecbb8ab184fc85be1b7709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/84c1de3d487d4cb0a54c35761f8069995e1d15e6
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This disables annoying error messages that the go cache in /homeless-shelter cannot be created.
 ---
- pkgs/development/go-modules/generic/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/audio/pamix/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 6de85495bee3..a6d83fc770c7 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -196,6 +196,9 @@ go.stdenv.mkDerivation (
-     find $bin/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
-   '';
+diff --git a/pkgs/applications/audio/pamix/default.nix b/pkgs/applications/audio/pamix/default.nix
+index dbf3cd92b5d0..cc4a781ef66c 100644
+--- a/pkgs/applications/audio/pamix/default.nix
++++ b/pkgs/applications/audio/pamix/default.nix
+@@ -1,19 +1,23 @@
+ { stdenv, fetchFromGitHub
+-, autoreconfHook, autoconf-archive, pkgconfig
++, pkgconfig, cmake
+ , libpulseaudio, ncurses }:
  
-+  # Disable go cache, which is not reused in nix anyway
-+  GOCACHE = "off";
+ stdenv.mkDerivation rec {
+   name = "pamix-${version}";
+-  version = "1.5";
++  version = "1.6";
+ 
+   src = fetchFromGitHub {
+     owner  = "patroclos";
+     repo   = "pamix";
+     rev    = version;
+-    sha256 = "1d6b0iv8p73bwq88kdaanm4igvmp9rkq082vyaxpc67mz398yjbp";
++    sha256 = "1d44ggnwkf2gff62959pj45v3a2k091q8v154wc5pmzamam458wp";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook autoconf-archive pkgconfig ];
++  preConfigure = ''
++    substituteInPlace CMakeLists.txt --replace "/etc" "$out/etc/xdg"
++  '';
 +
-   shellHook = ''
-     d=$(mktemp -d "--suffix=-$name")
-   '' + toString (map (dep: ''
++  nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ libpulseaudio ncurses ];
+ 
+   meta = with stdenv.lib; {
