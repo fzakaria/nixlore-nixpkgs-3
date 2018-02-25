@@ -1,23 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Pyarrow
-Date: Sun, 25 Feb 2018 23:04:03 +0000
-Message-ID: <35589.rc170471874@nixpkgs.nixlore.dev>
-In-Reply-To: <35589.patch.9017468055b8@nixpkgs.nixlore.dev>
-References: <35589@nixpkgs.nixlore.dev> <35589.patch.9017468055b8@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 23:08:55 +0000
+Message-ID: <35589.rc170472075@nixpkgs.nixlore.dev>
+In-Reply-To: <35589.patch.88c103f74fda@nixpkgs.nixlore.dev>
+References: <35589@nixpkgs.nixlore.dev> <35589.patch.88c103f74fda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35589#discussion_r170471874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35589#discussion_r170472075
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rapidjson/disable-implicit-warnings.patch b/pkgs/development/libraries/rapidjson/disable-implicit-warnings.patch
-> @@ -0,0 +1,22 @@
-> +commit e3c3cd3bd5b8feae804ae15d97744774ef301cbb
-> +Author: Tom Hunger <tehunger@gmail.com>
-> +Date:   Sun Feb 25 22:26:38 2018 +0000
+> diff --git a/pkgs/development/libraries/thrift/default.nix b/pkgs/development/libraries/thrift/default.nix
+> @@ -17,16 +17,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "-DBUILD_TUTORIALS=OFF"
+> +    "-DWITH_SHARED_LIB=ON"
+> +  ] ++ stdenv.lib.optional withStatic [ "-DWITH_STATIC_LIB=ON" ];
 > +
-> +    bla
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [
+> -    boost zlib libevent openssl python bison flex twisted
+> +    boost zlib libevent openssl python bison flex twisted cmake
 
-Please write something meaningful or leave it out.
+`cmake` belongs into `nativeBuildInputs`
