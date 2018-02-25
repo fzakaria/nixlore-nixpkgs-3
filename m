@@ -1,54 +1,46 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] elementary-xfce-icon-theme: refactor, build GTK icon cache
-Date: Sun, 25 Feb 2018 19:52:50 +0000
-Message-ID: <35579.patch.b22c33fb94a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] faba-icon-theme: build GTK icon cache
+Date: Sun, 25 Feb 2018 19:52:51 +0000
+Message-ID: <35579.patch.ede5f2cbfa8e@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/b22c33fb94a7f5f7a12edae8d1b79679612cf039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/ede5f2cbfa8e0d341e29a457044a2871f1ad3395
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elementary-xfce-icon-theme/default.nix      | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ pkgs/data/icons/faba-icon-theme/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-index 9ff54d5d64d5..063de059ee56 100644
---- a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-+++ b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-@@ -11,24 +11,21 @@ stdenv.mkDerivation rec {
-     sha256 = "15n28f2pw8b0y5pi8ydahg31v6hhh7zvpvymi8jaafdc9bn18z3y";
+diff --git a/pkgs/data/icons/faba-icon-theme/default.nix b/pkgs/data/icons/faba-icon-theme/default.nix
+index 37f46060ae31..fdad4f0f46da 100644
+--- a/pkgs/data/icons/faba-icon-theme/default.nix
++++ b/pkgs/data/icons/faba-icon-theme/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, elementary-icon-theme }:
++{ stdenv, fetchFromGitHub, autoreconfHook, elementary-icon-theme, gtk3 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "${package-name}-${version}";
+@@ -12,14 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0hif030pd4w3s851k0s65w0mf2pik10ha25ycpsv91gpbgarqcns";
    };
  
--  # fallback icon theme
--  propagatedBuildInputs = [ hicolor_icon_theme ];
+-  nativeBuildInputs = [ autoreconfHook ];
 -
--  dontBuild = true;
-+  nativeBuildInputs = [ gtk3 hicolor_icon_theme ];
+-  buildInputs = [ elementary-icon-theme ];
++  nativeBuildInputs = [ autoreconfHook elementary-icon-theme gtk3 ];
  
-   installPhase = ''
--    install -dm 755 $out/share/icons
--    cp -dr --no-preserve='ownership' elementary-xfce{,-dark,-darker,-darkest} $out/share/icons/
-+    mkdir -p $out/share/icons
-+    mv elementary-xfce* $out/share/icons
+   postPatch = ''
+     substituteInPlace Makefile.am --replace '$(DESTDIR)'/usr $out
    '';
  
--  postInstall = ''
--    for icons in "$out"/share/icons/*; do
--      "${gtk3.out}/bin/gtk-update-icon-cache" "$icons"
-+  postFixup = ''
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache $theme
-     done
-   '';
- 
++  postFixup = "gtk-update-icon-cache $out/share/icons/Faba";
++
    meta = with stdenv.lib; {
--    description = "Elementary icons for Xfce and other Gtk+ desktops like Gnome3";
-+    description = "Elementary icons for Xfce and other GTK+ desktops like GNOME";
-     homepage = https://github.com/shimmerproject/elementary-xfce;
-     license = licenses.gpl2;
-     platforms = platforms.unix;
+     description = "A sexy and modern icon theme with Tango influences";
+     homepage = https://snwh.org/moka;
