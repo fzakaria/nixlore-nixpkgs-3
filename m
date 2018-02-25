@@ -1,37 +1,62 @@
-From: "Aristid Breitkreuz" <aristidb@gmail.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] insync: 1.3.17.36167 -> 1.3.22.36179
-Date: Sun, 25 Feb 2018 19:52:40 +0000
-Message-ID: <35579.patch.e7fb957838cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] grub module: suggest by-id paths for devices
+Date: Sun, 25 Feb 2018 19:52:41 +0000
+Message-ID: <35579.patch.fd77a08b340d@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/e7fb957838cdfe2d6a8fb540f3ac7d94e2f19ef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/fd77a08b340d8cee473a3c0543a2b801d6ec83e2
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since they are more stable, their use should be encouraged over that of
+potentially volatile identifiers like /dev/[sh]da.
 ---
- pkgs/applications/networking/insync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/loader/grub/grub.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
-index 93efdb74c083..cf3725c35e3d 100644
---- a/pkgs/applications/networking/insync/default.nix
-+++ b/pkgs/applications/networking/insync/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index 9056121fa7d1..0d83391de893 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -110,7 +110,7 @@ in
  
- stdenv.mkDerivation rec {
-   name = "insync-${version}";
--  version = "1.3.17.36167";
-+  version = "1.3.22.36179";
-   src =
-     if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "http://s.insynchq.com/builds/insync-portable_${version}_amd64.tar.bz2";
--        sha256 = "0mvg22psiy4x9g7k1fm9pigz2a70jmin7zg2nfzapfnqjlnrbw3n";
-+        sha256 = "0jmycpbmfvvpilcycyg6zgpjz6449bs17d2w4jx7m1rvzmpkk140";
-       }
-     else
-       throw "${name} is not supported on ${stdenv.system}";
+       device = mkOption {
+         default = "";
+-        example = "/dev/hda";
++        example = "/dev/disk/by-id/wwn-0x500001234567890a";
+         type = types.str;
+         description = ''
+           The device on which the GRUB boot loader will be installed.
+@@ -123,7 +123,7 @@ in
+ 
+       devices = mkOption {
+         default = [];
+-        example = [ "/dev/hda" ];
++        example = [ "/dev/disk/by-id/wwn-0x500001234567890a" ];
+         type = types.listOf types.str;
+         description = ''
+           The devices on which the boot loader, GRUB, will be
+@@ -135,8 +135,8 @@ in
+       mirroredBoots = mkOption {
+         default = [ ];
+         example = [
+-          { path = "/boot1"; devices = [ "/dev/sda" ]; }
+-          { path = "/boot2"; devices = [ "/dev/sdb" ]; }
++          { path = "/boot1"; devices = [ "/dev/disk/by-id/wwn-0x500001234567890a" ]; }
++          { path = "/boot2"; devices = [ "/dev/disk/by-id/wwn-0x500009876543210a" ]; }
+         ];
+         description = ''
+           Mirror the boot configuration to multiple partitions and install grub
+@@ -178,7 +178,7 @@ in
+ 
+             devices = mkOption {
+               default = [ ];
+-              example = [ "/dev/sda" "/dev/sdb" ];
++              example = [ "/dev/disk/by-id/wwn-0x500001234567890a" "/dev/disk/by-id/wwn-0x500009876543210a" ];
+               type = types.listOf types.str;
+               description = ''
+                 The path to the devices which will have the GRUB MBR written.
