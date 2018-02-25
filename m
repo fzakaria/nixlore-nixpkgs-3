@@ -1,46 +1,64 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "vitiral" <vitiral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skrooge: switch from qtwebkit to qtwebengine
-Date: Sun, 25 Feb 2018 19:00:59 +0000
-Message-ID: <35571.patch.3a3bfd4d1298@nixpkgs.nixlore.dev>
-In-Reply-To: <35571@nixpkgs.nixlore.dev>
-References: <35571@nixpkgs.nixlore.dev>
+Subject: Nix Pill 8.1 fails with "ar: Command not found"
+Date: Sun, 25 Feb 2018 19:06:39 +0000
+Message-ID: <35572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35571/commits/3a3bfd4d1298c20923f84caddf4bd415a83c4ee9
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35572
+X-GitHub-Login: vitiral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/skrooge/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Issue description
+When running the [Nix pill 8.1](https://nixos.org/nixos/nix-pills/generic-builders.html#idm140737316239248)
 
-diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
-index 224d52618f5f..da5a720c5310 100644
---- a/pkgs/applications/office/skrooge/default.nix
-+++ b/pkgs/applications/office/skrooge/default.nix
-@@ -1,5 +1,5 @@
- { mkDerivation, lib, fetchurl,
--  cmake, extra-cmake-modules, qtwebkit, qtscript, grantlee,
-+  cmake, extra-cmake-modules, qtwebengine, qtscript, grantlee,
-   kxmlgui, kwallet, kparts, kdoctools, kjobwidgets, kdesignerplugin,
-   kiconthemes, knewstuff, sqlcipher, qca-qt5, kactivities, karchive,
-   kguiaddons, knotifyconfig, krunner, kwindowsystem, libofx, shared-mime-info
-@@ -19,7 +19,7 @@ mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    qtwebkit qtscript grantlee kxmlgui kwallet kparts
-+    qtwebengine qtscript grantlee kxmlgui kwallet kparts
-     kjobwidgets kdesignerplugin kiconthemes knewstuff sqlcipher qca-qt5
-     kactivities karchive kguiaddons knotifyconfig krunner kwindowsystem libofx
-   ];
-@@ -29,6 +29,7 @@ mkDerivation rec {
-   # Source: https://forum.kde.org/viewtopic.php?f=210&t=143375#p393675
-   cmakeFlags = [
-     "-DSKG_DESIGNER=OFF"
-+    "-DSKG_WEBENGINE=ON"
-   ];
- 
-   meta = with lib; {
+```
+$ nix-build hello.nix
+
+... lots of build output
+
+if test "hello" = "gettext-tools"; then \                                                                                                                                                                         
+  /nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin/mkdir -p /nix/store/b7s7l1i5vv5mw3kmbx5jsjzdfc28q01c-hello/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot   Makevars.template; do \
+    /nix/store/cb3slv3szhp46xkrczqw7mscy5mnk64l-coreutils-8.29/bin/install -c -m 644 ./$file \
+                    /nix/store/b7s7l1i5vv5mw3kmbx5jsjzdfc28q01c-hello/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /nix/store/b7s7l1i5vv5mw3kmbx5jsjzdfc28q01c-hello/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[2]: Leaving directory '/tmp/nix-build-hello.drv-0/hello-2.10/po'                                                                                                                                             
+make[2]: Entering directory '/tmp/nix-build-hello.drv-0/hello-2.10'                                                                                                                                               
+rm -f lib/libhello.a                                                                                                                                                                                              
+ar cru lib/libhello.a lib/c-ctype.o lib/c-strcasecmp.o lib/c-strncasecmp.o lib/close-stream.o lib/closeout.o lib/dirname.o lib/basename.o lib/dirname-lgpl.o lib/basename-lgpl.o lib/stripslash.o lib/exitfail.o lib/localcharset.o lib/progname.o lib/quotearg.o lib/strnlen1.o lib/unistd.o lib/wctype-h.o lib/xmalloc.o lib/xalloc-die.o lib/xstrndup.o 
+make[2]: ar: Command not found                                                                                                                                                                                    
+make[2]: *** [Makefile:1550: lib/libhello.a] Error 127                                                                                                                                                            
+make[2]: Leaving directory '/tmp/nix-build-hello.drv-0/hello-2.10'
+make[1]: *** [Makefile:1878: install-recursive] Error 1
+make[1]: Leaving directory '/tmp/nix-build-hello.drv-0/hello-2.10'
+make: *** [Makefile:2371: install] Error 2                                                                                                                                                                        
+builder for ‘/nix/store/d56h8brrfk0him1x46n0zcafs6ygc5zg-hello.drv’ failed with exit code 2                                                                                                                       
+error: build of ‘/nix/store/d56h8brrfk0him1x46n0zcafs6ygc5zg-hello.drv’ failed                                                                                                                                    
+```
+
+### Steps to reproduce
+See above
+
+## Technical details
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                
+ - system: `"x86_64-linux"`                                                                                                                                                                                       
+ - host os: `Linux 4.14.20, NixOS, 18.03pre129076.831ef4756e3 (Impala)`                                                                                                                                           
+ - multi-user?: `yes`                                                                                                                                                                                             
+ - sandbox: `no`                                                                                                                                                                                                  
+ - version: `nix-env (Nix) 1.11.16`                                                                                                                                                                               
+ - channels(root): `"nixos-18.03pre129076.831ef4756e3"`                                                                                                                                                           
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35572
