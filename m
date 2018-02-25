@@ -1,62 +1,48 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] gptfdisk: Fix cross-compilation
-Date: Sun, 25 Feb 2018 19:53:05 +0000
-Message-ID: <35579.patch.f51a7ddd11f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] icu58: Fix evaluation
+Date: Sun, 25 Feb 2018 19:53:06 +0000
+Message-ID: <35579.patch.80cb13b728a0@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/f51a7ddd11f8a496460056fd5e929af00b5fb6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/80cb13b728a0d3cd8d8a561c3193886d9862ec81
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../system/gptfdisk/cross-makefile.patch      | 20 +++++++++++++++++++
- pkgs/tools/system/gptfdisk/default.nix        |  4 +++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/system/gptfdisk/cross-makefile.patch
+ pkgs/development/libraries/icu/58.nix | 4 ++--
+ pkgs/top-level/all-packages.nix       | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/gptfdisk/cross-makefile.patch b/pkgs/tools/system/gptfdisk/cross-makefile.patch
-new file mode 100644
-index 000000000000..0b87de0a17a0
---- /dev/null
-+++ b/pkgs/tools/system/gptfdisk/cross-makefile.patch
-@@ -0,0 +1,20 @@
-+commit a5381e8aaa67647a4ba0fb41b951125ae309b078
-+Author: Shea Levy <shea@shealevy.com>
-+Date:   Sat Feb 24 08:35:54 2018 -0500
-+
-+    Makefile: Don't hard-code CC and CXX.
-+    
-+    These variables should be provided by the Make implementation and the
-+    build environment. In particular, this fixes cross-compilation of
-+    gptfdisk.
-+
-+diff --git a/Makefile b/Makefile
-+index a3576b3..d76fab4 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -1,5 +1,3 @@
-+-CC=gcc
-+-CXX=g++
-+ CFLAGS+=-D_FILE_OFFSET_BITS=64
-+ #CXXFLAGS+=-Wall -D_FILE_OFFSET_BITS=64 -D USE_UTF16
-+ CXXFLAGS+=-Wall -D_FILE_OFFSET_BITS=64
-diff --git a/pkgs/tools/system/gptfdisk/default.nix b/pkgs/tools/system/gptfdisk/default.nix
-index f9fba2dde91d..4d7bcc365660 100644
---- a/pkgs/tools/system/gptfdisk/default.nix
-+++ b/pkgs/tools/system/gptfdisk/default.nix
-@@ -10,8 +10,10 @@ stdenv.mkDerivation rec {
-     url = "mirror://sourceforge/gptfdisk/${name}.tar.gz";
-     sha256 = "0p0vr67lnqdsgdv2y144xmjqa1a2nijrrd3clc8dc2f46pn5mzc9";
-   };
-+  # https://sourceforge.net/p/gptfdisk/code/merge-requests/9/
-+  patches = [ ./cross-makefile.patch ];
+diff --git a/pkgs/development/libraries/icu/58.nix b/pkgs/development/libraries/icu/58.nix
+index e5b80f4b2700..f7763ba49da1 100644
+--- a/pkgs/development/libraries/icu/58.nix
++++ b/pkgs/development/libraries/icu/58.nix
+@@ -1,4 +1,4 @@
+-args @ { stdenv, fetchurl, fetchpatch, fixDarwinDylibNames }:
++fetchurl:
+ let
+   keywordFix = fetchurl {
+     url = "http://bugs.icu-project.org/trac/changeset/39484?format=diff";
+@@ -11,4 +11,4 @@ import ./base.nix {
+   sha256 = "036shcb3f8bm1lynhlsb4kpjm9s9c2vdiir01vg216rs2l8482ib";
+   patches = [ keywordFix ];
+   patchFlags = "-p4";
+-} args
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8b4e46ceb39..82c577d0c4ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9210,7 +9210,7 @@ with pkgs;
  
--  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
-+  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-     substituteInPlace Makefile.mac --replace \
-       "-mmacosx-version-min=10.4" "-mmacosx-version-min=10.6"
-     substituteInPlace Makefile.mac --replace \
+   hyena = callPackage ../development/libraries/hyena { };
+ 
+-  icu58 = callPackage ../development/libraries/icu/58.nix {
++  icu58 = callPackage (import ../development/libraries/icu/58.nix fetchurl) {
+     nativeBuildRoot = buildPackages.icu58.override { buildRootOnly = true; };
+   } //
+     (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
