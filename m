@@ -1,34 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] deja-dup: remove unneeded rpath fixup
-Date: Sun, 25 Feb 2018 01:30:03 +0000
-Message-ID: <35513.patch.9e2639e84675@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] epiphany: remove unneeded rpath fixup
+Date: Sun, 25 Feb 2018 01:30:04 +0000
+Message-ID: <35513.patch.45d0d9079295@nixpkgs.nixlore.dev>
 In-Reply-To: <35513@nixpkgs.nixlore.dev>
 References: <35513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513/commits/9e2639e84675a3dc99c19eac4d675f2cba15ade6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513/commits/45d0d907929571df0c1758d9d710d400f36adcb7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/backup/deja-dup/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/desktops/gnome-3/core/epiphany/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
-index e46ffec39795..b0d8ae8d3cf6 100644
---- a/pkgs/applications/backup/deja-dup/default.nix
-+++ b/pkgs/applications/backup/deja-dup/default.nix
-@@ -47,11 +47,6 @@ stdenv.mkDerivation rec {
-   postFixup = ''
-     # Unwrap accidentally wrapped library
-     mv $out/libexec/deja-dup/tools/.libduplicity.so-wrapped $out/libexec/deja-dup/tools/libduplicity.so
--
--    # Patched meson does not add internal libraries to rpath
--    for elf in "$out/bin/.deja-dup-wrapped" "$out/libexec/deja-dup/.deja-dup-monitor-wrapped" "$out/libexec/deja-dup/tools/libduplicity.so"; do
--      patchelf --set-rpath "$(patchelf --print-rpath "$elf"):$out/lib/deja-dup" "$elf"
--    done
+diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+index a275040e1f4e..3e6d666fdf3b 100644
+--- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+@@ -38,13 +38,6 @@ stdenv.mkDerivation rec {
+     patchShebangs post_install.py
    '';
  
+-  postFixup = ''
+-    # Patched meson does not add internal libraries to rpath
+-    for f in $out/bin/.*-wrapped $out/libexec/.*-wrapped $out/libexec/epiphany/.*-wrapped $out/lib/epiphany/*.so $out/lib/epiphany/web-extensions/*.so; do
+-      patchelf --set-rpath "$out/lib/epiphany:$(patchelf --print-rpath $f)" "$f"
+-    done
+-  '';
+-
    meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Apps/Epiphany;
+     description = "WebKit based web browser for GNOME";
