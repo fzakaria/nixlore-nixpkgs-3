@@ -1,34 +1,62 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] hicolor_icon_theme: platforms.unix
-Date: Sun, 25 Feb 2018 19:52:54 +0000
-Message-ID: <35579.patch.4593cc2317bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] maia-icon-theme: use CMake (build from source)
+Date: Sun, 25 Feb 2018 19:52:55 +0000
+Message-ID: <35579.patch.0765f0528d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/4593cc2317bf77d0af22cef0fbc410b0a66846a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/0765f0528d2e416bab4504f7e7cc7c250eec6452
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/hicolor-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Did not add GTK icon cache due to the following error:
 
-diff --git a/pkgs/data/icons/hicolor-icon-theme/default.nix b/pkgs/data/icons/hicolor-icon-theme/default.nix
-index e5a3faf7742b..9cc14c7bc94c 100644
---- a/pkgs/data/icons/hicolor-icon-theme/default.nix
-+++ b/pkgs/data/icons/hicolor-icon-theme/default.nix
-@@ -10,9 +10,9 @@ stdenv.mkDerivation rec {
+  gtk-update-icon-cache: The generated cache was invalid.
+---
+ pkgs/data/icons/maia-icon-theme/default.nix | 22 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/data/icons/maia-icon-theme/default.nix b/pkgs/data/icons/maia-icon-theme/default.nix
+index f4f81f8de8be..82aafca11f4f 100644
+--- a/pkgs/data/icons/maia-icon-theme/default.nix
++++ b/pkgs/data/icons/maia-icon-theme/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, cmake, extra-cmake-modules, gtk3, kdeFrameworks }:
  
-   setupHook = ./setup-hook.sh;
+ stdenv.mkDerivation rec {
+   name = "maia-icon-theme-${version}";
+@@ -11,21 +11,19 @@ stdenv.mkDerivation rec {
+     sha256 = "0f9l3k9abgg8islzddrxgbxaw6vbai5bvz5qi1v2fzir7ykx7bgj";
+   };
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Default fallback theme used by implementations of the icon theme specification";
-     homepage = https://icon-theme.freedesktop.org/releases/;
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
-+    platforms = platforms.unix;
+-  dontBuild = true;
+-  
+-  installPhase = ''
+-    install -dm 755 $out/share/icons
+-    for f in "" "-dark"; do
+-      rm icons$f/CMakeLists.txt
+-      cp -dr --no-preserve='ownership' icons$f $out/share/icons/maia$f
+-    done
+-  '';
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    gtk3
++    kdeFrameworks.plasma-framework
++    kdeFrameworks.kwindowsystem
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "Icons based on Breeze and Super Flat Remix";
+     homepage = https://github.com/manjaro/artwork-maia;
+-    license = licenses.free;
+-    maintainers = [ maintainers.mounium ];
++    license = licenses.free; # https://github.com/manjaro/artwork-maia/issues/27
++    maintainers = with maintainers; [ mounium ];
+     platforms = platforms.all;
    };
  }
