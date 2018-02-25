@@ -1,34 +1,23 @@
-From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-studio: Depend on ncurses5
-Date: Sun, 25 Feb 2018 23:10:31 +0000
-Message-ID: <35590.patch.92e74ec23645@nixpkgs.nixlore.dev>
-In-Reply-To: <35590@nixpkgs.nixlore.dev>
-References: <35590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pyarrow
+Date: Sun, 25 Feb 2018 23:11:11 +0000
+Message-ID: <35589.rc170472167@nixpkgs.nixlore.dev>
+In-Reply-To: <35589.patch.90c3c6d55af4@nixpkgs.nixlore.dev>
+References: <35589@nixpkgs.nixlore.dev> <35589.patch.90c3c6d55af4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35590/commits/92e74ec23645cd76db3af36bcd4d962b8cd909f8
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35589#discussion_r170472167
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The android ndk fails to compile the test program because it could not
-find the `ncurses.so.5` library.
+> diff --git a/pkgs/development/libraries/snappy/default.nix b/pkgs/development/libraries/snappy/default.nix
+> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>  
+> -  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
+> +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" "-DCMAKE_SKIP_BUILD_RPATH=OFF" ] ++ (if withStatic then ["-DBUILD_SHARED_LIBS=OFF"] else []);
 
-Also, `ncurses5` is a dependency according to https://developer.android.com/studio/troubleshoot.html#linux_libraries
----
- pkgs/applications/editors/android-studio/common.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 2c2227dd4ee9..66313d68c5ce 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -106,6 +106,7 @@ let
-   # environment is used as a work around for that.
-   fhsEnv = buildFHSUserEnv {
-     name = "${pname}-fhs-env";
-+    multiPkgs = pkgs: [ pkgs.ncurses5 ];
-   };
- 
- in
+I'm not sure if `withStatic` is a good name since if it's enabled, *only* static libraries seem to be built. However, I'm not sure what the effect is for other derivations using `withStatic`.
