@@ -1,58 +1,139 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "Brian Olsen" <brian@maven-group.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/dovecot: More sieve options and precompiling of scripts
-Date: Sun, 25 Feb 2018 11:28:14 +0000
-Message-ID: <35536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/dovecot: test sieveScripts option
+Date: Sun, 25 Feb 2018 11:28:15 +0000
+Message-ID: <35536.patch.f1781ee7e20a@nixpkgs.nixlore.dev>
+In-Reply-To: <35536@nixpkgs.nixlore.dev>
+References: <35536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536/commits/f1781ee7e20a5e674efedf82a91ac7f0cb9e01f8
 X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-This PR does 4 different things in the 3 commit:
-
-* Adds test of sieve scripts to `nixos/tests/dovecot.nix`
-* Patches dovecot_pigeonhole with this change dovecot/pigeonhole#4
-* Adds builder to precompile sieve scripts
-* Adds more options relating to sieve scripts to dovecot2 module
-
-###### test of sieve scripts
-
-Before making changes to how sieve scripts were handled I thought it best that the dovecot test included some testing of the sieve script functionality.
-
-######  Patching dovecot_pigeonhole and builder to precompile scripts
-
-One of the changes I wanted to make was to precompile sieve scripts as part of a Nix derivation. But to do that dovecot_pigeonhole needs to be changed since when source and compiled script have same mtime it thinks that the compiled script is out of date. I have tried to upstream that change with dovecot/pigeonhole#4 but it is as of yet not merged.
-
-The builder does its compilation in the install phase because the compiled `.svbin` files contain a reference to the full path of the source `.sieve` file and so the source needs to be in `$out` when doing the compile.
-
-######  Sieve related options in the dovecot2 module
-
-When precompiling sieve scripts the compiler needs a dovecot configuration that defines `sieve_plugins`, `sieve_extensions` and `sieve_global_extensions` to know which extensions and plugin functionality to allow but you can’t just use the dovecot2 config file directly because that would create a dependency cycle. So to better support precompilation I have added explicit options for these 3 things to the dovecot2 module so that I can reuse their values when precompiling.
-
-The `sieveScripts` option followed very closely how dovecot configures global scripts and was a direct mapping from attribute name to `sieve_${attribute name}` which has some problems. E.g. if you defined `sieveScripts.after2` without defining `sieveScripts.after` your script would never be called. It also wasn’t totally clear without reading the dovecot documentation what scripts you could define.
-
-So I have added explicit options `sieve.beforeScripts`, `sieve.defaultScript`, `sieve.afterScripts` and `sieve.discardScript` for each of the scripts you can define with `beforeScripts` and `afterScripts` being lists of paths that are automatically translated to the correct numbered dovecot configuration and with the added bonus that multiple definitions of the option are merged into one list. I have also included functionality so that existing configurations that use the `sieveScripts` option continue to work as before but now with a warning pointing to the new options.
-
-The other place were you might use global sieve scripts and so would like to precompile the scripts is when using the `imapsieve` plugin. Before there were no options for this so I have added options for enabling and configuring `imapsieve` with support for automatic precompilation of scripts.
-
-##### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/dovecot.nix | 73 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 67 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35536
-base-commit: b8b46961cce1b22e23e804b80be6dc5f29cc1375
+diff --git a/nixos/tests/dovecot.nix b/nixos/tests/dovecot.nix
+index 5439387807fd..6b76e9330327 100644
+--- a/nixos/tests/dovecot.nix
++++ b/nixos/tests/dovecot.nix
+@@ -3,13 +3,42 @@ import ./make-test-python.nix {
+ 
+   nodes.machine = { pkgs, ... }: {
+     imports = [ common/user-account.nix ];
+-    services.postfix.enable = true;
++    users.users.timmy = {
++      isNormalUser = true;
++      description = "Timmy Foobar";
++      password = "foobar";
++    };
++    services.postfix = {
++      enable = true;
++      rootAlias = "timmy";
++      extraConfig = "mailbox_transport = lmtp:unix:/var/run/dovecot2/lmtp";
++    };
+     services.dovecot2 = {
+       enable = true;
+-      protocols = [ "imap" "pop3" ];
++      protocols = [ "imap" "pop3" "lmtp" "sieve" ];
+       modules = [ pkgs.dovecot_pigeonhole ];
+       mailUser = "vmail";
+       mailGroup = "vmail";
++      mailboxes.Junk = {
++        specialUse = "Junk";
++        auto = "subscribe";
++      };
++      extraConfig = ''
++        mail_debug = yes
++
++        protocol lmtp {
++          postmaster_address = root@localhost
++          auth_username_format = %n
++          mail_plugins = $mail_plugins sieve
++        }
++      '';
++      sieveScripts.before = pkgs.writeText "before.sieve" ''
++        require "fileinto";
++        if header :is "X-Spam" "Yes" {
++          fileinto "Junk";
++          stop;
++        }
++      '';
+     };
+     environment.systemPackages = let
+       sendTestMail = pkgs.writeScriptBin "send-testmail" ''
+@@ -35,6 +64,19 @@ import ./make-test-python.nix {
+         MAIL
+       '';
+ 
++      sendTestMail2 = pkgs.writeScriptBin "send-testmail2" ''
++        #!${pkgs.runtimeShell}
++
++        exec sendmail -vt <<MAIL
++        From: root@localhost
++        To: alice@localhost
++        Subject: Very spammy!
++        X-Spam: Yes
++
++        This is spam!
++        MAIL
++      '';
++
+       testImap = pkgs.writeScriptBin "test-imap" ''
+         #!${pkgs.python3.interpreter}
+         import imaplib
+@@ -42,12 +84,32 @@ import ./make-test-python.nix {
+         with imaplib.IMAP4('localhost') as imap:
+           imap.login('alice', 'foobar')
+           imap.select()
+-          status, refs = imap.search(None, 'ALL')
++          status, data = imap.search(None, 'ALL')
+           assert status == 'OK'
++          assert len(data) == 1
++          refs = data[0].split()
++          print(refs)
++          for num in refs:
++            status, msg = imap.fetch(num, 'BODY[TEXT]')
++            print(msg[0][1].decode("utf-8"))
+           assert len(refs) == 1
+           status, msg = imap.fetch(refs[0], 'BODY[TEXT]')
+           assert status == 'OK'
+           assert msg[0][1].strip() == b'Hello world!'
++
++          imap.select(mailbox='Junk')
++          status, data = imap.search(None, 'ALL')
++          assert status == 'OK'
++          assert len(data) == 1
++          refs = data[0].split()
++          print(refs)
++          for num in refs:
++            status, msg = imap.fetch(num, 'BODY[TEXT]')
++            print(msg[0][1].decode("utf-8"))
++          assert len(refs) == 1
++          status, msg = imap.fetch(refs[0], 'BODY[TEXT]')
++          assert status == 'OK'
++          assert msg[0][1].strip() == b'This is spam!'
+       '';
+ 
+       testPop = pkgs.writeScriptBin "test-pop" ''
+@@ -66,15 +128,14 @@ import ./make-test-python.nix {
+         finally:
+           pop.quit()
+       '';
+-
+-    in [ sendTestMail sendTestMailViaDeliveryAgent testImap testPop ];
++    in [ sendTestMail sendTestMailViaDeliveryAgent sendTestMail2 testImap testPop ];
+   };
+-
+   testScript = ''
+     machine.wait_for_unit("postfix.service")
+     machine.wait_for_unit("dovecot2.service")
+     machine.succeed("send-testmail")
+     machine.succeed("send-lda")
++    machine.succeed("send-testmail2")
+     machine.wait_until_fails('[ "$(postqueue -p)" != "Mail queue is empty" ]')
+     machine.succeed("test-imap")
+     machine.succeed("test-pop")
