@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests: broken for docker-tools and kubernetes
-Date: Sun, 25 Feb 2018 12:20:00 +0000
-Message-ID: <35505.c368304820@nixpkgs.nixlore.dev>
-In-Reply-To: <35505@nixpkgs.nixlore.dev>
-References: <35505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndppd module: init
+Date: Sun, 25 Feb 2018 12:30:18 +0000
+Message-ID: <35533.c368305432@nixpkgs.nixlore.dev>
+In-Reply-To: <35533@nixpkgs.nixlore.dev>
+References: <35533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35505#issuecomment-368304820
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35533#issuecomment-368305432
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, yeah, getting rid of that is definitely nonsense. Every hash will be the same. :)
+@Mic92 Done, thanks!
