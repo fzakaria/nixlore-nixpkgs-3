@@ -1,15 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babl: 0.1.42 -> 0.1.44
-Date: Sun, 25 Feb 2018 15:48:43 +0000
-Message-ID: <35549.c368319785@nixpkgs.nixlore.dev>
-In-Reply-To: <35549@nixpkgs.nixlore.dev>
-References: <35549@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_udisks2:_2.1.6_=E2=86=92_2.7.6?=
+Date: Sun, 25 Feb 2018 15:54:03 +0000
+Message-ID: <35551.c368320190@nixpkgs.nixlore.dev>
+In-Reply-To: <35551@nixpkgs.nixlore.dev>
+References: <35551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35549#issuecomment-368319785
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35551#issuecomment-368320190
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks trivial: https://git.gnome.org/browse/babl/tree/NEWS?h=BABL_0_1_44#n7
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35551&attempt_id=246e9db9-e8c1-4c1e-ba18-ecf84b5c2f04)
+
+Partial log (click to expand)
+```
+Package ‘libblockdev-2.16’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libblockdev/default.nix:34 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
