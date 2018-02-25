@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adding photoflow
-Date: Sun, 25 Feb 2018 16:38:08 +0000
-Message-ID: <35545.rc170458516@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 16:40:07 +0000
+Message-ID: <35545.rc170458571@nixpkgs.nixlore.dev>
 In-Reply-To: <35545.patch.f3045a5af010@nixpkgs.nixlore.dev>
 References: <35545@nixpkgs.nixlore.dev> <35545.patch.f3045a5af010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r170458516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r170458571
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,23 @@
 > [...]
 > +
-> +  buildInputs = [ gettext glib libxml2 pkgconfig swig automake gobjectIntrospection cmake libtiff libjpeg fftw exiv2 lensfun gtkmm2 libraw lcms2 libexif vips expat pcre pugixml ];
+> +stdenv.mkDerivation {
+> +  name = "photoflow-0.2.8";
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "A fully non-destructive photo retouching program providing a complete RAW image editing workflow";
-> +    homepage = http://aferrero2707.github.io/PhotoFlow/;
+> +  src = fetchFromGitHub {
+> +    owner = "aferrero2707";
+> +    repo = "PhotoFlow";
+> +    rev = "914561fcb1ca97de4814c4024d9a76e4b435c2af";
 
-Use https here.
+If you extract a version into a separate variable, you can use `"v${version}"`.
