@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bindfs: 1.12.6 -> 1.13.9
-Date: Sun, 25 Feb 2018 17:28:10 +0000
-Message-ID: <35563.patch.93268fc9f982@nixpkgs.nixlore.dev>
-In-Reply-To: <35563@nixpkgs.nixlore.dev>
-References: <35563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhall: passthru dhall prelude
+Date: Sun, 25 Feb 2018 17:36:01 +0000
+Message-ID: <35558.c368328020@nixpkgs.nixlore.dev>
+In-Reply-To: <35558@nixpkgs.nixlore.dev>
+References: <35558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35563/commits/93268fc9f982dc8881699f377c019a49fcf62b1b
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35558#issuecomment-368328020
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35558&attempt_id=cd27780c-d677-47cc-a847-231ac2d7ea24)
 
-- built on NixOS
-- ran `/nix/store/56lvl3w77zgwsk1v618bklq10aq7fp17-bindfs-1.13.9/bin/bindfs -h` got 0 exit code
-- ran `/nix/store/56lvl3w77zgwsk1v618bklq10aq7fp17-bindfs-1.13.9/bin/bindfs --help` got 0 exit code
-- ran `/nix/store/56lvl3w77zgwsk1v618bklq10aq7fp17-bindfs-1.13.9/bin/bindfs -V` and found version 1.13.9
-- ran `/nix/store/56lvl3w77zgwsk1v618bklq10aq7fp17-bindfs-1.13.9/bin/bindfs --version` and found version 1.13.9
-- found 1.13.9 with grep in /nix/store/56lvl3w77zgwsk1v618bklq10aq7fp17-bindfs-1.13.9
----
- pkgs/tools/filesystems/bindfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partial log (click to expand)
+```
+Package ‘jailbreak-cabal-1.3.2’ in /var/lib/gc-of-borg/nix-test-rs-3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-3/pkgs/development/haskell-modules/hackage-packages.nix:119997 is not supported on ‘aarch64-linux’, refusing to evaluate.
 
-diff --git a/pkgs/tools/filesystems/bindfs/default.nix b/pkgs/tools/filesystems/bindfs/default.nix
-index 4d7ee75c0060..c558c9e8a320 100644
---- a/pkgs/tools/filesystems/bindfs/default.nix
-+++ b/pkgs/tools/filesystems/bindfs/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, fuse, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  version = "1.12.6";
-+  version = "1.13.9";
-   name    = "bindfs-${version}";
- 
-   src = fetchurl {
-     url    = "http://bindfs.org/downloads/${name}.tar.gz";
--    sha256 = "0s90n1n4rvpcg51ixr5wx8ixml1xnc7w28xlbnms34v19pzghm59";
-+    sha256 = "1dgqjq2plpds442ygpv8czr5v199ljscp33m89y19x04ssljrymc";
-   };
- 
-   dontStrip = true;
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
