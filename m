@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub-ldapauthenticator: init at 1.1
-Date: Sun, 25 Feb 2018 21:53:35 +0000
-Message-ID: <35467.r99157655@nixpkgs.nixlore.dev>
-In-Reply-To: <35467@nixpkgs.nixlore.dev>
-References: <35467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.py_stringmatching: init at 0.4.0
+Date: Sun, 25 Feb 2018 21:54:16 +0000
+Message-ID: <35471.r99157673@nixpkgs.nixlore.dev>
+In-Reply-To: <35471@nixpkgs.nixlore.dev>
+References: <35471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35467#pullrequestreview-99157655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35471#pullrequestreview-99157673
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
