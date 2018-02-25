@@ -1,25 +1,24 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: Work around cross-compilation issue with gcc 7
-Date: Sun, 25 Feb 2018 13:59:08 +0000
-Message-ID: <35529.rc170453953@nixpkgs.nixlore.dev>
-In-Reply-To: <35529.rc170442142@nixpkgs.nixlore.dev>
-References: <35529@nixpkgs.nixlore.dev> <35529.rc170442142@nixpkgs.nixlore.dev>
+Subject: kube-proxy is broken by iptables 1.6.1 -> 1.6.2
+Date: Sun, 25 Feb 2018 14:02:12 +0000
+Message-ID: <35544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170453953
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35544
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -133,7 +133,9 @@ let
->        sha256 = "072j491rpz2qx2sngbg4flqh4lx5865zyql7b9lqm6s1kknjdrh8";
->      };
->  
-> -    nativeBuildInputs = [ buildPackages.stdenv.cc ];
-> +    # Hacky! But not sure how else we can access a native-targeted gcc6
-> +    # https://github.com/arsv/perl-cross/issues/60
-> +    nativeBuildInputs = [ buildPackages.buildPackages.gcc6 ];
+## Issue description
+This is mostly a reminder to follow up on what upstream decides to do.
 
-https://github.com/NixOS/nixpkgs/issues/35543
+Since iptables 1.6.2, iptables-restore fails instead of ignoring erroneous arguments, specifically `-w5` which kube-proxy has been (erroneously) using instead of `-w 5`. This causes its firewall rules to fail along with k8s networking in general.
+
+https://github.com/kubernetes/kubernetes/issues/58956
+
+### Steps to reproduce
+Run eg. the dns.multinode test.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35544
