@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: Work around cross-compilation issue with gcc 7
-Date: Sun, 25 Feb 2018 13:28:46 +0000
-Message-ID: <35529.rc170452925@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2018 13:29:41 +0000
+Message-ID: <35529.rc170452950@nixpkgs.nixlore.dev>
 In-Reply-To: <35529.rc170442142@nixpkgs.nixlore.dev>
 References: <35529@nixpkgs.nixlore.dev> <35529.rc170442142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170452925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35529#discussion_r170452950
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/arsv/perl-cross/issues/60
 > +    nativeBuildInputs = [ buildPackages.buildPackages.gcc6 ];
 
-`depsBuildBuild = [ buildPackages.stdenv.cc ];` I think, though I'm still not sure in cross stuff.
+This is at least what we do in (some) other cases when a build needs to compile stuff to use it during the build already.
