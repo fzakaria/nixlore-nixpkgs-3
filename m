@@ -1,41 +1,59 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] assh: 2.6.0 -> 2.7.0
-Date: Sun, 25 Feb 2018 19:53:29 +0000
-Message-ID: <35579.patch.3204061474a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] jdk: use oraclejdk on aarch64
+Date: Sun, 25 Feb 2018 19:53:30 +0000
+Message-ID: <35579.patch.b5c200bc25a3@nixpkgs.nixlore.dev>
 In-Reply-To: <35579@nixpkgs.nixlore.dev>
 References: <35579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/3204061474a1bfd1908b1705eef8a23bae9ad831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35579/commits/b5c200bc25a3c4eec0ce413ed08e5f819d759050
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update; builds on NixOS
 ---
- pkgs/tools/networking/assh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/assh/default.nix b/pkgs/tools/networking/assh/default.nix
-index e3a147b20b17..7af7a8f551d1 100644
---- a/pkgs/tools/networking/assh/default.nix
-+++ b/pkgs/tools/networking/assh/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e8158ec3a47..fa048ea1377b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6304,22 +6304,30 @@ with pkgs;
+     (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+       (openjdk7.jre // { outputs = [ "jre" ]; }));
  
- buildGoPackage rec {
-   name = "assh-${version}";
--  version = "2.6.0";
-+  version = "2.7.0";
+-  jdk8 = if stdenv.isArm then oraclejdk8 else openjdk8 // { outputs = [ "out" ]; };
+-  jre8 = if stdenv.isArm then oraclejre8 else lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
++  jdk8 = if stdenv.isArm || stdenv.isAarch64 then oraclejdk8 else openjdk8 // { outputs = [ "out" ]; };
++  jre8 = if stdenv.isArm || stdenv.isAarch64 then oraclejre8 else lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
+     (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+       (openjdk8.jre // { outputs = [ "jre" ]; }));
+   jre8_headless =
+-    if stdenv.isDarwin then jre8 else
++    if stdenv.isArm || stdenv.isAarch64 then
++      oraclejre8
++    else if stdenv.isDarwin then
++      jre8
++    else
+       lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}-headless"
+         (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+           ((openjdk8.override { minimal = true; }).jre // { outputs = [ "jre" ]; }));
  
-   goPackagePath = "github.com/moul/advanced-ssh-config";
-   subPackages = [ "cmd/assh" ];
-@@ -18,7 +18,7 @@ buildGoPackage rec {
-     repo = "advanced-ssh-config";
-     owner = "moul";
-     rev = "v${version}";
--    sha256 = "1vv98dz5822k51xklnmky0lwfjw8nc6ryvn8lmv9n63ppwh9s2s6";
-+    sha256 = "0jfpcr8990lb7kacadbishdkz5l8spw24ksdlb79x34sdbbp3fm6";
-   };
- 
-   meta = with stdenv.lib; {
+-  jdk9 = openjdk9 // { outputs = [ "out" ]; };
+-  jre9 = lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}"
++  jdk9 = if stdenv.isArm || stdenv.isAarch64 then oraclejdk9 else openjdk9 // { outputs = [ "out" ]; };
++  jre9 = if stdenv.isArm || stdenv.isAarch64 then oraclejre9 else lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}"
+     (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+       (openjdk9.jre // { outputs = [ "jre" ]; }));
+   jre9_headless =
+-    if stdenv.isDarwin then jre9 else
++    if stdenv.isArm || stdenv.isAarch64 then
++      oraclejre9
++    else if stdenv.isDarwin then
++      jre9
++    else
+       lib.setName "openjre-${lib.getVersion pkgs.openjdk9.jre}-headless"
+         (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+           ((openjdk9.override { minimal = true; }).jre // { outputs = [ "jre" ]; }));
