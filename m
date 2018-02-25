@@ -1,23 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Pin go to 1.9
-Date: Sun, 25 Feb 2018 17:01:17 +0000
-Message-ID: <35539.rc170459186@nixpkgs.nixlore.dev>
-In-Reply-To: <35539.patch.d61a6324616a@nixpkgs.nixlore.dev>
-References: <35539@nixpkgs.nixlore.dev> <35539.patch.d61a6324616a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opengl: unhide and document enable option
+Date: Sun, 25 Feb 2018 17:01:19 +0000
+Message-ID: <35554.r99148917@nixpkgs.nixlore.dev>
+In-Reply-To: <35554@nixpkgs.nixlore.dev>
+References: <35554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35539#discussion_r170459186
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35554#pullrequestreview-99148917
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -121,7 +121,7 @@ with pkgs;
->  
->    dieHook = makeSetupHook {} ../build-support/setup-hooks/die.sh;
->  
-> -  dockerTools = callPackage ../build-support/docker { };
-> +  dockerTools = callPackage ../build-support/docker { go = go_1_9; };
+Approved.
 
-Can you also downgrade docker's go version and add this link as reference to both? https://github.com/moby/moby/pull/35739
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
