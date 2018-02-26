@@ -1,29 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: 4.5.0.6 -> 4.5.0.7
-Date: Mon, 26 Feb 2018 02:04:49 +0000
-Message-ID: <35597.c368369542@nixpkgs.nixlore.dev>
-In-Reply-To: <35597@nixpkgs.nixlore.dev>
-References: <35597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corosync: 2.4.2 -> 2.4.3
+Date: Mon, 26 Feb 2018 02:05:19 +0000
+Message-ID: <35599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35597#issuecomment-368369542
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35599
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35597&attempt_id=0542aac0-dc0d-4c6a-96f8-43b2fa612609)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/loadbalance/slave_relay_1.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/loadbalance/master_relay.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/basic/udp_client.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/basic/udp_c2c_client.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/basic/tcp_client_c2c_tcp_relay.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/basic/tcp_client.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/basic/relay.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7/share/examples/turnserver/scripts/basic/dos_attack.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7...
-/nix/store/rc1nzwjrb5wpck41z56r898k5nzhiv2i-coturn-4.5.0.7
-```
+- built on NixOS
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-blackbox -h` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-blackbox --help` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-blackbox help` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync -v` and found version 2.4.3
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cfgtool -h` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cfgtool --help` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cfgtool help` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cfgtool -V` and found version 2.4.3
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cfgtool -v` and found version 2.4.3
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cfgtool --help` and found version 2.4.3
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cmapctl -h` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-cpgtool -h` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-keygen -h` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-keygen --help` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-qdevice-net-certutil -h` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-qdevice-net-certutil help` got 0 exit code
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-qdevice-net-certutil version` and found version 2.4.3
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-qdevice-net-certutil -h` and found version 2.4.3
+- ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-qdevice-net-certutil help` and found version 2.4.3
+- found 2.4.3 with grep in /nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3
+- found 2.4.3 in filename of file in /nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35599
+base-commit: e8d0563638197d9a7efe2a9cb9db78473f601444
