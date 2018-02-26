@@ -1,17 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPackages should not know about the top-level targetPlatform
-Date: Mon, 26 Feb 2018 21:27:47 +0000
-Message-ID: <35543.c368656628@nixpkgs.nixlore.dev>
-In-Reply-To: <35543@nixpkgs.nixlore.dev>
-References: <35543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/ceph: Add a service module that enables the configuration of ceph through nixos
+Date: Mon, 26 Feb 2018 21:34:59 +0000
+Message-ID: <35299.rc170743275@nixpkgs.nixlore.dev>
+In-Reply-To: <35299.rc170714168@nixpkgs.nixlore.dev>
+References: <35299@nixpkgs.nixlore.dev> <35299.rc170714168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35543#issuecomment-368656628
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35299#discussion_r170743275
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nativeBuildInputs should mean "target-unaware" stuff and something new
+> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+> @@ -0,0 +1,362 @@
+> [...]
+> +      daemons = mkOption {
+> +        type = with types; listOf str;
+> +        default = [];
+> +        example = ''
+> +          [ "0" "1" ];
+> +        '';
+> +        description = ''
+> +          A list of rados gateway daemons that should have a service created.
 
-Ah so this would be like `depsBuildWhatever`, in my naming scheme? I thought about that. Indeed the vast majority of packages don't care about the second axis. But I didn't want to make even *more* deps. and `target = host + 1` (of which `depsBuildHost` and `depsHostTarget` are examples) is the sanest default if one has to be chosen.
+I actually had a hard time wording that and just decided to write something at the time and continue with the rest of the module, honestly.
+
+I'm open to suggestions of better wording, the wording isn't just imperative, it sounds wonky.
