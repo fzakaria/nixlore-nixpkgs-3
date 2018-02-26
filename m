@@ -1,29 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delve: 0.12.2 -> 1.0.0
-Date: Mon, 26 Feb 2018 04:17:06 +0000
-Message-ID: <35610.c368385803@nixpkgs.nixlore.dev>
-In-Reply-To: <35610@nixpkgs.nixlore.dev>
-References: <35610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doclifter: 2.15 -> 2.17
+Date: Mon, 26 Feb 2018 04:18:50 +0000
+Message-ID: <35611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35610#issuecomment-368385803
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35611
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35610&attempt_id=a9adad76-dae3-472d-80e0-defc507fe175)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘delve-1.0.0’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/development/tools/delve/default.nix:18 is not supported on ‘aarch64-linux’, refusing to evaluate.
+- built on NixOS
+- ran `/nix/store/l2jl00f6gvvc17lsq27vvmw26md8nf4g-doclifter-2.17/bin/doclifter -V` and found version 2.17
+- found 2.17 with grep in /nix/store/l2jl00f6gvvc17lsq27vvmw26md8nf4g-doclifter-2.17
+- found 2.17 in filename of file in /nix/store/l2jl00f6gvvc17lsq27vvmw26md8nf4g-doclifter-2.17
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35611
+base-commit: 142b4173faee1fa7d8a3ecbcadf677513eef7bd9
