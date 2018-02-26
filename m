@@ -1,114 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/63] awscli: refactor
-Date: Mon, 26 Feb 2018 18:41:18 +0000
-Message-ID: <35680.patch.ae870798dc88@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/63] python: boto3: 1.4.8 -> 1.6.0
+Date: Mon, 26 Feb 2018 18:41:19 +0000
+Message-ID: <35680.patch.d96f70fc540c@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/ae870798dc8803e1298e335cebc1d1de22068c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/d96f70fc540c1edff4130fb4e3d5a0f6d3f8cb7f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 44 ++++++++++++-----------------
- pkgs/top-level/all-packages.nix     |  2 +-
- 2 files changed, 19 insertions(+), 27 deletions(-)
+ pkgs/development/python-modules/boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index adc733cbeb2c..eb735a04abb9 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -1,35 +1,27 @@
--{ stdenv
--, buildPythonPackage
--, fetchPypi
--, botocore
--, bcdoc
--, s3transfer
--, six
--, colorama
--, docutils
--, rsa
--, pyyaml
-+{ lib
-+, python
- , groff
- , less
- }:
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index eaab00312055..ccada6dd1404 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -13,13 +13,13 @@
  
- let
--  colorama_3_7 = colorama.overrideAttrs (old: rec {
--    name = "${pname}-${version}";
--    pname = "colorama";
--    version = "0.3.7";
--    src = old.src.override {
--      inherit version;
--      sha256 = "0avqkn6362v7k2kg3afb35g4sfdvixjgy890clip4q174p9whhz0";
-+  py = python.override {
-+    packageOverrides = self: super: {
-+      colorama = super.colorama.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.3.7";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "0avqkn6362v7k2kg3afb35g4sfdvixjgy890clip4q174p9whhz0";
-+        };
-+      });
-     };
--  });
-+  };
+ buildPythonPackage rec {
+   pname =  "boto3";
+-  version = "1.4.8";
++  version = "1.6.0";
  
--in buildPythonPackage rec {
-+in py.pkgs.buildPythonApplication rec {
-   pname = "awscli";
-   version = "1.14.47";
--  namePrefix = "";
- 
--  src = fetchPypi {
-+  src = py.pkgs.fetchPypi {
-     inherit pname version;
-     sha256 = "269483910c820ae5b4f60021375f07e4f1c23f86505e1b9e29243880a660c1d8";
+   src = fetchFromGitHub {
+     owner = "boto";
+     repo  = "boto3";
+     rev   = version;
+-    sha256 = "11ysd7a9l5y98q7b7az56phsj2m7w90abf4jabwrknp2c43sq9bi";
++    sha256 = "14d60wc5kff2gjkrm0yfz0179s0qg3f1qqldv8hnf37ny6yvfwn3";
    };
-@@ -37,12 +29,12 @@ in buildPythonPackage rec {
-   # No tests included
-   doCheck = false;
  
--  propagatedBuildInputs = [
-+  propagatedBuildInputs = with py.pkgs; [
-     botocore
-     bcdoc
-     s3transfer
-     six
--    colorama_3_7
-+    colorama
-     docutils
-     rsa
-     pyyaml
-@@ -58,10 +50,10 @@ in buildPythonPackage rec {
-     rm $out/bin/aws.cmd
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = https://aws.amazon.com/cli/;
-     description = "Unified tool to manage your AWS services";
--    license = stdenv.lib.licenses.asl20;
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ muflax ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75ab0c4aaf9c..32e3f985688e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -552,7 +552,7 @@ with pkgs;
- 
-   avfs = callPackage ../tools/filesystems/avfs { };
- 
--  awscli = pythonPackages.callPackage ../tools/admin/awscli { };
-+  awscli = callPackage ../tools/admin/awscli { };
- 
-   awsebcli = callPackage ../tools/virtualization/awsebcli {};
- 
+   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
