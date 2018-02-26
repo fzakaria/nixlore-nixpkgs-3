@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blas: 3.7.1 -> 3.8.0
-Date: Mon, 26 Feb 2018 02:01:19 +0000
-Message-ID: <35560.c368369102@nixpkgs.nixlore.dev>
-In-Reply-To: <35560@nixpkgs.nixlore.dev>
-References: <35560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: 42 -> 44
+Date: Mon, 26 Feb 2018 02:01:41 +0000
+Message-ID: <35559.c368369164@nixpkgs.nixlore.dev>
+In-Reply-To: <35559@nixpkgs.nixlore.dev>
+References: <35559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35560#issuecomment-368369102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35559#issuecomment-368369164
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35560&attempt_id=ff909a54-60bc-464f-81b5-324e8b745d69)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35559&attempt_id=919dc457-5a3c-4899-b3f3-70792c363c1f)
 
 Partial log (click to expand)
 ```
-ranlib libblas.a
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6j28cb5b114fxj7x7wpwv8mdbiqxq1fj-blas-3.8.0
-shrinking /nix/store/6j28cb5b114fxj7x7wpwv8mdbiqxq1fj-blas-3.8.0/lib/libblas.so.3.8.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6j28cb5b114fxj7x7wpwv8mdbiqxq1fj-blas-3.8.0/lib 
-patching script interpreter paths in /nix/store/6j28cb5b114fxj7x7wpwv8mdbiqxq1fj-blas-3.8.0
-checking for references to /tmp/nix-build-blas-3.8.0.drv-0 in /nix/store/6j28cb5b114fxj7x7wpwv8mdbiqxq1fj-blas-3.8.0...
-/nix/store/6j28cb5b114fxj7x7wpwv8mdbiqxq1fj-blas-3.8.0
+shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-metadce
+shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-merge
+shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-opt
+shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-shell
+shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/lib/libbinaryen.so
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/lib  /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin
+patching script interpreter paths in /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44
+checking for references to /build in /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44...
+/nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44
 ```
