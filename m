@@ -1,70 +1,49 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] avro-c: nitpicks
-Date: Mon, 26 Feb 2018 09:06:17 +0000
-Message-ID: <35658.patch.cd0d2444c60b@nixpkgs.nixlore.dev>
-In-Reply-To: <35658@nixpkgs.nixlore.dev>
-References: <35658@nixpkgs.nixlore.dev>
+Subject: pytest-mock 1.7.0 is broken
+Date: Mon, 26 Feb 2018 09:24:50 +0000
+Message-ID: <35659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35658/commits/cd0d2444c60b5fe33c456d3cf1a4427c948d8f45
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35659
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/avro-c/default.nix | 29 ++++++++-----------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/avro-c/default.nix b/pkgs/development/libraries/avro-c/default.nix
-index 789bd502c865..8b787855c4de 100644
---- a/pkgs/development/libraries/avro-c/default.nix
-+++ b/pkgs/development/libraries/avro-c/default.nix
-@@ -1,35 +1,30 @@
- { stdenv, bash, cmake, fetchurl, pkgconfig, jansson, zlib }:
- 
--let version = "1.8.2"; in
--
--stdenv.mkDerivation rec {
-+let
-+  version = "1.8.2";
-+in stdenv.mkDerivation rec {
-   name = "avro-c-${version}";
- 
--  #
-   src = fetchurl {
-     url = "mirror://apache/avro/avro-${version}/c/avro-c-${version}.tar.gz";
-     sha256 = "03pixl345kkpn1jds03rpdcwjabi41rgdzi8f7y93gcg5cmrhfa6";
-   };
- 
--  patchPhase = ''
--    substituteInPlace version.sh \
--      --replace /bin/bash "$bash/bin/bash"
-+  postPatch = ''
-+    patchShebangs .
-   '';
- 
--  buildInputs = [
--    pkgconfig
--    cmake
--    jansson
--    zlib
--  ];
-+  nativeBuildInputs = [ pkgconfig cmake ];
-+
-+  buildInputs = [ jansson zlib ];
- 
-   enableParallelBuilding = true;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A C library which implements parts of the Avro Specification";
-     homepage = https://avro.apache.org/;
--    license = stdenv.lib.licenses.asl20;
--    maintainers = with stdenv.lib.maintainers; [ lblasc ];
--    platforms = stdenv.lib.platforms.all;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ lblasc ];
-+    platforms = platforms.all;
-   };
- }
+New version 1.7.0 introduced in 21723f7ebff breaks with:
+```
+building path(s) ‘/nix/store/5aq0yw7bsnsn3l1743xzbhcxwx82j3xs-python3.6-pytest-mock-1.7.0’
+unpacking sources
+unpacking source archive /nix/store/xpv8wz7r5j55qb4w7bqxify5ymgc14gx-pytest-mock-1.7.0.tar.gz
+source root is pytest-mock-1.7.0
+setting SOURCE_DATE_EPOCH to timestamp 1518815016 of file pytest-mock-1.7.0/setup.cfg
+patching sources
+configuring
+building
+Traceback (most recent call last):
+  File "nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 23, in <module>
+    long_description=open('README.rst').read(),
+  File "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/lib/python3.6/encodings/ascii.py", line 26, in decode
+    return codecs.ascii_decode(input, self.errors)[0]
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xf0 in position 1820: ordinal not in range(128)
+builder for ‘/nix/store/1hxhjfjif8dm8h0yz7nrryxi3ljnaqvf-python3.6-pytest-mock-1.7.0.drv’ failed with exit code 1
+```
+Cc @FRidh
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.4, NixOS, 18.03.git.f76b80c034bM (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre121670.4cbbecc85db"`
+ - channels(peter): `""`
+ - nixpkgs: `/home/peter/src/active/nixpkgs_unstable`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35659
