@@ -1,20 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiconv: don't use deprecated crossAttrs, re-enabling cross-stripping
-Date: Mon, 26 Feb 2018 13:34:38 +0000
-Message-ID: <35672.c368505380@nixpkgs.nixlore.dev>
-In-Reply-To: <35672@nixpkgs.nixlore.dev>
-References: <35672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
+Date: Mon, 26 Feb 2018 13:36:07 +0000
+Message-ID: <35569.rc170592088@nixpkgs.nixlore.dev>
+In-Reply-To: <35569.rc170462212@nixpkgs.nixlore.dev>
+References: <35569@nixpkgs.nixlore.dev> <35569.rc170462212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35672#issuecomment-368505380
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170592088
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35672&attempt_id=9dd23043-8bb2-4033-ae21-769c0802e216)
+> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "diceware";
+> +  version = "0.9.3";
+> +  name = "${pname}-${version}";
+> +
+> +  doCheck = false;
 
-Partial log (click to expand)
-```
-/nix/store/ajgx256swvr718n7zxcdyvnriaaxfcz4-libiconv-osx-10.11.6
-```
+Well the best solution would be to open an upstream PR that solves this problem so that it also won't break in the years to come.
+The second best solution is to simply remove/disable the specific test, open an upstream issue about the problem with future breakages and add a comment that links to that issue.
