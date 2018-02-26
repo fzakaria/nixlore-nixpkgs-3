@@ -1,30 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix.conf: create function for creating this file
-Date: Mon, 26 Feb 2018 10:36:52 +0000
-Message-ID: <35662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 0.9.3 -> 1.0.6
+Date: Mon, 26 Feb 2018 10:44:17 +0000
+Message-ID: <35602.c368460422@nixpkgs.nixlore.dev>
+In-Reply-To: <35602@nixpkgs.nixlore.dev>
+References: <35602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35662
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35602#issuecomment-368460422
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I also think it's not a trivial update.
 
-The `nix-daemon` module creates a `nix.conf` file. The derivation creating this file is useful also for non-NixOS users and should therefore be factored out.
-
-The main motivation is generating the paths for `"extra-sandbox-paths"`.
-
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/35662
+@pradeepchhetri @nh2 what is your point of view?
