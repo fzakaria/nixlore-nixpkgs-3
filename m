@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] containers: automatically use user namespaces on supporting systems
-Date: Mon, 26 Feb 2018 19:37:11 +0000
-Message-ID: <28425.rc170710144@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2018 19:45:16 +0000
+Message-ID: <28425.rc170712538@nixpkgs.nixlore.dev>
 In-Reply-To: <28425.rc135383269@nixpkgs.nixlore.dev>
 References: <28425@nixpkgs.nixlore.dev> <28425.rc135383269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28425#discussion_r170710144
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28425#discussion_r170712538
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        -M "$INSTANCE" -D "$root" $extraFlags \
 > +        -M "$INSTANCE" -D "$root" -U $extraFlags \
 
-Bind mouting would require shiftfs to be upstreamed in the linux kernel.
+Guess we'll have to wait then...
