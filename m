@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dvdstyler: 3.0.3 -> 3.0.4
-Date: Mon, 26 Feb 2018 04:33:26 +0000
-Message-ID: <35623.patch.ff6726840695@nixpkgs.nixlore.dev>
-In-Reply-To: <35623@nixpkgs.nixlore.dev>
-References: <35623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: 6.11.5 -> 7.0.1
+Date: Mon, 26 Feb 2018 04:33:37 +0000
+Message-ID: <35622.c368387630@nixpkgs.nixlore.dev>
+In-Reply-To: <35622@nixpkgs.nixlore.dev>
+References: <35622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35623/commits/ff6726840695fb7f999121535460e8e24f5b1df5
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35622#issuecomment-368387630
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35622&attempt_id=654269a9-fafc-4cf9-8908-ca81c7503732)
 
-- built on NixOS
-- ran `/nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4/bin/dvdstyler --help` got 0 exit code
-- ran `/nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4/bin/dvdstyler --version` and found version 3.0.4
-- ran `/nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4/bin/.dvdstyler-wrapped -h` got 0 exit code
-- ran `/nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4/bin/.dvdstyler-wrapped --help` got 0 exit code
-- ran `/nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4/bin/.dvdstyler-wrapped -v` and found version 3.0.4
-- ran `/nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4/bin/.dvdstyler-wrapped --version` and found version 3.0.4
-- ran `/nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4/bin/.dvdstyler-wrapped -h` and found version 3.0.4
-- found 3.0.4 with grep in /nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4
-- found 3.0.4 in filename of file in /nix/store/199jnnl507db7vsacx638sp3ql5m02av-dvdstyler-3.0.4
----
- pkgs/applications/video/dvdstyler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partial log (click to expand)
+```
+Package ‘dhcpcd-7.0.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/networking/dhcpcd/default.nix:29 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-diff --git a/pkgs/applications/video/dvdstyler/default.nix b/pkgs/applications/video/dvdstyler/default.nix
-index e59469c704cb..f89aa04e0146 100644
---- a/pkgs/applications/video/dvdstyler/default.nix
-+++ b/pkgs/applications/video/dvdstyler/default.nix
-@@ -15,11 +15,11 @@ stdenv.mkDerivation rec {
- 
-   name = "dvdstyler-${version}";
-   srcName = "DVDStyler-${version}";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/dvdstyler/dvdstyler/${version}/${srcName}.tar.bz2";
--    sha256 = "1j432kszmwmsd3nz398h5514dbm5vsrn4rr3iil72ckjj1h3i00q";
-+    sha256 = "0lwc0hn94m9r8fi07sjqz3fr618l6lnw3zsakxw7nlgnxbjsk7pi";
-   };
- 
-   nativeBuildInputs = 
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
