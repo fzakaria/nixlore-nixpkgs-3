@@ -1,19 +1,27 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium dead on release 17.09?
-Date: Mon, 26 Feb 2018 20:05:45 +0000
-Message-ID: <35296.c368632342@nixpkgs.nixlore.dev>
-In-Reply-To: <35296@nixpkgs.nixlore.dev>
-References: <35296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Android Cross compilation
+Date: Mon, 26 Feb 2018 20:19:35 +0000
+Message-ID: <35451.rc170722610@nixpkgs.nixlore.dev>
+In-Reply-To: <35451.rc170679481@nixpkgs.nixlore.dev>
+References: <35451@nixpkgs.nixlore.dev> <35451.rc170679481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35296#issuecomment-368632342
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35451#discussion_r170722610
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, seems like the build is failing again: https://hydra.nixos.org/build/69979799
-While the master build hasn't started yet: https://hydra.nixos.org/build/70051726
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -35,6 +36,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +    #"--host=arm"
+> +    "--enable-static"
+> +    #"--disable-shared"
+> +    #"--without-manpages"
+> +    #"--without-debug"
+> +    #"--without-termlib"
+> +    #"--without-ticlib"
+> +    "--without-cxx"
 
-I've picked it right now: https://github.com/NixOS/nixpkgs/commit/2ac349a65d0e288314b72846d4adb79ad1c885c6
-Can hardly get any worse.
+literally cargo culting some prior GHC on android work a year ago as per my comment above https://github.com/NixOS/nixpkgs/pull/35451#discussion_r170664249, haha. I was too busy hacking up the first draft of everything we've merged since to look into this.
