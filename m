@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/63] python: cachetools: 1.1.3 -> 2.0.1
-Date: Mon, 26 Feb 2018 18:40:22 +0000
-Message-ID: <35680.patch.4aaab4bd15dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/63] python: python-can: 2.0.0 -> 2.1.0
+Date: Mon, 26 Feb 2018 18:40:23 +0000
+Message-ID: <35680.patch.d9c2da634fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/4aaab4bd15dd15ea533d42a790a5ac6d73748f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/d9c2da634fe284971d742ef11f856794b9de88a2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cachetools/1.nix | 4 ++--
+ pkgs/development/python-modules/can/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cachetools/1.nix b/pkgs/development/python-modules/cachetools/1.nix
-index edfe965fa800..6daa735cfaed 100644
---- a/pkgs/development/python-modules/cachetools/1.nix
-+++ b/pkgs/development/python-modules/cachetools/1.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
+index fbb53828d2af..395122b4da9e 100644
+--- a/pkgs/development/python-modules/can/default.nix
++++ b/pkgs/development/python-modules/can/default.nix
+@@ -8,11 +8,11 @@
+ 
  buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "cachetools";
--  version = "1.1.3";
-+  version = "2.0.1";
-   disabled = isPyPy;  # a test fails
+   pname = "python-can";
+-  version = "2.0.0";
++  version = "2.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0js7qx5pa8ibr8487lcf0x3a7w0xml0wa17snd6hjs0857kqhn20";
-+    sha256 = "ede01f2d3cbd6ddc9e35e16c2b0ce011d8bb70ce0dbaf282f5b4df24b213bc5d";
+-    sha256 = "1c6zfd29ck9ffdklfb5xgxvfl52xdaqd89isykkypm1ll97yk2fs";
++    sha256 = "4a5c01dd67feeda35f88e6c12ea14ac8cabd426b9be0cc5f9fd083fe90a9dbfc";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [ pyserial ];
