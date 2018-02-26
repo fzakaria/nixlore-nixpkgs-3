@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coturn: 4.5.0.6 -> 4.5.0.7
-Date: Mon, 26 Feb 2018 02:02:57 +0000
-Message-ID: <35597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coturn: 4.5.0.6 -> 4.5.0.7
+Date: Mon, 26 Feb 2018 02:02:58 +0000
+Message-ID: <35597.patch.b79911a70e04@nixpkgs.nixlore.dev>
+In-Reply-To: <35597@nixpkgs.nixlore.dev>
+References: <35597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35597/commits/b79911a70e04991e17774c4962dc3916a3a9e4f4
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,27 @@ Semi-automatic update. These checks were performed:
 - ran `/nix/store/70pa0xb505v9glp792ldfq66ifjbrk5i-coturn-4.5.0.7/bin/turnutils_natdiscovery help` got 0 exit code
 - found 4.5.0.7 with grep in /nix/store/70pa0xb505v9glp792ldfq66ifjbrk5i-coturn-4.5.0.7
 - found 4.5.0.7 in filename of file in /nix/store/70pa0xb505v9glp792ldfq66ifjbrk5i-coturn-4.5.0.7
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35597
-base-commit: e8d0563638197d9a7efe2a9cb9db78473f601444
+ pkgs/servers/coturn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
+index 8df584435a2f..f83ef4cef388 100644
+--- a/pkgs/servers/coturn/default.nix
++++ b/pkgs/servers/coturn/default.nix
+@@ -4,13 +4,13 @@ let inherit (stdenv.lib) optional; in
+ 
+ stdenv.mkDerivation rec {
+   name = "coturn-${version}";
+-  version = "4.5.0.6";
++  version = "4.5.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "coturn";
+     repo = "coturn";
+     rev = "${version}";
+-    sha256 = "084c3zgwmmz4s6211i5jbkzsn13703lsg7vhc2cpacazq4sgsrhb";
++    sha256 = "1781fx8lqgc54j973xzgq9d7k3g2j03va82jb4217gd3a93pa65l";
+   };
+ 
+   buildInputs = [ openssl libevent ];
