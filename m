@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: Clean up platform conditionals
-Date: Mon, 26 Feb 2018 17:49:24 +0000
-Message-ID: <35450.c368587832@nixpkgs.nixlore.dev>
-In-Reply-To: <35450@nixpkgs.nixlore.dev>
-References: <35450@nixpkgs.nixlore.dev>
+Subject: Re: buildPackages should not know about the top-level targetPlatform
+Date: Mon, 26 Feb 2018 17:55:16 +0000
+Message-ID: <35543.c368589747@nixpkgs.nixlore.dev>
+In-Reply-To: <35543@nixpkgs.nixlore.dev>
+References: <35543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35450#issuecomment-368587832
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35543#issuecomment-368589747
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35450&attempt_id=f9e428fd-5dec-4be7-bbf9-c4d7162f60a5)
+OK, this makes a lot more sense now. I've also been reading from the 17.09 manual, not the unstable manual, which made things even more confusing :grinning: 
 
-Partial log (click to expand)
-```
-checking for lftp... no
-checking for ftp... no
-checking headful support... include support for both headful and headless
-configure: Found potential Boot JDK using configure arguments
-configure: Potential Boot JDK found at /nix/store/g436csvys387lx4imxgwq85rw0rmrrhk-openjdk-bootstrap/lib/openjdk is incorrect JDK version (./common/autoconf/generated-configure.sh: line 11397: /nix/store/g436csvys387lx4imxgwq85rw0rmrrhk-openjdk-bootstrap/lib/openjdk/bin/java: No such file or directory); ignoring
-configure: (Your Boot JDK must be version 7 or 8)
-configure: error: The path given by --with-boot-jdk does not contain a valid Boot JDK
-configure exiting with result code 1
-builder for ‘/nix/store/zapvp47dljw48cyfq3v3msh0rm10yy3y-openjdk-8u172b02.drv’ failed with exit code 1
-error: build of ‘/nix/store/zapvp47dljw48cyfq3v3msh0rm10yy3y-openjdk-8u172b02.drv’ failed
-```
+So yes, things are all working as expected and this is fine. A few things that I think might be better than the status quo:
+
+1. We need better names for these stages, despite their ubiquity. Especially `targetPackages` not actually being "packages which target your target" is very confusing.
+2. `depsBuildBuild` is a really confusing name.
+3. If we're going to stick with the splicing approach (and I'm not convinced we shouldn't just require specifying the source package set more explicitly somehow), `nativeBuildInputs` should mean "target-unaware" stuff and something new, like `crossBuildInputs`, should be used if you need to explicitly include a cross-compiler whose host is the build-system.
+
+Proposal: `buildSystemInfo`, `systemInfo`, and `crossSystemInfo` corresponding to `buildPackages`, `pkgs`, and `crossPackages` which are selected from `nativeBuildInputs`, `buildInputs`, and `crossBuildInputs`. Ideally I'd like to make the latter set `buildInputs`, `inputs`, and `crossBuildInputs`.
