@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diod: 1.0.23 -> 1.0.24
-Date: Mon, 26 Feb 2018 05:31:35 +0000
-Message-ID: <35619.c368394504@nixpkgs.nixlore.dev>
-In-Reply-To: <35619@nixpkgs.nixlore.dev>
-References: <35619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleet: 0.11.8 -> 1.0.0
+Date: Mon, 26 Feb 2018 05:32:19 +0000
+Message-ID: <35646.c368394606@nixpkgs.nixlore.dev>
+In-Reply-To: <35646@nixpkgs.nixlore.dev>
+References: <35646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35619#issuecomment-368394504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35646#issuecomment-368394606
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35619&attempt_id=f1ec69f5-8bc8-4344-9def-a22c9d7cac7f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35646&attempt_id=e89b9aa8-459d-4073-b3aa-852a383b0de4)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24/sbin/diodmount
-shrinking /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24/sbin/diod
-gzipping man pages under /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24/sbin
-patching script interpreter paths in /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24
-/nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24/etc/auto.diod: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24...
-moving /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24/sbin/* to /nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24/bin
-/nix/store/8yry9jwasqmx25iwfv7krwdifvgd241p-diod-1.0.24
+build-env: line 20: git: command not found
+Not on Linux - skipping fleetd build
+Building fleetctl...
+go: disabling cache (/homeless-shelter/Library/Caches/go-build) due to initialization failure: mkdir /homeless-shelter: permission denied
+installing
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/51bv965nfyf6sqc0ckwhdl8i1jrczhib-fleet-1.0.0/bin
+patching script interpreter paths in /nix/store/51bv965nfyf6sqc0ckwhdl8i1jrczhib-fleet-1.0.0
+/nix/store/51bv965nfyf6sqc0ckwhdl8i1jrczhib-fleet-1.0.0
 ```
