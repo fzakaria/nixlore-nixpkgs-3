@@ -1,37 +1,36 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nasm: 2.13.02 -> 2.13.03
-Date: Mon, 26 Feb 2018 15:41:01 +0000
-Message-ID: <35675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nasm: 2.13.02 -> 2.13.03
+Date: Mon, 26 Feb 2018 15:41:02 +0000
+Message-ID: <35675.patch.0e064cf9e7c6@nixpkgs.nixlore.dev>
+In-Reply-To: <35675@nixpkgs.nixlore.dev>
+References: <35675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35675/commits/0e064cf9e7c6f59c9f726ef422c23ba254870a12
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor update for nasm. The only two changes are:
-* Added AVX and AVX512 VAES* and VPCLMULQDQ instructions.
-* Fixed missing dwarf record in x32 ELF output format.
-
-The is a mass-rebuild but it should not introduce any build failures.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/nasm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35675
-base-commit: 3092659d96fac95993de3309a1b2b0957cd534f6
+diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
+index 5394f2bcbbfb..89dd7dc3fdc5 100644
+--- a/pkgs/development/compilers/nasm/default.nix
++++ b/pkgs/development/compilers/nasm/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nasm-${version}";
+-  version = "2.13.02";
++  version = "2.13.03";
+ 
+   src = fetchurl {
+     url = "http://www.nasm.us/pub/nasm/releasebuilds/${version}/${name}.tar.bz2";
+-    sha256 = "1gmvjckxvkmx1kbglgrakc98qhy55xlqlk5flrdihz5yhv92hc4d";
++    sha256 = "04bh736zfj3xy5ihh1whshpjxsisv7hqkz954clzdw6kg93qdv33";
+   };
+ 
+   nativeBuildInputs = [ perl ];
