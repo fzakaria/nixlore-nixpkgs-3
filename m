@@ -1,28 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhall: passthru dhall prelude
-Date: Mon, 26 Feb 2018 12:43:48 +0000
-Message-ID: <35558.c368488178@nixpkgs.nixlore.dev>
-In-Reply-To: <35558@nixpkgs.nixlore.dev>
-References: <35558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
+Date: Mon, 26 Feb 2018 12:47:08 +0000
+Message-ID: <35668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35558#issuecomment-368488178
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35558&attempt_id=35be533e-ddd4-4ec2-8474-d0bb19c04070)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-these derivations will be built:
-  /nix/store/9c6cgpj1ivwbsk46ckczd22g68x6wjgp-dhall-prelude.drv
-building path(s) ‘/nix/store/iwygnlcavz1iaqbcrzh9kz1nz9mbz25d-dhall-prelude’
-unpacking sources
-unpacking source archive /nix/store/x27dvpcksc20swnxjljr4j286shj4mww-dhall-1.8.2.tar.gz
-source root is dhall-1.8.2
-setting SOURCE_DATE_EPOCH to timestamp 1513290855 of file dhall-1.8.2/tests/regression/issue164.dhall
-installing
-/nix/store/iwygnlcavz1iaqbcrzh9kz1nz9mbz25d-dhall-prelude
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35668
+base-commit: 356296287d0a12ff1e1890135103cfd1aed89744
