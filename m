@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZHF for darwin 17.09
-Date: Sat, 24 Feb 2018 13:56:15 +0000
-Message-ID: <29221.closed.1519480575@nixpkgs.nixlore.dev>
-In-Reply-To: <29221@nixpkgs.nixlore.dev>
-References: <29221@nixpkgs.nixlore.dev>
+Subject: Re: enable cgroup accounting
+Date: Mon, 26 Feb 2018 10:58:20 +0000
+Message-ID: <29095.c368463984@nixpkgs.nixlore.dev>
+In-Reply-To: <29095@nixpkgs.nixlore.dev>
+References: <29095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29221
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29095#issuecomment-368463984
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe you can set this with:
+
+```
+systemd.extraConfig = ''
+  DefaultCPUAccounting=yes
+  DefaultIOAccounting=yes
+  DefaultBlockIOAccounting=yes
+  DefaultMemoryAccounting=yes
+  DefaultTasksAccounting=yes
+'';
+```
+
+And maybe also:
+```
+boot.kernelParams = [ "cgroup_enable=memory" "swapaccount=1" ];
+```
+
+(ideas from [here](https://github.com/firehol/netdata/wiki/monitoring-systemd-services))
