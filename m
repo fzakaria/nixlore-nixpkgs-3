@@ -1,31 +1,23 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
-Date: Mon, 26 Feb 2018 11:26:38 +0000
-Message-ID: <35569.rc170562353@nixpkgs.nixlore.dev>
-In-Reply-To: <35569.rc170462212@nixpkgs.nixlore.dev>
-References: <35569@nixpkgs.nixlore.dev> <35569.rc170462212@nixpkgs.nixlore.dev>
+Subject: Re: nix.conf: create function for creating this file
+Date: Mon, 26 Feb 2018 11:26:42 +0000
+Message-ID: <35662.c368470652@nixpkgs.nixlore.dev>
+In-Reply-To: <35662@nixpkgs.nixlore.dev>
+References: <35662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170562353
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35662#issuecomment-368470652
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "diceware";
-> +  version = "0.9.3";
-> +  name = "${pname}-${version}";
-> +
-> +  doCheck = false;
+`nixos=import <nixpkgs/nixos>` is the typical context.
 
-Basically, the latest release has a bug in a test: the test [checks for the current year's date](https://github.com/ulif/diceware/blob/cbdfbac8e6c7d8c7c6dff027e4d8ab2714b1dfa2/tests/test_diceware.py#L258), but the [fix](https://github.com/ulif/diceware/commit/5f37b234aea5252863f604ed1227608e1d5536b4) hasn't been released yet.
+A typical invocation is `etcSelectPrefix "nix/" { nix = { useSandbox = true; }; }`
 
-So I can either fetch a more recent version, patch the code, patch the test, or disable tests.
+My current helper library is https://github.com/7c6f434c/lang-os/blob/master/use-from-nixos.nix and its use is https://github.com/7c6f434c/lang-os/blob/master/system-etc-pieces.nix and https://github.com/7c6f434c/lang-os/blob/master/local/test-system.nix (`etcSelect…` calls)
 
-Which way is best?
+As of scope — I think the main question is «can we agree to keep `/etc`, and `/etc/nix/` there, for a longer time than a module system; and does Nixpkgs as a project commit not to do completely crazy scoping that makes the entries invisible from outside». Because if the answer is «Yes there is a commitment.», an implementation against the current NixOS code is small. And I need to maintain it for a comfortable environment anyway.
+
+Of course, adding `makeNixConf` to Nixpkgs further normalizes splitting the implementation from coordination/configuration as implemented by NixOS module system which does sound nice…
