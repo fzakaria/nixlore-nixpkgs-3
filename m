@@ -1,17 +1,17 @@
-From: "fragamus" <fragamus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-build -A swift BUILD FAILS
-Date: Mon, 26 Feb 2018 23:53:45 +0000
-Message-ID: <35689.c368694024@nixpkgs.nixlore.dev>
-In-Reply-To: <35689@nixpkgs.nixlore.dev>
-References: <35689@nixpkgs.nixlore.dev>
+Subject: Re: qtwebengine: build times?
+Date: Mon, 26 Feb 2018 23:54:09 +0000
+Message-ID: <35688.c368694103@nixpkgs.nixlore.dev>
+In-Reply-To: <35688@nixpkgs.nixlore.dev>
+References: <35688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35689#issuecomment-368694024
-X-GitHub-Login: fragamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35688#issuecomment-368694103
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be related to the problem described here:
+Here are more details: https://hydra.nixos.org/job/nixpkgs/trunk/qt5.qtwebengine.x86_64-linux#tabs-charts
 
-https://stackoverflow.com/questions/14261013/bind-is-not-a-member-of-std#14261068
+To me it seems like some significant change between 5.9 and 5.10.
