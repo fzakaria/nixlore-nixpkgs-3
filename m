@@ -1,22 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
-Date: Mon, 26 Feb 2018 15:24:14 +0000
-Message-ID: <35569.rc170626814@nixpkgs.nixlore.dev>
-In-Reply-To: <35569.rc170613018@nixpkgs.nixlore.dev>
-References: <35569@nixpkgs.nixlore.dev> <35569.rc170613018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
+Date: Mon, 26 Feb 2018 15:25:33 +0000
+Message-ID: <35668.rc170627206@nixpkgs.nixlore.dev>
+In-Reply-To: <35668.rc170624504@nixpkgs.nixlore.dev>
+References: <35668@nixpkgs.nixlore.dev> <35668.rc170624504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170626814
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#discussion_r170627206
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib
-> +, pythonPackages
-> +, buildPythonApplication
-> +, fetchPypi
+> diff --git a/pkgs/development/python-modules/websockets_client/default.nix b/pkgs/development/python-modules/websockets_client/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  version = "0.47.0";
+> +
+> +  src = fetchPypi {
+> +    inherit version pname;
+> +    sha256 = "0jb1446053ryp5p25wsr1hjfdzwfm04a6f3pzpcb63bfz96xqlx4";
+> +  };
+> +
+> +  prePatch = if isPy27 then ''
 
-Either that or `pythonPackages.buildPythonApplication`, `buildInputs = with pythonPackages; [ ... ]` etc.
+yes, it is not necessary. It is more a way to tell maintainers it was only expected for python-2.7, but I can happily drop it if you prefer.
