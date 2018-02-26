@@ -1,23 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: Fix cross-compilation
-Date: Mon, 26 Feb 2018 17:11:15 +0000
-Message-ID: <35520.rc170665990@nixpkgs.nixlore.dev>
-In-Reply-To: <35520.rc170440568@nixpkgs.nixlore.dev>
-References: <35520@nixpkgs.nixlore.dev> <35520.rc170440568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv, bash: fixing info pages and stuff
+Date: Mon, 26 Feb 2018 17:11:19 +0000
+Message-ID: <35071.c368575482@nixpkgs.nixlore.dev>
+In-Reply-To: <35071@nixpkgs.nixlore.dev>
+References: <35071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35520#discussion_r170665990
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35071#issuecomment-368575482
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -135,6 +135,8 @@ let
->        inherit overrides;
->  
->        inherit cc;
-> +
-> +      isCross = targetPlatform != buildPlatform;
+@oxij Thanks so much!! Having this consistent naming is very useful, not least because the crazy double-building you've found. Agreed that since these are existing bugs, there's no reason to fix them now in this PR.
 
-@Ericson2314 I'm really not a huge fan of making things more verbose and annoying for this kind of case... If we really need to have a more stringent review in these cases, maybe we can have Ofborg ping some nixpkgs-cross-committers group when `stdenv.isCross` is added to some file? @grahamc ?
+[Also I have some ideas for *dramatically* simplifying our bootstrapping with the cross infra developed over the last year I've been waiting to present. My instinct is to fix the rebuilds with that.]
