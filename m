@@ -1,17 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 0.9.15.post1 -> 1.0.0
-Date: Mon, 26 Feb 2018 18:54:26 +0000
-Message-ID: <35061.c368608410@nixpkgs.nixlore.dev>
-In-Reply-To: <35061@nixpkgs.nixlore.dev>
-References: <35061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/ceph: Add a service module that enables the configuration of ceph through nixos
+Date: Mon, 26 Feb 2018 19:11:07 +0000
+Message-ID: <35299.c368614188@nixpkgs.nixlore.dev>
+In-Reply-To: <35299@nixpkgs.nixlore.dev>
+References: <35299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35061#issuecomment-368608410
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35299#issuecomment-368614188
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh https://docs.buildbot.net/latest/relnotes/index.html#buildbot-1-0-0-2018-02-11
-
-It's a minor release signifying API stability.
+@Mic92 I've now added a testcase, as requested
