@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 0.9.3 -> 1.0.6
-Date: Mon, 26 Feb 2018 18:14:27 +0000
-Message-ID: <35602.c368595814@nixpkgs.nixlore.dev>
-In-Reply-To: <35602@nixpkgs.nixlore.dev>
-References: <35602@nixpkgs.nixlore.dev>
+Subject: Re: pytest-mock 1.7.0 is broken
+Date: Mon, 26 Feb 2018 18:26:58 +0000
+Message-ID: <35659.c368599740@nixpkgs.nixlore.dev>
+In-Reply-To: <35659@nixpkgs.nixlore.dev>
+References: <35659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35602#issuecomment-368595814
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35659#issuecomment-368599740
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the older version will have to be kept around for b/c
+It looks fine now, for both `python2Packages.pytest-mock` and `python3Packages.pytest-mock`.
+
+Was this fixed with 1977a2d5ee3eb426b0772cef1e9001945f399370 ?
