@@ -1,17 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
-Date: Mon, 26 Feb 2018 15:37:12 +0000
-Message-ID: <35668.r99346234@nixpkgs.nixlore.dev>
-In-Reply-To: <35668@nixpkgs.nixlore.dev>
-References: <35668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nasm: 2.13.02 -> 2.13.03
+Date: Mon, 26 Feb 2018 15:41:01 +0000
+Message-ID: <35675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#pullrequestreview-99346234
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35675
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Minor update for nasm. The only two changes are:
+* Added AVX and AVX512 VAES* and VPCLMULQDQ instructions.
+* Fixed missing dwarf record in x32 ELF output format.
+
+The is a mass-rebuild but it should not introduce any build failures.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35675
+base-commit: 3092659d96fac95993de3309a1b2b0957cd534f6
