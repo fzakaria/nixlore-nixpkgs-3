@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gpredict:_1.3_=E2=86=92_2.2.1?=
-Date: Mon, 26 Feb 2018 04:31:27 +0000
-Message-ID: <35594.merged.1519619487@nixpkgs.nixlore.dev>
-In-Reply-To: <35594@nixpkgs.nixlore.dev>
-References: <35594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhcpcd: 6.11.5 -> 7.0.1
+Date: Mon, 26 Feb 2018 04:32:30 +0000
+Message-ID: <35622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35594
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35622
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c65cd765f685023ef646f6ed89d47d75b2c955a6.
+Semi-automatic update. These checks were performed:
+
+- built on NixOS
+- ran `/nix/store/04mp6n1v5sgc62qwxpz1gfxv589cn76k-dhcpcd-7.0.1/bin/dhcpcd --help` got 0 exit code
+- ran `/nix/store/04mp6n1v5sgc62qwxpz1gfxv589cn76k-dhcpcd-7.0.1/bin/dhcpcd --version` and found version 7.0.1
+- found 7.0.1 with grep in /nix/store/04mp6n1v5sgc62qwxpz1gfxv589cn76k-dhcpcd-7.0.1
+- found 7.0.1 in filename of file in /nix/store/04mp6n1v5sgc62qwxpz1gfxv589cn76k-dhcpcd-7.0.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35622
+base-commit: 6d1ee453027da82c0380f0c64225bbe5fc9b3fad
