@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaylink: 1.3.52 -> 4.1.9 and refactor
-Date: Mon, 26 Feb 2018 14:17:30 +0000
-Message-ID: <34194.c368517096@nixpkgs.nixlore.dev>
-In-Reply-To: <34194@nixpkgs.nixlore.dev>
-References: <34194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm 6: init
+Date: Mon, 26 Feb 2018 19:59:51 +0000
+Message-ID: <34457.c368630500@nixpkgs.nixlore.dev>
+In-Reply-To: <34457@nixpkgs.nixlore.dev>
+References: <34457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34194#issuecomment-368517096
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34457#issuecomment-368630500
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schuppentier Yeah, plan to do so. Generally our policy is that it's okay to backport version changes to stable releases if it's needed to fix something.
+rebased, rc2 -> rc3 \o/
