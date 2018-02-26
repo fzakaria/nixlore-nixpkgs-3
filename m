@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etcd: 3.1.6 -> 3.3.1
-Date: Mon, 26 Feb 2018 04:57:39 +0000
-Message-ID: <35635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etcd: 3.1.6 -> 3.3.1
+Date: Mon, 26 Feb 2018 04:57:40 +0000
+Message-ID: <35635.patch.3851ab4a3d60@nixpkgs.nixlore.dev>
+In-Reply-To: <35635@nixpkgs.nixlore.dev>
+References: <35635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35635/commits/3851ab4a3d60797f86ae059d98a9e095a0a72b92
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,7 +34,29 @@ Semi-automatic update. These checks were performed:
 - ran `/nix/store/bv1hwms0avpnxymgsvwyw9j3n8578k24-etcd-3.3.1-bin/bin/etcd --version` and found version 3.3.1
 - found 3.3.1 with grep in /nix/store/bv1hwms0avpnxymgsvwyw9j3n8578k24-etcd-3.3.1-bin
 - found 3.3.1 in filename of file in /nix/store/bv1hwms0avpnxymgsvwyw9j3n8578k24-etcd-3.3.1-bin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35635
-base-commit: 6d1ee453027da82c0380f0c64225bbe5fc9b3fad
+ pkgs/servers/etcd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/etcd/default.nix b/pkgs/servers/etcd/default.nix
+index 15ea30aa16cb..29cb8c2223c0 100644
+--- a/pkgs/servers/etcd/default.nix
++++ b/pkgs/servers/etcd/default.nix
+@@ -4,7 +4,7 @@ with lib;
+ 
+ buildGoPackage rec {
+   name = "etcd-${version}";
+-  version = "3.1.6"; # After updating check that nixos tests pass
++  version = "3.3.1"; # After updating check that nixos tests pass
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/coreos/etcd";
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "coreos";
+     repo = "etcd";
+-    sha256 = "1qgi6zxnijzr644w2da2gbn3gw2qwk6a3z3qmdln0r2rjnm70sx0";
++    sha256 = "11gzmi05y4kpnzgqc737l0wk5svxai4z17nl92jazqga6zhyavyl";
+   };
+ 
+   subPackages = [
