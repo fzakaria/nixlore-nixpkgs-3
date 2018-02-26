@@ -1,43 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/63] pythonPackages.green: 2.12.0 -> 2.12.1
-Date: Mon, 26 Feb 2018 18:41:15 +0000
-Message-ID: <35680.patch.12c2f2a430fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/63] awscli: 1.14.41 -> 1.14.47
+Date: Mon, 26 Feb 2018 18:41:16 +0000
+Message-ID: <35680.patch.73072e688b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/12c2f2a430fbde3af98dee893488438499405ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/73072e688b7e7daeed46414ab5a67e5d961020b7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/green/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/green/default.nix b/pkgs/development/python-modules/green/default.nix
-index fa09e4ded214..81d2a7e204c2 100644
---- a/pkgs/development/python-modules/green/default.nix
-+++ b/pkgs/development/python-modules/green/default.nix
-@@ -2,18 +2,13 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 4c6a91ec321b..adc733cbeb2c 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -26,12 +26,12 @@ let
  
- buildPythonPackage rec {
-   pname = "green";
--  version = "2.12.0";
-+  version = "2.12.1";
+ in buildPythonPackage rec {
+   pname = "awscli";
+-  version = "1.14.41";
++  version = "1.14.47";
+   namePrefix = "";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8cdd2934eff754c9664f373ee0d77cb1cb35dbbf3b719b8ae3b059718db875df";
-+    sha256 = "4c0c163bd2ce2da1f201eb69fd92fc24aaeab884f9e5c5a8c23d507a53336fa8";
+-    sha256 = "8cf2a52d56f26e22e2fbd7b72649ef1d3de8930df7a730d7f27418d129bb3a6a";
++    sha256 = "269483910c820ae5b4f60021375f07e4f1c23f86505e1b9e29243880a660c1d8";
    };
  
--  prePatch = ''
--    # See https://github.com/CleanCut/green/pull/182
--    substituteInPlace setup.py --replace python-termstyle termstyle
--  '';
--
-   propagatedBuildInputs = [
-     colorama coverage termstyle unidecode
-   ] ++ lib.optionals (!isPy3k) [ mock backports_shutil_get_terminal_size ];
+   # No tests included
