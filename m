@@ -1,33 +1,29 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.xml2: fix darwin build
-Date: Mon, 26 Feb 2018 05:58:05 +0000
-Message-ID: <35651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmtcp: 2.5.1 -> 2.5.2
+Date: Mon, 26 Feb 2018 05:58:06 +0000
+Message-ID: <35616.c368398366@nixpkgs.nixlore.dev>
+In-Reply-To: <35616@nixpkgs.nixlore.dev>
+References: <35616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35651
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35616#issuecomment-368398366
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35616&attempt_id=3e772619-86b8-4ab4-af98-dfb35fa60a2c)
 
-Recent r-xml2 depends on perl in darwin installation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35651
-base-commit: 8bc7c5f028f20a54646aff651664d484b763741a
+Partial log (click to expand)
+```
+shrinking /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2/lib/dmtcp/libdmtcp_alloc.so
+shrinking /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2/lib/dmtcp/libdmtcp_modify-env.so
+shrinking /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2/lib/dmtcp/libdmtcp_pathvirt.so
+gzipping man pages under /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2/lib  /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2/bin 
+patching script interpreter paths in /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2
+checking for references to /tmp/nix-build-dmtcp-2.5.2.drv-0 in /nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2...
+cannot find section .dynamic
+/nix/store/dpqcx4vr2nzam3c504xg5qc0rmmf1c4k-dmtcp-2.5.2
+```
