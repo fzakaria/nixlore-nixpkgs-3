@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: 4.2.0 -> 5.0.7
-Date: Mon, 26 Feb 2018 07:14:32 +0000
-Message-ID: <35648.c368410276@nixpkgs.nixlore.dev>
-In-Reply-To: <35648@nixpkgs.nixlore.dev>
-References: <35648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daemonize: 1.7.7 -> 1.7.8
+Date: Mon, 26 Feb 2018 07:14:55 +0000
+Message-ID: <35607.c368410350@nixpkgs.nixlore.dev>
+In-Reply-To: <35607@nixpkgs.nixlore.dev>
+References: <35607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35648#issuecomment-368410276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35607#issuecomment-368410350
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35648&attempt_id=44eb8c59-1b3e-4468-ac2a-805d7940ac3c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35607&attempt_id=9f5439a5-3262-4b59-9a5e-b648c80c7485)
 
 Partial log (click to expand)
 ```
-Package ‘oraclejre-8u161’ in /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:71 has an unfree license (‘unfree’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8
+shrinking /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8/sbin/daemonize
+gzipping man pages under /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8/sbin
+patching script interpreter paths in /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8
+checking for references to /build in /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8...
+moving /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8/sbin/* to /nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8/bin
+/nix/store/i78qgqjffgsgvqpaw90pclcs6hp2azqi-daemonize-1.7.8
 ```
