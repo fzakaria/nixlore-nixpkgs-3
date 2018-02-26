@@ -1,77 +1,21 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.kubernetes: init at 5.0.0
-Date: Mon, 26 Feb 2018 12:47:10 +0000
-Message-ID: <35668.patch.95d59d42332f@nixpkgs.nixlore.dev>
-In-Reply-To: <35668@nixpkgs.nixlore.dev>
-References: <35668@nixpkgs.nixlore.dev>
+Subject: version bump request: QGIS 3
+Date: Mon, 26 Feb 2018 12:47:38 +0000
+Message-ID: <35669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668/commits/95d59d42332f5d1276c8b02e20da12a8505c0de6
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35669
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/kubernetes/default.nix     | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/kubernetes/default.nix
+QGIS 3.0 Girnona [has been released](http://blog.qgis.org/2018/02/23/qgis-3-0-girona-is-released/).
 
-diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
-new file mode 100644
-index 000000000000..5566eea64eb8
---- /dev/null
-+++ b/pkgs/development/python-modules/kubernetes/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pythonAtLeast,
-+  ipaddress, websocket_client, urllib3, pyyaml, requests_oauthlib, python-dateutil, google_auth,
-+  isort, pytest, coverage, mock, sphinx, autopep8, pep8, codecov, recommonmark, nose }:
-+
-+buildPythonPackage rec {
-+  pname = "kubernetes";
-+  version = "5.0.0";
-+
-+  prePatch = ''
-+    sed -e 's/sphinx>=1.2.1,!=1.3b1,<1.4 # BSD/sphinx/' -i test-requirements.txt
-+
-+    # This is used to randomize tests, which is not reproducible. Drop it.
-+    sed -e '/randomize/d' -i test-requirements.txt
-+  ''
-+  # This is a python2 and python3.2 only requiremet since it is a backport of a python-3.3 api.
-+  + (if (pythonAtLeast "3.3")  then ''
-+    sed -e '/ipaddress/d' -i requirements.txt
-+  '' else "");
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1z8rrlq73bzli9rg57kj8ivz09vhsydyjq1ksbcis6j7h9c187zq";
-+  };
-+
-+  checkInputs = [ isort coverage pytest mock sphinx autopep8 pep8 codecov recommonmark nose ];
-+  propagatedBuildInputs = [ ipaddress websocket_client urllib3 pyyaml requests_oauthlib python-dateutil google_auth ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Kubernetes python client";
-+    homepage = https://github.com/kubernetes-client/python;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ lsix ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ef5452863cb..5d64e4768915 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9202,6 +9202,8 @@ in {
- 
-   kitchen = callPackage ../development/python-modules/kitchen/default.nix { };
- 
-+  kubernetes = callPackage ../development/python-modules/kubernetes/default.nix { };
-+
-   pylast = callPackage ../development/python-modules/pylast/default.nix { };
- 
-   pylru = callPackage ../development/python-modules/pylru/default.nix { };
+We should provide a derivation for it. (For the time being, probably in parallel to the remaining LTR release 2.18.x, as upstream does
+> not expect [3.x] to be as reliable as the 2.18 LTR just yet.
+
+so the LTR might still be needed by some users.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35669
