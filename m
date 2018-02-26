@@ -1,55 +1,82 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] RISC-V: Add upstream gcc patch to fix -pthread.
-Date: Mon, 26 Feb 2018 11:40:24 +0000
-Message-ID: <35666.patch.4728ef130e17@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] meson: Support cross-compiling
+Date: Mon, 26 Feb 2018 11:40:25 +0000
+Message-ID: <35666.patch.284f75a258e0@nixpkgs.nixlore.dev>
 In-Reply-To: <35666@nixpkgs.nixlore.dev>
 References: <35666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666/commits/4728ef130e17f194fddedfea386e4fc909e1c4cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666/commits/284f75a258e0f766b8b5d047c486f11c4c4e102d
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes libmicrohttpd build.
 ---
- pkgs/development/compilers/gcc/7/default.nix        |  4 +++-
- .../compilers/gcc/7/riscv-pthread-reentrant.patch   | 13 +++++++++++++
- 2 files changed, 16 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/gcc/7/riscv-pthread-reentrant.patch
+ .../tools/build-managers/meson/default.nix    | 26 +++++++++++++++++--
+ .../tools/build-managers/meson/setup-hook.sh  |  8 ++++--
+ 2 files changed, 30 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index e8997b1efb06..68a47987b2e1 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -73,7 +73,9 @@ let version = "7.3.0";
-       # The GNAT Makefiles did not pay attention to CFLAGS_FOR_TARGET for its
-       # target libraries and tools.
-       ++ optional langAda ../gnat-cflags.patch
--      ++ optional langFortran ../gfortran-driving.patch;
-+      ++ optional langFortran ../gfortran-driving.patch
-+         # https://gcc.gnu.org/ml/gcc-patches/2018-02/msg00633.html
-+      ++ optional targetPlatform.isRiscV ./riscv-pthread-reentrant.patch;
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 5db0bce21f79..27aa38cfa7e1 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, python3Packages }:
+-python3Packages.buildPythonApplication rec {
++{ lib, python3Packages, stdenv, targetPlatform, writeTextDir, m4 }: let
++  targetPrefix = lib.optionalString stdenv.isCross
++                   (targetPlatform.config + "-");
++in python3Packages.buildPythonApplication rec {
+   version = "0.44.0";
+   pname = "meson";
+   name = "${pname}-${version}";
+@@ -33,6 +35,26 @@ python3Packages.buildPythonApplication rec {
  
-     javaEcj = fetchurl {
-       # The `$(top_srcdir)/ecj.jar' file is automatically picked up at
-diff --git a/pkgs/development/compilers/gcc/7/riscv-pthread-reentrant.patch b/pkgs/development/compilers/gcc/7/riscv-pthread-reentrant.patch
-new file mode 100644
-index 000000000000..c7527ffb2b16
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/7/riscv-pthread-reentrant.patch
-@@ -0,0 +1,13 @@
-+Index: gcc/config/riscv/linux.h
-+===================================================================
-+--- a/gcc/config/riscv/linux.h	(revision 257620)
-++++ b/gcc/config/riscv/linux.h	(revision 257621)
-+@@ -47,6 +47,8 @@
-+ 
-+ #define ICACHE_FLUSH_FUNC "__riscv_flush_icache"
-+ 
-++#define CPP_SPEC "%{pthread:-D_REENTRANT}"
-++
-+ #define LINK_SPEC "\
-+ -melf" XLEN_SPEC "lriscv \
-+ %{shared} \
+   setupHook = ./setup-hook.sh;
+ 
++  crossFile = writeTextDir "cross-file.conf" ''
++    [binaries]
++    c = '${targetPrefix}cc'
++    cpp = '${targetPrefix}c++'
++    ar = '${targetPrefix}ar'
++    strip = '${targetPrefix}strip'
++    pkgconfig = 'pkg-config'
++
++    [properties]
++    needs_exe_wrapper = true
++
++    [host_machine]
++    system = '${targetPlatform.parsed.kernel.name}'
++    cpu_family = '${targetPlatform.parsed.cpu.family}'
++    cpu = '${targetPlatform.parsed.cpu.name}'
++    endian = ${if targetPlatform.isLittleEndian then "'little'" else "'big'"}
++  '';
++
++  inherit (stdenv) cc isCross;
++
+   meta = with lib; {
+     homepage = http://mesonbuild.com;
+     description = "SCons-like build system that use python as a front-end language and Ninja as a building backend";
+diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+index 8f96e6146be0..22e46a62cb9d 100644
+--- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+@@ -6,11 +6,15 @@ mesonConfigurePhase() {
+     fi
+ 
+     # Build release by default.
+-    mesonFlags="--buildtype=${mesonBuildType:-release} $mesonFlags"
++    if [ -n "@isCross@" ]; then
++      crossMesonFlags="--cross-file=@crossFile@/cross-file.conf"
++    fi
++
++    mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-release} $mesonFlags"
+ 
+     echo "meson flags: $mesonFlags ${mesonFlagsArray[@]}"
+ 
+-    meson build $mesonFlags "${mesonFlagsArray[@]}"
++    CC=@cc@/bin/cc CXX=@cc@/bin/c++ meson build $mesonFlags "${mesonFlagsArray[@]}"
+     cd build
+ 
+     if ! [[ -v enableParallelBuilding ]]; then
