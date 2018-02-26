@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exempi: 2.4.2 -> 2.4.4
-Date: Mon, 26 Feb 2018 05:14:36 +0000
-Message-ID: <35638.c368392324@nixpkgs.nixlore.dev>
-In-Reply-To: <35638@nixpkgs.nixlore.dev>
-References: <35638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fakeroot: 1.20.2 -> 1.22
+Date: Mon, 26 Feb 2018 05:21:36 +0000
+Message-ID: <35640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35638#issuecomment-368392324
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35640
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35638&attempt_id=c2935ca8-6ac4-4aad-949b-09c1ab171e4b)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4/lib/libexempi.3.dylib: fixing dylib
-/nix/store/rgs7snwbk11jh68xlni7gv3z4z4ldyhj-exempi-2.4.4
-```
+- built on NixOS
+- ran `/nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/bin/fakeroot help` got 0 exit code
+- ran `/nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/bin/fakeroot -v` and found version 1.22
+- ran `/nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/bin/faked --version` and found version 1.22
+- found 1.22 with grep in /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22
+- found 1.22 in filename of file in /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35640
+base-commit: 6d1ee453027da82c0380f0c64225bbe5fc9b3fad
