@@ -1,41 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exempi: 2.4.2 -> 2.4.4
-Date: Mon, 26 Feb 2018 05:03:27 +0000
-Message-ID: <35638.patch.f917848b1e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <35638@nixpkgs.nixlore.dev>
-References: <35638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 0.12.2 -> 1.0.0
+Date: Mon, 26 Feb 2018 05:03:54 +0000
+Message-ID: <35610.c368391036@nixpkgs.nixlore.dev>
+In-Reply-To: <35610@nixpkgs.nixlore.dev>
+References: <35610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35638/commits/f917848b1e6ee6c346ae0a2e30997fba5977444b
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35610#issuecomment-368391036
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35610&attempt_id=03e9d054-2fd4-4109-aea4-cd76ab0cec52)
 
-- built on NixOS
-- found 2.4.4 with grep in /nix/store/9039bglagidwg2w8qskvi9l6mbmvwdvh-exempi-2.4.4
-- found 2.4.4 in filename of file in /nix/store/9039bglagidwg2w8qskvi9l6mbmvwdvh-exempi-2.4.4
----
- pkgs/development/libraries/exempi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/exempi/default.nix b/pkgs/development/libraries/exempi/default.nix
-index b486a327466d..96f4af3226b4 100644
---- a/pkgs/development/libraries/exempi/default.nix
-+++ b/pkgs/development/libraries/exempi/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, expat, zlib, boost, libiconv, darwin }:
- 
- stdenv.mkDerivation rec {
--  name = "exempi-2.4.2";
-+  name = "exempi-2.4.4";
- 
-   src = fetchurl {
-     url = "http://libopenraw.freedesktop.org/download/${name}.tar.bz2";
--    sha256 = "1v665fc7x0yi7x6lzskvd8bd2anf7951svn2vd5384dblmgv43av";
-+    sha256 = "1c1xxiw9lazdaz4zvrnvcy9pif9l1wib7zy91m48i7a4bnf9mmd2";
-   };
- 
-   configureFlags = [
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/lyxg9xfy3r2k5yzfdxy0qyskkanb702b-delve-1.0.0-bin/bin 
+patching script interpreter paths in /nix/store/lyxg9xfy3r2k5yzfdxy0qyskkanb702b-delve-1.0.0-bin
+checking for references to /tmp/nix-build-delve-1.0.0.drv-0 in /nix/store/lyxg9xfy3r2k5yzfdxy0qyskkanb702b-delve-1.0.0-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/fi6wqaa16xwcn74lqsz0lp9iaaaz4kfv-delve-1.0.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/fi6wqaa16xwcn74lqsz0lp9iaaaz4kfv-delve-1.0.0
+/nix/store/fi6wqaa16xwcn74lqsz0lp9iaaaz4kfv-delve-1.0.0/share/go/src/github.com/derekparker/delve/scripts/testsign: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/fi6wqaa16xwcn74lqsz0lp9iaaaz4kfv-delve-1.0.0/share/go/src/github.com/derekparker/delve/scripts/gencert.sh: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-delve-1.0.0.drv-0 in /nix/store/fi6wqaa16xwcn74lqsz0lp9iaaaz4kfv-delve-1.0.0...
+/nix/store/lyxg9xfy3r2k5yzfdxy0qyskkanb702b-delve-1.0.0-bin
+```
