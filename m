@@ -1,38 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/63] python: Django: 2.0.1 -> 2.0.2
-Date: Mon, 26 Feb 2018 18:40:26 +0000
-Message-ID: <35680.patch.9fd13a944a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/63] python: fonttools: 3.22.0 -> 3.23.0
+Date: Mon, 26 Feb 2018 18:40:27 +0000
+Message-ID: <35680.patch.4f42e781cf86@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/9fd13a944a945ba361132faec0a0235d7270cd28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/4f42e781cf8674ce19a23a518cba0e5a2df8acff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/2_0.nix | 4 ++--
+ pkgs/development/python-modules/fonttools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/2_0.nix b/pkgs/development/python-modules/django/2_0.nix
-index c1f935e51c61..907d2ba6e000 100644
---- a/pkgs/development/python-modules/django/2_0.nix
-+++ b/pkgs/development/python-modules/django/2_0.nix
-@@ -7,13 +7,13 @@
- buildPythonPackage rec {
-   pname = "Django";
-   name = "${pname}-${version}";
--  version = "2.0.1";
-+  version = "2.0.2";
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index a8a89f0e8ca7..28d4053888f2 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -7,12 +7,12 @@
  
-   disabled = !isPy3k;
+ buildPythonPackage rec {
+   pname = "fonttools";
+-  version = "3.22.0";
++  version = "3.23.0";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0by1gswkrzxn594fa26llkzsc410999fq8s0b5d1598jwi5q0syr";
-+    sha256 = "dc3b61d054f1bced64628c62025d480f655303aea9f408e5996c339a543b45f0";
+-    sha256 = "01640dfbc0ba752181b21fe74240b8a7bbf7af75581737245836ada5565bd549";
++    sha256 = "9af97075be0395b631880a82ba88dcf694c8aa76b07a622bf5f650e8f8cff293";
+     extension = "zip";
    };
  
-   patches = stdenv.lib.optionals withGdal [
