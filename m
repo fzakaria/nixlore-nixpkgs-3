@@ -1,27 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
-Date: Mon, 26 Feb 2018 15:27:18 +0000
-Message-ID: <35668.rc170627799@nixpkgs.nixlore.dev>
-In-Reply-To: <35668.rc170624504@nixpkgs.nixlore.dev>
-References: <35668@nixpkgs.nixlore.dev> <35668.rc170624504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
+Date: Mon, 26 Feb 2018 15:29:45 +0000
+Message-ID: <35569.rc170628709@nixpkgs.nixlore.dev>
+In-Reply-To: <35569.rc170616471@nixpkgs.nixlore.dev>
+References: <35569@nixpkgs.nixlore.dev> <35569.rc170616471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#discussion_r170627799
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170628709
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/websockets_client/default.nix b/pkgs/development/python-modules/websockets_client/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  version = "0.47.0";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20817,4 +20817,6 @@ with pkgs;
+>    safeDiscardStringContext = callPackage ../build-support/safe-discard-string-context.nix { };
+>  
+>    simplehttp2server = callPackage ../servers/simplehttp2server { };
 > +
-> +  src = fetchPypi {
-> +    inherit version pname;
-> +    sha256 = "0jb1446053ryp5p25wsr1hjfdzwfm04a6f3pzpcb63bfz96xqlx4";
-> +  };
-> +
-> +  prePatch = if isPy27 then ''
+> +  diceware = pythonPackages.callPackage ../tools/security/diceware { };
 
-Well, since I don't think Python 2 support will be dropped in the near future, it is more confusing than helpful.
+No worries :)
