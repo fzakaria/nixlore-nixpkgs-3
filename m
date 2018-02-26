@@ -1,23 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix.conf: create function for creating this file
-Date: Mon, 26 Feb 2018 11:26:42 +0000
-Message-ID: <35662.c368470652@nixpkgs.nixlore.dev>
-In-Reply-To: <35662@nixpkgs.nixlore.dev>
-References: <35662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rssguard: 3.5.5 -> 3.5.6
+Date: Mon, 26 Feb 2018 11:28:55 +0000
+Message-ID: <35665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35662#issuecomment-368470652
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35665
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos=import <nixpkgs/nixos>` is the typical context.
+###### Motivation for this change
 
-A typical invocation is `etcSelectPrefix "nix/" { nix = { useSandbox = true; }; }`
+Upgrade RSS Guard.
 
-My current helper library is https://github.com/7c6f434c/lang-os/blob/master/use-from-nixos.nix and its use is https://github.com/7c6f434c/lang-os/blob/master/system-etc-pieces.nix and https://github.com/7c6f434c/lang-os/blob/master/local/test-system.nix (`etcSelect…` calls)
+###### Things done
 
-As of scope — I think the main question is «can we agree to keep `/etc`, and `/etc/nix/` there, for a longer time than a module system; and does Nixpkgs as a project commit not to do completely crazy scoping that makes the entries invisible from outside». Because if the answer is «Yes there is a commitment.», an implementation against the current NixOS code is small. And I need to maintain it for a comfortable environment anyway.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Of course, adding `makeNixConf` to Nixpkgs further normalizes splitting the implementation from coordination/configuration as implemented by NixOS module system which does sound nice…
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35665
+base-commit: a2a922d5c894f18ca59fa5929b96350594d768b6
