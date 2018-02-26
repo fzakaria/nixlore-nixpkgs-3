@@ -1,69 +1,31 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] libapparmor: Fix cross-compilation.
-Date: Mon, 26 Feb 2018 11:40:20 +0000
-Message-ID: <35666.patch.e21300a6ae89@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] lzip: Fix cross compilation
+Date: Mon, 26 Feb 2018 11:40:21 +0000
+Message-ID: <35666.patch.dcab8d611d1e@nixpkgs.nixlore.dev>
 In-Reply-To: <35666@nixpkgs.nixlore.dev>
 References: <35666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666/commits/e21300a6ae8997895f2b902e52eef5f11c98ec8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666/commits/dcab8d611d1e4652346f10bc1f16e4784368a364
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/apparmor/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/tools/compression/lzip/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 0bb5561e9572..c8e58dfbf6fb 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -8,6 +8,7 @@
- , swig
- , ncurses
- , pam
-+, buildPackages
- }:
- 
- let
-@@ -29,8 +30,8 @@ let
+diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+index 298e490be873..2f6f9aca4323 100644
+--- a/pkgs/tools/compression/lzip/default.nix
++++ b/pkgs/tools/compression/lzip/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1abbch762gv8rjr579q3qyyk6c80plklbv2mw4x0vg71dgsw9bgz";
    };
  
-   prePatchCommon = ''
--    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2man" "${perl}/bin/pod2man"
--    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2html" "${perl}/bin/pod2html"
-+    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2man" "${buildPackages.perl}/bin/pod2man"
-+    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2html" "${buildPackages.perl}/bin/pod2html"
-     substituteInPlace ./common/Make.rules --replace "/usr/include/linux/capability.h" "${linuxHeaders}/include/linux/capability.h"
-     substituteInPlace ./common/Make.rules --replace "/usr/share/man" "share/man"
-   '';
-@@ -70,9 +71,10 @@ let
-       swig
-       ncurses
-       which
-+      perl
-     ];
+-  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3";
++  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3" + stdenv.lib.optionalString stdenv.isCross " CXX=${stdenv.cc.targetPrefix}c++";
  
--    buildInputs = [
-+    buildInputs = stdenv.lib.optionals (!stdenv.isCross) [
-       perl
-       python
-     ];
-@@ -87,11 +89,12 @@ let
-     inherit patches;
+   setupHook = ./lzip-setup-hook.sh;
  
-     postPatch = "cd ./libraries/libapparmor";
--    configureFlags = "--with-python --with-perl";
-+    # https://gitlab.com/apparmor/apparmor/issues/1
-+    configureFlags = stdenv.lib.optionalString (!stdenv.isCross) "--with-python --with-perl";
- 
--    outputs = [ "out" "python" ];
-+    outputs = if stdenv.isCross then [ "out" ] else [ "out" "python" ];
- 
--    postInstall = ''
-+    postInstall = stdenv.lib.optionalString (!stdenv.isCross) ''
-       mkdir -p $python/lib
-       mv $out/lib/python* $python/lib/
-     '';
