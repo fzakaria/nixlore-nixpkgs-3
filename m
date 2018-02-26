@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sequeler: 0.5.3 -> 0.5.4
-Date: Mon, 26 Feb 2018 20:12:49 +0000
-Message-ID: <35678.c368634407@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2018 20:34:03 +0000
+Message-ID: <35678.c368640676@nixpkgs.nixlore.dev>
 In-Reply-To: <35678@nixpkgs.nixlore.dev>
 References: <35678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35678#issuecomment-368634407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35678#issuecomment-368640676
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35678&attempt_id=7fb58b74-4070-4605-b3df-d7521910780d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35678&attempt_id=f2486663-0e44-42a4-a8c1-24e34692cfc3)
 
 Partial log (click to expand)
 ```
-Package ‘sequeler-0.5.4’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/sequeler/default.nix:28 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+glibPreFixupPhase
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/cc5wiigy3yxlv9j1i9wyz88fd9xgn08b-sequeler-0.5.4/bin/com.github.alecaddd.sequeler
+shrinking RPATHs of ELF executables and libraries in /nix/store/cc5wiigy3yxlv9j1i9wyz88fd9xgn08b-sequeler-0.5.4
+shrinking /nix/store/cc5wiigy3yxlv9j1i9wyz88fd9xgn08b-sequeler-0.5.4/bin/.com.github.alecaddd.sequeler-wrapped
+strip is /nix/store/97ahf6sg6mwnl98bksrjvbp4zb4yq44n-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cc5wiigy3yxlv9j1i9wyz88fd9xgn08b-sequeler-0.5.4/bin 
+patching script interpreter paths in /nix/store/cc5wiigy3yxlv9j1i9wyz88fd9xgn08b-sequeler-0.5.4
+checking for references to /tmp/nix-build-sequeler-0.5.4.drv-0 in /nix/store/cc5wiigy3yxlv9j1i9wyz88fd9xgn08b-sequeler-0.5.4...
 ```
