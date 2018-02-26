@@ -1,16 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esptool: 2.1 -> 2.2.1
-Date: Mon, 26 Feb 2018 10:20:49 +0000
-Message-ID: <35633.c368454298@nixpkgs.nixlore.dev>
-In-Reply-To: <35633@nixpkgs.nixlore.dev>
-References: <35633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jmeter: 3.3 -> 4.0
+Date: Mon, 26 Feb 2018 10:21:35 +0000
+Message-ID: <35655.rc170546667@nixpkgs.nixlore.dev>
+In-Reply-To: <35655.rc170533356@nixpkgs.nixlore.dev>
+References: <35655@nixpkgs.nixlore.dev> <35655.rc170533356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35633#issuecomment-368454298
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35655#discussion_r170546667
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take care of this when I have access to an ESP8266, i.e. this evening.
-@ryantm You can close this if you want.
+> diff --git a/pkgs/applications/networking/jmeter/default.nix b/pkgs/applications/networking/jmeter/default.nix
+> @@ -1,19 +1,37 @@
+> [...]
+> -    sha256 = "190k6yrh5casadphkv4azp4nvf4wf2q85mrfysw67r9d96nb9kk5";
+> +    sha256 = "1dvngvi6j8qb6nmf5a3gpi5wxck4xisj41qkrj8sjwb1f8jq6nw4";
+>    };
+>  
+> -  buildInputs = [ jre ];
+> +  buildInputs = [ jre makeWrapper ];
+> +
+> +  phases = [ "unpackPhase" "installPhase" "checkPhase" "fixupPhase" ];
+
+I also had to change the order of the `checkPhase` though.  That means I have to keep it, no?
