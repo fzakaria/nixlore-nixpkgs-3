@@ -1,29 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aptly: 1.1.1 -> 1.2.0
-Date: Mon, 26 Feb 2018 10:13:59 +0000
-Message-ID: <35501.c368452501@nixpkgs.nixlore.dev>
-In-Reply-To: <35501@nixpkgs.nixlore.dev>
-References: <35501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigen: 2.2.2 -> 2.2.3
+Date: Mon, 26 Feb 2018 10:14:09 +0000
+Message-ID: <35500.c368452536@nixpkgs.nixlore.dev>
+In-Reply-To: <35500@nixpkgs.nixlore.dev>
+References: <35500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35501#issuecomment-368452501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35500#issuecomment-368452536
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35501&attempt_id=35bc7d11-272a-4a4d-b2c2-cb9484e9a3d0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35500&attempt_id=5783f8e2-1e0b-4a03-8b95-1ae49dcbaa92)
 
 Partial log (click to expand)
 ```
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/golang.org/x/sys/plan9/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/golang.org/x/sys/plan9/mksysnum_plan9.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/golang.org/x/sys/plan9/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/github.com/jlaffaye/ftp/.travis/prepare.sh: interpreter directive changed from "/bin/sh -e" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh -e"
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/github.com/ncw/swift/travis_realserver.sh: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0/share/go/src/github.com/smira/aptly/vendor/github.com/golang/protobuf/ptypes/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash -e"
-checking for references to /tmp/nix-build-aptly-1.2.0.drv-0 in /nix/store/9lvhqgj1yfgdpll1ah4lvnarn7qdw9lx-aptly-1.2.0...
-/nix/store/n31dp3kjypmxvaqczp3xgwh7h71w9673-aptly-1.2.0-bin
+building path(s) ‘/nix/store/02bxqw13g56ybrp2dqwsm287232sid7r-antigen.zsh’
+
+trying https://github.com/zsh-users/antigen/releases/download/v2.2.3/antigen.zsh
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   600    0   600    0     0   2884      0 --:--:-- --:--:-- --:--:--  2884
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 58907  100 58907    0     0   122k      0 --:--:-- --:--:-- --:--:--  460k
+building path(s) ‘/nix/store/wlr5ysc0i7jwys3i6lvr7d679clcw8rc-antigen-2.2.3’
+installing
+/nix/store/wlr5ysc0i7jwys3i6lvr7d679clcw8rc-antigen-2.2.3
 ```
