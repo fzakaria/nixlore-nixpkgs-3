@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptoverif: 1.22 -> 1.28
-Date: Mon, 26 Feb 2018 02:04:18 +0000
-Message-ID: <35596.c368369484@nixpkgs.nixlore.dev>
-In-Reply-To: <35596@nixpkgs.nixlore.dev>
-References: <35596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 1.0.1 -> 1.0.2
+Date: Mon, 26 Feb 2018 02:04:23 +0000
+Message-ID: <35598.c368369491@nixpkgs.nixlore.dev>
+In-Reply-To: <35598@nixpkgs.nixlore.dev>
+References: <35598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35596#issuecomment-368369484
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35598#issuecomment-368369491
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check this out: https://github.com/nixos/ofborg#automatic-building :)
+@GrahamcOfBorg build containerd
