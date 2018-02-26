@@ -1,36 +1,27 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] systemd: Fix cross-compiling
-Date: Mon, 26 Feb 2018 11:40:26 +0000
-Message-ID: <35666.patch.9d2af8d61ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <35666@nixpkgs.nixlore.dev>
-References: <35666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
+Date: Mon, 26 Feb 2018 11:41:52 +0000
+Message-ID: <35569.rc170565670@nixpkgs.nixlore.dev>
+In-Reply-To: <35569.rc170462212@nixpkgs.nixlore.dev>
+References: <35569@nixpkgs.nixlore.dev> <35569.rc170462212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666/commits/9d2af8d61ca651b5ad505c37f42e10ace4894fc2
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170565670
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "diceware";
+> +  version = "0.9.3";
+> +  name = "${pname}-${version}";
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 548594d28105..df51284689e2 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -37,11 +37,11 @@ in
-         ninja meson
-         coreutils # meson calls date, stat etc.
-         glibcLocales
--        patchelf getent
-+        patchelf getent m4
-       ];
-     buildInputs =
-       [ linuxHeaders libcap kmod xz pam acl
--        /* cryptsetup */ libuuid m4 glib libgcrypt libgpgerror libidn2
-+        /* cryptsetup */ libuuid glib libgcrypt libgpgerror libidn2
-         libmicrohttpd kexectools libseccomp libffi audit lz4 bzip2 libapparmor
-         iptables gnu-efi
-         # This is actually native, but we already pull it from buildPackages
+I think you should definitely patch
