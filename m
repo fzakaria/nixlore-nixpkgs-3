@@ -1,29 +1,32 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: 3.1.6 -> 3.3.1
-Date: Mon, 26 Feb 2018 09:31:32 +0000
-Message-ID: <35635.c368440236@nixpkgs.nixlore.dev>
-In-Reply-To: <35635@nixpkgs.nixlore.dev>
-References: <35635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 1.37.16 -> 1.37.34
+Date: Mon, 26 Feb 2018 09:32:18 +0000
+Message-ID: <35636.c368440510@nixpkgs.nixlore.dev>
+In-Reply-To: <35636@nixpkgs.nixlore.dev>
+References: <35636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35635#issuecomment-368440236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35636#issuecomment-368440510
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35635&attempt_id=4b83631d-6758-4722-a2fc-19419ab08ca5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35636&attempt_id=7797f73d-9c9a-4265-9141-a8188642443b)
 
 Partial log (click to expand)
 ```
-cannot build derivation ‘/nix/store/jj8wj0imjjf2jigjw34jylp819v5wnas-etc.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/mba3mnc9ma5xaxgqsglvrkynralkzbvh-stage-1-init.sh.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/30nmr2r0dwkrh2h3bavs3w5wy3frf3rj-initrd.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/qxssv7sz9p0cdlcl6w6hgr7qw81jgiz3-nixos-system-node-18.03.git.1c61f49.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/647zy12kh2hbkqj1qhklnczwvz98dsrg-closure-info.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/xg3ss0m1is9l00jpfx7mrgs80ga1s5l7-run-nixos-vm.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/wgzmcgmmk4pqkffv44cfs5h2l6aasj88-nixos-vm.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/aydp1j3an8dzdc15f5km22mpbxxbn13p-nixos-test-driver-etcd.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/bhzpkxjs1v041djgc58pldz6niybcdkh-vm-test-run-etcd.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/bhzpkxjs1v041djgc58pldz6niybcdkh-vm-test-run-etcd.drv’ failed
+
+*** Downloading ‘https://cache.nixos.org/nar/0qgd98xmqf322i945vzxf3xg8086x6451hf4vmc5ri8mrnlrs6s7.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/fky9air5q4ji9whdyribbpwj6drgiz4q-emscriptenfastcomp’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 27996  100 27996    0     0  84325      0 --:--:-- --:--:-- --:--:-- 84325
+
+
+100 6535k  100 6535k    0     0  7005k      0 --:--:-- --:--:-- --:--:-- 6997k
+
+building path(s) ‘/nix/store/mdr47v3wdjmzic5c2nvdx5krdwl6bcxf-emscripten-1.37.34’
+/nix/store/mdr47v3wdjmzic5c2nvdx5krdwl6bcxf-emscripten-1.37.34
 ```
