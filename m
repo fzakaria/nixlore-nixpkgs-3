@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/63] python: guessit: 2.0.4 -> 2.1.4
-Date: Mon, 26 Feb 2018 18:40:29 +0000
-Message-ID: <35680.patch.42aa273308df@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/63] python: hyperlink: 17.3.1 -> 18.0.0
+Date: Mon, 26 Feb 2018 18:40:30 +0000
+Message-ID: <35680.patch.43982ce0fbb4@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/42aa273308df00700e7b21a31b460b74f8bd7aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/43982ce0fbb4bbe8e9dbf9d8001e79e134daf338
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/guessit/2.0.nix | 4 ++--
+ pkgs/development/python-modules/hyperlink/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/guessit/2.0.nix b/pkgs/development/python-modules/guessit/2.0.nix
-index 59fb650c883d..c8f30746310a 100644
---- a/pkgs/development/python-modules/guessit/2.0.nix
-+++ b/pkgs/development/python-modules/guessit/2.0.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/hyperlink/default.nix b/pkgs/development/python-modules/hyperlink/default.nix
+index 9886f705d548..4fbce36ee7ea 100644
+--- a/pkgs/development/python-modules/hyperlink/default.nix
++++ b/pkgs/development/python-modules/hyperlink/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "guessit";
--  version = "2.0.4";
-+  version = "2.1.4";
-   name = "${pname}-${version}";
+   pname = "hyperlink";
+-  version = "17.3.1";
++  version = "18.0.0";
+   name = pname + "-" + version;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1cfcgb0px6i9jl8nwkx8j06j4y6p5975a9pfmd8lcacwr8gy4wjg";
-+    sha256 = "90e6f9fb49246ad27f34f8b9984357e22562ccc3059241cbc08b4fac1d401c56";
+   src = fetchurl {
+     url = "mirror://pypi/h/hyperlink/${name}.tar.gz";
+-    sha256 = "bc4ffdbde9bdad204d507bd8f554f16bba82dd356f6130cb16f41422909c33bc";
++    sha256 = "f01b4ff744f14bc5d0a22a6b9f1525ab7d6312cb0ff967f59414bbac52f0a306";
    };
  
-   # Tests require more packages.
+   checkInputs = [ pytest ];
