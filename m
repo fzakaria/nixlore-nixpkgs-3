@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.aiohttp: 3.0.1 -> 3.0.3
-Date: Mon, 26 Feb 2018 20:55:33 +0000
-Message-ID: <35671.c368647059@nixpkgs.nixlore.dev>
-In-Reply-To: <35671@nixpkgs.nixlore.dev>
-References: <35671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mp3blaster: Build with support for ogg vorbis
+Date: Mon, 26 Feb 2018 21:07:10 +0000
+Message-ID: <35683.c368650578@nixpkgs.nixlore.dev>
+In-Reply-To: <35683@nixpkgs.nixlore.dev>
+References: <35683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35671#issuecomment-368647059
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35683#issuecomment-368650578
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually think this might already be in staging or something, just no way to confirm right now on mobile.
+@GrahamcOfBorg build mp3blaster
