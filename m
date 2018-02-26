@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/63] python: you-get: 0.4.1011 -> 0.4.1025
-Date: Mon, 26 Feb 2018 18:40:56 +0000
-Message-ID: <35680.patch.ab672401a844@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/63] python: setuptools: 38.4.0 -> 38.4.1
+Date: Mon, 26 Feb 2018 18:40:57 +0000
+Message-ID: <35680.patch.50c978fae0a1@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/ab672401a844de1e5cf13a4ac2ba774d5ccee44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/50c978fae0a1bf8e3a28f9a3bd908566ff7602a5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/you-get/default.nix | 4 ++--
+ pkgs/development/python-modules/setuptools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/you-get/default.nix b/pkgs/tools/misc/you-get/default.nix
-index 3a917040863e..b6aaaab0d93a 100644
---- a/pkgs/tools/misc/you-get/default.nix
-+++ b/pkgs/tools/misc/you-get/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonApplication rec {
-   pname = "you-get";
--  version = "0.4.1011";
-+  version = "0.4.1025";
- 
-   # Tests aren't packaged, but they all hit the real network so
-   # probably aren't suitable for a build environment anyway.
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index b8fd011c4ea6..cd07a64ae49b 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -8,13 +8,13 @@
+ # Should use buildPythonPackage here somehow
+ stdenv.mkDerivation rec {
+   pname = "setuptools";
+-  version = "38.4.0";
++  version = "38.4.1";
+   name = "${python.libPrefix}-${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0h6aspnfic30s89xsv6qss1jfka9px4ll60bqrjbds4y0k3h818g";
-+    sha256 = "d348b89bd4798ef2225f5b357510505a4bc781380479c9f59b69d80ff9a56ab5";
+     extension = "zip";
+-    sha256 = "6501fc32f505ec5b3ed36ec65ba48f1b975f52cf2ea101c7b73a08583fd12f75";
++    sha256 = "3b5f74bd33b046a121f052632f248b580f5e83848bb4cebda9e38741a445a969";
    };
  
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ unzip wrapPython ];
