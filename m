@@ -1,27 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
-Date: Mon, 26 Feb 2018 14:34:34 +0000
-Message-ID: <35668.rc170609429@nixpkgs.nixlore.dev>
-In-Reply-To: <35668.patch.95d59d42332f@nixpkgs.nixlore.dev>
-References: <35668@nixpkgs.nixlore.dev> <35668.patch.95d59d42332f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
+Date: Mon, 26 Feb 2018 14:44:35 +0000
+Message-ID: <35569.rc170612874@nixpkgs.nixlore.dev>
+In-Reply-To: <35569.rc170564841@nixpkgs.nixlore.dev>
+References: <35569@nixpkgs.nixlore.dev> <35569.rc170564841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#discussion_r170609429
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170612874
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  };
-> +
-> +  checkInputs = [ isort coverage pytest mock sphinx autopep8 pep8 codecov recommonmark nose ];
-> +  propagatedBuildInputs = [ ipaddress websocket_client urllib3 pyyaml requests_oauthlib python-dateutil google_auth ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Kubernetes python client";
-> +    homepage = https://github.com/arteria/django-hijack;
+> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib
+> +, pythonPackages
 
-I don't think that's correct :D
+No, this is not part of `python-packages.nix`, there it should be done. Applications should take `python` or `pythonPackages` as that guarantees packages belong to the same set.
