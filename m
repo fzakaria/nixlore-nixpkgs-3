@@ -1,15 +1,15 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox Extension Pack checksum mismatch
-Date: Mon, 26 Feb 2018 07:50:40 +0000
-Message-ID: <34846.closed.1519631440@nixpkgs.nixlore.dev>
-In-Reply-To: <34846@nixpkgs.nixlore.dev>
-References: <34846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: explicitly disable tmpfiles.d to fix build on Linux
+Date: Mon, 26 Feb 2018 08:03:45 +0000
+Message-ID: <34869.c368419187@nixpkgs.nixlore.dev>
+In-Reply-To: <34869@nixpkgs.nixlore.dev>
+References: <34869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34846
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34869#issuecomment-368419187
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Does only this happen when you have the sandbox disabled?
