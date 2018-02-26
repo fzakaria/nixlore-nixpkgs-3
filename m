@@ -1,31 +1,29 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.xml2: fix darwin build
-Date: Mon, 26 Feb 2018 05:58:06 +0000
-Message-ID: <35651.patch.4b1627d313c1@nixpkgs.nixlore.dev>
-In-Reply-To: <35651@nixpkgs.nixlore.dev>
-References: <35651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: 19.8 -> 19.9
+Date: Mon, 26 Feb 2018 06:01:23 +0000
+Message-ID: <35617.c368399021@nixpkgs.nixlore.dev>
+In-Reply-To: <35617@nixpkgs.nixlore.dev>
+References: <35617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35651/commits/4b1627d313c1822aeef55929874204e5e5e99058
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35617#issuecomment-368399021
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35617&attempt_id=047f41e4-b9ed-4cdb-95cb-0ba68197b6ae)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 9ff7d1da71b2..24228dd9a808 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -369,7 +369,7 @@ let
-     VBmix = [ pkgs.gsl_1 pkgs.fftw pkgs.qt4 ];
-     WhopGenome = [ pkgs.zlib.dev ];
-     XBRL = [ pkgs.zlib pkgs.libxml2.dev ];
--    xml2 = [ pkgs.libxml2.dev ];
-+    xml2 = [ pkgs.libxml2.dev ] ++ lib.optionals stdenv.isDarwin [ pkgs.perl ];
-     XML = [ pkgs.libtool pkgs.libxml2.dev pkgs.xmlsec pkgs.libxslt ];
-     affyPLM = [ pkgs.zlib.dev ];
-     bamsignals = [ pkgs.zlib.dev ];
+Partial log (click to expand)
+```
+-- Installing: /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9/lib/cmake/dlib/dlibConfig.cmake
+-- Installing: /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9/lib/cmake/dlib/dlibConfigVersion.cmake
+-- Installing: /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9/lib/pkgconfig/dlib-1.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9
+shrinking /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9/lib/libdlib.so.19.9.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9/lib 
+patching script interpreter paths in /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9
+checking for references to /tmp/nix-build-dlib-19.9.drv-0 in /nix/store/m3l0f18i7mw50wbn51v817g2icaaprkd-dlib-19.9...
+```
