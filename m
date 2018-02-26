@@ -1,29 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blas: 3.7.1 -> 3.8.0
-Date: Mon, 26 Feb 2018 01:59:42 +0000
-Message-ID: <35560.c368368943@nixpkgs.nixlore.dev>
-In-Reply-To: <35560@nixpkgs.nixlore.dev>
-References: <35560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cppzmq: 4.2.1 -> 4.2.3
+Date: Mon, 26 Feb 2018 02:00:28 +0000
+Message-ID: <35595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35560#issuecomment-368368943
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35595
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35560&attempt_id=4d872171-5788-4ab5-b0f8-66c17690ff84)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-ranlib libblas.a
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fkp1b5zzajmyxhz6k387wllmxmyayfmz-blas-3.8.0
-shrinking /nix/store/fkp1b5zzajmyxhz6k387wllmxmyayfmz-blas-3.8.0/lib/libblas.so.3.8.0
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fkp1b5zzajmyxhz6k387wllmxmyayfmz-blas-3.8.0/lib
-patching script interpreter paths in /nix/store/fkp1b5zzajmyxhz6k387wllmxmyayfmz-blas-3.8.0
-checking for references to /build in /nix/store/fkp1b5zzajmyxhz6k387wllmxmyayfmz-blas-3.8.0...
-/nix/store/fkp1b5zzajmyxhz6k387wllmxmyayfmz-blas-3.8.0
-```
+- built on NixOS
+- found 4.2.3 with grep in /nix/store/vxdd7gcb6daclw3qj1qvm3b6mqpkvn1m-cppzmq-4.2.3
+- found 4.2.3 in filename of file in /nix/store/vxdd7gcb6daclw3qj1qvm3b6mqpkvn1m-cppzmq-4.2.3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35595
+base-commit: e8d0563638197d9a7efe2a9cb9db78473f601444
