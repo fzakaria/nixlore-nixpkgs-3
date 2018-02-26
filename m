@@ -1,36 +1,19 @@
-From: "Vladyslav M" <dywedir@protonmail.ch>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gphoto2: 2.5.11 -> 2.5.15
-Date: Mon, 26 Feb 2018 10:46:59 +0000
-Message-ID: <35663.patch.969674ff3dcd@nixpkgs.nixlore.dev>
-In-Reply-To: <35663@nixpkgs.nixlore.dev>
-References: <35663@nixpkgs.nixlore.dev>
+Subject: Re: nix.conf: create function for creating this file
+Date: Mon, 26 Feb 2018 10:58:10 +0000
+Message-ID: <35662.c368463948@nixpkgs.nixlore.dev>
+In-Reply-To: <35662@nixpkgs.nixlore.dev>
+References: <35662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35663/commits/969674ff3dcde111ac3cfb9147fbc67275f9de47
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35662#issuecomment-368463948
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gphoto2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Should we factor out the generation of nix.conf or should we have official support for exporting /etc/ entries from a NixOS system?
 
-diff --git a/pkgs/applications/misc/gphoto2/default.nix b/pkgs/applications/misc/gphoto2/default.nix
-index 46278f42e7bb..77e7b592f647 100644
---- a/pkgs/applications/misc/gphoto2/default.nix
-+++ b/pkgs/applications/misc/gphoto2/default.nix
-@@ -3,11 +3,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "gphoto2-2.5.11";
-+  name = "gphoto2-2.5.15";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gphoto/${name}.tar.bz2";
--    sha256 = "1sgr6rsvzzagcwhc8fxbnvz3k02wr2hab0vrbvcb04k5l3b48a1r";
-+    sha256 = "0xsa12k5fz49v8y4h3zahzr427a3ylxaf0k7hybrkp43g4i1lmxf";
-   };
- 
-   nativeBuildInputs = [ pkgconfig gettext libtool ];
+It would need a different approach and is of a much larger scope, but why not. 
+
+Does your `nixosInstance` need a kernel configuration? I suppose not, unless a module that you request needs it.
