@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: 5.45 -> 5.45.4
-Date: Mon, 26 Feb 2018 06:58:09 +0000
-Message-ID: <35639.c368407536@nixpkgs.nixlore.dev>
-In-Reply-To: <35639@nixpkgs.nixlore.dev>
-References: <35639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakeroot: 1.20.2 -> 1.22
+Date: Mon, 26 Feb 2018 06:59:16 +0000
+Message-ID: <35640.c368407732@nixpkgs.nixlore.dev>
+In-Reply-To: <35640@nixpkgs.nixlore.dev>
+References: <35640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35639#issuecomment-368407536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35640#issuecomment-368407732
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35639&attempt_id=9f9ad8cc-1ca6-405e-ad71-206e270992cc)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35640&attempt_id=7d958dff-e8b8-49f5-9667-33b8b882c349)
 
 Partial log (click to expand)
 ```
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.lpunlock-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.kibitz-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.ftp-rfc-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.dislocate-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.decryptdir-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.cryptdir-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.autopasswd-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4/bin/.autoexpect-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4...
-/nix/store/fvzaag8lp6bxgm9bbdq0dsjz4c1qzx44-expect-5.45.4
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22
+shrinking /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22/lib/libfakeroot-0.so
+shrinking /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22/bin/faked
+gzipping man pages under /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22/lib  /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22/bin
+patching script interpreter paths in /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22
+checking for references to /build in /nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22...
+/nix/store/fy2fcdp742xn33pgx8gdb7cj46143yjj-fakeroot-1.22
 ```
