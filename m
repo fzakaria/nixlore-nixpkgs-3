@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: fix source tarball
-Date: Mon, 26 Feb 2018 23:12:03 +0000
-Message-ID: <35686.c368684904@nixpkgs.nixlore.dev>
-In-Reply-To: <35686@nixpkgs.nixlore.dev>
-References: <35686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: 6.11.5 -> 7.0.1
+Date: Mon, 26 Feb 2018 23:14:10 +0000
+Message-ID: <35622.merged.1519686850@nixpkgs.nixlore.dev>
+In-Reply-To: <35622@nixpkgs.nixlore.dev>
+References: <35622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35686#issuecomment-368684904
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35622
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35686&attempt_id=3e2f408c-8158-4dc1-aafd-26fda76007ab)
-
-Partial log (click to expand)
-```
-Package ‘strace-4.21’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/tools/misc/strace/default.nix:20 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Merged into master as ea29d6a98b11834e2da8b3f7cbccb12f726f80f8.
