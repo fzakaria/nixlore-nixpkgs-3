@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventstat: 0.03.04 -> 0.04.03
-Date: Mon, 26 Feb 2018 06:48:47 +0000
-Message-ID: <35637.c368406118@nixpkgs.nixlore.dev>
-In-Reply-To: <35637@nixpkgs.nixlore.dev>
-References: <35637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.JuniperKernel: fix darwin build
+Date: Mon, 26 Feb 2018 06:51:36 +0000
+Message-ID: <35653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35637#issuecomment-368406118
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35653
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35637&attempt_id=da986f7e-545d-4500-9bb4-1f075eb6c974)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-cp eventstat.8.gz /nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03/usr/share/man/man8
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03
-shrinking /nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03/bin/eventstat
-gzipping man pages under /nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03/bin
-patching script interpreter paths in /nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03
-checking for references to /build in /nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03...
-/nix/store/b19js4acky07dad0rfndcbwx2z3nzjmw-eventstat-0.04.03
-```
+r-JuniperKernel depends on bintools on Darwin.
+It also needs to do `patchShebangs`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35653
+base-commit: 095260a1c9b3d566bf7c2c2a7b56a39b8b0bd413
