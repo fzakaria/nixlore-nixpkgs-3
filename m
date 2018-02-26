@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/63] python: mozrunner: 6.13 -> 6.14
-Date: Mon, 26 Feb 2018 18:40:37 +0000
-Message-ID: <35680.patch.b41be56a3d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/63] python: mozversion: 1.4 -> 1.5
+Date: Mon, 26 Feb 2018 18:40:38 +0000
+Message-ID: <35680.patch.b32937cc561c@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/b41be56a3d1835eaabbb395fdd2211c28680142a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/b32937cc561cd255da4024f46940a2b7cf6ac280
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marionette-harness/mozrunner.nix           | 4 ++--
+ .../python-modules/marionette-harness/mozversion.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marionette-harness/mozrunner.nix b/pkgs/development/python-modules/marionette-harness/mozrunner.nix
-index b0c3f6d8bcfa..368ab51845c0 100644
---- a/pkgs/development/python-modules/marionette-harness/mozrunner.nix
-+++ b/pkgs/development/python-modules/marionette-harness/mozrunner.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/marionette-harness/mozversion.nix b/pkgs/development/python-modules/marionette-harness/mozversion.nix
+index 62605a1d21d3..729f110858c8 100644
+--- a/pkgs/development/python-modules/marionette-harness/mozversion.nix
++++ b/pkgs/development/python-modules/marionette-harness/mozversion.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "mozrunner";
--  version = "6.13";
-+  version = "6.14";
+   pname = "mozversion";
+-  version = "1.4";
++  version = "1.5";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1d5k3a0w1iyyk6l28l65j47grq87zd207h369x4vahq02nrx2g6l";
-+    sha256 = "a401ea5141cdd15d8f047f19a30ccbeabeb0aea079674b684121acddc5dcf810";
+-    sha256 = "15ipddn6bpqxl590cy37fj52vgpa4faw2dax1mwvdxj7b18s3pwh";
++    sha256 = "e9b11e4a46bf7a4a11469ea4589c75f3ba50b34b7801e7edf1a09147af8bf70f";
    };
  
-   propagatedBuildInputs = [ mozdevice mozfile mozinfo mozlog mozprocess
+   propagatedBuildInputs = [ mozlog mozdevice ];
