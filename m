@@ -1,15 +1,19 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fail to build scikit-learn. tests fail.
-Date: Mon, 26 Feb 2018 08:01:57 +0000
-Message-ID: <35436.c368418825@nixpkgs.nixlore.dev>
-In-Reply-To: <35436@nixpkgs.nixlore.dev>
-References: <35436@nixpkgs.nixlore.dev>
+Subject: Re: tmux "crashes???" when konsole tab is closed
+Date: Mon, 26 Feb 2018 08:09:07 +0000
+Message-ID: <35415.c368420294@nixpkgs.nixlore.dev>
+In-Reply-To: <35415@nixpkgs.nixlore.dev>
+References: <35415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35436#issuecomment-368418825
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35415#issuecomment-368420294
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps @FRidh could chime in on this? I could make the fix if they agree.
+Ok, it might not be that commit as I used
+
+`git log --oneline b9806751074..327a84749ed`
+
+and those two commits are adjacent
