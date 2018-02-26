@@ -1,34 +1,40 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ipxe: fix ISO build, update the package
-Date: Mon, 26 Feb 2018 22:55:11 +0000
-Message-ID: <35685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipxe: fix ISO build
+Date: Mon, 26 Feb 2018 22:55:12 +0000
+Message-ID: <35685.patch.4d7bea7e5efa@nixpkgs.nixlore.dev>
+In-Reply-To: <35685@nixpkgs.nixlore.dev>
+References: <35685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35685/commits/4d7bea7e5efa873b5469af996a0d99ca529ba50f
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without the build change, it doesn't seem to properly generate ISOs with embedded scripts.
-The package update is because we might as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Without this change, it doesn't seem to properly generate ISOs with
+embedded scripts.
 ---
+ pkgs/tools/misc/ipxe/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35685
-base-commit: 9bf653c06c4c0f6c40e78b8b74704d39ddd7c51f
+diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
+index 786b3992a5cc..1cce03fe74e0 100644
+--- a/pkgs/tools/misc/ipxe/default.nix
++++ b/pkgs/tools/misc/ipxe/default.nix
+@@ -26,6 +26,7 @@ stdenv.mkDerivation {
+   makeFlags =
+     [ "ECHO_E_BIN_ECHO=echo" "ECHO_E_BIN_ECHO_E=echo" # No /bin/echo here.
+       "ISOLINUX_BIN_LIST=${syslinux}/share/syslinux/isolinux.bin"
++      "LDLINUX_C32=${syslinux}/share/syslinux/ldlinux.c32"
+     ] ++ lib.optional (embedScript != null) "EMBED=${embedScript}";
+ 
+ 
+@@ -34,6 +35,7 @@ stdenv.mkDerivation {
+   configurePhase = ''
+     runHook preConfigure
+     for opt in $enabledOptions; do echo "#define $opt" >> src/config/general.h; done
++    sed -i '/cp \''${ISOLINUX_BIN}/s/$/ --no-preserve=mode/' src/util/geniso
+     runHook postConfigure
+   '';
+ 
