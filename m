@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awsebcli: clean up derivation
-Date: Mon, 26 Feb 2018 07:48:56 +0000
-Message-ID: <35380.c368416273@nixpkgs.nixlore.dev>
-In-Reply-To: <35380@nixpkgs.nixlore.dev>
-References: <35380@nixpkgs.nixlore.dev>
+Subject: Re: tmux "crashes???" when konsole tab is closed
+Date: Mon, 26 Feb 2018 07:56:24 +0000
+Message-ID: <35415.c368417721@nixpkgs.nixlore.dev>
+In-Reply-To: <35415@nixpkgs.nixlore.dev>
+References: <35415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35380#issuecomment-368416273
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35415#issuecomment-368417721
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found a mistake in above commit, use this one instead: https://github.com/dotlambda/nixpkgs/commit/073ef99e431727c7b44f7021abe1e3a3bda7d136
+I tested it now also on a live server - reverting back to commit 122fa75b2de619ceace4b94a613683e54c34ddd0 makes tmux run properly again.
