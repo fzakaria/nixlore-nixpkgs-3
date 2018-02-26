@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opentx: init at 2.2.0
-Date: Mon, 26 Feb 2018 23:26:42 +0000
-Message-ID: <32095.c368688278@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2018 23:51:05 +0000
+Message-ID: <32095.c368693404@nixpkgs.nixlore.dev>
 In-Reply-To: <32095@nixpkgs.nixlore.dev>
 References: <32095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32095#issuecomment-368688278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32095#issuecomment-368693404
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32095&attempt_id=544d3f75-0675-41c2-804a-1667989b2800)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.32095&attempt_id=6df2eacf-0ffe-408a-9a05-8e7728aa1d0a)
 
 Partial log (click to expand)
 ```
-[ 41%] Built target opentx-x9d+-simulator
-[ 41%] Linking CXX static library libshared.a
-[ 41%] Built target shared
-[ 41%] Linking CXX static library libsimulation.a
-[ 41%] Built target simulation
-[ 41%] Linking CXX static library libqcustomplot.a
-[ 41%] Built target qcustomplot
-make: *** [Makefile:152: all] Error 2
-builder for '/nix/store/6qiv8n9ggjiv0d79ymih3yhl0h6106li-opentx-2.2.1.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/6qiv8n9ggjiv0d79ymih3yhl0h6106li-opentx-2.2.1.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1
+shrinking /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1/bin/simulator22
+shrinking /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1/bin/companion22
+shrinking /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1/lib/companion22/libopentx-x9d+-simulator.so
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1/lib  /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1/bin 
+patching script interpreter paths in /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1
+checking for references to /tmp/nix-build-opentx-2.2.1.drv-0 in /nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1...
+postPatchMkspecs
+/nix/store/2iblisxy1vr7vzjx1l3l54nv22dr9sm8-opentx-2.2.1
 ```
