@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakeroot: 1.20.2 -> 1.22
-Date: Mon, 26 Feb 2018 09:37:31 +0000
-Message-ID: <35640.c368442205@nixpkgs.nixlore.dev>
-In-Reply-To: <35640@nixpkgs.nixlore.dev>
-References: <35640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sqlalchemy: 1.2.3 -> 1.2.4
+Date: Mon, 26 Feb 2018 09:38:00 +0000
+Message-ID: <35660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35640#issuecomment-368442205
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35660
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35640&attempt_id=fa79420e-204c-42e7-a78e-2184db573ee7)
+Changelog: http://docs.sqlalchemy.org/en/latest/changelog/changelog_12.html#change-1.2.4
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22
-shrinking /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/bin/faked
-shrinking /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/lib/libfakeroot-0.so
-gzipping man pages under /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/lib  /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22/bin 
-patching script interpreter paths in /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22
-checking for references to /tmp/nix-build-fakeroot-1.22.drv-0 in /nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22...
-/nix/store/6w63mywdbpisnbl2is6iqawciya85kv7-fakeroot-1.22
-```
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35660
+base-commit: df4d03ec1d37ce9fa3e30f4b12807af7966bc914
