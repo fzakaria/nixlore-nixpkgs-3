@@ -1,25 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
-Date: Mon, 26 Feb 2018 11:40:06 +0000
-Message-ID: <35569.rc170565302@nixpkgs.nixlore.dev>
-In-Reply-To: <35569.rc170564717@nixpkgs.nixlore.dev>
-References: <35569@nixpkgs.nixlore.dev> <35569.rc170564717@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] systemd cross compilation
+Date: Mon, 26 Feb 2018 11:40:16 +0000
+Message-ID: <35666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170565302
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20817,4 +20817,6 @@ with pkgs;
->    safeDiscardStringContext = callPackage ../build-support/safe-discard-string-context.nix { };
->  
->    simplehttp2server = callPackage ../servers/simplehttp2server { };
-> +
-> +  diceware = callPackage ../tools/security/diceware { };
+Cross-compilation fixes to get systemd working.
 
-Sure, but can I ask why? So that I don't make the same mistake in the future :)
+Targeting staging because systemd is pretty low down the tree.
 
-I mean, what's the difference?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35666
+base-commit: 4f08b0fbac17c201216abbd776ce3bb292ed4946
