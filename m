@@ -1,22 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
-Date: Mon, 26 Feb 2018 14:44:55 +0000
-Message-ID: <35569.rc170613018@nixpkgs.nixlore.dev>
-In-Reply-To: <35569.patch.55b224393643@nixpkgs.nixlore.dev>
-References: <35569@nixpkgs.nixlore.dev> <35569.patch.55b224393643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
+Date: Mon, 26 Feb 2018 14:49:23 +0000
+Message-ID: <35668.c368527007@nixpkgs.nixlore.dev>
+In-Reply-To: <35668@nixpkgs.nixlore.dev>
+References: <35668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#discussion_r170613018
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#issuecomment-368527007
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib
-> +, pythonPackages
-> +, buildPythonApplication
-> +, fetchPypi
-
-so `buildPythonApplication` and `fetchPypi` don't belong here
+I'd say we just remove that dependency in `prePatch`, it's definitely not needed for our Python 2.7:
+```
+nix-shell -p python27 --run 'python -c "from ssl import match_hostname"'
+```
