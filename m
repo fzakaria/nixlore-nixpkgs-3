@@ -1,64 +1,69 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] systemd: Take python3 from buildPackages.
-Date: Mon, 26 Feb 2018 11:40:19 +0000
-Message-ID: <35666.patch.42c877657135@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] libapparmor: Fix cross-compilation.
+Date: Mon, 26 Feb 2018 11:40:20 +0000
+Message-ID: <35666.patch.e21300a6ae89@nixpkgs.nixlore.dev>
 In-Reply-To: <35666@nixpkgs.nixlore.dev>
 References: <35666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666/commits/42c87765713500722b12ca8eab72826d6b279802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35666/commits/e21300a6ae8997895f2b902e52eef5f11c98ec8a
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/apparmor/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 383e3c340e64..548594d28105 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -9,12 +9,13 @@
- , patchelf
- , getent
- , hostPlatform
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index 0bb5561e9572..c8e58dfbf6fb 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -8,6 +8,7 @@
+ , swig
+ , ncurses
+ , pam
 +, buildPackages
  }:
  
- assert stdenv.isLinux;
- 
  let
--  pythonLxmlEnv = python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]);
-+  pythonLxmlEnv = buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]);
+@@ -29,8 +30,8 @@ let
+   };
  
- in
+   prePatchCommon = ''
+-    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2man" "${perl}/bin/pod2man"
+-    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2html" "${perl}/bin/pod2html"
++    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2man" "${buildPackages.perl}/bin/pod2man"
++    substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2html" "${buildPackages.perl}/bin/pod2html"
+     substituteInPlace ./common/Make.rules --replace "/usr/include/linux/capability.h" "${linuxHeaders}/include/linux/capability.h"
+     substituteInPlace ./common/Make.rules --replace "/usr/share/man" "share/man"
+   '';
+@@ -70,9 +71,10 @@ let
+       swig
+       ncurses
+       which
++      perl
+     ];
  
-@@ -35,7 +36,7 @@ in
-       [ pkgconfig intltool gperf libxslt gettext docbook_xsl docbook_xml_dtd_42 docbook_xml_dtd_45
-         ninja meson
-         coreutils # meson calls date, stat etc.
--        pythonLxmlEnv glibcLocales
-+        glibcLocales
-         patchelf getent
-       ];
-     buildInputs =
-@@ -43,6 +44,8 @@ in
-         /* cryptsetup */ libuuid m4 glib libgcrypt libgpgerror libidn2
-         libmicrohttpd kexectools libseccomp libffi audit lz4 bzip2 libapparmor
-         iptables gnu-efi
-+        # This is actually native, but we already pull it from buildPackages
-+        pythonLxmlEnv
-       ];
+-    buildInputs = [
++    buildInputs = stdenv.lib.optionals (!stdenv.isCross) [
+       perl
+       python
+     ];
+@@ -87,11 +89,12 @@ let
+     inherit patches;
  
-     #dontAddPrefix = true;
-@@ -128,7 +131,7 @@ in
+     postPatch = "cd ./libraries/libapparmor";
+-    configureFlags = "--with-python --with-perl";
++    # https://gitlab.com/apparmor/apparmor/issues/1
++    configureFlags = stdenv.lib.optionalString (!stdenv.isCross) "--with-python --with-perl";
  
-         for i in src/basic/generate-gperfs.py src/resolve/generate-dns_type-gperf.py src/test/generate-sym-test.py ; do
-           substituteInPlace $i \
--            --replace "#!/usr/bin/env python" "#!${python3Packages.python}/bin/python"
-+            --replace "#!/usr/bin/env python" "#!${buildPackages.python3Packages.python}/bin/python"
-         done
+-    outputs = [ "out" "python" ];
++    outputs = if stdenv.isCross then [ "out" ] else [ "out" "python" ];
  
-         substituteInPlace src/journal/catalog.c \
+-    postInstall = ''
++    postInstall = stdenv.lib.optionalString (!stdenv.isCross) ''
+       mkdir -p $python/lib
+       mv $out/lib/python* $python/lib/
+     '';
