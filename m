@@ -1,48 +1,37 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "othercriteria" <othercriteria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: screen killed on logout
-Date: Mon, 26 Feb 2018 03:48:49 +0000
-Message-ID: <35608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lutris: init at 0.4.14
+Date: Mon, 26 Feb 2018 03:49:16 +0000
+Message-ID: <35609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35608
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35609
+X-GitHub-Login: othercriteria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
+Works well enough to launch Lutris GUI, and sync with Steam library,
+although I can't get it to run external programs due to weird bash
+issues.
 
-Connect via ssh, start a screen session, detach it.  Exit ssh session.  In systemd journal:
+###### Motivation for this change
 
-```
-Feb 25 21:40:46 alpha systemd[1]: session-2.scope: Killing process 2796 (screen) with signal SIGTERM.
-```
+No existing package existed for it and I wanted to try it out.
 
-Reconnect via ssh and `screen -RD` starts a new session, the old one is indeed gone.
+###### Things done
 
-This began happening when updating from 9b25b9347d9 to 1bf7dfaabea (on `nixos-unstable`).
-
-Among other things that contains an update to systemd (from 234 to 237, eb862c48ddc288243c5447e8decc623b10ef165c).  Nothing in the release notes for those couple of versions looks immediately suspicious to me, but I'm far from a systemd expert.
-
-I've only gotten through one step of bisecting so far, but I'll keep this updated as I go.
-
-```
-git bisect good 66b2d84b83a79781c1999849ce9c0f12342ec6ea
-git bisect bad 53d274c1818bc6af30bb925476d178cfbddc8a12
-git bisect bad 2b851d14d9f7fa09120a407fecf3a81cea12bebe
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.81, NixOS, 18.03.git.2b851d1 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-16.03.1299.a8e0739"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-(That 16.03 channel is an artifact of the way I manage my nixpkgs git checkout, the commits mentioned above are correct.)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/35608
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35609
+base-commit: 095260a1c9b3d566bf7c2c2a7b56a39b8b0bd413
