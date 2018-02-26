@@ -1,22 +1,33 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jmeter: 3.3 -> 4.0
-Date: Mon, 26 Feb 2018 09:04:36 +0000
-Message-ID: <35655.c368433131@nixpkgs.nixlore.dev>
-In-Reply-To: <35655@nixpkgs.nixlore.dev>
-References: <35655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] avro-c: init at 1.8.2
+Date: Mon, 26 Feb 2018 09:06:14 +0000
+Message-ID: <35658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35655#issuecomment-368433131
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35658
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth Okay I refactored the package a bit, could you make another review pass?
+###### Motivation for this change
 
-Things done:
+Add C avro bindings.
 
-1) extracted `version` attribute
-2) added test in checkPhase whether jmeter runs (I had to reorder the phases, true?)
-3) prefixed some of the `bin/` scripts with the `jmeter-` prefix
-4) wrapped the jmeter program because 4.0 checks JAVA_HOME anyway
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35658
+base-commit: 9bb0a785bb18d785a1f03b4773bc88029f333762
