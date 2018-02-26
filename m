@@ -1,33 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeDesktopItem: genericName is not mandatory
-Date: Mon, 26 Feb 2018 06:26:10 +0000
-Message-ID: <35652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeDesktopItem: genericName is not mandatory
+Date: Mon, 26 Feb 2018 06:26:11 +0000
+Message-ID: <35652.patch.9a8d1ab50f5c@nixpkgs.nixlore.dev>
+In-Reply-To: <35652@nixpkgs.nixlore.dev>
+References: <35652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35652/commits/9a8d1ab50f5c0352409ff9985bd107ca94e92299
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #20624
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/make-desktopitem/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35652
-base-commit: c12a174a07e858bc0af518241e14274098041368
+diff --git a/pkgs/build-support/make-desktopitem/default.nix b/pkgs/build-support/make-desktopitem/default.nix
+index f5b4e5af93a0..6ed1a80e5459 100644
+--- a/pkgs/build-support/make-desktopitem/default.nix
++++ b/pkgs/build-support/make-desktopitem/default.nix
+@@ -6,7 +6,7 @@
+ , comment ? ""
+ , terminal ? "false"
+ , desktopName
+-, genericName
++, genericName ? ""
+ , mimeType ? ""
+ , categories ? "Application;Other;"
+ , startupNotify ? null
