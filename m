@@ -1,33 +1,50 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rssguard: 3.5.5 -> 3.5.6
-Date: Mon, 26 Feb 2018 11:28:55 +0000
-Message-ID: <35665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rssguard: 3.5.5 -> 3.5.6
+Date: Mon, 26 Feb 2018 11:28:56 +0000
+Message-ID: <35665.patch.084a8f1393fa@nixpkgs.nixlore.dev>
+In-Reply-To: <35665@nixpkgs.nixlore.dev>
+References: <35665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35665/commits/084a8f1393fa62c5af39cc67c0b32e7764c408aa
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade RSS Guard.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/feedreaders/rssguard/default.nix        | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35665
-base-commit: a2a922d5c894f18ca59fa5929b96350594d768b6
+diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
+index 0a89ec6023be..297703cde696 100644
+--- a/pkgs/applications/networking/feedreaders/rssguard/default.nix
++++ b/pkgs/applications/networking/feedreaders/rssguard/default.nix
+@@ -3,25 +3,19 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "rssguard";
+-  version = "3.5.5";
++  version = "3.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "martinrotter";
+     repo = pname;
+     rev = version;
+-    sha256 = "0swjh664y1yqr1rn3ym2kicyx7r97ypr4qf7qrjl4a5q1spzsv48";
++    sha256 = "1pdas7hg3nzykm3qi951fk25c9s6gjb7my82b9xzjn2yd7ks71by";
+   };
+ 
+   buildInputs =  [ qtwebengine qttools ];
+   nativeBuildInputs = [ qmake wrapGAppsHook ];
+   qmakeFlags = [ "CONFIG+=release" ];
+ 
+-  # FIXME: This shouldn't be needed after 3.5.5.
+-  # See: https://github.com/martinrotter/rssguard/issues/175
+-  preConfigure = ''
+-    lrelease rssguard.pro
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "Simple RSS/Atom feed reader with online synchronization";
+     longDescription = ''
