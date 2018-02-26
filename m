@@ -1,15 +1,37 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: screen killed on logout
-Date: Mon, 26 Feb 2018 17:37:48 +0000
-Message-ID: <35608.c368584058@nixpkgs.nixlore.dev>
-In-Reply-To: <35608@nixpkgs.nixlore.dev>
-References: <35608@nixpkgs.nixlore.dev>
+Subject: GDB is missing on macOS
+Date: Mon, 26 Feb 2018 17:43:33 +0000
+Message-ID: <35677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35608#issuecomment-368584058
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35677
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, definitely a dup -- thanks for pointing me to the other issue!  :)
+## Issue description
+
+The GDB package (8.0.1) on macOS does not contain GDB:
+
+```
+$ nix build -f channel:nixos-17.09 gdb --argstr system x86_64-darwin
+
+$ ls -l ./result/
+total 16
+dr-xr-xr-x 2 root root 4096 Jan  1  1970 include
+dr-xr-xr-x 2 root root 4096 Jan  1  1970 lib
+dr-xr-xr-x 2 root root 4096 Jan  1  1970 nix-support
+dr-xr-xr-x 4 root root 4096 Jan  1  1970 share
+```
+
+The build log contains:
+```
+*** This configuration is not supported in the following subdirectories:
+    zlib gdb sim
+```
+
+GDB 7.12.1 from the 17.03 channel did work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35677
