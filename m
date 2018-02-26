@@ -1,55 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/63] pythonPackages.mozterm: init at 0.1.0
-Date: Mon, 26 Feb 2018 18:41:09 +0000
-Message-ID: <35680.patch.283002461b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/63] pythonPackages.mozlog: correct dependencies
+Date: Mon, 26 Feb 2018 18:41:10 +0000
+Message-ID: <35680.patch.e459171f9a84@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/283002461b7927865945e44ac357be63f28449e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/e459171f9a847fe6138d91010e4a82872d3e3d56
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mozterm/default.nix           | 16 ++++++++++++++++
- pkgs/top-level/python-packages.nix               |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/python-modules/mozterm/default.nix
+ .../python-modules/marionette-harness/mozlog.nix           | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mozterm/default.nix b/pkgs/development/python-modules/mozterm/default.nix
-new file mode 100644
-index 000000000000..6adba7ef2b96
---- /dev/null
-+++ b/pkgs/development/python-modules/mozterm/default.nix
-@@ -0,0 +1,16 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "mozterm";
-+  version = "0.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "4ebf8bd772d97c0f557184173f0f96cfca0abfc07e1ae975fbcfa76be50b5561";
-+  };
-+
-+  meta = with lib; {
-+    description = "Terminal abstractions built around the blessings module";
-+    license = licenses.mpl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e4837ba325f..ec2b99a9fbc4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9860,6 +9860,8 @@ in {
-     };
+diff --git a/pkgs/development/python-modules/marionette-harness/mozlog.nix b/pkgs/development/python-modules/marionette-harness/mozlog.nix
+index 605a4ae4a381..dfe91309ea40 100644
+--- a/pkgs/development/python-modules/marionette-harness/mozlog.nix
++++ b/pkgs/development/python-modules/marionette-harness/mozlog.nix
+@@ -4,13 +4,14 @@
+ , fetchPypi
+ , isPy3k
+ , blessings
++, mozterm
++, six
+ , mozfile
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mozlog";
+   version = "3.7";
+-  name = "${pname}-${version}";
+ 
+   disabled = isPy3k;
+ 
+@@ -19,7 +20,9 @@ buildPythonPackage rec {
+     sha256 = "414141131c4f5e7242e69a939d2b74f4ed8dbac12bef93eee4e7125cd1a131e9";
    };
  
-+  mozterm = callPackage ../development/python-modules/mozterm { };
+-  propagatedBuildInputs = [ blessings mozfile ];
++  propagatedBuildInputs = [ blessings mozterm six ];
 +
-   mplleaflet = callPackage ../development/python-modules/mplleaflet { };
++  checkInputs = [ mozfile ];
  
-   multidict = callPackage ../development/python-modules/multidict { };
+   meta = {
+     description = "Mozilla logging library";
