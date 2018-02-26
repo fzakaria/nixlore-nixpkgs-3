@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPackages should not know about the top-level targetPlatform
-Date: Mon, 26 Feb 2018 22:32:31 +0000
-Message-ID: <35543.c368674799@nixpkgs.nixlore.dev>
-In-Reply-To: <35543@nixpkgs.nixlore.dev>
-References: <35543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Modify ceph package so that it compiles and runs fine on nixos
+Date: Mon, 26 Feb 2018 22:34:51 +0000
+Message-ID: <35479.merged.1519684491@nixpkgs.nixlore.dev>
+In-Reply-To: <35479@nixpkgs.nixlore.dev>
+References: <35479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35543#issuecomment-368674799
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35479
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll grant you since I only use `depsTargetTarget` for the library dependencies of language runtimes, the second axis is always irrelevant. I'll also granted you the vast majority of `buildInputs` are also libraries and so the second axis there is also irrelevant.
+Merged into master as 0db6ad2da3679060fe47ab4446f6b0bac8261eda.
