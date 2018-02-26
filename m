@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
-Date: Mon, 26 Feb 2018 15:17:39 +0000
-Message-ID: <35668.rc170624504@nixpkgs.nixlore.dev>
-In-Reply-To: <35668.patch.eaa94b29ee9d@nixpkgs.nixlore.dev>
-References: <35668@nixpkgs.nixlore.dev> <35668.patch.eaa94b29ee9d@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2018 15:18:05 +0000
+Message-ID: <35668.c368536657@nixpkgs.nixlore.dev>
+In-Reply-To: <35668@nixpkgs.nixlore.dev>
+References: <35668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#discussion_r170624504
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#issuecomment-368536657
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/websockets_client/default.nix b/pkgs/development/python-modules/websockets_client/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  version = "0.47.0";
-> +
-> +  src = fetchPypi {
-> +    inherit version pname;
-> +    sha256 = "0jb1446053ryp5p25wsr1hjfdzwfm04a6f3pzpcb63bfz96xqlx4";
-> +  };
-> +
-> +  prePatch = if isPy27 then ''
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35668&attempt_id=ca301d38-d71a-4eed-94c2-d2ede6a34b4d)
 
-I think `if` is not needed here, it doesn't harm to remove it for all Python versions
+Partial log (click to expand)
+```
+kubernetes/config/dateutil_test.py ..                                    [  3%]
+kubernetes/config/incluster_config_test.py ..........                    [ 21%]
+kubernetes/config/kube_config_test.py .................................. [ 82%]
+...                                                                      [ 87%]
+kubernetes/stream/ws_client_test.py .                                    [ 89%]
+kubernetes/watch/watch_test.py ......                                    [100%]
+
+========================== 56 passed in 8.78 seconds ===========================
+/nix/store/57j1lrxis1qdn5qafqr7ddkswp3zn16q-python2.7-kubernetes-5.0.0
+/nix/store/m3vqb5vzvfp3qxpmnr49c09ixgcvdq20-python3.6-kubernetes-5.0.0
+```
