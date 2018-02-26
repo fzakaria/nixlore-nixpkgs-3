@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corosync: 2.4.2 -> 2.4.3
-Date: Mon, 26 Feb 2018 02:05:19 +0000
-Message-ID: <35599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corosync: 2.4.2 -> 2.4.3
+Date: Mon, 26 Feb 2018 02:05:20 +0000
+Message-ID: <35599.patch.b7e5ae916653@nixpkgs.nixlore.dev>
+In-Reply-To: <35599@nixpkgs.nixlore.dev>
+References: <35599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35599/commits/b7e5ae916653dc91776fef10c9bb2176fdc8008a
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,7 +36,25 @@ Semi-automatic update. These checks were performed:
 - ran `/nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3/bin/corosync-qdevice-net-certutil help` and found version 2.4.3
 - found 2.4.3 with grep in /nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3
 - found 2.4.3 in filename of file in /nix/store/m08rvzr19g6c09xj6h6v073lxgyq0f53-corosync-2.4.3
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35599
-base-commit: e8d0563638197d9a7efe2a9cb9db78473f601444
+ pkgs/servers/corosync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/corosync/default.nix b/pkgs/servers/corosync/default.nix
+index dc2f0f6fd709..145052ff8c3a 100644
+--- a/pkgs/servers/corosync/default.nix
++++ b/pkgs/servers/corosync/default.nix
+@@ -9,11 +9,11 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "corosync-2.4.2";
++  name = "corosync-2.4.3";
+ 
+   src = fetchurl {
+     url = "http://build.clusterlabs.org/corosync/releases/${name}.tar.gz";
+-    sha256 = "1aab380mv4ivy5icmwvk7941jbs6ikm21p5ijk7brr4z608k0vpj";
++    sha256 = "15y5la04qn2lh1gabyifygzpa4dx3ndk5yhmaf7azxyjx0if9rxi";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper pkgconfig ];
