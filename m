@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envconsul: 0.6.2 -> 0.7.3
-Date: Mon, 26 Feb 2018 06:44:36 +0000
-Message-ID: <35632.c368405494@nixpkgs.nixlore.dev>
-In-Reply-To: <35632@nixpkgs.nixlore.dev>
-References: <35632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: 2.1 -> 2.2.1
+Date: Mon, 26 Feb 2018 06:45:25 +0000
+Message-ID: <35633.c368405613@nixpkgs.nixlore.dev>
+In-Reply-To: <35633@nixpkgs.nixlore.dev>
+References: <35633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35632#issuecomment-368405494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35633#issuecomment-368405613
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35632&attempt_id=d7fde98f-e930-43d8-8a98-964ed0773629)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35633&attempt_id=adc0a75d-09a2-4504-88f8-b223f87f53ed)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/sakj27jaiblxh2sf0hhdh0smz4cbbyl5-envconsul-0.7.3-bin/bin/envconsul
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sakj27jaiblxh2sf0hhdh0smz4cbbyl5-envconsul-0.7.3-bin/bin
-patching script interpreter paths in /nix/store/sakj27jaiblxh2sf0hhdh0smz4cbbyl5-envconsul-0.7.3-bin
-checking for references to /build in /nix/store/sakj27jaiblxh2sf0hhdh0smz4cbbyl5-envconsul-0.7.3-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/b7zn8f8cm2lba59libmpwj79bcldr2w1-envconsul-0.7.3
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/b7zn8f8cm2lba59libmpwj79bcldr2w1-envconsul-0.7.3
-checking for references to /build in /nix/store/b7zn8f8cm2lba59libmpwj79bcldr2w1-envconsul-0.7.3...
-/nix/store/sakj27jaiblxh2sf0hhdh0smz4cbbyl5-envconsul-0.7.3-bin
+Reading https://pypi.python.org/simple/flake8-import-order/
+Download error on https://pypi.python.org/simple/flake8-import-order/: [Errno -2] Name or service not known -- Some packages may not be found!
+Couldn't find index page for 'flake8-import-order' (maybe misspelled?)
+Scanning index of all packages (this may take a while)
+Reading https://pypi.python.org/simple/
+Download error on https://pypi.python.org/simple/: [Errno -2] Name or service not known -- Some packages may not be found!
+No local packages or working download links found for flake8-import-order
+error: Could not find suitable distribution for Requirement.parse('flake8-import-order')
+builder for '/nix/store/cm4jss717scgn27yf7jp4kbhr10fcz5h-esptool-2.2.1.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/cm4jss717scgn27yf7jp4kbhr10fcz5h-esptool-2.2.1.drv' failed
 ```
