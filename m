@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/63] python.pkgs.absl-py: 0.1.9 -> 0.1.10
-Date: Mon, 26 Feb 2018 18:41:00 +0000
-Message-ID: <35680.patch.b6fea27bae6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/63] python3.pkgs.MechanicalSoup: 0.9.0.post4 -> 0.10.0
+Date: Mon, 26 Feb 2018 18:41:01 +0000
+Message-ID: <35680.patch.38f02f84e8fb@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/b6fea27bae6b7003efbb0aa9b022e85874467cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/38f02f84e8fb37f2761e2ce8a5167bdec0e96ea4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/absl-py/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/MechanicalSoup/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/absl-py/default.nix b/pkgs/development/python-modules/absl-py/default.nix
-index 5e295bb9516e..5acbf12aafc3 100644
---- a/pkgs/development/python-modules/absl-py/default.nix
-+++ b/pkgs/development/python-modules/absl-py/default.nix
-@@ -6,12 +6,11 @@
+diff --git a/pkgs/development/python-modules/MechanicalSoup/default.nix b/pkgs/development/python-modules/MechanicalSoup/default.nix
+index b5d202af50a4..63eb93a207cd 100644
+--- a/pkgs/development/python-modules/MechanicalSoup/default.nix
++++ b/pkgs/development/python-modules/MechanicalSoup/default.nix
+@@ -3,15 +3,13 @@
+ , pytestrunner, requests-mock, pytestcov, pytest
+ }:
  
+-
  buildPythonPackage rec {
-   pname = "absl-py";
--  version = "0.1.9";
 -  name = "${pname}-${version}";
-+  version = "0.1.10";
+   pname = "MechanicalSoup";
+-  version = "0.9.0.post4";
++  version = "0.10.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1c787e3bc7ef8fea7a8a79cf36b0c550b4bd66e13c05d1352fbc5786488befb0";
-+    sha256 = "908eba9a96a37c10f10074aba57d685070b814906b02a1ea2cf54bb10a6b8c74";
+-    sha256 = "ce8f822afbc9bef1499be417e8d5deecd0cd32606420165700e89477955f03ab";
++    sha256 = "22423efd025c3eedb06f41d3ff1127174a59f40dc560e82dce143956976195bf";
    };
  
-   propagatedBuildInputs = [ six ];
+   checkInputs = [ pytest pytestrunner requests-mock pytestcov ];
