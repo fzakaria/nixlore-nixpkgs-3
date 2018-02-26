@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devilspie2: 0.42 -> 0.43
-Date: Mon, 26 Feb 2018 05:57:17 +0000
-Message-ID: <35626.c368398203@nixpkgs.nixlore.dev>
-In-Reply-To: <35626@nixpkgs.nixlore.dev>
-References: <35626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.xml2: fix darwin build
+Date: Mon, 26 Feb 2018 05:58:05 +0000
+Message-ID: <35651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35626#issuecomment-368398203
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35651
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35626&attempt_id=d4ea3a78-d6d1-454d-9555-83394fbd282c)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z4swndlyky467lyhkl5gp2pj3qd8rp3i-devilspie2-0.43
-shrinking /nix/store/z4swndlyky467lyhkl5gp2pj3qd8rp3i-devilspie2-0.43/bin/devilspie2
-gzipping man pages under /nix/store/z4swndlyky467lyhkl5gp2pj3qd8rp3i-devilspie2-0.43/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z4swndlyky467lyhkl5gp2pj3qd8rp3i-devilspie2-0.43/bin
-patching script interpreter paths in /nix/store/z4swndlyky467lyhkl5gp2pj3qd8rp3i-devilspie2-0.43
-checking for references to /build in /nix/store/z4swndlyky467lyhkl5gp2pj3qd8rp3i-devilspie2-0.43...
-/nix/store/z4swndlyky467lyhkl5gp2pj3qd8rp3i-devilspie2-0.43
-```
+Recent r-xml2 depends on perl in darwin installation.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35651
+base-commit: 8bc7c5f028f20a54646aff651664d484b763741a
