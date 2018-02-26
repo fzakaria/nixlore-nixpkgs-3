@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/63] python: nbstripout: 0.3.0 -> 0.3.1
-Date: Mon, 26 Feb 2018 18:40:18 +0000
-Message-ID: <35680.patch.c96c80365daf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/63] python: aiohttp: 3.0.3 -> 3.0.4
+Date: Mon, 26 Feb 2018 18:40:19 +0000
+Message-ID: <35680.patch.1fdb74a217c6@nixpkgs.nixlore.dev>
 In-Reply-To: <35680@nixpkgs.nixlore.dev>
 References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/c96c80365dafebb10b74b7101a6db256f77f97c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/1fdb74a217c6c0888fdd8573d00564bc75f2ed70
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/nbstripout/default.nix | 4 ++--
+ pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
-index c4c09094edd4..324bbf690d56 100644
---- a/pkgs/applications/version-management/nbstripout/default.nix
-+++ b/pkgs/applications/version-management/nbstripout/default.nix
-@@ -3,7 +3,7 @@
- with python2Packages;
- buildPythonApplication rec {
-   name = "${pname}-${version}";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pname = "nbstripout";
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 53635e7d53aa..0788d1d53885 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -15,11 +15,11 @@
  
-   # Mercurial should be added as a build input but because it's a Python
-@@ -14,7 +14,7 @@ buildPythonApplication rec {
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.0.3";
++  version = "3.0.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "126xhjma4a0k7gq58hbqglhb3rai0a576azz7g8gmqjr3kl0264v";
-+    sha256 = "b997c99b8bbb865988202d2f005cdaabb2598b07dad891c302a147a5871a4a95";
+-    sha256 = "a96be9189b2d51e366106e4207c9afaf3d69462562548a613e399c311ff70b88";
++    sha256 = "6569b8850103595be10fcfa1fa911b01f876651921f52d769017b21d822e5dc3";
    };
  
-   # for some reason, darwin uses /bin/sh echo native instead of echo binary, so
+   disabled = pythonOlder "3.4";
