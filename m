@@ -1,15 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhall: passthru dhall prelude
-Date: Mon, 26 Feb 2018 14:21:47 +0000
-Message-ID: <35558.merged.1519654907@nixpkgs.nixlore.dev>
-In-Reply-To: <35558@nixpkgs.nixlore.dev>
-References: <35558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.kubernetes: init at 5.0.0
+Date: Mon, 26 Feb 2018 14:24:14 +0000
+Message-ID: <35668.rc170606076@nixpkgs.nixlore.dev>
+In-Reply-To: <35668.rc170595191@nixpkgs.nixlore.dev>
+References: <35668@nixpkgs.nixlore.dev> <35668.rc170595191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35558
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35668#discussion_r170606076
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a70e4e66372c7fad9c1de060339b463d1364399.
+> diff --git a/pkgs/development/python-modules/websockets_client/default.nix b/pkgs/development/python-modules/websockets_client/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit version pname;
+> +    sha256 = "0f1p9zkzpw0q1cqwnfn788mj3fjqg5z3vsd9pjnz50dk12znngwk";
+> +  };
+> +
+> +  checkInputs = [ unittest2 ];
+> +  propagatedBuildInputs = [ six backports_ssl_match_hostname argparse ];
+
+because I forgot to drop it… done
