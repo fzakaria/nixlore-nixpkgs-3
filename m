@@ -1,21 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_udisks2:_2.1.6_=E2=86=92_2.7.6?=
-Date: Mon, 26 Feb 2018 15:02:12 +0000
-Message-ID: <35551.c368531399@nixpkgs.nixlore.dev>
-In-Reply-To: <35551@nixpkgs.nixlore.dev>
-References: <35551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pythonPackages.cairocffi:_0.7.2_=E2=86=92_0.8.0?=
+Date: Mon, 26 Feb 2018 15:35:54 +0000
+Message-ID: <35527.rc170631049@nixpkgs.nixlore.dev>
+In-Reply-To: <35527.rc170444985@nixpkgs.nixlore.dev>
+References: <35527@nixpkgs.nixlore.dev> <35527.rc170444985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35551#issuecomment-368531399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35527#discussion_r170631049
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm still not sure on whether to prefer patching via `@path@` or the use of `wrapProgram`, but thats personal preference ;-)
+> diff --git a/pkgs/development/python-modules/cairocffi/default.nix b/pkgs/development/python-modules/cairocffi/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  checkPhase = ''
+> +    py.test $out/${python.sitePackages}
+> +  '';
+> +
+> +  # FIXME: make gdk_pixbuf dependency optional
+> +  # Happens with 0.7.1 and 0.7.2
+> +  # OSError: dlopen() failed to load a library: gdk_pixbuf-2.0 / gdk_pixbuf-2.0-0
 
-I have had my own share of problems with wrappers so my perspective is little skewed. I agree that it is cleaner than the `force-path.patch` hack.
-
-The optimal solution would be changing each individual executable in the source code to absolute path but of course that is laborious, and unless udisk calls the executables repeatedly, getting rid of `PATH` look-up overhead is not worth the trouble. However, for the `libblockdev`, which does not have a daemon, we will have to do that anyway, if we want to allow usage outside of `udisks`.
-
-Maybe we could make the paths `./configure`able and try to upstream it?
+Thinking about it, this probably talks about the reason for patch, not an another thing to fix. I should move the `FIXME` comment elsewhere, to make it less confusing.
