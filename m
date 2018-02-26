@@ -1,33 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/63] Python: last major updates package set
-Date: Mon, 26 Feb 2018 18:40:16 +0000
-Message-ID: <35680@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/63] python: spyder: 3.2.6 -> 3.2.7
+Date: Mon, 26 Feb 2018 18:40:17 +0000
+Message-ID: <35680.patch.cd528ddd8ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <35680@nixpkgs.nixlore.dev>
+References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680/commits/cd528ddd8ec8bfb17a71ba526e71c3053929feeb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the last set of major upgrades for the package set before we branch off.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/spyder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35680
-base-commit: b92d9945015d40a76a6ce5a84ef0e49098f15faa
+diff --git a/pkgs/applications/science/spyder/default.nix b/pkgs/applications/science/spyder/default.nix
+index 04a5def81e69..ed6e6334a5d7 100644
+--- a/pkgs/applications/science/spyder/default.nix
++++ b/pkgs/applications/science/spyder/default.nix
+@@ -10,11 +10,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "spyder";
+-  version = "3.2.6";
++  version = "3.2.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "87d6a4f5ee1aac4284461ee3584c3ade50cb53feb3fe35abebfdfb9be18c526a";
++    sha256 = "b5bb8fe0a556930dc09b68fa2741a0de3da6488843ec960e0c62f1f3b2e08e2f";
+   };
+ 
+   # Somehow setuptools can't find pyqt5. Maybe because the dist-info folder is missing?
