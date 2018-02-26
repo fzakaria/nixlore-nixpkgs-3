@@ -1,108 +1,63 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "vitiral" <vitiral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_spidermonkey=5F52:_52.2.1gnome1_=E2=86=92_52.6.0?=
-Date: Sun, 25 Feb 2018 23:49:12 +0000
-Message-ID: <35592.patch.0a9915281034@nixpkgs.nixlore.dev>
-In-Reply-To: <35592@nixpkgs.nixlore.dev>
-References: <35592@nixpkgs.nixlore.dev>
+Subject: rust: nix-build from carnix is not creating binary
+Date: Mon, 26 Feb 2018 00:16:09 +0000
+Message-ID: <35593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35592/commits/0a991528103456c9321daeafb6bc5f69efda6333
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35593
+X-GitHub-Login: vitiral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest upstream version and remove some flags that caused errors:
+## Issue description
+I'm trying to use `carnix` and the rust build system to build my `novault` binary package. [check out the **nix** branch](https://github.com/vitiral/novault/tree/nix)
 
---enable-threadsafe was removed in https://bugzilla.mozilla.org/show_bug.cgi?id=1253466, since SpiderMonkey is thread-safe by default now https://bugzilla.mozilla.org/show_bug.cgi?id=1031529.
+### Steps to reproduce
+I'm using a [slightly modified workflow](https://github.com/NixOS/nixpkgs/pull/35587) 
 
---enable-gcgenerational also disappeared for some reason.
+```
+$ carnix -o hello.nix --src ./. Cargo.lock --standalone
+$ nix-build -A novault_0_4_0
+...
+/nix/store/g1hjjr75c5b727bhy9jxrslw2jj90f62-rust_novault-0.4.0
+```
+
+The build succeeds (yay! Even with the openssl dependency!). However, this does not create _any binaries_. This is the result:
+
+```
+$ tree /nix/store/g1hjjr75c5b727bhy9jxrslw2jj90f62-rust_novault-0.4.0
+/nix/store/g1hjjr75c5b727bhy9jxrslw2jj90f62-rust_novault-0.4.0
+└── lib
+    └── link
+
+$ cat /nix/store/g1hjjr75c5b727bhy9jxrslw2jj90f62-rust_novault-0.4.0/lib/link                                             
+-L native=/nix/store/87salxlcfwa8qzgy4fvsvniv7pgkip4h-rust_backtrace-sys-0.1.12/lib/backtrace-sys.out/.libs                                                                                                       
+-L native=/nix/store/dl1hzcnxnbbcpf6zdhan58fghvdg3in8-openssl-1.0.2n/lib
+-L native=/nix/store/dvaw7aay3hs71ix1f2iq5j8xc8zk1nx4-rust_file-lock-0.0.17/lib/file-lock.out
+-l crypto
+-l dl
+-l ssl
+-l static=backtrace
+-l static=lock
+```
+
+I feel like I'm missing a basic step of some kind :frowning: 
+
+## Technical details
+```
+$ nix-shell -p nix-info --run "nix-info -m"                                                                               
+ - system: `"x86_64-linux"`                                                                                                                                                                                       
+ - host os: `Linux 4.14.20, NixOS, 18.03pre129076.831ef4756e3 (Impala)`                                                                                                                                           
+ - multi-user?: `yes`                                                                                                                                                                                             
+ - sandbox: `no`                                                                                                                                                                                                  
+ - version: `nix-env (Nix) 1.11.16`                                                                                                                                                                               
+ - channels(root): `"nixos-18.03pre129076.831ef4756e3"`                                                                                                                                                           
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`                                                                                                                                          
+                                                                                                                                                                                                                 
+$ carnix --version                                                                                                        
+carnix 0.6.6
+```
+
 ---
- .../interpreters/spidermonkey/52.nix          | 47 ++++++++-----------
- 1 file changed, 19 insertions(+), 28 deletions(-)
-
-diff --git a/pkgs/development/interpreters/spidermonkey/52.nix b/pkgs/development/interpreters/spidermonkey/52.nix
-index 75c7c64e324d..4992ea04f110 100644
---- a/pkgs/development/interpreters/spidermonkey/52.nix
-+++ b/pkgs/development/interpreters/spidermonkey/52.nix
-@@ -1,61 +1,52 @@
--{ stdenv, fetchurl, autoconf213, pkgconfig, perl, python2, zip, which, readline, icu, zlib, nspr }:
-+{ stdenv, fetchurl, fetchpatch, autoconf213, pkgconfig, perl, python2, zip, which, readline, icu, zlib, nspr }:
- 
--stdenv.mkDerivation rec {
--  version = "52.2.1gnome1";
-+let
-+  version = "52.6.0";
-+in stdenv.mkDerivation rec {
-   name = "spidermonkey-${version}";
- 
--  # the release notes point to some guys home directory, see
--  # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/Releases/38
--  # probably it would be more ideal to pull a particular tag/revision
--  # from the mercurial repo
-   src = fetchurl {
--    url = "mirror://gnome/teams/releng/tarballs-needing-help/mozjs/mozjs-${version}.tar.gz";
--    sha256 = "1bxhz724s1ch1c0kdlzlg9ylhg1mk8kbhdgfkax53fyvn51pjs9i";
-+    url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
-+    sha256 = "0hhyd4ni4jja7jd687dm0csi1jcjxahf918zbjzr8njz655djz2q";
-   };
- 
-   buildInputs = [ readline icu zlib nspr ];
-   nativeBuildInputs = [ autoconf213 pkgconfig perl which python2 zip ];
- 
--  postUnpack = "sourceRoot=\${sourceRoot}/js/src";
-+  patches = [
-+    # needed to build gnome3.gjs
-+    (fetchpatch {
-+      name = "mozjs52-disable-mozglue.patch";
-+      url = https://git.archlinux.org/svntogit/packages.git/plain/trunk/mozjs52-disable-mozglue.patch?h=packages/js52&id=4279d2e18d9a44f6375f584911f63d13de7704be;
-+      sha256 = "18wkss0agdyff107p5lfflk72qiz350xqw2yqc353alkx4fsfpz0";
-+    })
-+  ];
- 
-   preConfigure = ''
-     export CXXFLAGS="-fpermissive"
-     export LIBXUL_DIST=$out
-     export PYTHON="${python2.interpreter}"
-+
-+    cd js/src
-+
-+    autoconf
-   '';
- 
-   configureFlags = [
--    "--enable-threadsafe"
-     "--with-system-nspr"
-     "--with-system-zlib"
-     "--with-system-icu"
-     "--with-intl-api"
-     "--enable-readline"
--
--    # enabling these because they're wanted by 0ad. They may or may
--    # not be good defaults for other uses.
--    "--enable-gcgenerational"
-     "--enable-shared-js"
-   ];
- 
--  # This addresses some build system bug. It's quite likely to be safe
--  # to re-enable parallel builds if the source revision changes.
-   enableParallelBuilding = true;
- 
--  postFixup = ''
--    # The headers are symlinks to a directory that doesn't get put
--    # into $out, so they end up broken. Fix that by just resolving the
--    # symlinks.
--    for i in $(find $out -type l); do
--      cp --remove-destination "$(readlink "$i")" "$i";
--    done
--  '';
--
-   meta = with stdenv.lib; {
-     description = "Mozilla's JavaScript engine written in C/C++";
-     homepage = https://developer.mozilla.org/en/SpiderMonkey;
--    # TODO: MPL/GPL/LGPL tri-license.
--
-+    license = licenses.gpl2; # TODO: MPL/GPL/LGPL tri-license.
-     maintainers = [ maintainers.abbradar ];
-     platforms = platforms.linux;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/issues/35593
