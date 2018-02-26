@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 1.4.0 -> 1.8.0
-Date: Mon, 26 Feb 2018 07:14:31 +0000
-Message-ID: <35647.c368410273@nixpkgs.nixlore.dev>
-In-Reply-To: <35647@nixpkgs.nixlore.dev>
-References: <35647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 4.2.0 -> 5.0.7
+Date: Mon, 26 Feb 2018 07:14:32 +0000
+Message-ID: <35648.c368410276@nixpkgs.nixlore.dev>
+In-Reply-To: <35648@nixpkgs.nixlore.dev>
+References: <35648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35647#issuecomment-368410273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35648#issuecomment-368410276
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35647&attempt_id=286b8fed-25e0-4b07-b609-456b7883c2f2)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35648&attempt_id=44eb8c59-1b3e-4468-ac2a-805d7940ac3c)
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0/lib/cmake/flatbuffers/FlatcTargets.cmake
--- Installing: /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0/lib/cmake/flatbuffers/FlatcTargets-release.cmake
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0
-shrinking /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0/bin/flatc
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0/lib  /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0/bin
-patching script interpreter paths in /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0
-checking for references to /build in /nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0...
-/nix/store/a4j7zcvlkxb8vvpnhk15qzgl9gzv7sqr-flatbuffers-1.8.0
+Package ‘oraclejre-8u161’ in /var/lib/gc-of-borg/nix-test-rs-2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-2/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:71 has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
