@@ -1,22 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: Clean up platform conditionals
-Date: Tue, 27 Feb 2018 02:27:38 +0000
-Message-ID: <35450.c368724928@nixpkgs.nixlore.dev>
-In-Reply-To: <35450@nixpkgs.nixlore.dev>
-References: <35450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.magic-wormhole: 0.10.4 -> 0.10.5
+Date: Tue, 27 Feb 2018 02:27:52 +0000
+Message-ID: <35175.c368724982@nixpkgs.nixlore.dev>
+In-Reply-To: <35175@nixpkgs.nixlore.dev>
+References: <35175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35450#issuecomment-368724928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35175#issuecomment-368724982
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35450&attempt_id=7942c6ce-b490-4b1a-9cb2-b00c0d323299)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35175&attempt_id=797f9823-a493-473a-bef6-f1aa7cea6c64)
 
 Partial log (click to expand)
 ```
-[31;1merror:[0m while evaluating the attribute 'buildInputs' of the derivation 'openjdk-8u172b02' at [1m/var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix[0m:148:11:
-while evaluating the attribute 'buildCommand' of the derivation 'openjdk-bootstrap' at [1m/var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix[0m:148:11:
-No bootstrap for system
+wormhole.test.test_cli.PregeneratedCode.test_slow_text
+wormhole.test.test_cli.PregeneratedCode.test_text
+wormhole.test.test_cli.PregeneratedCode.test_text_subprocess
+wormhole.test.test_cli.PregeneratedCode.test_text_tor
+-------------------------------------------------------------------------------
+Ran 355 tests in 19.709s
+
+PASSED (skips=20, successes=335)
+/nix/store/nwfcj3hd53a0p5sj33k70y9bvvy12prr-python2.7-magic-wormhole-0.10.5
+/nix/store/wvbi7yzljcaygb5bhzy4zl2bidrzs4i5-python3.6-magic-wormhole-0.10.5
 ```
