@@ -1,29 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcms2: 2.8 -> 2.9
-Date: Tue, 27 Feb 2018 11:14:44 +0000
-Message-ID: <35756.c368839964@nixpkgs.nixlore.dev>
-In-Reply-To: <35756@nixpkgs.nixlore.dev>
-References: <35756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: improved behavior with networking.enableIPv6=false
+Date: Tue, 27 Feb 2018 11:15:34 +0000
+Message-ID: <35841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35756#issuecomment-368839964
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35756&attempt_id=00b36d9f-bc4f-437f-9280-bae416a761d4)
+Minor refactoring to set correct options when ipv6 is disabled,
+namely:
+- Configure DHCP=ipv4
+- deactivate linklocal addresses configuration and router advertisment
+  listen
 
-Partial log (click to expand)
-```
-cannot build derivation ‘/nix/store/s5aizwn66yhyibxfh3d12xpd84z27lwi-openssl-1.0.2n.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/mj5fsdm3nlhq9ylikx26l8pj6n5qf4mn-libjpeg-turbo-1.5.3.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/alblxqa7q6qjb1d7a4bqwhc8j3akzyz4-libkrb5-1.15.2.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/fnpcab60r0xdr7xwrpljyzpxvjz1zq6l-libssh2-1.8.0.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/bqbvihsg679f5hpzhxm5nhcvlbadyi2k-nghttp2-1.24.0.drv’: 6 dependencies couldn't be built
-cannot build derivation ‘/nix/store/mw4xi7qa96dl9fh0gi1rkpxa1b6vinx1-curl-7.58.0.drv’: 8 dependencies couldn't be built
-cannot build derivation ‘/nix/store/h4hxa4c7w03lmry3zagyy3i61rlczfmw-libtiff-4.0.9.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/sd1sii9gv0l88syihzfckcrgiljj6wxy-lcms2-2.9.tar.gz.drv’: 4 dependencies couldn't be built
-cannot build derivation ‘/nix/store/7q3rakcs7r6w66pryqrmr1v4kvy8s04m-lcms2-2.9.drv’: 5 dependencies couldn't be built
-error: build of ‘/nix/store/7q3rakcs7r6w66pryqrmr1v4kvy8s04m-lcms2-2.9.drv’ failed
-```
+In the process, a bug was fixed in the DHCP option declaration which
+excpected "v4" or "v6" whereas upstream documentation says it should
+be "ipv6" or "ipv4".
+
+Also, improved the system by not generating 99-main if no global options
+(networking.useDHCP, defaultGateways, search/domains) are configured,
+this prevent breaking interfaces such as tunnels when it is not needed
+(otherwise interfaces end up in the "configuring" state, see #30904).
+
+###### Motivation for this change
+- Prevents networkd controlled interfaces from hanging in the configuring state when the current network environment is not IPv6 (Issue #30904).
+- Fixes configuration token DHCP which should have value "ipv4" or "ipv6" (and not "v4" or "v6") [systemd networkd docs](https://www.freedesktop.org/software/systemd/man/systemd.network.html)
+- Remove "99-main" catch-all if it is not required by a global setting (such as `networking.useDHCP`). This prevents networkd from trying to control unspecified interfaces (such as tunnel interfaces) when it is not needed (the 99-main would be empty and apply no configuration).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35841
+base-commit: e84a46a169be77abf0578e36a4e6fb00f330f4bc
