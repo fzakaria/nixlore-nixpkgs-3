@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.maintainers: maintainer is now a set
-Date: Tue, 27 Feb 2018 14:37:23 +0000
-Message-ID: <34842.c368898496@nixpkgs.nixlore.dev>
-In-Reply-To: <34842@nixpkgs.nixlore.dev>
-References: <34842@nixpkgs.nixlore.dev>
+Subject: Re: QEMU guest agent not available in OpenStack Nova image
+Date: Tue, 27 Feb 2018 15:30:37 +0000
+Message-ID: <34722.c368917179@nixpkgs.nixlore.dev>
+In-Reply-To: <34722@nixpkgs.nixlore.dev>
+References: <34722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34842#issuecomment-368898496
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34722#issuecomment-368917179
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch eventually every maintainer should indeed be described by such a set, see the struct. I did not want to make this change until Hydra supports it.
+I would like to install qemu-agent in libvirtd images for nixops too. I believe it deserves its own name `qemu-agent` even if it's just an alias to qemu.
