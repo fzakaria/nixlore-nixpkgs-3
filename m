@@ -1,33 +1,60 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Releases of Gambit and Gerbil
-Date: Tue, 27 Feb 2018 17:27:09 +0000
-Message-ID: <35888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gambit: 4.8.8-435-gd1991ba7 -> 4.8.9
+Date: Tue, 27 Feb 2018 17:27:10 +0000
+Message-ID: <35888.patch.b5f475c9b500@nixpkgs.nixlore.dev>
+In-Reply-To: <35888@nixpkgs.nixlore.dev>
+References: <35888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35888/commits/b5f475c9b500247aee1c655292289a8aaa6d4f83
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release of Gambit after a year or so. Accompanying new release of Gerbil.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gambit/bootstrap.nix | 6 +++---
+ pkgs/development/compilers/gambit/default.nix   | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35888
-base-commit: 90b69fabf7d9fff2c4a4be21de1e6418de602e6c
+diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
+index e645ecb41bd2..7376aec27501 100644
+--- a/pkgs/development/compilers/gambit/bootstrap.nix
++++ b/pkgs/development/compilers/gambit/bootstrap.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "gambit-bootstrap-${version}";
+-  version = "4.8.8";
+-  tarball_version = "v4_8_8";
++  version = "4.8.9";
++  tarball_version = "v4_8_9";
+ 
+   src = fetchurl {
+     url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
+-    sha256 = "075k2z04d6svxqf9paj3xvp0mm0xzy0vbma1y61s0lkywdim8xjz";
++    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
+   };
+ 
+   buildInputs = [ autoconf ];
+diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
+index 7466c85ca6ed..95e8dba762a2 100644
+--- a/pkgs/development/compilers/gambit/default.nix
++++ b/pkgs/development/compilers/gambit/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "gambit-${version}";
+-  version = "4.8.8-435-gd1991ba7";
++  version = "4.8.9";
+   bootstrap = import ./bootstrap.nix ( pkgs );
+ 
+   src = fetchgit {
+     url = "https://github.com/feeley/gambit.git";
+-    rev = "d1991ba7e90ed0149964320f7cafa1a8289e61f0";
+-    sha256 = "02harwcsqxxcxgn2yc1y9kyxdp32mampyvnbxrzg2jzfmnp5g6cm";
++    rev = "dd54a71dfc0bd09813592f1645d755867a02195d";
++    sha256 = "120kg73k39gshrwas8a3xcrxgnq1c7ww92wgy4d3mmrwy3j9nzzc";
+   };
+ 
+   # Use makeStaticLibraries to enable creation of statically linked binaries
