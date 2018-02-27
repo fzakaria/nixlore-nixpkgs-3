@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdap: 3.18.3 -> 3.19.1
-Date: Tue, 27 Feb 2018 05:30:26 +0000
-Message-ID: <35768.c368752471@nixpkgs.nixlore.dev>
-In-Reply-To: <35768@nixpkgs.nixlore.dev>
-References: <35768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgap: 4.8.3 -> 4.8.6
+Date: Tue, 27 Feb 2018 05:30:59 +0000
+Message-ID: <35767.c368752539@nixpkgs.nixlore.dev>
+In-Reply-To: <35767@nixpkgs.nixlore.dev>
+References: <35767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35768#issuecomment-368752471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35767#issuecomment-368752539
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35768&attempt_id=f8650901-b010-4b34-9b08-5e33559a723a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35767&attempt_id=a9f70899-1e6a-4412-a56d-3b25347aa7ba)
 
 Partial log (click to expand)
 ```
-Package ‘libdap-3.19.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libdap/default.nix:16 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+make[2]: Leaving directory '/tmp/nix-build-libgap-4.8.6.drv-0/libgap-4.8.6'
+make[1]: Leaving directory '/tmp/nix-build-libgap-4.8.6.drv-0/libgap-4.8.6'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/05va3jfhvjfxri7311n92l8dgh3l0f0n-libgap-4.8.6
+shrinking /nix/store/05va3jfhvjfxri7311n92l8dgh3l0f0n-libgap-4.8.6/lib/libgap.so.4.8.6
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/05va3jfhvjfxri7311n92l8dgh3l0f0n-libgap-4.8.6/lib 
+patching script interpreter paths in /nix/store/05va3jfhvjfxri7311n92l8dgh3l0f0n-libgap-4.8.6
+checking for references to /tmp/nix-build-libgap-4.8.6.drv-0 in /nix/store/05va3jfhvjfxri7311n92l8dgh3l0f0n-libgap-4.8.6...
+/nix/store/05va3jfhvjfxri7311n92l8dgh3l0f0n-libgap-4.8.6
 ```
