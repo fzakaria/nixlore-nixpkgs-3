@@ -1,32 +1,36 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] GHC 8.4 configuration: trim outdated overrides
-Date: Tue, 27 Feb 2018 23:20:00 +0000
-Message-ID: <35905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc84 | cabal2nix: ghc84 needs its own very fixed hpack
+Date: Tue, 27 Feb 2018 23:20:01 +0000
+Message-ID: <35905.patch.fe5183105afb@nixpkgs.nixlore.dev>
+In-Reply-To: <35905@nixpkgs.nixlore.dev>
+References: <35905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35905/commits/fe5183105afb1a6c46aa5dcf3b6e292b5ffb3e7c
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This removes some of the overrides that are no longer necessary.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-ghc-8.4.x.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35905
-base-commit: 822526f09e91f65081bc780803f23cc0997ff4ab
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 6161abdc9931..0bf9cda5516c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -575,6 +575,13 @@ self: super: {
+     jailbreak       = true;
+   });
+ 
++  cabal2nix = super.cabal2nix.override {
++    ##     • No instance for (Semigroup (List a))
++    ##         arising from the 'deriving' clause of a data type declaration
++    ##       Possible fix:
++    hpack = self.hpack;
++  };
++
+   cabal-doctest = overrideCabal super.cabal-doctest (drv: {
+     ## Setup: Encountered missing dependencies:
+     ## Cabal >=1.10 && <2.1, base >=4.3 && <4.11
