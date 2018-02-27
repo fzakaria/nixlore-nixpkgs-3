@@ -1,50 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnav: 0.8.2 -> 0.8.3
-Date: Tue, 27 Feb 2018 06:03:13 +0000
-Message-ID: <35829.patch.6d88b7911d13@nixpkgs.nixlore.dev>
-In-Reply-To: <35829@nixpkgs.nixlore.dev>
-References: <35829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librdmacm: 1.0.21 -> 1.1.0
+Date: Tue, 27 Feb 2018 06:03:22 +0000
+Message-ID: <35797.c368757692@nixpkgs.nixlore.dev>
+In-Reply-To: <35797@nixpkgs.nixlore.dev>
+References: <35797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35829/commits/6d88b7911d13f75f9e3885b2ef83166201fb963b
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35797#issuecomment-368757692
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35797&attempt_id=99a87126-9ba6-4908-b071-d100a685aa17)
 
-- built on NixOS
-- ran `/nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3/bin/lnav -h` got 0 exit code
-- ran `/nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3/bin/lnav -V` and found version 0.8.3
-- ran `/nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3/bin/lnav -h` and found version 0.8.3
-- found 0.8.3 with grep in /nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3
-- found 0.8.3 in filename of file in /nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3
-
-cc "@dochang"
----
- pkgs/tools/misc/lnav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/lnav/default.nix b/pkgs/tools/misc/lnav/default.nix
-index 5ab05c92135a..4d7c27a39445 100644
---- a/pkgs/tools/misc/lnav/default.nix
-+++ b/pkgs/tools/misc/lnav/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     owner = "tstack";
-     repo = "lnav";
-     rev = "v${meta.version}";
--    sha256 = "1jdjn64cxgbhhyg73cisrfrk7vjg1hr9nvkmfdk8gxc4g82y3xxc";
-+    sha256 = "0hq9ri6a18z682gihxlbh1rndka0v6brkdqsyfsgh4c2fgib4fb7";
-     inherit name;
-   };
- 
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     '';
-     downloadPage = "https://github.com/tstack/lnav/releases";
-     license = licenses.bsd2;
--    version = "0.8.2";
-+    version = "0.8.3";
-     maintainers = [ maintainers.dochang ];
-     platforms = platforms.unix;
-   };
+Partial log (click to expand)
+```
+shrinking /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0/bin/rstream
+shrinking /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0/bin/riostream
+shrinking /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0/lib/rsocket/librspreload.so.1.0.0
+shrinking /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0/lib/librdmacm.so.1.0.0
+gzipping man pages under /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0/lib  /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0/bin 
+patching script interpreter paths in /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0
+checking for references to /tmp/nix-build-librdmacm-1.1.0.drv-0 in /nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0...
+/nix/store/hwzkcif6mzrqmza14s4qjx2z3nllvih4-librdmacm-1.1.0
+```
