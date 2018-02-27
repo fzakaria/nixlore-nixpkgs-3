@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] httplab: 0.1.0 -> 0.3.0
-Date: Tue, 27 Feb 2018 03:31:45 +0000
-Message-ID: <35730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] httplab: 0.1.0 -> 0.3.0
+Date: Tue, 27 Feb 2018 03:31:46 +0000
+Message-ID: <35730.patch.70895f286d6f@nixpkgs.nixlore.dev>
+In-Reply-To: <35730@nixpkgs.nixlore.dev>
+References: <35730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35730/commits/70895f286d6fbefc629834be080850c343f7da2e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +20,29 @@ Semi-automatic update. These checks were performed:
 - found 0.3.0 in filename of file in /nix/store/xcj03lcwy88k0kv4mymsimgjmzjxwgdn-httplab-0.3.0-bin
 
 cc "@pradeepchhetri @ehmry @lethalman"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35730
-base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
+ pkgs/tools/networking/httplab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/httplab/default.nix b/pkgs/tools/networking/httplab/default.nix
+index fb50ddc9eb4e..8ec0ce2847dd 100644
+--- a/pkgs/tools/networking/httplab/default.nix
++++ b/pkgs/tools/networking/httplab/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "httplab-${version}";
+-  version = "0.1.0";
++  version = "0.3.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/gchaincl/httplab";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "gchaincl";
+     repo = "httplab";
+     inherit rev;
+-    sha256 = "19d0aasaxayvw25m9n2gahyq590dwym7k0fng8pqvrgc2mpl0ncw";
++    sha256 = "1q9rp43z59nryfm79gci5a1gmqw552rqd4cki81rymbj3f6xvrf9";
+   };
+ 
+   meta = with stdenv.lib; {
