@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
-Date: Tue, 27 Feb 2018 14:22:01 +0000
-Message-ID: <35842.rc170936600@nixpkgs.nixlore.dev>
-In-Reply-To: <35842.patch.ce8fbda10815@nixpkgs.nixlore.dev>
-References: <35842@nixpkgs.nixlore.dev> <35842.patch.ce8fbda10815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monit: 5.23.0 -> 5.25.1
+Date: Tue, 27 Feb 2018 14:22:06 +0000
+Message-ID: <35854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#discussion_r170936600
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35854
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xstatic-bootbox/default.nix b/pkgs/development/python-modules/xstatic-bootbox/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit version pname;
-> +    sha256 = "0wks1lsqngn3gvlhzrvaan1zj8w4wr58xi0pfqhrzckbghvvr0gj";
-> +  };
-> +
-> +  meta = with lib;{
-> +    homepage = http://bootboxjs.com;
-> +    description = "bootboxjs packaged static files for python";
+Semi-automatic update. These checks were performed:
 
-Capitalize, as well for the other descriptions
+- built on NixOS
+- ran `/nix/store/qphnal7xszj71fmmy0l2kvz2d3bqpw1x-monit-5.25.1/bin/monit -h` got 0 exit code
+- ran `/nix/store/qphnal7xszj71fmmy0l2kvz2d3bqpw1x-monit-5.25.1/bin/monit --help` got 0 exit code
+- ran `/nix/store/qphnal7xszj71fmmy0l2kvz2d3bqpw1x-monit-5.25.1/bin/monit -V` and found version 5.25.1
+- ran `/nix/store/qphnal7xszj71fmmy0l2kvz2d3bqpw1x-monit-5.25.1/bin/monit --version` and found version 5.25.1
+- found 5.25.1 with grep in /nix/store/qphnal7xszj71fmmy0l2kvz2d3bqpw1x-monit-5.25.1
+- found 5.25.1 in filename of file in /nix/store/qphnal7xszj71fmmy0l2kvz2d3bqpw1x-monit-5.25.1
+
+cc "@raskin @wmertens"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35854
+base-commit: 6a101342051182e66587249cfd8c4800b0746c82
