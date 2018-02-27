@@ -1,36 +1,29 @@
-From: "Vladyslav M" <dywedir@protonmail.ch>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 2.23.2 -> 2.24
-Date: Tue, 27 Feb 2018 00:23:29 +0000
-Message-ID: <35691.patch.e7876fb433a5@nixpkgs.nixlore.dev>
-In-Reply-To: <35691@nixpkgs.nixlore.dev>
-References: <35691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: 6.11.5 -> 7.0.1
+Date: Tue, 27 Feb 2018 00:23:44 +0000
+Message-ID: <35622.c368700638@nixpkgs.nixlore.dev>
+In-Reply-To: <35622@nixpkgs.nixlore.dev>
+References: <35622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35691/commits/e7876fb433a50aba119f8f71297d57938012b3a6
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35622#issuecomment-368700638
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/feh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35622&attempt_id=f5cc5bea-bdf3-48ec-9e5a-5c2c9942c4fd)
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 05dd845d7e85..6d603f6940bb 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "feh-${version}";
--  version = "2.23.2";
-+  version = "2.24";
- 
-   src = fetchurl {
-     url = "https://feh.finalrewind.org/${name}.tar.bz2";
--    sha256 = "1hw9xhhmm404ircmd7aw9n51n23wzjxzmav272ldk1pxb2jk3hcn";
-+    sha256 = "148qbxkk5m7i3cxymnfwi7aikqjyfxr306dlqm9ndp6x932js5wq";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+Partial log (click to expand)
+```
+router: exit status 1
+router: running command: ping -c 1 192.168.1.3
+router: exit status 1
+router: running command: ping -c 1 192.168.1.3
+router: exit status 1
+router: running command: ping -c 1 192.168.1.3
+router: exit status 1
+router: running command: ping -c 1 192.168.1.3
+building of '/nix/store/h3w5244bm2fiw3dp06ssfwr4gj1g6sw8-vm-test-run-MACVLAN-Networking-Scripted.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/h3w5244bm2fiw3dp06ssfwr4gj1g6sw8-vm-test-run-MACVLAN-Networking-Scripted.drv' failed
+```
