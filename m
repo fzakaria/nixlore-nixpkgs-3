@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latex2html: 2016 -> 2018
-Date: Tue, 27 Feb 2018 14:25:47 +0000
-Message-ID: <35749.c368894721@nixpkgs.nixlore.dev>
-In-Reply-To: <35749@nixpkgs.nixlore.dev>
-References: <35749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html-tidy: 5.4.0 -> 5.6.0
+Date: Tue, 27 Feb 2018 14:25:52 +0000
+Message-ID: <35703.c368894752@nixpkgs.nixlore.dev>
+In-Reply-To: <35703@nixpkgs.nixlore.dev>
+References: <35703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35749#issuecomment-368894721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35703#issuecomment-368894752
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35749&attempt_id=4755a862-52d8-4707-a3cd-e6da888fc233)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35703&attempt_id=7542840a-ab7e-4e5a-a164-12fcf7e9a8f6)
 
 Partial log (click to expand)
 ```
-Info: Installed /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018/share/texmf/tex/latex/html/verbatimfiles.sty
-Info: Installed /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018/share/texmf/tex/latex/html/heqn.sty
-Info: Installed /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018/share/texmf/tex/latex/html/html.sty
-Done. Have a lot of fun with LaTeX2HTML!
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018/bin 
-patching script interpreter paths in /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018
-checking for references to /tmp/nix-build-latex2html-2018.drv-0 in /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018...
+Package ‘edbrowse-3.6.1’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/applications/editors/edbrowse/default.nix:26 is marked as broken, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
