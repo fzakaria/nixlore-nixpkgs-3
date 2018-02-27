@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "comonoid" <comonoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salt: 2017.7.2 -> 2017.7.4, fix msgpack dependency
-Date: Tue, 27 Feb 2018 18:39:47 +0000
-Message-ID: <35891.c368981679@nixpkgs.nixlore.dev>
-In-Reply-To: <35891@nixpkgs.nixlore.dev>
-References: <35891@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_kicad_=E2=80=94_build_error?=
+Date: Tue, 27 Feb 2018 18:44:36 +0000
+Message-ID: <35836.c368983161@nixpkgs.nixlore.dev>
+In-Reply-To: <35836@nixpkgs.nixlore.dev>
+References: <35836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35891#issuecomment-368981679
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35836#issuecomment-368983161
+X-GitHub-Login: comonoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35891&attempt_id=1a103551-47a6-4e9a-8d0f-6ee12c7747ed)
-
-Partial log (click to expand)
-```
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-key'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-proxy'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-syndic'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-cp'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-cloud'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-unity'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/spm'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-minion'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-api'...
-wrapping `/nix/store/aqc01da8hwjhnaqh8zfnpbgxgnqw3p65-salt-2017.7.3/bin/salt-call'...
-```
+journalctl --since today — nothing suspicious...
+I will try it with the next upgrade and watch for the memory very carefully
+(there is an upgrade but zathura can't install it, i think there would be the next one pretty soon).
