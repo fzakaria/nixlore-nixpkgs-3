@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.58 -> 0.9.59
-Date: Tue, 27 Feb 2018 13:03:32 +0000
-Message-ID: <35789.c368866374@nixpkgs.nixlore.dev>
-In-Reply-To: <35789@nixpkgs.nixlore.dev>
-References: <35789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevdev: 1.5.7 -> 1.5.8
+Date: Tue, 27 Feb 2018 13:05:48 +0000
+Message-ID: <35762.c368866911@nixpkgs.nixlore.dev>
+In-Reply-To: <35762@nixpkgs.nixlore.dev>
+References: <35762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35789#issuecomment-368866374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35762#issuecomment-368866911
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35789&attempt_id=4ab30340-1e75-4ee1-8279-00378b4409b9)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35762&attempt_id=ff20bf0e-7d46-442e-84a3-35c1ab753822)
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/r2mivkh3x072apw5vp0irpf556qbmpva-libmicrohttpd-0.9.59-devdoc
-gzipping man pages under /nix/store/r2mivkh3x072apw5vp0irpf556qbmpva-libmicrohttpd-0.9.59-devdoc/share/man/
+shrinking /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8/bin/libevdev-tweak-device
+shrinking /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8/bin/mouse-dpi-tool
+shrinking /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8/bin/touchpad-edge-detector
+shrinking /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8/lib/libevdev.so.2.1.20
+gzipping man pages under /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8/share/man/
 strip is /nix/store/3l67pallq6xda4rgygnpaj8rhcqvzh6d-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/r2mivkh3x072apw5vp0irpf556qbmpva-libmicrohttpd-0.9.59-devdoc
-checking for references to /build in /nix/store/r2mivkh3x072apw5vp0irpf556qbmpva-libmicrohttpd-0.9.59-devdoc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/c9c9miwjwnlb26xj6dpzdc060vvgw3s6-libmicrohttpd-0.9.59-info
-strip is /nix/store/3l67pallq6xda4rgygnpaj8rhcqvzh6d-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/c9c9miwjwnlb26xj6dpzdc060vvgw3s6-libmicrohttpd-0.9.59-info
-checking for references to /build in /nix/store/c9c9miwjwnlb26xj6dpzdc060vvgw3s6-libmicrohttpd-0.9.59-info...
-/nix/store/xb9yh50hr2qmfvcd2sqq4pcqg9shfl1y-libmicrohttpd-0.9.59
+stripping (with command strip and flags -S) in /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8/lib  /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8/bin
+patching script interpreter paths in /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8
+checking for references to /build in /nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8...
+/nix/store/4pxls22pr52fgk8y808h3mis7rjdlvza-libevdev-1.5.8
 ```
