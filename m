@@ -1,15 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galen: 2.3.0 -> 2.3.6
-Date: Tue, 27 Feb 2018 09:59:41 +0000
-Message-ID: <35699.merged.1519725581@nixpkgs.nixlore.dev>
-In-Reply-To: <35699@nixpkgs.nixlore.dev>
-References: <35699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevdev: 1.5.7 -> 1.5.8
+Date: Tue, 27 Feb 2018 10:00:12 +0000
+Message-ID: <35762.c368815335@nixpkgs.nixlore.dev>
+In-Reply-To: <35762@nixpkgs.nixlore.dev>
+References: <35762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35699
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35762#issuecomment-368815335
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc6221e2d6b7027d4f15fafc463bd670406b53e4.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35762&attempt_id=5af12c2f-1de8-4560-92bb-301f26ed217a)
+
+Partial log (click to expand)
+```
+Package ‘libevdev-1.5.8’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libevdev/default.nix:14 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
