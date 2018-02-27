@@ -1,15 +1,21 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latex2html: 2016 -> 2018
-Date: Tue, 27 Feb 2018 04:43:18 +0000
-Message-ID: <35749.c368745708@nixpkgs.nixlore.dev>
-In-Reply-To: <35749@nixpkgs.nixlore.dev>
-References: <35749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libkate: 0.3.8 -> 0.4.1
+Date: Tue, 27 Feb 2018 04:43:49 +0000
+Message-ID: <35779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35749#issuecomment-368745708
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35779
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it builds, it looks good to me. I no longer use latex2html very often, but can test by the end of the week, if needed.
+Semi-automatic update. These checks were performed:
+
+- built on NixOS
+- found 0.4.1 with grep in /nix/store/mc5wm3bsmx9n4xxf54by4hck21yjzljx-libkate-0.4.1
+- found 0.4.1 in filename of file in /nix/store/mc5wm3bsmx9n4xxf54by4hck21yjzljx-libkate-0.4.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35779
+base-commit: 2e98f6b966c8e899113ceba5fbcd232b940737a9
