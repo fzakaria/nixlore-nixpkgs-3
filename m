@@ -1,45 +1,17 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mksh: 56b -> 56c
-Date: Tue, 27 Feb 2018 14:23:54 +0000
-Message-ID: <35859.patch.4e2def9fe64a@nixpkgs.nixlore.dev>
-In-Reply-To: <35859@nixpkgs.nixlore.dev>
-References: <35859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
+Date: Tue, 27 Feb 2018 14:24:27 +0000
+Message-ID: <35842.r99700902@nixpkgs.nixlore.dev>
+In-Reply-To: <35842@nixpkgs.nixlore.dev>
+References: <35842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35859/commits/4e2def9fe64a9d1b03e8e62e5f1b1befa10669fe
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#pullrequestreview-99700902
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Changes requested.
 
-- built on NixOS
-- found 56c in filename of file in /nix/store/88xmgl9p82fph7d8qqzp48iqvkh688jd-mksh-56c
-
-cc "@AndersonTorres @joachifm"
----
- pkgs/shells/mksh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/mksh/default.nix b/pkgs/shells/mksh/default.nix
-index 28d60eb6128e..7c2caa96d898 100644
---- a/pkgs/shells/mksh/default.nix
-+++ b/pkgs/shells/mksh/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "mksh-${version}";
--  version = "56b";
-+  version = "56c";
- 
-   src = fetchurl {
-     urls = [
-       "http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-R${version}.tgz"
-       "http://pub.allbsd.org/MirOS/dist/mir/mksh/mksh-R${version}.tgz"
-     ];
--    sha256 = "0zwsikj0gvbg693xydgmhq19hz7m5bics1w9w7j86r95xi779v20";
-+    sha256 = "0xzv5b83b8ccn3d4qvwz3gk83fi1d42kphax1527nni1472fp1nx";
-   };
- 
-   buildPhase = ''sh ./Build.sh -r -c lto'';
+I guess most of these packages don't implement tests. Please add `doCheck = false` and a comment in these cases.
