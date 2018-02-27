@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/63] Python: last major updates package set
-Date: Tue, 27 Feb 2018 12:05:06 +0000
-Message-ID: <35680.c368852441@nixpkgs.nixlore.dev>
-In-Reply-To: <35680@nixpkgs.nixlore.dev>
-References: <35680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jenkins: ensure postStart follows redirects
+Date: Tue, 27 Feb 2018 12:09:04 +0000
+Message-ID: <35843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680#issuecomment-368852441
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35843
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35680&attempt_id=881db2fa-64b0-4efe-bd3c-d49d211b153d)
+###### Motivation for this change
+Pass the -L flag to curl to make it to follow redirects. This fixes an
+issue I found when setting up reverse proxy for Jenkins. Without this
+fix, the returned HTTP code was stuck at 302.
 
-Partial log (click to expand)
-```
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ......                            [ 81%]
-tests/components/test_system_log.py ...............                      [ 91%]
-tests/components/test_websocket_api.py ..............                    [100%]
+###### Things done
 
-========================= 160 passed in 27.51 seconds ==========================
-/nix/store/3mgvns3c6bwsl6sdm388xa0y92c5bwlp-awscli-1.14.47
-/nix/store/njmjqlfmf2ir9c3nx58n5macdqrcj821-homeassistant-0.63.3
-/nix/store/35d2lnj51kh6rprp8277zjk26pqawb3l-python-2.7.14
-/nix/store/7x40hnq2n6rfjlwg0af1ryyncdixc0gj-yq-2.4.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35843
+base-commit: ac4e65cee77866d3ea501156223f00e15516772e
