@@ -1,35 +1,29 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jenkins: ensure postStart follows redirects
-Date: Tue, 27 Feb 2018 12:09:05 +0000
-Message-ID: <35843.patch.3dbc11df607b@nixpkgs.nixlore.dev>
-In-Reply-To: <35843@nixpkgs.nixlore.dev>
-References: <35843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmng: 2.0.2 -> 2.0.3
+Date: Tue, 27 Feb 2018 12:13:32 +0000
+Message-ID: <35788.c368854430@nixpkgs.nixlore.dev>
+In-Reply-To: <35788@nixpkgs.nixlore.dev>
+References: <35788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35843/commits/3dbc11df607b917b0397e0e499ea49f6bf25388a
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35788#issuecomment-368854430
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pass the -L flag to curl to make it follow redirects. This fixes an
-issue I found when setting up reverse proxy for Jenkins. Without this
-fix, the returned HTTP code was stuck at 302, making postStart fail the
-service (it expects 200 or 403).
----
- .../modules/services/continuous-integration/jenkins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35788&attempt_id=1e67f9b2-360a-4163-a22f-c153dcfe1d07)
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
-index 0dd59e4fb444..54047a50caa6 100644
---- a/nixos/modules/services/continuous-integration/jenkins/default.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
-@@ -208,7 +208,7 @@ in {
-       '';
- 
-       postStart = ''
--        until [[ $(${pkgs.curl.bin}/bin/curl -s --head -w '\n%{http_code}' http://${cfg.listenAddress}:${toString cfg.port}${cfg.prefix} | tail -n1) =~ ^(200|403)$ ]]; do
-+        until [[ $(${pkgs.curl.bin}/bin/curl -L -s --head -w '\n%{http_code}' http://${cfg.listenAddress}:${toString cfg.port}${cfg.prefix} | tail -n1) =~ ^(200|403)$ ]]; do
-           sleep 1
-         done
-       '';
+Partial log (click to expand)
+```
+strip is /nix/store/3l67pallq6xda4rgygnpaj8rhcqvzh6d-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/61hgl37rj2gx5svi96paq0zdsps79998-libmng-2.0.3-dev/lib
+patching script interpreter paths in /nix/store/61hgl37rj2gx5svi96paq0zdsps79998-libmng-2.0.3-dev
+checking for references to /build in /nix/store/61hgl37rj2gx5svi96paq0zdsps79998-libmng-2.0.3-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/src9ryzl09hjd95bqh7vmjkqrb50mpy0-libmng-2.0.3-devdoc
+gzipping man pages under /nix/store/src9ryzl09hjd95bqh7vmjkqrb50mpy0-libmng-2.0.3-devdoc/share/man/
+strip is /nix/store/3l67pallq6xda4rgygnpaj8rhcqvzh6d-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/src9ryzl09hjd95bqh7vmjkqrb50mpy0-libmng-2.0.3-devdoc
+checking for references to /build in /nix/store/src9ryzl09hjd95bqh7vmjkqrb50mpy0-libmng-2.0.3-devdoc...
+/nix/store/fdjkab3k6jxlw2zpwh12js63grb8kd4r-libmng-2.0.3
+```
