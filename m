@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpv: fix lua library paths and clean up
-Date: Tue, 27 Feb 2018 18:01:53 +0000
-Message-ID: <35885.rc171012840@nixpkgs.nixlore.dev>
-In-Reply-To: <35885.rc171012100@nixpkgs.nixlore.dev>
-References: <35885@nixpkgs.nixlore.dev> <35885.rc171012100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jmeter: 3.3 -> 4.0
+Date: Tue, 27 Feb 2018 18:07:02 +0000
+Message-ID: <35655.c368971269@nixpkgs.nixlore.dev>
+In-Reply-To: <35655@nixpkgs.nixlore.dev>
+References: <35655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35885#discussion_r171012840
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35655#issuecomment-368971269
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16541,11 +16541,16 @@ with pkgs;
-> [...]
-> +    libva      = libva-full;
-> +    waylandSupport     = stdenv.isLinux;
-> +    alsaSupport        = !stdenv.isDarwin;
-> +    pulseSupport       = !stdenv.isDarwin;
-> +    rubberbandSupport  = !stdenv.isDarwin;
-> +    dvdreadSupport     = !stdenv.isDarwin;
-> +    dvdnavSupport      = !stdenv.isDarwin;
-> +    drmSupport         = !stdenv.isDarwin;
-
-Oh, right. So does this mean the `? true` in the package is overriding the option in the call?
+Should be fixed now
