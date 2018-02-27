@@ -1,38 +1,29 @@
-From: "Vladyslav M" <dywedir@protonmail.ch>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nnn: 1.6 -> 1.7
-Date: Tue, 27 Feb 2018 21:32:31 +0000
-Message-ID: <35903.patch.8248fbc127cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: 1.6 -> 1.7
+Date: Tue, 27 Feb 2018 21:43:15 +0000
+Message-ID: <35903.c369036683@nixpkgs.nixlore.dev>
 In-Reply-To: <35903@nixpkgs.nixlore.dev>
 References: <35903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35903/commits/8248fbc127cda737964a4ead4b03e23a87ff588a
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35903#issuecomment-369036683
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nnn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35903&attempt_id=ff2e1ece-9279-494f-a628-afc962ac20a0)
 
-diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-index d651f9ef3b66..ae1c178e5716 100644
---- a/pkgs/applications/misc/nnn/default.nix
-+++ b/pkgs/applications/misc/nnn/default.nix
-@@ -4,13 +4,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "nnn-${version}";
--  version = "1.6";
-+  version = "1.7";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "nnn";
-     rev = "v${version}";
--    sha256 = "1yl4k39wkh2ins7fz585kc4cg6fagiswgqkh5g36db1bka3v1kn0";
-+    sha256 = "03cgsdj4l19gla5fx9d1ydqirpsah9d7gx9jaik73x38zqsabr89";
-   };
- 
-   configFile = optionalString (conf!=null) (builtins.toFile "nnn.h" conf);
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7
+shrinking /nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7/bin/nnn
+gzipping man pages under /nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7/bin 
+patching script interpreter paths in /nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7
+/nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7/bin/nlay: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-nnn-1.7.drv-0 in /nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7...
+/nix/store/ngfp53p6v3x8mxl3a5a7n4qjs3x13bdv-nnn-1.7
+```
