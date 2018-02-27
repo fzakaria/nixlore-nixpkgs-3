@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepalived: 1.3.6 -> 1.4.1
-Date: Tue, 27 Feb 2018 17:57:54 +0000
-Message-ID: <34652.c368968440@nixpkgs.nixlore.dev>
-In-Reply-To: <34652@nixpkgs.nixlore.dev>
-References: <34652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xcpc: init at version 20070122
+Date: Tue, 27 Feb 2018 18:15:18 +0000
+Message-ID: <34965.merged.1519755318@nixpkgs.nixlore.dev>
+In-Reply-To: <34965@nixpkgs.nixlore.dev>
+References: <34965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34652#issuecomment-368968440
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34965
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be fixed by: 0eef30247515f107187a67b3d7325699abaa1fa2
+Merged into master as dbb22dd1d60f61e47a520c7395d8edcaffdba085.
