@@ -1,35 +1,30 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "Brian Olsen" <brian@maven-group.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rspamd: Preserve runtime directory when using socket activation
-Date: Tue, 27 Feb 2018 00:20:08 +0000
-Message-ID: <35690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rspamd: Preserve runtime directory when using socket activation
+Date: Tue, 27 Feb 2018 00:20:09 +0000
+Message-ID: <35690.patch.458bcc8f7a95@nixpkgs.nixlore.dev>
+In-Reply-To: <35690@nixpkgs.nixlore.dev>
+References: <35690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35690/commits/458bcc8f7a95874afc21cc58ddef6e87d9924d5a
 X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When I added support for socket activation to rspamd module in #34562 I missed that systemd deletes the RuntimeDirectory when the service is stopped. Since the default worker socket is in that directory it means that if the service is stopped the socket is deleted which means the socket unit needs to be restarted for the socket to be recreated.
-
-Setting the `RuntimeDirectoryPreserve` option stops systemd from deleting the runtime directory so this change does that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/rspamd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35690
-base-commit: 4db787b1b15bfad87ee385def6f5e7618f353135
+diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
+index 09fb587e74b5..a88a8997c3a1 100644
+--- a/nixos/modules/services/mail/rspamd.nix
++++ b/nixos/modules/services/mail/rspamd.nix
+@@ -308,6 +308,7 @@ in
+         ExecStart = "${pkgs.rspamd}/bin/rspamd ${optionalString cfg.debug "-d"} --user=${cfg.user} --group=${cfg.group} --pid=/run/rspamd.pid -c ${rspamdConfFile} -f";
+         Restart = "always";
+         RuntimeDirectory = "rspamd";
++        RuntimeDirectoryPreserve = mkIf cfg.socketActivation true;
+         PrivateTmp = true;
+         Sockets = mkIf cfg.socketActivation (concatStringsSep " " allSocketNames);
+       };
