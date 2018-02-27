@@ -1,15 +1,29 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minissdpd: 1.5.20160301 -> 1.5.20180203
-Date: Tue, 27 Feb 2018 15:09:28 +0000
-Message-ID: <35863.merged.1519744168@nixpkgs.nixlore.dev>
-In-Reply-To: <35863@nixpkgs.nixlore.dev>
-References: <35863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meterbridge: 0.9.2 -> 0.9.3
+Date: Tue, 27 Feb 2018 15:10:16 +0000
+Message-ID: <35866.c368909786@nixpkgs.nixlore.dev>
+In-Reply-To: <35866@nixpkgs.nixlore.dev>
+References: <35866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35863
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35866#issuecomment-368909786
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fbdc0f2f76bdd777bbe7d648a2128ba5b2ce884.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35866&attempt_id=c73c065b-034b-4825-a665-20b2839a4967)
+
+Partial log (click to expand)
+```
+Package ‘meterbridge-0.9.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/audio/meterbridge/default.nix:20 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
