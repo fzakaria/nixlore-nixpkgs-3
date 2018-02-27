@@ -1,38 +1,33 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] salt: 2017.7.2 -> 2017.7.4
-Date: Tue, 27 Feb 2018 18:18:28 +0000
-Message-ID: <35891.patch.e797e0091356@nixpkgs.nixlore.dev>
-In-Reply-To: <35891@nixpkgs.nixlore.dev>
-References: <35891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] usbguard: 0.7.0 -> 0.7.2
+Date: Tue, 27 Feb 2018 18:21:33 +0000
+Message-ID: <35892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35891/commits/e797e0091356c25282fba4d19690666d4b6f6d0b
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35892
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://docs.saltstack.com/en/2017.7/topics/releases/2017.7.4.html
----
- pkgs/tools/admin/salt/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+`usbguard` 0.7.0 has problems with kernel >= 4.13. This update is needed to keep using `usbguard` with current unstable.
+The patches used on 0.7.0 are not needed anymore. I also modified the nixos module so that usbguard does not complain about the permissions of the rules file (which is in the store thus world-readable, but there's not a lot we can do about that).
 
-diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index 799beee52049..4077c4fb9ecb 100644
---- a/pkgs/tools/admin/salt/default.nix
-+++ b/pkgs/tools/admin/salt/default.nix
-@@ -8,12 +8,11 @@
- 
- python2Packages.buildPythonApplication rec {
-   pname = "salt";
--  version = "2017.7.2";
--  name = "${pname}-${version}";
-+  version = "2017.7.4";
- 
-   src = python2Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0h18zwp1w90rgxpmqgrmn9wp31h03f0vak8lpnnbh0dzbbgcffzz";
-+    sha256 = "15xfvclk3ns8vk17j7bfy4alq7ab5x3y3jnpqzp5583bfyak0mqx";
-   };
- 
-   propagatedBuildInputs = with python2Packages; [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35892
+base-commit: 1bdca01ed47911f20668e950cda4825fe8113e52
