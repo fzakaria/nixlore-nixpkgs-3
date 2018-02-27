@@ -1,47 +1,23 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] linuxPackages.evdi: disable fortify hardening
+Subject: [PATCH 0/1] libinfinity: 0.6.5 -> 0.7.1
 Date: Tue, 27 Feb 2018 04:42:29 +0000
-Message-ID: <35775.patch.f5b04628f00e@nixpkgs.nixlore.dev>
-In-Reply-To: <35775@nixpkgs.nixlore.dev>
-References: <35775@nixpkgs.nixlore.dev>
+Message-ID: <35776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35775/commits/f5b04628f00e98e4c757466ab6be2c125d89feeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35776
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix version (this revision is actually tagged).
----
- pkgs/os-specific/linux/evdi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Semi-automatic update. These checks were performed:
 
-diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index 5db64e15e048..a3b40146ec1c 100644
---- a/pkgs/os-specific/linux/evdi/default.nix
-+++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "evdi-${version}";
--  version = "unstable-2018-01-12";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "DisplayLink";
-     repo = "evdi";
--    rev = "e7a08d08e3876efba8007e91df1b296f2447b8de";
-+    rev = "v${version}";
-     sha256 = "01z7bx5rgpb5lc4c6dxfiv52ni25564djxmvmgy3d7r1x1mqhxgs";
-   };
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "KVER=${kernel.modDirVersion}" "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
- 
--  hardeningDisable = [ "pic" "format" ];
-+  hardeningDisable = [ "format" "pic" "fortify" ];
- 
-   installPhase = ''
-     install -Dm755 module/evdi.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/gpu/drm/evdi/evdi.ko
+- built on NixOS
+- found 0.7.1 with grep in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
+- found 0.7.1 in filename of file in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
+
+cc "@phreedom"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35776
+base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
