@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jansson: 2.10 -> 2.11
-Date: Tue, 27 Feb 2018 03:27:56 +0000
-Message-ID: <35725.patch.3e3dcf01a41c@nixpkgs.nixlore.dev>
-In-Reply-To: <35725@nixpkgs.nixlore.dev>
-References: <35725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/63] Python: last major updates package set
+Date: Tue, 27 Feb 2018 03:28:06 +0000
+Message-ID: <35680.c368735265@nixpkgs.nixlore.dev>
+In-Reply-To: <35680@nixpkgs.nixlore.dev>
+References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35725/commits/3e3dcf01a41c4d0f2941ccef2a39df4c9508f139
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680#issuecomment-368735265
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35680&attempt_id=a73f226b-77a1-455d-b88e-00bf315f05ca)
 
-- built on NixOS
-- found 2.11 with grep in /nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11
-- found 2.11 in filename of file in /nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11
-
-cc "@wkennington"
----
- pkgs/development/libraries/jansson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/jansson/default.nix b/pkgs/development/libraries/jansson/default.nix
-index 2fbb2e3948ce..b1167efdfee6 100644
---- a/pkgs/development/libraries/jansson/default.nix
-+++ b/pkgs/development/libraries/jansson/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl}:
- 
- stdenv.mkDerivation rec {
--  name = "jansson-2.10";
-+  name = "jansson-2.11";
- 
-   src = fetchurl {
-     url = "http://www.digip.org/jansson/releases/${name}.tar.gz";
--    sha256 = "0iv4rxsnamqm3ldpg7dyhjq0x9cp023nc7ac820jdd3pwb8ml8bq";
-+    sha256 = "1x5jllzzqamq6kahx9d9a5mrarm9m3f30vfxvcqpi6p4mcnz91bf";
-   };
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+cannot build derivation ‘/nix/store/9zlmz67hvghnqc7g6awba78ywiq302ar-python3.6-aiohttp-2.3.10.drv’: 16 dependencies couldn't be built
+cannot build derivation ‘/nix/store/14g5ms9i537lryphmds27fi4zcimam2z-python3.6-pyOpenSSL-17.5.0.drv’: 15 dependencies couldn't be built
+cannot build derivation ‘/nix/store/x0cbyn0kfxinmzigfzq7wvzcm9f2k2mf-python3.6-aiohttp-cors-0.6.0.drv’: 8 dependencies couldn't be built
+cannot build derivation ‘/nix/store/yl0zql04bfwwws98s4gkwagyvbs7sd5r-python3.6-pytest-aiohttp-0.3.0.drv’: 9 dependencies couldn't be built
+cannot build derivation ‘/nix/store/c0y581wdxvn03c3ff694pkilbi4917dh-python3.6-urllib3-1.22.drv’: 12 dependencies couldn't be built
+cannot build derivation ‘/nix/store/bhsdzb33nqbqq031d88faxsh95p1mghl-python3.6-requests-2.18.4.drv’: 12 dependencies couldn't be built
+cannot build derivation ‘/nix/store/kpsn3vahk2nki8qs2lxr6d9b8r4mdd18-python3.6-astral-1.5.drv’: 10 dependencies couldn't be built
+cannot build derivation ‘/nix/store/i1pyx0sz0lvpv7ibj5rw2s20pcayhi91-python3.6-requests-mock-1.3.0.drv’: 13 dependencies couldn't be built
+cannot build derivation ‘/nix/store/yh9dd70pzw69dvmz682ywvkdbggxb7cm-homeassistant-0.63.3.drv’: 29 dependencies couldn't be built
+error: build of ‘/nix/store/201gd68v8m1wz1brxkb6h9flrd5kaq9k-yq-2.4.1.drv’, ‘/nix/store/k6v2ql9l21dl51ny31ii78qhpbyn3dbj-python-2.7.14.drv’, ‘/nix/store/yh9dd70pzw69dvmz682ywvkdbggxb7cm-homeassistant-0.63.3.drv’ failed
+```
