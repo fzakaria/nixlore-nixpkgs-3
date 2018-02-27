@@ -1,54 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herwig: 7.1.1 -> 7.1.2
-Date: Tue, 27 Feb 2018 02:43:28 +0000
-Message-ID: <35704.patch.bdce76effb42@nixpkgs.nixlore.dev>
-In-Reply-To: <35704@nixpkgs.nixlore.dev>
-References: <35704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html-tidy: 5.4.0 -> 5.6.0
+Date: Tue, 27 Feb 2018 02:43:35 +0000
+Message-ID: <35703.c368727729@nixpkgs.nixlore.dev>
+In-Reply-To: <35703@nixpkgs.nixlore.dev>
+References: <35703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35704/commits/bdce76effb42cc841c849e5f3747d9cf913654c2
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35703#issuecomment-368727729
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35703&attempt_id=54f28877-07f7-4266-9013-255c88666390)
 
-- built on NixOS
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/gosam2herwig -h` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/gosam2herwig --help` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/mg2herwig -h` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/mg2herwig --help` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/herwig-mergegrids -h` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/herwig-mergegrids --help` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/Herwig -h` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/Herwig --help` got 0 exit code
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/Herwig -V` and found version 7.1.2
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/Herwig --version` and found version 7.1.2
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/Herwig -h` and found version 7.1.2
-- ran `/nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2/bin/Herwig --help` and found version 7.1.2
-- found 7.1.2 with grep in /nix/store/wl85ali5l9g4naazpbkdlk3aqrlwi2g4-herwig-7.1.2
-
-cc "@veprbl"
----
- pkgs/development/libraries/physics/herwig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/physics/herwig/default.nix b/pkgs/development/libraries/physics/herwig/default.nix
-index 407be5c5e4a4..f3ba8a4a6ff6 100644
---- a/pkgs/development/libraries/physics/herwig/default.nix
-+++ b/pkgs/development/libraries/physics/herwig/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "herwig-${version}";
--  version = "7.1.1";
-+  version = "7.1.2";
- 
-   src = fetchurl {
-     url = "http://www.hepforge.org/archive/herwig/Herwig-${version}.tar.bz2";
--    sha256 = "13xaykwr7x6mp2bi22wz6dyzx3dxhcv6aw9cg8p29bh9l890g63j";
-+    sha256 = "0wr2mmmf5rlvcc6xgdagafm6vb5g6ifvrjc7kd86gs9jip32p29i";
-   };
- 
-   nativeBuildInputs = [ autoconf automake libtool ];
+Partial log (click to expand)
+```
+-- Installing: /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0/lib/libtidy.dylib
+-- Installing: /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0/bin/tidy
+-- Installing: /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0/share/man/man1/tidy.1
+-- Installing: /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0/lib/pkgconfig/tidy.pc
+post-installation fixup
+gzipping man pages under /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0/share/man/
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0/lib  /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0/bin
+patching script interpreter paths in /nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0
+/nix/store/gylgssygyz2xdd0wdjaljyfh72rja6sg-html-tidy-5.6.0
+```
