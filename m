@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspatialindex: 1.8.1 -> 1.8.5
-Date: Tue, 27 Feb 2018 06:04:41 +0000
-Message-ID: <35806.c368757932@nixpkgs.nixlore.dev>
-In-Reply-To: <35806@nixpkgs.nixlore.dev>
-References: <35806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.58 -> 0.9.59
+Date: Tue, 27 Feb 2018 06:04:58 +0000
+Message-ID: <35789.c368757962@nixpkgs.nixlore.dev>
+In-Reply-To: <35789@nixpkgs.nixlore.dev>
+References: <35789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35806#issuecomment-368757932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35789#issuecomment-368757962
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35806&attempt_id=3166ea75-ef77-46a1-be14-cb754fb9a1bd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35789&attempt_id=4b6acfdf-4599-4dd1-ab5c-47f1b0db74fc)
 
 Partial log (click to expand)
 ```
-Package ‘libspatialindex-1.8.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/libspatialindex/default.nix:16 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+checking for references to /tmp/nix-build-libmicrohttpd-0.9.59.drv-0 in /nix/store/5dn143jrxnmwal0dfwb4lcsiw63l3i45-libmicrohttpd-0.9.59-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/pbzbn8qs0m5i39y6g3b4qj2isyv19r0r-libmicrohttpd-0.9.59-devdoc
+gzipping man pages under /nix/store/pbzbn8qs0m5i39y6g3b4qj2isyv19r0r-libmicrohttpd-0.9.59-devdoc/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/pbzbn8qs0m5i39y6g3b4qj2isyv19r0r-libmicrohttpd-0.9.59-devdoc
+checking for references to /tmp/nix-build-libmicrohttpd-0.9.59.drv-0 in /nix/store/pbzbn8qs0m5i39y6g3b4qj2isyv19r0r-libmicrohttpd-0.9.59-devdoc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/fz5c7wrl36frzdl1x9rf28wzpjbfhlgj-libmicrohttpd-0.9.59-info
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/fz5c7wrl36frzdl1x9rf28wzpjbfhlgj-libmicrohttpd-0.9.59-info
+checking for references to /tmp/nix-build-libmicrohttpd-0.9.59.drv-0 in /nix/store/fz5c7wrl36frzdl1x9rf28wzpjbfhlgj-libmicrohttpd-0.9.59-info...
 ```
