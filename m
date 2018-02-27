@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liburcu: 0.9.5 -> 0.10.1
-Date: Tue, 27 Feb 2018 06:14:03 +0000
-Message-ID: <35810.c368759303@nixpkgs.nixlore.dev>
-In-Reply-To: <35810@nixpkgs.nixlore.dev>
-References: <35810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 2.3.0 -> 2.4.1
+Date: Tue, 27 Feb 2018 06:14:48 +0000
+Message-ID: <35815.c368759415@nixpkgs.nixlore.dev>
+In-Reply-To: <35815@nixpkgs.nixlore.dev>
+References: <35815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35810#issuecomment-368759303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35815#issuecomment-368759415
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35810&attempt_id=6901ec80-a7f0-4b54-8e49-a5b878b34177)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35815&attempt_id=17f55546-30d8-4374-824b-2eb22993b10e)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1/lib/liburcu-signal.so.6.0.0
-shrinking /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1/lib/liburcu-mb.so.6.0.0
-shrinking /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1/lib/liburcu-qsbr.so.6.0.0
-shrinking /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1/lib/liburcu.so.6.0.0
-shrinking /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1/lib/liburcu-common.so.6.0.0
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1/lib
-patching script interpreter paths in /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1
-checking for references to /build in /nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1...
-/nix/store/h1l0h2kv4x2r1y7z2n4dcfsb5y6f1wfs-liburcu-0.10.1
+-- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/share/libwebsockets-test-server/generic-table/index.html
+-- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsConfig.cmake
+-- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsConfigVersion.cmake
+-- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsTargets.cmake
+-- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsTargets-release.cmake
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib  /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/bin
+patching script interpreter paths in /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1
+/nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1
 ```
