@@ -1,29 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html-xml-utils: 7.1 -> 7.6
-Date: Tue, 27 Feb 2018 03:33:39 +0000
-Message-ID: <35732.c368736111@nixpkgs.nixlore.dev>
-In-Reply-To: <35732@nixpkgs.nixlore.dev>
-References: <35732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jmeter: 3.3 -> 4.0
+Date: Tue, 27 Feb 2018 03:33:55 +0000
+Message-ID: <35734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35732#issuecomment-368736111
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35734
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35732&attempt_id=51aafe7a-7492-46ad-900f-c037c4e2dbe0)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
- /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 hxaddid.1 asc2xml.1 hxcite.1 hxcite-mkbib.1 hxcopy.1 hxcount.1 hxextract.1 hxclean.1 hxprune.1 hxincl.1 hxindex.1 hxmkbib.1 hxmultitoc.1 hxname2id.1 hxnormalize.1 hxnum.1 hxpipe.1 hxprintlinks.1 hxremove.1 hxtabletrans.1 hxtoc.1 hxuncdata.1 hxunent.1 hxunpipe.1 hxunxmlns.1 hxwls.1 xml2asc.1 hxxmlns.1 hxref.1 hxselect.1 hxnsxml.1 '/nix/store/8q2g2f5iyrh7mvz05rdai78p9ih9r9gp-html-xml-utils-7.6/share/man/man1'
-make[2]: Leaving directory '/private/tmp/nix-build-html-xml-utils-7.6.drv-0/html-xml-utils-7.6'
-make[1]: Leaving directory '/private/tmp/nix-build-html-xml-utils-7.6.drv-0/html-xml-utils-7.6'
-post-installation fixup
-gzipping man pages under /nix/store/8q2g2f5iyrh7mvz05rdai78p9ih9r9gp-html-xml-utils-7.6/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8q2g2f5iyrh7mvz05rdai78p9ih9r9gp-html-xml-utils-7.6/bin
-patching script interpreter paths in /nix/store/8q2g2f5iyrh7mvz05rdai78p9ih9r9gp-html-xml-utils-7.6
-/nix/store/8q2g2f5iyrh7mvz05rdai78p9ih9r9gp-html-xml-utils-7.6/bin/hxcite-mkbib: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
-/nix/store/8q2g2f5iyrh7mvz05rdai78p9ih9r9gp-html-xml-utils-7.6
-```
+- built on NixOS
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/create-rmi-keystore.sh -h` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/create-rmi-keystore.sh --help` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/create-rmi-keystore.sh help` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter -h` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter --help` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter -v` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter --version` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter -h` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter --help` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter-server -h` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter-server --help` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter-server -v` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter-server --version` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter-server -h` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter-server --help` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter.sh -h` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter.sh --help` got 0 exit code
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter.sh -v` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter.sh --version` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter.sh -h` and found version 4.0
+- ran `/nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0/bin/jmeter.sh --help` and found version 4.0
+- found 4.0 with grep in /nix/store/gbh1xvar82dcrjq2q8wy34bd3mzvvrsp-jmeter-4.0
+
+cc "@garbas"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35734
+base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
