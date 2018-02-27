@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.magic-wormhole: patch the call to 'locale'
-Date: Tue, 27 Feb 2018 07:58:54 +0000
-Message-ID: <35388.c368778589@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2018 08:09:42 +0000
+Message-ID: <35388.c368780978@nixpkgs.nixlore.dev>
 In-Reply-To: <35388@nixpkgs.nixlore.dev>
 References: <35388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35388#issuecomment-368778589
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35388#issuecomment-368780978
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrew-d Can you please rebase on master?
+@dotlambda - Done!
