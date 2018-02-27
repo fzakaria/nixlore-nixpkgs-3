@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.308 -> 0.309
-Date: Tue, 27 Feb 2018 03:30:17 +0000
-Message-ID: <35727.c368735600@nixpkgs.nixlore.dev>
-In-Reply-To: <35727@nixpkgs.nixlore.dev>
-References: <35727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iasl: 20170303 -> 20180209
+Date: Tue, 27 Feb 2018 03:30:32 +0000
+Message-ID: <35723.c368735648@nixpkgs.nixlore.dev>
+In-Reply-To: <35723@nixpkgs.nixlore.dev>
+References: <35723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35727#issuecomment-368735600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35723#issuecomment-368735648
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35727&attempt_id=f3ce7e9d-bfe6-4c0b-9e3c-8697365f0d5d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35723&attempt_id=06c7daa0-c229-4e9a-a2d6-22c22be1af09)
 
 Partial log (click to expand)
 ```
-Package ‘hwdata-0.309’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/hwdata/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d7l4a4lgz30by8vrnzj9a7g33vjjf620-iasl-20180209
+shrinking /nix/store/d7l4a4lgz30by8vrnzj9a7g33vjjf620-iasl-20180209/bin/iasl
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d7l4a4lgz30by8vrnzj9a7g33vjjf620-iasl-20180209/bin 
+patching script interpreter paths in /nix/store/d7l4a4lgz30by8vrnzj9a7g33vjjf620-iasl-20180209
+checking for references to /tmp/nix-build-iasl-20180209.drv-0 in /nix/store/d7l4a4lgz30by8vrnzj9a7g33vjjf620-iasl-20180209...
+/nix/store/d7l4a4lgz30by8vrnzj9a7g33vjjf620-iasl-20180209
 ```
