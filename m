@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblo: 0.26 -> 0.29
-Date: Tue, 27 Feb 2018 05:41:32 +0000
-Message-ID: <35780.c368754210@nixpkgs.nixlore.dev>
-In-Reply-To: <35780@nixpkgs.nixlore.dev>
-References: <35780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libisoburn: 1.4.4 -> 1.4.8
+Date: Tue, 27 Feb 2018 05:41:45 +0000
+Message-ID: <35774.c368754249@nixpkgs.nixlore.dev>
+In-Reply-To: <35774@nixpkgs.nixlore.dev>
+References: <35774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35780#issuecomment-368754210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35774#issuecomment-368754249
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35780&attempt_id=e101eb1b-dd5e-451d-8a2a-1a34b4ece55b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35774&attempt_id=01d1a546-b330-47db-9053-a83d0a382d6c)
 
 Partial log (click to expand)
 ```
-make[2]: Nothing to be done for 'install-exec-am'.
- /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/mkdir -p '/nix/store/1zssdn4wgz9jwfqsaksyp1v795khhdml-liblo-0.29/lib/pkgconfig'
- /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 liblo.pc '/nix/store/1zssdn4wgz9jwfqsaksyp1v795khhdml-liblo-0.29/lib/pkgconfig'
-make[2]: Leaving directory '/private/tmp/nix-build-liblo-0.29.drv-0/liblo-0.29'
-make[1]: Leaving directory '/private/tmp/nix-build-liblo-0.29.drv-0/liblo-0.29'
 post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1zssdn4wgz9jwfqsaksyp1v795khhdml-liblo-0.29/lib  /nix/store/1zssdn4wgz9jwfqsaksyp1v795khhdml-liblo-0.29/bin
-patching script interpreter paths in /nix/store/1zssdn4wgz9jwfqsaksyp1v795khhdml-liblo-0.29
-/nix/store/1zssdn4wgz9jwfqsaksyp1v795khhdml-liblo-0.29
+shrinking RPATHs of ELF executables and libraries in /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8
+shrinking /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8/bin/xorriso
+shrinking /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8/lib/libisoburn.so.1.105.0
+gzipping man pages under /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8/lib  /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8/bin 
+patching script interpreter paths in /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8
+checking for references to /tmp/nix-build-libisoburn-1.4.8.drv-0 in /nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8...
+/nix/store/wicrls5mhrpncr2012ly2l35iqrcxg19-libisoburn-1.4.8
 ```
