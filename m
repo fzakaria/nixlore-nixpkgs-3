@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: 2.3.0 -> 2.4.1
-Date: Tue, 27 Feb 2018 06:14:48 +0000
-Message-ID: <35815.c368759415@nixpkgs.nixlore.dev>
-In-Reply-To: <35815@nixpkgs.nixlore.dev>
-References: <35815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzmf: 0.0.1 -> 0.0.2
+Date: Tue, 27 Feb 2018 06:15:04 +0000
+Message-ID: <35818.c368759472@nixpkgs.nixlore.dev>
+In-Reply-To: <35818@nixpkgs.nixlore.dev>
+References: <35818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35815#issuecomment-368759415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35818#issuecomment-368759472
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35815&attempt_id=17f55546-30d8-4374-824b-2eb22993b10e)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35818&attempt_id=0e399062-abca-4671-8ba2-762a3a3e1bc5)
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/share/libwebsockets-test-server/generic-table/index.html
--- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsConfig.cmake
--- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsConfigVersion.cmake
--- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsTargets.cmake
--- Installing: /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib/cmake/libwebsockets/LibwebsocketsTargets-release.cmake
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/lib  /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1/bin
-patching script interpreter paths in /nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1
-/nix/store/rxhx1rnckvm2pdd6rrz3c20jfmiq3fax-libwebsockets-2.4.1
+Package ‘libzmf-0.0.2’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/libzmf/default.nix:19 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
