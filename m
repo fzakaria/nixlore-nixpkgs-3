@@ -1,15 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Remove deprecated sshd option: default is true
-Date: Tue, 27 Feb 2018 22:05:41 +0000
-Message-ID: <33567.c369043410@nixpkgs.nixlore.dev>
-In-Reply-To: <33567@nixpkgs.nixlore.dev>
-References: <33567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digitalbitbox: init at 2.2.2
+Date: Tue, 27 Feb 2018 22:40:22 +0000
+Message-ID: <33787.merged.1519771222@nixpkgs.nixlore.dev>
+In-Reply-To: <33787@nixpkgs.nixlore.dev>
+References: <33787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33567#issuecomment-369043410
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33787
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, forgot about this, can we persuade someone to merge it?
+Merged into master as e41ca3b34767cc13d4e990f6b005360b433d88ca.
