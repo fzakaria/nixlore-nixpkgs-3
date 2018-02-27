@@ -1,29 +1,84 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: 0.7.1 -> 0.7.3
-Date: Tue, 27 Feb 2018 05:24:47 +0000
-Message-ID: <35757.c368751638@nixpkgs.nixlore.dev>
-In-Reply-To: <35757@nixpkgs.nixlore.dev>
-References: <35757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt: 3.10.0 -> 4.0.0
+Date: Tue, 27 Feb 2018 05:25:09 +0000
+Message-ID: <35813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35757#issuecomment-368751638
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35813
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35757&attempt_id=5179b5b4-ccf3-4062-9827-b18b31ba7647)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3
-shrinking /nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3/bin/latte-dock
-shrinking /nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3/lib/qt-5.10/qml/org/kde/latte/liblattedockplugin.so
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3/lib  /nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3/bin
-patching script interpreter paths in /nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3
-checking for references to /build in /nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/i6w7jij1iijlc2xy7wkbipxs4k2l86n2-latte-dock-0.7.3
-```
+- built on NixOS
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-pki-validate -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-pki-validate --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-pki-validate -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-pki-validate --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-pki-validate -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-pki-validate --help` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virsh -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virsh --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virsh help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virsh -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virsh -v` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virsh --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-admin -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-admin --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-admin help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-admin -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-admin -v` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-admin --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-admin version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-login-shell -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-login-shell --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-login-shell -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-login-shell --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-login-shell -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-login-shell --help` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-host-validate -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-host-validate --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-host-validate -v` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-host-validate --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-host-validate -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-host-validate --help` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-xml-validate -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-xml-validate --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-xml-validate -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-xml-validate --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-xml-validate -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virt-xml-validate --help` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/.libvirtd-wrapped -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/.libvirtd-wrapped --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/.libvirtd-wrapped -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/.libvirtd-wrapped --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/.libvirtd-wrapped -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/.libvirtd-wrapped --help` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/libvirtd -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/libvirtd --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/libvirtd -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/libvirtd --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/libvirtd -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/libvirtd --help` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlockd -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlockd --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlockd -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlockd --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlockd -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlockd --help` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlogd -h` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlogd --help` got 0 exit code
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlogd -V` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlogd --version` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlogd -h` and found version 4.0.0
+- ran `/nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0/bin/virtlogd --help` and found version 4.0.0
+- found 4.0.0 with grep in /nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0
+- found 4.0.0 in filename of file in /nix/store/640xi03pfzc488bg99b35xvicdqa60l5-libvirt-4.0.0
+
+cc "@fpletz"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35813
+base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
