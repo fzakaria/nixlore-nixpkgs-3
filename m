@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbpfan: 2.0.1 -> 2.0.2
-Date: Tue, 27 Feb 2018 14:35:08 +0000
-Message-ID: <35875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbpfan: 2.0.1 -> 2.0.2
+Date: Tue, 27 Feb 2018 14:35:09 +0000
+Message-ID: <35875.patch.e01ecc288a02@nixpkgs.nixlore.dev>
+In-Reply-To: <35875@nixpkgs.nixlore.dev>
+References: <35875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35875/commits/e01ecc288a02cdf4c87c6ac00500c03dbba57ec9
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,26 @@ Semi-automatic update. These checks were performed:
 - found 2.0.2 in filename of file in /nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2
 
 cc "@cstrahan"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35875
-base-commit: 6a101342051182e66587249cfd8c4800b0746c82
+ pkgs/os-specific/linux/mbpfan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/mbpfan/default.nix b/pkgs/os-specific/linux/mbpfan/default.nix
+index 200654909c28..a825314683ea 100644
+--- a/pkgs/os-specific/linux/mbpfan/default.nix
++++ b/pkgs/os-specific/linux/mbpfan/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mbpfan-${version}";
+-  version = "2.0.1";
++  version = "2.0.2";
+   src = fetchFromGitHub {
+     owner = "dgraziotin";
+     repo = "mbpfan";
+     rev = "v${version}";
+-    sha256 = "1iri1py9ym0zz7fcacbf0d9y3i3ay77jmajckchagamkfha16zyp";
++    sha256 = "1l8fj92jxfp0sldvznsdsm3pn675b35clq3371h6d5wk4jx67fvg";
+   };
+   installPhase = ''
+     mkdir -p $out/bin $out/etc
