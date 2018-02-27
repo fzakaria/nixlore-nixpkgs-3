@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libevdev: 1.5.7 -> 1.5.8
-Date: Tue, 27 Feb 2018 10:00:12 +0000
-Message-ID: <35762.c368815335@nixpkgs.nixlore.dev>
-In-Reply-To: <35762@nixpkgs.nixlore.dev>
-References: <35762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsyncd: 2.1.6 -> 2.2.2
+Date: Tue, 27 Feb 2018 10:00:52 +0000
+Message-ID: <35828.merged.1519725652@nixpkgs.nixlore.dev>
+In-Reply-To: <35828@nixpkgs.nixlore.dev>
+References: <35828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35762#issuecomment-368815335
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35828
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35762&attempt_id=5af12c2f-1de8-4560-92bb-301f26ed217a)
-
-Partial log (click to expand)
-```
-Package ‘libevdev-1.5.8’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libevdev/default.nix:14 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Merged into master as b7d9c4f392136343924a3766e9eaad55ddd9b555.
