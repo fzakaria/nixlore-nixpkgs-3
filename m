@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/89] hiawatha: 10.5 -> 10.7
-Date: Tue, 27 Feb 2018 14:32:00 +0000
-Message-ID: <35868.patch.741c261cf711@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/89] httplab: 0.1.0 -> 0.3.0
+Date: Tue, 27 Feb 2018 14:32:01 +0000
+Message-ID: <35868.patch.70895f286d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/741c261cf7116984ec97f5edee42e449a772beee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/70895f286d6fbefc629834be080850c343f7da2e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +15,34 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/ssi-cgi -h` got 0 exit code
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/ssi-cgi -v` and found version 10.7
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/ssi-cgi -h` and found version 10.7
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/hiawatha -h` got 0 exit code
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/hiawatha -v` and found version 10.7
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/hiawatha -h` and found version 10.7
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/wigwam -h` got 0 exit code
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/wigwam -v` and found version 10.7
-- ran `/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin/wigwam -h` and found version 10.7
-- found 10.7 with grep in /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7
-- found 10.7 in filename of file in /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7
+- ran `/nix/store/xcj03lcwy88k0kv4mymsimgjmzjxwgdn-httplab-0.3.0-bin/bin/httplab --version` and found version 0.3.0
+- found 0.3.0 with grep in /nix/store/xcj03lcwy88k0kv4mymsimgjmzjxwgdn-httplab-0.3.0-bin
+- found 0.3.0 in filename of file in /nix/store/xcj03lcwy88k0kv4mymsimgjmzjxwgdn-httplab-0.3.0-bin
 
-cc "@ndowens"
+cc "@pradeepchhetri @ehmry @lethalman"
 ---
- pkgs/servers/http/hiawatha/default.nix | 4 ++--
+ pkgs/tools/networking/httplab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-index 2267c07e6f98..99900bbdb3ea 100644
---- a/pkgs/servers/http/hiawatha/default.nix
-+++ b/pkgs/servers/http/hiawatha/default.nix
-@@ -12,11 +12,11 @@ assert enableSSL -> openssl !=null;
+diff --git a/pkgs/tools/networking/httplab/default.nix b/pkgs/tools/networking/httplab/default.nix
+index fb50ddc9eb4e..8ec0ce2847dd 100644
+--- a/pkgs/tools/networking/httplab/default.nix
++++ b/pkgs/tools/networking/httplab/default.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation rec {
-   name = "hiawatha-${version}";
--  version = "10.5";
-+  version = "10.7";
+ buildGoPackage rec {
+   name = "httplab-${version}";
+-  version = "0.1.0";
++  version = "0.3.0";
+   rev = "v${version}";
  
-   src = fetchurl {
-     url = "https://github.com/hsleisink/hiawatha/archive/v${version}.tar.gz";
--    sha256 = "11nqdmmhq1glgsiza8pfh69wmpgwl51vb3xijmpcxv63a7ywp4fj";
-+    sha256 = "1k0vgpfkmdxmkimq4ab70cqwhj5qwr4pzq7nnv957ah8cw2ijy1z";
+   goPackagePath = "github.com/gchaincl/httplab";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "gchaincl";
+     repo = "httplab";
+     inherit rev;
+-    sha256 = "19d0aasaxayvw25m9n2gahyq590dwym7k0fng8pqvrgc2mpl0ncw";
++    sha256 = "1q9rp43z59nryfm79gci5a1gmqw552rqd4cki81rymbj3f6xvrf9";
    };
  
-   buildInputs =  [ cmake libxslt zlib libxml2 ] ++ stdenv.lib.optional enableSSL openssl ;
+   meta = with stdenv.lib; {
