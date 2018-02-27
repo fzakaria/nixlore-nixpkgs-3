@@ -1,54 +1,42 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] displaylink: 1.3.52 -> 4.1.9
+Subject: [PATCH 1/1] libinfinity: 0.6.5 -> 0.7.1
 Date: Tue, 27 Feb 2018 04:42:30 +0000
-Message-ID: <35775.patch.4db787b1b15b@nixpkgs.nixlore.dev>
-In-Reply-To: <35775@nixpkgs.nixlore.dev>
-References: <35775@nixpkgs.nixlore.dev>
+Message-ID: <35776.patch.868ac010a24f@nixpkgs.nixlore.dev>
+In-Reply-To: <35776@nixpkgs.nixlore.dev>
+References: <35776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35775/commits/4db787b1b15bfad87ee385def6f5e7618f353135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35776/commits/868ac010a24feb48dfe3b46d9b0c0813c55f4da6
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #34194.
----
- pkgs/os-specific/linux/displaylink/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Semi-automatic update. These checks were performed:
 
-diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-index f561a65ea5ca..55be85d33f05 100644
---- a/pkgs/os-specific/linux/displaylink/default.nix
-+++ b/pkgs/os-specific/linux/displaylink/default.nix
-@@ -11,17 +11,17 @@ let
+- built on NixOS
+- found 0.7.1 with grep in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
+- found 0.7.1 in filename of file in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
+
+cc "@phreedom"
+---
+ pkgs/development/libraries/libinfinity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libinfinity/default.nix b/pkgs/development/libraries/libinfinity/default.nix
+index 835c7d6f2262..9bbb8f0e129d 100644
+--- a/pkgs/development/libraries/libinfinity/default.nix
++++ b/pkgs/development/libraries/libinfinity/default.nix
+@@ -12,10 +12,10 @@ let
  
  in stdenv.mkDerivation rec {
-   name = "displaylink-${version}";
--  version = "1.3.52";
-+  version = "4.1.9";
  
-   src = requireFile rec {
-     name = "displaylink.zip";
--    sha256 = "0ridpsxcf761vym0nlpq702qa46ynddzci17bjmyax2pph7khr0k";
-+    sha256 = "d762145014df7fea8ca7af12206a077d73d8e7f2259c8dc2ce7e5fb1e69ef9a3";
-     message = ''
-       In order to install the DisplayLink drivers, you must first
-       comply with DisplayLink's EULA and download the binaries and
-       sources from here:
+-  name = "libinfinity-0.6.5";
++  name = "libinfinity-0.7.1";
+   src = fetchurl {
+     url = "http://releases.0x539.de/libinfinity/${name}.tar.gz";
+-    sha256 = "1idsxb6rz4i55g3vi2sv7hmm57psbccpb57yc4jgphaq6ydgqsr6";
++    sha256 = "1jw2fhrcbpyz99bij07iyhy9ffyqdn87vl8cb1qz897y3f2f0vk2";
+   };
  
--      http://www.displaylink.com/downloads/file?id=744
-+      http://www.displaylink.com/downloads/file?id=1087
- 
-       Once you have downloaded the file, please use the following
-       commands and re-run the installation:
-@@ -57,6 +57,9 @@ in stdenv.mkDerivation rec {
-     fixupPhase
-   '';
- 
-+  dontStrip = true;
-+  dontPatchELF = true;
-+
-   meta = with stdenv.lib; {
-     description = "DisplayLink DL-5xxx, DL-41xx and DL-3x00 Driver for Linux";
-     platforms = [ "x86_64-linux" "i686-linux" ];
+   nativeBuildInputs = [ pkgconfig ];
