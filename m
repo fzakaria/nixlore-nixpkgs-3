@@ -1,35 +1,57 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Solving #30396
-Date: Tue, 27 Feb 2018 19:20:43 +0000
-Message-ID: <35896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Solving #30396
+Date: Tue, 27 Feb 2018 19:20:44 +0000
+Message-ID: <35896.patch.9580f22115dc@nixpkgs.nixlore.dev>
+In-Reply-To: <35896@nixpkgs.nixlore.dev>
+References: <35896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35896/commits/9580f22115dc602ad66b318755937c5444f37d3f
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/30396
-DR:
-When setting `services.emacs.enable = true;`, a custom shell script to start `emacsclient`, namely `emacseditor` is build. This PR adds the generation of `.desktop` to `/share/applications/`, so that `emacseditor` can be run from an ordinary GUI program launcher.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/editors/emacs.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35896
-base-commit: 03eb06ae6ee1549c8cee758390007699f4eaddbb
+diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
+index 2c5a0c4849ef..d61e7e7233eb 100644
+--- a/nixos/modules/services/editors/emacs.nix
++++ b/nixos/modules/services/editors/emacs.nix
+@@ -15,6 +15,25 @@ let
+     fi
+   '';
+ 
++desktopApplicationFile = pkgs.writeTextFile {
++  name = "emacsclient.desktop";
++  destination = "/share/applications/emacsclient.desktop";
++  text = ''
++[Desktop Entry]
++Name=Emacsclient
++GenericName=Text Editor
++Comment=Edit text
++MimeType=text/english;text/plain;text/x-makefile;text/x-c++hdr;text/x-c++src;text/x-chdr;text/x-csrc;text/x-java;text/x-moc;text/x-pascal;text/x-tcl;text/x-tex;application/x-shellscript;text/x-c;text/x-c++;
++Exec=emacseditor %F
++Icon=emacs
++Type=Application
++Terminal=false
++Categories=Development;TextEditor;
++StartupWMClass=Emacs
++Keywords=Text;Editor;
++'';
++};
++
+ in {
+ 
+   options.services.emacs = {
+@@ -74,7 +93,7 @@ in {
+       };
+     } // optionalAttrs cfg.enable { wantedBy = [ "default.target" ]; };
+ 
+-    environment.systemPackages = [ cfg.package editorScript ];
++    environment.systemPackages = [ cfg.package editorScript desktopApplicationFile ];
+ 
+     environment.variables = {
+       # This is required so that GTK applications launched from Emacs
