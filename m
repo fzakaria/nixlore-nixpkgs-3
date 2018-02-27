@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hugin: 2017.0.0 -> 2018.0.0
-Date: Tue, 27 Feb 2018 03:30:32 +0000
-Message-ID: <35728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugin: 2017.0.0 -> 2018.0.0
+Date: Tue, 27 Feb 2018 03:30:33 +0000
+Message-ID: <35728.patch.40e23914741c@nixpkgs.nixlore.dev>
+In-Reply-To: <35728@nixpkgs.nixlore.dev>
+References: <35728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35728/commits/40e23914741c4f5ecac8d151c3d468acbac9f428
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -229,7 +231,25 @@ Semi-automatic update. These checks were performed:
 - found 2018.0.0 in filename of file in /nix/store/6knfac5rmb7yigrf82az7yrb4y27lrfn-hugin-2018.0.0
 
 cc "@viric @hrdinka"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35728
-base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
+ pkgs/applications/graphics/hugin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
+index 9acd8357cb71..50440ad8e42b 100644
+--- a/pkgs/applications/graphics/hugin/default.nix
++++ b/pkgs/applications/graphics/hugin/default.nix
+@@ -5,11 +5,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "hugin-2017.0.0";
++  name = "hugin-2018.0.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/hugin/${name}.tar.bz2";
+-    sha256 = "02a6rlwp20jdn5jdsyg3c7liljr10c3jfdkxiv9mkf9jgyi6wr46";
++    sha256 = "1jv5wpqbq49fhbl5g521g1qxhdm1rm7acxd18fr3n3n5d830vbyk";
+   };
+ 
+   buildInputs = [
