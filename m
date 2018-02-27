@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kapacitor: 1.0.0 -> 1.4.0
-Date: Tue, 27 Feb 2018 03:48:11 +0000
-Message-ID: <35739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kapacitor: 1.0.0 -> 1.4.0
+Date: Tue, 27 Feb 2018 03:48:12 +0000
+Message-ID: <35739.patch.e4c9cc2344e6@nixpkgs.nixlore.dev>
+In-Reply-To: <35739@nixpkgs.nixlore.dev>
+References: <35739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35739/commits/e4c9cc2344e6417b21de39a6f59b24ba4f6ef487
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,29 @@ Semi-automatic update. These checks were performed:
 - found 1.4.0 in filename of file in /nix/store/zc5x872jh6g02y47rfa2giw7wjypnq12-kapacitor-1.4.0-bin
 
 cc "@offline @ehmry @lethalman"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35739
-base-commit: c556c333cb6b86d0d42eea84cc379fbe30a0461b
+ pkgs/servers/monitoring/kapacitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/kapacitor/default.nix b/pkgs/servers/monitoring/kapacitor/default.nix
+index 804826941f21..409801e8b7dc 100644
+--- a/pkgs/servers/monitoring/kapacitor/default.nix
++++ b/pkgs/servers/monitoring/kapacitor/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "kapacitor-${version}";
+-  version = "1.0.0";
++  version = "1.4.0";
+ 
+   goPackagePath = "github.com/influxdata/kapacitor";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "influxdata";
+     repo = "kapacitor";
+     rev = "v${version}";
+-    sha256 = "14l9bhj6qdif79s4dyqqbnjgj3m4iarvw0ckld1wdhpdgvl8w9qh";
++    sha256 = "1qanf7qljzqqkyw2cdazg0ll13q8a3fs3sqydcgfbgpdmf707sj2";
+   };
+ 
+   meta = with lib; {
