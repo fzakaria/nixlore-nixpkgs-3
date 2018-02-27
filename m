@@ -1,71 +1,30 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/89] treewide: Remove references to nodejs-4_x
-Date: Tue, 27 Feb 2018 14:32:39 +0000
-Message-ID: <35868.patch.a1835b9924d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/89] opa: Build using nodejs-6_x
+Date: Tue, 27 Feb 2018 14:32:40 +0000
+Message-ID: <35868.patch.2da3be709bb1@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/a1835b9924d3786170a7df3347f58d84ab09f455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/2da3be709bb120987e6771975891642d1e9a0f44
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/node-packages/generate.sh    | 1 -
- pkgs/development/web/remarkjs/nodepkgs.nix    | 4 ++--
- pkgs/servers/web-apps/pump.io/composition.nix | 4 ++--
- 3 files changed, 4 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
-index 5ce63dd882fe..c3aa741ef806 100755
---- a/pkgs/development/node-packages/generate.sh
-+++ b/pkgs/development/node-packages/generate.sh
-@@ -2,6 +2,5 @@
- #! nix-shell -i bash -p nodePackages.node2nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b074886b0b12..da28d20ef81c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6599,7 +6599,6 @@ with pkgs;
+   ocsigen-i18n = callPackage ../development/tools/ocaml/ocsigen-i18n { };
  
- rm -f node-env.nix
--node2nix -i node-packages-v4.json -o node-packages-v4.nix -c composition-v4.nix
- node2nix -6 -i node-packages-v6.json -o node-packages-v6.nix -c composition-v6.nix
- node2nix -8 -i node-packages-v8.json -o node-packages-v8.nix -c composition-v8.nix
-diff --git a/pkgs/development/web/remarkjs/nodepkgs.nix b/pkgs/development/web/remarkjs/nodepkgs.nix
-index 751638e02da8..dde8ada0db93 100644
---- a/pkgs/development/web/remarkjs/nodepkgs.nix
-+++ b/pkgs/development/web/remarkjs/nodepkgs.nix
-@@ -2,7 +2,7 @@
+   opa = callPackage ../development/compilers/opa {
+-    nodejs = nodejs-4_x;
+     ocamlPackages = ocamlPackages_4_02;
+   };
  
- {pkgs ? import <nixpkgs> {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-4_x"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-6_x"}:
- 
- let
-   nodeEnv = import ../../node-packages/node-env.nix {
-@@ -13,4 +13,4 @@ in
- import ./node-packages.nix {
-   inherit (pkgs) fetchurl fetchgit;
-   inherit nodeEnv;
--}
-\ No newline at end of file
-+}
-diff --git a/pkgs/servers/web-apps/pump.io/composition.nix b/pkgs/servers/web-apps/pump.io/composition.nix
-index ee4dab5ad64a..da8cc0e73b13 100644
---- a/pkgs/servers/web-apps/pump.io/composition.nix
-+++ b/pkgs/servers/web-apps/pump.io/composition.nix
-@@ -2,7 +2,7 @@
- 
- {pkgs ? import <nixpkgs> {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-4_x"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-6_x"}:
- 
- let
-   nodeEnv = import ../../../development/node-packages/node-env.nix {
-@@ -13,4 +13,4 @@ in
- import ./node-packages.nix {
-   inherit (pkgs) fetchurl fetchgit;
-   inherit nodeEnv;
--}
-\ No newline at end of file
-+}
