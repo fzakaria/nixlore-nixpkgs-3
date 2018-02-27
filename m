@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/89] convmv: 1.15 -> 2.04
-Date: Tue, 27 Feb 2018 14:31:52 +0000
-Message-ID: <35868.patch.307d09cb1d05@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/89] entr: 3.9 -> 4.0
+Date: Tue, 27 Feb 2018 14:31:53 +0000
+Message-ID: <35868.patch.1130b661be91@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/307d09cb1d055beb78212a5eedb32c0d984f79c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/1130b661be918397d12bb4da6325cf621d3f52c9
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +15,27 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 2.04 with grep in /nix/store/sfw526iv7av4agb4s2kbpy6882vk8h8x-convmv-2.04
-- found 2.04 in filename of file in /nix/store/sfw526iv7av4agb4s2kbpy6882vk8h8x-convmv-2.04
+- found 4.0 with grep in /nix/store/c0571y53r1krsbg57vn8pwg9sfm7wcxq-entr-4.0
+- found 4.0 in filename of file in /nix/store/c0571y53r1krsbg57vn8pwg9sfm7wcxq-entr-4.0
 ---
- pkgs/tools/misc/convmv/default.nix | 4 ++--
+ pkgs/tools/misc/entr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/convmv/default.nix b/pkgs/tools/misc/convmv/default.nix
-index 6a76906a805f..e6ff7e99353b 100644
---- a/pkgs/tools/misc/convmv/default.nix
-+++ b/pkgs/tools/misc/convmv/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl }:
+diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
+index d37655134c55..b8791f5f32a2 100644
+--- a/pkgs/tools/misc/entr/default.nix
++++ b/pkgs/tools/misc/entr/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  name = "convmv-1.15";
-+  name = "convmv-2.04";
+   name = "entr-${version}";
+-  version = "3.9";
++  version = "4.0";
  
    src = fetchurl {
-     url = "http://www.j3e.de/linux/convmv/${name}.tar.gz";
--    sha256 = "0daiiapsrca8zlbmlz2kw2fn4vmkh48cblb70h08idchhk3sw5f3";
-+    sha256 = "075xn1ill26hbhg4nl54sp75b55db3ikl7lvhqb9ijvkpi67j6yy";
+     url = "http://entrproject.org/code/${name}.tar.gz";
+-    sha256 = "0xk8y8asy0wxi5jx03c521p9919gjr8053lxpfzn83jkmqc8zmq2";
++    sha256 = "12vc3xp0z0abmsy5kbix0wmn0sca39c8miyga6cijydi128zxm2a";
    };
  
-   preBuild=''
+   postPatch = ''
