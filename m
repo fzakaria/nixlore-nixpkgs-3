@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgme: 0.6.1 -> 0.6.2
-Date: Tue, 27 Feb 2018 04:32:47 +0000
-Message-ID: <35771.patch.826b8fb9adac@nixpkgs.nixlore.dev>
-In-Reply-To: <35771@nixpkgs.nixlore.dev>
-References: <35771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgsf: 1.14.41 -> 1.14.42
+Date: Tue, 27 Feb 2018 04:33:13 +0000
+Message-ID: <35772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35771/commits/826b8fb9adac1223655eea5f4f368d361728751c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35772
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,32 +13,23 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 0.6.2 with grep in /nix/store/md3caddisps4xfvxh7ywmb2gdcpmcv4z-libgme-0.6.2
-- found 0.6.2 in filename of file in /nix/store/md3caddisps4xfvxh7ywmb2gdcpmcv4z-libgme-0.6.2
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf -h` got 0 exit code
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf --help` got 0 exit code
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf help` got 0 exit code
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf -v` and found version 1.14.42
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf --version` and found version 1.14.42
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf -h` and found version 1.14.42
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf --help` and found version 1.14.42
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf-vba-dump -h` got 0 exit code
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf-vba-dump --help` got 0 exit code
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf-vba-dump help` got 0 exit code
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf-office-thumbnailer -h` got 0 exit code
+- ran `/nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin/gsf-office-thumbnailer --help` got 0 exit code
+- found 1.14.42 with grep in /nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42
+- found 1.14.42 in filename of file in /nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42
 
-cc "@lheckemann"
+cc "@lovek323"
+
 ---
- pkgs/development/libraries/audio/libgme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/audio/libgme/default.nix b/pkgs/development/libraries/audio/libgme/default.nix
-index 9a87e31cbd29..ac6f0470a0a8 100644
---- a/pkgs/development/libraries/audio/libgme/default.nix
-+++ b/pkgs/development/libraries/audio/libgme/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromBitbucket, cmake }:
- let
--  version = "0.6.1";
-+  version = "0.6.2";
- in stdenv.mkDerivation {
-   name = "libgme-${version}";
- 
-@@ -16,7 +16,7 @@ in stdenv.mkDerivation {
-     owner = "mpyne";
-     repo = "game-music-emu";
-     rev = version;
--    sha256 = "04vwpv3pmjcil1jw5vcnlg45nch5awqs06y3xqdlp3ibx5i4k199";
-+    sha256 = "00vlbfk5h99dq5rbwxk20dv72dig6wdwpgf83q451avsscky0jvk";
-   };
- 
-   buildInputs = [ cmake ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/35772
+base-commit: 242b8139bc1c792d4a331a8ca4c5effe88e8ec9b
