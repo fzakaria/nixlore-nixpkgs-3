@@ -1,37 +1,37 @@
 From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] girara: 0.2.7 -> 0.2.8
-Date: Tue, 27 Feb 2018 15:38:22 +0000
-Message-ID: <35880.patch.43a9105a7d58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] zathura-core: 0.3.7 -> 0.3.8
+Date: Tue, 27 Feb 2018 15:38:23 +0000
+Message-ID: <35880.patch.3338b50a88d8@nixpkgs.nixlore.dev>
 In-Reply-To: <35880@nixpkgs.nixlore.dev>
 References: <35880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35880/commits/43a9105a7d58802f56eb129083225bd34a8a02f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35880/commits/3338b50a88d84025fe5ff60f58afda09503731d3
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b28348dd74d7c6b57c09c683527e12b2e2d89bc7)
+(cherry picked from commit bac6e8e4d64eb14eb4fa65e86713fd3bd3daff81)
 ---
- pkgs/applications/misc/girara/default.nix | 4 ++--
+ pkgs/applications/misc/zathura/core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
-index cef8640d958f..2bca5ffb448f 100644
---- a/pkgs/applications/misc/girara/default.nix
-+++ b/pkgs/applications/misc/girara/default.nix
-@@ -6,11 +6,11 @@ assert withBuildColors -> ncurses != null;
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index a646cd10b6df..2e0f22f3e522 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -10,11 +10,11 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   name = "girara-${version}";
--  version = "0.2.7";
-+  version = "0.2.8";
+   name    = "zathura-core-${version}";
+-  version = "0.3.7";
++  version = "0.3.8";
  
    src = fetchurl {
-     url    = "http://pwmt.org/projects/girara/download/${name}.tar.gz";
--    sha256 = "1r9jbhf9n40zj4ddqv1q5spijpjm683nxg4hr5lnir4a551s7rlq";
-+    sha256 = "18wss3sak3djip090v2vdbvq1mvkwcspfswc87zbvv3magihan98";
+     url    = "http://pwmt.org/projects/zathura/download/zathura-${version}.tar.gz";
+-    sha256 = "1w0g74dq4z2vl3f99s2gkaqrb5pskgzig10qhbxj4gq9yj4zzbr2";
++    sha256 = "0dz5pky3vmf3s2cp2rv1c099gb1s49p9xlgm3ghyy4pzyxc8bgs6";
    };
  
-   preConfigure = ''
+   icon = ./icon.xpm;
