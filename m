@@ -1,29 +1,54 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sondr3" <sondr3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbm: 1.14 -> 1.14.1
-Date: Tue, 27 Feb 2018 10:39:55 +0000
-Message-ID: <35705.c368826431@nixpkgs.nixlore.dev>
-In-Reply-To: <35705@nixpkgs.nixlore.dev>
-References: <35705@nixpkgs.nixlore.dev>
+Subject: LuaLaTex fails due to segmentation fault/missing lualatex.fmt
+Date: Tue, 27 Feb 2018 10:44:27 +0000
+Message-ID: <35839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35705#issuecomment-368826431
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35839
+X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35705&attempt_id=1e83c0b4-4469-47c6-95d5-51388f0497ab)
+## Issue description
+I've installed the full TeX Live (2017) package and I keep getting an error when I try to run it with LuaLaTeX. With PDFLaTeX and XeTeX it works fine, but I'm using some packages and scripts that only work with LuaLaTeX. When I run it I get this error:
+```shell
+Transcript written on lualatex.log.
+sh: line 1: 24024 Segmentation fault      luatex -ini -jobname=lualatex -progname=lualatex lualatex.ini 1>&2 < /dev/null
+mktexfmt [ERROR]: running `luatex -ini   -jobname=lualatex -progname=lualatex lualatex.ini >&2 </dev/null' return status 139
+mktexfmt [ERROR]: return error due to options --strict
+mktexfmt [INFO]: Disabled formats: 6
+mktexfmt [INFO]: Not selected formats: 43
+mktexfmt [INFO]: Failed to build: 1 (luatex/lualatex)
+mktexfmt [INFO]: Total formats: 50
+mktexfmt [INFO]: exiting with status 1
+I can't find the format file `lualatex.fmt'!
+```
+If I run `lualatex -ini lualatex.ini` in the directory that I'm working in however the document compiles, but then I get another error:
+```shell
+fish: “lualatex MNF130WeeklyAssignment…” terminated by signal SIGSEGV (Address boundary error)
+```
+If I run it in Bash then I get a segmentation fault instead.
 
-Partial log (click to expand)
+### Steps to reproduce
+1. Install `nixos.texlive.combined.scheme-full`
+2. Try to use LuaLaTeX on any .tex file
+3. The errors occur
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```shell
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.82, NixOS, 17.09.3031.d09e425aea3 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3076.38d7371dddd, unstable-18.03pre129212.098c7f3d945"`
+ - channels(sondre): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
-cannot build derivation ‘/nix/store/4wbj5ipf3v2ckm40ffrc8gsn2rs5fd0r-perl-5.24.3.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/27ynssd8l7ycwaznnl5bv69j6g12d5pd-pkg-config-0.29.2.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/s5aizwn66yhyibxfh3d12xpd84z27lwi-openssl-1.0.2n.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/alblxqa7q6qjb1d7a4bqwhc8j3akzyz4-libkrb5-1.15.2.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/fnpcab60r0xdr7xwrpljyzpxvjz1zq6l-libssh2-1.8.0.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/bqbvihsg679f5hpzhxm5nhcvlbadyi2k-nghttp2-1.24.0.drv’: 6 dependencies couldn't be built
-cannot build derivation ‘/nix/store/mw4xi7qa96dl9fh0gi1rkpxa1b6vinx1-curl-7.58.0.drv’: 8 dependencies couldn't be built
-cannot build derivation ‘/nix/store/2sf4lvm87jqmprbms7xqvql249yjlvv4-gdbm-1.14.1.tar.gz.drv’: 4 dependencies couldn't be built
-cannot build derivation ‘/nix/store/6yx35z2g1q9ayxmbx83jg7x985zf5d3g-gdbm-1.14.1.drv’: 3 dependencies couldn't be built
-error: build of ‘/nix/store/6yx35z2g1q9ayxmbx83jg7x985zf5d3g-gdbm-1.14.1.drv’ failed
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35839
