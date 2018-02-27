@@ -1,15 +1,15 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-gpt-auto-generator fails when switching configurations
-Date: Tue, 27 Feb 2018 15:12:33 +0000
-Message-ID: <35681.reopened.1519744353@nixpkgs.nixlore.dev>
-In-Reply-To: <35681@nixpkgs.nixlore.dev>
-References: <35681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mairix: 0.23 -> 0.24
+Date: Tue, 27 Feb 2018 15:15:23 +0000
+Message-ID: <35878.merged.1519744523@nixpkgs.nixlore.dev>
+In-Reply-To: <35878@nixpkgs.nixlore.dev>
+References: <35878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35681
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35878
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as fb24b7e1ddf119c3a6869d73f0169b323849d53e.
