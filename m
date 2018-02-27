@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kid3: 3.4.2 -> 3.5.1
-Date: Tue, 27 Feb 2018 03:51:17 +0000
-Message-ID: <35742.patch.2e55a16b5c88@nixpkgs.nixlore.dev>
-In-Reply-To: <35742@nixpkgs.nixlore.dev>
-References: <35742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.50 -> 21.52
+Date: Tue, 27 Feb 2018 03:51:49 +0000
+Message-ID: <35726.c368738791@nixpkgs.nixlore.dev>
+In-Reply-To: <35726@nixpkgs.nixlore.dev>
+References: <35726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35742/commits/2e55a16b5c88139c16c92326b129515a03dd26c6
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35726#issuecomment-368738791
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35726&attempt_id=680bbe7a-44c0-4598-93e0-762cf9a4de1e)
 
-- built on NixOS
-- ran `/nix/store/lnz0zqq75d7dpmaqj1g7i5yda4v12idl-kid3-3.5.1/bin/kid3-cli -h` got 0 exit code
-- ran `/nix/store/lnz0zqq75d7dpmaqj1g7i5yda4v12idl-kid3-3.5.1/bin/kid3-cli --help` got 0 exit code
-- ran `/nix/store/lnz0zqq75d7dpmaqj1g7i5yda4v12idl-kid3-3.5.1/bin/kid3-cli -h` and found version 3.5.1
-- ran `/nix/store/lnz0zqq75d7dpmaqj1g7i5yda4v12idl-kid3-3.5.1/bin/kid3-cli --help` and found version 3.5.1
-- found 3.5.1 with grep in /nix/store/lnz0zqq75d7dpmaqj1g7i5yda4v12idl-kid3-3.5.1
-- found 3.5.1 in filename of file in /nix/store/lnz0zqq75d7dpmaqj1g7i5yda4v12idl-kid3-3.5.1
-
-cc "@AndersonTorres"
----
- pkgs/applications/audio/kid3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/kid3/default.nix b/pkgs/applications/audio/kid3/default.nix
-index b5197af64092..24421b527e16 100644
---- a/pkgs/applications/audio/kid3/default.nix
-+++ b/pkgs/applications/audio/kid3/default.nix
-@@ -10,11 +10,11 @@
- stdenv.mkDerivation rec {
- 
-   name = "kid3-${version}";
--  version = "3.4.2";
-+  version = "3.5.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/kid3/kid3/${version}/${name}.tar.gz";
--    sha256 = "0gka4na583015jyqva18g85q7vnkjdk0iji2jp88di3kpvqhf1sw";
-+    sha256 = "09iryxnhg8d9q36a4brb25bqkjprkx5kl0x7vyy82gxivqk0ihl8";
-   };
- 
-   buildInputs = with stdenv.lib;
+Partial log (click to expand)
+```
+shrinking /nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52/bin/mk_isdnhwdb
+shrinking /nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52/bin/check_hd
+shrinking /nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52/bin/hwinfo
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52/lib  /nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52/bin
+patching script interpreter paths in /nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52
+/nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52/bin/getsysinfo: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52/bin/convert_hd: interpreter directive changed from " /usr/bin/perl" to "/nix/store/g1naqig0jxakwmf8688d95xfm8xch4dm-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52...
+/nix/store/2bcbhdbfzj4sxv3f7nbrlc6zr22nqd69-hwinfo-21.52
+```
