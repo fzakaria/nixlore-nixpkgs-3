@@ -1,29 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-parser: 2.7.0 -> 2.8.0
-Date: Tue, 27 Feb 2018 03:32:45 +0000
-Message-ID: <35731.c368735968@nixpkgs.nixlore.dev>
-In-Reply-To: <35731@nixpkgs.nixlore.dev>
-References: <35731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] html-xml-utils: 7.1 -> 7.6
+Date: Tue, 27 Feb 2018 03:32:52 +0000
+Message-ID: <35732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35731#issuecomment-368735968
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35732
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35731&attempt_id=d2af1151-d2c3-4370-b707-a871759efbec)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-  CC(target) out/Release/obj.target/test-strict/test.o
-  LINK(target) out/Release/test-strict
-installing
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zi5ccms41d0g2y6cazb8yyqvib1fyi4q-http-parser-2.8.0/lib
-patching script interpreter paths in /nix/store/zi5ccms41d0g2y6cazb8yyqvib1fyi4q-http-parser-2.8.0
-/nix/store/zi5ccms41d0g2y6cazb8yyqvib1fyi4q-http-parser-2.8.0/lib/libhttp_parser_strict.dylib: fixing dylib
-/nix/store/zi5ccms41d0g2y6cazb8yyqvib1fyi4q-http-parser-2.8.0/lib/libhttp_parser.dylib: fixing dylib
-/nix/store/zi5ccms41d0g2y6cazb8yyqvib1fyi4q-http-parser-2.8.0
-```
+- built on NixOS
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxaddid -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxcite -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxextract --help` got 0 exit code
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxextract help` got 0 exit code
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxextract -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxcopy -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxincl -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxnum -V` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxnum -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxnum --version` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxpipe -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxremove -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxselect -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxtabletrans -v` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxuncdata --help` got 0 exit code
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxuncdata --help` and found version 7.6
+- ran `/nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6/bin/hxref -v` and found version 7.6
+- found 7.6 with grep in /nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6
+- found 7.6 in filename of file in /nix/store/zmpviib2f0h0qh15j4qnzqxxkx2734n8-html-xml-utils-7.6
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35732
+base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
