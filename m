@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hal-flash: 0.3.0 -> 0.3.3
-Date: Tue, 27 Feb 2018 02:35:20 +0000
-Message-ID: <35696.patch.9153893b8464@nixpkgs.nixlore.dev>
-In-Reply-To: <35696@nixpkgs.nixlore.dev>
-References: <35696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hamlib: 1.2.15.3 -> 3.1
+Date: Tue, 27 Feb 2018 02:36:19 +0000
+Message-ID: <35697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35696/commits/9153893b8464946aaae8cf16608a6960ede575bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35697
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +13,41 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 0.3.3 with grep in /nix/store/88qd4dw0rxmxgqprqc0dg8jp7w3zcmzk-hal-flash-0.3.3
-- found 0.3.3 in filename of file in /nix/store/88qd4dw0rxmxgqprqc0dg8jp7w3zcmzk-hal-flash-0.3.3
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctl -h` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctl --help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctl help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctl -V` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctl --version` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctld -h` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctld --help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctld -V` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigctld --version` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigmem -h` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigmem --help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigmem -V` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigmem --version` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigsmtr -h` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigsmtr --help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigsmtr -V` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigsmtr --version` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigswr -h` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigswr --help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigswr -V` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rigswr --version` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctl -h` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctl --help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctl help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctl -V` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctl --version` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctld -h` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctld --help` got 0 exit code
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctld -V` and found version 3.1
+- ran `/nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1/bin/rotctld --version` and found version 3.1
+- found 3.1 with grep in /nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1
+- found 3.1 in filename of file in /nix/store/wv8sl7563h0n3z3qisdb19a8257d6q2w-hamlib-3.1
 
-cc "@malyn"
+cc "@relrod"
+
 ---
- pkgs/os-specific/linux/hal-flash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/hal-flash/default.nix b/pkgs/os-specific/linux/hal-flash/default.nix
-index a299fd0f4338..27b85fbfc89a 100644
---- a/pkgs/os-specific/linux/hal-flash/default.nix
-+++ b/pkgs/os-specific/linux/hal-flash/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, autoconf, automake, dbus, glib, libtool, pkgconfig, udisks2 }:
- 
- stdenv.mkDerivation {
--  name = "hal-flash-0.3.0";
-+  name = "hal-flash-0.3.3";
- 
-   src = fetchurl {
--    url = "https://github.com/cshorler/hal-flash/archive/v0.3.0.tar.gz";
--    sha256 = "163pqy39cca8cnf8rm8zr63ndsnr7rki9pf9j7dl9gyxmi7sx88s";
-+    url = "https://github.com/cshorler/hal-flash/archive/v0.3.3.tar.gz";
-+    sha256 = "0dw9bx190mrh0dycw4rfvfmwwvh2sgypffr99nfnr36b38jrd6y6";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/35697
+base-commit: e0c82dcdfcbcd86d2d1420702dca225861576405
