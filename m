@@ -1,27 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
-Date: Tue, 27 Feb 2018 00:11:45 +0000
-Message-ID: <35557.rc170778616@nixpkgs.nixlore.dev>
-In-Reply-To: <35557.rc170773720@nixpkgs.nixlore.dev>
-References: <35557@nixpkgs.nixlore.dev> <35557.rc170773720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gphoto2: 2.5.11 -> 2.5.15
+Date: Tue, 27 Feb 2018 00:12:33 +0000
+Message-ID: <35663.c368698119@nixpkgs.nixlore.dev>
+In-Reply-To: <35663@nixpkgs.nixlore.dev>
+References: <35663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#discussion_r170778616
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35663#issuecomment-368698119
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-> @@ -1,80 +1,48 @@
-> [...]
-> -, transmission
-> -, deluge
-> -, config
-> +{ lib, config, python
-> +, delugeSupport ? true, deluge ? null
->  }:
->  
-> +assert delugeSupport -> deluge != null;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35663&attempt_id=89f24137-da85-4fc3-b514-a148b2455221)
 
-No, it won't break. deluge should always be provided, unless someone explicitly does so but in that case he would have presumably disabled support. The assertion fails only when the package is called without deluge but delugeSupport is wanted. It's a common pattern used throughout nixpkgs to implement optional features.
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/tmp/nix-build-gphoto2-2.5.15.drv-0/gphoto2-2.5.15'
+make[1]: Leaving directory '/tmp/nix-build-gphoto2-2.5.15.drv-0/gphoto2-2.5.15'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15
+shrinking /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15/bin/gphoto2
+gzipping man pages under /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15/bin 
+patching script interpreter paths in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15
+checking for references to /tmp/nix-build-gphoto2-2.5.15.drv-0 in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15...
+```
