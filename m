@@ -1,29 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-parser: 2.7.0 -> 2.8.0
-Date: Tue, 27 Feb 2018 05:04:56 +0000
-Message-ID: <35731.c368748678@nixpkgs.nixlore.dev>
-In-Reply-To: <35731@nixpkgs.nixlore.dev>
-References: <35731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librep: 0.92.6 -> 0.92.7
+Date: Tue, 27 Feb 2018 05:04:57 +0000
+Message-ID: <35804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35731#issuecomment-368748678
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35804
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35731&attempt_id=363a01fc-618c-4fc1-bfc3-37d2b27e2769)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ngjpad116az0ib95brrcj761z4wh5hak-http-parser-2.8.0
-shrinking /nix/store/ngjpad116az0ib95brrcj761z4wh5hak-http-parser-2.8.0/lib/libhttp_parser_strict.so
-shrinking /nix/store/ngjpad116az0ib95brrcj761z4wh5hak-http-parser-2.8.0/lib/libhttp_parser.so
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ngjpad116az0ib95brrcj761z4wh5hak-http-parser-2.8.0/lib 
-patching script interpreter paths in /nix/store/ngjpad116az0ib95brrcj761z4wh5hak-http-parser-2.8.0
-checking for references to /tmp/nix-build-http-parser-2.8.0.drv-0 in /nix/store/ngjpad116az0ib95brrcj761z4wh5hak-http-parser-2.8.0...
-/nix/store/ngjpad116az0ib95brrcj761z4wh5hak-http-parser-2.8.0
-```
+- built on NixOS
+- ran `/nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/bin/rep --help` got 0 exit code
+- ran `/nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/bin/rep --version` and found version 0.92.7
+- ran `/nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/bin/rep --help` and found version 0.92.7
+- found 0.92.7 with grep in /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7
+- found 0.92.7 in filename of file in /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7
+
+cc "@AndersonTorres"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35804
+base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
