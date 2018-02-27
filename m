@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcomp: 3.5.0.32 -> 3.5.0.33
-Date: Tue, 27 Feb 2018 06:19:48 +0000
-Message-ID: <35820.c368760251@nixpkgs.nixlore.dev>
-In-Reply-To: <35820@nixpkgs.nixlore.dev>
-References: <35820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 3.0.1 -> 4.0.4
+Date: Tue, 27 Feb 2018 06:20:05 +0000
+Message-ID: <35821.c368760297@nixpkgs.nixlore.dev>
+In-Reply-To: <35821@nixpkgs.nixlore.dev>
+References: <35821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35820#issuecomment-368760251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35821#issuecomment-368760297
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35820&attempt_id=dd23c892-d9d0-4504-ad5d-da0a4d963003)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35821&attempt_id=51c0cb78-c6b6-42a1-a401-47f195efcf71)
 
 Partial log (click to expand)
 ```
-Package ‘libxcomp-3.5.0.33’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libxcomp/default.nix:22 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Package ‘libxc-4.0.4’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/libxc/default.nix:26 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
