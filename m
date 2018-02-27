@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpipeline: 1.4.1 -> 1.5.0
-Date: Tue, 27 Feb 2018 06:02:55 +0000
-Message-ID: <35795.c368757622@nixpkgs.nixlore.dev>
-In-Reply-To: <35795@nixpkgs.nixlore.dev>
-References: <35795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelp: 1.2.12 -> 1.2.14
+Date: Tue, 27 Feb 2018 06:03:04 +0000
+Message-ID: <35802.c368757643@nixpkgs.nixlore.dev>
+In-Reply-To: <35802@nixpkgs.nixlore.dev>
+References: <35802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35795#issuecomment-368757622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35802#issuecomment-368757643
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35795&attempt_id=b6b28168-3939-43dd-8b80-05ca6c32983a)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35802&attempt_id=d98060d1-7b3b-4128-85d0-3ccbef4e9e65)
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/tmp/nix-build-libpipeline-1.5.0.drv-0/libpipeline-1.5.0'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/cd9sjdxaa1d5yrws4rrwr5sfmsbimmai-libpipeline-1.5.0
-shrinking /nix/store/cd9sjdxaa1d5yrws4rrwr5sfmsbimmai-libpipeline-1.5.0/lib/libpipeline.so.1.5.0
-gzipping man pages under /nix/store/cd9sjdxaa1d5yrws4rrwr5sfmsbimmai-libpipeline-1.5.0/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cd9sjdxaa1d5yrws4rrwr5sfmsbimmai-libpipeline-1.5.0/lib 
-patching script interpreter paths in /nix/store/cd9sjdxaa1d5yrws4rrwr5sfmsbimmai-libpipeline-1.5.0
-checking for references to /tmp/nix-build-libpipeline-1.5.0.drv-0 in /nix/store/cd9sjdxaa1d5yrws4rrwr5sfmsbimmai-libpipeline-1.5.0...
-/nix/store/cd9sjdxaa1d5yrws4rrwr5sfmsbimmai-libpipeline-1.5.0
+Package ‘librelp-1.2.14’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/librelp/default.nix:16 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
