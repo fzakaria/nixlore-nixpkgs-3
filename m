@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fossil: 2.3 -> 2.5
-Date: Tue, 27 Feb 2018 13:23:46 +0000
-Message-ID: <35708.merged.1519737826@nixpkgs.nixlore.dev>
-In-Reply-To: <35708@nixpkgs.nixlore.dev>
-References: <35708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops: 1.8.0 -> 1.8.1
+Date: Tue, 27 Feb 2018 13:23:50 +0000
+Message-ID: <35746.c368871591@nixpkgs.nixlore.dev>
+In-Reply-To: <35746@nixpkgs.nixlore.dev>
+References: <35746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35708
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35746#issuecomment-368871591
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3346bdd29b7dd05a15a1ac36b4b9f889ac40c397.
+@ryantm can you avoid putting @mentions in the commits? Then I get spammed with notifications on all the nixpkgs forks (great work by the way!)
