@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gammu: 1.38.2 -> 1.39.0
-Date: Tue, 27 Feb 2018 08:21:04 +0000
-Message-ID: <35700.merged.1519719664@nixpkgs.nixlore.dev>
-In-Reply-To: <35700@nixpkgs.nixlore.dev>
-References: <35700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/63] Python: last major updates package set
+Date: Tue, 27 Feb 2018 08:32:29 +0000
+Message-ID: <35680.c368786269@nixpkgs.nixlore.dev>
+In-Reply-To: <35680@nixpkgs.nixlore.dev>
+References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35700
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680#issuecomment-368786269
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cf0934858b7b5576ad7a9c2c8f83d36438a5c41.
+I just wanted to update botocore as well :D
