@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/89] lemonbar: 1.2 -> 1.3
-Date: Tue, 27 Feb 2018 14:32:11 +0000
-Message-ID: <35868.patch.3758bb75aac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/89] leocad: 17.07 -> 18.02
+Date: Tue, 27 Feb 2018 14:32:12 +0000
+Message-ID: <35868.patch.4034ca791bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/3758bb75aac02d05d320126137b5e6ce2b680ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/4034ca791bb9592f1198382709acdb944b6d7ad5
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +15,29 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 1.3 in filename of file in /nix/store/dhg81hbg0bm6cnxl0ky7vslbvsxbybsp-lemonbar-1.3
-
-cc "@meisternu"
+- found 18.02 with grep in /nix/store/hcqlkwyiindjgmq9qs7cswbam78iakmy-leocad-18.02
+- found 18.02 in filename of file in /nix/store/hcqlkwyiindjgmq9qs7cswbam78iakmy-leocad-18.02
 ---
- pkgs/applications/window-managers/lemonbar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/leocad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/lemonbar/default.nix b/pkgs/applications/window-managers/lemonbar/default.nix
-index 27cb564d2c6b..ed34e75f35db 100644
---- a/pkgs/applications/window-managers/lemonbar/default.nix
-+++ b/pkgs/applications/window-managers/lemonbar/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl, libxcb }:
+diff --git a/pkgs/applications/graphics/leocad/default.nix b/pkgs/applications/graphics/leocad/default.nix
+index 4b5c4517deab..4dc1e89116ed 100644
+--- a/pkgs/applications/graphics/leocad/default.nix
++++ b/pkgs/applications/graphics/leocad/default.nix
+@@ -7,13 +7,13 @@ set the variable LEOCAD_LIB=/path/to/libs/ or use option -l /path/to/libs/
  
  stdenv.mkDerivation rec {
--  name = "lemonbar-1.2";
-+  name = "lemonbar-1.3";
-   
-   src = fetchurl {
--    url    = "https://github.com/LemonBoy/bar/archive/v1.2.tar.gz";
--    sha256 = "1smz8lh930bnb6a4lrm07l3z2k071kc8p2pljk5wsrch3x2xhimq";
-+    url    = "https://github.com/LemonBoy/bar/archive/v1.3.tar.gz";
-+    sha256 = "0zd3v8ys4jzi60pm3wq7p3pbbd5y0acimgiq46qx1ckmwg2q9rza";
+   name = "leocad-${version}";
+-  version = "17.07";
++  version = "18.02";
+ 
+   src = fetchFromGitHub {
+     owner = "leozide";
+     repo = "leocad";
+     rev = "v${version}";
+-    sha256 = "1j361pvxywi4nb2alhnnd4qpqrpg6503gbi17cadcdi434gbqbsd";
++    sha256 = "0rb4kjyrr9ry85cfpbk52l19vvwn7lrh2kmj2lwq531smnygn5m3";
    };
-   
-   buildInputs = [ libxcb perl ];
+ 
+   nativeBuildInputs = [ qmake4Hook ];
