@@ -1,43 +1,15 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediainfo-gui: 17.10 -> 17.12
-Date: Tue, 27 Feb 2018 14:33:03 +0000
-Message-ID: <35871.patch.b0a8ca6b8770@nixpkgs.nixlore.dev>
-In-Reply-To: <35871@nixpkgs.nixlore.dev>
-References: <35871@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/89] Merge pull request #35746 from ryantm/auto-update/kops-1.8.0-to-1.8.1
+Date: Tue, 27 Feb 2018 14:33:04 +0000
+Message-ID: <35868.patch.139e0d1c9d72@nixpkgs.nixlore.dev>
+In-Reply-To: <35868@nixpkgs.nixlore.dev>
+References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35871/commits/b0a8ca6b8770363745d81c7e4401640025fec9c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/139e0d1c9d722e99ffc48538da199422faa97335
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
-
-- built on NixOS
-- found 17.12 with grep in /nix/store/2h8afaqw5li2fjj5kyvzbs8cw5a56hhp-mediainfo-gui-17.12
-- found 17.12 in filename of file in /nix/store/2h8afaqw5li2fjj5kyvzbs8cw5a56hhp-mediainfo-gui-17.12
-
-cc "@devhell"
----
- pkgs/applications/misc/mediainfo-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
-index 2adea6395eb2..8451c783aac6 100644
---- a/pkgs/applications/misc/mediainfo-gui/default.nix
-+++ b/pkgs/applications/misc/mediainfo-gui/default.nix
-@@ -2,11 +2,11 @@
- , desktop-file-utils, libSM, imagemagick }:
- 
- stdenv.mkDerivation rec {
--  version = "17.10";
-+  version = "17.12";
-   name = "mediainfo-gui-${version}";
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    sha256 = "1yvh4r19kk3bzzgnr4ikrjxqldr6860s35sh4bqr51c7l77k048c";
-+    sha256 = "1pxdf0ny3c38gl513zdiaagpvk4bqnsc2fn7476yjdpv2lxsw56f";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+[nixlore: commit 139e0d1c9d722e99ffc48538da199422faa97335 is a merge and has no patch of its own.]
