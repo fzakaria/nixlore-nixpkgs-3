@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
-Date: Tue, 27 Feb 2018 00:37:34 +0000
-Message-ID: <35569.r99521910@nixpkgs.nixlore.dev>
-In-Reply-To: <35569@nixpkgs.nixlore.dev>
-References: <35569@nixpkgs.nixlore.dev>
+Subject: Re: MySQL 5.7 fails to build recently
+Date: Tue, 27 Feb 2018 00:37:38 +0000
+Message-ID: <35692.c368703425@nixpkgs.nixlore.dev>
+In-Reply-To: <35692@nixpkgs.nixlore.dev>
+References: <35692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#pullrequestreview-99521910
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35692#issuecomment-368703425
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> One thing that really confuses me [...]
 
-Please sqash the commits. Then, this should be good to go.
+Why would that be strange?  You want to refer to a path that isn't (validly) in nix store yet.
