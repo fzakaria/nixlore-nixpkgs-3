@@ -1,40 +1,29 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] weechat: remove outputsToInstall from meta
-Date: Tue, 27 Feb 2018 16:31:06 +0000
-Message-ID: <35884.patch.a2b606f8e76d@nixpkgs.nixlore.dev>
-In-Reply-To: <35884@nixpkgs.nixlore.dev>
-References: <35884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlmmj: 1.2.19.0 -> 1.3.0
+Date: Tue, 27 Feb 2018 16:31:17 +0000
+Message-ID: <35858.c368938915@nixpkgs.nixlore.dev>
+In-Reply-To: <35858@nixpkgs.nixlore.dev>
+References: <35858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884/commits/a2b606f8e76d807c89a013f57a30e1d5d8d37fad
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35858#issuecomment-368938915
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/weechat/wrapper.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35858&attempt_id=67412f0f-15c6-4553-a0f0-41f8a8e52057)
 
-diff --git a/pkgs/applications/networking/irc/weechat/wrapper.nix b/pkgs/applications/networking/irc/weechat/wrapper.nix
-index 70628722cbad..faf069cebf14 100644
---- a/pkgs/applications/networking/irc/weechat/wrapper.nix
-+++ b/pkgs/applications/networking/irc/weechat/wrapper.nix
-@@ -65,7 +65,7 @@ let
-       ${lib.concatMapStringsSep "\n" (p: lib.optionalString (p ? extraEnv) p.extraEnv) plugins}
-       exec ${weechat}/bin/${bin} "$@" --run-command ${lib.escapeShellArg init}
-     '') // {
--      inherit (weechat) name meta;
-+      inherit (weechat) name;
-       unwrapped = weechat;
-     };
-   in buildEnv {
-@@ -74,7 +74,7 @@ let
-       (mkWeechat "weechat")
-       (mkWeechat "weechat-headless")
-     ];
--    meta = weechat.meta;
-+    meta = builtins.removeAttrs weechat.meta [ "outputsToInstall" ];
-   };
- 
- in lib.makeOverridable wrapper
+Partial log (click to expand)
+```
+shrinking /nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0/bin/mlmmj-process
+shrinking /nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0/bin/mlmmj-receive
+shrinking /nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0/bin/mlmmj-send
+gzipping man pages under /nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0/bin
+patching script interpreter paths in /nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0
+/nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0/bin/mlmmj-make-ml: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0...
+/nix/store/9bqa2511ya49wqivwwzl07pcrbnpvs2q-mlmmj-1.3.0
+```
