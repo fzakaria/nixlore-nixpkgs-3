@@ -1,110 +1,46 @@
-From: "Daniel Kuehn" <daniel@kuehn.se>
+From: "mingchuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] ceph: Modify ceph package so that it compiles and runs fine on nixos
-Date: Tue, 27 Feb 2018 04:42:09 +0000
-Message-ID: <35775.patch.987cad84cef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] glm: fix gcc 7.3 support
+Date: Tue, 27 Feb 2018 04:42:10 +0000
+Message-ID: <35775.patch.f76f4ec7dd0f@nixpkgs.nixlore.dev>
 In-Reply-To: <35775@nixpkgs.nixlore.dev>
 References: <35775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35775/commits/987cad84cef6d083be3b26a145a2969704b47f6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35775/commits/f76f4ec7dd0fd7a3a92bf9087217b7f4fb4e710a
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With adding a patch that makes 2 absolute paths into 2 relative paths, ensuring the third-party libraries are available
-in the python environment used and wrapping the python tools with wrapPrograms does so that the fixed ceph pkg can
-compile and run as intended on NixOS.
+This will also fix several packages' build
 ---
- .../ceph/0002-fix-absolute-include-path.patch | 19 ++++++++++++++
- pkgs/tools/filesystems/ceph/generic.nix       | 26 ++++++++++++++-----
- 2 files changed, 38 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/tools/filesystems/ceph/0002-fix-absolute-include-path.patch
+ pkgs/development/libraries/glm/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/ceph/0002-fix-absolute-include-path.patch b/pkgs/tools/filesystems/ceph/0002-fix-absolute-include-path.patch
-new file mode 100644
-index 000000000000..01aa194dddf2
---- /dev/null
-+++ b/pkgs/tools/filesystems/ceph/0002-fix-absolute-include-path.patch
-@@ -0,0 +1,19 @@
-+diff -ru ceph/src/key_value_store/kv_flat_btree_async.cc ceph-copy/src/key_value_store/kv_flat_btree_async.cc
-+--- ceph/src/key_value_store/kv_flat_btree_async.cc	1980-01-02 00:00:00.000000000 +0100
-++++ ceph-copy/src/key_value_store/kv_flat_btree_async.cc	2018-02-13 21:49:59.232860487 +0100
-+@@ -15,13 +15,13 @@
-+ #include "key_value_store/kv_flat_btree_async.h"
-+ #include "key_value_store/kvs_arg_types.h"
-+ #include "include/rados/librados.hpp"
-+-#include "/usr/include/asm-generic/errno.h"
-+-#include "/usr/include/asm-generic/errno-base.h"
-+ #include "common/ceph_context.h"
-+ #include "common/Clock.h"
-+ #include "include/types.h"
-+ 
-+ 
-++#include <asm-generic/errno.h>
-++#include <asm-generic/errno-base.h>
-+ #include <string>
-+ #include <iostream>
-+ #include <cassert>
-diff --git a/pkgs/tools/filesystems/ceph/generic.nix b/pkgs/tools/filesystems/ceph/generic.nix
-index a18051f9c126..32b85eaa6815 100644
---- a/pkgs/tools/filesystems/ceph/generic.nix
-+++ b/pkgs/tools/filesystems/ceph/generic.nix
-@@ -86,12 +86,17 @@ let
-   };
+diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
+index 904727ceae63..803f08a7a11c 100644
+--- a/pkgs/development/libraries/glm/default.nix
++++ b/pkgs/development/libraries/glm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, cmake }:
++{ stdenv, fetchurl, fetchzip, cmake }:
  
-   ceph-python-env = python2Packages.python.withPackages (ps: [ 
--	ps.sphinx
--	ps.flask
--	ps.argparse
--	ps.cython 
--	ps.setuptools
--	ps.pip
-+    ps.sphinx
-+    ps.flask
-+    ps.argparse
-+    ps.cython 
-+    ps.setuptools
-+    ps.pip
-+    # Libraries needed by the python tools
-+    ps.Mako
-+    ps.pecan
-+    ps.prettytable
-+    ps.webob
- 	]);
+ stdenv.mkDerivation rec {
+   version = "0.9.8.5";
+@@ -15,9 +15,16 @@ stdenv.mkDerivation rec {
  
- in
-@@ -103,11 +108,13 @@ stdenv.mkDerivation {
-   patches = [ 
-  #	 ./ceph-patch-cmake-path.patch
-     ./0001-kv-RocksDBStore-API-break-additional.patch   
-+  ] ++ optionals stdenv.isLinux [
-+    ./0002-fix-absolute-include-path.patch
-   ];
+   cmakeConfigureFlags = [ "-DGLM_INSTALL_ENABLE=off" ];
  
-   nativeBuildInputs = [
-     cmake
--    pkgconfig which git
-+    pkgconfig which git python2Packages.wrapPython
-     (ensureNewerSourcesHook { year = "1980"; })
-   ];
-   
-@@ -122,6 +129,7 @@ stdenv.mkDerivation {
-   ] ++ optionals hasKinetic [
-     optKinetic-cpp-client
-   ];
++  # fetch newer version of platform.h which correctly supports gcc 7.3
++  gcc7PlatformPatch = fetchurl {
++    url = "https://raw.githubusercontent.com/g-truc/glm/dd48b56e44d699a022c69155c8672caacafd9e8a/glm/simd/platform.h";
++    sha256 = "0y91hlbgn5va7ijg5mz823gqkq9hqxl00lwmdwnf8q2g086rplzw";
++  };
 +
-   
-   preConfigure =''
-     # rip off submodule that interfer with system libs
-@@ -149,6 +157,10 @@ stdenv.mkDerivation {
-     "-DWITH_LIBCEPHFS=OFF"
-   ];
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace '"''${CMAKE_CURRENT_BINARY_DIR}/''${GLM_INSTALL_CONFIGDIR}' '"''${GLM_INSTALL_CONFIGDIR}'
++    cp ${gcc7PlatformPatch} glm/simd/platform.h
+   '';
  
-+  postFixup = ''
-+    wrapPythonPrograms
-+  '';
-+
-   enableParallelBuilding = true;
-   
-   outputs = [ "dev" "lib" "out" "doc" ];
+   postInstall = ''
