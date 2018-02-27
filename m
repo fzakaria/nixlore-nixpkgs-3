@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.6 tensorflowWithCuda cannot be imported due to being unable to find libcublas.so.8.0
-Date: Tue, 27 Feb 2018 00:36:28 +0000
-Message-ID: <31027.closed.1519691788@nixpkgs.nixlore.dev>
-In-Reply-To: <31027@nixpkgs.nixlore.dev>
-References: <31027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: unstable 2017-09-02 -> 2017-10-17
+Date: Tue, 27 Feb 2018 16:42:19 +0000
+Message-ID: <30560.c368942812@nixpkgs.nixlore.dev>
+In-Reply-To: <30560@nixpkgs.nixlore.dev>
+References: <30560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31027
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30560#issuecomment-368942812
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NeQuissimus do you have and idea what needs to be fixes?
