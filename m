@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Matrix-Synapse seems to not build (fails in running tests) on unstable
-Date: Tue, 27 Feb 2018 00:43:50 +0000
-Message-ID: <32729.closed.1519692230@nixpkgs.nixlore.dev>
-In-Reply-To: <32729@nixpkgs.nixlore.dev>
-References: <32729@nixpkgs.nixlore.dev>
+Subject: Re: hunspell support for german spelling
+Date: Tue, 27 Feb 2018 08:45:18 +0000
+Message-ID: <32777.c368789434@nixpkgs.nixlore.dev>
+In-Reply-To: <32777@nixpkgs.nixlore.dev>
+References: <32777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32729
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32777#issuecomment-368789434
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there a PR for this somewhere?
