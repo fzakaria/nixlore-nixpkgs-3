@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: recent kernel fails to build
-Date: Tue, 27 Feb 2018 16:49:25 +0000
-Message-ID: <35849.c368945340@nixpkgs.nixlore.dev>
-In-Reply-To: <35849@nixpkgs.nixlore.dev>
-References: <35849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-moped: 0.6.0 -> 0.7.0
+Date: Tue, 27 Feb 2018 16:52:04 +0000
+Message-ID: <35852.c368946271@nixpkgs.nixlore.dev>
+In-Reply-To: <35852@nixpkgs.nixlore.dev>
+References: <35852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35849#issuecomment-368945340
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35852#issuecomment-368946271
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/amzn/amzn-drivers/issues/56
+PyPI needs to have the actual name of the file, which is case-sensitive. While that is the case, yes. The attributes are preferable normalized names. In the long term, the actual names will also be normalized (pypa/conveyor#12).
