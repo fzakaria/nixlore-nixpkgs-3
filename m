@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtomcrypt: 1.18.0 -> 1.18.1
-Date: Tue, 27 Feb 2018 06:06:55 +0000
-Message-ID: <35809.c368758243@nixpkgs.nixlore.dev>
-In-Reply-To: <35809@nixpkgs.nixlore.dev>
-References: <35809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: 1.18.0 -> 1.20.0
+Date: Tue, 27 Feb 2018 06:07:46 +0000
+Message-ID: <35801.c368758372@nixpkgs.nixlore.dev>
+In-Reply-To: <35801@nixpkgs.nixlore.dev>
+References: <35801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35809#issuecomment-368758243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35801#issuecomment-368758372
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35809&attempt_id=a7e07697-a8f3-4a06-8ee6-235ec71c3cb3)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35801&attempt_id=5354b442-9055-4ed9-858d-808d6827644e)
 
 Partial log (click to expand)
 ```
-Package ‘libtomcrypt-1.18.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libtomcrypt/default.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/08xqyb1dnds6n53rmi6j46zikc9qxycc-libqmi-1.20.0-dev
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/08xqyb1dnds6n53rmi6j46zikc9qxycc-libqmi-1.20.0-dev/lib
+patching script interpreter paths in /nix/store/08xqyb1dnds6n53rmi6j46zikc9qxycc-libqmi-1.20.0-dev
+checking for references to /build in /nix/store/08xqyb1dnds6n53rmi6j46zikc9qxycc-libqmi-1.20.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/2hn26mji715ikfig26qwxaxvc1hllcz0-libqmi-1.20.0-devdoc
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/2hn26mji715ikfig26qwxaxvc1hllcz0-libqmi-1.20.0-devdoc
+checking for references to /build in /nix/store/2hn26mji715ikfig26qwxaxvc1hllcz0-libqmi-1.20.0-devdoc...
+/nix/store/5wjw6ly5y7hcf102npvrpsf238kfr0fa-libqmi-1.20.0
 ```
