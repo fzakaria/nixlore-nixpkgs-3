@@ -1,60 +1,44 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gambit: 4.8.8-435-gd1991ba7 -> 4.8.9
-Date: Tue, 27 Feb 2018 17:27:10 +0000
-Message-ID: <35888.patch.b5f475c9b500@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gerbil: 0.12-DEV-1404-g0a266db -> 0.12-RELEASE
+Date: Tue, 27 Feb 2018 17:27:11 +0000
+Message-ID: <35888.patch.b649b0834abe@nixpkgs.nixlore.dev>
 In-Reply-To: <35888@nixpkgs.nixlore.dev>
 References: <35888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35888/commits/b5f475c9b500247aee1c655292289a8aaa6d4f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35888/commits/b649b0834abe52a2cf3f1f8f73e404814eb431b2
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gambit/bootstrap.nix | 6 +++---
- pkgs/development/compilers/gambit/default.nix   | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+This is the first stable version of gerbil, named 0.12-RELEASE
+so that builtins.compareVersions should consider it newer than the
+packages of the 0.12-DEV-xxx series.
 
-diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
-index e645ecb41bd2..7376aec27501 100644
---- a/pkgs/development/compilers/gambit/bootstrap.nix
-+++ b/pkgs/development/compilers/gambit/bootstrap.nix
-@@ -2,12 +2,12 @@
- 
+Next stable package version will be gerbil-0.13 without -RELEASE.
+Next unstable package version will be in its own distinct package
+gerbil-unstable-2018-02-28 or some such, as per nixpkgs guidelines.
+---
+ pkgs/development/compilers/gerbil/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/gerbil/default.nix b/pkgs/development/compilers/gerbil/default.nix
+index f67582385e6f..c1a411120d03 100644
+--- a/pkgs/development/compilers/gerbil/default.nix
++++ b/pkgs/development/compilers/gerbil/default.nix
+@@ -8,11 +8,11 @@
  stdenv.mkDerivation rec {
-   name    = "gambit-bootstrap-${version}";
--  version = "4.8.8";
--  tarball_version = "v4_8_8";
-+  version = "4.8.9";
-+  tarball_version = "v4_8_9";
+   name    = "gerbil-${version}";
  
-   src = fetchurl {
-     url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
--    sha256 = "075k2z04d6svxqf9paj3xvp0mm0xzy0vbma1y61s0lkywdim8xjz";
-+    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
-   };
- 
-   buildInputs = [ autoconf ];
-diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
-index 7466c85ca6ed..95e8dba762a2 100644
---- a/pkgs/development/compilers/gambit/default.nix
-+++ b/pkgs/development/compilers/gambit/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name    = "gambit-${version}";
--  version = "4.8.8-435-gd1991ba7";
-+  version = "4.8.9";
-   bootstrap = import ./bootstrap.nix ( pkgs );
- 
+-  version = "0.12-DEV-1404-g0a266db";
++  version = "0.12-RELEASE";
    src = fetchgit {
-     url = "https://github.com/feeley/gambit.git";
--    rev = "d1991ba7e90ed0149964320f7cafa1a8289e61f0";
--    sha256 = "02harwcsqxxcxgn2yc1y9kyxdp32mampyvnbxrzg2jzfmnp5g6cm";
-+    rev = "dd54a71dfc0bd09813592f1645d755867a02195d";
-+    sha256 = "120kg73k39gshrwas8a3xcrxgnq1c7ww92wgy4d3mmrwy3j9nzzc";
+     url = "https://github.com/vyzo/gerbil.git";
+-    rev = "0a266db5e2e241272711bc150cc2607204bf2b78";
+-    sha256 = "1lvawqn8havfyxkkgfqffc213zq2pgm179l42yj49fy3fhpzia4m";
++    rev = "5618892d7939e1cb4ef5247912e0bc1ec99f6b52";
++    sha256 = "0b2valahf5k81r4sp6y12d44fb286p92s7k6dphij0kmvg0dp818";
    };
  
    # Use makeStaticLibraries to enable creation of statically linked binaries
