@@ -1,44 +1,19 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meterbridge: 0.9.2 -> 0.9.3
+Subject: keepalived: needs update
 Date: Tue, 27 Feb 2018 14:29:42 +0000
-Message-ID: <35866.patch.bb7635929335@nixpkgs.nixlore.dev>
-In-Reply-To: <35866@nixpkgs.nixlore.dev>
-References: <35866@nixpkgs.nixlore.dev>
+Message-ID: <35867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35866/commits/bb763592933581571fcaa9583fbe3ef773c91cbd
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35867
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+## Issue description
+keepalived 1.42 is out with lots of fixes. 
 
-- built on NixOS
-- found 0.9.3 with grep in /nix/store/647g97s9wbaysk2f7ch8wvk0ys3nv27h-meterbridge-0.9.3
-- found 0.9.3 in filename of file in /nix/store/647g97s9wbaysk2f7ch8wvk0ys3nv27h-meterbridge-0.9.3
+This holds for `master`.
 
-cc "@nico202"
 ---
- pkgs/applications/audio/meterbridge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/meterbridge/default.nix b/pkgs/applications/audio/meterbridge/default.nix
-index d6ba094f4584..d16107e4c292 100644
---- a/pkgs/applications/audio/meterbridge/default.nix
-+++ b/pkgs/applications/audio/meterbridge/default.nix
-@@ -2,12 +2,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.9.2";
-+  version = "0.9.3";
-   name = "meterbridge-${version}";
- 
-   src = fetchurl {
-     url = "http://plugin.org.uk/meterbridge/${name}.tar.gz";
--    sha256 = "0jb6g3kbfyr5yf8mvblnciva2bmc01ijpr51m21r27rqmgi8gj5k";
-+    sha256 = "0s7n3czfpil94vsd7iblv4xrck9c7zvsz4r3yfbkqcv85pjz1viz";
-   };
- 
-   patches = [ ./buf_rect.patch ./fix_build_with_gcc-5.patch];
+GitHub: https://github.com/NixOS/nixpkgs/issues/35867
