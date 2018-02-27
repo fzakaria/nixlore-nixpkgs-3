@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwalletcli: 3.00 -> 3.01
-Date: Tue, 27 Feb 2018 05:21:39 +0000
-Message-ID: <35748.c368751130@nixpkgs.nixlore.dev>
-In-Reply-To: <35748@nixpkgs.nixlore.dev>
-References: <35748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.7.1 -> 0.7.3
+Date: Tue, 27 Feb 2018 05:22:01 +0000
+Message-ID: <35757.c368751177@nixpkgs.nixlore.dev>
+In-Reply-To: <35757@nixpkgs.nixlore.dev>
+References: <35757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35748#issuecomment-368751130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35757#issuecomment-368751177
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35748&attempt_id=e89c18f8-fbaf-4447-ae3d-f2e53e03540d)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35757&attempt_id=ceee8490-fba2-4eac-b785-938d0fb2348b)
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/088ja4dgf1lkpm5sddpvi5c7fc2k67sx-kwalletcli-3.01
-shrinking /nix/store/088ja4dgf1lkpm5sddpvi5c7fc2k67sx-kwalletcli-3.01/bin/kwalletcli
-gzipping man pages under /nix/store/088ja4dgf1lkpm5sddpvi5c7fc2k67sx-kwalletcli-3.01/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/088ja4dgf1lkpm5sddpvi5c7fc2k67sx-kwalletcli-3.01/bin 
-patching script interpreter paths in /nix/store/088ja4dgf1lkpm5sddpvi5c7fc2k67sx-kwalletcli-3.01
-checking for references to /tmp/nix-build-kwalletcli-3.01.drv-0 in /nix/store/088ja4dgf1lkpm5sddpvi5c7fc2k67sx-kwalletcli-3.01...
-postPatchMkspecs
-/nix/store/088ja4dgf1lkpm5sddpvi5c7fc2k67sx-kwalletcli-3.01
+Package ‘plasma-framework-5.43.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/kde-frameworks/default.nix:94 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
