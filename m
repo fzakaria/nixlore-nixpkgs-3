@@ -1,29 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-mopify: 1.5.17 -> 1.6.0
-Date: Tue, 27 Feb 2018 17:17:18 +0000
-Message-ID: <35851.c368955044@nixpkgs.nixlore.dev>
-In-Reply-To: <35851@nixpkgs.nixlore.dev>
-References: <35851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luatex: patch to fix crash w/gcc7
+Date: Tue, 27 Feb 2018 17:18:48 +0000
+Message-ID: <35887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35851#issuecomment-368955044
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35887
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35851&attempt_id=a274bc1b-a612-40c4-af1c-916ae5eb6c3d)
+Fixes #35839
 
-Partial log (click to expand)
-```
-Installing collected packages: Mopidy-Mopify
-Successfully installed Mopidy-Mopify-1.6.1
-/tmp/nix-build-Mopidy-Mopify-1.6.1.drv-0/Mopidy-Mopify-1.6.1
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1/lib 
-patching script interpreter paths in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1
-checking for references to /tmp/nix-build-Mopidy-Mopify-1.6.1.drv-0 in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+Tested to fix crash with luatex as reported in linked issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35887
+base-commit: e5a8dc8f573cbb38ed79d9bacf5fcefc358f8e12
