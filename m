@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxkbcommon: 0.7.2 -> 0.8.0
-Date: Tue, 27 Feb 2018 05:48:07 +0000
-Message-ID: <35819.patch.55fce78caa05@nixpkgs.nixlore.dev>
-In-Reply-To: <35819@nixpkgs.nixlore.dev>
-References: <35819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgsf: 1.14.41 -> 1.14.42
+Date: Tue, 27 Feb 2018 05:48:27 +0000
+Message-ID: <35772.c368755287@nixpkgs.nixlore.dev>
+In-Reply-To: <35772@nixpkgs.nixlore.dev>
+References: <35772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35819/commits/55fce78caa05be57e200838261accd11f197d8f9
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35772#issuecomment-368755287
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35772&attempt_id=cff7500a-5c21-4e35-893b-2fa27f06a180)
 
-- built on NixOS
-- found 0.8.0 with grep in /nix/store/c407i73r5wkcy0qff78s05ww45ik95cz-libxkbcommon-0.8.0
-- found 0.8.0 in filename of file in /nix/store/c407i73r5wkcy0qff78s05ww45ik95cz-libxkbcommon-0.8.0
-
-cc "@garbas @ttuegel"
----
- pkgs/development/libraries/libxkbcommon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-index e730cc6eaabf..372a0538ceaa 100644
---- a/pkgs/development/libraries/libxkbcommon/default.nix
-+++ b/pkgs/development/libraries/libxkbcommon/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, yacc, flex, xkeyboard_config, libxcb, libX11 }:
- 
- stdenv.mkDerivation rec {
--  name = "libxkbcommon-0.7.2";
-+  name = "libxkbcommon-0.8.0";
- 
-   src = fetchurl {
-     url = "http://xkbcommon.org/download/${name}.tar.xz";
--    sha256 = "1n5rv5n210kjnkyrvbh04gfwaa7zrmzy1393p8nyqfw66lkxr918";
-+    sha256 = "0vgy84vfbig5bqznr137h5arjidnfwrxrdli0pxyn2jfn1fjcag8";
-   };
- 
-   outputs = [ "out" "dev" ];
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/lib  /nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42/bin 
+patching script interpreter paths in /nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42
+checking for references to /tmp/nix-build-libgsf-1.14.42.drv-0 in /nix/store/r5m45cyq4pdbqf6a3fal3x7dgy69hqiv-libgsf-1.14.42...
+shrinking RPATHs of ELF executables and libraries in /nix/store/9vxz78rn0lv1kbl6hnmw8zc4sm4z574q-libgsf-1.14.42-dev
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9vxz78rn0lv1kbl6hnmw8zc4sm4z574q-libgsf-1.14.42-dev/lib 
+patching script interpreter paths in /nix/store/9vxz78rn0lv1kbl6hnmw8zc4sm4z574q-libgsf-1.14.42-dev
+checking for references to /tmp/nix-build-libgsf-1.14.42.drv-0 in /nix/store/9vxz78rn0lv1kbl6hnmw8zc4sm4z574q-libgsf-1.14.42-dev...
+```
