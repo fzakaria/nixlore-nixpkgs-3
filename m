@@ -1,33 +1,37 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] fix zathura on stable 17.09
-Date: Tue, 27 Feb 2018 15:38:21 +0000
-Message-ID: <35880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] girara: 0.2.7 -> 0.2.8
+Date: Tue, 27 Feb 2018 15:38:22 +0000
+Message-ID: <35880.patch.43a9105a7d58@nixpkgs.nixlore.dev>
+In-Reply-To: <35880@nixpkgs.nixlore.dev>
+References: <35880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35880/commits/43a9105a7d58802f56eb129083225bd34a8a02f6
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixing zathura in 17.09
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (this seems to no longer work?)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b28348dd74d7c6b57c09c683527e12b2e2d89bc7)
 ---
+ pkgs/applications/misc/girara/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35880
-base-commit: 87c057a9c16c8bdf438d84f206fc57741d823151
+diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
+index cef8640d958f..2bca5ffb448f 100644
+--- a/pkgs/applications/misc/girara/default.nix
++++ b/pkgs/applications/misc/girara/default.nix
+@@ -6,11 +6,11 @@ assert withBuildColors -> ncurses != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "girara-${version}";
+-  version = "0.2.7";
++  version = "0.2.8";
+ 
+   src = fetchurl {
+     url    = "http://pwmt.org/projects/girara/download/${name}.tar.gz";
+-    sha256 = "1r9jbhf9n40zj4ddqv1q5spijpjm683nxg4hr5lnir4a551s7rlq";
++    sha256 = "18wss3sak3djip090v2vdbvq1mvkwcspfswc87zbvv3magihan98";
+   };
+ 
+   preConfigure = ''
