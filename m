@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jquery: 1.11.3 -> 3.2.1
-Date: Tue, 27 Feb 2018 05:18:29 +0000
-Message-ID: <35738.c368750686@nixpkgs.nixlore.dev>
-In-Reply-To: <35738@nixpkgs.nixlore.dev>
-References: <35738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libva: 2.0.0 -> 2.1.0
+Date: Tue, 27 Feb 2018 05:18:51 +0000
+Message-ID: <35812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35738#issuecomment-368750686
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35812
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35738&attempt_id=fa347669-d7d7-4fda-b9a4-8919876792d3)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-building
-no Makefile, doing nothing
-installing
-'/nix/store/6l0bn5c5qh5iqkjy2najjzxpazhiwyxx-jquery-3.2.1.min.js' -> '/nix/store/7wglxv9icfydgg7zkpisjml0d8ayn38v-jquery-3.2.1/js/jquery.js'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7wglxv9icfydgg7zkpisjml0d8ayn38v-jquery-3.2.1
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/7wglxv9icfydgg7zkpisjml0d8ayn38v-jquery-3.2.1
-checking for references to /tmp/nix-build-jquery-3.2.1.drv-0 in /nix/store/7wglxv9icfydgg7zkpisjml0d8ayn38v-jquery-3.2.1...
-/nix/store/7wglxv9icfydgg7zkpisjml0d8ayn38v-jquery-3.2.1
-```
+- built on NixOS
+- found 2.1.0 with grep in /nix/store/0xbyhqx5jshrv4dhys1xcjpm6jj1sgln-libva-2.1.0-dev
+- found 2.1.0 in filename of file in /nix/store/0xbyhqx5jshrv4dhys1xcjpm6jj1sgln-libva-2.1.0-dev
+
+cc "@garbas"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35812
+base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
