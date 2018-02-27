@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpipeline: 1.4.1 -> 1.5.0
-Date: Tue, 27 Feb 2018 15:01:20 +0000
-Message-ID: <35795.c368906710@nixpkgs.nixlore.dev>
-In-Reply-To: <35795@nixpkgs.nixlore.dev>
-References: <35795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-gtk-greeter: 2.0.3 -> 2.0.4
+Date: Tue, 27 Feb 2018 15:01:29 +0000
+Message-ID: <35856.c368906752@nixpkgs.nixlore.dev>
+In-Reply-To: <35856@nixpkgs.nixlore.dev>
+References: <35856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35795#issuecomment-368906710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35856#issuecomment-368906752
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35795&attempt_id=05af687b-5c7d-4f9a-b538-1ba38b72569d)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35856&attempt_id=38130c64-e096-4b99-a4ae-9cb15dec785f)
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/libpipeline-1.5.0'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7s9a4cwwva04cfhkk4hlzy23zs54944b-libpipeline-1.5.0
-shrinking /nix/store/7s9a4cwwva04cfhkk4hlzy23zs54944b-libpipeline-1.5.0/lib/libpipeline.so.1.5.0
-gzipping man pages under /nix/store/7s9a4cwwva04cfhkk4hlzy23zs54944b-libpipeline-1.5.0/share/man/
-strip is /nix/store/3l67pallq6xda4rgygnpaj8rhcqvzh6d-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7s9a4cwwva04cfhkk4hlzy23zs54944b-libpipeline-1.5.0/lib
-patching script interpreter paths in /nix/store/7s9a4cwwva04cfhkk4hlzy23zs54944b-libpipeline-1.5.0
-checking for references to /build in /nix/store/7s9a4cwwva04cfhkk4hlzy23zs54944b-libpipeline-1.5.0...
-/nix/store/7s9a4cwwva04cfhkk4hlzy23zs54944b-libpipeline-1.5.0
+Package ‘lightdm-gtk-greeter-2.0.4’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/display-managers/lightdm-gtk-greeter/default.nix:15 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
