@@ -1,31 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swift: fix broken ar symlink
-Date: Tue, 27 Feb 2018 02:25:05 +0000
-Message-ID: <35695.patch.4a9c3633ddaa@nixpkgs.nixlore.dev>
-In-Reply-To: <35695@nixpkgs.nixlore.dev>
-References: <35695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/63] Python: last major updates package set
+Date: Tue, 27 Feb 2018 02:26:55 +0000
+Message-ID: <35680.c368724800@nixpkgs.nixlore.dev>
+In-Reply-To: <35680@nixpkgs.nixlore.dev>
+References: <35680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35695/commits/4a9c3633ddaa2e7e9ce3fd1d17bf545b10bbd7f1
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680#issuecomment-368724800
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/swift/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35680&attempt_id=22c3063a-5af6-492a-a19d-14edefec6368)
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index 0f2217157484..fc142a4026bd 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -289,7 +289,7 @@ stdenv.mkDerivation rec {
- 
-     # TODO: Use wrappers to get these on the PATH for swift tools, instead
-     ln -s ${clang}/bin/* $out/bin/
--    ln -s ${targetPackages.stdenv.cc.bintools}/bin/ar $out/bin/ar
-+    ln -s ${targetPackages.stdenv.cc.bintools.bintools_bin}/bin/ar $out/bin/ar
- 
-     wrapProgram $out/bin/swift \
-       --suffix C_INCLUDE_PATH : $out/lib/swift/clang/include \
+Partial log (click to expand)
+```
+cannot build derivation ‘/nix/store/9zlmz67hvghnqc7g6awba78ywiq302ar-python3.6-aiohttp-2.3.10.drv’: 16 dependencies couldn't be built
+cannot build derivation ‘/nix/store/14g5ms9i537lryphmds27fi4zcimam2z-python3.6-pyOpenSSL-17.5.0.drv’: 15 dependencies couldn't be built
+cannot build derivation ‘/nix/store/x0cbyn0kfxinmzigfzq7wvzcm9f2k2mf-python3.6-aiohttp-cors-0.6.0.drv’: 8 dependencies couldn't be built
+cannot build derivation ‘/nix/store/yl0zql04bfwwws98s4gkwagyvbs7sd5r-python3.6-pytest-aiohttp-0.3.0.drv’: 9 dependencies couldn't be built
+cannot build derivation ‘/nix/store/c0y581wdxvn03c3ff694pkilbi4917dh-python3.6-urllib3-1.22.drv’: 12 dependencies couldn't be built
+cannot build derivation ‘/nix/store/bhsdzb33nqbqq031d88faxsh95p1mghl-python3.6-requests-2.18.4.drv’: 12 dependencies couldn't be built
+cannot build derivation ‘/nix/store/kpsn3vahk2nki8qs2lxr6d9b8r4mdd18-python3.6-astral-1.5.drv’: 10 dependencies couldn't be built
+cannot build derivation ‘/nix/store/i1pyx0sz0lvpv7ibj5rw2s20pcayhi91-python3.6-requests-mock-1.3.0.drv’: 13 dependencies couldn't be built
+cannot build derivation ‘/nix/store/yh9dd70pzw69dvmz682ywvkdbggxb7cm-homeassistant-0.63.3.drv’: 29 dependencies couldn't be built
+error: build of ‘/nix/store/201gd68v8m1wz1brxkb6h9flrd5kaq9k-yq-2.4.1.drv’, ‘/nix/store/k6v2ql9l21dl51ny31ii78qhpbyn3dbj-python-2.7.14.drv’, ‘/nix/store/yh9dd70pzw69dvmz682ywvkdbggxb7cm-homeassistant-0.63.3.drv’ failed
+```
