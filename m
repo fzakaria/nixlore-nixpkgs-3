@@ -1,42 +1,36 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Vladyslav M" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinfinity: 0.6.5 -> 0.7.1
-Date: Tue, 27 Feb 2018 04:42:30 +0000
-Message-ID: <35776.patch.868ac010a24f@nixpkgs.nixlore.dev>
-In-Reply-To: <35776@nixpkgs.nixlore.dev>
-References: <35776@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] feh: 2.23.2 -> 2.24
+Date: Tue, 27 Feb 2018 04:42:31 +0000
+Message-ID: <35775.patch.e7876fb433a5@nixpkgs.nixlore.dev>
+In-Reply-To: <35775@nixpkgs.nixlore.dev>
+References: <35775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35776/commits/868ac010a24feb48dfe3b46d9b0c0813c55f4da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35775/commits/e7876fb433a50aba119f8f71297d57938012b3a6
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
-
-- built on NixOS
-- found 0.7.1 with grep in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
-- found 0.7.1 in filename of file in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
-
-cc "@phreedom"
 ---
- pkgs/development/libraries/libinfinity/default.nix | 4 ++--
+ pkgs/applications/graphics/feh/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libinfinity/default.nix b/pkgs/development/libraries/libinfinity/default.nix
-index 835c7d6f2262..9bbb8f0e129d 100644
---- a/pkgs/development/libraries/libinfinity/default.nix
-+++ b/pkgs/development/libraries/libinfinity/default.nix
-@@ -12,10 +12,10 @@ let
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index 05dd845d7e85..6d603f6940bb 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
  
- in stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   name = "feh-${version}";
+-  version = "2.23.2";
++  version = "2.24";
  
--  name = "libinfinity-0.6.5";
-+  name = "libinfinity-0.7.1";
    src = fetchurl {
-     url = "http://releases.0x539.de/libinfinity/${name}.tar.gz";
--    sha256 = "1idsxb6rz4i55g3vi2sv7hmm57psbccpb57yc4jgphaq6ydgqsr6";
-+    sha256 = "1jw2fhrcbpyz99bij07iyhy9ffyqdn87vl8cb1qz897y3f2f0vk2";
+     url = "https://feh.finalrewind.org/${name}.tar.bz2";
+-    sha256 = "1hw9xhhmm404ircmd7aw9n51n23wzjxzmav272ldk1pxb2jk3hcn";
++    sha256 = "148qbxkk5m7i3cxymnfwi7aikqjyfxr306dlqm9ndp6x932js5wq";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   outputs = [ "out" "man" "doc" ];
