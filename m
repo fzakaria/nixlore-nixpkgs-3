@@ -1,46 +1,42 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Markus Kowalewski" <markus.kowalewski.uu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/89] strace: fix source tarball
-Date: Tue, 27 Feb 2018 14:31:58 +0000
-Message-ID: <35868.patch.a886584b8cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/89] nrsc5: 20171129 -> 1.0
+Date: Tue, 27 Feb 2018 14:31:59 +0000
+Message-ID: <35868.patch.16c3c171525c@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/a886584b8cfbaeab511f564b2d481c4dfaafccff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/16c3c171525cf80374225792df50be9726b91ceb
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous version was not the actual release, and was not supposed to
-be published at all. This one is the signed release. Additionally,
-upstream plans no more releases on sourceforge so the URL has been
-changed to refer to strace.io instead.
 ---
- pkgs/development/tools/misc/strace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/nrsc5/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index e5f298a1cabc..80d1a75e801d 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -5,8 +5,8 @@ stdenv.mkDerivation rec {
-   version = "4.21";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/strace/${name}.tar.xz";
--    sha256 = "1dvrwi6v9j6b9j6852zzlc61hxgiciadi1xsl89wzbzqlkxnahbd";
-+    url = "https://strace.io/files/${version}/${name}.tar.xz";
-+    sha256 = "0dsw6xcfrmygidp1dj2ch8cl8icrar7789snkb2r8gh78kdqhxjw";
+diff --git a/pkgs/applications/misc/nrsc5/default.nix b/pkgs/applications/misc/nrsc5/default.nix
+index f1211851b4c6..69f74d66dd01 100644
+--- a/pkgs/applications/misc/nrsc5/default.nix
++++ b/pkgs/applications/misc/nrsc5/default.nix
+@@ -10,14 +10,16 @@ let
+     sha256 = "0pcw2x9rjgkf5g6irql1j4m5xjb4lxj6468z8v603921bnir71mf";
    };
  
-   nativeBuildInputs = [ perl ];
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   configureFlags = stdenv.lib.optional stdenv.hostPlatform.isAarch64 "--enable-mpers=check";
++  version = "1.0";
++
+ in stdenv.mkDerivation {
+-  name = "nrsc5-20171129";
++  name = "nrsc5-${version}";
  
-   meta = with stdenv.lib; {
--    homepage = http://strace.sourceforge.net/;
-+    homepage = http://strace.io/;
-     description = "A system call tracer for Linux";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
+   src = fetchFromGitHub {
+     owner = "theori-io";
+     repo = "nrsc5";
+-    rev = "f87beeed96f12ce6aa4789ac1d45761cec28d2db";
+-    sha256 = "03d5k59125qrjsm1naj9pd0nfzwi008l9n30p9q4g5abgqi5nc8v";
++    rev = "v${version}";
++    sha256 = "09zzh3h1zzf2lwrbz3i7rif2hw36d9ska8irvxaa9lz6xc1y68pg";
+   };
+ 
+   postUnpack = ''
