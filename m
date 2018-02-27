@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mpv: fix lua library paths and clean up
-Date: Tue, 27 Feb 2018 17:06:58 +0000
-Message-ID: <35885.c368951659@nixpkgs.nixlore.dev>
-In-Reply-To: <35885@nixpkgs.nixlore.dev>
-References: <35885@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2018 17:07:08 +0000
+Message-ID: <35885.rc170995757@nixpkgs.nixlore.dev>
+In-Reply-To: <35885.patch.ab59f0df8d6f@nixpkgs.nixlore.dev>
+References: <35885@nixpkgs.nixlore.dev> <35885.patch.ab59f0df8d6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35885#issuecomment-368951659
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35885#discussion_r170995757
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35885&attempt_id=87e60b19-056d-461d-a2ca-6b4c2b39c30b)
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -13,25 +13,25 @@
+> [...]
+>      libxkbcommon ? null
+>  
+> -, rubberbandSupport  ? !stdenv.isDarwin, rubberband ? null
+> +, rubberbandSupport  ? true,  rubberband    ? null
+>  , xineramaSupport    ? true,  libXinerama   ? null
+>  , xvSupport          ? true,  libXv         ? null
+>  , sdl2Support        ? true,  SDL2          ? null
+> -, alsaSupport        ? !stdenv.isDarwin,  alsaLib       ? null
 
-Partial log (click to expand)
-```
-Package ‘libpciaccess-0.14’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/x11/xorg/default.nix:1115 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Why is this removed?
