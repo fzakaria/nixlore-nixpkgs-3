@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: 0.7.2 -> 0.8.0
-Date: Tue, 27 Feb 2018 06:16:49 +0000
-Message-ID: <35819.c368759784@nixpkgs.nixlore.dev>
-In-Reply-To: <35819@nixpkgs.nixlore.dev>
-References: <35819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] live555: 2016.02.09 -> 2018.02.12
+Date: Tue, 27 Feb 2018 06:18:03 +0000
+Message-ID: <35823.c368759983@nixpkgs.nixlore.dev>
+In-Reply-To: <35823@nixpkgs.nixlore.dev>
+References: <35823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35819#issuecomment-368759784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35823#issuecomment-368759983
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35819&attempt_id=4b05b649-7444-46c7-83d9-d1a78ef85822)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35823&attempt_id=3186cffb-0587-4a0f-b62e-6790e87a9acd)
 
 Partial log (click to expand)
 ```
-post-installation fixup
-Patching '/nix/store/x3g7bl6rzv36wa302b99pxw33dgndwz6-libxkbcommon-0.8.0-dev/lib/pkgconfig/xkbcommon-x11.pc' includedir to output /nix/store/x3g7bl6rzv36wa302b99pxw33dgndwz6-libxkbcommon-0.8.0-dev
-Patching '/nix/store/x3g7bl6rzv36wa302b99pxw33dgndwz6-libxkbcommon-0.8.0-dev/lib/pkgconfig/xkbcommon.pc' includedir to output /nix/store/x3g7bl6rzv36wa302b99pxw33dgndwz6-libxkbcommon-0.8.0-dev
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hf83khd42hwwz26vx1rlpl37kbpvqv0g-libxkbcommon-0.8.0/lib
-patching script interpreter paths in /nix/store/hf83khd42hwwz26vx1rlpl37kbpvqv0g-libxkbcommon-0.8.0
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x3g7bl6rzv36wa302b99pxw33dgndwz6-libxkbcommon-0.8.0-dev/lib
-patching script interpreter paths in /nix/store/x3g7bl6rzv36wa302b99pxw33dgndwz6-libxkbcommon-0.8.0-dev
-/nix/store/hf83khd42hwwz26vx1rlpl37kbpvqv0g-libxkbcommon-0.8.0
+Package ‘live555-2018.02.12’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/live555/default.nix:39 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
