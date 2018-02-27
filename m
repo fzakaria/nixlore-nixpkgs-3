@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemonbar: 1.2 -> 1.3
-Date: Tue, 27 Feb 2018 04:14:48 +0000
-Message-ID: <35754.patch.3758bb75aac0@nixpkgs.nixlore.dev>
-In-Reply-To: <35754@nixpkgs.nixlore.dev>
-References: <35754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leatherman: 1.3.0 -> 1.4.0
+Date: Tue, 27 Feb 2018 04:15:11 +0000
+Message-ID: <35755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35754/commits/3758bb75aac02d05d320126137b5e6ce2b680ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35755
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +13,11 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 1.3 in filename of file in /nix/store/dhg81hbg0bm6cnxl0ky7vslbvsxbybsp-lemonbar-1.3
+- found 1.4.0 with grep in /nix/store/sxrvks9qfl857a5vgqw95dd9629l0p5q-leatherman-1.4.0
+- found 1.4.0 in filename of file in /nix/store/sxrvks9qfl857a5vgqw95dd9629l0p5q-leatherman-1.4.0
 
-cc "@meisternu"
+cc "@womfoo"
+
 ---
- pkgs/applications/window-managers/lemonbar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/lemonbar/default.nix b/pkgs/applications/window-managers/lemonbar/default.nix
-index 27cb564d2c6b..ed34e75f35db 100644
---- a/pkgs/applications/window-managers/lemonbar/default.nix
-+++ b/pkgs/applications/window-managers/lemonbar/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl, libxcb }:
- 
- stdenv.mkDerivation rec {
--  name = "lemonbar-1.2";
-+  name = "lemonbar-1.3";
-   
-   src = fetchurl {
--    url    = "https://github.com/LemonBoy/bar/archive/v1.2.tar.gz";
--    sha256 = "1smz8lh930bnb6a4lrm07l3z2k071kc8p2pljk5wsrch3x2xhimq";
-+    url    = "https://github.com/LemonBoy/bar/archive/v1.3.tar.gz";
-+    sha256 = "0zd3v8ys4jzi60pm3wq7p3pbbd5y0acimgiq46qx1ckmwg2q9rza";
-   };
-   
-   buildInputs = [ libxcb perl ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/35755
+base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
