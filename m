@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logrotate: 3.12.3 -> 3.13.0
-Date: Tue, 27 Feb 2018 06:02:01 +0000
-Message-ID: <35826.patch.775ea39f9f01@nixpkgs.nixlore.dev>
-In-Reply-To: <35826@nixpkgs.nixlore.dev>
-References: <35826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libofx: 0.9.10 -> 0.9.12
+Date: Tue, 27 Feb 2018 06:02:13 +0000
+Message-ID: <35793.c368757503@nixpkgs.nixlore.dev>
+In-Reply-To: <35793@nixpkgs.nixlore.dev>
+References: <35793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35826/commits/775ea39f9f0132363c15c4fb5197033a8737c4e9
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35793#issuecomment-368757503
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35793&attempt_id=b4cc2583-2805-4794-8e14-e5b737449d9b)
 
-- built on NixOS
-- ran `/nix/store/qjpxc2hbnx8klaj6zxq9zxp29b4afqm1-logrotate-3.13.0/bin/logrotate --help` got 0 exit code
-- found 3.13.0 in filename of file in /nix/store/qjpxc2hbnx8klaj6zxq9zxp29b4afqm1-logrotate-3.13.0
-
-cc "@viric"
----
- pkgs/tools/system/logrotate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/logrotate/default.nix b/pkgs/tools/system/logrotate/default.nix
-index 1c8b386fc8c6..fa5df06dae37 100644
---- a/pkgs/tools/system/logrotate/default.nix
-+++ b/pkgs/tools/system/logrotate/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "logrotate-${version}";
--  version = "3.12.3";
-+  version = "3.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "logrotate";
-     repo = "logrotate";
-     rev = version;
--    sha256 = "04ygb709fj4ai8m2f1c6imzcmkdvr3ib5zf5qw2lif4fsb30jvyi";
-+    sha256 = "0b7dnch74pddml3ysavizq26jgwdv0rjmwc8lf6zfvn9fjz19vvs";
-   };
- 
-   # Logrotate wants to access the 'mail' program; to be done.
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12
+shrinking /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12/bin/ofx2qif
+shrinking /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12/bin/ofxdump
+shrinking /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12/lib/libofx.so.7.0.1
+gzipping man pages under /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12/lib  /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12/bin 
+patching script interpreter paths in /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12
+checking for references to /tmp/nix-build-libofx-0.9.12.drv-0 in /nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12...
+/nix/store/i715fag3lnprgjw9nj4j1xkjc3vijwp1-libofx-0.9.12
+```
