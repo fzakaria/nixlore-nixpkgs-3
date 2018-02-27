@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbpfan: 2.0.1 -> 2.0.2
-Date: Tue, 27 Feb 2018 15:25:38 +0000
-Message-ID: <35875.c368915270@nixpkgs.nixlore.dev>
-In-Reply-To: <35875@nixpkgs.nixlore.dev>
-References: <35875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] menu-cache: 1.0.2 -> 1.1.0
+Date: Tue, 27 Feb 2018 15:25:41 +0000
+Message-ID: <35869.c368915299@nixpkgs.nixlore.dev>
+In-Reply-To: <35869@nixpkgs.nixlore.dev>
+References: <35869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35875#issuecomment-368915270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35869#issuecomment-368915299
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35875&attempt_id=d23ca82a-7e19-4892-83e7-e9c94ad23b8f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35869&attempt_id=182af18c-849b-4c4e-956f-386b9c6caf2d)
 
 Partial log (click to expand)
 ```
-Package ‘mbpfan-2.0.2’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/mbpfan/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0
+shrinking /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0/libexec/menu-cache/menu-cache-gen
+shrinking /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0/libexec/menu-cache/menu-cached
+shrinking /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0/lib/libmenu-cache.so.3.2.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0/lib  /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0/libexec 
+patching script interpreter paths in /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0
+checking for references to /tmp/nix-build-menu-cache-1.1.0.drv-0 in /nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0...
+/nix/store/4ffpnfrp66c8caishcddzppbddr8kx35-menu-cache-1.1.0
 ```
