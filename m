@@ -1,29 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecell-solver: 4.8.0 -> 4.16.0
-Date: Tue, 27 Feb 2018 03:06:34 +0000
-Message-ID: <35711.c368731717@nixpkgs.nixlore.dev>
-In-Reply-To: <35711@nixpkgs.nixlore.dev>
-References: <35711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fricas: 1.3.1 -> 1.3.2
+Date: Tue, 27 Feb 2018 03:07:10 +0000
+Message-ID: <35713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35711#issuecomment-368731717
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35713
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35711&attempt_id=0bf5152d-5dd5-458f-ada1-6eb3afb2b5ac)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-[ 78%] Built target card-test-render.t.exe
-[ 79%] Linking C executable card-test-parse.t.exe
-[ 79%] Built target card-test-parse.t.exe
-[ 80%] Linking C shared library libfreecell-solver.so
-[ 81%] Linking C static library libfreecell-solver.a
-[ 81%] Built target freecell-solver-static
-[ 81%] Built target freecell-solver
-make: *** [Makefile:163: all] Error 2
-builder for '/nix/store/fkv87inl64fp1dvvsb07b4bsnwqmv64y-freecell-solver-4.16.0.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/fkv87inl64fp1dvvsb07b4bsnwqmv64y-freecell-solver-4.16.0.drv' failed
-```
+- built on NixOS
+- ran `/nix/store/8zf9gq9g97prcmq27qln6vw7w4aqigw5-fricas-1.3.2/bin/fricas -h` got 0 exit code
+- ran `/nix/store/8zf9gq9g97prcmq27qln6vw7w4aqigw5-fricas-1.3.2/bin/fricas -h` and found version 1.3.2
+- ran `/nix/store/8zf9gq9g97prcmq27qln6vw7w4aqigw5-fricas-1.3.2/bin/efricas --help` got 0 exit code
+- found 1.3.2 with grep in /nix/store/8zf9gq9g97prcmq27qln6vw7w4aqigw5-fricas-1.3.2
+
+cc "@sprock"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35713
+base-commit: 5069ad2c28a536d958995f23bf85e9df3b4a8708
