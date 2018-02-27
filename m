@@ -1,80 +1,76 @@
 From: =?utf-8?q?Miguel_Madrid_Menc=C3=ADa?= <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] zathura-ps: 0.2.3 -> 0.2.5
-Date: Tue, 27 Feb 2018 15:38:26 +0000
-Message-ID: <35880.patch.bf77407c4259@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] zathura-djvu: 0.2.5 -> 0.2.7
+Date: Tue, 27 Feb 2018 15:38:27 +0000
+Message-ID: <35880.patch.ec6e9dc6c550@nixpkgs.nixlore.dev>
 In-Reply-To: <35880@nixpkgs.nixlore.dev>
 References: <35880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35880/commits/bf77407c42599f6330925d75178d1a2a6ae78f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35880/commits/ec6e9dc6c550f58667234873f62f9dfe828fca05
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f0c992bf510656f0a797a4a41f1ea7b2b5011269)
+(cherry picked from commit e67078d394974e118470cf618a615fd38dc7d608)
 ---
- pkgs/applications/misc/zathura/ps/default.nix |  4 +--
- .../misc/zathura/ps/gtkflags.patch            | 28 +++++++++----------
- 2 files changed, 15 insertions(+), 17 deletions(-)
+ .../misc/zathura/djvu/default.nix             |  4 ++--
+ .../misc/zathura/djvu/gtkflags.patch          | 22 +++++++++----------
+ 2 files changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/ps/default.nix b/pkgs/applications/misc/zathura/ps/default.nix
-index 89d8d5badb0a..92a5504443e4 100644
---- a/pkgs/applications/misc/zathura/ps/default.nix
-+++ b/pkgs/applications/misc/zathura/ps/default.nix
+diff --git a/pkgs/applications/misc/zathura/djvu/default.nix b/pkgs/applications/misc/zathura/djvu/default.nix
+index 2e644453dcb9..c9b3975e9e53 100644
+--- a/pkgs/applications/misc/zathura/djvu/default.nix
++++ b/pkgs/applications/misc/zathura/djvu/default.nix
 @@ -1,11 +1,11 @@
- { stdenv, lib, fetchurl, pkgconfig, gtk, zathura_core, girara, libspectre, gettext }:
+ { stdenv, fetchurl, pkgconfig, gtk, zathura_core, girara, djvulibre, gettext }:
  
  stdenv.mkDerivation rec {
--  name = "zathura-ps-0.2.3";
-+  name = "zathura-ps-0.2.5";
+-  name = "zathura-djvu-0.2.5";
++  name = "zathura-djvu-0.2.7";
  
    src = fetchurl {
      url = "http://pwmt.org/projects/zathura/plugins/download/${name}.tar.gz";
--    sha256 = "18wsfy8pqficdgj8wy2aws7j4fy8z78157rhqk17mj5f295zgvm9";
-+    sha256 = "1x4knqja8pw2a5cb3y2209nr3iddj1z8nwasy48v5nprj61fdxqj";
+-    sha256 = "03cw54d2fipvbrnbqy0xccqkx6s77dyhyymx479aj5ryy4513dq8";
++    sha256 = "1sbfdsyp50qc85xc4458sn4w1rv1qbygdwmcr5kjlfpsmdq98vhd";
    };
  
-   buildInputs = [ pkgconfig libspectre gettext zathura_core gtk girara ];
-diff --git a/pkgs/applications/misc/zathura/ps/gtkflags.patch b/pkgs/applications/misc/zathura/ps/gtkflags.patch
-index 7c944a12f0ef..1464d2c8373b 100644
---- a/pkgs/applications/misc/zathura/ps/gtkflags.patch
-+++ b/pkgs/applications/misc/zathura/ps/gtkflags.patch
-@@ -1,9 +1,7 @@
--diff --git a/config.mk b/config.mk.new
--index c3a7b37..0cbce67 100644
----- a/config.mk
--+++ b/config.mk
--@@ -10,6 +10,9 @@ ZATHURA_VERSION_CHECK ?= $(shell pkg-config --atleast-version=$(ZATHURA_MIN_VERS
-- PREFIX ?= /usr
-+--- zathura-ps-0.2.5.orig/config.mk	2017-12-21 14:21:17.000000000 +0100
-++++ zathura-ps-0.2.5/config.mk	2017-12-31 01:05:17.507268817 +0100
+   buildInputs = [ pkgconfig djvulibre gettext zathura_core gtk girara ];
+diff --git a/pkgs/applications/misc/zathura/djvu/gtkflags.patch b/pkgs/applications/misc/zathura/djvu/gtkflags.patch
+index 2a2fe298a7b9..6e8819e60823 100644
+--- a/pkgs/applications/misc/zathura/djvu/gtkflags.patch
++++ b/pkgs/applications/misc/zathura/djvu/gtkflags.patch
+@@ -1,7 +1,7 @@
+---- a/config.mk	2012-05-14 01:13:09.009740082 +0400
+-+++ b/config.mk	2012-05-14 01:13:50.400525700 +0400
+-@@ -11,6 +11,9 @@
+- LIBDIR ?= ${PREFIX}/lib
++--- zathura-djvu-0.2.7.orig/config.mk	2017-12-21 14:20:24.000000000 +0100
+++++ zathura-djvu-0.2.7/config.mk	2017-12-31 00:41:02.580154770 +0100
 +@@ -16,6 +16,9 @@
 + DESKTOPPREFIX ?= ${PREFIX}/share/applications
   
   # libs
  +GTK_INC ?= $(shell pkg-config --cflags gtk+-2.0)
-@@ -12,14 +10,14 @@ index c3a7b37..0cbce67 100644
+@@ -10,14 +10,14 @@
   CAIRO_INC ?= $(shell pkg-config --cflags cairo)
   CAIRO_LIB ?= $(shell pkg-config --libs cairo)
   
--@@ -26,8 +29,8 @@ ZATHURA_INC ?= $(shell pkg-config --cflags zathura)
-- PLUGINDIR ?= $(shell pkg-config --variable=plugindir zathura)
-- PLUGINDIR ?= ${PREFIX}/lib/zathura
+-@@ -29,8 +32,8 @@
 +@@ -34,8 +37,8 @@
-+ PLUGINDIR = ${LIBDIR}/zathura
-+ endif
+  PLUGINDIR = ${LIBDIR}/zathura
+  endif
   
---INCS = ${GLIB_INC} ${SPECTRE_INC} ${GIRARA_INC} ${ZATHURA_INC}
---LIBS = ${GLIB_LIB} ${SPECTRE_LIB} ${GIRARA_LIB}
--+INCS = ${GLIB_INC} ${SPECTRE_INC} ${GIRARA_INC} ${ZATHURA_INC} ${GTK_INC}
--+LIBS = ${GLIB_LIB} ${SPECTRE_LIB} ${GIRARA_LIB} ${GTK_LIB}
-+-INCS = ${GLIB_INC} ${SPECTRE_INC} ${GIRARA_INC} ${CAIRO_INC} ${ZATHURA_INC}
-+-LIBS = ${GLIB_LIB} ${SPECTRE_LIB} ${GIRARA_LIB} ${CAIRO_LIB}
-++INCS = ${GLIB_INC} ${SPECTRE_INC} ${GIRARA_INC} ${CAIRO_INC} ${ZATHURA_INC} ${GTK_INC}
-++LIBS = ${GLIB_LIB} ${SPECTRE_LIB} ${GIRARA_LIB} ${CAIRO_LIB } ${GTK_LIB}
+--INCS = ${GIRARA_INC} ${GLIB_INC} ${DJVU_INC} ${ZATHURA_INC}
+--LIBS = ${GIRARA_LIB} ${GLIB_LIB} ${DJVU_LIB}
+-+INCS = ${GIRARA_INC} ${GLIB_INC} ${DJVU_INC} ${ZATHURA_INC} ${GTK_INC}
+-+LIBS = ${GIRARA_LIB} ${GLIB_LIB} ${DJVU_LIB} ${GTK_LIB}
++-INCS = ${GIRARA_INC} ${GLIB_INC} ${DJVU_INC} ${CAIRO_INC} ${ZATHURA_INC}
++-LIBS = ${GIRARA_LIB} ${GLIB_LIB} ${DJVU_LIB} ${CAIRO_LIB}
+++INCS = ${GIRARA_INC} ${GLIB_INC} ${DJVU_INC} ${CAIRO_INC} ${ZATHURA_INC} ${GTK_INC}
+++LIBS = ${GIRARA_LIB} ${GLIB_LIB} ${DJVU_LIB} ${CAIRO_LIB} ${GTK_LIB}
   
 - # flags
 - CFLAGS += -std=c99 -fPIC -pedantic -Wall -Wno-format-zero-length $(INCS)
-+ # compiler flags
-+ CFLAGS += -std=c11 -fPIC -pedantic -Wall -Wno-format-zero-length $(INCS)
++ # pre-processor flags
++ CPPFLAGS += -D_FILE_OFFSET_BITS=64
