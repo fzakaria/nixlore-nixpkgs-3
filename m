@@ -1,29 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iio-sensor-proxy: 2.2 -> 2.4
-Date: Tue, 27 Feb 2018 03:23:25 +0000
-Message-ID: <35718.c368734537@nixpkgs.nixlore.dev>
-In-Reply-To: <35718@nixpkgs.nixlore.dev>
-References: <35718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ii: 1.7 -> 1.8
+Date: Tue, 27 Feb 2018 03:23:54 +0000
+Message-ID: <35719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35718#issuecomment-368734537
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35719
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35718&attempt_id=cf290726-7703-4e9e-95ff-38762349e5dd)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘iio-sensor-proxy-2.4’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/iio-sensor-proxy/default.nix:40 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- found 1.8 with grep in /nix/store/4ml6hcsv9k8gshqc461w2vvfpq3j9lh4-ii-1.8
+- found 1.8 in filename of file in /nix/store/4ml6hcsv9k8gshqc461w2vvfpq3j9lh4-ii-1.8
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35719
+base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
