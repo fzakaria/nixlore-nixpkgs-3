@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mg: 20170828 -> 20171014
-Date: Tue, 27 Feb 2018 14:29:10 +0000
-Message-ID: <35865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mg: 20170828 -> 20171014
+Date: Tue, 27 Feb 2018 14:29:11 +0000
+Message-ID: <35865.patch.f361bebda65e@nixpkgs.nixlore.dev>
+In-Reply-To: <35865@nixpkgs.nixlore.dev>
+References: <35865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35865/commits/f361bebda65ea1cc345e587849e4baa24fe948c2
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +16,25 @@ Semi-automatic update. These checks were performed:
 
 - built on NixOS
 - found 20171014 in filename of file in /nix/store/wj43g856p6igcns8gw3infsw9a2dd2a5-mg-20171014
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35865
-base-commit: 6a101342051182e66587249cfd8c4800b0746c82
+ pkgs/applications/editors/mg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
+index f4bdee830e19..d0367d7c3051 100644
+--- a/pkgs/applications/editors/mg/default.nix
++++ b/pkgs/applications/editors/mg/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mg-${version}";
+-  version = "20170828";
++  version = "20171014";
+ 
+   src = fetchurl {
+     url = "http://homepage.boetes.org/software/mg/${name}.tar.gz";
+-    sha256 = "139nc58l5ifj3d3478nhqls0lic52skmxfxggznzxaz9camqd20z";
++    sha256 = "0hakfikzsml7z0hja8m8mcahrmfy2piy81bq9nccsjplyfc9clai";
+   };
+ 
+   enableParallelBuilding = true;
