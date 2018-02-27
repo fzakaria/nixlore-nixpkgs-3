@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iio-sensor-proxy: 2.2 -> 2.4
-Date: Tue, 27 Feb 2018 03:22:54 +0000
-Message-ID: <35718.patch.202e0a195f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <35718@nixpkgs.nixlore.dev>
-References: <35718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmiutil: 3.0.7 -> 3.0.8
+Date: Tue, 27 Feb 2018 03:23:10 +0000
+Message-ID: <35715.c368734489@nixpkgs.nixlore.dev>
+In-Reply-To: <35715@nixpkgs.nixlore.dev>
+References: <35715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35718/commits/202e0a195f9c588fbbd315b1e10e8046094c155c
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35715#issuecomment-368734489
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35715&attempt_id=09e07808-2d3f-4bb1-ad2c-c25f3ac383f0)
 
-- built on NixOS
-- ran `/nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4/bin/iio-sensor-proxy -h` got 0 exit code
-- ran `/nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4/bin/iio-sensor-proxy --help` got 0 exit code
-- ran `/nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4/bin/iio-sensor-proxy help` got 0 exit code
-- found 2.4 with grep in /nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4
-- found 2.4 in filename of file in /nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4
-
-cc "@peterhoeg"
----
- pkgs/os-specific/linux/iio-sensor-proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-index f4c9c409ce2c..0ccc8acfdca9 100644
---- a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-+++ b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "iio-sensor-proxy-${version}";
--  version = "2.2";
-+  version = "2.4";
- 
-   src = fetchFromGitHub {
-     owner  = "hadess";
-     repo   = "iio-sensor-proxy";
-     rev    = version;
--    sha256 = "1x0whwm2r9g50hq5px0bgsrigy8naihqgi6qm0x5q87jz5lkhrnv";
-+    sha256 = "1c8izq73c00gvv0jc6zby5hcircs4cb16a1d3ivp1i1iflknj46n";
-   };
- 
-   configurePhase = ''
+Partial log (click to expand)
+```
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/share/ipmiutil/ipmi_info: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/share/ipmiutil/ipmi_port: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/share/ipmiutil/ipmiutil_evt: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/share/ipmiutil/ipmiutil_asy: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/share/ipmiutil/ipmiutil_wdt: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/share/ipmiutil/evt.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/share/ipmiutil/ipmi_if.sh: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8...
+moving /nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/sbin/* to /nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8/bin
+/nix/store/bjzis32i6mi7rv68q8y9gkiw9kmlzmiw-ipmiutil-3.0.8
+```
