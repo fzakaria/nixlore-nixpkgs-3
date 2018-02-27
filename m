@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/89] httplab: 0.1.0 -> 0.3.0
-Date: Tue, 27 Feb 2018 14:32:01 +0000
-Message-ID: <35868.patch.70895f286d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/89] ii: 1.7 -> 1.8
+Date: Tue, 27 Feb 2018 14:32:02 +0000
+Message-ID: <35868.patch.d492bea99396@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/70895f286d6fbefc629834be080850c343f7da2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/d492bea99396aa373482f4c37672a3530e11a058
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,34 +15,27 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- ran `/nix/store/xcj03lcwy88k0kv4mymsimgjmzjxwgdn-httplab-0.3.0-bin/bin/httplab --version` and found version 0.3.0
-- found 0.3.0 with grep in /nix/store/xcj03lcwy88k0kv4mymsimgjmzjxwgdn-httplab-0.3.0-bin
-- found 0.3.0 in filename of file in /nix/store/xcj03lcwy88k0kv4mymsimgjmzjxwgdn-httplab-0.3.0-bin
-
-cc "@pradeepchhetri @ehmry @lethalman"
+- found 1.8 with grep in /nix/store/4ml6hcsv9k8gshqc461w2vvfpq3j9lh4-ii-1.8
+- found 1.8 in filename of file in /nix/store/4ml6hcsv9k8gshqc461w2vvfpq3j9lh4-ii-1.8
 ---
- pkgs/tools/networking/httplab/default.nix | 4 ++--
+ pkgs/applications/networking/irc/ii/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/httplab/default.nix b/pkgs/tools/networking/httplab/default.nix
-index fb50ddc9eb4e..8ec0ce2847dd 100644
---- a/pkgs/tools/networking/httplab/default.nix
-+++ b/pkgs/tools/networking/httplab/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/networking/irc/ii/default.nix b/pkgs/applications/networking/irc/ii/default.nix
+index 5e65c0dfeaf8..15f9def1151a 100644
+--- a/pkgs/applications/networking/irc/ii/default.nix
++++ b/pkgs/applications/networking/irc/ii/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl}:
  
- buildGoPackage rec {
-   name = "httplab-${version}";
--  version = "0.1.0";
-+  version = "0.3.0";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/gchaincl/httplab";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "gchaincl";
-     repo = "httplab";
-     inherit rev;
--    sha256 = "19d0aasaxayvw25m9n2gahyq590dwym7k0fng8pqvrgc2mpl0ncw";
-+    sha256 = "1q9rp43z59nryfm79gci5a1gmqw552rqd4cki81rymbj3f6xvrf9";
+ stdenv.mkDerivation rec {
+-  name = "ii-1.7";
++  name = "ii-1.8";
+   
+   src = fetchurl {
+     url = "http://dl.suckless.org/tools/${name}.tar.gz";
+-    sha256 = "176cqwnn6h7w4kbfd66hzqa243l26pqp2b06bii0nmnm0rkaqwis";
++    sha256 = "1lk8vjl7i8dcjh4jkg8h8bkapcbs465sy8g9c0chfqsywbmf3ndr";
    };
  
-   meta = with stdenv.lib; {
+   installPhase = ''
