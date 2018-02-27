@@ -1,29 +1,23 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-iris: 3.12.4 -> 3.14.0
-Date: Tue, 27 Feb 2018 16:28:09 +0000
-Message-ID: <35853.c368937759@nixpkgs.nixlore.dev>
-In-Reply-To: <35853@nixpkgs.nixlore.dev>
-References: <35853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monit: 5.23.0 -> 5.25.1
+Date: Tue, 27 Feb 2018 16:29:40 +0000
+Message-ID: <35854.c368938312@nixpkgs.nixlore.dev>
+In-Reply-To: <35854@nixpkgs.nixlore.dev>
+References: <35854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35853#issuecomment-368937759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35854#issuecomment-368938312
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35853&attempt_id=254e396b-b75b-4a4d-9dd7-2528f6708513)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35854&attempt_id=669a3bff-3513-452e-a39d-8d7709b1532b)
 
 Partial log (click to expand)
 ```
-reading manifest file 'Mopidy_Iris.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'Mopidy_Iris.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/v7090rqwb5s2wlm8fhjzhmf8179qf33x-mopidy-iris-3.13.0
+these paths will be fetched (0.25 MiB download, 0.77 MiB unpacked):
+  /nix/store/2dv1qzik6j0gzfp5bhb3vhf32hpfwfyi-monit-5.25.1
+copying path '/nix/store/2dv1qzik6j0gzfp5bhb3vhf32hpfwfyi-monit-5.25.1' from 'https://cache.nixos.org'...
+/nix/store/2dv1qzik6j0gzfp5bhb3vhf32hpfwfyi-monit-5.25.1
 ```
