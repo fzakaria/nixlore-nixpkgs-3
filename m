@@ -1,27 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
+Subject: Re: [PATCH 0/1] strace: fix source tarball
 Date: Tue, 27 Feb 2018 00:13:37 +0000
-Message-ID: <35557.rc170779108@nixpkgs.nixlore.dev>
-In-Reply-To: <35557.rc170774434@nixpkgs.nixlore.dev>
-References: <35557@nixpkgs.nixlore.dev> <35557.rc170774434@nixpkgs.nixlore.dev>
+Message-ID: <35686.c368698331@nixpkgs.nixlore.dev>
+In-Reply-To: <35686@nixpkgs.nixlore.dev>
+References: <35686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#discussion_r170779108
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35686#issuecomment-368698331
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-> @@ -1,80 +1,48 @@
-> [...]
-> -                                          and not test_double_episodes \
-> -                                          and not test_inject_force \
-> -                                          and not test_double_prefered \
-> -                                          and not test_double \
-> -                                          and not test_non_ascii"
-> -  '';
-> +  # ~400 failures
-> +  doCheck = false;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35686&attempt_id=e65d0cfb-4207-4ec2-a8b7-e369e86a56a6)
 
-I didn't really tried because there were way too many. And I'm not entirely convinced the failures are all about sandboxing.
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21
+shrinking /nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21/bin/strace
+gzipping man pages under /nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21/bin 
+patching script interpreter paths in /nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21
+/nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21/bin/strace-log-merge: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21/bin/strace-graph: interpreter directive changed from "/usr/bin/perl" to "/nix/store/s029gmjpgvm776wfb56naqny9qja9339-perl-5.24.3/bin/perl"
+checking for references to /tmp/nix-build-strace-4.21.drv-0 in /nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21...
+/nix/store/bww28i3z5w3n0swxk7k88jdxwwypdsnh-strace-4.21
+```
