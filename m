@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] media-player-info: 22 -> 23
-Date: Tue, 27 Feb 2018 22:59:07 +0000
-Message-ID: <35872.merged.1519772347@nixpkgs.nixlore.dev>
-In-Reply-To: <35872@nixpkgs.nixlore.dev>
-References: <35872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: 1.6 -> 1.7
+Date: Tue, 27 Feb 2018 23:04:54 +0000
+Message-ID: <35903.r99890735@nixpkgs.nixlore.dev>
+In-Reply-To: <35903@nixpkgs.nixlore.dev>
+References: <35903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35872
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35903#pullrequestreview-99890735
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3ed511b44b2269e2af2a2595acb7766b5a870e3.
+Approved.
+
+That was quick! Thank you.
+
+Reviewed-by: jfrankenau <jfrankenau@users.noreply.github.com>
