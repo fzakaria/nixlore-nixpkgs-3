@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] getmail: 5.4 -> 5.5
-Date: Tue, 27 Feb 2018 02:46:47 +0000
-Message-ID: <35707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] getmail: 5.4 -> 5.5
+Date: Tue, 27 Feb 2018 02:46:48 +0000
+Message-ID: <35707.patch.3c03c839a81d@nixpkgs.nixlore.dev>
+In-Reply-To: <35707@nixpkgs.nixlore.dev>
+References: <35707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35707/commits/3c03c839a81df3f68e951543003633c6287b6731
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -45,7 +47,27 @@ Semi-automatic update. These checks were performed:
 - found 5.5 in filename of file in /nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5
 
 cc "@raskin @domenkozar"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35707
-base-commit: e0c82dcdfcbcd86d2d1420702dca225861576405
+ pkgs/tools/networking/getmail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/getmail/default.nix b/pkgs/tools/networking/getmail/default.nix
+index ff5a6c1eaeea..4a358255b10c 100644
+--- a/pkgs/tools/networking/getmail/default.nix
++++ b/pkgs/tools/networking/getmail/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, python2Packages }:
+ 
+ python2Packages.buildPythonApplication rec {
+-  version = "5.4";
++  version = "5.5";
+   name = "getmail-${version}";
+   namePrefix = "";
+ 
+   src = fetchurl {
+     url = "http://pyropus.ca/software/getmail/old-versions/${name}.tar.gz";
+-    sha256 = "1iwss9z94p165gxr2yw7s9q12a0bn71fcdbikzkykr5s7xxnz2ds";
++    sha256 = "0l43lbnrnyyrq8mlnw37saq6v0mh3nkirdq1dwnsrihykzjjwf70";
+   };
+ 
+   doCheck = false;
