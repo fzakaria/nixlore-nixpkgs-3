@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Android Cross compilation
-Date: Tue, 27 Feb 2018 23:21:56 +0000
-Message-ID: <35451.merged.1519773716@nixpkgs.nixlore.dev>
-In-Reply-To: <35451@nixpkgs.nixlore.dev>
-References: <35451@nixpkgs.nixlore.dev>
+Subject: Re: Chromium dead on release 17.09?
+Date: Tue, 27 Feb 2018 23:38:48 +0000
+Message-ID: <35296.c369067006@nixpkgs.nixlore.dev>
+In-Reply-To: <35296@nixpkgs.nixlore.dev>
+References: <35296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35451
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35296#issuecomment-369067006
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d31fb808af6273afd076cc6333fd0d7f28a675de.
+unstable-channel is built here: https://hydra.nixos.org/jobset/nixos/trunk-combined
+release here: https://hydra.nixos.org/jobset/nixos/release-17.09
+
+Click on the latest build and use search to check for specific package
