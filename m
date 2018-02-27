@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm-gtk-greeter: 2.0.3 -> 2.0.4
-Date: Tue, 27 Feb 2018 15:01:29 +0000
-Message-ID: <35856.c368906752@nixpkgs.nixlore.dev>
-In-Reply-To: <35856@nixpkgs.nixlore.dev>
-References: <35856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libedit: 20160903-3.1 -> 20170329-3.1
+Date: Tue, 27 Feb 2018 15:02:24 +0000
+Message-ID: <35763.c368907075@nixpkgs.nixlore.dev>
+In-Reply-To: <35763@nixpkgs.nixlore.dev>
+References: <35763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35856#issuecomment-368906752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35763#issuecomment-368907075
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35856&attempt_id=38130c64-e096-4b99-a4ae-9cb15dec785f)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35763&attempt_id=ad06ff5d-60de-4100-84c9-1dbf8ce1f0e4)
 
 Partial log (click to expand)
 ```
-Package ‘lightdm-gtk-greeter-2.0.4’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/display-managers/lightdm-gtk-greeter/default.nix:15 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+strip is /nix/store/3l67pallq6xda4rgygnpaj8rhcqvzh6d-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gd1l7g0v3mvpcblmbwfwx53m20n5yqk5-libedit-20170329-3.1/lib
+patching script interpreter paths in /nix/store/gd1l7g0v3mvpcblmbwfwx53m20n5yqk5-libedit-20170329-3.1
+checking for references to /build in /nix/store/gd1l7g0v3mvpcblmbwfwx53m20n5yqk5-libedit-20170329-3.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/zbnk7gzcz5a9bzr9w7dbmq0rw8vnyf5l-libedit-20170329-3.1-dev
+strip is /nix/store/3l67pallq6xda4rgygnpaj8rhcqvzh6d-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zbnk7gzcz5a9bzr9w7dbmq0rw8vnyf5l-libedit-20170329-3.1-dev/lib
+patching script interpreter paths in /nix/store/zbnk7gzcz5a9bzr9w7dbmq0rw8vnyf5l-libedit-20170329-3.1-dev
+checking for references to /build in /nix/store/zbnk7gzcz5a9bzr9w7dbmq0rw8vnyf5l-libedit-20170329-3.1-dev...
+/nix/store/gd1l7g0v3mvpcblmbwfwx53m20n5yqk5-libedit-20170329-3.1
 ```
