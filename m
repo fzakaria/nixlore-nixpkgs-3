@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logstalgia: 1.0.7 -> 1.1.1
-Date: Tue, 27 Feb 2018 06:01:43 +0000
-Message-ID: <35825.patch.90686c231db8@nixpkgs.nixlore.dev>
-In-Reply-To: <35825@nixpkgs.nixlore.dev>
-References: <35825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmtp: 1.1.13 -> 1.1.14
+Date: Tue, 27 Feb 2018 06:01:57 +0000
+Message-ID: <35791.c368757453@nixpkgs.nixlore.dev>
+In-Reply-To: <35791@nixpkgs.nixlore.dev>
+References: <35791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35825/commits/90686c231db87ce94223915f53578e8cce14dd6b
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35791#issuecomment-368757453
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35791&attempt_id=eacd3641-b2c1-4d01-875d-61932f601c7b)
 
-- built on NixOS
-- ran `/nix/store/qj5igicvkqbsmy0zs5qxzkj91dx01cl1-logstalgia-1.1.1/bin/logstalgia -h` got 0 exit code
-- ran `/nix/store/qj5igicvkqbsmy0zs5qxzkj91dx01cl1-logstalgia-1.1.1/bin/logstalgia --help` got 0 exit code
-- ran `/nix/store/qj5igicvkqbsmy0zs5qxzkj91dx01cl1-logstalgia-1.1.1/bin/logstalgia -h` and found version 1.1.1
-- ran `/nix/store/qj5igicvkqbsmy0zs5qxzkj91dx01cl1-logstalgia-1.1.1/bin/logstalgia --help` and found version 1.1.1
-- found 1.1.1 with grep in /nix/store/qj5igicvkqbsmy0zs5qxzkj91dx01cl1-logstalgia-1.1.1
-- found 1.1.1 in filename of file in /nix/store/qj5igicvkqbsmy0zs5qxzkj91dx01cl1-logstalgia-1.1.1
-
-cc "@pSub"
----
- pkgs/tools/graphics/logstalgia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/logstalgia/default.nix b/pkgs/tools/graphics/logstalgia/default.nix
-index 2f18857b2a16..5887c82af130 100644
---- a/pkgs/tools/graphics/logstalgia/default.nix
-+++ b/pkgs/tools/graphics/logstalgia/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "logstalgia-${version}";
--  version = "1.0.7";
-+  version = "1.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/acaudwell/Logstalgia/releases/download/${name}/${name}.tar.gz";
--    sha256 = "1qghz1j3jmfj093br2hfyibayg3fmhg8fvp5ix9n9rbvzc1zslsm";
-+    sha256 = "0nvnk8q9m2ignzwxak0vch88blywbx4znk70xf9fg38xa4rf94yn";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/ggwr2mc2fa0x3v93q4ab6sza7jk4185s-libmtp-1.1.14-dev/lib 
+patching script interpreter paths in /nix/store/ggwr2mc2fa0x3v93q4ab6sza7jk4185s-libmtp-1.1.14-dev
+checking for references to /tmp/nix-build-libmtp-1.1.14.drv-0 in /nix/store/ggwr2mc2fa0x3v93q4ab6sza7jk4185s-libmtp-1.1.14-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/976hj09fvwdfcr789icr2npv66dpw3xq-libmtp-1.1.14
+shrinking /nix/store/976hj09fvwdfcr789icr2npv66dpw3xq-libmtp-1.1.14/lib/libmtp.so.9.3.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/976hj09fvwdfcr789icr2npv66dpw3xq-libmtp-1.1.14/lib 
+patching script interpreter paths in /nix/store/976hj09fvwdfcr789icr2npv66dpw3xq-libmtp-1.1.14
+checking for references to /tmp/nix-build-libmtp-1.1.14.drv-0 in /nix/store/976hj09fvwdfcr789icr2npv66dpw3xq-libmtp-1.1.14...
+/nix/store/iyb3412gsn2bv6zw2bc4yvv2hl85zc0c-libmtp-1.1.14-bin
+```
