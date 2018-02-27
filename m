@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minisign: 0.7 -> 0.8
-Date: Tue, 27 Feb 2018 14:28:42 +0000
-Message-ID: <35864.patch.9c51e9f87c21@nixpkgs.nixlore.dev>
-In-Reply-To: <35864@nixpkgs.nixlore.dev>
-References: <35864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-mopify: 1.5.17 -> 1.6.0
+Date: Tue, 27 Feb 2018 14:29:05 +0000
+Message-ID: <35851.c368895746@nixpkgs.nixlore.dev>
+In-Reply-To: <35851@nixpkgs.nixlore.dev>
+References: <35851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35864/commits/9c51e9f87c213bbd5b9f59a9563d20e07f465aa8
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35851#issuecomment-368895746
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35851&attempt_id=823af62c-42e5-4e07-a03b-740d42344c5f)
 
-- built on NixOS
-- ran `/nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8/bin/minisign -v` and found version 0.8
-- ran `/nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8/bin/minisign --version` and found version 0.8
-- found 0.8 with grep in /nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8
-- found 0.8 in filename of file in /nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8
+Partial log (click to expand)
+```
+Package ‘gst-plugins-bad-1.12.3’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/gstreamer/bad/default.nix:29 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@joachifm"
----
- pkgs/tools/security/minisign/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/tools/security/minisign/default.nix b/pkgs/tools/security/minisign/default.nix
-index 6a8f6d79fe1c..f5bc7a60839e 100644
---- a/pkgs/tools/security/minisign/default.nix
-+++ b/pkgs/tools/security/minisign/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "minisign-${version}";
--  version = "0.7";
-+  version = "0.8";
- 
-   src = fetchFromGitHub {
-     repo = "minisign";
-     owner = "jedisct1";
-     rev = version;
--    sha256 = "15w8fgplkxiw9757qahwmgnl4bwx9mm0rnwp1izs2jcy1wy35vp8";
-+    sha256 = "0rgg9jb5108hd5psivlrfd8cxnjylawm0glcry8ba6zlmkv949r8";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
