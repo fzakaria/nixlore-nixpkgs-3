@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-iris: 3.12.4 -> 3.14.0
-Date: Tue, 27 Feb 2018 17:17:01 +0000
-Message-ID: <35853.c368954951@nixpkgs.nixlore.dev>
-In-Reply-To: <35853@nixpkgs.nixlore.dev>
-References: <35853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-mopify: 1.5.17 -> 1.6.0
+Date: Tue, 27 Feb 2018 17:17:18 +0000
+Message-ID: <35851.c368955044@nixpkgs.nixlore.dev>
+In-Reply-To: <35851@nixpkgs.nixlore.dev>
+References: <35851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35853#issuecomment-368954951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35851#issuecomment-368955044
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35853&attempt_id=7deb827a-dfae-4d27-b539-59c35764a3f1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35851&attempt_id=a274bc1b-a612-40c4-af1c-916ae5eb6c3d)
 
 Partial log (click to expand)
 ```
-Successfully installed Mopidy-Iris-3.14.0
-/tmp/nix-build-Mopidy-Iris-3.14.0.drv-0/Mopidy-Iris-3.14.0
+Installing collected packages: Mopidy-Mopify
+Successfully installed Mopidy-Mopify-1.6.1
+/tmp/nix-build-Mopidy-Mopify-1.6.1.drv-0/Mopidy-Mopify-1.6.1
 glibPreFixupPhase
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9kh65zn0wjmfwbrs9i922bgk6zw6vk30-Mopidy-Iris-3.14.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1
 strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9kh65zn0wjmfwbrs9i922bgk6zw6vk30-Mopidy-Iris-3.14.0/lib 
-patching script interpreter paths in /nix/store/9kh65zn0wjmfwbrs9i922bgk6zw6vk30-Mopidy-Iris-3.14.0
-checking for references to /tmp/nix-build-Mopidy-Iris-3.14.0.drv-0 in /nix/store/9kh65zn0wjmfwbrs9i922bgk6zw6vk30-Mopidy-Iris-3.14.0...
-/nix/store/9kh65zn0wjmfwbrs9i922bgk6zw6vk30-Mopidy-Iris-3.14.0
+stripping (with command strip and flags -S) in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1/lib 
+patching script interpreter paths in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1
+checking for references to /tmp/nix-build-Mopidy-Mopify-1.6.1.drv-0 in /nix/store/shr7pcax3pczqp37gpk769ppylr2y2nv-Mopidy-Mopify-1.6.1...
 ```
