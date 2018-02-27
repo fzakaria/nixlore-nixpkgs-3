@@ -1,15 +1,23 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herwig: 7.1.1 -> 7.1.2
-Date: Tue, 27 Feb 2018 03:42:42 +0000
-Message-ID: <35704.c368737495@nixpkgs.nixlore.dev>
-In-Reply-To: <35704@nixpkgs.nixlore.dev>
-References: <35704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsoncpp: 1.8.0 -> 1.8.4
+Date: Tue, 27 Feb 2018 03:43:56 +0000
+Message-ID: <35735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35704#issuecomment-368737495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35735
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I'm going alphabetically so hopefully that one works when I get to T.
+Semi-automatic update. These checks were performed:
+
+- built on NixOS
+- found 1.8.4 with grep in /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4
+- found 1.8.4 in filename of file in /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4
+
+cc "@ttuegel @cpages"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35735
+base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
