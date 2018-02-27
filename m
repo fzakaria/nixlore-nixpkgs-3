@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/63] Python: last major updates package set
-Date: Tue, 27 Feb 2018 01:26:17 +0000
-Message-ID: <35680.c368713383@nixpkgs.nixlore.dev>
-In-Reply-To: <35680@nixpkgs.nixlore.dev>
-References: <35680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: ship with development headers
+Date: Tue, 27 Feb 2018 01:26:30 +0000
+Message-ID: <35568.c368713426@nixpkgs.nixlore.dev>
+In-Reply-To: <35568@nixpkgs.nixlore.dev>
+References: <35568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35680#issuecomment-368713383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35568#issuecomment-368713426
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35680&attempt_id=adaea831-e3e7-49fb-bda5-d3af40816b10)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35568&attempt_id=a686773c-a766-4b2d-8af7-0f4ea345a938)
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/s1gnm3907ns88mcbv67kv7lgyl2pzdj9-jq-1.5.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/1gxc56l04pnim4a7bh4nf77a8iwfcpyw-python3.6-aiohttp-cors-0.6.0.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/2sp5ff4711vbqd1xsazg8a9ldipn6yqq-python3.6-pytest-aiohttp-0.3.0.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/jhwxaghkkcgx4ha8rmy6hi6c0lpxiwj1-python3.6-urllib3-1.22.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/5jssgmnj43skpylv4yflic6jz9f0bwds-python3.6-requests-2.18.4.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/idnw9gr469lf3mqkl0ikxbryb6gvhg11-yq-2.4.1.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/rr5qz69h4by7kwpnizxkdsr9ypwc0x3d-python3.6-astral-1.5.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/p1sg3iayxfhvhaplxqrvjwrarzka7nlr-python3.6-requests-mock-1.3.0.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/71sky0rai2ghvjdd0k18r3m1dgw5891h-homeassistant-0.63.3.drv': 29 dependencies couldn't be built
-error: build of '/nix/store/71sky0rai2ghvjdd0k18r3m1dgw5891h-homeassistant-0.63.3.drv', '/nix/store/fz3x7lxyvar7pqh2g251mf3gbk9nqlyx-python-2.7.14.drv', '/nix/store/idnw9gr469lf3mqkl0ikxbryb6gvhg11-yq-2.4.1.drv' failed
+/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/lib/node_modules/npm/scripts/maketest: interpreter directive changed from "/usr/bin/env node" to "/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin/node"
+/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/lib/node_modules/npm/scripts/index-build.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin/node"
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0
+shrinking /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin/node
+gzipping man pages under /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/lib  /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0/bin 
+patching script interpreter paths in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0
+checking for references to /tmp/nix-build-nodejs-6.13.0.drv-0 in /nix/store/zpa0sg1q6l7hls48nxyamj9za5al6db4-nodejs-6.13.0...
 ```
