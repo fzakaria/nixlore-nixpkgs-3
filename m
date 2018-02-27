@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] log4cpp: 1.1.1 -> 1.1.3
-Date: Tue, 27 Feb 2018 06:02:17 +0000
-Message-ID: <35827.patch.5688263fdb16@nixpkgs.nixlore.dev>
-In-Reply-To: <35827@nixpkgs.nixlore.dev>
-References: <35827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpfm: 4.8.0 -> 4.9.0
+Date: Tue, 27 Feb 2018 06:02:24 +0000
+Message-ID: <35794.c368757535@nixpkgs.nixlore.dev>
+In-Reply-To: <35794@nixpkgs.nixlore.dev>
+References: <35794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35827/commits/5688263fdb16b6eca452e005953a8a95c603c700
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35794#issuecomment-368757535
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35794&attempt_id=b2aa39f9-85ab-485d-b170-5ef2a29ea720)
 
-- built on NixOS
-- ran `/nix/store/kqm64gvnza0w5q5si6swlsdfzrymrdfj-log4cpp-1.1.3/bin/log4cpp-config --help` got 0 exit code
-- ran `/nix/store/kqm64gvnza0w5q5si6swlsdfzrymrdfj-log4cpp-1.1.3/bin/log4cpp-config --help` and found version 1.1.3
-- found 1.1.3 with grep in /nix/store/kqm64gvnza0w5q5si6swlsdfzrymrdfj-log4cpp-1.1.3
-- found 1.1.3 in filename of file in /nix/store/kqm64gvnza0w5q5si6swlsdfzrymrdfj-log4cpp-1.1.3
----
- pkgs/development/libraries/log4cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/log4cpp/default.nix b/pkgs/development/libraries/log4cpp/default.nix
-index 96cbbb770b4c..d2918c87f335 100644
---- a/pkgs/development/libraries/log4cpp/default.nix
-+++ b/pkgs/development/libraries/log4cpp/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "log4cpp-1.1.1";
-+  name = "log4cpp-1.1.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/log4cpp/${name}.tar.gz";
--    sha256 = "1l5yz5rfzzv6g3ynrj14mxfsk08cp5h1ssr7d74hjs0accrg7arm";
-+    sha256 = "07gmr3jyaf2239n9sp6h7hwdz1pv7b7aka8n06gmr2fnlmaymfrc";
-   };
- 
-   enableParallelBuilding = true;
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/tmp/nix-build-libpfm-4.9.0.drv-0/libpfm-4.9.0/docs'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3nyn4vl383r9m140mvphm8dvsyhn8pj0-libpfm-4.9.0
+shrinking /nix/store/3nyn4vl383r9m140mvphm8dvsyhn8pj0-libpfm-4.9.0/lib/libpfm.so.4.9.0
+gzipping man pages under /nix/store/3nyn4vl383r9m140mvphm8dvsyhn8pj0-libpfm-4.9.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3nyn4vl383r9m140mvphm8dvsyhn8pj0-libpfm-4.9.0/lib 
+patching script interpreter paths in /nix/store/3nyn4vl383r9m140mvphm8dvsyhn8pj0-libpfm-4.9.0
+checking for references to /tmp/nix-build-libpfm-4.9.0.drv-0 in /nix/store/3nyn4vl383r9m140mvphm8dvsyhn8pj0-libpfm-4.9.0...
+/nix/store/3nyn4vl383r9m140mvphm8dvsyhn8pj0-libpfm-4.9.0
+```
