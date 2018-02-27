@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwebsockets: 2.3.0 -> 2.4.1
-Date: Tue, 27 Feb 2018 05:32:40 +0000
-Message-ID: <35815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwebsockets: 2.3.0 -> 2.4.1
+Date: Tue, 27 Feb 2018 05:32:41 +0000
+Message-ID: <35815.patch.221f93779d35@nixpkgs.nixlore.dev>
+In-Reply-To: <35815@nixpkgs.nixlore.dev>
+References: <35815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35815/commits/221f93779d354455383e19ba76bbb064471c6772
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,6 +18,28 @@ Semi-automatic update. These checks were performed:
 - found 2.4.1 with grep in /nix/store/lm20nl7bdr3fmnagp48b4a7pjagv5qdf-libwebsockets-2.4.1
 - found 2.4.1 in filename of file in /nix/store/lm20nl7bdr3fmnagp48b4a7pjagv5qdf-libwebsockets-2.4.1
 
+cc ""
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35815
-base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
+ pkgs/development/libraries/libwebsockets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+index 98f3ea1679cb..fa35f7546f56 100644
+--- a/pkgs/development/libraries/libwebsockets/default.nix
++++ b/pkgs/development/libraries/libwebsockets/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libwebsockets-${version}";
+-  version = "2.3.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "warmcat";
+     repo = "libwebsockets";
+     rev = "v${version}";
+-    sha256 = "1hv2b5r6sg42xnqhm4ysjvyiz3cqpfmwaqm33vpbx0k7arj4ixvy";
++    sha256 = "0d3xqdq3hpk5l9cg4dqkba6jm6620y6knqqywya703662spmj2xw";
+   };
+ 
+   buildInputs = [ cmake openssl zlib libuv ];
