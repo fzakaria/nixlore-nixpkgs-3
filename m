@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confd: 0.9.0 -> 0.11.0
-Date: Tue, 27 Feb 2018 16:30:05 +0000
-Message-ID: <35603.c368938467@nixpkgs.nixlore.dev>
-In-Reply-To: <35603@nixpkgs.nixlore.dev>
-References: <35603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mod_wsgi: 3.5 -> 4.5.24
+Date: Tue, 27 Feb 2018 16:30:21 +0000
+Message-ID: <35855.c368938572@nixpkgs.nixlore.dev>
+In-Reply-To: <35855@nixpkgs.nixlore.dev>
+References: <35855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35603#issuecomment-368938467
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35855#issuecomment-368938572
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can review this, when its ready. But at the moment there is still no binary in the build to review.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35855&attempt_id=ea396033-dbec-45aa-a18c-1c5afce78de4)
+
+Partial log (click to expand)
+```
+libtool: install: install src/server/.libs/mod_wsgi.lai /nix/store/l5z3ab4m1hp9n7xkdiyvlhmccg8wqf4c-mod_wsgi-4.5.24/modules/mod_wsgi.la
+libtool: warning: remember to run 'libtool --finish /nix/store/cnqpx33ix8qzc4369sckl0418q33gmf9-apache-httpd-2.4.29/modules'
+chmod 755 /nix/store/l5z3ab4m1hp9n7xkdiyvlhmccg8wqf4c-mod_wsgi-4.5.24/modules/mod_wsgi.so
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/l5z3ab4m1hp9n7xkdiyvlhmccg8wqf4c-mod_wsgi-4.5.24
+shrinking /nix/store/l5z3ab4m1hp9n7xkdiyvlhmccg8wqf4c-mod_wsgi-4.5.24/modules/mod_wsgi.so
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/l5z3ab4m1hp9n7xkdiyvlhmccg8wqf4c-mod_wsgi-4.5.24
+checking for references to /build in /nix/store/l5z3ab4m1hp9n7xkdiyvlhmccg8wqf4c-mod_wsgi-4.5.24...
+/nix/store/l5z3ab4m1hp9n7xkdiyvlhmccg8wqf4c-mod_wsgi-4.5.24
+```
