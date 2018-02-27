@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: Drop 4_x release
-Date: Tue, 27 Feb 2018 06:36:25 +0000
-Message-ID: <35309.c368763144@nixpkgs.nixlore.dev>
-In-Reply-To: <35309@nixpkgs.nixlore.dev>
-References: <35309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.5.1 -> 0.8.1
+Date: Tue, 27 Feb 2018 07:28:29 +0000
+Message-ID: <35352.merged.1519716509@nixpkgs.nixlore.dev>
+In-Reply-To: <35352@nixpkgs.nixlore.dev>
+References: <35352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35309#issuecomment-368763144
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35352
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35309&attempt_id=feb723ff-bc40-48d4-b1af-145cc8531a51)
-
-Partial log (click to expand)
-```
-Package ‘nwjs-0.12.3’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/tools/node-webkit/nw12.nix:55 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Merged into master as 629a2398db484227d23424604b96bfc61accc1ac.
