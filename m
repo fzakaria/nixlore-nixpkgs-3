@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libva: 2.0.0 -> 2.1.0
-Date: Tue, 27 Feb 2018 05:18:52 +0000
-Message-ID: <35812.patch.272defb959bb@nixpkgs.nixlore.dev>
-In-Reply-To: <35812@nixpkgs.nixlore.dev>
-References: <35812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgogdownloader: 3.2 -> 3.3
+Date: Tue, 27 Feb 2018 05:19:19 +0000
+Message-ID: <35750.c368750798@nixpkgs.nixlore.dev>
+In-Reply-To: <35750@nixpkgs.nixlore.dev>
+References: <35750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35812/commits/272defb959bb86194127d8bdb88d3b7c622b97be
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35750#issuecomment-368750798
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35750&attempt_id=aab29cab-94b5-4732-8721-d12fa0fa564e)
 
-- built on NixOS
-- found 2.1.0 with grep in /nix/store/0xbyhqx5jshrv4dhys1xcjpm6jj1sgln-libva-2.1.0-dev
-- found 2.1.0 in filename of file in /nix/store/0xbyhqx5jshrv4dhys1xcjpm6jj1sgln-libva-2.1.0-dev
-
-cc "@garbas"
----
- pkgs/development/libraries/libva/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index dca548a6f9d0..2e7370dc3daf 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "libva-${lib.optionalString (!minimal) "full-"}${version}";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner  = "01org";
-     repo   = "libva";
-     rev    = version;
--    sha256 = "1x8rlmv5wfqjz3j87byrxb4d9vp5b4lrrin2fx254nwl3aqy15hy";
-+    sha256 = "1a60lrgr65hx9b2qp0gjky1298c4d4zp3ap6vnmmz850sxx5rm8w";
-   };
- 
-   outputs = [ "dev" "out" ];
+Partial log (click to expand)
+```
+-- Installing: /nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3/share/man/man1/lgogdownloader.1.gz
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3
+shrinking /nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3/bin/lgogdownloader
+gzipping man pages under /nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3/bin
+patching script interpreter paths in /nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3
+checking for references to /build in /nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3...
+/nix/store/91f3fjh0phaqnza4dybd3vfq11ifya8s-lgogdownloader-3.3
+```
