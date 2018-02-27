@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libedit: 20160903-3.1 -> 20170329-3.1
-Date: Tue, 27 Feb 2018 05:27:17 +0000
-Message-ID: <35763.c368752022@nixpkgs.nixlore.dev>
-In-Reply-To: <35763@nixpkgs.nixlore.dev>
-References: <35763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevdev: 1.5.7 -> 1.5.8
+Date: Tue, 27 Feb 2018 05:27:40 +0000
+Message-ID: <35762.c368752083@nixpkgs.nixlore.dev>
+In-Reply-To: <35762@nixpkgs.nixlore.dev>
+References: <35762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35763#issuecomment-368752022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35762#issuecomment-368752083
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35763&attempt_id=de75cd06-7e0a-4734-89a7-1dfe60ea4cdb)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35762&attempt_id=03b11ddc-31f7-4a31-b423-68537da9174a)
 
 Partial log (click to expand)
 ```
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r31p017kd7s11qnmivccnswvdd3c339g-libedit-20170329-3.1/lib 
-patching script interpreter paths in /nix/store/r31p017kd7s11qnmivccnswvdd3c339g-libedit-20170329-3.1
-checking for references to /tmp/nix-build-libedit-20170329-3.1.drv-0 in /nix/store/r31p017kd7s11qnmivccnswvdd3c339g-libedit-20170329-3.1...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xjam2qlacf3clj1828xdmms2g5q0l7d5-libedit-20170329-3.1-dev
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xjam2qlacf3clj1828xdmms2g5q0l7d5-libedit-20170329-3.1-dev/lib 
-patching script interpreter paths in /nix/store/xjam2qlacf3clj1828xdmms2g5q0l7d5-libedit-20170329-3.1-dev
-checking for references to /tmp/nix-build-libedit-20170329-3.1.drv-0 in /nix/store/xjam2qlacf3clj1828xdmms2g5q0l7d5-libedit-20170329-3.1-dev...
-/nix/store/r31p017kd7s11qnmivccnswvdd3c339g-libedit-20170329-3.1
+Package ‘libevdev-1.5.8’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libevdev/default.nix:14 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
