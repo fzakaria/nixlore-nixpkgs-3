@@ -1,15 +1,29 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inboxer: 1.0.0 -> 1.0.2
-Date: Tue, 27 Feb 2018 14:59:46 +0000
-Message-ID: <35721.c368906134@nixpkgs.nixlore.dev>
-In-Reply-To: <35721@nixpkgs.nixlore.dev>
-References: <35721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc: 2.0.14 -> 2.1.7
+Date: Tue, 27 Feb 2018 15:00:18 +0000
+Message-ID: <35861.c368906335@nixpkgs.nixlore.dev>
+In-Reply-To: <35861@nixpkgs.nixlore.dev>
+References: <35861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35721#issuecomment-368906134
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35861#issuecomment-368906335
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm yeah but trying to start a build that immediately fails because the platform isn't in the list doesn't seem like the most efficient way to accomplish that.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35861&attempt_id=89d1780f-04bf-4d3d-be92-c22bbd72d242)
+
+Partial log (click to expand)
+```
+Package ‘minizinc-2.1.7’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/tools/minizinc/default.nix:20 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
