@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libebur128: 1.0.2 -> 1.2.4
-Date: Tue, 27 Feb 2018 04:26:18 +0000
-Message-ID: <35761.patch.9827b819adfc@nixpkgs.nixlore.dev>
-In-Reply-To: <35761@nixpkgs.nixlore.dev>
-References: <35761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libevdev: 1.5.7 -> 1.5.8
+Date: Tue, 27 Feb 2018 04:28:23 +0000
+Message-ID: <35762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35761/commits/9827b819adfcaa1037bbf07526c6382d8547eac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35762
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,32 +13,13 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 1.2.4 with grep in /nix/store/m2zvs6x1g15cz7gbf97wdn89gw7swwal-libebur128-1.2.4
-- found 1.2.4 in filename of file in /nix/store/m2zvs6x1g15cz7gbf97wdn89gw7swwal-libebur128-1.2.4
+- ran `/nix/store/s03fn5nf1d4bxiwnjngz4fa8qbxxak2d-libevdev-1.5.8/bin/libevdev-tweak-device -h` got 0 exit code
+- ran `/nix/store/s03fn5nf1d4bxiwnjngz4fa8qbxxak2d-libevdev-1.5.8/bin/libevdev-tweak-device --help` got 0 exit code
+- found 1.5.8 with grep in /nix/store/s03fn5nf1d4bxiwnjngz4fa8qbxxak2d-libevdev-1.5.8
+- found 1.5.8 in filename of file in /nix/store/s03fn5nf1d4bxiwnjngz4fa8qbxxak2d-libevdev-1.5.8
 
-cc "@andrewrk"
+cc "@amorsillo"
+
 ---
- pkgs/development/libraries/libebur128/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libebur128/default.nix b/pkgs/development/libraries/libebur128/default.nix
-index 8281036e7491..6a4078f92cf3 100644
---- a/pkgs/development/libraries/libebur128/default.nix
-+++ b/pkgs/development/libraries/libebur128/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, cmake, speexdsp, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.2";
-+  version = "1.2.4";
-   name = "libebur128-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "jiixyj";
-     repo = "libebur128";
-     rev = "v${version}";
--    sha256 = "19vy3ldbf931hjvn9jf9dvw1di3yx9ljxyk2yp5cnac1wqiza3jm";
-+    sha256 = "0n81rnm8dm1zmibkr2v3q79rsd609y0dbbsrbay18njcjva88p0g";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/35762
+base-commit: 95d92ddf9bcf3dc3ff558f7ca9e49953d648f7f9
