@@ -1,29 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jansson: 2.10 -> 2.11
+Subject: [PATCH 1/1] hubicfuse: 3.0.0 -> 3.0.1
 Date: Tue, 27 Feb 2018 03:31:08 +0000
-Message-ID: <35725.c368735734@nixpkgs.nixlore.dev>
-In-Reply-To: <35725@nixpkgs.nixlore.dev>
-References: <35725@nixpkgs.nixlore.dev>
+Message-ID: <35729.patch.7506163b09ba@nixpkgs.nixlore.dev>
+In-Reply-To: <35729@nixpkgs.nixlore.dev>
+References: <35729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35725#issuecomment-368735734
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35729/commits/7506163b09ba286c62153b770d811631a1face8d
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35725&attempt_id=a71b85e7-768a-4f53-a4b5-968af79d706c)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/tmp/nix-build-jansson-2.11.drv-0/jansson-2.11'
-make[1]: Leaving directory '/tmp/nix-build-jansson-2.11.drv-0/jansson-2.11'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11
-shrinking /nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11/lib/libjansson.so.4.11.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11/lib 
-patching script interpreter paths in /nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11
-checking for references to /tmp/nix-build-jansson-2.11.drv-0 in /nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11...
-/nix/store/pn90js1s03dg2jhpnc6sdyc2p4l0wagx-jansson-2.11
-```
+- built on NixOS
+- found 3.0.1 in filename of file in /nix/store/lwcvnbi1i9w8y84zi6b2g3ayqzzyxd0p-hubicfuse-3.0.1
+
+cc "@jpierre03"
+---
+ pkgs/tools/filesystems/hubicfuse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/hubicfuse/default.nix b/pkgs/tools/filesystems/hubicfuse/default.nix
+index e9d3df026b08..4594aa9370ca 100644
+--- a/pkgs/tools/filesystems/hubicfuse/default.nix
++++ b/pkgs/tools/filesystems/hubicfuse/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hubicfuse-${version}";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "TurboGit";
+     repo = "hubicfuse";
+     rev = "v${version}";
+-    sha256 = "1y4n63bk9vd6n1l5psjb9xm9h042kw4yh2ni33z7agixkanajv1s";
++    sha256 = "1x988hfffxgvqxh083pv3lj5031fz03sbgiiwrjpaiywfbhm8ffr";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
