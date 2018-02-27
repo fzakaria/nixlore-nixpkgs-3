@@ -1,26 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.maintainers: maintainer is now a set
-Date: Tue, 27 Feb 2018 14:31:31 +0000
-Message-ID: <34842.c368896552@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2018 14:37:23 +0000
+Message-ID: <34842.c368898496@nixpkgs.nixlore.dev>
 In-Reply-To: <34842@nixpkgs.nixlore.dev>
 References: <34842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34842#issuecomment-368896552
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34842#issuecomment-368898496
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it rustle your jimmies if I reformatted the whole thing to be a uniform, extensible object?
-
-```
-{ foo = {
-  name = "Profpatsch";
-  email = "my@email.com";
-  github = "Profpatsch";
-  wiki = "Profpatsch";
-}; }
-```
-
-This way there is no special-casing necessary and other fields can be added once the need arises (and tooling doesn’t have to make sense of every single field).
+@Profpatsch eventually every maintainer should indeed be described by such a set, see the struct. I did not want to make this change until Hydra supports it.
