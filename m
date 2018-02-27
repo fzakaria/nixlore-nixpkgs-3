@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_kicad_=E2=80=94_build_error?=
-Date: Tue, 27 Feb 2018 17:58:06 +0000
-Message-ID: <35836.c368968508@nixpkgs.nixlore.dev>
-In-Reply-To: <35836@nixpkgs.nixlore.dev>
-References: <35836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpv: fix lua library paths and clean up
+Date: Tue, 27 Feb 2018 17:59:31 +0000
+Message-ID: <35885.rc171012100@nixpkgs.nixlore.dev>
+In-Reply-To: <35885.patch.c269fc884a8d@nixpkgs.nixlore.dev>
+References: <35885@nixpkgs.nixlore.dev> <35885.patch.c269fc884a8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35836#issuecomment-368968508
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35885#discussion_r171012100
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think "internal compiler error: Segmentation fault" is Linux killing the compiler due to OOM. Kicad builds for me on recent master (79a7f9524c9c7638cee213c67d88d3edba88bd38) and release-17.09 (c5bc83b503dfb29eb27c1deb0268f15c1858e7ce). 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16541,11 +16541,16 @@ with pkgs;
+> [...]
+> +    libva      = libva-full;
+> +    waylandSupport     = stdenv.isLinux;
+> +    alsaSupport        = !stdenv.isDarwin;
+> +    pulseSupport       = !stdenv.isDarwin;
+> +    rubberbandSupport  = !stdenv.isDarwin;
+> +    dvdreadSupport     = !stdenv.isDarwin;
+> +    dvdnavSupport      = !stdenv.isDarwin;
+> +    drmSupport         = !stdenv.isDarwin;
 
-(Perhaps you got it working after the reboot due to less memory being in use by other processes, than when the system had been running for a while?)
+drmSupport is already disabled.
