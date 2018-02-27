@@ -1,17 +1,33 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensm: init at 3.3.20
-Date: Tue, 27 Feb 2018 23:34:29 +0000
-Message-ID: <35584.c369066090@nixpkgs.nixlore.dev>
-In-Reply-To: <35584@nixpkgs.nixlore.dev>
-References: <35584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpv: fix lua library paths and clean up
+Date: Tue, 27 Feb 2018 23:51:53 +0000
+Message-ID: <35885.rc171105578@nixpkgs.nixlore.dev>
+In-Reply-To: <35885.rc171012100@nixpkgs.nixlore.dev>
+References: <35885@nixpkgs.nixlore.dev> <35885.rc171012100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35584#issuecomment-369066090
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35885#discussion_r171105578
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Are you reviewing RDMA-related PRs?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16541,11 +16541,16 @@ with pkgs;
+> [...]
+> +    libva      = libva-full;
+> +    waylandSupport     = stdenv.isLinux;
+> +    alsaSupport        = !stdenv.isDarwin;
+> +    pulseSupport       = !stdenv.isDarwin;
+> +    rubberbandSupport  = !stdenv.isDarwin;
+> +    dvdreadSupport     = !stdenv.isDarwin;
+> +    dvdnavSupport      = !stdenv.isDarwin;
+> +    drmSupport         = !stdenv.isDarwin;
 
-I've also packaged infiniband-diags but it depends on libs from opensm. Wasn't sure whether to submit 1 PR or 2.
+Only if the variable is null, which is not the case.
+Does `why-depends` only show the first match?
+
+```console
+$ nix-repl> ({ a ? true }: a) { a = false; }
+false
+```
