@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/89] impressive: 0.11.1 -> 0.12.0
-Date: Tue, 27 Feb 2018 14:32:04 +0000
-Message-ID: <35868.patch.bfa9745cf6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/89] kapacitor: 1.0.0 -> 1.4.0
+Date: Tue, 27 Feb 2018 14:32:05 +0000
+Message-ID: <35868.patch.e4c9cc2344e6@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/bfa9745cf6bf5425cf7045edabd04b97d64a5783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/e4c9cc2344e6417b21de39a6f59b24ba4f6ef487
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/impressive -h` got 0 exit code
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/impressive --help` got 0 exit code
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/impressive -h` and found version 0.12.0
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/impressive --help` and found version 0.12.0
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/.impressive-wrapped -h` got 0 exit code
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/.impressive-wrapped --help` got 0 exit code
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/.impressive-wrapped -h` and found version 0.12.0
-- ran `/nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0/bin/.impressive-wrapped --help` and found version 0.12.0
-- found 0.12.0 with grep in /nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0
-- found 0.12.0 in filename of file in /nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0
+- ran `/nix/store/zc5x872jh6g02y47rfa2giw7wjypnq12-kapacitor-1.4.0-bin/bin/kapacitord -h` got 0 exit code
+- ran `/nix/store/zc5x872jh6g02y47rfa2giw7wjypnq12-kapacitor-1.4.0-bin/bin/kapacitord help` got 0 exit code
+- ran `/nix/store/zc5x872jh6g02y47rfa2giw7wjypnq12-kapacitor-1.4.0-bin/bin/tickfmt help` got 0 exit code
+- found 1.4.0 with grep in /nix/store/zc5x872jh6g02y47rfa2giw7wjypnq12-kapacitor-1.4.0-bin
+- found 1.4.0 in filename of file in /nix/store/zc5x872jh6g02y47rfa2giw7wjypnq12-kapacitor-1.4.0-bin
 
-cc "@lheckemann"
+cc "@offline @ehmry @lethalman"
 ---
- pkgs/applications/office/impressive/default.nix | 4 ++--
+ pkgs/servers/monitoring/kapacitor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/impressive/default.nix b/pkgs/applications/office/impressive/default.nix
-index 59249d1a6eb0..4f1bce4a2d24 100644
---- a/pkgs/applications/office/impressive/default.nix
-+++ b/pkgs/applications/office/impressive/default.nix
+diff --git a/pkgs/servers/monitoring/kapacitor/default.nix b/pkgs/servers/monitoring/kapacitor/default.nix
+index 804826941f21..409801e8b7dc 100644
+--- a/pkgs/servers/monitoring/kapacitor/default.nix
++++ b/pkgs/servers/monitoring/kapacitor/default.nix
 @@ -2,7 +2,7 @@
- , mesa, SDL, freeglut, ghostscript, pdftk, dejavu_fonts }:
  
- let
--  version = "0.11.1";
-+  version = "0.12.0";
-   pythonEnv = python2.withPackages (ps: with ps; [pyopengl pygame pillow]);
- in stdenv.mkDerivation {
-     # This project was formerly known as KeyJNote.
-@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+ buildGoPackage rec {
+   name = "kapacitor-${version}";
+-  version = "1.0.0";
++  version = "1.4.0";
  
-     src = fetchurl {
-       url = "mirror://sourceforge/impressive/Impressive-${version}.tar.gz";
--      sha256 = "0b3rmy6acp2vmf5nill3aknxvr9a5aawk1vnphkah61anxp62gsr";
-+      sha256 = "0zaqq3yvd296mfr5bxpj2hqlk7vrb0rsbgd4dc1l5ag46giqvivx";
-     };
+   goPackagePath = "github.com/influxdata/kapacitor";
  
-     buildInputs = [ makeWrapper pythonEnv ];
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "influxdata";
+     repo = "kapacitor";
+     rev = "v${version}";
+-    sha256 = "14l9bhj6qdif79s4dyqqbnjgj3m4iarvw0ckld1wdhpdgvl8w9qh";
++    sha256 = "1qanf7qljzqqkyw2cdazg0ll13q8a3fs3sqydcgfbgpdmf707sj2";
+   };
+ 
+   meta = with lib; {
