@@ -1,17 +1,32 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
-Date: Tue, 27 Feb 2018 10:53:20 +0000
-Message-ID: <35569.c368830477@nixpkgs.nixlore.dev>
-In-Reply-To: <35569@nixpkgs.nixlore.dev>
-References: <35569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] webtorrent_desktop: init at 0.19.0
+Date: Tue, 27 Feb 2018 10:57:34 +0000
+Message-ID: <35840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#issuecomment-368830477
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35840
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The author has started [marking](https://github.com/ulif/diceware/issues/46#issuecomment-368826743) the broken tests, so that they [don't run by default](https://github.com/ulif/diceware/commit/a7d844df76cd4b95a717f21ef5aa6167477b6733#diff-b91f3d5bd63fcd17221b267e851608e8R2).
+###### Motivation for this change
+This adds [WebTorrent Desktop](https://webtorrent.io/desktop/).
 
-Will this setting be followed by `buildPythonApplication`, or do we need to explicitly tell it to?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35840
+base-commit: af568770777269e76a082bacb96819b81fc41736
