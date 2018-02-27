@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmtp: 1.1.13 -> 1.1.14
-Date: Tue, 27 Feb 2018 04:53:35 +0000
-Message-ID: <35791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmtp: 1.1.13 -> 1.1.14
+Date: Tue, 27 Feb 2018 04:53:36 +0000
+Message-ID: <35791.patch.37318397ddf3@nixpkgs.nixlore.dev>
+In-Reply-To: <35791@nixpkgs.nixlore.dev>
+References: <35791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35791/commits/37318397ddf322df962724ce7fa1f8866c6c5774
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -139,7 +141,25 @@ Semi-automatic update. These checks were performed:
 - found 1.1.14 in filename of file in /nix/store/iyb3412gsn2bv6zw2bc4yvv2hl85zc0c-libmtp-1.1.14-bin
 
 cc ""
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35791
-base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
+ pkgs/development/libraries/libmtp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
+index 9cac26bf2be1..dca80bbbe881 100644
+--- a/pkgs/development/libraries/libmtp/default.nix
++++ b/pkgs/development/libraries/libmtp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, libusb1 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libmtp-1.1.13";
++  name = "libmtp-1.1.14";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libmtp/${name}.tar.gz";
+-    sha256 = "0h3dv9py5mmvxhfxmkr8ky4s80hgq3d66cmrfnnnlcdwpwpy0kj9";
++    sha256 = "1s0jyhypxmj0j8s003ba1n74x63h1rw8am9q4z2ip3xyjvid65rq";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
