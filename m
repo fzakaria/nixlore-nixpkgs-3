@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-gitgutter: 2017-11-01 -> 2018-02-26
-Date: Tue, 27 Feb 2018 12:16:09 +0000
-Message-ID: <35838.c368855036@nixpkgs.nixlore.dev>
-In-Reply-To: <35838@nixpkgs.nixlore.dev>
-References: <35838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
+Date: Tue, 27 Feb 2018 12:16:28 +0000
+Message-ID: <35842.rc170902947@nixpkgs.nixlore.dev>
+In-Reply-To: <35842.patch.1aa8e259c701@nixpkgs.nixlore.dev>
+References: <35842@nixpkgs.nixlore.dev> <35842.patch.1aa8e259c701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35838#issuecomment-368855036
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#discussion_r170902947
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build vimPlugins.vim-gitgutter
+> diff --git a/pkgs/development/python-modules/d2to1/default.nix b/pkgs/development/python-modules/d2to1/default.nix
+> @@ -0,0 +1,24 @@
+> +{ buildPythonPackage
+> +, lib
+> +, fetchPypi
+> +, nose
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "d2to1";
+> +  name = "${pname}-${version}";
+
+The `name` attribute is added by `buildPython*` and should therefore be removed.
