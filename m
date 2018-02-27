@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leatherman: 1.3.0 -> 1.4.0
-Date: Tue, 27 Feb 2018 04:15:11 +0000
-Message-ID: <35755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leatherman: 1.3.0 -> 1.4.0
+Date: Tue, 27 Feb 2018 04:15:12 +0000
+Message-ID: <35755.patch.8106168b7cf3@nixpkgs.nixlore.dev>
+In-Reply-To: <35755@nixpkgs.nixlore.dev>
+References: <35755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35755/commits/8106168b7cf39debd4ca875d816c096b765c0cbb
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +19,24 @@ Semi-automatic update. These checks were performed:
 - found 1.4.0 in filename of file in /nix/store/sxrvks9qfl857a5vgqw95dd9629l0p5q-leatherman-1.4.0
 
 cc "@womfoo"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35755
-base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
+ pkgs/development/libraries/leatherman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
+index be033c3860cf..44d527e1304b 100644
+--- a/pkgs/development/libraries/leatherman/default.nix
++++ b/pkgs/development/libraries/leatherman/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "leatherman-${version}";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1pcbfgq9khlcvxjsqpdshjskwljzawryzps0ickazwm7l3m7hrln";
++    sha256 = "0whlyzz0imv4lm69xkwhcd6jzh3s0rzlqjmwimbqz96p4771ivpd";
+     rev = version;
+     repo = "leatherman";
+     owner = "puppetlabs";
