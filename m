@@ -1,15 +1,27 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos: add the strongswan-swanctl service
-Date: Tue, 27 Feb 2018 21:26:24 +0000
-Message-ID: <27958.c369031693@nixpkgs.nixlore.dev>
-In-Reply-To: <27958@nixpkgs.nixlore.dev>
-References: <27958@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2018 23:55:14 +0000
+Message-ID: <27958.rc171106168@nixpkgs.nixlore.dev>
+In-Reply-To: <27958.patch.85abad9e1c70@nixpkgs.nixlore.dev>
+References: <27958@nixpkgs.nixlore.dev> <27958.patch.85abad9e1c70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958#issuecomment-369031693
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958#discussion_r171106168
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bgamari thanks for trying this out! Last time I [discussed this PR on the mailinglist](https://groups.google.com/forum/#!searchin/nix-devel/strongswan%7Csort:date/nix-devel/77FrVXSyt-o/WtHA9IjTDwAJ) I got some complaints that this PR introduced to many new options. So I proposed I compromise: drop the 607 strongswan.conf NixOS options but keep the swanctl options. What's your view on this?
+> diff --git a/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix b/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
+> @@ -0,0 +1,1167 @@
+> [...]
+> +      '';
+> +    } ''
+> +      Private key decryption passphrase for a key in the <literal>rsa</literal>
+> +      folder.
+> +    '';
+> +
+> +    ecdsa = mkPrefixedAttrsOfParams {
+> +      file = mkPrefixedAttrsOfParam (mkOptionalStrParam "") ''
+
+I believe this and the other `file` options surrounding also should be plain strings.
