@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpcli: 3.1 -> 3.2
-Date: Tue, 27 Feb 2018 05:21:18 +0000
-Message-ID: <35745.c368751080@nixpkgs.nixlore.dev>
-In-Reply-To: <35745@nixpkgs.nixlore.dev>
-References: <35745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libchewing: 0.4.0 -> 0.5.1
+Date: Tue, 27 Feb 2018 05:21:22 +0000
+Message-ID: <35752.c368751088@nixpkgs.nixlore.dev>
+In-Reply-To: <35752@nixpkgs.nixlore.dev>
+References: <35752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35745#issuecomment-368751080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35752#issuecomment-368751088
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35745&attempt_id=5d8efc68-b332-4cad-90da-e984a9d1f80c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35752&attempt_id=9b37b057-7950-4430-94a8-decf570b766b)
 
 Partial log (click to expand)
 ```
-building path(s) ‘/nix/store/4x18w356x6ah895mfb17ascylzpp64py-kpcli-3.2’
-installing
+make[2]: Leaving directory '/build/libchewing-0.5.1'
+make[1]: Leaving directory '/build/libchewing-0.5.1'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4x18w356x6ah895mfb17ascylzpp64py-kpcli-3.2
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4x18w356x6ah895mfb17ascylzpp64py-kpcli-3.2/bin 
-patching script interpreter paths in /nix/store/4x18w356x6ah895mfb17ascylzpp64py-kpcli-3.2
-/nix/store/4x18w356x6ah895mfb17ascylzpp64py-kpcli-3.2/bin/.kpcli-wrapped: interpreter directive changed from "/usr/bin/perl" to "/nix/store/s029gmjpgvm776wfb56naqny9qja9339-perl-5.24.3/bin/perl"
-checking for references to /tmp/nix-build-kpcli-3.2.drv-0 in /nix/store/4x18w356x6ah895mfb17ascylzpp64py-kpcli-3.2...
-/nix/store/4x18w356x6ah895mfb17ascylzpp64py-kpcli-3.2
+shrinking RPATHs of ELF executables and libraries in /nix/store/awyvyh8w47v1cscrzd8g5xa8wil4vqgn-libchewing-0.5.1
+shrinking /nix/store/awyvyh8w47v1cscrzd8g5xa8wil4vqgn-libchewing-0.5.1/lib/libchewing.so.3.3.1
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/awyvyh8w47v1cscrzd8g5xa8wil4vqgn-libchewing-0.5.1/lib
+patching script interpreter paths in /nix/store/awyvyh8w47v1cscrzd8g5xa8wil4vqgn-libchewing-0.5.1
+checking for references to /build in /nix/store/awyvyh8w47v1cscrzd8g5xa8wil4vqgn-libchewing-0.5.1...
+/nix/store/awyvyh8w47v1cscrzd8g5xa8wil4vqgn-libchewing-0.5.1
 ```
