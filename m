@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fprintd: 0.7.0 -> 0.8.0
-Date: Tue, 27 Feb 2018 02:53:02 +0000
-Message-ID: <35710.patch.aadaf2097084@nixpkgs.nixlore.dev>
-In-Reply-To: <35710@nixpkgs.nixlore.dev>
-References: <35710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiawatha: 10.5 -> 10.7
+Date: Tue, 27 Feb 2018 02:53:14 +0000
+Message-ID: <35702.c368729446@nixpkgs.nixlore.dev>
+In-Reply-To: <35702@nixpkgs.nixlore.dev>
+References: <35702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35710/commits/aadaf2097084a3ba21815cc8cee68e0d666324c0
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35702#issuecomment-368729446
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35702&attempt_id=04a30380-2eb7-42c0-ab38-1e216c3d4366)
 
-- built on NixOS
-- ran `/nix/store/7rn5cnfv36fyzqfvw2b8gn17amav65im-fprintd-0.8.0/bin/fprintd-verify -h` got 0 exit code
-- ran `/nix/store/7rn5cnfv36fyzqfvw2b8gn17amav65im-fprintd-0.8.0/bin/fprintd-verify --help` got 0 exit code
-- ran `/nix/store/7rn5cnfv36fyzqfvw2b8gn17amav65im-fprintd-0.8.0/bin/fprintd-enroll -h` got 0 exit code
-- ran `/nix/store/7rn5cnfv36fyzqfvw2b8gn17amav65im-fprintd-0.8.0/bin/fprintd-enroll --help` got 0 exit code
-- found 0.8.0 with grep in /nix/store/7rn5cnfv36fyzqfvw2b8gn17amav65im-fprintd-0.8.0
-- found 0.8.0 in filename of file in /nix/store/7rn5cnfv36fyzqfvw2b8gn17amav65im-fprintd-0.8.0
-
-cc "@abbradar"
----
- pkgs/tools/security/fprintd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
-index effdaaecb18a..52bc59abb4cb 100644
---- a/pkgs/tools/security/fprintd/default.nix
-+++ b/pkgs/tools/security/fprintd/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "fprintd-${version}";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchurl {
-     url = "http://people.freedesktop.org/~hadess/${name}.tar.xz";
--    sha256 = "05915i0bv7q62fqrs5diqwr8dz3pwqa1c1ivcgggkjyw0xk4ldp5";
-+    sha256 = "00i21ycaya4x2qf94mys6s94xnbj5cfm8zhhd5sc91lvqjk4r99k";
-   };
- 
-   buildInputs = [ libfprint glib dbus-glib polkit nss pam systemd ];
+Partial log (click to expand)
+```
+shrinking /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/lib/hiawatha/libmbedtls.so.2.6.0
+shrinking /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/lib/hiawatha/libmbedx509.so.2.6.0
+shrinking /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/lib/hiawatha/libmbedcrypto.so.2.6.0
+gzipping man pages under /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/lib  /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin  /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/sbin 
+patching script interpreter paths in /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7
+checking for references to /tmp/nix-build-hiawatha-10.7.drv-0 in /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7...
+moving /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/sbin/* to /nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7/bin
+/nix/store/5x2w4d0fm3m3wr5snf6c7qys9g2kia3h-hiawatha-10.7
+```
