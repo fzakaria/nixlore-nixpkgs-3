@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gammu: 1.38.2 -> 1.39.0
-Date: Tue, 27 Feb 2018 02:40:11 +0000
-Message-ID: <35700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gammu: 1.38.2 -> 1.39.0
+Date: Tue, 27 Feb 2018 02:40:12 +0000
+Message-ID: <35700.patch.cb8cc3dd676e@nixpkgs.nixlore.dev>
+In-Reply-To: <35700@nixpkgs.nixlore.dev>
+References: <35700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35700/commits/cb8cc3dd676e3588e461bf15b6b2508af3a2ec43
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,7 +41,27 @@ Semi-automatic update. These checks were performed:
 - found 1.39.0 in filename of file in /nix/store/bfy77lr5m9rqn8a6rmw31gjyrwzyyi4q-gammu-1.39.0
 
 cc "@coroa"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35700
-base-commit: e0c82dcdfcbcd86d2d1420702dca225861576405
+ pkgs/applications/misc/gammu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
+index 939b38ca29f7..f05514f3fc58 100644
+--- a/pkgs/applications/misc/gammu/default.nix
++++ b/pkgs/applications/misc/gammu/default.nix
+@@ -8,13 +8,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "gammu-${version}";
+-  version = "1.38.2";
++  version = "1.39.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gammu";
+     repo = "gammu";
+     rev = version;
+-    sha256 = "1rk3p3sjyy6n6mlqs4qgyxna4swrh1zm7b77npxv8j341wxj3khv";
++    sha256 = "1hr053z2l5mjgip83fsxnd1rqsp5gwywzagzrgdg243apn1nz0gs";
+   };
+ 
+   patches = [ ./bashcomp-dir.patch ./systemd.patch ];
