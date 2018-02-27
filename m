@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lgogdownloader: 3.2 -> 3.3
-Date: Tue, 27 Feb 2018 04:12:37 +0000
-Message-ID: <35750.patch.57ef6bc4f4fa@nixpkgs.nixlore.dev>
-In-Reply-To: <35750@nixpkgs.nixlore.dev>
-References: <35750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.6.1 -> 3.6.2
+Date: Tue, 27 Feb 2018 04:13:04 +0000
+Message-ID: <35706.c368741594@nixpkgs.nixlore.dev>
+In-Reply-To: <35706@nixpkgs.nixlore.dev>
+References: <35706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35750/commits/57ef6bc4f4fa1575aa815d78b51bc61f6b01426c
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35706#issuecomment-368741594
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35706&attempt_id=184e5097-e85c-4927-908c-0730e57e5126)
 
-- built on NixOS
-- ran `/nix/store/kxvhxpaxbcikm9gk2rz3pdmm35iwriqv-lgogdownloader-3.3/bin/lgogdownloader -h` got 0 exit code
-- ran `/nix/store/kxvhxpaxbcikm9gk2rz3pdmm35iwriqv-lgogdownloader-3.3/bin/lgogdownloader --help` got 0 exit code
-- ran `/nix/store/kxvhxpaxbcikm9gk2rz3pdmm35iwriqv-lgogdownloader-3.3/bin/lgogdownloader --version` and found version 3.3
-- ran `/nix/store/kxvhxpaxbcikm9gk2rz3pdmm35iwriqv-lgogdownloader-3.3/bin/lgogdownloader -h` and found version 3.3
-- ran `/nix/store/kxvhxpaxbcikm9gk2rz3pdmm35iwriqv-lgogdownloader-3.3/bin/lgogdownloader --help` and found version 3.3
-- found 3.3 with grep in /nix/store/kxvhxpaxbcikm9gk2rz3pdmm35iwriqv-lgogdownloader-3.3
-- found 3.3 in filename of file in /nix/store/kxvhxpaxbcikm9gk2rz3pdmm35iwriqv-lgogdownloader-3.3
----
- pkgs/games/lgogdownloader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/lgogdownloader/default.nix b/pkgs/games/lgogdownloader/default.nix
-index c857ccc47a85..ba273cfb6b97 100644
---- a/pkgs/games/lgogdownloader/default.nix
-+++ b/pkgs/games/lgogdownloader/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "lgogdownloader-${version}";
--  version = "3.2";
-+  version = "3.3";
- 
-   src = fetchFromGitHub {
-     owner = "Sude-";
-     repo = "lgogdownloader";
-     rev = "v${version}";
--    sha256 = "0p1zh2l8g4y2z02xj0fndbfhcxgcpwhf5d9izwsdi3yljvqv23np";
-+    sha256 = "056idwwxjcp2zjqk5h7l3py1h45sax4vbsm93bz9shnfx1s1h3gc";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig help2man ];
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/geos-3.6.2'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2
+shrinking /nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2/lib/libgeos_c.so.1.10.2
+shrinking /nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2/lib/libgeos-3.6.2.so
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2/lib  /nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2/bin
+patching script interpreter paths in /nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2
+/nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2/bin/geos-config: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/f1m1njmd358i9cyj7qdzh76alx5k8gvf-geos-3.6.2...
+```
