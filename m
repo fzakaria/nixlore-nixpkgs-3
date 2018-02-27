@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: 0.7.1 -> 0.7.3
-Date: Tue, 27 Feb 2018 05:25:23 +0000
-Message-ID: <35757.c368751741@nixpkgs.nixlore.dev>
-In-Reply-To: <35757@nixpkgs.nixlore.dev>
-References: <35757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libconfuse: 3.0 -> 3.2.1
+Date: Tue, 27 Feb 2018 05:25:30 +0000
+Message-ID: <35759.c368751765@nixpkgs.nixlore.dev>
+In-Reply-To: <35759@nixpkgs.nixlore.dev>
+References: <35759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35757#issuecomment-368751741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35759#issuecomment-368751765
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35757&attempt_id=16979501-327b-4d34-9c62-f3769bedd1be)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35759&attempt_id=b0a98aee-8fa8-4c7e-9c50-098d4fe8e7ef)
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0ba5gi00dx85l1lvaf423gmsnxb3g60d-latte-dock-0.7.3
-shrinking /nix/store/0ba5gi00dx85l1lvaf423gmsnxb3g60d-latte-dock-0.7.3/bin/latte-dock
-shrinking /nix/store/0ba5gi00dx85l1lvaf423gmsnxb3g60d-latte-dock-0.7.3/lib/qt-5.10/qml/org/kde/latte/liblattedockplugin.so
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0ba5gi00dx85l1lvaf423gmsnxb3g60d-latte-dock-0.7.3/lib  /nix/store/0ba5gi00dx85l1lvaf423gmsnxb3g60d-latte-dock-0.7.3/bin 
-patching script interpreter paths in /nix/store/0ba5gi00dx85l1lvaf423gmsnxb3g60d-latte-dock-0.7.3
-checking for references to /tmp/nix-build-latte-dock-0.7.3.drv-0 in /nix/store/0ba5gi00dx85l1lvaf423gmsnxb3g60d-latte-dock-0.7.3...
-postPatchMkspecs
-postPatchMkspecs
+============================================================================
+make[3]: *** [Makefile:838: test-suite.log] Error 1
+make[3]: Leaving directory '/private/tmp/nix-build-libconfuse-3.2.1.drv-0/source/tests'
+make[2]: *** [Makefile:946: check-TESTS] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-libconfuse-3.2.1.drv-0/source/tests'
+make[1]: *** [Makefile:1122: check-am] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-libconfuse-3.2.1.drv-0/source/tests'
+make: *** [Makefile:519: check-recursive] Error 1
+builder for '/nix/store/izm1bf0cl1m62blrinrrg426q7cbs23r-libconfuse-3.2.1.drv' failed with exit code 2
+error: build of '/nix/store/izm1bf0cl1m62blrinrrg426q7cbs23r-libconfuse-3.2.1.drv' failed
 ```
