@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libconfuse: 3.0 -> 3.2.1
-Date: Tue, 27 Feb 2018 04:16:22 +0000
-Message-ID: <35759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libconfuse: 3.0 -> 3.2.1
+Date: Tue, 27 Feb 2018 04:16:23 +0000
+Message-ID: <35759.patch.039f71d64449@nixpkgs.nixlore.dev>
+In-Reply-To: <35759@nixpkgs.nixlore.dev>
+References: <35759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35759/commits/039f71d64449ad0f02d95752dff5777cdc8a4b62
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +17,24 @@ Semi-automatic update. These checks were performed:
 - built on NixOS
 - found 3.2.1 with grep in /nix/store/vawbik92wwnh9y8la6xwy1cqhmra3m7s-libconfuse-3.2.1
 - found 3.2.1 in filename of file in /nix/store/vawbik92wwnh9y8la6xwy1cqhmra3m7s-libconfuse-3.2.1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35759
-base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
+ pkgs/development/libraries/libconfuse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libconfuse/default.nix b/pkgs/development/libraries/libconfuse/default.nix
+index 1ef550238d15..d92492eb7f8c 100644
+--- a/pkgs/development/libraries/libconfuse/default.nix
++++ b/pkgs/development/libraries/libconfuse/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libconfuse-${version}";
+-  version = "3.0";
++  version = "3.2.1";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0021768bxqdxn84yaipncgi64889zrhc0r4ifmlfxirwq101dgr5";
++    sha256 = "1pb74wpg1cxz9hpp0p8i1qq6anaq06mh4xljd8dllm653fxvbjdz";
+     rev = "v${version}";
+     repo = "libconfuse";
+     owner = "martinh";
