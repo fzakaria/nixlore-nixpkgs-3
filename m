@@ -1,29 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipset: 6.34 -> 6.35
-Date: Tue, 27 Feb 2018 03:27:14 +0000
-Message-ID: <35722.c368735128@nixpkgs.nixlore.dev>
-In-Reply-To: <35722@nixpkgs.nixlore.dev>
-References: <35722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iana-etc: 20180108 -> 20180131
+Date: Tue, 27 Feb 2018 03:27:19 +0000
+Message-ID: <35724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35722#issuecomment-368735128
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35724
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35722&attempt_id=329ef92c-067b-421c-9e57-4a230a18cd78)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘ipset-6.35’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/ipset/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- found 20180131 in filename of file in /nix/store/r3cyan1y936z2s0qvd7xgbx88zj58k3l-iana-etc-20180131
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35724
+base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
