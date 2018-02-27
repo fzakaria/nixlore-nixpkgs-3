@@ -1,26 +1,22 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
-Date: Tue, 27 Feb 2018 12:51:10 +0000
-Message-ID: <35127.c368863257@nixpkgs.nixlore.dev>
-In-Reply-To: <35127@nixpkgs.nixlore.dev>
-References: <35127@nixpkgs.nixlore.dev>
+Subject: Re: tt-rss service broken with mysql
+Date: Tue, 27 Feb 2018 12:52:17 +0000
+Message-ID: <35469.c368863551@nixpkgs.nixlore.dev>
+In-Reply-To: <35469@nixpkgs.nixlore.dev>
+References: <35469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#issuecomment-368863257
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35469#issuecomment-368863551
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Including both version seems the most flexible choice to me too !
+No, what I tried to say is that the command fails *because* it has no sudo, but should have, like in the pgsql case at https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/tt-rss.nix#L501.
 
-I am not sure how we should implement (I am not very familiar with package building...), do we include a `lts` flag on the package ? What should the default value be (false ?) ?
+Try this, this should work (if I got the bash syntax right):
+```
+echo $(echo 'select count(*) > 0 from information_schema.tables where table_schema = schema()' | sudo -u tt_rss /nix/store/fw1zigv2wiai5yxhzlzsnjra11qfq15z-mariadb-10.2.12/bin/mysql -u tt_rss tt_rss)
+```
 
-Also, should there be a nixos flag as well ?
-
-EDIT:
-I propose the following (pushed):
-- add `openvswitch-lts` in all-packages.nix, calling `openvswitch/lts.nix`, this way, we don't break LTS build if we change the latest build (`default.nix`) because they are totally independent.
-- use the already existing option `config.virtualisation.vswitch.package` to choose the version to use.
-
-If this seems good to you, should I bring back the IPsec options in Nixos (if package == openvswitch-lts) given they did not work in the first place ?
+`preStart` isn't running as tt_rss because of `PermissionsStartOnly = true` at https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/tt-rss.nix#L560 - probably some of the other setup commands like `mkdir -m 755 -p "${cfg.root}"` require root.
