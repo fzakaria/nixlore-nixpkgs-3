@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] impressive: 0.11.1 -> 0.12.0
-Date: Tue, 27 Feb 2018 03:21:33 +0000
-Message-ID: <35716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] impressive: 0.11.1 -> 0.12.0
+Date: Tue, 27 Feb 2018 03:21:34 +0000
+Message-ID: <35716.patch.bfa9745cf6bf@nixpkgs.nixlore.dev>
+In-Reply-To: <35716@nixpkgs.nixlore.dev>
+References: <35716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35716/commits/bfa9745cf6bf5425cf7045edabd04b97d64a5783
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +27,29 @@ Semi-automatic update. These checks were performed:
 - found 0.12.0 in filename of file in /nix/store/xrdylnbdlswc3xwsidpqc2vklkjbrn5h-impressive-0.12.0
 
 cc "@lheckemann"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35716
-base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
+ pkgs/applications/office/impressive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/impressive/default.nix b/pkgs/applications/office/impressive/default.nix
+index 59249d1a6eb0..4f1bce4a2d24 100644
+--- a/pkgs/applications/office/impressive/default.nix
++++ b/pkgs/applications/office/impressive/default.nix
+@@ -2,7 +2,7 @@
+ , mesa, SDL, freeglut, ghostscript, pdftk, dejavu_fonts }:
+ 
+ let
+-  version = "0.11.1";
++  version = "0.12.0";
+   pythonEnv = python2.withPackages (ps: with ps; [pyopengl pygame pillow]);
+ in stdenv.mkDerivation {
+     # This project was formerly known as KeyJNote.
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+ 
+     src = fetchurl {
+       url = "mirror://sourceforge/impressive/Impressive-${version}.tar.gz";
+-      sha256 = "0b3rmy6acp2vmf5nill3aknxvr9a5aawk1vnphkah61anxp62gsr";
++      sha256 = "0zaqq3yvd296mfr5bxpj2hqlk7vrb0rsbgd4dc1l5ag46giqvivx";
+     };
+ 
+     buildInputs = [ makeWrapper pythonEnv ];
