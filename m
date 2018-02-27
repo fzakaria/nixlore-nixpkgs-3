@@ -1,17 +1,27 @@
 From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
-Date: Tue, 27 Feb 2018 17:36:53 +0000
-Message-ID: <30882.c368961581@nixpkgs.nixlore.dev>
-In-Reply-To: <30882@nixpkgs.nixlore.dev>
-References: <30882@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2018 17:47:59 +0000
+Message-ID: <30882.rc171008399@nixpkgs.nixlore.dev>
+In-Reply-To: <30882.rc156401086@nixpkgs.nixlore.dev>
+References: <30882@nixpkgs.nixlore.dev> <30882.rc156401086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-368961581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#discussion_r171008399
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bgamari I assume you plan is to do something like renaming ben-cross -> ben-cross-0, and cloning ben-cross-4 into ben-cross? C.F. what @dtzWill did tagging old rebases (tags or branches is equally good for me).
+> diff --git a/pkgs/development/libraries/libnfsidmap/default.nix b/pkgs/development/libraries/libnfsidmap/default.nix
+> @@ -2,16 +2,18 @@
+> [...]
+>    };
+>  
+> -  preConfigure =
+> -    ''
+> -      configureFlags="--with-pluginpath=$out/lib/libnfsidmap"
+> -    '';
+> +  configureFlags = [
+> +    "--with-pluginpath=$out/lib/libnfsidmap"
 
-Done.
+Thanks! Fixed.
