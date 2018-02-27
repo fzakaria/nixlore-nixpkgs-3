@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.magic-wormhole: patch the call to 'locale'
-Date: Tue, 27 Feb 2018 13:05:15 +0000
-Message-ID: <35388.c368866771@nixpkgs.nixlore.dev>
-In-Reply-To: <35388@nixpkgs.nixlore.dev>
-References: <35388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: make systemd-nspawn work out of the box on a NixOS root filesystem
+Date: Tue, 27 Feb 2018 13:08:45 +0000
+Message-ID: <35364.c368867640@nixpkgs.nixlore.dev>
+In-Reply-To: <35364@nixpkgs.nixlore.dev>
+References: <35364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35388#issuecomment-368866771
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364#issuecomment-368867640
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35388&attempt_id=6bbe4500-08e4-4cf4-87c5-aa74a28e8047)
+As docker is not really about starting OSes but more like start anything and just give me the right executable, in contrast to lxc, I now think putting this in lxc is the right way.
 
-Partial log (click to expand)
-```
-wormhole.test.test_cli.PregeneratedCode.test_slow_text
-wormhole.test.test_cli.PregeneratedCode.test_text
-wormhole.test.test_cli.PregeneratedCode.test_text_subprocess
-wormhole.test.test_cli.PregeneratedCode.test_text_tor
--------------------------------------------------------------------------------
-Ran 355 tests in 36.169s
-
-PASSED (skips=20, successes=335)
-/nix/store/sg3ymwyvzbd0b0cw60y9zc7h28s70xjp-python2.7-magic-wormhole-0.10.5
-/nix/store/l8kdhy4l7vrvik5k5fmnw0zni1jvapbv-python3.6-magic-wormhole-0.10.5
-```
+I added a commit which *should* copy `/etc/os-release` to the containerTarball, but I can't test it, because on my system, `nix-build nixpkgs/nixos/release-combined.nix -A nixos.containerTarball.x86_64-linux` against my branch in `nixpkgs/` does not do anything, strangely. :thinking: If anybody knows what's going on there or can test this themselves, please let me know!
