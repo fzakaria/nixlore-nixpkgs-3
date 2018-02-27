@@ -1,15 +1,15 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocamlPackages.re2 build fails
-Date: Tue, 27 Feb 2018 14:16:16 +0000
-Message-ID: <35701.c368891692@nixpkgs.nixlore.dev>
-In-Reply-To: <35701@nixpkgs.nixlore.dev>
-References: <35701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: init at 0.9.3
+Date: Tue, 27 Feb 2018 14:16:48 +0000
+Message-ID: <35569.c368891856@nixpkgs.nixlore.dev>
+In-Reply-To: <35569@nixpkgs.nixlore.dev>
+References: <35569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35701#issuecomment-368891692
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35569#issuecomment-368891856
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I believe so. I'll do that.
+@GrahamcOfBorg build diceware
