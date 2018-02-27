@@ -1,70 +1,44 @@
-From: "Anders Sildnes" <andsild@posteo.net>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htop-vim: init at 70c91d6d598f15b0311ae6779810e036133e72d2
-Date: Tue, 27 Feb 2018 13:36:07 +0000
-Message-ID: <35848.patch.f6073e5d9da6@nixpkgs.nixlore.dev>
-In-Reply-To: <35848@nixpkgs.nixlore.dev>
-References: <35848@nixpkgs.nixlore.dev>
+Subject: linux: recent kernel fails to build
+Date: Tue, 27 Feb 2018 13:39:39 +0000
+Message-ID: <35849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35848/commits/f6073e5d9da6716bb52237bf64465724f49ee01f
-X-GitHub-Login: andsild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35849
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/htop-vim/default.nix  | 31 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/misc/htop-vim/default.nix
+## Issue description
+In fda4b93cd4fd3 (master) I get:
+```
+/tmp/nix-build-ena-1.5.0-4.15.6.drv-0/source/kernel/linux/ena/ena_netdev.c: In function 'ena_refill_rx_bufs':
+/tmp/nix-build-ena-1.5.0-4.15.6.drv-0/source/kernel/linux/ena/ena_netdev.c:544:12: error: '__GFP_COLD' undeclared (first use in this function); did you mean '__GFP_COMP'?
+            __GFP_COLD | GFP_ATOMIC | __GFP_COMP);
+            ^~~~~~~~~~
+            __GFP_COMP
+compilation terminated due to -Wfatal-errors.
+make[4]: *** [/nix/store/qvnq0i6mm783cqzw6z7ll7gs7szqlnjf-linux-4.15.6-dev/lib/modules/4.15.6/source/scripts/Makefile.build:317: /tmp/nix-build-ena-1.5.0-4.15.6.drv-0/source/kernel/linux/ena/ena_netdev.o] Error 1
+make[3]: *** [/nix/store/qvnq0i6mm783cqzw6z7ll7gs7szqlnjf-linux-4.15.6-dev/lib/modules/4.15.6/source/Makefile:1509: _module_/tmp/nix-build-ena-1.5.0-4.15.6.drv-0/source/kernel/linux/ena] Error 2
+make[2]: *** [Makefile:146: sub-make] Error 2
+make[1]: *** [Makefile:24: __sub-make] Error 2
+make[1]: Leaving directory '/nix/store/qvnq0i6mm783cqzw6z7ll7gs7szqlnjf-linux-4.15.6-dev/lib/modules/4.15.6/build'
+make: *** [Makefile:19: all] Error 2
+builder for ‘/nix/store/hdkpx9n7ygd15vff22nzwdji12nwl14w-ena-1.5.0-4.15.6.drv’ failed with exit code 2
+```
 
-diff --git a/pkgs/misc/htop-vim/default.nix b/pkgs/misc/htop-vim/default.nix
-new file mode 100644
-index 000000000000..61545d0aa5fc
---- /dev/null
-+++ b/pkgs/misc/htop-vim/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, autoconf, automake, fetchFromGitHub, ncurses, pkgconfig }:
-+
-+with stdenv.lib;
-+
-+stdenv.mkDerivation rec {
-+  name = "htop-vim";
-+
-+  src = fetchFromGitHub {
-+    owner = "KoffeinFlummi";
-+    repo = "htop-vim";
-+    sha256 = "03mxh4zl1c6hf1sqvcmlzf48vzgp5nglfb80c38b99g9dqiphqyf";
-+    rev = "70c91d6d598f15b0311ae6779810e036133e72d2";
-+  };
-+
-+  buildPhase = ''
-+    ./autogen.sh && ./configure --prefix=$out --program-suffix=-vim && make
-+    '';
-+
-+  buildInputs = [ autoconf automake ncurses pkgconfig ];
-+
-+  installPhase = ''
-+    make install 
-+  '';
-+
-+  meta = {
-+    homepage = https://github.com/KoffeinFlummi/htop-vim;
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = with maintainers; [ andsild ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ba3e8f29793..8896bc95d97f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2824,6 +2824,8 @@ with pkgs;
- 
-   hping = callPackage ../tools/networking/hping { };
- 
-+  htop-vim = callPackage ../misc/htop-vim { };
-+
-   htpdate = callPackage ../tools/networking/htpdate { };
- 
-   http-prompt = callPackage ../tools/networking/http-prompt { };
+### Steps to reproduce
+Use `pkgs.linuxPackages_latest`
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.13.4, NixOS, 17.09.git.39cd40f (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35849
