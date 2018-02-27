@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwebsockets: 2.3.0 -> 2.4.1
-Date: Tue, 27 Feb 2018 05:32:41 +0000
-Message-ID: <35815.patch.221f93779d35@nixpkgs.nixlore.dev>
-In-Reply-To: <35815@nixpkgs.nixlore.dev>
-References: <35815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcue: 2.1.0 -> 2.2.0
+Date: Tue, 27 Feb 2018 05:32:45 +0000
+Message-ID: <35769.c368752826@nixpkgs.nixlore.dev>
+In-Reply-To: <35769@nixpkgs.nixlore.dev>
+References: <35769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35815/commits/221f93779d354455383e19ba76bbb064471c6772
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35769#issuecomment-368752826
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35769&attempt_id=468fd2af-2bb7-4803-834a-c794c1260cb2)
 
-- built on NixOS
-- found 2.4.1 with grep in /nix/store/lm20nl7bdr3fmnagp48b4a7pjagv5qdf-libwebsockets-2.4.1
-- found 2.4.1 in filename of file in /nix/store/lm20nl7bdr3fmnagp48b4a7pjagv5qdf-libwebsockets-2.4.1
-
-cc ""
----
- pkgs/development/libraries/libwebsockets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
-index 98f3ea1679cb..fa35f7546f56 100644
---- a/pkgs/development/libraries/libwebsockets/default.nix
-+++ b/pkgs/development/libraries/libwebsockets/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "libwebsockets-${version}";
--  version = "2.3.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "warmcat";
-     repo = "libwebsockets";
-     rev = "v${version}";
--    sha256 = "1hv2b5r6sg42xnqhm4ysjvyiz3cqpfmwaqm33vpbx0k7arj4ixvy";
-+    sha256 = "0d3xqdq3hpk5l9cg4dqkba6jm6620y6knqqywya703662spmj2xw";
-   };
- 
-   buildInputs = [ cmake openssl zlib libuv ];
+Partial log (click to expand)
+```
+-- Installing: /nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0/include/libcue.h
+-- Installing: /nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0/include/libcue
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0
+shrinking /nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0/lib/libcue.so.2.2.0
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0/lib
+patching script interpreter paths in /nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0
+checking for references to /build in /nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0...
+/nix/store/2bxcd0aiqgcqk25gwri1c4zk6yh7i7xs-libcue-2.2.0
+```
