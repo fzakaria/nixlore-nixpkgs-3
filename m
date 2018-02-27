@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libconfuse: 3.0 -> 3.2.1
-Date: Tue, 27 Feb 2018 05:25:30 +0000
-Message-ID: <35759.c368751765@nixpkgs.nixlore.dev>
-In-Reply-To: <35759@nixpkgs.nixlore.dev>
-References: <35759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libwacom: 0.26 -> 0.28
+Date: Tue, 27 Feb 2018 05:25:44 +0000
+Message-ID: <35814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35759#issuecomment-368751765
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35814
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35759&attempt_id=b0a98aee-8fa8-4c7e-9c50-098d4fe8e7ef)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-============================================================================
-make[3]: *** [Makefile:838: test-suite.log] Error 1
-make[3]: Leaving directory '/private/tmp/nix-build-libconfuse-3.2.1.drv-0/source/tests'
-make[2]: *** [Makefile:946: check-TESTS] Error 2
-make[2]: Leaving directory '/private/tmp/nix-build-libconfuse-3.2.1.drv-0/source/tests'
-make[1]: *** [Makefile:1122: check-am] Error 2
-make[1]: Leaving directory '/private/tmp/nix-build-libconfuse-3.2.1.drv-0/source/tests'
-make: *** [Makefile:519: check-recursive] Error 1
-builder for '/nix/store/izm1bf0cl1m62blrinrrg426q7cbs23r-libconfuse-3.2.1.drv' failed with exit code 2
-error: build of '/nix/store/izm1bf0cl1m62blrinrrg426q7cbs23r-libconfuse-3.2.1.drv' failed
-```
+- built on NixOS
+- ran `/nix/store/yi7myg1fay4my7dl64nbj0mlv2qdma6z-libwacom-0.28/bin/libwacom-list-local-devices -h` got 0 exit code
+- ran `/nix/store/yi7myg1fay4my7dl64nbj0mlv2qdma6z-libwacom-0.28/bin/libwacom-list-local-devices --help` got 0 exit code
+- ran `/nix/store/yi7myg1fay4my7dl64nbj0mlv2qdma6z-libwacom-0.28/bin/libwacom-list-local-devices help` got 0 exit code
+- found 0.28 with grep in /nix/store/yi7myg1fay4my7dl64nbj0mlv2qdma6z-libwacom-0.28
+- found 0.28 in filename of file in /nix/store/yi7myg1fay4my7dl64nbj0mlv2qdma6z-libwacom-0.28
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35814
+base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
