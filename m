@@ -1,29 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcue: 2.1.0 -> 2.2.0
-Date: Tue, 27 Feb 2018 05:46:07 +0000
-Message-ID: <35769.c368754942@nixpkgs.nixlore.dev>
-In-Reply-To: <35769@nixpkgs.nixlore.dev>
-References: <35769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libzmf: 0.0.1 -> 0.0.2
+Date: Tue, 27 Feb 2018 05:46:53 +0000
+Message-ID: <35818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35769#issuecomment-368754942
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35818
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35769&attempt_id=f528166a-3998-4396-837a-2a1196f58679)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0/include/libcue.h
--- Installing: /nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0/include/libcue
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0
-shrinking /nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0/lib/libcue.so.2.2.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0/lib 
-patching script interpreter paths in /nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0
-checking for references to /tmp/nix-build-libcue-2.2.0.drv-0 in /nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0...
-/nix/store/w00chhmmp7hhlr5x1ysi3vclzx5jxc38-libcue-2.2.0
-```
+- built on NixOS
+- ran `/nix/store/qq22lnv1qj1qwxmnf1qikf5a76girca4-libzmf-0.0.2/bin/zmf2raw --version` and found version 0.0.2
+- ran `/nix/store/qq22lnv1qj1qwxmnf1qikf5a76girca4-libzmf-0.0.2/bin/zmf2svg --version` and found version 0.0.2
+- found 0.0.2 with grep in /nix/store/qq22lnv1qj1qwxmnf1qikf5a76girca4-libzmf-0.0.2
+- found 0.0.2 in filename of file in /nix/store/qq22lnv1qj1qwxmnf1qikf5a76girca4-libzmf-0.0.2
+
+cc "@raskin"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35818
+base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
