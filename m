@@ -1,29 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsoncpp: 1.8.0 -> 1.8.4
-Date: Tue, 27 Feb 2018 03:45:21 +0000
-Message-ID: <35735.c368737868@nixpkgs.nixlore.dev>
-In-Reply-To: <35735@nixpkgs.nixlore.dev>
-References: <35735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jruby: 9.1.13.0 -> 9.1.16.0
+Date: Tue, 27 Feb 2018 03:45:50 +0000
+Message-ID: <35736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35735#issuecomment-368737868
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35736
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35735&attempt_id=c7083843-76f1-4515-970a-9c7e26196604)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4/include/json/version.h
--- Installing: /nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4/include/json/writer.h
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4
-shrinking /nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4/lib/libjsoncpp.so.1.8.4
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4/lib
-patching script interpreter paths in /nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4
-checking for references to /build in /nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4...
-/nix/store/gg8am8mpn3ba91anhdl6cg5wrybfxvcv-jsoncpp-1.8.4
-```
+- built on NixOS
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby -h` got 0 exit code
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby --help` got 0 exit code
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby -v` and found version 9.1.16.0
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby --version` and found version 9.1.16.0
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby.bash -h` got 0 exit code
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby.bash --help` got 0 exit code
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby.bash -v` and found version 9.1.16.0
+- ran `/nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0/bin/jruby.bash --version` and found version 9.1.16.0
+- found 9.1.16.0 with grep in /nix/store/yxs5d6pasfvp6000pm1sqhj89iirj3mv-jruby-9.1.16.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35736
+base-commit: d7f97c7921b80167b0abfc23464f5b5f77fee07a
