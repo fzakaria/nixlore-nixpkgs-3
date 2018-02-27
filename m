@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgap: 4.8.3 -> 4.8.6
-Date: Tue, 27 Feb 2018 04:31:03 +0000
-Message-ID: <35767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgap: 4.8.3 -> 4.8.6
+Date: Tue, 27 Feb 2018 04:31:04 +0000
+Message-ID: <35767.patch.f87e219b496d@nixpkgs.nixlore.dev>
+In-Reply-To: <35767@nixpkgs.nixlore.dev>
+References: <35767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35767/commits/f87e219b496d1ba08478fe32d1333803e086dcfa
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +19,25 @@ Semi-automatic update. These checks were performed:
 - found 4.8.6 in filename of file in /nix/store/05va3jfhvjfxri7311n92l8dgh3l0f0n-libgap-4.8.6
 
 cc "@raskin"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35767
-base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
+ pkgs/development/libraries/libgap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgap/default.nix b/pkgs/development/libraries/libgap/default.nix
+index 9e0510debd02..dec9676d5729 100644
+--- a/pkgs/development/libraries/libgap/default.nix
++++ b/pkgs/development/libraries/libgap/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, gmp}:
+ stdenv.mkDerivation rec {
+   name = "libgap-${version}";
+-  version = "4.8.3";
++  version = "4.8.6";
+   # or fetchFromGitHub(owner,repo,rev) or fetchgit(rev)
+   src = fetchurl {
+     url = "http://mirrors.mit.edu/sage/spkg/upstream/libgap/libgap-${version}.tar.gz";
+-    sha256 = "0ng4wlw7bj63spf4vkdp43v3ja1fp782lxzdsyf51x26z21idrsq";
++    sha256 = "1h5fx5a55857w583ql7ly2jl49qyx9mvs7j5abys00ra9gzrpn5v";
+   };
+   buildInputs = [gmp];
+   meta = {
