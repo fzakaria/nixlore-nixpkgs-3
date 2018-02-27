@@ -1,51 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kompose: 1.5.0 -> 1.9.0
-Date: Tue, 27 Feb 2018 03:51:52 +0000
-Message-ID: <35743.patch.dd8cfbd9b974@nixpkgs.nixlore.dev>
-In-Reply-To: <35743@nixpkgs.nixlore.dev>
-References: <35743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncpp: 1.8.0 -> 1.8.4
+Date: Tue, 27 Feb 2018 03:54:19 +0000
+Message-ID: <35735.c368739126@nixpkgs.nixlore.dev>
+In-Reply-To: <35735@nixpkgs.nixlore.dev>
+References: <35735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35743/commits/dd8cfbd9b974b2b007de4dd786e12143ccd9a310
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35735#issuecomment-368739126
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35735&attempt_id=49fa0d3e-8aa3-4391-bfe3-32be423315f4)
 
-- built on NixOS
-- ran `/nix/store/lbk05ajkfj5za1zgz0haz57sfipiv38y-kompose-1.9.0-bin/bin/kompose -h` got 0 exit code
-- ran `/nix/store/lbk05ajkfj5za1zgz0haz57sfipiv38y-kompose-1.9.0-bin/bin/kompose --help` got 0 exit code
-- ran `/nix/store/lbk05ajkfj5za1zgz0haz57sfipiv38y-kompose-1.9.0-bin/bin/kompose help` got 0 exit code
-- ran `/nix/store/lbk05ajkfj5za1zgz0haz57sfipiv38y-kompose-1.9.0-bin/bin/kompose version` and found version 1.9.0
-- found 1.9.0 with grep in /nix/store/lbk05ajkfj5za1zgz0haz57sfipiv38y-kompose-1.9.0-bin
-- found 1.9.0 in filename of file in /nix/store/lbk05ajkfj5za1zgz0haz57sfipiv38y-kompose-1.9.0-bin
-
-cc "@thpham @ehmry @lethalman"
----
- pkgs/applications/networking/cluster/kompose/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kompose/default.nix b/pkgs/applications/networking/cluster/kompose/default.nix
-index b2c97d1ea396..ff0f664154aa 100644
---- a/pkgs/applications/networking/cluster/kompose/default.nix
-+++ b/pkgs/applications/networking/cluster/kompose/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "kompose-${version}";
--  version = "1.5.0";
-+  version = "1.9.0";
- 
-   goPackagePath = "github.com/kubernetes/kompose";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "kubernetes";
-     repo = "kompose";
--    sha256 = "1r5f8jbr2c1xxb5fpfgy23w4m30zahhmrw23jlk1hpx2w1pi1iyh";
-+    sha256 = "00yvih5gn67sw9v30a0rpaj1zag7k02i4biw1p37agxih0aphc86";
-   };
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+-- Installing: /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4/include/json/version.h
+-- Installing: /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4/include/json/writer.h
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4
+shrinking /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4/lib/libjsoncpp.so.1.8.4
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4/lib 
+patching script interpreter paths in /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4
+checking for references to /tmp/nix-build-jsoncpp-1.8.4.drv-0 in /nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4...
+/nix/store/y4i1yg5dyczsifajqcmws9hv5aqy502k-jsoncpp-1.8.4
+```
