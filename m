@@ -1,50 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lynis: 2.5.7 -> 2.6.2
-Date: Tue, 27 Feb 2018 06:05:57 +0000
-Message-ID: <35832.patch.446ee94c24cf@nixpkgs.nixlore.dev>
-In-Reply-To: <35832@nixpkgs.nixlore.dev>
-References: <35832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librep: 0.92.6 -> 0.92.7
+Date: Tue, 27 Feb 2018 06:06:08 +0000
+Message-ID: <35804.c368758121@nixpkgs.nixlore.dev>
+In-Reply-To: <35804@nixpkgs.nixlore.dev>
+References: <35804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35832/commits/446ee94c24cfa379ff3f9014d48fa6a8afb4cf38
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35804#issuecomment-368758121
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35804&attempt_id=5d2bed27-16d2-468e-96ad-190f0a34c37d)
 
-- built on NixOS
-- ran `/nix/store/xspm1nc8dznagjc1rnpg2rjxlf88ivkc-lynis-2.6.2/bin/lynis -V` and found version 2.6.2
-- ran `/nix/store/xspm1nc8dznagjc1rnpg2rjxlf88ivkc-lynis-2.6.2/bin/lynis --version` and found version 2.6.2
-- ran `/nix/store/xspm1nc8dznagjc1rnpg2rjxlf88ivkc-lynis-2.6.2/bin/.lynis-wrapped -V` and found version 2.6.2
-- ran `/nix/store/xspm1nc8dznagjc1rnpg2rjxlf88ivkc-lynis-2.6.2/bin/.lynis-wrapped --version` and found version 2.6.2
-- found 2.6.2 with grep in /nix/store/xspm1nc8dznagjc1rnpg2rjxlf88ivkc-lynis-2.6.2
-- found 2.6.2 in filename of file in /nix/store/xspm1nc8dznagjc1rnpg2rjxlf88ivkc-lynis-2.6.2
-
-cc "@ryneeverett"
----
- pkgs/tools/security/lynis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/lynis/default.nix b/pkgs/tools/security/lynis/default.nix
-index 5e13674bb77a..cbbb9b4dd3c2 100644
---- a/pkgs/tools/security/lynis/default.nix
-+++ b/pkgs/tools/security/lynis/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lynis";
--  version = "2.5.7";
-+  version = "2.6.2";
-   name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "CISOfy";
-     repo = "${pname}";
-     rev = "${version}";
--    sha256 = "19rfkiri73bi43i4yxpqrxjzpqn5rfrkq2picja5filjv14hbyly";
-+    sha256 = "0jymp44dmc22cdrsd5hfyv9wc8a5sq92yh9p9c0rg22g53733910";
-   };
- 
-   nativeBuildInputs = [ makeWrapper perl ];
+Partial log (click to expand)
+```
+shrinking /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/lib/rep/rep/data/tables.so
+shrinking /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/lib/librep.so.16.0.0
+gzipping man pages under /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/lib  /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/bin 
+patching script interpreter paths in /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7
+/nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/lib/rep/emulate-gnu-tar: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7/lib/rep/install-aliases: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-librep-0.92.7.drv-0 in /nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7...
+/nix/store/n46m9li9xl794686xii90gh0hqgh2v7d-librep-0.92.7
+```
