@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libqmi: 1.18.0 -> 1.20.0
-Date: Tue, 27 Feb 2018 05:03:30 +0000
-Message-ID: <35801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libqmi: 1.18.0 -> 1.20.0
+Date: Tue, 27 Feb 2018 05:03:31 +0000
+Message-ID: <35801.patch.d6036654fc91@nixpkgs.nixlore.dev>
+In-Reply-To: <35801@nixpkgs.nixlore.dev>
+References: <35801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35801/commits/d6036654fc911a98d80103ce0f5af5af626004b1
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +29,25 @@ Semi-automatic update. These checks were performed:
 - found 1.20.0 in filename of file in /nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0
 
 cc "@wkennington"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35801
-base-commit: d6ab8a666ddd4e109722cb84b76fe45bb4f8be88
+ pkgs/development/libraries/libqmi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+index afa8a0451ac0..a0f5ac737679 100644
+--- a/pkgs/development/libraries/libqmi/default.nix
++++ b/pkgs/development/libraries/libqmi/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, glib, python, libgudev, libmbim }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libqmi-1.18.0";
++  name = "libqmi-1.20.0";
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/libqmi/${name}.tar.xz";
+-    sha256 = "1v4cz3nsmh7nn3smhlhwzrb7yh6l1f270bwf40qacxayjdajr950";
++    sha256 = "1d3fca477sdwbv4bsq1cl98qc8sixrzp0gqjcmjj8mlwfk9qqhi1";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" ];
