@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiodbc: 3.52.8 -> 3.52.12
-Date: Tue, 27 Feb 2018 05:42:52 +0000
-Message-ID: <35777.c368754427@nixpkgs.nixlore.dev>
-In-Reply-To: <35777@nixpkgs.nixlore.dev>
-References: <35777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinfinity: 0.6.5 -> 0.7.1
+Date: Tue, 27 Feb 2018 05:42:55 +0000
+Message-ID: <35776.c368754433@nixpkgs.nixlore.dev>
+In-Reply-To: <35776@nixpkgs.nixlore.dev>
+References: <35776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35777#issuecomment-368754427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35776#issuecomment-368754433
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35777&attempt_id=58ce1d92-6690-4ee0-9ce4-16766903f8dc)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35776&attempt_id=32aa2baf-3b36-4824-827b-502092912c5d)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12/bin/iodbctest
-shrinking /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12/lib/libiodbc.so.2.1.25
-shrinking /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12/lib/libiodbcinst.so.2.1.25
-gzipping man pages under /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12/lib  /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12/bin
-patching script interpreter paths in /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12
-/nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12/bin/iodbc-config: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12...
-/nix/store/vk9k2g11rmff2k6cigh2arh0ykqhizhb-libiodbc-3.52.12
+post-installation fixup
+Removing /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1/share/gtk-doc
+rmdir: failed to remove '/nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1/share': Directory not empty
+shrinking RPATHs of ELF executables and libraries in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
+shrinking /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1/lib/libinftext-0.7.so.0.0.0
+shrinking /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1/lib/libinfinity-0.7.so.0.0.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1/lib 
+patching script interpreter paths in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1
+checking for references to /tmp/nix-build-libinfinity-0.7.1.drv-0 in /nix/store/bl4k9m05mbhzwm8r2z6x2aqnqd2gdml0-libinfinity-0.7.1...
 ```
