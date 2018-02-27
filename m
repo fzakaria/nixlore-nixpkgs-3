@@ -1,41 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtermkey: 0.19 -> 0.20
-Date: Tue, 27 Feb 2018 05:11:41 +0000
-Message-ID: <35808.patch.1b88bb9dc993@nixpkgs.nixlore.dev>
-In-Reply-To: <35808@nixpkgs.nixlore.dev>
-References: <35808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kpcli: 3.1 -> 3.2
+Date: Tue, 27 Feb 2018 05:12:33 +0000
+Message-ID: <35745.c368749788@nixpkgs.nixlore.dev>
+In-Reply-To: <35745@nixpkgs.nixlore.dev>
+References: <35745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35808/commits/1b88bb9dc993d7a672ea654bc6f42a16613c883a
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35745#issuecomment-368749788
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35745&attempt_id=1f26f287-4a28-4e09-afc3-45661cf1a11d)
 
-- built on NixOS
-- found 0.20 with grep in /nix/store/4sswlqrcz5y3s241l0vgrbsyzcrl9gn5-libtermkey-0.20
-- found 0.20 in filename of file in /nix/store/4sswlqrcz5y3s241l0vgrbsyzcrl9gn5-libtermkey-0.20
----
- pkgs/development/libraries/libtermkey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libtermkey/default.nix b/pkgs/development/libraries/libtermkey/default.nix
-index 429cc5d9f180..7261fb7b6b74 100644
---- a/pkgs/development/libraries/libtermkey/default.nix
-+++ b/pkgs/development/libraries/libtermkey/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   name = "libtermkey-${version}";
- 
--  version = "0.19";
-+  version = "0.20";
- 
-   src = fetchzip {
-     url = "http://www.leonerd.org.uk/code/libtermkey/libtermkey-${version}.tar.gz";
--    sha256 = "0v85h0zacd5lqwkykl2ms4009x8mfidzb6jr4dsq4gh7kwm54w56";
-+    sha256 = "1i5a2zangq61ba1vdkag34ig5g4gzccldccdbcmqmk93saa6lkbx";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ]
+Partial log (click to expand)
+```
+100   311  100   311    0     0   1061      0 --:--:-- --:--:-- --:--:--  1061
+100  192k  100  192k    0     0   202k      0 --:--:-- --:--:-- --:--:-- 1147k
+building '/nix/store/d4iypxy0b9sb1arnagad3212bsz8fvx7-kpcli-3.2.drv'...
+installing
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hvr415s2wg0c6idy69fr54wpz9a67ar8-kpcli-3.2/bin
+patching script interpreter paths in /nix/store/hvr415s2wg0c6idy69fr54wpz9a67ar8-kpcli-3.2
+/nix/store/hvr415s2wg0c6idy69fr54wpz9a67ar8-kpcli-3.2/bin/.kpcli-wrapped: interpreter directive changed from "/usr/bin/perl" to "/nix/store/zdy8xlih8znc7kkgdwhsih504hy8c8w0-perl-5.24.3/bin/perl"
+/nix/store/hvr415s2wg0c6idy69fr54wpz9a67ar8-kpcli-3.2
+```
