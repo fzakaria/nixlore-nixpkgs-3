@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] latex2html: 2016 -> 2018
-Date: Tue, 27 Feb 2018 04:01:10 +0000
-Message-ID: <35749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latex2html: 2016 -> 2018
+Date: Tue, 27 Feb 2018 04:01:11 +0000
+Message-ID: <35749.patch.430dc52b8460@nixpkgs.nixlore.dev>
+In-Reply-To: <35749@nixpkgs.nixlore.dev>
+References: <35749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35749/commits/430dc52b8460e0683b4dbaa144b7728aa6889973
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,7 +43,25 @@ Semi-automatic update. These checks were performed:
 - found 2018 in filename of file in /nix/store/ca56d1xc80h2kjv0q7kz5bkj6j96kakg-latex2html-2018
 
 cc "@yurrriq"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35749
-base-commit: c556c333cb6b86d0d42eea84cc379fbe30a0461b
+ pkgs/tools/misc/latex2html/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/latex2html/default.nix b/pkgs/tools/misc/latex2html/default.nix
+index 57d29437a211..b7963c3ed817 100644
+--- a/pkgs/tools/misc/latex2html/default.nix
++++ b/pkgs/tools/misc/latex2html/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "latex2html-${version}";
+-  version = "2016";
++  version = "2018";
+ 
+   src = fetchurl {
+     url = "http://mirrors.ctan.org/support/latex2html/latex2html-${version}.tar.gz";
+-    sha256 = "028k0ypbq94mlhydf1sbqlphlfl2fhmlzhgqq5jjzihfmccbq7db";
++    sha256 = "1qnlg8ajh0amy9gy8rh8sp1l224ak54264i3dhk7rrv9s4k7bqq9";
+   };
+ 
+   buildInputs = [ ghostscript netpbm perl ];
