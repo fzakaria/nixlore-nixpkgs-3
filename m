@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpdas: 0.4.4 -> 0.4.5
-Date: Tue, 27 Feb 2018 14:36:17 +0000
-Message-ID: <35876.patch.fb73e0e5953f@nixpkgs.nixlore.dev>
-In-Reply-To: <35876@nixpkgs.nixlore.dev>
-References: <35876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monit: 5.23.0 -> 5.25.1
+Date: Tue, 27 Feb 2018 14:36:59 +0000
+Message-ID: <35854.c368898359@nixpkgs.nixlore.dev>
+In-Reply-To: <35854@nixpkgs.nixlore.dev>
+References: <35854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35876/commits/fb73e0e5953fe6e2ad63180ae5653e19374daf85
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35854#issuecomment-368898359
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35854&attempt_id=9ab791a7-535a-45c8-abbc-83de88e8f8ce)
 
-- built on NixOS
-- ran `/nix/store/57kxxdmzd8k758sj5fsc430cq54dzr4f-mpdas-0.4.5/bin/mpdas -h` got 0 exit code
-- ran `/nix/store/57kxxdmzd8k758sj5fsc430cq54dzr4f-mpdas-0.4.5/bin/mpdas -v` and found version 0.4.5
-- ran `/nix/store/57kxxdmzd8k758sj5fsc430cq54dzr4f-mpdas-0.4.5/bin/mpdas -h` and found version 0.4.5
-- found 0.4.5 with grep in /nix/store/57kxxdmzd8k758sj5fsc430cq54dzr4f-mpdas-0.4.5
-- found 0.4.5 in filename of file in /nix/store/57kxxdmzd8k758sj5fsc430cq54dzr4f-mpdas-0.4.5
+Partial log (click to expand)
+```
+Package ‘monit-5.25.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/tools/system/monit/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@taketwo"
----
- pkgs/tools/audio/mpdas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/tools/audio/mpdas/default.nix b/pkgs/tools/audio/mpdas/default.nix
-index 70ae1f846430..ca41c8a9eb3a 100644
---- a/pkgs/tools/audio/mpdas/default.nix
-+++ b/pkgs/tools/audio/mpdas/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "mpdas-${version}";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "hrkfdn";
-     repo = "mpdas";
-     rev = version;
--    sha256 = "1i6i36jd582y3nm5plcrswqljf528hd23whp8zw06hwqnsgca5b6";
-+    sha256 = "0fcqc4w6iwbi1n3cllcgj0k61zffhqkbr8668myxap21m35x8y1r";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
