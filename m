@@ -1,29 +1,36 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feh: 2.23.2 -> 2.24
-Date: Tue, 27 Feb 2018 00:23:28 +0000
-Message-ID: <35691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feh: 2.23.2 -> 2.24
+Date: Tue, 27 Feb 2018 00:23:29 +0000
+Message-ID: <35691.patch.e7876fb433a5@nixpkgs.nixlore.dev>
+In-Reply-To: <35691@nixpkgs.nixlore.dev>
+References: <35691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35691/commits/e7876fb433a50aba119f8f71297d57938012b3a6
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/feh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35691
-base-commit: 4db787b1b15bfad87ee385def6f5e7618f353135
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index 05dd845d7e85..6d603f6940bb 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "feh-${version}";
+-  version = "2.23.2";
++  version = "2.24";
+ 
+   src = fetchurl {
+     url = "https://feh.finalrewind.org/${name}.tar.bz2";
+-    sha256 = "1hw9xhhmm404ircmd7aw9n51n23wzjxzmav272ldk1pxb2jk3hcn";
++    sha256 = "148qbxkk5m7i3cxymnfwi7aikqjyfxr306dlqm9ndp6x932js5wq";
+   };
+ 
+   outputs = [ "out" "man" "doc" ];
