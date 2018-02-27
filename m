@@ -1,43 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] pythonPackages.wp_export_parser: uninit
-Date: Tue, 27 Feb 2018 22:50:34 +0000
-Message-ID: <35904.patch.94baae5e6baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] pythonPackages.pythondaemon: move expression
+Date: Tue, 27 Feb 2018 22:50:35 +0000
+Message-ID: <35904.patch.3836f7939bde@nixpkgs.nixlore.dev>
 In-Reply-To: <35904@nixpkgs.nixlore.dev>
 References: <35904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35904/commits/94baae5e6baa7bbe7f25c56e7ed802fc382eb4dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35904/commits/3836f7939bde474ac4ec418e82a661e63cf1dadf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package is broken and umnaintained.
-Upstream has not been updated since 2013.
 ---
- pkgs/top-level/python-packages.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ .../python-modules/python-daemon/default.nix  | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-----------------
+ 2 files changed, 24 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-daemon/default.nix
 
+diff --git a/pkgs/development/python-modules/python-daemon/default.nix b/pkgs/development/python-modules/python-daemon/default.nix
+new file mode 100644
+index 000000000000..1327a7e398ab
+--- /dev/null
++++ b/pkgs/development/python-modules/python-daemon/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi, mock, testscenarios, docutils, lockfile }:
++
++buildPythonPackage rec {
++  pname = "python-daemon";
++  version = "2.1.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "17v80qb98p1gv4j9mq6wb55cv7hc4j1hzw5y2f4s5hrpxs3w3a2q";
++  };
++
++  # A test fail within chroot builds.
++  doCheck = false;
++
++  buildInputs = [ mock testscenarios ];
++  propagatedBuildInputs = [ docutils lockfile ];
++
++  meta = with lib; {
++    description = "Library to implement a well-behaved Unix daemon process";
++    homepage = https://alioth.debian.org/projects/python-daemon/;
++    license = [ licenses.gpl3Plus licenses.asl20 ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 887001598f86..37949d375309 100644
+index 37949d375309..cb689085574c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21183,18 +21183,6 @@ EOF
+@@ -15841,27 +15841,7 @@ in {
+       };
+     in if isPy3k then py3 else py2;
  
-   whitenoise = callPackage ../development/python-modules/whitenoise { };
- 
--  wp_export_parser = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "wp_export_parser";
--    version = "1.0";
--    src = pkgs.fetchFromGitHub {
--      owner = "RealGeeks";
--      repo = "wp_export_parser";
--      rev = "479211f6c5a7d034fd77762dfed381c3315cd773";
--      sha256 = "1ad0mkixc0s86djwsvhp1qlvcfs25086nh0qw7bys49gz8shczzi";
+-  pythondaemon = buildPythonPackage rec {
+-    name = "python-daemon-${version}";
+-    version = "2.1.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/python-daemon/${name}.tar.gz";
+-      sha256 = "17v80qb98p1gv4j9mq6wb55cv7hc4j1hzw5y2f4s5hrpxs3w3a2q";
+-    };
+-
+-    # A test fail within chroot builds.
+-    doCheck = false;
+-
+-    buildInputs = with self; [ mock testscenarios ];
+-    propagatedBuildInputs = with self; [ docutils lockfile ];
+-
+-    meta = {
+-      description = "Library to implement a well-behaved Unix daemon process";
+-      homepage = https://alioth.debian.org/projects/python-daemon/;
+-      license = [ licenses.gpl3Plus licenses.asl20 ];
 -    };
 -  };
--
-   XlsxWriter = callPackage ../development/python-modules/XlsxWriter { };
++  pythondaemon = callPackage ../development/python-modules/python-daemon { };
  
-   yowsup = callPackage ../development/python-modules/yowsup { };
+   sympy = callPackage ../development/python-modules/sympy { };
+ 
