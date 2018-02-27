@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmodbus: 3.0.6 -> 3.1.4
-Date: Tue, 27 Feb 2018 04:52:07 +0000
-Message-ID: <35787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmodbus: 3.0.6 -> 3.1.4
+Date: Tue, 27 Feb 2018 04:52:08 +0000
+Message-ID: <35787.patch.b6b361b72468@nixpkgs.nixlore.dev>
+In-Reply-To: <35787@nixpkgs.nixlore.dev>
+References: <35787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35787/commits/b6b361b72468b69fae3979c07785b97e9f64832c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +19,25 @@ Semi-automatic update. These checks were performed:
 - found 3.1.4 in filename of file in /nix/store/cllrhccg4a6va2ac33y7r50bz7ihiyf1-libmodbus-3.1.4
 
 cc "@bjornfor"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35787
-base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
+ pkgs/development/libraries/libmodbus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmodbus/default.nix b/pkgs/development/libraries/libmodbus/default.nix
+index f6a816ef96f6..10bd7af7fadd 100644
+--- a/pkgs/development/libraries/libmodbus/default.nix
++++ b/pkgs/development/libraries/libmodbus/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libmodbus-3.0.6";
++  name = "libmodbus-3.1.4";
+ 
+   src = fetchurl {
+     url = "http://libmodbus.org/releases/${name}.tar.gz";
+-    sha256 = "1dkijjv3dq0c5vc5z5f1awm8dlssbwg6ivsnvih22pkm1zqn6v84";
++    sha256 = "0drnil8bzd4n4qb0wv3ilm9zvypxvwmzd65w96d6kfm7x6q65j68";
+   };
+ 
+   meta = with stdenv.lib; {
