@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mbpfan: 2.0.1 -> 2.0.2
-Date: Tue, 27 Feb 2018 15:25:35 +0000
-Message-ID: <35875.c368915236@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2018 15:25:38 +0000
+Message-ID: <35875.c368915270@nixpkgs.nixlore.dev>
 In-Reply-To: <35875@nixpkgs.nixlore.dev>
 References: <35875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35875#issuecomment-368915236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35875#issuecomment-368915270
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35875&attempt_id=5bfc1c31-9714-455c-86c3-22dabfb8355c)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35875&attempt_id=d23ca82a-7e19-4892-83e7-e9c94ad23b8f)
 
 Partial log (click to expand)
 ```
-cc  -g -lm  src/settings.o src/daemon.o src/mbpfan.o src/main.o src/minunit.o src/strmap.o -lm -o bin/mbpfan
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2
-shrinking /nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin/mbpfan
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin 
-patching script interpreter paths in /nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2
-checking for references to /tmp/nix-build-mbpfan-2.0.2.drv-0 in /nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2...
-/nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2
+Package ‘mbpfan-2.0.2’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/mbpfan/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
