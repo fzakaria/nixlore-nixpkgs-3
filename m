@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/89] ii: 1.7 -> 1.8
-Date: Tue, 27 Feb 2018 14:32:02 +0000
-Message-ID: <35868.patch.d492bea99396@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/89] iio-sensor-proxy: 2.2 -> 2.4
+Date: Tue, 27 Feb 2018 14:32:03 +0000
+Message-ID: <35868.patch.202e0a195f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <35868@nixpkgs.nixlore.dev>
 References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/d492bea99396aa373482f4c37672a3530e11a058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/202e0a195f9c588fbbd315b1e10e8046094c155c
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +15,34 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 1.8 with grep in /nix/store/4ml6hcsv9k8gshqc461w2vvfpq3j9lh4-ii-1.8
-- found 1.8 in filename of file in /nix/store/4ml6hcsv9k8gshqc461w2vvfpq3j9lh4-ii-1.8
+- ran `/nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4/bin/iio-sensor-proxy -h` got 0 exit code
+- ran `/nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4/bin/iio-sensor-proxy --help` got 0 exit code
+- ran `/nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4/bin/iio-sensor-proxy help` got 0 exit code
+- found 2.4 with grep in /nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4
+- found 2.4 in filename of file in /nix/store/w1kd60p20ps8v5pjicl3z9s6y4fmkgy0-iio-sensor-proxy-2.4
+
+cc "@peterhoeg"
 ---
- pkgs/applications/networking/irc/ii/default.nix | 4 ++--
+ pkgs/os-specific/linux/iio-sensor-proxy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/ii/default.nix b/pkgs/applications/networking/irc/ii/default.nix
-index 5e65c0dfeaf8..15f9def1151a 100644
---- a/pkgs/applications/networking/irc/ii/default.nix
-+++ b/pkgs/applications/networking/irc/ii/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl}:
+diff --git a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
+index f4c9c409ce2c..0ccc8acfdca9 100644
+--- a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
++++ b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
+@@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
--  name = "ii-1.7";
-+  name = "ii-1.8";
-   
-   src = fetchurl {
-     url = "http://dl.suckless.org/tools/${name}.tar.gz";
--    sha256 = "176cqwnn6h7w4kbfd66hzqa243l26pqp2b06bii0nmnm0rkaqwis";
-+    sha256 = "1lk8vjl7i8dcjh4jkg8h8bkapcbs465sy8g9c0chfqsywbmf3ndr";
+   name = "iio-sensor-proxy-${version}";
+-  version = "2.2";
++  version = "2.4";
+ 
+   src = fetchFromGitHub {
+     owner  = "hadess";
+     repo   = "iio-sensor-proxy";
+     rev    = version;
+-    sha256 = "1x0whwm2r9g50hq5px0bgsrigy8naihqgi6qm0x5q87jz5lkhrnv";
++    sha256 = "1c8izq73c00gvv0jc6zby5hcircs4cb16a1d3ivp1i1iflknj46n";
    };
  
-   installPhase = ''
+   configurePhase = ''
