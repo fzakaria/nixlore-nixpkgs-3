@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput-gestures: init at 2.32
-Date: Tue, 27 Feb 2018 02:03:33 +0000
-Message-ID: <34687.c368720587@nixpkgs.nixlore.dev>
-In-Reply-To: <34687@nixpkgs.nixlore.dev>
-References: <34687@nixpkgs.nixlore.dev>
+Subject: Re: hwdb fails to build during nixos-rebuild on 17.09 channel
+Date: Tue, 27 Feb 2018 06:00:36 +0000
+Message-ID: <35020.c368757230@nixpkgs.nixlore.dev>
+In-Reply-To: <35020@nixpkgs.nixlore.dev>
+References: <35020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34687#issuecomment-368720587
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35020#issuecomment-368757230
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your patience @teozkr! Looking forward to the next PR. ;-)
+@vcunat thanks :)
