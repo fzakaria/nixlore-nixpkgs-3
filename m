@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdap: 3.18.3 -> 3.19.1
-Date: Tue, 27 Feb 2018 04:31:19 +0000
-Message-ID: <35768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdap: 3.18.3 -> 3.19.1
+Date: Tue, 27 Feb 2018 04:31:20 +0000
+Message-ID: <35768.patch.112a36e2fdc6@nixpkgs.nixlore.dev>
+In-Reply-To: <35768@nixpkgs.nixlore.dev>
+References: <35768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35768/commits/112a36e2fdc6f9010e0e2d5bf4c23049594232a3
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,7 +30,29 @@ Semi-automatic update. These checks were performed:
 - found 3.19.1 in filename of file in /nix/store/1lfj4rdq2h7v13y8qa6wwp1iwvchbzmf-libdap-3.19.1
 
 cc "@bzizou"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35768
-base-commit: 02fd566db5874a71c29e08ea75603edbcd9c83c3
+ pkgs/development/libraries/libdap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdap/default.nix b/pkgs/development/libraries/libdap/default.nix
+index 57b56c372339..fc0221b93889 100644
+--- a/pkgs/development/libraries/libdap/default.nix
++++ b/pkgs/development/libraries/libdap/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, bison, libuuid, curl, libxml2, flex }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.18.3";
++  version = "3.19.1";
+   name = "libdap-${version}";
+ 
+   nativeBuildInputs = [ bison flex ];
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://www.opendap.org/pub/source/${name}.tar.gz";
+-    sha256 = "0azjf4gjqvp1fdf1wb3s98x52zfy4viq1m3j9lggaidldfinmv8c";
++    sha256 = "0gnki93z3kkzp65x7n1kancy7bd503j4qja5fhzvm1gkmi5l65aj";
+   };
+ 
+   meta = with stdenv.lib; {
