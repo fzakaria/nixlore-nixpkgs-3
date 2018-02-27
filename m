@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapGAppsHook: Correct `wrapProgram` invocations
-Date: Mon, 26 Feb 2018 20:12:03 +0000
-Message-ID: <29419.c368634164@nixpkgs.nixlore.dev>
-In-Reply-To: <29419@nixpkgs.nixlore.dev>
-References: <29419@nixpkgs.nixlore.dev>
+Subject: Re: enable cgroup accounting
+Date: Tue, 27 Feb 2018 06:52:23 +0000
+Message-ID: <29095.c368765870@nixpkgs.nixlore.dev>
+In-Reply-To: <29095@nixpkgs.nixlore.dev>
+References: <29095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29419#issuecomment-368634164
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29095#issuecomment-368765870
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be closed? Or merged?
+@andrew-d sure, that is how i do it right now. But i want to propose it to be enabled by default, so you have it when you need it for debugging. But also a single option to disable it when you have reasons to.
