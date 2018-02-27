@@ -1,23 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediainfo-gui: 17.10 -> 17.12
-Date: Tue, 27 Feb 2018 14:33:02 +0000
-Message-ID: <35871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_72/89]_Merge_pull_request_#35739_from_ryantm/auto-update?= =?utf-8?q?/kapacitor-1.0.0-to-=E2=80=A6?=
+Date: Tue, 27 Feb 2018 14:33:03 +0000
+Message-ID: <35868.patch.79bccf4f48ab@nixpkgs.nixlore.dev>
+In-Reply-To: <35868@nixpkgs.nixlore.dev>
+References: <35868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35868/commits/79bccf4f48ab7aca6b1c30c86186fbe54ad3c067
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
-
-- built on NixOS
-- found 17.12 with grep in /nix/store/2h8afaqw5li2fjj5kyvzbs8cw5a56hhp-mediainfo-gui-17.12
-- found 17.12 in filename of file in /nix/store/2h8afaqw5li2fjj5kyvzbs8cw5a56hhp-mediainfo-gui-17.12
-
-cc "@devhell"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/35871
-base-commit: 6a101342051182e66587249cfd8c4800b0746c82
+[nixlore: commit 79bccf4f48ab7aca6b1c30c86186fbe54ad3c067 is a merge and has no patch of its own.]
