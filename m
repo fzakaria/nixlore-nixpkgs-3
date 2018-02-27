@@ -1,53 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqmi: 1.18.0 -> 1.20.0
-Date: Tue, 27 Feb 2018 05:03:31 +0000
-Message-ID: <35801.patch.d6036654fc91@nixpkgs.nixlore.dev>
-In-Reply-To: <35801@nixpkgs.nixlore.dev>
-References: <35801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.6.1 -> 3.6.2
+Date: Tue, 27 Feb 2018 05:04:03 +0000
+Message-ID: <35706.c368748566@nixpkgs.nixlore.dev>
+In-Reply-To: <35706@nixpkgs.nixlore.dev>
+References: <35706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35801/commits/d6036654fc911a98d80103ce0f5af5af626004b1
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35706#issuecomment-368748566
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35706&attempt_id=ee1ae7e1-3fcb-425d-b0a7-8ac044cc9632)
 
-- built on NixOS
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmi-network --help` got 0 exit code
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmi-network --version` and found version 1.20.0
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmicli -h` got 0 exit code
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmicli --help` got 0 exit code
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmicli -V` and found version 1.20.0
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmicli --version` and found version 1.20.0
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmi-firmware-update -h` got 0 exit code
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmi-firmware-update --help` got 0 exit code
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmi-firmware-update -V` and found version 1.20.0
-- ran `/nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0/bin/qmi-firmware-update --version` and found version 1.20.0
-- found 1.20.0 with grep in /nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0
-- found 1.20.0 in filename of file in /nix/store/zv2yn5d1z16kcmi5p3766mh5v5imp8ky-libqmi-1.20.0
-
-cc "@wkennington"
----
- pkgs/development/libraries/libqmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index afa8a0451ac0..a0f5ac737679 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, glib, python, libgudev, libmbim }:
- 
- stdenv.mkDerivation rec {
--  name = "libqmi-1.18.0";
-+  name = "libqmi-1.20.0";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/libqmi/${name}.tar.xz";
--    sha256 = "1v4cz3nsmh7nn3smhlhwzrb7yh6l1f270bwf40qacxayjdajr950";
-+    sha256 = "1d3fca477sdwbv4bsq1cl98qc8sixrzp0gqjcmjj8mlwfk9qqhi1";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/tmp/nix-build-geos-3.6.2.drv-0/geos-3.6.2'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2
+shrinking /nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2/lib/libgeos-3.6.2.so
+shrinking /nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2/lib/libgeos_c.so.1.10.2
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2/lib  /nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2/bin 
+patching script interpreter paths in /nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2
+/nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2/bin/geos-config: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-geos-3.6.2.drv-0 in /nix/store/1z3ldj647vpcdj0n4wdjnb3fl2ard1w2-geos-3.6.2...
+```
