@@ -1,17 +1,15 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a52dec: add -fPIC to CFLAGS
-Date: Tue, 27 Feb 2018 20:11:51 +0000
-Message-ID: <35895.c369010397@nixpkgs.nixlore.dev>
-In-Reply-To: <35895@nixpkgs.nixlore.dev>
-References: <35895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-mopify: 1.5.17 -> 1.6.0
+Date: Tue, 27 Feb 2018 20:14:53 +0000
+Message-ID: <35851.merged.1519762493@nixpkgs.nixlore.dev>
+In-Reply-To: <35851@nixpkgs.nixlore.dev>
+References: <35851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35895#issuecomment-369010397
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35851
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin But shouldn't packages be buildable even when hardening is disabled? I mean the reliance on the fact that hardening adds -fPIC seems to be a bit fragile. Isn't it better to specify this explicitly?
-
-BTW, I would say that it is a bad practice to link a static library into a dynamic one. But this is a different issue.
+Merged into master as 281296653943bd309e5fabcfa0dfce18f93ad1db.
