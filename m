@@ -1,44 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] luatex: add prefix to patch so it applies with default patch flags
-Date: Tue, 27 Feb 2018 17:18:50 +0000
-Message-ID: <35887.patch.af73962f4506@nixpkgs.nixlore.dev>
-In-Reply-To: <35887@nixpkgs.nixlore.dev>
-References: <35887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpv: fix lua library paths and clean up
+Date: Tue, 27 Feb 2018 17:19:22 +0000
+Message-ID: <35885.c368955748@nixpkgs.nixlore.dev>
+In-Reply-To: <35885@nixpkgs.nixlore.dev>
+References: <35885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35887/commits/af73962f4506ca8070d986f40cca0ab8c301a518
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35885#issuecomment-368955748
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/luatex-gcc7.patch | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35885&attempt_id=1f056fda-05f8-4082-8928-a9c5a2e5bbb2)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/luatex-gcc7.patch b/pkgs/tools/typesetting/tex/texlive/luatex-gcc7.patch
-index 4535d98de3b0..cdaa968bd421 100644
---- a/pkgs/tools/typesetting/tex/texlive/luatex-gcc7.patch
-+++ b/pkgs/tools/typesetting/tex/texlive/luatex-gcc7.patch
-@@ -4,8 +4,8 @@ https://www.tug.org/pipermail/tex-live/2017-June/040192.html
-  texk/web2c/luatexdir/luaffi/ffi.h   |    2 +-
-  2 files changed, 5 insertions(+), 1 deletion(-)
- 
----- texk/web2c/luatexdir/luaffi/ctype.c
--+++ texk/web2c/luatexdir/luaffi/ctype.c	2017-05-31 13:08:25.421741873 +0000
-+--- a/texk/web2c/luatexdir/luaffi/ctype.c
-++++ b/texk/web2c/luatexdir/luaffi/ctype.c       2017-05-31 13:08:25.421741873 +0000
- @@ -245,6 +245,10 @@ void* to_cdata(lua_State* L, int idx, st
-  
-      lua_pop(L, 1); /* mt */
-@@ -17,8 +17,8 @@ https://www.tug.org/pipermail/tex-live/2017-June/040192.html
-      *ct = cd->type;
-      lua_getuservalue(L, idx);
-  
----- texk/web2c/luatexdir/luaffi/ffi.h
--+++ texk/web2c/luatexdir/luaffi/ffi.h	2017-06-01 09:12:45.128442092 +0000
-+--- a/texk/web2c/luatexdir/luaffi/ffi.h
-++++ b/texk/web2c/luatexdir/luaffi/ffi.h 2017-06-01 09:12:45.128442092 +0000
- @@ -370,7 +370,7 @@ __declspec(align(16))
-  #endif
-  struct cdata {
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0
+shrinking /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0/bin/.mpv-wrapped
+shrinking /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0/lib/libmpv.so.1.25.0
+gzipping man pages under /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0/lib  /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0/bin 
+patching script interpreter paths in /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0
+checking for references to /tmp/nix-build-mpv-0.27.0.drv-0 in /nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0...
+/nix/store/fyyb02n68bppr74sccbv87jlifgbvgc8-mpv-0.27.0
+```
