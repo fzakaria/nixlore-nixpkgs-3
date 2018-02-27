@@ -1,15 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pipewire:_0.1.8_=E2=86=92_0.1.9?=
-Date: Tue, 27 Feb 2018 18:30:31 +0000
-Message-ID: <35883.merged.1519756231@nixpkgs.nixlore.dev>
-In-Reply-To: <35883@nixpkgs.nixlore.dev>
-References: <35883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] salt: 2017.7.2 -> 2017.7.4, fix msgpack dependency
+Date: Tue, 27 Feb 2018 18:30:41 +0000
+Message-ID: <35891.c368978841@nixpkgs.nixlore.dev>
+In-Reply-To: <35891@nixpkgs.nixlore.dev>
+References: <35891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35883
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35891#issuecomment-368978841
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 795e49bc4f2fd4075d32fb20f775be46631243ed.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35891&attempt_id=263ec86a-d54e-45ff-8359-bbb934307a4f)
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-cp'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-key'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-master'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-minion'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-proxy'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-run'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-ssh'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-syndic'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/salt-unity'...
+wrapping `/nix/store/ihq32lyyy8lmpwv38v6qb3v1yswkrqgv-salt-2017.7.3/bin/spm'...
+```
