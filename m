@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 3.10.0 -> 4.0.0
-Date: Tue, 27 Feb 2018 18:21:46 +0000
-Message-ID: <35813.closed.1519755706@nixpkgs.nixlore.dev>
-In-Reply-To: <35813@nixpkgs.nixlore.dev>
-References: <35813@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_kicad_=E2=80=94_build_error?=
+Date: Tue, 27 Feb 2018 18:22:24 +0000
+Message-ID: <35836.c368976206@nixpkgs.nixlore.dev>
+In-Reply-To: <35836@nixpkgs.nixlore.dev>
+References: <35836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35813
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35836#issuecomment-368976206
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Check the system log (journalctl ...). It should list some OOM stuff from the kernel if that's what happened.
