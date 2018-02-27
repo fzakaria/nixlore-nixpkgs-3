@@ -1,15 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdas: 0.4.4 -> 0.4.5
-Date: Tue, 27 Feb 2018 15:33:50 +0000
-Message-ID: <35876.c368918449@nixpkgs.nixlore.dev>
-In-Reply-To: <35876@nixpkgs.nixlore.dev>
-References: <35876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] fix zathura on stable 17.09
+Date: Tue, 27 Feb 2018 15:38:21 +0000
+Message-ID: <35880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35876#issuecomment-368918449
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35880
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taketwo You would need to have the nixpkgs repository on your computer, then you can checkout my branch `auto-update/mpdas-0.4.4-to-0.4.5` from git@github.com:ryantm/nixpkgs and run `nix-build -A mpdas` and then look at what is in the `./result` directory. Let me know if you have any more questions about that!
+###### Motivation for this change
+
+fixing zathura in 17.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (this seems to no longer work?)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35880
+base-commit: 87c057a9c16c8bdf438d84f206fc57741d823151
