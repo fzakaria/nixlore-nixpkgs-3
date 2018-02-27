@@ -1,29 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw1394: 2.1.1 -> 2.1.2
-Date: Tue, 27 Feb 2018 06:03:05 +0000
-Message-ID: <35798.c368757647@nixpkgs.nixlore.dev>
-In-Reply-To: <35798@nixpkgs.nixlore.dev>
-References: <35798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lnav: 0.8.2 -> 0.8.3
+Date: Tue, 27 Feb 2018 06:03:12 +0000
+Message-ID: <35829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35798#issuecomment-368757647
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35829
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35798&attempt_id=1b807dab-4daa-4a4b-bff5-f8d2d903ac6b)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-shrinking /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2/bin/testlibraw
-shrinking /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2/bin/dumpiso
-shrinking /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2/bin/sendiso
-shrinking /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2/lib/libraw1394.so.11.1.0
-gzipping man pages under /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2/lib  /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2/bin 
-patching script interpreter paths in /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2
-checking for references to /tmp/nix-build-libraw1394-2.1.2.drv-0 in /nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2...
-/nix/store/qxim1bskvnx2i91zlyblc62npb2m6yw1-libraw1394-2.1.2
-```
+- built on NixOS
+- ran `/nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3/bin/lnav -h` got 0 exit code
+- ran `/nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3/bin/lnav -V` and found version 0.8.3
+- ran `/nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3/bin/lnav -h` and found version 0.8.3
+- found 0.8.3 with grep in /nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3
+- found 0.8.3 in filename of file in /nix/store/14wbn5qpd1jxqwwbcjdr7jg9fq9qs659-lnav-0.8.3
+
+cc "@dochang"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35829
+base-commit: fbf29efada647255d7acec46c387f5b3248280ee
