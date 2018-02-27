@@ -1,31 +1,29 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MySQL 5.7 fails to build recently
-Date: Tue, 27 Feb 2018 12:53:59 +0000
-Message-ID: <35692.c368863974@nixpkgs.nixlore.dev>
-In-Reply-To: <35692@nixpkgs.nixlore.dev>
-References: <35692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vboot: disable host autodetection
+Date: Tue, 27 Feb 2018 12:59:08 +0000
+Message-ID: <35846.c368865218@nixpkgs.nixlore.dev>
+In-Reply-To: <35846@nixpkgs.nixlore.dev>
+References: <35846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35692#issuecomment-368863974
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35846#issuecomment-368865218
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Indeed, if I try that I get the following output still:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35846&attempt_id=3c3e06b9-2dec-49f4-a0de-e8b3a9408c0b)
 
+Partial log (click to expand)
 ```
--- Running cmake version 3.10.2                                                                                                                                                                                                                                                
--- Could NOT find Git (missing: GIT_EXECUTABLE)                                                                                                                                                                                                                                
--- Configuring with MAX_INDEXES = 64U                                                                                                                                                                                                                                          
--- The C compiler identification is GNU 7.3.0                                                                                                                                                                                                                                  
--- The CXX compiler identification is GNU 7.3.0                                                                                                                                                                                                                                
--- Check for working C compiler: /nix/store/gqg2vrcq7krqi9rrl6pphvsg81sb8pjw-gcc-wrapper-7.3.0/bin/gcc                                                                                                                                                                         
--- Check for working C compiler: /nix/store/gqg2vrcq7krqi9rrl6pphvsg81sb8pjw-gcc-wrapper-7.3.0/bin/gcc -- works                                                                                                                                                                
--- Detecting C compiler ABI info                                                                                                                                                                                                                                               
--- Detecting C compiler ABI info - done                                                                                                                                                                                                                                        
--- Detecting C compile features                                                                                                                                                                                                                                                
--- Detecting C compile features - done                                                                                                                                                                                                                                         
--- Check for working CXX compiler: /nix/store/gqg2vrcq7krqi9rrl6pphvsg81sb8pjw-gcc-wrapper-7.3.0/bin/g++                                                                                                                                                                       
--- Check for working CXX compiler: /nix/store/gqg2vrcq7krqi9rrl6pphvsg81sb8pjw-gcc-wrapper-7.3.0/bin/g++ -- works         
+Package ‘vboot_reference-20171023’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/system/vboot_reference/default.nix:37 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
