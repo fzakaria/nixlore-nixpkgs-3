@@ -1,19 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] default to including "man" in outputsToInstall
-Date: Tue, 27 Feb 2018 16:43:53 +0000
-Message-ID: <35884.c368943395@nixpkgs.nixlore.dev>
-In-Reply-To: <35884@nixpkgs.nixlore.dev>
-References: <35884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 3.0.1 -> 4.0.4
+Date: Tue, 27 Feb 2018 16:45:13 +0000
+Message-ID: <35821.c368943862@nixpkgs.nixlore.dev>
+In-Reply-To: <35821@nixpkgs.nixlore.dev>
+References: <35821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884#issuecomment-368943395
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35821#issuecomment-368943862
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think if you do this, `programs.man.enable = false;` in a NixOS configuration doesn't stop installing the manpages anymore. 
-
-I don't know of an easier solution right now, though. Maybe `nix-env` itself should call into some `nixpkgs` function to build user environments (which could then look in `config.enableMan` or something to see whether manpages should be installed or not).
-
-@edolstra ?
+I would leave it version 3.0.1 for now. It is a stable version. The alternative would be to provide two derivations, one for v3 and one for v4.
