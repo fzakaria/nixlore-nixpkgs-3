@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlmmj: 1.2.19.0 -> 1.3.0
-Date: Tue, 27 Feb 2018 14:23:17 +0000
-Message-ID: <35858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlmmj: 1.2.19.0 -> 1.3.0
+Date: Tue, 27 Feb 2018 14:23:18 +0000
+Message-ID: <35858.patch.7c6a529da0c8@nixpkgs.nixlore.dev>
+In-Reply-To: <35858@nixpkgs.nixlore.dev>
+References: <35858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35858/commits/7c6a529da0c8c9c2605b7c8b10fd4b77e1e971c9
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -59,7 +61,25 @@ Semi-automatic update. These checks were performed:
 - found 1.3.0 in filename of file in /nix/store/a9ndyb3f81ssfkxhiyls76nqcba3rlnn-mlmmj-1.3.0
 
 cc "@edwtjo"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35858
-base-commit: 6a101342051182e66587249cfd8c4800b0746c82
+ pkgs/servers/mail/mlmmj/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/mlmmj/default.nix b/pkgs/servers/mail/mlmmj/default.nix
+index ddf4fd5d880d..f11400c190af 100644
+--- a/pkgs/servers/mail/mlmmj/default.nix
++++ b/pkgs/servers/mail/mlmmj/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "mlmmj-${version}";
+-  version = "1.2.19.0";
++  version = "1.3.0";
+ 
+   src = fetchurl {
+     url = "http://mlmmj.org/releases/${name}.tar.gz";
+-    sha256 = "18n7b41nfdj7acvmqzkkz984d26xvz14xk8kmrnzv23dkda364m0";
++    sha256 = "1sghqvwizvm1a9w56r34qy5njaq1c26bagj85r60h32gh3fx02bn";
+   };
+ 
+   postInstall = ''
