@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.58 -> 0.9.59
-Date: Tue, 27 Feb 2018 05:55:35 +0000
-Message-ID: <35789.c368756428@nixpkgs.nixlore.dev>
-In-Reply-To: <35789@nixpkgs.nixlore.dev>
-References: <35789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmtp: 1.1.13 -> 1.1.14
+Date: Tue, 27 Feb 2018 05:55:46 +0000
+Message-ID: <35791.c368756464@nixpkgs.nixlore.dev>
+In-Reply-To: <35791@nixpkgs.nixlore.dev>
+References: <35791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35789#issuecomment-368756428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35791#issuecomment-368756464
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35789&attempt_id=d2a21440-910e-4638-a65c-8ac8dbf5bcba)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35791&attempt_id=bbff2a2b-bc3d-4015-aef7-5596efe78a73)
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/4afgpq2sj1ydp26p6l6w5y62xk95zakf-libmicrohttpd-0.9.59
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1nmxnvk8zyqnh87f073ajrkpbx30mxw4-libmicrohttpd-0.9.59-dev/lib
-patching script interpreter paths in /nix/store/1nmxnvk8zyqnh87f073ajrkpbx30mxw4-libmicrohttpd-0.9.59-dev
-gzipping man pages under /nix/store/wnplxil7mn5qgbalj64nw3fpr3p4nxfl-libmicrohttpd-0.9.59-devdoc/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-/nix/store/4afgpq2sj1ydp26p6l6w5y62xk95zakf-libmicrohttpd-0.9.59
-patching script interpreter paths in /nix/store/wnplxil7mn5qgbalj64nw3fpr3p4nxfl-libmicrohttpd-0.9.59-devdoc
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/ka872m068852d3v9qhk0nmfp4wjn6mx6-libmicrohttpd-0.9.59-info
+Package ‘libmtp-1.1.14’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libmtp/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
