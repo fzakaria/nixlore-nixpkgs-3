@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: 0.7.1 -> 0.7.3
-Date: Tue, 27 Feb 2018 05:22:01 +0000
-Message-ID: <35757.c368751177@nixpkgs.nixlore.dev>
-In-Reply-To: <35757@nixpkgs.nixlore.dev>
-References: <35757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leatherman: 1.3.0 -> 1.4.0
+Date: Tue, 27 Feb 2018 05:22:26 +0000
+Message-ID: <35755.c368751244@nixpkgs.nixlore.dev>
+In-Reply-To: <35755@nixpkgs.nixlore.dev>
+References: <35755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35757#issuecomment-368751177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35755#issuecomment-368751244
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35757&attempt_id=ceee8490-fba2-4eac-b785-938d0fb2348b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35755&attempt_id=c790d1b6-0d8c-4917-89e8-1b8b13a8a220)
 
 Partial log (click to expand)
 ```
-Package ‘plasma-framework-5.43.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/kde-frameworks/default.nix:94 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+-- Installing: /nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0/include/leatherman/ruby
+-- Installing: /nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0/include/leatherman/ruby/api.hpp
+-- Installing: /nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0/lib/leatherman_ruby.a
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0/lib
+patching script interpreter paths in /nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0
+checking for references to /build in /nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0...
+/nix/store/sf8z16h4g9b04ani92zlrfbha4z24lsf-leatherman-1.4.0
 ```
