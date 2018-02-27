@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspatialite: 4.2.0 -> 4.3.0a
-Date: Tue, 27 Feb 2018 06:07:55 +0000
-Message-ID: <35807.c368758401@nixpkgs.nixlore.dev>
-In-Reply-To: <35807@nixpkgs.nixlore.dev>
-References: <35807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtermkey: 0.19 -> 0.20
+Date: Tue, 27 Feb 2018 06:08:13 +0000
+Message-ID: <35808.c368758438@nixpkgs.nixlore.dev>
+In-Reply-To: <35808@nixpkgs.nixlore.dev>
+References: <35808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35807#issuecomment-368758401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35808#issuecomment-368758438
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35807&attempt_id=62bea612-858f-44a4-8bc1-73ea1199681a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35808&attempt_id=caf3a251-b972-4233-8e1f-8e82aa9bdbaf)
 
 Partial log (click to expand)
 ```
-make[2]: Entering directory '/private/tmp/nix-build-libspatialite-4.3.0a.drv-0/libspatialite-4.3.0a'
-make[2]: Nothing to be done for 'install-exec-am'.
- /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/mkdir -p '/nix/store/8iwlvyw1y5f8zqjhkh6jnzy5x1zr9dy1-libspatialite-4.3.0a/lib/pkgconfig'
- /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 spatialite.pc '/nix/store/8iwlvyw1y5f8zqjhkh6jnzy5x1zr9dy1-libspatialite-4.3.0a/lib/pkgconfig'
-make[2]: Leaving directory '/private/tmp/nix-build-libspatialite-4.3.0a.drv-0/libspatialite-4.3.0a'
-make[1]: Leaving directory '/private/tmp/nix-build-libspatialite-4.3.0a.drv-0/libspatialite-4.3.0a'
+libtool --quiet --mode=finish /nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20/lib
 post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8iwlvyw1y5f8zqjhkh6jnzy5x1zr9dy1-libspatialite-4.3.0a/lib
-patching script interpreter paths in /nix/store/8iwlvyw1y5f8zqjhkh6jnzy5x1zr9dy1-libspatialite-4.3.0a
+shrinking RPATHs of ELF executables and libraries in /nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20
+shrinking /nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20/lib/libtermkey.so.1.14.0
+gzipping man pages under /nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20/lib
+patching script interpreter paths in /nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20
+checking for references to /build in /nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20...
+/nix/store/yxzn26hdqmc67ngmvnh0bdk9h31qapdz-libtermkey-0.20
 ```
