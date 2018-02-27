@@ -1,73 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getmail: 5.4 -> 5.5
-Date: Tue, 27 Feb 2018 02:46:48 +0000
-Message-ID: <35707.patch.3c03c839a81d@nixpkgs.nixlore.dev>
-In-Reply-To: <35707@nixpkgs.nixlore.dev>
-References: <35707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiawatha: 10.5 -> 10.7
+Date: Tue, 27 Feb 2018 02:47:00 +0000
+Message-ID: <35702.c368728321@nixpkgs.nixlore.dev>
+In-Reply-To: <35702@nixpkgs.nixlore.dev>
+References: <35702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35707/commits/3c03c839a81df3f68e951543003633c6287b6731
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35702#issuecomment-368728321
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35702&attempt_id=2754ef39-0032-4743-8d5e-e4d53af1dbaa)
 
-- built on NixOS
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail --version` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_fetch -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_fetch --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_fetch --version` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_maildir -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_maildir --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_maildir -h` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_maildir --help` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_mbox -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_mbox --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_mbox -h` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/getmail_mbox --help` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail-wrapped -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail-wrapped --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail-wrapped --version` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_fetch-wrapped -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_fetch-wrapped --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_fetch-wrapped --version` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_maildir-wrapped -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_maildir-wrapped --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_maildir-wrapped -h` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_maildir-wrapped --help` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_mbox-wrapped -h` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_mbox-wrapped --help` got 0 exit code
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_mbox-wrapped -h` and found version 5.5
-- ran `/nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5/bin/.getmail_mbox-wrapped --help` and found version 5.5
-- found 5.5 with grep in /nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5
-- found 5.5 in filename of file in /nix/store/79s8fwglc4hz2di2kzc0nk9s77b9f7h2-getmail-5.5
-
-cc "@raskin @domenkozar"
----
- pkgs/tools/networking/getmail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/getmail/default.nix b/pkgs/tools/networking/getmail/default.nix
-index ff5a6c1eaeea..4a358255b10c 100644
---- a/pkgs/tools/networking/getmail/default.nix
-+++ b/pkgs/tools/networking/getmail/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, python2Packages }:
- 
- python2Packages.buildPythonApplication rec {
--  version = "5.4";
-+  version = "5.5";
-   name = "getmail-${version}";
-   namePrefix = "";
- 
-   src = fetchurl {
-     url = "http://pyropus.ca/software/getmail/old-versions/${name}.tar.gz";
--    sha256 = "1iwss9z94p165gxr2yw7s9q12a0bn71fcdbikzkykr5s7xxnz2ds";
-+    sha256 = "0l43lbnrnyyrq8mlnw37saq6v0mh3nkirdq1dwnsrihykzjjwf70";
-   };
- 
-   doCheck = false;
+Partial log (click to expand)
+```
+shrinking /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/lib/hiawatha/libmbedx509.so.2.6.0
+shrinking /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/lib/hiawatha/libmbedtls.so.2.6.0
+shrinking /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/bin/ssi-cgi
+gzipping man pages under /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/lib  /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/bin  /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/sbin
+patching script interpreter paths in /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7
+checking for references to /build in /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7...
+moving /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/sbin/* to /nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7/bin
+/nix/store/8svcf7nld0n3x81mkfy1fjfdcrwxha7w-hiawatha-10.7
+```
