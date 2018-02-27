@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwps: 0.4.3 -> 0.4.8
-Date: Tue, 27 Feb 2018 06:28:27 +0000
-Message-ID: <35817.c368761679@nixpkgs.nixlore.dev>
-In-Reply-To: <35817@nixpkgs.nixlore.dev>
-References: <35817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lp_solve: 5.5.2.0 -> 5.5.2.5
+Date: Tue, 27 Feb 2018 06:28:50 +0000
+Message-ID: <35824.c368761732@nixpkgs.nixlore.dev>
+In-Reply-To: <35824@nixpkgs.nixlore.dev>
+References: <35824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35817#issuecomment-368761679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35824#issuecomment-368761732
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35817&attempt_id=a14db7ba-731c-4184-846d-e385a3457b2d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35824&attempt_id=03c537fb-5492-4203-87f4-a79b76f65f34)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8/bin/wks2csv
-shrinking /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8/bin/wps2text
-shrinking /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8/bin/wps2raw
-shrinking /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8/bin/wps2html
-shrinking /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8/lib/libwps-0.4.so.4.0.8
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8/lib  /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8/bin
-patching script interpreter paths in /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8
-checking for references to /build in /nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8...
-/nix/store/4jh4miwvph3xby80wpgf513pwka08igs-libwps-0.4.8
+'lp_solve_5.5/lp_simplex.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/lp_simplex.h'
+'lp_solve_5.5/lp_solveDLL.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/lp_solveDLL.h'
+'lp_solve_5.5/lp_types.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/lp_types.h'
+'lp_solve_5.5/lp_utils.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/lp_utils.h'
+'lp_solve_5.5/lp_wlp.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/lp_wlp.h'
+'lp_solve_5.5/lpkit.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/lpkit.h'
+'lp_solve_5.5/lpsolve.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/lpsolve.h'
+'lp_solve_5.5/ufortify.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/ufortify.h'
+'lp_solve_5.5/yacc_read.h' -> '/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5/include/yacc_read.h'
+/nix/store/n5jgpvmzaqdfxdfawfi5rf8vav1qgi7w-lp_solve-5.5.2.5
 ```
