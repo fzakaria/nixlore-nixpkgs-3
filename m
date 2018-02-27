@@ -1,17 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 6.11.5 -> 7.0.1
-Date: Tue, 27 Feb 2018 00:26:10 +0000
-Message-ID: <35622.c368701131@nixpkgs.nixlore.dev>
-In-Reply-To: <35622@nixpkgs.nixlore.dev>
-References: <35622@nixpkgs.nixlore.dev>
+Subject: Re: qtwebengine: build times?
+Date: Tue, 27 Feb 2018 00:27:17 +0000
+Message-ID: <35688.c368701354@nixpkgs.nixlore.dev>
+In-Reply-To: <35688@nixpkgs.nixlore.dev>
+References: <35688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35622#issuecomment-368701131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35688#issuecomment-368701354
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:worried: 
-
-That doesn't seem.. expected? :innocent:
+Okay, good to know! I'll just be patient then :).  Still, shame it's such a heavy dependency but I suppose that's the cost of progress....
