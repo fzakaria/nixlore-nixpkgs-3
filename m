@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fossil: 2.3 -> 2.5
-Date: Tue, 27 Feb 2018 02:51:26 +0000
-Message-ID: <35708.patch.3e36832e005c@nixpkgs.nixlore.dev>
-In-Reply-To: <35708@nixpkgs.nixlore.dev>
-References: <35708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fpart: 0.9.3 -> 1.0.0
+Date: Tue, 27 Feb 2018 02:52:14 +0000
+Message-ID: <35709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35708/commits/3e36832e005c64d78ea0beb280e77245e1f6dcf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35709
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,36 +13,16 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- ran `/nix/store/14r53ilafr0lhqc5czfifp4bwqk5rh1c-fossil-2.5/bin/fossil --help` got 0 exit code
-- ran `/nix/store/14r53ilafr0lhqc5czfifp4bwqk5rh1c-fossil-2.5/bin/fossil help` got 0 exit code
-- ran `/nix/store/14r53ilafr0lhqc5czfifp4bwqk5rh1c-fossil-2.5/bin/fossil version` and found version 2.5
-- ran `/nix/store/14r53ilafr0lhqc5czfifp4bwqk5rh1c-fossil-2.5/bin/fossil --help` and found version 2.5
-- ran `/nix/store/14r53ilafr0lhqc5czfifp4bwqk5rh1c-fossil-2.5/bin/fossil help` and found version 2.5
-- found 2.5 with grep in /nix/store/14r53ilafr0lhqc5czfifp4bwqk5rh1c-fossil-2.5
-- found 2.5 in filename of file in /nix/store/14r53ilafr0lhqc5czfifp4bwqk5rh1c-fossil-2.5
----
- pkgs/applications/version-management/fossil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- ran `/nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0/bin/fpart -h` got 0 exit code
+- ran `/nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0/bin/fpart --help` got 0 exit code
+- ran `/nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0/bin/fpart -V` and found version 1.0.0
+- ran `/nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0/bin/fpart --version` and found version 1.0.0
+- ran `/nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0/bin/fpart --help` and found version 1.0.0
+- ran `/nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0/bin/fpsync -h` got 0 exit code
+- ran `/nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0/bin/fpsync -h` and found version 1.0.0
+- found 1.0.0 with grep in /nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0
+- found 1.0.0 in filename of file in /nix/store/f8lzzqnfr0byjrz4xv617j954f9nyqlv-fpart-1.0.0
 
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index 80c4401f1708..cadc72f0f87b 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -3,7 +3,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "fossil-${version}";
--  version = "2.3";
-+  version = "2.5";
- 
-   src = fetchurl {
-     urls =
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-         "https://www.fossil-scm.org/index.html/uv/fossil-src-${version}.tar.gz"
-       ];
-     name = "${name}.tar.gz";
--    sha256 = "0paalvb4rdyr79v6rwspaha5n4dqb92df9irijha13m3apsanwzh";
-+    sha256 = "1lxawkhr1ki9fqw8076fxib2b1w673449yzb6vxjshqzh5h77c7r";
-   };
- 
-   buildInputs = [ zlib openssl readline sqlite which ed ]
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35709
+base-commit: e0c82dcdfcbcd86d2d1420702dca225861576405
