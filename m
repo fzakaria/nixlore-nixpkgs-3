@@ -1,41 +1,33 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mod_wsgi: 3.5 -> 4.5.24
-Date: Tue, 27 Feb 2018 14:22:30 +0000
-Message-ID: <35855.patch.1b2b817cbfae@nixpkgs.nixlore.dev>
-In-Reply-To: <35855@nixpkgs.nixlore.dev>
-References: <35855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightdm-gtk-greeter: 2.0.3 -> 2.0.4
+Date: Tue, 27 Feb 2018 14:22:37 +0000
+Message-ID: <35856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35855/commits/1b2b817cbfae9f9d19288f2d12fd6fbcfe3859bb
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35856
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+###### Motivation for this change
 
-- built on NixOS
-- found 4.5.24 with grep in /nix/store/3a7nb1vrk4hfj3rarl1rfh319pab7j5i-mod_wsgi-4.5.24
-- found 4.5.24 in filename of file in /nix/store/3a7nb1vrk4hfj3rarl1rfh319pab7j5i-mod_wsgi-4.5.24
+New upstream release is available, summary of the changes can be found at https://launchpad.net/lightdm-gtk-greeter/+download.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/http/apache-modules/mod_wsgi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
-index 1e898075d191..4d45f70a9fd4 100644
---- a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mod_wsgi-${version}";
--  version = "3.5";
-+  version = "4.5.24";
- 
-   src = fetchurl {
-     url = "https://github.com/GrahamDumpleton/mod_wsgi/archive/${version}.tar.gz";
--    sha256 = "14xz422jlakdhxzsl8xs9if86yf1fnkwdg0havjyqs7my0w4qrzh";
-+    sha256 = "1anxml8i3q90x8n30xfydpmv41cxlwqrg3vr98ayzaak02maxr99";
-   };
- 
-   buildInputs = [ apacheHttpd python2 ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35856
+base-commit: 6a101342051182e66587249cfd8c4800b0746c82
