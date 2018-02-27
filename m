@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: 1.8.0 -> 1.8.1
-Date: Tue, 27 Feb 2018 03:59:50 +0000
-Message-ID: <35746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: 1.8.0 -> 1.8.1
+Date: Tue, 27 Feb 2018 03:59:51 +0000
+Message-ID: <35746.patch.ec95f3cd1e11@nixpkgs.nixlore.dev>
+In-Reply-To: <35746@nixpkgs.nixlore.dev>
+References: <35746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35746/commits/ec95f3cd1e1130dcd503aa871859469a81a3c089
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,29 @@ Semi-automatic update. These checks were performed:
 - found 1.8.1 in filename of file in /nix/store/hclwimgs404fz9k2lrx35xcxa16bgb9x-kops-1.8.1-bin
 
 cc "@offline @zimbatm @ehmry @lethalman"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35746
-base-commit: c556c333cb6b86d0d42eea84cc379fbe30a0461b
+ pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 41099192176c..ddb8951740cb 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "kops-${version}";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   goPackagePath = "k8s.io/kops";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     rev = version;
+     owner = "kubernetes";
+     repo = "kops";
+-    sha256 = "0vaa18vhwk132fv7i896513isp66wnz9gn0b5613n3x28q0gvkmg";
++    sha256 = "12nyr0iw1xwp60apli3nlq2vyn4jk3qjrb404m2syx2mqbnn47my";
+   };
+ 
+   buildInputs = [go-bindata];
