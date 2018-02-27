@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gphoto2: 2.5.11 -> 2.5.15
-Date: Tue, 27 Feb 2018 00:12:33 +0000
-Message-ID: <35663.c368698119@nixpkgs.nixlore.dev>
-In-Reply-To: <35663@nixpkgs.nixlore.dev>
-References: <35663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
+Date: Tue, 27 Feb 2018 00:13:37 +0000
+Message-ID: <35557.rc170779108@nixpkgs.nixlore.dev>
+In-Reply-To: <35557.rc170774434@nixpkgs.nixlore.dev>
+References: <35557@nixpkgs.nixlore.dev> <35557.rc170774434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35663#issuecomment-368698119
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#discussion_r170779108
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35663&attempt_id=89f24137-da85-4fc3-b514-a148b2455221)
+> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+> @@ -1,80 +1,48 @@
+> [...]
+> -                                          and not test_double_episodes \
+> -                                          and not test_inject_force \
+> -                                          and not test_double_prefered \
+> -                                          and not test_double \
+> -                                          and not test_non_ascii"
+> -  '';
+> +  # ~400 failures
+> +  doCheck = false;
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/tmp/nix-build-gphoto2-2.5.15.drv-0/gphoto2-2.5.15'
-make[1]: Leaving directory '/tmp/nix-build-gphoto2-2.5.15.drv-0/gphoto2-2.5.15'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15
-shrinking /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15/bin/gphoto2
-gzipping man pages under /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15/bin 
-patching script interpreter paths in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15
-checking for references to /tmp/nix-build-gphoto2-2.5.15.drv-0 in /nix/store/nlhq4llzi6s7s914vbqfdf3hcxqh6blz-gphoto2-2.5.15...
-```
+I didn't really tried because there were way too many. And I'm not entirely convinced the failures are all about sandboxing.
