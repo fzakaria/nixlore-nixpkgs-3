@@ -1,48 +1,35 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmidiroute: 0.3.0 -> 0.4.0
-Date: Wed, 28 Feb 2018 03:15:13 +0000
-Message-ID: <35984.patch.2a2d7c5fbfa8@nixpkgs.nixlore.dev>
-In-Reply-To: <35984@nixpkgs.nixlore.dev>
-References: <35984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.17.4 -> 2.17.10
+Date: Wed, 28 Feb 2018 03:15:19 +0000
+Message-ID: <35964.c369107603@nixpkgs.nixlore.dev>
+In-Reply-To: <35964@nixpkgs.nixlore.dev>
+References: <35964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35984/commits/2a2d7c5fbfa8d74d0b6c1075ced6cd2d040c3a57
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35964#issuecomment-369107603
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35964&attempt_id=39957994-1142-405e-a215-a5d57448d37c)
 
-- built on NixOS
-- ran `/nix/store/w7khf4yy94gb9dq36dwyhd5v11wvlnc0-qmidiroute-0.4.0/bin/qmidiroute -h` got 0 exit code
-- ran `/nix/store/w7khf4yy94gb9dq36dwyhd5v11wvlnc0-qmidiroute-0.4.0/bin/qmidiroute --help` got 0 exit code
-- ran `/nix/store/w7khf4yy94gb9dq36dwyhd5v11wvlnc0-qmidiroute-0.4.0/bin/qmidiroute -v` and found version 0.4.0
-- ran `/nix/store/w7khf4yy94gb9dq36dwyhd5v11wvlnc0-qmidiroute-0.4.0/bin/qmidiroute --version` and found version 0.4.0
-- found 0.4.0 with grep in /nix/store/w7khf4yy94gb9dq36dwyhd5v11wvlnc0-qmidiroute-0.4.0
-- found 0.4.0 in filename of file in /nix/store/w7khf4yy94gb9dq36dwyhd5v11wvlnc0-qmidiroute-0.4.0
+Partial log (click to expand)
+```
+building path(s) ‘/nix/store/by5ijyqjw2db8rlinhgrbhv8yjmwksqv-picard.jar’
 
-cc "@lebastr"
----
- pkgs/applications/audio/qmidiroute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+trying https://github.com/broadinstitute/picard/releases/download/2.17.10/picard.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
 
-diff --git a/pkgs/applications/audio/qmidiroute/default.nix b/pkgs/applications/audio/qmidiroute/default.nix
-index 1e76e769937b..7f5191a02c20 100644
---- a/pkgs/applications/audio/qmidiroute/default.nix
-+++ b/pkgs/applications/audio/qmidiroute/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, qt4, alsaLib }:
- 
- stdenv.mkDerivation rec {
--  version = "0.3.0";
-+  version = "0.4.0";
-   name = "qmidiroute-${version}";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/alsamodular/QMidiRoute/${version}/${name}.tar.gz";
--    sha256 = "11bfjz14z37v6hk2xyg4vrw423b5h3qgcbviv07g00ws1fgjygm2";
-+    sha256 = "0vmjwarsxr5540rafhmdcc62yarf0w2l05bjjl9s28zzr5m39z3n";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   600    0   600    0     0   2739      0 --:--:-- --:--:-- --:--:--  2739
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  4 12.6M    4  577k    0     0   360k      0  0:00:35  0:00:01  0:00:34  574k
+ 39 12.6M   39 5133k    0     0  1981k      0  0:00:06  0:00:02  0:00:04 2577k
+100 12.6M  100 12.6M    0     0  3818k      0  0:00:03  0:00:03 --:--:-- 4641k
+building path(s) ‘/nix/store/f74zildbrr99qmp5qkb579x9159n88c6-picard-tools-2.17.10’
+installing
+/nix/store/f74zildbrr99qmp5qkb579x9159n88c6-picard-tools-2.17.10
+```
