@@ -1,33 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrey: 1.36 -> 1.37
-Date: Wed, 28 Feb 2018 03:28:02 +0000
-Message-ID: <35972.c369109521@nixpkgs.nixlore.dev>
-In-Reply-To: <35972@nixpkgs.nixlore.dev>
-References: <35972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 2.18.15 -> 2.18.16
+Date: Wed, 28 Feb 2018 03:28:27 +0000
+Message-ID: <35983.c369109582@nixpkgs.nixlore.dev>
+In-Reply-To: <35983@nixpkgs.nixlore.dev>
+References: <35983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35972#issuecomment-369109521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35983#issuecomment-369109582
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35972&attempt_id=2673fa27-4ae0-4228-b52e-c27b941e0be7)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35983&attempt_id=e53ef244-c29c-4795-ac80-5729b4fa050a)
 
 Partial log (click to expand)
 ```
+Package ‘qgis-2.18.16’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/gis/qgis/default.nix:41 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 41804  100 41804    0     0  41804      0  0:00:01 --:--:--  0:00:01  868k
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-building path(s) ‘/nix/store/5z1mn1d0919fy7c8hsvj2cavz40g1m2x-postgrey-1.37.tar.gz’
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 
-trying http://postgrey.schweikert.ch/pub/postgrey-1.37.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 41815  100 41815    0     0  95905      0 --:--:-- --:--:-- --:--:-- 95905
-building path(s) ‘/nix/store/axvpmnbhi27rca2476cj66mv1xk92w2f-postgrey-1.37’
-/nix/store/axvpmnbhi27rca2476cj66mv1xk92w2f-postgrey-1.37
 ```
