@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad: 0.6.2 -> 0.7.1
-Date: Wed, 28 Feb 2018 02:08:34 +0000
-Message-ID: <35923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad: 0.6.2 -> 0.7.1
+Date: Wed, 28 Feb 2018 02:08:35 +0000
+Message-ID: <35923.patch.fe1a572f8d18@nixpkgs.nixlore.dev>
+In-Reply-To: <35923@nixpkgs.nixlore.dev>
+References: <35923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35923/commits/fe1a572f8d18fc2f15516bc9e3f7fe85944b4a56
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +24,29 @@ Semi-automatic update. These checks were performed:
 - found 0.7.1 in filename of file in /nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin
 
 cc "@rushmorem @pradeepchhetri @ehmry @lethalman"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35923
-base-commit: 79c876b1e59b433fe8cebf445749f6f784809886
+ pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index e39bc59709e5..8486f0d53067 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "nomad-${version}";
+-  version = "0.6.2";
++  version = "0.7.1";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/hashicorp/nomad";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "nomad";
+     inherit rev;
+-    sha256 = "12bxqn7yldri5cwyxybd1lwg4c66mxd7g9syf54va5788c0hj8ij";
++    sha256 = "0hn80dqzxkwvk1zjk6px725mb2i3c06smqfj0yyjz96vgf7qbqy2";
+   };
+ 
+   meta = with stdenv.lib; {
