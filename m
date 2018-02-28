@@ -1,44 +1,28 @@
-From: "Michael Brantley" <limeytexan@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.POE-Test-Loops: init at 1.360
-Date: Wed, 28 Feb 2018 11:37:19 +0000
-Message-ID: <36115.patch.aa9c8622df3a@nixpkgs.nixlore.dev>
-In-Reply-To: <36115@nixpkgs.nixlore.dev>
-References: <36115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: 0.9.3 -> 0.9.4
+Date: Wed, 28 Feb 2018 11:40:26 +0000
+Message-ID: <36114.rc171218368@nixpkgs.nixlore.dev>
+In-Reply-To: <36114.rc171214723@nixpkgs.nixlore.dev>
+References: <36114@nixpkgs.nixlore.dev> <36114.rc171214723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36115/commits/aa9c8622df3a9cbfbd5b55fdd660408e1eb1058d
-X-GitHub-Login: limeytexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36114#discussion_r171218368
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
+> @@ -7,28 +7,14 @@ with pythonPackages;
+> [...]
+> -      sha256 = "0nxvxiqvxfsa9y6zwy9k7shsd0fk92psdzi4klqwd4wy3lbmw8di";
+> -    })
+> -    (fetchpatch {
+> -      url = "${meta.homepage}/commit/a7d844df76cd4b95a717f21ef5aa6167477b6733.patch";
+> -      sha256 = "0ab4fc2pbl2hcxqw5rr6awbhlnmdna6igqjijywwr1byzb7ga4iq";
+> -    })
+> -  ];
+> +  nativeBuildInputs = [ coverage pytest pytestrunner ];
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fb5b46fa6600..7e2b09cca85b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11354,6 +11354,21 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  POETestLoops = buildPerlPackage rec {
-+    name = "POE-Test-Loops-1.360";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/R/RC/RCAPUTO/${name}.tar.gz";
-+      sha256 = "0yx4wsljfmdzsiv0ni98x6lw975cm82ahngbwqvzv60wx5pwkl5y";
-+    };
-+    buildInputs = [ ];
-+    propagatedBuildInputs = [ ];
-+    meta = {
-+      maintainers = [ maintainers.limeytexan ];
-+      description = "Reusable tests for POE::Loop authors";
-+      license = stdenv.lib.licenses.artistic2;
-+    };
-+  };
-+
-   PPI = buildPerlPackage rec {
-     name = "PPI-1.236";
-     src = fetchurl {
+However, `pytestrunner` needs to be in `nativeBuildInputs` or `buildInputs` since it is needed at build time, not at check time.
+@Mic92 Which one would be correct?
