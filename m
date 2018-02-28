@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] root: 6.10.08 -> 6.12.06
-Date: Wed, 28 Feb 2018 03:40:30 +0000
-Message-ID: <36001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] root: 6.10.08 -> 6.12.06
+Date: Wed, 28 Feb 2018 03:40:31 +0000
+Message-ID: <36001.patch.4e6ef89d3334@nixpkgs.nixlore.dev>
+In-Reply-To: <36001@nixpkgs.nixlore.dev>
+References: <36001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36001/commits/4e6ef89d33341ac5702b29e6da1afdd3ca72b73e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,7 +43,25 @@ Semi-automatic update. These checks were performed:
 - found 6.12.06 with grep in /nix/store/4gcl610xv4sj6vzwnksm825qp29f8ibx-root-6.12.06
 
 cc "@veprbl"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36001
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+ pkgs/applications/science/misc/root/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 676395d03d53..2899bee636eb 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "root-${version}";
+-  version = "6.10.08";
++  version = "6.12.06";
+ 
+   src = fetchurl {
+     url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+-    sha256 = "12mddl6pqwwc9nr4jqzp6h1jm4zycazd3v88dz306m1nmk97dlic";
++    sha256 = "1557b9sdragsx9i15qh6lq7fn056bgi87d31kxdl4vl0awigvp5f";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
