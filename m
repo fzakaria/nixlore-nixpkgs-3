@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.exa fails to compile on macOS
-Date: Wed, 28 Feb 2018 23:52:02 +0000
-Message-ID: <36140.c369424738@nixpkgs.nixlore.dev>
-In-Reply-To: <36140@nixpkgs.nixlore.dev>
-References: <36140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawk: 4.2.0 -> 4.2.1
+Date: Wed, 28 Feb 2018 23:54:17 +0000
+Message-ID: <36126.merged.1519862057@nixpkgs.nixlore.dev>
+In-Reply-To: <36126@nixpkgs.nixlore.dev>
+References: <36126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36140#issuecomment-369424738
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36126
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait, I just realized the error is different here. Oops. The upstream error is symbol errors with libiconv. The Nix error is `-liconv` itself cannot be found. I didn't realize Nix prevented packages from linking against system-supplied libraries. So pretty much none of my comments about upstream stuff apply here.
+Merged into staging as fbd90af01053ba13b5f2c5145cf1a18da9b22939.
