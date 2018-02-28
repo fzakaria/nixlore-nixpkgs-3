@@ -1,50 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peco: 0.5.1 -> 0.5.2
-Date: Wed, 28 Feb 2018 02:31:42 +0000
-Message-ID: <35955.patch.6cf372f4de26@nixpkgs.nixlore.dev>
-In-Reply-To: <35955@nixpkgs.nixlore.dev>
-References: <35955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.5.0 -> 1.6.0
+Date: Wed, 28 Feb 2018 02:31:51 +0000
+Message-ID: <35936.c369100324@nixpkgs.nixlore.dev>
+In-Reply-To: <35936@nixpkgs.nixlore.dev>
+References: <35936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35955/commits/6cf372f4de26e1167e53cd8f3fcd82ef589c7928
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35936#issuecomment-369100324
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35936&attempt_id=4e0b0cd5-311e-4082-bb3f-c2cb92e072e7)
 
-- built on NixOS
-- ran `/nix/store/57j66n7s9hxkrgbzvgxvrbvab1ipgakz-peco-0.5.2-bin/bin/peco -h` got 0 exit code
-- ran `/nix/store/57j66n7s9hxkrgbzvgxvrbvab1ipgakz-peco-0.5.2-bin/bin/peco --help` got 0 exit code
-- ran `/nix/store/57j66n7s9hxkrgbzvgxvrbvab1ipgakz-peco-0.5.2-bin/bin/peco --version` and found version 0.5.2
-- found 0.5.2 with grep in /nix/store/57j66n7s9hxkrgbzvgxvrbvab1ipgakz-peco-0.5.2-bin
-- found 0.5.2 in filename of file in /nix/store/57j66n7s9hxkrgbzvgxvrbvab1ipgakz-peco-0.5.2-bin
+Partial log (click to expand)
+```
+Package ‘openfortivpn-1.6.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/networking/openfortivpn/default.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@ehmry @lethalman"
----
- pkgs/tools/text/peco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/tools/text/peco/default.nix b/pkgs/tools/text/peco/default.nix
-index 9f181094ea00..7b87fd1e492c 100644
---- a/pkgs/tools/text/peco/default.nix
-+++ b/pkgs/tools/text/peco/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "peco-${version}";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   goPackagePath = "github.com/peco/peco";
-   subPackages = [ "cmd/peco" ];
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "peco";
-     repo = "peco";
-     rev = "v${version}";
--    sha256 = "0jnlpr3nxx8xmjb6w4jlwshzz0p9hlww9919qbkm66afv16k0vm8";
-+    sha256 = "0cgfwbnz4jp2nvmqf2i03xf69by8g0xgd3k5k9aj46y9hps1ka92";
-   };
- 
-   goDeps = ./deps.nix;
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
