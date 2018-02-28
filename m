@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diceware: 0.9.3 -> 0.9.4
-Date: Wed, 28 Feb 2018 11:48:57 +0000
-Message-ID: <36114.rc171220185@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 11:51:06 +0000
+Message-ID: <36114.rc171220657@nixpkgs.nixlore.dev>
 In-Reply-To: <36114.rc171214723@nixpkgs.nixlore.dev>
 References: <36114@nixpkgs.nixlore.dev> <36114.rc171214723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36114#discussion_r171220185
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36114#discussion_r171220657
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  nativeBuildInputs = [ coverage pytest pytestrunner ];
 
-Since `pytestrunner` would execute code of the target platform, `buildInputs` seems more appropriate. But I think nobody has yet looked into cross-compiling python packages.
-I assume that for this package, `pytestrunner` is just wrongly put into `setup_requires`: https://github.com/ulif/diceware/blob/master/setup.py#L10
+That seems to be the standard way: https://github.com/pytest-dev/pytest-runner#example
