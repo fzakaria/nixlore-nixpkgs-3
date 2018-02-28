@@ -1,24 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
-Date: Wed, 28 Feb 2018 18:28:35 +0000
-Message-ID: <35842.c369335608@nixpkgs.nixlore.dev>
-In-Reply-To: <35842@nixpkgs.nixlore.dev>
-References: <35842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosegarden: 17.04 -> 17.12.1
+Date: Wed, 28 Feb 2018 18:28:39 +0000
+Message-ID: <36002.c369335635@nixpkgs.nixlore.dev>
+In-Reply-To: <36002@nixpkgs.nixlore.dev>
+References: <36002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#issuecomment-369335608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36002#issuecomment-369335635
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35842&attempt_id=8e35b64c-11a1-4be7-b2e2-ed2bf470c334)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36002&attempt_id=67ccf932-2ce3-44d8-9a5d-c11bf7317269)
 
 Partial log (click to expand)
 ```
-these derivations will be built:
-  /nix/store/cl4jb1m9gpbiplhi3afv7dgpnxw50rcn-python3.6-d2to1-0.2.12.drv
-waiting for locks or build slots...
-/nix/store/bm20zrdkyrckqpsmhcmbcr0888lj6nnq-python2.7-d2to1-0.2.12
-/nix/store/snlz9a7jy7svn03vqzb9qivwjsv5zhm5-python3.6-d2to1-0.2.12
+[ 80%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/base/parameterpattern/RelativeRamp.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/gui/seqmanager/CompositionMapper.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/gui/seqmanager/AudioSegmentMapper.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/gui/seqmanager/ChannelManager.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/commands/segment/PasteConductorDataCommand.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/commands/segment/MoveTracksCommand.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/commands/segment/PasteRangeCommand.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/rosegardenprivate.dir/commands/segment/AudioSegmentSplitCommand.cpp.o
+building of '/nix/store/9bswxyxsmgszmccilwjmlpdr40wb789y-rosegarden-17.12.1.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/9bswxyxsmgszmccilwjmlpdr40wb789y-rosegarden-17.12.1.drv' failed
 ```
