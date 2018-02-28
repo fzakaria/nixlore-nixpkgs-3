@@ -1,37 +1,34 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "bbc2" <bbc2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
-Date: Wed, 28 Feb 2018 19:51:41 +0000
-Message-ID: <30882.rc171365277@nixpkgs.nixlore.dev>
-In-Reply-To: <30882.rc152260827@nixpkgs.nixlore.dev>
-References: <30882@nixpkgs.nixlore.dev> <30882.rc152260827@nixpkgs.nixlore.dev>
+Subject: Re: Fish prints error on startup
+Date: Wed, 28 Feb 2018 20:53:55 +0000
+Message-ID: <30645.c369379124@nixpkgs.nixlore.dev>
+In-Reply-To: <30645@nixpkgs.nixlore.dev>
+References: <30645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#discussion_r171365277
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30645#issuecomment-369379124
+X-GitHub-Login: bbc2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -65,6 +69,16 @@ in rec {
->  
->    ubootTools = buildUBoot rec {
->      defconfig = "allnoconfig";
-> +    # This is necessary otherwise the build fails with undefined symbols at link-time.
+When I SSH into my recently installed NixOS, I get:
 
-The failure is of the form,
 ```
-tools/image-host.o: In function `fit_image_setup_sig':
-image-host.c:(.text+0x48b): undefined reference to `image_get_checksum_algo'
-image-host.c:(.text+0x4a2): undefined reference to `image_get_crypto_algo'
-tools/image-host.o: In function `fit_config_get_data':
-image-host.c:(.text+0xf13): undefined reference to `fit_region_make_list'
-tools/image-host.o: In function `fit_image_setup_sig':
-image-host.c:(.text+0x48b): undefined reference to `image_get_checksum_algo'
-image-host.c:(.text+0x4a2): undefined reference to `image_get_crypto_algo'
-tools/image-host.o: In function `fit_config_get_data':
-image-host.c:(.text+0xf13): undefined reference to `fit_region_make_list'
-collect2: error: ld returned 1 exit status
-collect2: error: ld returned 1 exit status
+set: Tried to change the read-only variable “_”
+Welcome to fish, the friendly interactive shell
 ```
-Cloning https://github.com/bgamari/nix-cross-test, removing this hunk from the `nixpkgs` submodule, and then running `nix build -f nixos.nix pkgs.ubootTools` is sufficient to reproduce.
+
+Could this issue have been reintroduced?
+
+Subsequent invocations of fish are fine (like with `fish` or `sudo -s`).
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.84, NixOS, 17.09.3094.211309626af (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3094.211309626af"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
