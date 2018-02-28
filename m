@@ -1,32 +1,44 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "Michael Brantley" <limeytexan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.POE-Test-Loops: init at 1.360
-Date: Wed, 28 Feb 2018 11:37:18 +0000
-Message-ID: <36115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.POE-Test-Loops: init at 1.360
+Date: Wed, 28 Feb 2018 11:37:19 +0000
+Message-ID: <36115.patch.aa9c8622df3a@nixpkgs.nixlore.dev>
+In-Reply-To: <36115@nixpkgs.nixlore.dev>
+References: <36115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36115/commits/aa9c8622df3a9cbfbd5b55fdd660408e1eb1058d
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add POE::Test::Loops module from CPAN.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36115
-base-commit: 276e61f2e0ef95d6170d35b53e472726571149a8
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index fb5b46fa6600..7e2b09cca85b 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -11354,6 +11354,21 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  POETestLoops = buildPerlPackage rec {
++    name = "POE-Test-Loops-1.360";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/R/RC/RCAPUTO/${name}.tar.gz";
++      sha256 = "0yx4wsljfmdzsiv0ni98x6lw975cm82ahngbwqvzv60wx5pwkl5y";
++    };
++    buildInputs = [ ];
++    propagatedBuildInputs = [ ];
++    meta = {
++      maintainers = [ maintainers.limeytexan ];
++      description = "Reusable tests for POE::Loop authors";
++      license = stdenv.lib.licenses.artistic2;
++    };
++  };
++
+   PPI = buildPerlPackage rec {
+     name = "PPI-1.236";
+     src = fetchurl {
