@@ -1,52 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad: 0.6.2 -> 0.7.1
-Date: Wed, 28 Feb 2018 02:08:35 +0000
-Message-ID: <35923.patch.fe1a572f8d18@nixpkgs.nixlore.dev>
-In-Reply-To: <35923@nixpkgs.nixlore.dev>
-References: <35923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mynewt-newt: 1.0.0 -> 1.3.0
+Date: Wed, 28 Feb 2018 02:09:02 +0000
+Message-ID: <35912.c369096221@nixpkgs.nixlore.dev>
+In-Reply-To: <35912@nixpkgs.nixlore.dev>
+References: <35912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35923/commits/fe1a572f8d18fc2f15516bc9e3f7fe85944b4a56
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35912#issuecomment-369096221
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35912&attempt_id=dc327471-8d7b-4b1c-8052-45df05860f7c)
 
-- built on NixOS
-- ran `/nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin/bin/nomad -h` got 0 exit code
-- ran `/nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin/bin/nomad --help` got 0 exit code
-- ran `/nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin/bin/nomad -v` and found version 0.7.1
-- ran `/nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin/bin/nomad --version` and found version 0.7.1
-- ran `/nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin/bin/nomad version` and found version 0.7.1
-- found 0.7.1 with grep in /nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin
-- found 0.7.1 in filename of file in /nix/store/glm49diswdg3qi1vxpffqmdrzmkykvqj-nomad-0.7.1-bin
-
-cc "@rushmorem @pradeepchhetri @ehmry @lethalman"
----
- pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index e39bc59709e5..8486f0d53067 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "nomad-${version}";
--  version = "0.6.2";
-+  version = "0.7.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/hashicorp/nomad";
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "hashicorp";
-     repo = "nomad";
-     inherit rev;
--    sha256 = "12bxqn7yldri5cwyxybd1lwg4c66mxd7g9syf54va5788c0hj8ij";
-+    sha256 = "0hn80dqzxkwvk1zjk6px725mb2i3c06smqfj0yyjz96vgf7qbqy2";
-   };
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0
+/nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0/share/go/src/mynewt.apache.org/newt/newtmgr/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0/share/go/src/mynewt.apache.org/newt/newtmgr/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0/share/go/src/mynewt.apache.org/newt/newtmgr/vendor/github.com/ugorji/go/codec/tests.sh: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0/share/go/src/mynewt.apache.org/newt/newtmgr/vendor/github.com/ugorji/go/codec/prebuild.sh: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0/share/go/src/mynewt.apache.org/newt/newt/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0/share/go/src/mynewt.apache.org/newt/newt/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0/share/go/src/mynewt.apache.org/newt/build.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-mynewt-newt-1.3.0.drv-0 in /nix/store/pmf67vymq07xkk08dy2b0yyifxby9hc2-mynewt-newt-1.3.0...
+/nix/store/cjkfm1v60ykkmnqbpwc5ikhrrghklj1n-mynewt-newt-1.3.0-bin
+```
