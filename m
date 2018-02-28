@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm-quote-tools: 1.0.3 -> 1.0.4
-Date: Wed, 28 Feb 2018 11:23:48 +0000
-Message-ID: <36061.merged.1519817028@nixpkgs.nixlore.dev>
-In-Reply-To: <36061@nixpkgs.nixlore.dev>
-References: <36061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: 0.9.3 -> 0.9.4
+Date: Wed, 28 Feb 2018 11:24:04 +0000
+Message-ID: <36114.rc171214723@nixpkgs.nixlore.dev>
+In-Reply-To: <36114.patch.909ebb23aeb7@nixpkgs.nixlore.dev>
+References: <36114@nixpkgs.nixlore.dev> <36114.patch.909ebb23aeb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36061
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36114#discussion_r171214723
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75b7fcf9d965a239b829ed3c319ef6be5e6f88ae.
+> diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
+> @@ -7,28 +7,14 @@ with pythonPackages;
+> [...]
+> -      sha256 = "0nxvxiqvxfsa9y6zwy9k7shsd0fk92psdzi4klqwd4wy3lbmw8di";
+> -    })
+> -    (fetchpatch {
+> -      url = "${meta.homepage}/commit/a7d844df76cd4b95a717f21ef5aa6167477b6733.patch";
+> -      sha256 = "0ab4fc2pbl2hcxqw5rr6awbhlnmdna6igqjijywwr1byzb7ga4iq";
+> -    })
+> -  ];
+> +  nativeBuildInputs = [ coverage pytest pytestrunner ];
+
+Those should be `checkInputs` instead.
