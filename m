@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-vint: 0.3.11 -> 0.3.18
-Date: Wed, 28 Feb 2018 05:08:45 +0000
-Message-ID: <36084.c369123341@nixpkgs.nixlore.dev>
-In-Reply-To: <36084@nixpkgs.nixlore.dev>
-References: <36084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: 2.3.1 -> 2.3.2
+Date: Wed, 28 Feb 2018 05:09:12 +0000
+Message-ID: <36088.c369123406@nixpkgs.nixlore.dev>
+In-Reply-To: <36088@nixpkgs.nixlore.dev>
+References: <36088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36084#issuecomment-369123341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36088#issuecomment-369123406
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36084&attempt_id=83a63d22-8b14-41b8-a2ef-c97e9c23ba7c)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36088&attempt_id=0a0653f7-d488-48b6-a6c0-9c9eb5d0dfbb)
 
 Partial log (click to expand)
 ```
-test/unit/vint/linting/formatter/test_formatter.py ..                    [ 96%]
-test/unit/vint/linting/formatter/test_json_formatter.py .                [ 97%]
-test/unit/vint/linting/policy/test_abstract_policy.py ...                [ 98%]
-test/unit/vint/linting/policy/reference/test_googlevimscriptstyleguide.py . [ 98%]
-                                                                         [ 98%]
-test/unit/vint/utils/test_array.py ...                                   [100%]
-
-============================= 10 tests deselected ==============================
-================== 259 passed, 10 deselected in 1.57 seconds ===================
-/nix/store/9yiz1z79vd3254jc452h9965jfisrbas-vim-vint-0.3.18
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/doctrine/doctrine-cache-bundle/Tests/travis/install-deps.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/doctrine/instantiator/.travis.install.sh: interpreter directive changed from "/bin/sh" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/doctrine/migrations/build-phar.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/doctrine/orm/docs/bin/generate-docs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/paragonie/random_compat/build-phar.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/sensio/distribution-bundle/Resources/bin/build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/sensio/distribution-bundle/Resources/bin/build_demo.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2/vendor/symfony/symfony/src/Symfony/Component/Intl/Tests/Data/Bundle/Reader/Fixtures/build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/ilgakbchs8rqy5kzybyj0hks5czb3syy-wallabag-2.3.2
 ```
