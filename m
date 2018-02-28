@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcapfix: 1.1.0 -> 1.1.1
-Date: Wed, 28 Feb 2018 02:51:00 +0000
-Message-ID: <35954.c369103698@nixpkgs.nixlore.dev>
-In-Reply-To: <35954@nixpkgs.nixlore.dev>
-References: <35954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peru: 1.1.0 -> 1.1.3
+Date: Wed, 28 Feb 2018 02:52:16 +0000
+Message-ID: <35957.c369103933@nixpkgs.nixlore.dev>
+In-Reply-To: <35957@nixpkgs.nixlore.dev>
+References: <35957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35954#issuecomment-369103698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35957#issuecomment-369103933
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35954&attempt_id=0911a6d5-3df8-4eef-8bc7-d810e9aba2b1)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35957&attempt_id=640cb361-a9b3-4e4b-9a55-e4cc18bc9d34)
 
 Partial log (click to expand)
 ```
-Package ‘pcapfix-1.1.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/networking/pcapfix/default.nix:15 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/empty/empty_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/lvyjha5gq7a0dllynjj9i21fk88kvs88-python3-3.6.4/bin/python3"
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/rsync/rsync_plugin.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/print/print_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/lvyjha5gq7a0dllynjj9i21fk88kvs88-python3-3.6.4/bin/python3"
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/curl/curl_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/lvyjha5gq7a0dllynjj9i21fk88kvs88-python3-3.6.4/bin/python3"
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/hg/hg_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/lvyjha5gq7a0dllynjj9i21fk88kvs88-python3-3.6.4/bin/python3"
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/cp/cp_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/lvyjha5gq7a0dllynjj9i21fk88kvs88-python3-3.6.4/bin/python3"
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/noop_cache/noop_cache_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/lvyjha5gq7a0dllynjj9i21fk88kvs88-python3-3.6.4/bin/python3"
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/git/git_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/lvyjha5gq7a0dllynjj9i21fk88kvs88-python3-3.6.4/bin/python3"
+wrapping `/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3/bin/peru'...
+/nix/store/0y1kv2f67scx8z5s2rngk2wzij11bi7g-peru-1.1.3
 ```
