@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readosm: 1.0.0b -> 1.1.0
-Date: Wed, 28 Feb 2018 04:03:26 +0000
-Message-ID: <35993.c369114565@nixpkgs.nixlore.dev>
-In-Reply-To: <35993@nixpkgs.nixlore.dev>
-References: <35993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seafile-client: 6.1.0 -> 6.1.5
+Date: Wed, 28 Feb 2018 04:03:40 +0000
+Message-ID: <36015.c369114599@nixpkgs.nixlore.dev>
+In-Reply-To: <36015@nixpkgs.nixlore.dev>
+References: <36015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35993#issuecomment-369114565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36015#issuecomment-369114599
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35993&attempt_id=5c7dc4c0-a32c-4582-b260-0712379590f9)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36015&attempt_id=e23f50c9-7a41-48da-af62-4ace855c7f80)
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/tmp/nix-build-readosm-1.1.0.drv-0/readosm-1.1.0'
-make[1]: Leaving directory '/tmp/nix-build-readosm-1.1.0.drv-0/readosm-1.1.0'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0
-shrinking /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0/lib/libreadosm.so.1.0.1
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0/lib 
-patching script interpreter paths in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0
-checking for references to /tmp/nix-build-readosm-1.1.0.drv-0 in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0...
-/nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0
+Package ‘seafile-client-6.1.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/networking/seafile-client/default.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
