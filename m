@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann: 0.2.12 -> 0.3.0
-Date: Wed, 28 Feb 2018 17:34:19 +0000
-Message-ID: <35998.c369318076@nixpkgs.nixlore.dev>
-In-Reply-To: <35998@nixpkgs.nixlore.dev>
-References: <35998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subsonic: 6.0 -> 6.1.3
+Date: Wed, 28 Feb 2018 17:34:57 +0000
+Message-ID: <36037.c369318263@nixpkgs.nixlore.dev>
+In-Reply-To: <36037@nixpkgs.nixlore.dev>
+References: <36037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35998#issuecomment-369318076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36037#issuecomment-369318263
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35998&attempt_id=6ed71032-296c-4692-b827-832f9f0eaa99)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36037&attempt_id=5dd2214f-b848-4617-a2ad-ef21c5d6850c)
 
 Partial log (click to expand)
 ```
