@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phraseapp-client: 1.4.5 -> 1.6.0
-Date: Wed, 28 Feb 2018 11:32:05 +0000
-Message-ID: <35961.c369211835@nixpkgs.nixlore.dev>
-In-Reply-To: <35961@nixpkgs.nixlore.dev>
-References: <35961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 16.1 -> 17
+Date: Wed, 28 Feb 2018 11:34:40 +0000
+Message-ID: <35694.c369212410@nixpkgs.nixlore.dev>
+In-Reply-To: <35694@nixpkgs.nixlore.dev>
+References: <35694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35961#issuecomment-369211835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35694#issuecomment-369212410
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35961&attempt_id=d0063157-a932-4a3d-bb9a-81d9e7f1e091)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35694&attempt_id=366749d2-ae6d-4305-9514-ac44fc887ea1)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/ddcb5gnl3vadbwh7jpy8qzhvfmqqmifk-phraseapp-client-1.6.0-bin/bin/phraseapp-client
-strip is /nix/store/viv0il4zpdqj4p7yamwbmn2k9pb8dcnv-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ddcb5gnl3vadbwh7jpy8qzhvfmqqmifk-phraseapp-client-1.6.0-bin/bin
-patching script interpreter paths in /nix/store/ddcb5gnl3vadbwh7jpy8qzhvfmqqmifk-phraseapp-client-1.6.0-bin
-checking for references to /build in /nix/store/ddcb5gnl3vadbwh7jpy8qzhvfmqqmifk-phraseapp-client-1.6.0-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/24v0yby5wjnqggp191k73f5k890fapys-phraseapp-client-1.6.0
-strip is /nix/store/viv0il4zpdqj4p7yamwbmn2k9pb8dcnv-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/24v0yby5wjnqggp191k73f5k890fapys-phraseapp-client-1.6.0
-checking for references to /build in /nix/store/24v0yby5wjnqggp191k73f5k890fapys-phraseapp-client-1.6.0...
-/nix/store/ddcb5gnl3vadbwh7jpy8qzhvfmqqmifk-phraseapp-client-1.6.0-bin
+shrinking /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0/lib/libmpi_mpifh.so.40.0.0
+shrinking /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0/lib/libmpi_usempif08.so.40.0.0
+shrinking /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0/lib/libompitrace.so.40.0.0
+shrinking /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0/lib/liboshmem.so.40.0.0
+gzipping man pages under /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0/lib  /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0/bin 
+patching script interpreter paths in /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0
+checking for references to /tmp/nix-build-openmpi-3.0.0.drv-0 in /nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0...
+/nix/store/ri8wah3v6db39m4fp5rs8zz7rrj0q62z-openmpi-3.0.0
 ```
