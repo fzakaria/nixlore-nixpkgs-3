@@ -1,33 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml: 4.06.0 -> 4.06.1
-Date: Wed, 28 Feb 2018 18:52:09 +0000
-Message-ID: <36138.patch.d2d1f52ff4a1@nixpkgs.nixlore.dev>
-In-Reply-To: <36138@nixpkgs.nixlore.dev>
-References: <36138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-gtk: init at 0.1.1
+Date: Wed, 28 Feb 2018 18:52:38 +0000
+Message-ID: <36109.rc171347415@nixpkgs.nixlore.dev>
+In-Reply-To: <36109.rc171216696@nixpkgs.nixlore.dev>
+References: <36109@nixpkgs.nixlore.dev> <36109.rc171216696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36138/commits/d2d1f52ff4a1da9261efc8bd330317f185805f37
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36109#discussion_r171347415
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.06.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  cargoSha256 = "0zpdsq96xffdcgi4b9s5gj0v0j4riqp0frqwqv8d4sczhlp2yq31";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "GTK ui for neovim written in rust using gtk-rs bindings. With ligatures support.";
+> +    homepage = https://github.com/daa84/neovim-gtk;
+> +    license = with licenses; [ gpl3 ];
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/development/compilers/ocaml/4.06.nix b/pkgs/development/compilers/ocaml/4.06.nix
-index b913d169e97a..b54b8a6288fe 100644
---- a/pkgs/development/compilers/ocaml/4.06.nix
-+++ b/pkgs/development/compilers/ocaml/4.06.nix
-@@ -1,8 +1,8 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "06";
--  patch_version = "0";
--  sha256 = "1dy542yfnnw10zvh5s9qzswliq11mg7l0bcyss3501qw3vwvadhj";
-+  patch_version = "1";
-+  sha256 = "1n3pygfssd6nkrq876wszm5nm3v4605q4k16a66h1nmq9wvf01vg";
- 
-   # If the executable is stipped it does not work
-   dontStrip = true;
+I have not yet concrete ideas, how this could look like. But I have created the repository: https://github.com/nixos-users/NUR/tree/master
