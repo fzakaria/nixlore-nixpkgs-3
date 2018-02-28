@@ -1,29 +1,23 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tryton: 4.2.1 -> 4.6.2
-Date: Wed, 28 Feb 2018 17:51:50 +0000
-Message-ID: <36066.c369324175@nixpkgs.nixlore.dev>
-In-Reply-To: <36066@nixpkgs.nixlore.dev>
-References: <36066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttylog: 0.29 -> 0.31
+Date: Wed, 28 Feb 2018 17:52:29 +0000
+Message-ID: <36069.c369324390@nixpkgs.nixlore.dev>
+In-Reply-To: <36069@nixpkgs.nixlore.dev>
+References: <36069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36066#issuecomment-369324175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36069#issuecomment-369324390
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36066&attempt_id=86db3ee0-9827-427e-9495-f39d51188820)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36069&attempt_id=2fa2f82b-72cf-4bff-ba39-3d4048a6ced2)
 
 Partial log (click to expand)
 ```
-warning: no files found matching '*.po' under directory 'doc'
-warning: no files found matching '*.pot' under directory 'doc'
-writing manifest file 'tryton.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/ky3fzw7z253wjclp7p5lf8c0cqv8xnx3-tryton-4.6.2
+these paths will be fetched (0.01 MiB download, 0.02 MiB unpacked):
+  /nix/store/d51m5754x6xwwxx7yvwqw5j67vcvisvl-ttylog-0.31
+copying path '/nix/store/d51m5754x6xwwxx7yvwqw5j67vcvisvl-ttylog-0.31' from 'https://cache.nixos.org'...
+/nix/store/d51m5754x6xwwxx7yvwqw5j67vcvisvl-ttylog-0.31
 ```
