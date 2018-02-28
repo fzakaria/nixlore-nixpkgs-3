@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpkali: 0.9 -> 1.1.1
-Date: Wed, 28 Feb 2018 04:09:43 +0000
-Message-ID: <36047.patch.74c0d4ee88ce@nixpkgs.nixlore.dev>
-In-Reply-To: <36047@nixpkgs.nixlore.dev>
-References: <36047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sawfish: 1.12.0 -> 1.12.90
+Date: Wed, 28 Feb 2018 04:09:48 +0000
+Message-ID: <36011.c369115434@nixpkgs.nixlore.dev>
+In-Reply-To: <36011@nixpkgs.nixlore.dev>
+References: <36011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36047/commits/74c0d4ee88ceda7f32c8c2366b1328ea2739b688
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36011#issuecomment-369115434
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36011&attempt_id=23ca9487-2e7d-44b1-8789-b05c5c8256f0)
 
-- built on NixOS
-- ran `/nix/store/651sa1wikygbqqvimg3a609n37isc78w-tcpkali-1.1.1/bin/tcpkali --version` and found version 1.1.1
-- found 1.1.1 with grep in /nix/store/651sa1wikygbqqvimg3a609n37isc78w-tcpkali-1.1.1
-- found 1.1.1 in filename of file in /nix/store/651sa1wikygbqqvimg3a609n37isc78w-tcpkali-1.1.1
-
-cc "@ethercrow"
----
- pkgs/applications/networking/tcpkali/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/tcpkali/default.nix b/pkgs/applications/networking/tcpkali/default.nix
-index 79bc32dfa40d..8a056e21692b 100644
---- a/pkgs/applications/networking/tcpkali/default.nix
-+++ b/pkgs/applications/networking/tcpkali/default.nix
-@@ -1,6 +1,6 @@
- {stdenv, autoreconfHook, fetchFromGitHub, bison}:
- 
--let version = "0.9"; in
-+let version = "1.1.1"; in
- 
- stdenv.mkDerivation rec {
-   name = "tcpkali-${version}";
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     owner = "machinezone";
-     repo = "tcpkali";
-     rev = "v${version}";
--    sha256 = "03cbmnc60wkd7f4bapn5cbm3c4zas2l0znsbpci2mn8ms8agif82";
-+    sha256 = "09ky3cccaphcqc6nhfs00pps99lasmzc2pf5vk0gi8hlqbbhilxf";
-   };
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ bison];
+Partial log (click to expand)
+```
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-kde4-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-about-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-lumina-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-kde5-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-client-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-xfce-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-mate-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/lib/sawfish/.sawfish-menu-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-sawfish-1.12.90.drv-0 in /nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90...
+/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90
+```
