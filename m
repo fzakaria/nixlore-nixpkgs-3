@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshot-qt: 2.3.4 -> 2.4.1
-Date: Wed, 28 Feb 2018 02:36:59 +0000
-Message-ID: <35940.c369101236@nixpkgs.nixlore.dev>
-In-Reply-To: <35940@nixpkgs.nixlore.dev>
-References: <35940@nixpkgs.nixlore.dev>
+Subject: Weird memory leak.
+Date: Wed, 28 Feb 2018 02:37:38 +0000
+Message-ID: <35963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35940#issuecomment-369101236
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35963
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35940&attempt_id=d58a621a-a9e2-4fc3-9016-075524c327f0)
+## Issue description
+I'm not entirely sure what the issue is, I can't find anything in top that's showing this much memory usage, and all I have open is firefox, deluge, and a few other processes, which even if I close them the leak stays.
+This only happens on NixOS, both stable and unstable, and I wish I could give more details but I'm unsure as what to give. I suspect it might have to do with the AMDGPU driver or X, but I'm probably wrong.
 
-Partial log (click to expand)
-```
-Package ‘openshot-qt-2.4.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/video/openshot-qt/default.nix:32 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+![screenshot_20180227_203341](https://user-images.githubusercontent.com/30435868/36766997-f118b240-1bfd-11e8-8de8-ba8456fc3171.png)
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+### Steps to reproduce
+No idea.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.20, NixOS, 18.03pre129076.831ef4756e3 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre129076.831ef4756e3, nixpkgs-18.03pre129212.098c7f3d945"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/35963
