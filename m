@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pagemon: 0.01.10 -> 0.01.12
-Date: Wed, 28 Feb 2018 02:41:48 +0000
-Message-ID: <35947.c369102077@nixpkgs.nixlore.dev>
-In-Reply-To: <35947@nixpkgs.nixlore.dev>
-References: <35947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.1.3 -> 1.2.0
+Date: Wed, 28 Feb 2018 02:42:11 +0000
+Message-ID: <35945.c369102159@nixpkgs.nixlore.dev>
+In-Reply-To: <35945@nixpkgs.nixlore.dev>
+References: <35945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35947#issuecomment-369102077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35945#issuecomment-369102159
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35947&attempt_id=264aff55-c1ad-47cf-ac37-bfd12c6c2f08)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35945&attempt_id=731d4b88-fb0d-4ca8-b326-dcf39926e429)
 
 Partial log (click to expand)
 ```
-cp pagemon.8.gz /nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12/share/man/man8
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12
-shrinking /nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12/bin/pagemon
-gzipping man pages under /nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12/bin 
-patching script interpreter paths in /nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12
-checking for references to /tmp/nix-build-pagemon-0.01.12.drv-0 in /nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12...
-/nix/store/kayj1xp8j8dd280y98rajpmqh0sgmg8n-pagemon-0.01.12
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/website/scripts/deploy.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/test/fixtures/provisioner-shell/script.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/vendor/github.com/ugorji/go/codec/tests.sh: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/vendor/github.com/ugorji/go/codec/prebuild.sh: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/vendor/github.com/ChrisTrenkamp/goxpath/coverage.sh: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/vendor/google.golang.org/appengine/internal/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash -e"
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+/nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0/share/go/src/github.com/hashicorp/packer/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-packer-1.2.0.drv-0 in /nix/store/y49bbqbn06mqnq3bl3lf66s8g7xqkvp4-packer-1.2.0...
+/nix/store/q9ifpn013p72sy6mp3b5xyrl2rjfnabw-packer-1.2.0-bin
 ```
