@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sakura: 3.4.0 -> 3.5.0
-Date: Wed, 28 Feb 2018 03:45:09 +0000
-Message-ID: <36008.patch.b2547fe5819d@nixpkgs.nixlore.dev>
-In-Reply-To: <36008@nixpkgs.nixlore.dev>
-References: <36008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recoll: 1.23.5 -> 1.23.7
+Date: Wed, 28 Feb 2018 03:45:23 +0000
+Message-ID: <35994.c369112067@nixpkgs.nixlore.dev>
+In-Reply-To: <35994@nixpkgs.nixlore.dev>
+References: <35994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36008/commits/b2547fe5819d92f47da67f38ce0bad949f7dbf57
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35994#issuecomment-369112067
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35994&attempt_id=e8634d90-c81d-4d3f-ac4b-4f4f4759f6df)
 
-- built on NixOS
-- ran `/nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0/bin/sakura --help` got 0 exit code
-- ran `/nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0/bin/.sakura-wrapped --help` got 0 exit code
-- found 3.5.0 with grep in /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0
-- found 3.5.0 in filename of file in /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0
+Partial log (click to expand)
+```
+Package ‘lyx-2.2.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/misc/lyx/default.nix:39 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@astsmtl @codyopel"
----
- pkgs/applications/misc/sakura/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/applications/misc/sakura/default.nix b/pkgs/applications/misc/sakura/default.nix
-index 17798bb01e2d..7c74bb6cd459 100644
---- a/pkgs/applications/misc/sakura/default.nix
-+++ b/pkgs/applications/misc/sakura/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "sakura-${version}";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchurl {
-     url = "http://launchpad.net/sakura/trunk/${version}/+download/${name}.tar.bz2";
--    sha256 = "1vj07xnkalb8q6ippf4bmv5cf4266p1j9m80sxb6hncx0h8paj04";
-+    sha256 = "0fhcn3540iw22l5zg3njh5z8cj0g2n9p6fvagjqa5zc323jfsc7b";
-   };
- 
-   nativeBuildInputs = [ cmake perl pkgconfig ];
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
