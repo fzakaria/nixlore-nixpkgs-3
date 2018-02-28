@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.6 -> 5.2.8
-Date: Wed, 28 Feb 2018 19:10:38 +0000
-Message-ID: <36127.c369348910@nixpkgs.nixlore.dev>
-In-Reply-To: <36127@nixpkgs.nixlore.dev>
-References: <36127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: 2.2.4 -> 2.3.0
+Date: Wed, 28 Feb 2018 19:13:20 +0000
+Message-ID: <36133.rc171353784@nixpkgs.nixlore.dev>
+In-Reply-To: <36133.rc171350543@nixpkgs.nixlore.dev>
+References: <36133@nixpkgs.nixlore.dev> <36133.rc171350543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36127#issuecomment-369348910
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36133#discussion_r171353784
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still testing, but the VirtualBox wrapper (`/run/wrappers/bin/VirtualBox`) seems to segfault? Double-checking a few things but perhaps there is more work to do here....
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -1,23 +1,33 @@
+> [...]
+>      owner = "keepassxreboot";
+>      repo = "keepassxc";
+>      rev = "${version}";
+> -    sha256 = "0q913v2ka6p7jr7c4w9fq8aqh5v6nxqgcv9h7zllk5p0amsf8d80";
+> +    sha256 = "1zch1qbqgphhp2p2kvjlah8s337162m69yf4y00kcnfb3539ii5f";
+>    };
+>  
+> -  patches = [ ./cmake.patch ./darwin.patch ];
+
+/cc @orivej
