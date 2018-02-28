@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysbench: 1.0.6 -> 1.0.13
-Date: Wed, 28 Feb 2018 18:03:37 +0000
-Message-ID: <36043.c369327822@nixpkgs.nixlore.dev>
-In-Reply-To: <36043@nixpkgs.nixlore.dev>
-References: <36043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclap: 1.2.1 -> 1.2.2
+Date: Wed, 28 Feb 2018 18:03:52 +0000
+Message-ID: <36045.c369327907@nixpkgs.nixlore.dev>
+In-Reply-To: <36045@nixpkgs.nixlore.dev>
+References: <36045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36043#issuecomment-369327822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36045#issuecomment-369327907
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36043&attempt_id=ef01f318-729c-48cc-97dc-4cd0f602a233)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36045&attempt_id=5036372e-dabe-43b3-bf4c-7fcdd115d3fb)
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/source'
+ /nix/store/zwa643yj8xw3jfsv1x349qy7d2fbzdz3-coreutils-8.29/bin/install -c -m 644 tclap.pc '/nix/store/br2i1n1b01srv5brx86q4g63rr6jm31b-tclap-1.2.2/lib/pkgconfig'
+make[2]: Leaving directory '/build/tclap-1.2.2'
+make[1]: Leaving directory '/build/tclap-1.2.2'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/17ynr3bvslpnzw7rmhgph8mqpsv6qrx6-sysbench-1.0.13
-shrinking /nix/store/17ynr3bvslpnzw7rmhgph8mqpsv6qrx6-sysbench-1.0.13/bin/sysbench
+shrinking RPATHs of ELF executables and libraries in /nix/store/br2i1n1b01srv5brx86q4g63rr6jm31b-tclap-1.2.2
 strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/17ynr3bvslpnzw7rmhgph8mqpsv6qrx6-sysbench-1.0.13/bin
-patching script interpreter paths in /nix/store/17ynr3bvslpnzw7rmhgph8mqpsv6qrx6-sysbench-1.0.13
-/nix/store/17ynr3bvslpnzw7rmhgph8mqpsv6qrx6-sysbench-1.0.13/share/sysbench/tests/test_run.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/17ynr3bvslpnzw7rmhgph8mqpsv6qrx6-sysbench-1.0.13...
-/nix/store/17ynr3bvslpnzw7rmhgph8mqpsv6qrx6-sysbench-1.0.13
+stripping (with command strip and flags -S) in /nix/store/br2i1n1b01srv5brx86q4g63rr6jm31b-tclap-1.2.2/lib
+patching script interpreter paths in /nix/store/br2i1n1b01srv5brx86q4g63rr6jm31b-tclap-1.2.2
+checking for references to /build in /nix/store/br2i1n1b01srv5brx86q4g63rr6jm31b-tclap-1.2.2...
+/nix/store/br2i1n1b01srv5brx86q4g63rr6jm31b-tclap-1.2.2
 ```
