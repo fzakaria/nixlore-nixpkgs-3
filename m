@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgroonga: 1.1.9 -> 2.0.2
-Date: Wed, 28 Feb 2018 02:53:03 +0000
-Message-ID: <35960.c369104060@nixpkgs.nixlore.dev>
-In-Reply-To: <35960@nixpkgs.nixlore.dev>
-References: <35960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pastebinit: 1.4.1 -> 1.5
+Date: Wed, 28 Feb 2018 02:55:13 +0000
+Message-ID: <35953.c369104419@nixpkgs.nixlore.dev>
+In-Reply-To: <35953@nixpkgs.nixlore.dev>
+References: <35953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35960#issuecomment-369104060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35953#issuecomment-369104419
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35960&attempt_id=5b4e5e7e-cefb-4516-84a7-8846fd1eb065)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35953&attempt_id=3298da0b-76b6-447a-8ac0-9c5361743104)
 
 Partial log (click to expand)
 ```
-Package ‘groonga-8.0.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/servers/search/groonga/default.nix:32 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5jkp246zcc0k7lbrkngsr005brnf3giy-pastebinit-1.5
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5jkp246zcc0k7lbrkngsr005brnf3giy-pastebinit-1.5/bin 
+patching script interpreter paths in /nix/store/5jkp246zcc0k7lbrkngsr005brnf3giy-pastebinit-1.5
+/nix/store/5jkp246zcc0k7lbrkngsr005brnf3giy-pastebinit-1.5/bin/pastebinit: interpreter directive changed from "/usr/bin/python3" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3"
+checking for references to /tmp/nix-build-pastebinit-1.5.drv-0 in /nix/store/5jkp246zcc0k7lbrkngsr005brnf3giy-pastebinit-1.5...
+/nix/store/5jkp246zcc0k7lbrkngsr005brnf3giy-pastebinit-1.5
 ```
