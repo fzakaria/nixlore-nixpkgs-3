@@ -1,33 +1,66 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpc-qt: init at 17.11
-Date: Wed, 28 Feb 2018 14:25:14 +0000
-Message-ID: <36120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpc-qt: init at 17.11
+Date: Wed, 28 Feb 2018 14:25:15 +0000
+Message-ID: <36120.patch.6fc075c580f2@nixpkgs.nixlore.dev>
+In-Reply-To: <36120@nixpkgs.nixlore.dev>
+References: <36120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36120/commits/6fc075c580f27a8170e28b25e8d08c1143115c11
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [mpc-qt](https://github.com/cmdrkotori/mpc-qt) (Media Player Classic Qute Theater),  a  clone of Media Player Classic reimplemented in Qt.
-
-> [Media Player Classic Home Cinema](https://mpc-hc.org/) (mpc-hc) is considered by many to be the quintessential media player for the Windows desktop. Media Player Classic Qute Theater (mpc-qt) aims to reproduce most of the interface and functionality of mpc-hc while using [libmpv](https://github.com/mpv-player/mpv) to play video instead of DirectShow.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36120
-base-commit: aad2b5a7a87fab78e93af8d12d61034332ec3fe1
+ pkgs/applications/video/mpc-qt/default.nix | 27 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/video/mpc-qt/default.nix
+
+diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
+new file mode 100644
+index 000000000000..80ca213c06c1
+--- /dev/null
++++ b/pkgs/applications/video/mpc-qt/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, pkgconfig, qmake, qtx11extras, qttools, mpv }:
++
++stdenv.mkDerivation rec {
++  name = "mpc-qt-${version}";
++  version = "17.11";
++
++  src = fetchFromGitHub {
++    owner = "cmdrkotori";
++    repo = "mpc-qt";
++    rev = "v${version}";
++    sha256 = "1vi4zsmbzxj6ms8wls9zv15vrskdrhgnj6l41m1fk4scs4jzvbkm";
++  };
++
++  nativeBuildInputs = [ pkgconfig qmake qttools ];
++
++  buildInputs = [ mpv qtx11extras ];
++
++  qmakeFlags = [ "QMAKE_LUPDATE=${qttools.dev}/bin/lupdate" ];
++
++  meta = with stdenv.lib; {
++    description = "Media Player Classic Qute Theater";
++    homepage = https://github.com/cmdrkotori/mpc-qt;
++    license = licenses.gpl2;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4235616748c7..a823019817e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16544,6 +16544,8 @@ with pkgs;
+ 
+   mm = callPackage ../applications/networking/instant-messengers/mm { };
+ 
++  mpc-qt = libsForQt5.callPackage ../applications/video/mpc-qt { };
++
+   mplayer = callPackage ../applications/video/mplayer ({
+     pulseSupport = config.pulseaudio or false;
+     libdvdnav = libdvdnav_4_2_1;
