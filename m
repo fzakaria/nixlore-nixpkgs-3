@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msitools: 0.94 -> 0.97
-Date: Wed, 28 Feb 2018 01:51:01 +0000
-Message-ID: <35908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msitools: 0.94 -> 0.97
+Date: Wed, 28 Feb 2018 01:51:02 +0000
+Message-ID: <35908.patch.f6f8818f7218@nixpkgs.nixlore.dev>
+In-Reply-To: <35908@nixpkgs.nixlore.dev>
+References: <35908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35908/commits/f6f8818f72187b7ff34b1c7c8b8bbf99d2b12620
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,7 +41,27 @@ Semi-automatic update. These checks were performed:
 - found 0.97 in filename of file in /nix/store/xmsjbixyip29vcxgh0wkhlvvb9zpbhz2-msitools-0.97
 
 cc "@vcunat"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35908
-base-commit: 79c876b1e59b433fe8cebf445749f6f784809886
+ pkgs/development/tools/misc/msitools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/msitools/default.nix b/pkgs/development/tools/misc/msitools/default.nix
+index acfc8c54f641..4ffad650f20c 100644
+--- a/pkgs/development/tools/misc/msitools/default.nix
++++ b/pkgs/development/tools/misc/msitools/default.nix
+@@ -1,12 +1,12 @@
+ {stdenv, fetchurl, intltool, glib, pkgconfig, libgsf, libuuid, gcab, bzip2}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.94";
++  version = "0.97";
+   name = "msitools-${version}";
+ 
+   src = fetchurl {
+-    url = "http://ftp.gnome.org/pub/GNOME/sources/msitools/0.94/${name}.tar.xz";
+-    sha256 = "0bndnm3mgcqkw5dhwy5l1zri4lqvjbhbn5rxz651fkxlkhab8bhm";
++    url = "http://ftp.gnome.org/pub/GNOME/sources/msitools/0.97/${name}.tar.xz";
++    sha256 = "0pn6izlgwi4ngpk9jk2n38gcjjpk29nm15aad89bg9z3k9n2hnrs";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
