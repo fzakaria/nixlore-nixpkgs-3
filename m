@@ -1,41 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] securefs: 0.3.2 -> 0.8.1
-Date: Wed, 28 Feb 2018 03:51:54 +0000
-Message-ID: <36017.patch.54f46da6eb7e@nixpkgs.nixlore.dev>
-In-Reply-To: <36017@nixpkgs.nixlore.dev>
-References: <36017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reiser4progs: 1.1.0 -> 1.2.1
+Date: Wed, 28 Feb 2018 03:52:01 +0000
+Message-ID: <35995.c369112970@nixpkgs.nixlore.dev>
+In-Reply-To: <35995@nixpkgs.nixlore.dev>
+References: <35995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36017/commits/54f46da6eb7e21d8c0d3dccb46e9c603ca922eb5
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35995#issuecomment-369112970
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35995&attempt_id=66876f2a-8ae5-42f9-851d-2d614831fe87)
 
-- built on NixOS
-- ran `/nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1/bin/securefs version` and found version 0.8.1
-- found 0.8.1 with grep in /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1
-- found 0.8.1 in filename of file in /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1
----
- pkgs/tools/filesystems/securefs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/securefs/default.nix b/pkgs/tools/filesystems/securefs/default.nix
-index 233034792e15..6fc7ba6499ea 100644
---- a/pkgs/tools/filesystems/securefs/default.nix
-+++ b/pkgs/tools/filesystems/securefs/default.nix
-@@ -4,10 +4,10 @@
- 
- stdenv.mkDerivation rec {
-   name = "securefs-${version}";
--  version = "0.3.2";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
--    sha256 = "1drksvwfgfpgcn2mzb65ljqlg2kgn6nald9fnz60hliw8f1wiqvh";
-+    sha256 = "065n3mskv0b2dlk9w4b3pa70h5ymrnanydbanwyx74mf7n8c80r2";
-     rev = version;
-     repo = "securefs";
-     owner = "netheril96";
+Partial log (click to expand)
+```
+shrinking /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/sbin/measurefs.reiser4
+shrinking /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/lib/librepair-1.2.so.1.0.0
+shrinking /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/lib/libreiser4-1.2.so.1.0.0
+shrinking /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/lib/libreiser4-minimal-1.2.so.1.0.0
+gzipping man pages under /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/lib  /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/sbin 
+patching script interpreter paths in /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1
+checking for references to /tmp/nix-build-reiser4progs-1.2.1.drv-0 in /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1...
+moving /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/sbin/* to /nix/store/frv798x9wv35ia6733bpwvq94w2mp9hm-reiser4progs-1.2.1/bin
+```
