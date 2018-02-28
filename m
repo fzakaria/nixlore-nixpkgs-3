@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-ftpd: 1.0.46 -> 1.0.47
-Date: Wed, 28 Feb 2018 03:24:19 +0000
-Message-ID: <35979.c369108941@nixpkgs.nixlore.dev>
-In-Reply-To: <35979@nixpkgs.nixlore.dev>
-References: <35979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pacman: init at 5.0.2
+Date: Wed, 28 Feb 2018 03:24:24 +0000
+Message-ID: <35990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35979#issuecomment-369108941
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35990
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35979&attempt_id=68db349e-6492-4437-bd1b-20e9167e6d77)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-checking for in_port_t... yes
-checking for sig_atomic_t... yes
-checking whether clang needs -traditional... no
-checking for an ANSI C-conforming const... yes
-checking for inline... inline
-checking if malloc debugging is wanted... no
-checking for cap_init in -lcap... no
-configure: error: PAM headers not found.
-builder for '/nix/store/plqmq0x7r82an66jxa8hiqsc9dmghfxc-pure-ftpd-1.0.47.drv' failed with exit code 1
-error: build of '/nix/store/plqmq0x7r82an66jxa8hiqsc9dmghfxc-pure-ftpd-1.0.47.drv' failed
-```
+Because...why not?
+I'm thinking about getting an archlinux systemd-nspawn container running with pacstrap, which depends on pacman.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35990
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
