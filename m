@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoflann: 1.1.9 -> 1.2.3
-Date: Wed, 28 Feb 2018 07:42:53 +0000
-Message-ID: <35914.c369148916@nixpkgs.nixlore.dev>
-In-Reply-To: <35914@nixpkgs.nixlore.dev>
-References: <35914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newt: 0.52.15 -> 0.52.20
+Date: Wed, 28 Feb 2018 07:44:25 +0000
+Message-ID: <35919.c369149187@nixpkgs.nixlore.dev>
+In-Reply-To: <35919@nixpkgs.nixlore.dev>
+References: <35919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35914#issuecomment-369148916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35919#issuecomment-369149187
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35914&attempt_id=5d90e2b7-a7f2-427e-a44b-d48e83af2ba7)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35919&attempt_id=d192c876-a4fe-4d61-9709-95c93b95d185)
 
 Partial log (click to expand)
 ```
- 1 FAILED TEST
-make[3]: *** [tests/CMakeFiles/run_tests.dir/build.make:57: tests/CMakeFiles/run_tests] Error 1
-make[3]: Leaving directory '/build/source/build'
-make[2]: *** [CMakeFiles/Makefile2:402: tests/CMakeFiles/run_tests.dir/all] Error 2
-make[2]: Leaving directory '/build/source/build'
-make[1]: *** [CMakeFiles/Makefile2:377: tests/CMakeFiles/test.dir/rule] Error 2
-make[1]: Leaving directory '/build/source/build'
-make: *** [Makefile:255: test] Error 2
-builder for '/nix/store/2cnslw521yx6ip9lq1cfkd45d3v3hw08-nanoflann-1.2.3.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/2cnslw521yx6ip9lq1cfkd45d3v3hw08-nanoflann-1.2.3.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20
+shrinking /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20/bin/whiptail
+shrinking /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20/lib/libnewt.so.0.52.20
+gzipping man pages under /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20/share/man/
+strip is /nix/store/viv0il4zpdqj4p7yamwbmn2k9pb8dcnv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20/lib  /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20/bin
+patching script interpreter paths in /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20
+checking for references to /build in /nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20...
+/nix/store/gr9m5xws3ynxf9klyj7rj8xin9kmjag2-newt-0.52.20
 ```
