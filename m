@@ -1,17 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neovim-gtk: init at 0.1.1
-Date: Wed, 28 Feb 2018 11:31:32 +0000
-Message-ID: <36109.c369211715@nixpkgs.nixlore.dev>
-In-Reply-To: <36109@nixpkgs.nixlore.dev>
-References: <36109@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 11:31:57 +0000
+Message-ID: <36109.rc171216696@nixpkgs.nixlore.dev>
+In-Reply-To: <36109.patch.6ef317bb7ca3@nixpkgs.nixlore.dev>
+References: <36109@nixpkgs.nixlore.dev> <36109.patch.6ef317bb7ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36109#issuecomment-369211715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36109#discussion_r171216696
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In theory the package also requires a wrapper since nvim is not in PATH. 
-However this would collide with our vim plugin approach: https://nixos.wiki/wiki/Vim_plugins
-This could be solved by a wrapped `neovim-gtk`, which I leave for future pull requests.
+> diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  cargoSha256 = "0zpdsq96xffdcgi4b9s5gj0v0j4riqp0frqwqv8d4sczhlp2yq31";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "GTK ui for neovim written in rust using gtk-rs bindings. With ligatures support.";
+> +    homepage = https://github.com/daa84/neovim-gtk;
+> +    license = with licenses; [ gpl3 ];
+> +    platforms = platforms.all;
+
+Do you want to maintain this package?
