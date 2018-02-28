@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] stubby: init at 0.2.1
-Date: Wed, 28 Feb 2018 22:22:46 +0000
-Message-ID: <34975.c369404257@nixpkgs.nixlore.dev>
-In-Reply-To: <34975@nixpkgs.nixlore.dev>
-References: <34975@nixpkgs.nixlore.dev>
+Subject: Re: Leftover -I${efivar}/include/efivar CFLAGS
+Date: Wed, 28 Feb 2018 23:07:39 +0000
+Message-ID: <35011.c369415588@nixpkgs.nixlore.dev>
+In-Reply-To: <35011@nixpkgs.nixlore.dev>
+References: <35011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34975#issuecomment-369404257
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35011#issuecomment-369415588
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where is stubby and why is 6ec8fe0 pointing to my commit instead?
+Fixed in #35065
