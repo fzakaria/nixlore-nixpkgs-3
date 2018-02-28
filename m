@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sawfish: 1.12.0 -> 1.12.90
-Date: Wed, 28 Feb 2018 04:09:48 +0000
-Message-ID: <36011.c369115434@nixpkgs.nixlore.dev>
-In-Reply-To: <36011@nixpkgs.nixlore.dev>
-References: <36011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shapelib: 1.4.0 -> 1.4.1
+Date: Wed, 28 Feb 2018 04:10:13 +0000
+Message-ID: <36019.c369115491@nixpkgs.nixlore.dev>
+In-Reply-To: <36019@nixpkgs.nixlore.dev>
+References: <36019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36011#issuecomment-369115434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36019#issuecomment-369115491
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36011&attempt_id=23ca9487-2e7d-44b1-8789-b05c5c8256f0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36019&attempt_id=ba761037-5867-4595-ae63-2682e067e67e)
 
 Partial log (click to expand)
 ```
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-kde4-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-about-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-lumina-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-kde5-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-client-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-xfce-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish-mate-session: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/lib/sawfish/.sawfish-menu-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-sawfish-1.12.90.drv-0 in /nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90...
-/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90
+shrinking /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1/bin/Shape_PointInPoly
+shrinking /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1/bin/shpcat
+shrinking /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1/bin/shptreedump
+shrinking /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1/bin/shpadd
+shrinking /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1/lib/libshp.so.2.0.2
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1/lib  /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1/bin 
+patching script interpreter paths in /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1
+checking for references to /tmp/nix-build-shapelib-1.4.1.drv-0 in /nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1...
+/nix/store/dc39wljsqrwrdnz2c0072wsch1qdf03v-shapelib-1.4.1
 ```
