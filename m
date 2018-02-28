@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: 2.2.4 -> 2.3.0
-Date: Wed, 28 Feb 2018 18:02:26 +0000
-Message-ID: <36133.c369327456@nixpkgs.nixlore.dev>
-In-Reply-To: <36133@nixpkgs.nixlore.dev>
-References: <36133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unclutter-xfixes: 1.2 -> 1.3
+Date: Wed, 28 Feb 2018 18:05:26 +0000
+Message-ID: <36075.c369328433@nixpkgs.nixlore.dev>
+In-Reply-To: <36075@nixpkgs.nixlore.dev>
+References: <36075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36133#issuecomment-369327456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36075#issuecomment-369328433
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36133&attempt_id=1360ea8c-80a2-47c5-b19e-2945b57ffac4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36075&attempt_id=6c0ee692-0571-4c75-8cc7-d4aafa0e5755)
 
 Partial log (click to expand)
 ```
-                                                                              ^              ~~~~~~~~~~~~~~~~~
-/nix/store/9avjr40zgds5rycm2ndw9imrfpkb3vga-CF-osx-10.10.5-private/Library/Frameworks/CoreFoundation.framework/Headers/CFUserNotification.h:123:78: error: use of old-style cast [-Werror,-Wold-style-cast]
-CF_INLINE CFOptionFlags CFUserNotificationPopUpSelection(CFIndex n) {return ((CFOptionFlags)(n << 24));}
-                                                                             ^              ~~~~~~~~~
-11 errors generated.
-make[2]: *** [src/CMakeFiles/keepassx_core.dir/build.make:519: src/CMakeFiles/keepassx_core.dir/core/ScreenLockListenerPrivate.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:197: src/CMakeFiles/keepassx_core.dir/all] Error 2
-make: *** [Makefile:163: all] Error 2
-builder for '/nix/store/y84iiclw5a954g9pqb101fj1a12cfh4f-keepassxc-2.3.0.drv' failed with exit code 2
-error: build of '/nix/store/y84iiclw5a954g9pqb101fj1a12cfh4f-keepassxc-2.3.0.drv' failed
+post-installation fixup
+moving /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3/man to /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3
+shrinking /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3/bin/unclutter
+gzipping man pages under /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3/bin
+patching script interpreter paths in /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3
+checking for references to /build in /nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3...
+/nix/store/8a6zc1my49yqlr28ldlp6n4k7iwlr1f0-unclutter-xfixes-1.3
 ```
