@@ -1,67 +1,57 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] pythonPackages.ha-ffmpeg: init at 1.9
-Date: Wed, 28 Feb 2018 05:49:28 +0000
-Message-ID: <36108.patch.083ac5add309@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] pythonPackages.miniupnpc: init at 2.0.2
+Date: Wed, 28 Feb 2018 05:49:29 +0000
+Message-ID: <36108.patch.b1d7d13e641b@nixpkgs.nixlore.dev>
 In-Reply-To: <36108@nixpkgs.nixlore.dev>
 References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/083ac5add309581dc94b6f96dafc7f113a2909c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/b1d7d13e641b4db8f46959c29fd6644a3ec4f198
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ha-ffmpeg/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/ha-ffmpeg/default.nix
+ .../python-modules/miniupnpc/default.nix       | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/miniupnpc/default.nix
 
-diff --git a/pkgs/development/python-modules/ha-ffmpeg/default.nix b/pkgs/development/python-modules/ha-ffmpeg/default.nix
+diff --git a/pkgs/development/python-modules/miniupnpc/default.nix b/pkgs/development/python-modules/miniupnpc/default.nix
 new file mode 100644
-index 000000000000..4259b7ad0537
+index 000000000000..d267cb6a9762
 --- /dev/null
-+++ b/pkgs/development/python-modules/ha-ffmpeg/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k
-+, ffmpeg, async-timeout }:
++++ b/pkgs/development/python-modules/miniupnpc/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "ha-ffmpeg";
-+  version = "1.9";
-+
-+  disabled = !isPy3k;
++  pname = "miniupnpc";
++  version = "2.0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0644j5fqw8p6li6nrnm1rw7nhvsixq1c7gik3f1yx50776yg05i8";
++    sha256 = "0ca94zz7sr2x57j218aypxqcwkr23n8js30f3yrvvqbg929nr93y";
 +  };
 +
-+  buildInputs = [ ffmpeg ];
-+
-+  propagatedBuildInputs = [ async-timeout ];
-+
-+  # only manual tests
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/pvizeli/ha-ffmpeg;
-+    description = "Library for home-assistant to handle ffmpeg";
-+    license = licenses.bsd3;
++    description = "miniUPnP client";
++    homepage = http://miniupnp.free.fr/;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ff5972e38b4..68a8ff360509 100644
+index 68a8ff360509..736c8b937670 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -241,6 +241,8 @@ in {
-     hdf5 = pkgs.hdf5-mpi;
+@@ -2888,6 +2888,8 @@ in {
+     };
    };
  
-+  ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
++  miniupnpc = callPackage ../development/python-modules/miniupnpc {};
 +
-   habanero = callPackage ../development/python-modules/habanero { };
- 
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
+   mixpanel = buildPythonPackage rec {
+     version = "4.0.2";
+     name = "mixpanel-${version}";
