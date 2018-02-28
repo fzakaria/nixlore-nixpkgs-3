@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.17.4 -> 2.17.10
-Date: Wed, 28 Feb 2018 15:02:47 +0000
-Message-ID: <35964.merged.1519830167@nixpkgs.nixlore.dev>
-In-Reply-To: <35964@nixpkgs.nixlore.dev>
-References: <35964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_spidermonkey=5F52:_52.2.1gnome1_=E2=86=92_52.6.?= =?utf-8?q?0?=
+Date: Wed, 28 Feb 2018 15:10:46 +0000
+Message-ID: <35592.merged.1519830646@nixpkgs.nixlore.dev>
+In-Reply-To: <35592@nixpkgs.nixlore.dev>
+References: <35592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35964
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35592
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c69b503560ac22ad78bbecac6b8d1fbcb126fe4.
+Merged into master as 0a991528103456c9321daeafb6bc5f69efda6333.
