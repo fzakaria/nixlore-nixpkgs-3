@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synthv1: 0.8.5 -> 0.8.6
-Date: Wed, 28 Feb 2018 04:07:04 +0000
-Message-ID: <36042.patch.9b055aaf64ab@nixpkgs.nixlore.dev>
-In-Reply-To: <36042@nixpkgs.nixlore.dev>
-References: <36042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sakura: 3.4.0 -> 3.5.0
+Date: Wed, 28 Feb 2018 04:07:18 +0000
+Message-ID: <36008.c369115080@nixpkgs.nixlore.dev>
+In-Reply-To: <36008@nixpkgs.nixlore.dev>
+References: <36008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36042/commits/9b055aaf64ab5b488071492225c34debba66b908
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36008#issuecomment-369115080
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36008&attempt_id=49476171-8d6c-4eff-b834-63a8e941ccb0)
 
-- built on NixOS
-- found 0.8.6 with grep in /nix/store/7pwn9i2vv8ivh54njqb2l2xs8rkkk3x3-synthv1-0.8.6
-- found 0.8.6 in filename of file in /nix/store/7pwn9i2vv8ivh54njqb2l2xs8rkkk3x3-synthv1-0.8.6
-
-cc "@goibhniu"
----
- pkgs/applications/audio/synthv1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/synthv1/default.nix b/pkgs/applications/audio/synthv1/default.nix
-index 8385e1cc5a4d..651e56d0e8e3 100644
---- a/pkgs/applications/audio/synthv1/default.nix
-+++ b/pkgs/applications/audio/synthv1/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "synthv1-${version}";
--  version = "0.8.5";
-+  version = "0.8.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/synthv1/${name}.tar.gz";
--    sha256 = "0mvrqk6jy7h2wg442ixwm49w7x15rs4066c2ljrz4kvxlzp5z69i";
-+    sha256 = "141ah1gnv5r2k846v5ay15q9q90h01p74240a56vlxqh20z43g92";
-   };
- 
-   buildInputs = [ qt5.qtbase qt5.qttools libjack2 alsaLib liblo lv2 ];
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0
+shrinking /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0/bin/.sakura-wrapped
+gzipping man pages under /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0/bin 
+patching script interpreter paths in /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0
+checking for references to /tmp/nix-build-sakura-3.5.0.drv-0 in /nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0...
+/nix/store/7kvykp5j43060lmrkillcd05fml0sg3p-sakura-3.5.0
+```
