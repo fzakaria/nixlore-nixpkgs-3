@@ -1,49 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sawfish: 1.12.0 -> 1.12.90
-Date: Wed, 28 Feb 2018 03:48:47 +0000
-Message-ID: <36011.patch.69741af77e96@nixpkgs.nixlore.dev>
-In-Reply-To: <36011@nixpkgs.nixlore.dev>
-References: <36011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riemann: 0.2.12 -> 0.3.0
+Date: Wed, 28 Feb 2018 03:48:59 +0000
+Message-ID: <35998.c369112560@nixpkgs.nixlore.dev>
+In-Reply-To: <35998@nixpkgs.nixlore.dev>
+References: <35998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36011/commits/69741af77e9660ab8e2d1473cb51fd8c9b7522bb
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35998#issuecomment-369112560
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35998&attempt_id=14a0f8a3-650f-4b14-b5a7-de798de06d97)
 
-- built on NixOS
-- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish --help` got 0 exit code
-- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish --version` and found version 1.12.90
-- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish --help` and found version 1.12.90
-- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-wrapped --help` got 0 exit code
-- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-wrapped --version` and found version 1.12.90
-- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-wrapped --help` and found version 1.12.90
-- found 1.12.90 with grep in /nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90
-
-cc "@AndersonTorres"
----
- pkgs/applications/window-managers/sawfish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/sawfish/default.nix b/pkgs/applications/window-managers/sawfish/default.nix
-index d18ffb507956..c219c81c2a50 100644
---- a/pkgs/applications/window-managers/sawfish/default.nix
-+++ b/pkgs/applications/window-managers/sawfish/default.nix
-@@ -11,12 +11,12 @@ with stdenv.lib;
- stdenv.mkDerivation rec {
- 
-   name = "sawfish-${version}";
--  version = "1.12.0";
-+  version = "1.12.90";
-   sourceName = "sawfish_${version}";
- 
-   src = fetchurl {
-     url = "http://download.tuxfamily.org/sawfish/${sourceName}.tar.xz";
--    sha256 = "1z7awzgw8d15aw17kpbj460pcxq8l2rhkaxk47w7yg9qrmg0xja4";
-+    sha256 = "18p8srqqj9vjffg13qhspfz2gr1h4vfs10qzlv89g76r289iam31";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+Partial log (click to expand)
+```
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   610    0   610    0     0   2975      0 --:--:-- --:--:-- --:--:--  2975
+100 79.9M  100 79.9M    0     0  10.9M      0  0:00:07  0:00:07 --:--:-- 14.0M
+building '/nix/store/8bzhxaxalkg6rgg60ica9zjbkhdbyv86-riemann-0.3.0.drv'...
+unpacking sources
+unpacking source archive /nix/store/pa2qjgwmv52hf3gf9kmfx8z7ykc72zm9-riemann-0.3.0.tar.bz2
+source root is riemann-0.3.0
+setting SOURCE_DATE_EPOCH to timestamp 1516034073 of file riemann-0.3.0/lib/riemann.jar
+installing
+/nix/store/gdr7z5x63w3q3s7xzycyjc0491v3cbdz-riemann-0.3.0
+```
