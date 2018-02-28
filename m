@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdb: 1.3.11 -> 1.3.15
-Date: Wed, 28 Feb 2018 04:39:25 +0000
-Message-ID: <36049.c369119441@nixpkgs.nixlore.dev>
-In-Reply-To: <36049@nixpkgs.nixlore.dev>
-References: <36049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpreplay: 4.2.5 -> 4.2.6
+Date: Wed, 28 Feb 2018 04:39:48 +0000
+Message-ID: <36048.c369119492@nixpkgs.nixlore.dev>
+In-Reply-To: <36048@nixpkgs.nixlore.dev>
+References: <36048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36049#issuecomment-369119441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36048#issuecomment-369119492
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36049&attempt_id=1f83bb92-87e0-48fc-b2dd-beeb3caf5fca)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36048&attempt_id=66a58ef0-630e-4683-a49f-097beda3f395)
 
 Partial log (click to expand)
 ```
-* installing bin/default/man/tdbbackup.8 as /nix/store/yzjzccchzqslfx92pylkhzvak6zkcbbi-tdb-1.3.15/share/man/man8/tdbbackup.8
-* installing bin/default/man/tdbtool.8 as /nix/store/yzjzccchzqslfx92pylkhzvak6zkcbbi-tdb-1.3.15/share/man/man8/tdbtool.8
-Waf: Leaving directory `/private/tmp/nix-build-tdb-1.3.15.drv-0/tdb-1.3.15/bin'
-'install' finished successfully (2.121s)
-post-installation fixup
-gzipping man pages under /nix/store/yzjzccchzqslfx92pylkhzvak6zkcbbi-tdb-1.3.15/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yzjzccchzqslfx92pylkhzvak6zkcbbi-tdb-1.3.15/lib  /nix/store/yzjzccchzqslfx92pylkhzvak6zkcbbi-tdb-1.3.15/bin
-patching script interpreter paths in /nix/store/yzjzccchzqslfx92pylkhzvak6zkcbbi-tdb-1.3.15
-/nix/store/yzjzccchzqslfx92pylkhzvak6zkcbbi-tdb-1.3.15
+shrinking /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6/bin/tcpreplay-edit
+shrinking /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6/bin/tcpbridge
+shrinking /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6/bin/tcpcapinfo
+shrinking /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6/bin/tcpreplay
+shrinking /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6/bin/tcprewrite
+gzipping man pages under /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6/bin 
+patching script interpreter paths in /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6
+checking for references to /tmp/nix-build-tcpreplay-4.2.6.drv-0 in /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6...
 ```
