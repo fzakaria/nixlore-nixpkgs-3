@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcpreplay: 4.2.5 -> 4.2.6
-Date: Wed, 28 Feb 2018 04:10:22 +0000
-Message-ID: <36048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcpreplay: 4.2.5 -> 4.2.6
+Date: Wed, 28 Feb 2018 04:10:23 +0000
+Message-ID: <36048.patch.6e4bbf747444@nixpkgs.nixlore.dev>
+In-Reply-To: <36048@nixpkgs.nixlore.dev>
+References: <36048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36048/commits/6e4bbf747444739db4bb308ad5af96caa821e236
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -45,7 +47,25 @@ Semi-automatic update. These checks were performed:
 - found 4.2.6 in filename of file in /nix/store/px3r1zrv2ri4w11xvx95yx8a0p1yj4li-tcpreplay-4.2.6
 
 cc "@eleanor"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36048
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+ pkgs/tools/networking/tcpreplay/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
+index 236faa067ade..11500a51d92a 100644
+--- a/pkgs/tools/networking/tcpreplay/default.nix
++++ b/pkgs/tools/networking/tcpreplay/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tcpreplay-${version}";
+-  version = "4.2.5";
++  version = "4.2.6";
+ 
+   src = fetchurl {
+     url = "https://github.com/appneta/tcpreplay/releases/download/v${version}/tcpreplay-${version}.tar.gz";
+-    sha256 = "1mw9r97blczm70rjf7p83sd1fxpzdzfvsbnjsc0m3nz16jz2c44l";
++    sha256 = "07aklkc1s13hwrd098bqj8izfh8kdgs7wl9swcmkxffs6b2mcdq4";
+   };
+ 
+   buildInputs = [ libpcap ];
