@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] petsc: 3.7.6 -> 3.8.3
-Date: Wed, 28 Feb 2018 02:33:13 +0000
-Message-ID: <35958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] petsc: 3.7.6 -> 3.8.3
+Date: Wed, 28 Feb 2018 02:33:14 +0000
+Message-ID: <35958.patch.f8a73bcfaaaa@nixpkgs.nixlore.dev>
+In-Reply-To: <35958@nixpkgs.nixlore.dev>
+References: <35958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35958/commits/f8a73bcfaaaa405233cb58d8c29a9094e78148c8
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,7 +40,25 @@ Semi-automatic update. These checks were performed:
 - ran `/nix/store/fgr3yvhrnvfhr0czc4ygx1mnjsrv4f4i-petsc-3.8.3/bin/petscdiff -h` and found version 3.8.3
 - ran `/nix/store/fgr3yvhrnvfhr0czc4ygx1mnjsrv4f4i-petsc-3.8.3/bin/petscdiff --help` and found version 3.8.3
 - found 3.8.3 with grep in /nix/store/fgr3yvhrnvfhr0czc4ygx1mnjsrv4f4i-petsc-3.8.3
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35958
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+ pkgs/development/libraries/science/math/petsc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+index bc5527a8e970..efedbe725af1 100644
+--- a/pkgs/development/libraries/science/math/petsc/default.nix
++++ b/pkgs/development/libraries/science/math/petsc/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "petsc-${version}";
+-  version = "3.7.6";
++  version = "3.8.3";
+ 
+   src = fetchurl {
+     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
+-    sha256 = "0jfl35lrhzvv982z6h1v5rcp39g0x16ca43rm9dx91wm6i8y13iw";
++    sha256 = "1b1yr93g6df8kx10ri2y26bp3l3w3jv10r80krnarbvyjgnw7y81";
+   };
+ 
+   nativeBuildInputs = [ blas gfortran.cc.lib liblapack python ];
