@@ -1,25 +1,24 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
-Date: Wed, 28 Feb 2018 18:28:07 +0000
-Message-ID: <35557.c369335425@nixpkgs.nixlore.dev>
-In-Reply-To: <35557@nixpkgs.nixlore.dev>
-References: <35557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
+Date: Wed, 28 Feb 2018 18:28:35 +0000
+Message-ID: <35842.c369335608@nixpkgs.nixlore.dev>
+In-Reply-To: <35842@nixpkgs.nixlore.dev>
+References: <35842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#issuecomment-369335425
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#issuecomment-369335608
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately it doesn't seem to work:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35842&attempt_id=8e35b64c-11a1-4be7-b2e2-ed2bf470c334)
+
+Partial log (click to expand)
 ```
-2018-02-28 19:26 WARNING  apscheduler.scheduler                 Error getting due jobs from job store u'default': (sqlite3.OperationalError) no such table: apscheduler_jobs [SQL: u'SELECT apscheduler_jobs.id, apscheduler_jobs.job_state \nFROM apscheduler_jobs \nWHERE apscheduler_jobs.next_run_time <= ? ORDER BY apscheduler_jobs.next_run_time'] [parameters: (1519842395.895253,)] (Background on this error at: http://sqlalche.me/e/e3q8)
-2018-02-28 19:26 WARNING  apscheduler.scheduler                 Error getting due jobs from job store u'default': (sqlite3.OperationalError) no such table: apscheduler_jobs [SQL: u'SELECT apscheduler_jobs.id, apscheduler_jobs.job_state \nFROM apscheduler_jobs \nWHERE apscheduler_jobs.next_run_time <= ? ORDER BY apscheduler_jobs.next_run_time'] [parameters: (1519842405.896621,)] (Background on this error at: http://sqlalche.me/e/e3q8)
-2018-02-28 19:26 WARNING  apscheduler.scheduler                 Error getting due jobs from job store u'default': (sqlite3.OperationalError) no such table: apscheduler_jobs [SQL: u'SELECT apscheduler_jobs.id, apscheduler_jobs.job_state \nFROM apscheduler_jobs \nWHERE apscheduler_jobs.next_run_time <= ? ORDER BY apscheduler_jobs.next_run_time'] [parameters: (1519842415.898658,)] (Background on this error at: http://sqlalche.me/e/e3q8)
-2018-02-28 19:27 WARNING  apscheduler.scheduler                 Error getting due jobs from job store u'default': (sqlite3.OperationalError) no such table: apscheduler_jobs [SQL: u'SELECT apscheduler_jobs.id, apscheduler_jobs.job_state \nFROM apscheduler_jobs \nWHERE apscheduler_jobs.next_run_time <= ? ORDER BY apscheduler_jobs.next_run_time'] [parameters: (1519842425.900076,)] (Background on this error at: http://sqlalche.me/e/e3q8)
-2018-02-28 19:27 WARNING  apscheduler.scheduler                 Error getting due jobs from job store u'default': (sqlite3.OperationalError) no such table: apscheduler_jobs [SQL: u'SELECT apscheduler_jobs.id, apscheduler_jobs.job_state \nFROM apscheduler_jobs \nWHERE apscheduler_jobs.next_run_time <= ? ORDER BY apscheduler_jobs.next_run_time'] [parameters: (1519842435.902832,)] (Background on this error at: http://sqlalche.me/e/e3q8)
-2018-02-28 19:27 WARNING  apscheduler.scheduler                 Error getting due jobs from job store u'default': (sqlite3.OperationalError) no such table: apscheduler_jobs [SQL: u'SELECT apscheduler_jobs.id, apscheduler_jobs.job_state \nFROM apscheduler_jobs \nWHERE apscheduler_jobs.next_run_time <= ? ORDER BY apscheduler_jobs.next_run_time'] [parameters: (1519842445.906124,)] (Background on this error at: http://sqlalche.me/e/e3q8)
-2018-02-28 19:27 WARNING  apscheduler.scheduler                 Error getting due jobs from job store u'default': (sqlite3.OperationalError) no such table: apscheduler_jobs [SQL: u'SELECT apscheduler_jobs.id, apscheduler_jobs.job_state \nFROM apscheduler_jobs \nWHERE apscheduler_jobs.next_run_time <= ? ORDER BY apscheduler_jobs.next_run_time'] [parameters: (1519842455.908281,)] (Background on this error at: http://sqlalche.me/e/e3q8)
+these derivations will be built:
+  /nix/store/cl4jb1m9gpbiplhi3afv7dgpnxw50rcn-python3.6-d2to1-0.2.12.drv
+waiting for locks or build slots...
+/nix/store/bm20zrdkyrckqpsmhcmbcr0888lj6nnq-python2.7-d2to1-0.2.12
+/nix/store/snlz9a7jy7svn03vqzb9qivwjsv5zhm5-python3.6-d2to1-0.2.12
 ```
-I started with an empty sqlite db and I just get that.
