@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcipher: 3.4.0 -> 3.4.2
-Date: Wed, 28 Feb 2018 04:00:25 +0000
-Message-ID: <36031.patch.d12c869681dd@nixpkgs.nixlore.dev>
-In-Reply-To: <36031@nixpkgs.nixlore.dev>
-References: <36031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samplv1: 0.8.5 -> 0.8.6
+Date: Wed, 28 Feb 2018 04:00:32 +0000
+Message-ID: <36009.c369114184@nixpkgs.nixlore.dev>
+In-Reply-To: <36009@nixpkgs.nixlore.dev>
+References: <36009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36031/commits/d12c869681dd929ea01b470332674fd27cf56548
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36009#issuecomment-369114184
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36009&attempt_id=e9cd5c93-ed84-46a9-9c3a-645856f2cd3d)
 
-- built on NixOS
-- found 3.4.2 with grep in /nix/store/ad99ha1vvigs8zaw6mb4cwjb0an9gdlp-sqlcipher-3.4.2
-- found 3.4.2 in filename of file in /nix/store/ad99ha1vvigs8zaw6mb4cwjb0an9gdlp-sqlcipher-3.4.2
----
- pkgs/development/libraries/sqlcipher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partial log (click to expand)
+```
+Package ‘samplv1-0.8.6’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/audio/samplv1/default.nix:17 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
-index c1f624f8744d..ed19814be34a 100644
---- a/pkgs/development/libraries/sqlcipher/default.nix
-+++ b/pkgs/development/libraries/sqlcipher/default.nix
-@@ -4,13 +4,13 @@ assert readline != null -> ncurses != null;
- 
- stdenv.mkDerivation rec {
-   name = "sqlcipher-${version}";
--  version = "3.4.0";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "sqlcipher";
-     repo = "sqlcipher";
-     rev = "v${version}";
--    sha256 = "1lwc2m21sax3pnjfqddldbpbwr3b51s91fxz7dd7hf6ly8swnsvp";
-+    sha256 = "168wb6fvyap7y8j86fb3xl5rd4wmhiq0dxvx9wxwi5kwm1j4vn1a";
-   };
- 
-   buildInputs = [ readline ncurses openssl tcl ];
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
