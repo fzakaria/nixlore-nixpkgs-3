@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trytond: 4.2.1 -> 4.6.2
-Date: Wed, 28 Feb 2018 04:52:47 +0000
-Message-ID: <36067.c369121193@nixpkgs.nixlore.dev>
-In-Reply-To: <36067@nixpkgs.nixlore.dev>
-References: <36067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tulip: 4.9.0 -> 5.1.0
+Date: Wed, 28 Feb 2018 04:53:30 +0000
+Message-ID: <36071.c369121299@nixpkgs.nixlore.dev>
+In-Reply-To: <36071@nixpkgs.nixlore.dev>
+References: <36071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36067#issuecomment-369121193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36071#issuecomment-369121299
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36067&attempt_id=de65d8f2-3643-48de-a245-14c2a3f77423)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36071&attempt_id=0d6c3822-7cd6-4b3c-83aa-5c3e7357ce57)
 
 Partial log (click to expand)
 ```
-test_session (trytond.tests.test_wizard.WizardTestCase)
-Session Wizard ... ok
-test_transition (trytond.tests.test_workflow.WorkflowTestCase)
-Test transition ... ok
+Package ‘tulip-5.1.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/science/misc/tulip/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-----------------------------------------------------------------------
-Ran 266 tests in 47.463s
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-OK (skipped=5)
-/nix/store/fj8l2r6222wy2bns80zl2h5i0zfaaf34-trytond-4.6.2
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
