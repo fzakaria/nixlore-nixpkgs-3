@@ -1,32 +1,43 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "Michael Brantley" <limeytexan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Test-Pod-No404s: init at 0.02
-Date: Wed, 28 Feb 2018 11:11:34 +0000
-Message-ID: <36113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Test-Pod-No404s: init at 0.02
+Date: Wed, 28 Feb 2018 11:11:35 +0000
+Message-ID: <36113.patch.8f875763930a@nixpkgs.nixlore.dev>
+In-Reply-To: <36113@nixpkgs.nixlore.dev>
+References: <36113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36113/commits/8f875763930aeb9351364f038bc1846416c53da8
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add Test::Pod::No404s module from CPAN.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36113
-base-commit: f4f904f9389bdf1e85fe4da7d06546ab0a1e3bea
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index fb5b46fa6600..4343d3adfe53 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14138,6 +14138,20 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  TestPodNo404s = buildPerlPackage rec {
++    name = "Test-Pod-No404s-0.02";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/A/AP/APOCAL/Test-Pod-No404s-0.02.tar.gz";
++      sha256 = "0ycfghsyl9f31kxdppjwx2g5iajrqh3fyywz0x7d8ayndw2hdihi";
++    };
++    propagatedBuildInputs = [ LWPUserAgent ModuleBuildTiny URIFind TestPod ];
++    meta = {
++      homepage = http://search.cpan.org/dist/Test-Pod-No404s/;
++      description = "Checks POD for any http 404 links";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   TestPortabilityFiles = buildPerlPackage {
+     name = "Test-Portability-Files-0.06";
+     src = fetchurl {
