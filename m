@@ -1,29 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pioneer: 20171001 -> 20180203
-Date: Wed, 28 Feb 2018 03:15:24 +0000
-Message-ID: <35966.c369107623@nixpkgs.nixlore.dev>
-In-Reply-To: <35966@nixpkgs.nixlore.dev>
-References: <35966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quagga: 1.2.2 -> 1.2.4
+Date: Wed, 28 Feb 2018 03:15:35 +0000
+Message-ID: <35985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35966#issuecomment-369107623
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35985
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35966&attempt_id=7291a883-556a-4aac-9b88-da0acc2b4450)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘pioneer-20180203’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/games/pioneer/default.nix:32 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- ran `/nix/store/z0zqfqwd6ap5k8s5i8ss498a4jqj2h67-quagga-1.2.4/bin/bgp_btoa help` got 0 exit code
+- ran `/nix/store/z0zqfqwd6ap5k8s5i8ss498a4jqj2h67-quagga-1.2.4/bin/vtysh -h` got 0 exit code
+- ran `/nix/store/z0zqfqwd6ap5k8s5i8ss498a4jqj2h67-quagga-1.2.4/bin/vtysh --help` got 0 exit code
+- found 1.2.4 with grep in /nix/store/z0zqfqwd6ap5k8s5i8ss498a4jqj2h67-quagga-1.2.4
+- found 1.2.4 in filename of file in /nix/store/z0zqfqwd6ap5k8s5i8ss498a4jqj2h67-quagga-1.2.4
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+cc "@tavyc"
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/35985
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
