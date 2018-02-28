@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 17.8 -> 18.1
-Date: Wed, 28 Feb 2018 11:29:03 +0000
-Message-ID: <36025.merged.1519817343@nixpkgs.nixlore.dev>
-In-Reply-To: <36025@nixpkgs.nixlore.dev>
-References: <36025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysbench: 1.0.6 -> 1.0.13
+Date: Wed, 28 Feb 2018 11:29:57 +0000
+Message-ID: <36043.merged.1519817397@nixpkgs.nixlore.dev>
+In-Reply-To: <36043@nixpkgs.nixlore.dev>
+References: <36043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36025
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36043
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c15ebfc5ef6dca42c5b75754fd20916a2452fd3.
+Merged into master as eb086ff58a7d6e151fe36f0f12c074b1daf062bc.
