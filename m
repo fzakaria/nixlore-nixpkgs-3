@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
-Date: Wed, 28 Feb 2018 15:00:03 +0000
-Message-ID: <36119.rc171271976@nixpkgs.nixlore.dev>
-In-Reply-To: <36119.patch.060657dfb123@nixpkgs.nixlore.dev>
-References: <36119@nixpkgs.nixlore.dev> <36119.patch.060657dfb123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.0.0rc3 -> 7.0.1
+Date: Wed, 28 Feb 2018 15:01:00 +0000
+Message-ID: <36124.c369266323@nixpkgs.nixlore.dev>
+In-Reply-To: <36124@nixpkgs.nixlore.dev>
+References: <36124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r171271976
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36124#issuecomment-369266323
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -1,799 +1,3946 @@
-> [...]
-> +  disassembler = {
-> +    email = "disasm@gmail.com";
-> +    github = "disassembler";
-> +    name = "Samuel Leathers";
-> +  };
-> +  dizfer = {
-> +    email = "david@izquierdofernandez.com";
-> +    githu
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36124&attempt_id=a32f6f44-ce1d-475f-8b01-808bc90a8c79)
 
-@edolstra
+Partial log (click to expand)
+```
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Core/DecentralizedTracking/pymdht/ui/DEPRECATED_pymdht_daemon.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Core/DecentralizedTracking/pymdht/run_pymdht_node.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Core/DecentralizedTracking/pymdht/release_tools/check_bootstrap.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Core/DecentralizedTracking/pymdht/release_tools/get_nodes_from_state.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Core/DecentralizedTracking/pymdht/release_tools/crawl_nodes.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Core/DecentralizedTracking/pymdht/release_tools/crawl24.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Core/DecentralizedTracking/pymdht/geo/geolitecityupdate.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/Tribler/Main/Build/update_version_from_git.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+/nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1/TriblerGUI/vlc.py: interpreter directive changed from " /usr/bin/python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
+checking for references to /tmp/nix-build-tribler-7.0.1.drv-0 in /nix/store/i8j96ydz0icrr9cbhfclpavivw0k9iy0-tribler-7.0.1...
+```
