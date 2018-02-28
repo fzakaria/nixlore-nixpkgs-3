@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svn2git: 2.3.2 -> 2.4.0
-Date: Wed, 28 Feb 2018 04:06:20 +0000
-Message-ID: <36040.patch.12115b512845@nixpkgs.nixlore.dev>
-In-Reply-To: <36040@nixpkgs.nixlore.dev>
-References: <36040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swagger-codegen: 2.2.1 -> 2.3.1
+Date: Wed, 28 Feb 2018 04:06:38 +0000
+Message-ID: <36041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36040/commits/12115b512845c633a633bc42c19de6051de994a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36041
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,34 +13,13 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- ran `/nix/store/zyvza6zasri7wnx6k92d7wb7shn66kxr-svn2git-2.4.0/bin/svn2git -h` got 0 exit code
-- ran `/nix/store/zyvza6zasri7wnx6k92d7wb7shn66kxr-svn2git-2.4.0/bin/svn2git --help` got 0 exit code
-- found 2.4.0 with grep in /nix/store/zyvza6zasri7wnx6k92d7wb7shn66kxr-svn2git-2.4.0
-- found 2.4.0 in filename of file in /nix/store/zyvza6zasri7wnx6k92d7wb7shn66kxr-svn2git-2.4.0
+- ran `/nix/store/x901ajf5y7i8xg81lnngw7p9fwyn73da-swagger-codegen-2.3.1/bin/swagger-codegen help` got 0 exit code
+- ran `/nix/store/x901ajf5y7i8xg81lnngw7p9fwyn73da-swagger-codegen-2.3.1/bin/swagger-codegen version` and found version 2.3.1
+- found 2.3.1 with grep in /nix/store/x901ajf5y7i8xg81lnngw7p9fwyn73da-swagger-codegen-2.3.1
+- found 2.3.1 in filename of file in /nix/store/x901ajf5y7i8xg81lnngw7p9fwyn73da-swagger-codegen-2.3.1
 
-cc "@the-kenny"
+cc "@jraygauthier"
+
 ---
- .../version-management/git-and-tools/svn2git/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/svn2git/default.nix b/pkgs/applications/version-management/git-and-tools/svn2git/default.nix
-index d613e97d550c..d00fdd0c29e0 100644
---- a/pkgs/applications/version-management/git-and-tools/svn2git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/svn2git/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, ruby, makeWrapper, git }:
- 
- let
--  version = "2.3.2";
-+  version = "2.4.0";
- in
- stdenv.mkDerivation {
-   name = "svn2git-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/nirvdrum/svn2git/archive/v${version}.tar.gz";
--    sha256 = "1484mpcabqf9kr6xdpdgb1npkqav1bcah3w5lxj2djjx4bjf2g3y";
-+    sha256 = "0ly2vrv6q31n0xhciwb7a1ilr5c6ndyi3bg81yfp4axiypps7l41";
-   };
- 
-   buildInputs = [ ruby makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/36041
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
