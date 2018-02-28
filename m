@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
-Date: Wed, 28 Feb 2018 03:23:36 +0000
-Message-ID: <35842.c369108824@nixpkgs.nixlore.dev>
-In-Reply-To: <35842@nixpkgs.nixlore.dev>
-References: <35842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pshs: 0.3.1 -> 0.3.2
+Date: Wed, 28 Feb 2018 03:24:17 +0000
+Message-ID: <35977.c369108937@nixpkgs.nixlore.dev>
+In-Reply-To: <35977@nixpkgs.nixlore.dev>
+References: <35977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#issuecomment-369108824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35977#issuecomment-369108937
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35842&attempt_id=407eb403-377d-4c43-a75a-e95e60c9bea6)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35977&attempt_id=86d47a58-c301-445c-a318-98f2e31fcaca)
 
 Partial log (click to expand)
 ```
-reading manifest file 'd2to1.egg-info/SOURCES.txt'
-writing manifest file 'd2to1.egg-info/SOURCES.txt'
-running build_ext
+Package ‘pshs-0.3.2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/servers/http/pshs/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.044s
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-OK
-/nix/store/aghjh6xmwj1yihqdnb86c0h4nqhhnd7a-python2.7-d2to1-0.2.11
-/nix/store/f2pmxmj9yknhjgw29arp0ln6ai2qhyxq-python3.6-d2to1-0.2.11
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
