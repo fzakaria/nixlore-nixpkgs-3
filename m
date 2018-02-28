@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttylog: 0.29 -> 0.31
-Date: Wed, 28 Feb 2018 04:59:04 +0000
-Message-ID: <36069.c369122018@nixpkgs.nixlore.dev>
-In-Reply-To: <36069@nixpkgs.nixlore.dev>
-References: <36069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uftp: 4.9.4 -> 4.9.5
+Date: Wed, 28 Feb 2018 04:59:16 +0000
+Message-ID: <36073.c369122041@nixpkgs.nixlore.dev>
+In-Reply-To: <36073@nixpkgs.nixlore.dev>
+References: <36073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36069#issuecomment-369122018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36073#issuecomment-369122041
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36069&attempt_id=50cf17a3-ab51-4acd-915d-88be2409d9b6)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36073&attempt_id=760b9ac8-e85b-41f6-9074-4427f1f66a7e)
 
 Partial log (click to expand)
 ```
+clang  -g -Wall -DHAS_GETIFADDRS   -o uftp_keymgt uftp_keymgt.o uftp_common.o encrypt_openssl.o -lc -lm -lcrypto
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31
-shrinking /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31/sbin/ttylog
-gzipping man pages under /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31/sbin 
-patching script interpreter paths in /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31
-checking for references to /tmp/nix-build-ttylog-0.31.drv-0 in /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31...
-moving /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31/sbin/* to /nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31/bin
-/nix/store/fip4dfisnx3d9wg45s8bqip4rdnica0j-ttylog-0.31
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a3qh6zml4r233i6a12887w2jh5zr79ci-uftp-4.9.5/bin
+patching script interpreter paths in /nix/store/a3qh6zml4r233i6a12887w2jh5zr79ci-uftp-4.9.5
+gzipping man pages under /nix/store/c634bpsh2ls3nbr1m64spbnfw8ppwcpm-uftp-4.9.5-man/share/man/
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/c634bpsh2ls3nbr1m64spbnfw8ppwcpm-uftp-4.9.5-man
+/nix/store/a3qh6zml4r233i6a12887w2jh5zr79ci-uftp-4.9.5
 ```
