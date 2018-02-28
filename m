@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quagga: 1.2.2 -> 1.2.4
+Subject: Re: [PATCH 0/1] quota: 4.03 -> 4.04
 Date: Wed, 28 Feb 2018 03:31:00 +0000
-Message-ID: <35985.c369109957@nixpkgs.nixlore.dev>
-In-Reply-To: <35985@nixpkgs.nixlore.dev>
-References: <35985@nixpkgs.nixlore.dev>
+Message-ID: <35986.c369109954@nixpkgs.nixlore.dev>
+In-Reply-To: <35986@nixpkgs.nixlore.dev>
+References: <35986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35985#issuecomment-369109957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35986#issuecomment-369109954
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35985&attempt_id=770f455a-0d8d-43c1-96ce-8f36fd963efb)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35986&attempt_id=cfc1373a-e20b-4aba-ae59-1cf051190124)
 
 Partial log (click to expand)
 ```
-Package ‘net-snmp-5.7.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/monitoring/net-snmp/default.nix:55 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Package ‘quota-4.04’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/tools/misc/quota/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
