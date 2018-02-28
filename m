@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yank: 0.8.2 -> 0.8.3
-Date: Wed, 28 Feb 2018 05:21:31 +0000
-Message-ID: <36098.c369125162@nixpkgs.nixlore.dev>
-In-Reply-To: <36098@nixpkgs.nixlore.dev>
-References: <36098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2018.02.08 -> 2018.02.22
+Date: Wed, 28 Feb 2018 05:21:43 +0000
+Message-ID: <36101.c369125185@nixpkgs.nixlore.dev>
+In-Reply-To: <36101@nixpkgs.nixlore.dev>
+References: <36101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36098#issuecomment-369125162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36101#issuecomment-369125185
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36098&attempt_id=1e39b5de-7567-40ea-b1fc-9caf0fa2abcf)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36101&attempt_id=9c147e29-7839-4806-b8bd-64c74bf272b2)
 
 Partial log (click to expand)
 ```
-install -m 0644 yank.1 /nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3/share/man/man1
+Processing ./youtube_dl-2018.2.22-py2.py3-none-any.whl
+Installing collected packages: youtube-dl
+Successfully installed youtube-dl-2018.2.22
+/private/tmp/nix-build-youtube-dl-2018.02.22.drv-0/youtube-dl
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3
-shrinking /nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3/bin/yank
-gzipping man pages under /nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3/bin 
-patching script interpreter paths in /nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3
-checking for references to /tmp/nix-build-yank-0.8.3.drv-0 in /nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3...
-/nix/store/bzk4wbsksyjga0f8nccwrbangv2416vz-yank-0.8.3
+gzipping man pages under /nix/store/by21clcnfqyxq8qcdlv6aph54hlgv701-youtube-dl-2018.02.22/share/man/
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/by21clcnfqyxq8qcdlv6aph54hlgv701-youtube-dl-2018.02.22/lib  /nix/store/by21clcnfqyxq8qcdlv6aph54hlgv701-youtube-dl-2018.02.22/bin
+patching script interpreter paths in /nix/store/by21clcnfqyxq8qcdlv6aph54hlgv701-youtube-dl-2018.02.22
+wrapping `/nix/store/by21clcnfqyxq8qcdlv6aph54hlgv701-youtube-dl-2018.02.22/bin/youtube-dl'...
 ```
