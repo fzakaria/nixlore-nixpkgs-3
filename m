@@ -1,40 +1,29 @@
-From: "Masayuki Takeda" <mtakeda.enigsol@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fix 404-ing link
-Date: Wed, 28 Feb 2018 05:17:50 +0000
-Message-ID: <36107.patch.5ccac8b81900@nixpkgs.nixlore.dev>
-In-Reply-To: <36107@nixpkgs.nixlore.dev>
-References: <36107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdo: 0.5.6 -> 0.5.7
+Date: Wed, 28 Feb 2018 05:18:08 +0000
+Message-ID: <36095.c369124657@nixpkgs.nixlore.dev>
+In-Reply-To: <36095@nixpkgs.nixlore.dev>
+References: <36095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36107/commits/5ccac8b81900b99a4abe61a248129e6f270b2ab9
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36095#issuecomment-369124657
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36095&attempt_id=16ef6881-27a8-410b-967a-eddf565acb48)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7398cae68b5..e904bc54141f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8681,7 +8681,7 @@ in {
-     '';
- 
-     meta = {
--      homepage = "https://falcao.it/HTTPretty/";
-+      homepage = "https://github.com/gabrielfalcao/httpretty";
-       description = "HTTP client request mocking tool";
-       license = licenses.mit;
-     };
-@@ -16639,7 +16639,7 @@ in {
- 
-     meta = {
-       description = "Utility belt for automated testing";
--      homepage = "http://falcao.it/sure/";
-+      homepage = "https://github.com/gabrielfalcao/sure";
-       license = licenses.gpl3Plus;
-     };
-   };
+Partial log (click to expand)
+```
+Package ‘xdo-0.5.7’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/tools/misc/xdo/default.nix:19 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
