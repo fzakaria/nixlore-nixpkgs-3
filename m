@@ -1,40 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soundtouch: 1.9.2 -> 2.0.0
-Date: Wed, 28 Feb 2018 03:58:45 +0000
-Message-ID: <36028.patch.3fd70c31bda9@nixpkgs.nixlore.dev>
-In-Reply-To: <36028@nixpkgs.nixlore.dev>
-References: <36028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtaudio: 4.1.2 -> 5.0.0
+Date: Wed, 28 Feb 2018 03:58:52 +0000
+Message-ID: <36005.c369113947@nixpkgs.nixlore.dev>
+In-Reply-To: <36005@nixpkgs.nixlore.dev>
+References: <36005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36028/commits/3fd70c31bda93ddbdc56b94fb6430a1ebf862333
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36005#issuecomment-369113947
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36005&attempt_id=a3eed8a2-2822-49c3-8faa-0797f9983cc7)
 
-- built on NixOS
-- found 2.0.0 with grep in /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0
-- found 2.0.0 in filename of file in /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0
----
- pkgs/development/libraries/soundtouch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/soundtouch/default.nix b/pkgs/development/libraries/soundtouch/default.nix
-index 729967ea1b7f..c338d6762a4d 100644
---- a/pkgs/development/libraries/soundtouch/default.nix
-+++ b/pkgs/development/libraries/soundtouch/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pName = "soundtouch";
--  name = "${pName}-1.9.2";
-+  name = "${pName}-2.0.0";
-   src = fetchurl {
-     url = "http://www.surina.net/soundtouch/${name}.tar.gz";
--    sha256 = "04y5l56yn4jvwpv9mn1p3m2vi5kdym9xpdac8pmhwhl13r8qdsya";
-+    sha256 = "09cxr02mfyj2bg731bj0i9hh565x8l9p91aclxs8wpqv8b8zf96j";
-   };
- 
-   buildInputs = [ autoconf automake libtool ];
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/tmp/nix-build-rtaudio-5.0.0.drv-0/source/tests'
+make[1]: Leaving directory '/tmp/nix-build-rtaudio-5.0.0.drv-0/source/tests'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
+shrinking /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0/lib/librtaudio.so.6.0.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0/lib 
+patching script interpreter paths in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
+checking for references to /tmp/nix-build-rtaudio-5.0.0.drv-0 in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0...
+/nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
+```
