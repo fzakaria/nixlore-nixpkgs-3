@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unittest-cpp: 1.6.1 -> 2.0.0
-Date: Wed, 28 Feb 2018 05:02:49 +0000
-Message-ID: <36077.c369122505@nixpkgs.nixlore.dev>
-In-Reply-To: <36077@nixpkgs.nixlore.dev>
-References: <36077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usb-modeswitch: 2.5.0 -> 2.5.2
+Date: Wed, 28 Feb 2018 05:02:53 +0000
+Message-ID: <36080.c369122518@nixpkgs.nixlore.dev>
+In-Reply-To: <36080@nixpkgs.nixlore.dev>
+References: <36080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36077#issuecomment-369122505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36080#issuecomment-369122518
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36077&attempt_id=dbac76b3-334c-40f7-81a7-a7b242a172a7)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36080&attempt_id=acf5a0d5-69cd-468e-b2c1-1a43eb9b82b3)
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0/lib/cmake/UnitTest++/UnitTest++Targets.cmake
--- Installing: /nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0/lib/cmake/UnitTest++/UnitTest++Targets-release.cmake
--- Installing: /nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0/lib/pkgconfig/UnitTest++.pc
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0/lib 
-patching script interpreter paths in /nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0
-checking for references to /tmp/nix-build-unittest-cpp-2.0.0.drv-0 in /nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0...
-/nix/store/llszhnm3pshnbmp7cra1bkal6njag3nn-unittest-cpp-2.0.0
+Package ‘usb-modeswitch-2.5.2’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/tools/misc/usb-modeswitch/default.nix:27 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
