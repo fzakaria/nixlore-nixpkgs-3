@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb: 4.0.2 -> 5.0.0
-Date: Wed, 28 Feb 2018 02:39:54 +0000
-Message-ID: <35943.c369101742@nixpkgs.nixlore.dev>
-In-Reply-To: <35943@nixpkgs.nixlore.dev>
-References: <35943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostinato: 0.8 -> 0.9
+Date: Wed, 28 Feb 2018 02:40:43 +0000
+Message-ID: <35944.c369101873@nixpkgs.nixlore.dev>
+In-Reply-To: <35944@nixpkgs.nixlore.dev>
+References: <35944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35943#issuecomment-369101742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35944#issuecomment-369101873
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35943&attempt_id=d5c0ab79-8eb7-4cd6-8f99-07ce9c929572)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35944&attempt_id=f3701b30-5599-47ec-a535-b02511c0c44f)
 
 Partial log (click to expand)
 ```
-      typeinfo for tbb::interface9::internal::start_for<tbb::blocked_range<unsigned long>, openvdb::v5_0::tree::Tree<openvdb::v5_0::tree::RootNode<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::LeafNode<bool, 3u>, 4u>, 5u> > >::DeallocateNodes<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::LeafNode<bool, 3u>, 4u>, 5u> >, tbb::auto_partitioner const> in openvdb.o
-      typeinfo for tbb::interface9::internal::start_for<tbb::blocked_range<unsigned int>, openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::LeafNode<bool, 3u>, 4u>, 5u>::DeepCopy<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::LeafNode<bool, 3u>, 4u>, 5u> >, tbb::auto_partitioner const> in openvdb.o
-      typeinfo for tbb::interface9::internal::start_for<tbb::blocked_range<unsigned int>, openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::LeafNode<bool, 3u>, 4u>::DeepCopy<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::LeafNode<bool, 3u>, 4u> >, tbb::auto_partitioner const> in openvdb.o
-      typeinfo for tbb::interface9::internal::start_for<tbb::blocked_range<unsigned long>, openvdb::v5_0::tree::Tree<openvdb::v5_0::tree::RootNode<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::InternalNode<openvdb::v5_0::tree::LeafNode<openvdb::v5_0::ValueMask, 3u>, 4u>, 5u> > >::DeallocateNodes<openvdb::v5_0::tree::LeafNode<openvdb::v5_0::ValueMask, 3u> >, tbb::auto_partitioner const> in openvdb.o
-      ...
-ld: symbol(s) not found for architecture x86_64
-clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
-make: *** [Makefile:749: libopenvdb.5.0.0.dylib] Error 1
-builder for '/nix/store/9k7s9ij2jvl2jwmh74zw8ci0p6w6q8yd-openvdb-5.0.0.drv' failed with exit code 2
-error: build of '/nix/store/9k7s9ij2jvl2jwmh74zw8ci0p6w6q8yd-openvdb-5.0.0.drv' failed
+Package ‘wireshark-qt-2.4.4’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/networking/sniffers/wireshark/default.nix:69 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
