@@ -1,19 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.6 -> 5.2.8
-Date: Wed, 28 Feb 2018 16:00:27 +0000
-Message-ID: <36127.c369286561@nixpkgs.nixlore.dev>
-In-Reply-To: <36127@nixpkgs.nixlore.dev>
-References: <36127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: 2.0.1 -> 2.0.2
+Date: Wed, 28 Feb 2018 16:02:09 +0000
+Message-ID: <36081.c369287140@nixpkgs.nixlore.dev>
+In-Reply-To: <36081@nixpkgs.nixlore.dev>
+References: <36081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36127#issuecomment-369286561
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36081#issuecomment-369287140
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36127&attempt_id=283a69df-5766-4fbc-a31b-96ee0575637d)
-
-Partial log (click to expand)
-```
-```
+@ryantm thanks for sending this in!
+In the future, could you please avoid cc'ing me in the commit message? I find I get a bunch of email from the same commit as it bounces around GitHub. One mention on the PR is a lot friendlier to my inbox :)
