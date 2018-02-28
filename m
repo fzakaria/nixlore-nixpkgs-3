@@ -1,45 +1,76 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] pythonPackages.async: uninit because deprecated
-Date: Wed, 28 Feb 2018 05:49:30 +0000
-Message-ID: <36108.patch.33e16997b98d@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] home-assistant: add missing dependencies
+Date: Wed, 28 Feb 2018 05:49:31 +0000
+Message-ID: <36108.patch.15f63cb1146a@nixpkgs.nixlore.dev>
 In-Reply-To: <36108@nixpkgs.nixlore.dev>
 References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/33e16997b98d89fbe55ff44795db55df88b87fbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/15f63cb1146aca662c26b188ea732fc033be69a5
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Citing from PyPI:
-DEPRECATION NOTE: Please do not use this library ! It’s not working correctly in python 3, and besides that might be called a failed experiment.
 ---
- pkgs/top-level/python-packages.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 736c8b937670..4d67ef23fb3e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -630,20 +630,6 @@ in {
- 
-   arrow = callPackage ../development/python-modules/arrow { };
- 
--  async = buildPythonPackage rec {
--    name = "async-0.6.1";
--    disabled = isPy3k;
--    meta.maintainers = with maintainers; [ ];
--
--    buildInputs = with self; [ pkgs.zlib ];
--    doCheck = false;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/async/${name}.tar.gz";
--      sha256 = "1lfmjm8apy9qpnpbq8g641fd01qxh9jlya5g2d6z60vf8p04rla1";
--    };
--  };
--
-   asynctest = callPackage ../development/python-modules/asynctest { };
- 
-   async-timeout = callPackage ../development/python-modules/async_timeout { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 2b031f33555d..5961831b254e 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -95,7 +95,7 @@
+     "envisalink" = ps: with ps; [  ];
+     "fan.xiaomi_miio" = ps: with ps; [  ];
+     "feedreader" = ps: with ps; [ feedparser ];
+-    "ffmpeg" = ps: with ps; [  ];
++    "ffmpeg" = ps: with ps; [ ha-ffmpeg ];
+     "frontend" = ps: with ps; [ user-agents ];
+     "gc100" = ps: with ps; [  ];
+     "goalfeed" = ps: with ps; [  ];
+@@ -272,7 +272,7 @@
+     "sensor.crimereports" = ps: with ps; [  ];
+     "sensor.cups" = ps: with ps; [  ];
+     "sensor.darksky" = ps: with ps; [  ];
+-    "sensor.deluge" = ps: with ps; [  ];
++    "sensor.deluge" = ps: with ps; [ deluge-client ];
+     "sensor.deutsche_bahn" = ps: with ps; [  ];
+     "sensor.dht" = ps: with ps; [  ];
+     "sensor.discogs" = ps: with ps; [ discogs_client ];
+@@ -365,7 +365,7 @@
+     "sensor.xbox_live" = ps: with ps; [  ];
+     "sensor.yahoo_finance" = ps: with ps; [  ];
+     "sensor.yr" = ps: with ps; [ xmltodict ];
+-    "sensor.yweather" = ps: with ps; [  ];
++    "sensor.yweather" = ps: with ps; [ yahooweather ];
+     "shiftr" = ps: with ps; [ paho-mqtt ];
+     "skybell" = ps: with ps; [  ];
+     "sleepiq" = ps: with ps; [  ];
+@@ -374,7 +374,7 @@
+     "switch.acer_projector" = ps: with ps; [ pyserial ];
+     "switch.anel_pwrctrl" = ps: with ps; [  ];
+     "switch.broadlink" = ps: with ps; [  ];
+-    "switch.deluge" = ps: with ps; [  ];
++    "switch.deluge" = ps: with ps; [ deluge-client ];
+     "switch.digitalloggers" = ps: with ps; [  ];
+     "switch.dlink" = ps: with ps; [  ];
+     "switch.edimax" = ps: with ps; [  ];
+@@ -409,7 +409,7 @@
+     "tts.microsoft" = ps: with ps; [  ];
+     "twilio" = ps: with ps; [ twilio ];
+     "updater" = ps: with ps; [ distro ];
+-    "upnp" = ps: with ps; [  ];
++    "upnp" = ps: with ps; [ miniupnpc ];
+     "usps" = ps: with ps; [  ];
+     "vacuum.roomba" = ps: with ps; [  ];
+     "vacuum.xiaomi_miio" = ps: with ps; [  ];
+@@ -425,7 +425,7 @@
+     "weather.darksky" = ps: with ps; [  ];
+     "weather.metoffice" = ps: with ps; [  ];
+     "weather.openweathermap" = ps: with ps; [  ];
+-    "weather.yweather" = ps: with ps; [  ];
++    "weather.yweather" = ps: with ps; [ yahooweather ];
+     "wemo" = ps: with ps; [  ];
+     "wink" = ps: with ps; [  ];
+     "xiaomi_aqara" = ps: with ps; [  ];
