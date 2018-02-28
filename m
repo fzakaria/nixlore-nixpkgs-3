@@ -1,52 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stfl: 0.22 -> 0.24
-Date: Wed, 28 Feb 2018 04:03:22 +0000
-Message-ID: <36035.patch.ac872ade39f3@nixpkgs.nixlore.dev>
-In-Reply-To: <36035@nixpkgs.nixlore.dev>
-References: <36035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readosm: 1.0.0b -> 1.1.0
+Date: Wed, 28 Feb 2018 04:03:26 +0000
+Message-ID: <35993.c369114565@nixpkgs.nixlore.dev>
+In-Reply-To: <35993@nixpkgs.nixlore.dev>
+References: <35993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36035/commits/ac872ade39f362874269c417b7ca8e2ba0c20019
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35993#issuecomment-369114565
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35993&attempt_id=5c7dc4c0-a32c-4582-b260-0712379590f9)
 
-- built on NixOS
-- found 0.24 with grep in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24
-- found 0.24 in filename of file in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24
-
-cc "@lovek323"
----
- pkgs/development/libraries/stfl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/stfl/default.nix b/pkgs/development/libraries/stfl/default.nix
-index 8a8680a498a0..fd9ab5a2036d 100644
---- a/pkgs/development/libraries/stfl/default.nix
-+++ b/pkgs/development/libraries/stfl/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, ncurses, libiconv }:
- 
- stdenv.mkDerivation rec {
--  name = "stfl-0.22";
-+  name = "stfl-0.24";
- 
-   src = fetchurl {
-     url = "http://www.clifford.at/stfl/${name}.tar.gz";
--    sha256 = "062lqlf3qhp8bcapbpc0k3wym7x6ngncql8jmx5x06p6679szp9d";
-+    sha256 = "1460d5lc780p3q38l3wc9jfr2a7zlyrcra0li65aynj738cam9yl";
-   };
- 
-   buildInputs = [ ncurses libiconv ];
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     DESTDIR=$out prefix=\"\" make install
- 
-     # some programs rely on libstfl.so.0 to be present, so link it
--    ln -s $out/lib/libstfl.so.0.22 $out/lib/libstfl.so.0
-+    ln -s $out/lib/libstfl.so.0.24 $out/lib/libstfl.so.0
-   '';
- 
-   meta = {
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/tmp/nix-build-readosm-1.1.0.drv-0/readosm-1.1.0'
+make[1]: Leaving directory '/tmp/nix-build-readosm-1.1.0.drv-0/readosm-1.1.0'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0
+shrinking /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0/lib/libreadosm.so.1.0.1
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0/lib 
+patching script interpreter paths in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0
+checking for references to /tmp/nix-build-readosm-1.1.0.drv-0 in /nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0...
+/nix/store/fxmc6jijyscbyhiyjdflbpmbf7hn9v41-readosm-1.1.0
+```
