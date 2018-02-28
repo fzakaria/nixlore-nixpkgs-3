@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiggle: 1.0 -> 1.1
-Date: Wed, 28 Feb 2018 05:11:44 +0000
-Message-ID: <36090.c369123773@nixpkgs.nixlore.dev>
-In-Reply-To: <36090@nixpkgs.nixlore.dev>
-References: <36090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 3.12.0 -> 3.13.0
+Date: Wed, 28 Feb 2018 05:13:19 +0000
+Message-ID: <36091.c369123977@nixpkgs.nixlore.dev>
+In-Reply-To: <36091@nixpkgs.nixlore.dev>
+References: <36091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36090#issuecomment-369123773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36091#issuecomment-369123977
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36090&attempt_id=405b8919-fcb1-4c6f-8981-905e08cfd242)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36091&attempt_id=721d7cf3-e51e-4558-8d4f-22ea44012204)
 
 Partial log (click to expand)
 ```
-install flags: install SHELL=/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash CFLAGS=-I.\ -O3 STRIP=-s INSTALL=install BINDIR=/nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/bin MANDIR=/nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/share/man
-install -d /nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/bin /nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/share/man/man1
-install -s -m 755 wiggle /nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/bin
-install -m 644 wiggle.1 /nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/share/man/man1
-post-installation fixup
-gzipping man pages under /nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/share/man/
 strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1/bin
-patching script interpreter paths in /nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1
-/nix/store/bxbymfq8nsxkvvxjd45h9cj5msidmgdb-wiggle-1.1
+stripping (with command strip and flags -S) in /nix/store/g2mvkgm9hlj42cmazfard1vgx0yszfsd-wolfssl-3.13.0-dev/lib  /nix/store/g2mvkgm9hlj42cmazfard1vgx0yszfsd-wolfssl-3.13.0-dev/bin
+patching script interpreter paths in /nix/store/g2mvkgm9hlj42cmazfard1vgx0yszfsd-wolfssl-3.13.0-dev
+/nix/store/g2mvkgm9hlj42cmazfard1vgx0yszfsd-wolfssl-3.13.0-dev/bin/wolfssl-config: interpreter directive changed from " /bin/sh" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh"
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/1r8g91mcfgwydnyj9xw2jd35cikrgawh-wolfssl-3.13.0-doc
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ms75qv6fkv3a9rb0kxphd9r7y3qwkbji-wolfssl-3.13.0-lib/lib
+patching script interpreter paths in /nix/store/ms75qv6fkv3a9rb0kxphd9r7y3qwkbji-wolfssl-3.13.0-lib
+/nix/store/ggj4b8plgkwscnp15r675h4icqndhxb8-wolfssl-3.13.0
 ```
