@@ -1,40 +1,51 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nix-bash-completions: 0.6.3 -> 0.6.4
-Date: Wed, 28 Feb 2018 18:33:49 +0000
-Message-ID: <36136.patch.30d5c7ce5667@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] programs/bash: install nix-bash-completions if completion is enabled
+Date: Wed, 28 Feb 2018 18:33:50 +0000
+Message-ID: <36136.patch.c58072309c69@nixpkgs.nixlore.dev>
 In-Reply-To: <36136@nixpkgs.nixlore.dev>
 References: <36136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36136/commits/30d5c7ce5667cd85b4889a5af35b91a98cebe8b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36136/commits/c58072309c69c8ef2fddc6db15545f1cc46a38cf
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disables spotty nixops completion.
 ---
- pkgs/shells/nix-bash-completions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-1803.xml | 7 +++++++
+ nixos/modules/programs/bash/bash.nix       | 3 +++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/shells/nix-bash-completions/default.nix b/pkgs/shells/nix-bash-completions/default.nix
-index fb6fa24ac334..c8582366d1a3 100644
---- a/pkgs/shells/nix-bash-completions/default.nix
-+++ b/pkgs/shells/nix-bash-completions/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub }:
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index 29b252753830..9f80dcc29341 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -430,6 +430,13 @@ following incompatible changes:</para>
+       and <literal>stopJob</literal> provide an optional <literal>$user</literal> argument for that purpose.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      Enabling bash completion on NixOS, <literal>programs.bash.enableCompletion</literal>, will now also enable
++      completion for the Nix command line tools by installing the
++      <link xlink:href="https://github.com/hedning/nix-bash-completions">nix-bash-completions</link> package.
++    </para>
++  </listitem>
+ </itemizedlist>
  
- stdenv.mkDerivation rec {
--  version = "0.6.3";
-+  version = "0.6.4";
-   name = "nix-bash-completions-${version}";
+ </section>
+diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+index 1abdb4973a44..1a62f04972df 100644
+--- a/nixos/modules/programs/bash/bash.nix
++++ b/nixos/modules/programs/bash/bash.nix
+@@ -211,6 +211,9 @@ in
+       "/share/bash-completion"
+     ];
  
-   src = fetchFromGitHub {
-     owner = "hedning";
-     repo = "nix-bash-completions";
-     rev = "v${version}";
--    sha256 = "1zmk9f53xpwk5j6qqisjlddgm2fr68p1q6pn3wa14bd777lranhj";
-+    sha256 = "1kdysrfc8dx24q438wj3aisn64g2w5yb6mx91qa385p5hz7b1yz2";
-   };
- 
-   # To enable lazy loading via. bash-completion we need a symlink to the script
++    environment.systemPackages = optional cfg.enableCompletion
++      pkgs.nix-bash-completions;
++
+     environment.shells =
+       [ "/run/current-system/sw/bin/bash"
+         "/var/run/current-system/sw/bin/bash"
