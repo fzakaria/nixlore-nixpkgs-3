@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccl: add MacOS version
-Date: Wed, 28 Feb 2018 10:02:32 +0000
-Message-ID: <35981.c369189031@nixpkgs.nixlore.dev>
-In-Reply-To: <35981@nixpkgs.nixlore.dev>
-References: <35981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seafile-client: 6.1.0 -> 6.1.5
+Date: Wed, 28 Feb 2018 10:05:27 +0000
+Message-ID: <36015.c369189816@nixpkgs.nixlore.dev>
+In-Reply-To: <36015@nixpkgs.nixlore.dev>
+References: <36015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35981#issuecomment-369189031
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36015#issuecomment-369189816
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, you might want to know that there is `lib.optionalString`, so it is also sometimes possible to have a common list of commands (for example, replacements) concatenated (via `+`) with `optionalString`-guarded platform-specific commands.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36015&attempt_id=9668c983-fd2d-441e-9f92-6481d63e5f5a)
+
+Partial log (click to expand)
+```
+Package ‘seafile-client-6.1.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/networking/seafile-client/default.nix:32 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
