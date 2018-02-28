@@ -1,27 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
-Date: Wed, 28 Feb 2018 14:37:00 +0000
-Message-ID: <36119.rc171263812@nixpkgs.nixlore.dev>
-In-Reply-To: <36119.patch.060657dfb123@nixpkgs.nixlore.dev>
-References: <36119@nixpkgs.nixlore.dev> <36119.patch.060657dfb123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin: 0.15.1 -> 0.16.0
+Date: Wed, 28 Feb 2018 14:37:52 +0000
+Message-ID: <36121.c369258877@nixpkgs.nixlore.dev>
+In-Reply-To: <36121@nixpkgs.nixlore.dev>
+References: <36121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r171263812
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36121#issuecomment-369258877
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -1,799 +1,3946 @@
-> [...]
-> +  disassembler = {
-> +    email = "disasm@gmail.com";
-> +    github = "disassembler";
-> +    name = "Samuel Leathers";
-> +  };
-> +  dizfer = {
-> +    email = "david@izquierdofernandez.com";
-> +    githu
-
-My github id is cillianderoiste, thanks!
+@jb55 Would you like to review?
