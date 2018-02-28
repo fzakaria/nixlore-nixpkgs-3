@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Test-Pod-No404s: init at 0.02
-Date: Wed, 28 Feb 2018 11:14:11 +0000
-Message-ID: <36113.c369207767@nixpkgs.nixlore.dev>
-In-Reply-To: <36113@nixpkgs.nixlore.dev>
-References: <36113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diceware: 0.9.3 -> 0.9.4
+Date: Wed, 28 Feb 2018 11:15:01 +0000
+Message-ID: <36114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36113#issuecomment-369207767
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36114
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36113&attempt_id=3077737e-94e4-4719-ae1d-563f940e9102)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-post-installation fixup
-Moving /nix/store/mac20smk2gxj530w19ww4zrgnb8cxmva-perl-Test-Pod-No404s-0.02/share/man/man3 to /nix/store/rcaz8j4ablm8nw282kmwzhcx33y2mby7-perl-Test-Pod-No404s-0.02-devdoc/share/man/man3
-Removing empty /nix/store/mac20smk2gxj530w19ww4zrgnb8cxmva-perl-Test-Pod-No404s-0.02/share/man/ and (possibly) its parents
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mac20smk2gxj530w19ww4zrgnb8cxmva-perl-Test-Pod-No404s-0.02/lib
-patching script interpreter paths in /nix/store/mac20smk2gxj530w19ww4zrgnb8cxmva-perl-Test-Pod-No404s-0.02
-gzipping man pages under /nix/store/rcaz8j4ablm8nw282kmwzhcx33y2mby7-perl-Test-Pod-No404s-0.02-devdoc/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/rcaz8j4ablm8nw282kmwzhcx33y2mby7-perl-Test-Pod-No404s-0.02-devdoc
-/nix/store/mac20smk2gxj530w19ww4zrgnb8cxmva-perl-Test-Pod-No404s-0.02
-```
+Update to latest release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36114
+base-commit: 09f18d3bafb689a3a11f7a06ea592caaed570eca
