@@ -1,17 +1,15 @@
-From: "ljani" <ljani@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyper-V triggered shutdown does not work
-Date: Wed, 28 Feb 2018 07:40:36 +0000
-Message-ID: <35902.c369148471@nixpkgs.nixlore.dev>
-In-Reply-To: <35902@nixpkgs.nixlore.dev>
-References: <35902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
+Date: Wed, 28 Feb 2018 07:41:27 +0000
+Message-ID: <35842.c369148636@nixpkgs.nixlore.dev>
+In-Reply-To: <35842@nixpkgs.nixlore.dev>
+References: <35842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35902#issuecomment-369148471
-X-GitHub-Login: ljani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#issuecomment-369148636
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth Thanks for the suggestion, but no luck.
-
-EDIT: I wonder if [this](https://github.com/NixOS/nixpkgs/issues/34476) could be related in any way.
+@GrahamcOfBorg build python2.pkgs.d2to1 python3.pkgs.d2to1
