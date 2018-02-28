@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: 2.10.5 -> 2.11.0
-Date: Wed, 28 Feb 2018 04:28:06 +0000
-Message-ID: <36021.c369117885@nixpkgs.nixlore.dev>
-In-Reply-To: <36021@nixpkgs.nixlore.dev>
-References: <36021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synthv1: 0.8.5 -> 0.8.6
+Date: Wed, 28 Feb 2018 04:29:13 +0000
+Message-ID: <36042.c369118021@nixpkgs.nixlore.dev>
+In-Reply-To: <36042@nixpkgs.nixlore.dev>
+References: <36042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36021#issuecomment-369117885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36042#issuecomment-369118021
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36021&attempt_id=e613c317-705d-4f93-8765-bdc8697b76da)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36042&attempt_id=cda46328-547e-4261-9b9f-7a20cfabbfab)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0/lib/libskgbankgui.so.2.11.0
-shrinking /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0/lib/libskgbasegui.so.2.11.0
-shrinking /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0/lib/libskgbankmodeler.so.2.11.0
-shrinking /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0/lib/libskgbasemodeler.so.2.11.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0/lib  /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0/bin 
-patching script interpreter paths in /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0
-checking for references to /tmp/nix-build-skrooge-2.11.0.drv-0 in /nix/store/fyr0pcs63da1b0bl8qfq0pgjj01s8xh9-skrooge-2.11.0...
-postPatchMkspecs
-postPatchMkspecs
+Package ‘synthv1-0.8.6’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/audio/synthv1/default.nix:17 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
