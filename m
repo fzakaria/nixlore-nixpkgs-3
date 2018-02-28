@@ -1,49 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 17.02.9 -> 17.11.3
-Date: Wed, 28 Feb 2018 03:55:43 +0000
-Message-ID: <36023.patch.d7d1a4bb2d53@nixpkgs.nixlore.dev>
-In-Reply-To: <36023@nixpkgs.nixlore.dev>
-References: <36023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 5.10.2 -> 5.10.3
+Date: Wed, 28 Feb 2018 03:55:49 +0000
+Message-ID: <35999.c369113530@nixpkgs.nixlore.dev>
+In-Reply-To: <35999@nixpkgs.nixlore.dev>
+References: <35999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36023/commits/d7d1a4bb2d53edd82c50f1c0c5a02056fe8b18a9
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35999#issuecomment-369113530
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35999&attempt_id=97ff7aa9-b511-4a86-8557-7e5fbea1ad34)
 
-- built on NixOS
-- ran `/nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin/sattach -h` got 0 exit code
-- ran `/nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin/sattach --help` got 0 exit code
-- ran `/nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin/sattach -V` and found version 17.11.3
-- ran `/nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin/sattach --version` and found version 17.11.3
-- ran `/nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin/slurmd -h` got 0 exit code
-- ran `/nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin/slurmd -V` and found version 17.11.3
-- found 17.11.3 with grep in /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3
-- found 17.11.3 in filename of file in /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3
-
-cc "@jagajaga"
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 59d627901131..fe028cf812e7 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "slurm-${version}";
--  version = "17.02.9";
-+  version = "17.11.3";
- 
-   src = fetchurl {
-     url = "https://download.schedmd.com/slurm/${name}.tar.bz2";
--    sha256 = "0w8v7fzbn7b3f9kg6lcj2jpkzln3vcv9s2cz37xbdifz0m2p1x7s";
-+    sha256 = "1x3i6z03d9m46fvj1cslrapm1drvgyqch9pn4xf23kvbz4gkhaps";
-   };
- 
-   outputs = [ "out" "dev" ];
+Partial log (click to expand)
+```
+PROFILING_FLAGS=-pg
+JEMALLOC=1
+WITH_JEMALLOC_FLAG=1
+LUA_PATH=
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3/lib
+patching script interpreter paths in /nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3
+/nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3/lib/librocksdb.5.10.3.dylib: fixing dylib
+/nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3
+```
