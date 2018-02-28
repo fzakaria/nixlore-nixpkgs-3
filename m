@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phraseapp-client: 1.4.5 -> 1.6.0
-Date: Wed, 28 Feb 2018 02:34:45 +0000
-Message-ID: <35961.patch.1e4d25f8f0e8@nixpkgs.nixlore.dev>
-In-Reply-To: <35961@nixpkgs.nixlore.dev>
-References: <35961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.5.0 -> 1.6.0
+Date: Wed, 28 Feb 2018 02:34:54 +0000
+Message-ID: <35936.c369100886@nixpkgs.nixlore.dev>
+In-Reply-To: <35936@nixpkgs.nixlore.dev>
+References: <35936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35961/commits/1e4d25f8f0e873af550c8fc5f97c6de688f21471
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35936#issuecomment-369100886
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35936&attempt_id=ab712598-a5f2-4c59-8823-60020ee19707)
 
-- built on NixOS
-- found 1.6.0 with grep in /nix/store/az4qq1mvxnr766djymjci1vv6rlz97k7-phraseapp-client-1.6.0-bin
-- found 1.6.0 in filename of file in /nix/store/az4qq1mvxnr766djymjci1vv6rlz97k7-phraseapp-client-1.6.0-bin
-
-cc "@manveru @ehmry @lethalman"
----
- pkgs/tools/misc/phraseapp-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/phraseapp-client/default.nix b/pkgs/tools/misc/phraseapp-client/default.nix
-index d5908210cbdd..b4cfe7b26c0e 100644
---- a/pkgs/tools/misc/phraseapp-client/default.nix
-+++ b/pkgs/tools/misc/phraseapp-client/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "phraseapp-client-${version}";
--  version = "1.4.5";
-+  version = "1.6.0";
- 
-   goPackagePath = "github.com/phrase/phraseapp-client";
-   subPackages = [ "." ];
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "phrase";
-     repo = "phraseapp-client";
-     rev = version;
--    sha256 = "0zky7jcs7h6zmvkb0na4la6h7g63jlrziifqk831fd1gspdzgajp";
-+    sha256 = "0rgwl0rgkci045hg36s0q8jwkni1hzapqpi0mc0gk3rl7nagw622";
-   };
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/tmp/nix-build-openfortivpn-1.6.0.drv-0/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wj4dlazd3lk41w7865iyl082s5pk6g2a-openfortivpn-1.6.0
+shrinking /nix/store/wj4dlazd3lk41w7865iyl082s5pk6g2a-openfortivpn-1.6.0/bin/openfortivpn
+gzipping man pages under /nix/store/wj4dlazd3lk41w7865iyl082s5pk6g2a-openfortivpn-1.6.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wj4dlazd3lk41w7865iyl082s5pk6g2a-openfortivpn-1.6.0/bin 
+patching script interpreter paths in /nix/store/wj4dlazd3lk41w7865iyl082s5pk6g2a-openfortivpn-1.6.0
+checking for references to /tmp/nix-build-openfortivpn-1.6.0.drv-0 in /nix/store/wj4dlazd3lk41w7865iyl082s5pk6g2a-openfortivpn-1.6.0...
+/nix/store/wj4dlazd3lk41w7865iyl082s5pk6g2a-openfortivpn-1.6.0
+```
