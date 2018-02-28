@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synthv1: 0.8.5 -> 0.8.6
-Date: Wed, 28 Feb 2018 04:29:13 +0000
-Message-ID: <36042.c369118021@nixpkgs.nixlore.dev>
-In-Reply-To: <36042@nixpkgs.nixlore.dev>
-References: <36042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swagger-codegen: 2.2.1 -> 2.3.1
+Date: Wed, 28 Feb 2018 04:29:52 +0000
+Message-ID: <36041.c369118127@nixpkgs.nixlore.dev>
+In-Reply-To: <36041@nixpkgs.nixlore.dev>
+References: <36041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36042#issuecomment-369118021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36041#issuecomment-369118127
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36042&attempt_id=cda46328-547e-4261-9b9f-7a20cfabbfab)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36041&attempt_id=b18ee7d8-10dc-4d7c-91e5-eefe8b934314)
 
 Partial log (click to expand)
 ```
-Package ‘synthv1-0.8.6’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/audio/synthv1/default.nix:17 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+  /nix/store/chw6zmm2kx9znps8pgxn5d1jcjqjlw5l-swagger-codegen-2.3.1.drv
+building '/nix/store/gnhv3p7izbrikxfswsqvcpla5dkhpvj4-swagger-codegen-cli-2.3.1.jar.drv'...
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+trying https://oss.sonatype.org/content/repositories/releases/io/swagger/swagger-codegen-cli/2.3.1/swagger-codegen-cli-2.3.1.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 13.6M  100 13.6M    0     0  1369k      0  0:00:10  0:00:10 --:--:-- 2362k
+building '/nix/store/chw6zmm2kx9znps8pgxn5d1jcjqjlw5l-swagger-codegen-2.3.1.drv'...
+installing
+/nix/store/hcswgznrgcx0mddmlsjk4l296zqy71sb-swagger-codegen-2.3.1
 ```
