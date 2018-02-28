@@ -1,40 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scanbd: 1.4.4 -> 1.5.1
-Date: Wed, 28 Feb 2018 03:50:14 +0000
-Message-ID: <36013.patch.33c20b4bf95f@nixpkgs.nixlore.dev>
-In-Reply-To: <36013@nixpkgs.nixlore.dev>
-References: <36013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
+Date: Wed, 28 Feb 2018 03:50:21 +0000
+Message-ID: <35842.c369112752@nixpkgs.nixlore.dev>
+In-Reply-To: <35842@nixpkgs.nixlore.dev>
+References: <35842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36013/commits/33c20b4bf95faeab8ca6d71f8b961fd91a72e82b
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#issuecomment-369112752
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35842&attempt_id=82b7c750-8a8a-424e-83f5-c119183173b0)
 
-- built on NixOS
-- found 1.5.1 with grep in /nix/store/liydcxfgnz54imzgmgkzbc2g6k0awxkm-scanbd-1.5.1
-- found 1.5.1 in filename of file in /nix/store/liydcxfgnz54imzgmgkzbc2g6k0awxkm-scanbd-1.5.1
----
- pkgs/tools/graphics/scanbd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/scanbd/default.nix b/pkgs/tools/graphics/scanbd/default.nix
-index ba376af1c3cd..402628f0fc8f 100644
---- a/pkgs/tools/graphics/scanbd/default.nix
-+++ b/pkgs/tools/graphics/scanbd/default.nix
-@@ -3,10 +3,10 @@
- 
- stdenv.mkDerivation rec {
-   name = "scanbd-${version}";
--  version = "1.4.4";
-+  version = "1.5.1";
- 
-   src = fetchurl {
--    sha256 = "07a59jk9b2hh49v5lcpckp64f5lny9sq8h0h2p2jcs9cqazf6q9s";
-+    sha256 = "0pvy4qirfjdfm8aj6x5rkbgl7hk3jfa2s21qkk8ic5dqfjjab75n";
-     url = "mirror://sourceforge/scanbd/${name}.tgz";
-   };
- 
+Partial log (click to expand)
+```
+Requirement already satisfied: XStatic-jQuery in /nix/store/37iahdr8zz996a3i57v56mpwg9wmw0md-python3.6-XStatic-jQuery-1.10.2.1/lib/python3.6/site-packages (from XStatic-jquery-ui==1.12.0.1)
+Installing collected packages: XStatic-jquery-ui
+Successfully installed XStatic-jquery-ui-1.12.0.1
+/build/XStatic-jquery-ui-1.12.0.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/12ylfn6xwxknnpwzyp2id0qv25dpq77y-python3.6-XStatic-jquery-ui-1.12.0.1
+strip is /nix/store/viv0il4zpdqj4p7yamwbmn2k9pb8dcnv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/12ylfn6xwxknnpwzyp2id0qv25dpq77y-python3.6-XStatic-jquery-ui-1.12.0.1/lib
+patching script interpreter paths in /nix/store/12ylfn6xwxknnpwzyp2id0qv25dpq77y-python3.6-XStatic-jquery-ui-1.12.0.1
+checking for references to /build in /nix/store/12ylfn6xwxknnpwzyp2id0qv25dpq77y-python3.6-XStatic-jquery-ui-1.12.0.1...
+```
