@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2018.02.08 -> 2018.02.22
-Date: Wed, 28 Feb 2018 18:18:17 +0000
-Message-ID: <36101.c369332397@nixpkgs.nixlore.dev>
-In-Reply-To: <36101@nixpkgs.nixlore.dev>
-References: <36101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zap: 2.5.0 -> 2.7.0
+Date: Wed, 28 Feb 2018 18:18:35 +0000
+Message-ID: <36103.c369332496@nixpkgs.nixlore.dev>
+In-Reply-To: <36103@nixpkgs.nixlore.dev>
+References: <36103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36101#issuecomment-369332397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36103#issuecomment-369332496
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36101&attempt_id=cf6280ef-cf24-44ba-b3b8-f3f46697520f)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36103&attempt_id=d59f33de-e7e9-4425-8e5e-fa4744bbcb19)
 
 Partial log (click to expand)
 ```
-these paths will be fetched (2.24 MiB download, 12.49 MiB unpacked):
-  /nix/store/0bw4jq3wq4sd0np7ynxmgy7gz71h5208-youtube-dl-2018.02.22
-  /nix/store/6y7gfq74k02429g0kv23l8zm9i7v1jgv-phantomjs-2.1.1
-  /nix/store/72918z3scrhd19cgqwzihn4ip82ihn17-atomicparsley-0.9.6
-  /nix/store/99lll7vlic88yp43n3l44jncyf0j9g5y-rtmpdump-2015-12-30
-copying path '/nix/store/72918z3scrhd19cgqwzihn4ip82ihn17-atomicparsley-0.9.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/99lll7vlic88yp43n3l44jncyf0j9g5y-rtmpdump-2015-12-30' from 'https://cache.nixos.org'...
-copying path '/nix/store/6y7gfq74k02429g0kv23l8zm9i7v1jgv-phantomjs-2.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/0bw4jq3wq4sd0np7ynxmgy7gz71h5208-youtube-dl-2018.02.22' from 'https://cache.nixos.org'...
-/nix/store/0bw4jq3wq4sd0np7ynxmgy7gz71h5208-youtube-dl-2018.02.22
+Package ‘oraclejdk-8u161’ in /var/lib/gc-of-borg/nix-test-rs-31/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-31/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:71 has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
