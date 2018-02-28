@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thttpd: 2.27 -> 2.28
-Date: Wed, 28 Feb 2018 10:56:18 +0000
-Message-ID: <36057.c369203545@nixpkgs.nixlore.dev>
-In-Reply-To: <36057@nixpkgs.nixlore.dev>
-References: <36057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Test-Pod-No404s: init at 0.02
+Date: Wed, 28 Feb 2018 11:11:34 +0000
+Message-ID: <36113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36057#issuecomment-369203545
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36113
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36057&attempt_id=b586cec7-e04e-431b-9c4d-76a1c627df2c)
+###### Motivation for this change
+Add Test::Pod::No404s module from CPAN.
 
-Partial log (click to expand)
-```
-sm: exit status 1
-syncing
-sm: running command: sync
-sm: exit status 0
-test script finished in 238.12s
-cleaning up
-killing sm (pid 596)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-smokeping.drv-0/vde1.ctl': Directory not empty
-/nix/store/pzq6ahschv19rvjfm9ybxxc4zm2gi3h9-vm-test-run-smokeping
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36113
+base-commit: f4f904f9389bdf1e85fe4da7d06546ab0a1e3bea
