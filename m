@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdkafka: 0.9.5 -> 0.11.3
-Date: Wed, 28 Feb 2018 03:36:03 +0000
-Message-ID: <35991.patch.32cecea9600e@nixpkgs.nixlore.dev>
-In-Reply-To: <35991@nixpkgs.nixlore.dev>
-References: <35991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] povray: 3.7.0.4 -> 3.7.0.7
+Date: Wed, 28 Feb 2018 03:36:31 +0000
+Message-ID: <35973.c369110779@nixpkgs.nixlore.dev>
+In-Reply-To: <35973@nixpkgs.nixlore.dev>
+References: <35973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35991/commits/32cecea9600ec0ab260d5c034508baa19bd32727
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35973#issuecomment-369110779
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35973&attempt_id=21e5dc21-bffc-4e2c-b71c-9b3a7a230eef)
 
-- built on NixOS
-- found 0.11.3 with grep in /nix/store/z53qgvkdj04v2wspk7ril70qy1ckwh8k-rdkafka-0.11.3
-- found 0.11.3 in filename of file in /nix/store/z53qgvkdj04v2wspk7ril70qy1ckwh8k-rdkafka-0.11.3
-
-cc "@boothead @wkennington"
----
- pkgs/development/libraries/rdkafka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
-index ff017279dc64..bb43a49235bd 100644
---- a/pkgs/development/libraries/rdkafka/default.nix
-+++ b/pkgs/development/libraries/rdkafka/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "rdkafka-${version}";
--  version = "0.9.5";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "edenhill";
-     repo = "librdkafka";
-     rev = "v${version}";
--    sha256 = "0yp8vmj3yc564hcmhx46ssyn8qayywnsrg4wg67qk6jw967qgwsn";
-+    sha256 = "17ghq0kzk2fdpxhr40xgg3s0p0n0gkvd0d85c6jsww3mj8v5xd14";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Partial log (click to expand)
+```
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7/bin 
+patching script interpreter paths in /nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7
+/nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7/share/povray-3.7/scripts/portfolio.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7/share/povray-3.7/scripts/allanim.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7/share/povray-3.7/scripts/render_anim.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7/share/povray-3.7/scripts/render_scene.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7/share/povray-3.7/scripts/allscene.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-povray-3.7.0.7.drv-0 in /nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7...
+/nix/store/rk5yid5v5bb50v4pxzfwdl72939m1djr-povray-3.7.0.7
+```
