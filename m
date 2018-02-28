@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
-Date: Wed, 28 Feb 2018 16:41:32 +0000
-Message-ID: <36119.rc171307757@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 16:42:11 +0000
+Message-ID: <36119.rc171307998@nixpkgs.nixlore.dev>
 In-Reply-To: <36119.rc171304047@nixpkgs.nixlore.dev>
 References: <36119@nixpkgs.nixlore.dev> <36119.rc171304047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r171307757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r171307998
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    email = "david@izquierdofernandez.com";
 > +    githu
 
-`raskin` → `7c6f434c`
+GitHub is really weird today.
