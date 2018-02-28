@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smcroute: 2.3.1 -> 2.4.0
-Date: Wed, 28 Feb 2018 03:56:01 +0000
-Message-ID: <36024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smcroute: 2.3.1 -> 2.4.0
+Date: Wed, 28 Feb 2018 03:56:02 +0000
+Message-ID: <36024.patch.7664351a2cf1@nixpkgs.nixlore.dev>
+In-Reply-To: <36024@nixpkgs.nixlore.dev>
+References: <36024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36024/commits/7664351a2cf184eb7a4cb12a96f7bc85eac22faa
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,7 +30,27 @@ Semi-automatic update. These checks were performed:
 - found 2.4.0 in filename of file in /nix/store/7i72915zqm0xq840hj0qr6ff57syljc9-smcroute-2.4.0
 
 cc "@fpletz"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36024
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+ pkgs/servers/smcroute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/smcroute/default.nix b/pkgs/servers/smcroute/default.nix
+index d9a4f4733f73..b1d614bc5cf0 100644
+--- a/pkgs/servers/smcroute/default.nix
++++ b/pkgs/servers/smcroute/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "smcroute-${version}";
+-  version = "2.3.1";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "troglobit";
+     repo = "smcroute";
+     rev = version;
+-    sha256 = "0a1sgf9p39gbfrh7bhfg1hjqa6y18i7cig7bffmv7spqnvb50zx5";
++    sha256 = "12xwdwvl9h269armwak7grm4g944j2c89srha4lqx2zndx1ycg1r";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
