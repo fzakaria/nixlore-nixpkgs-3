@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srelay: 0.4.8b6 -> 0.4.8
-Date: Wed, 28 Feb 2018 04:25:27 +0000
-Message-ID: <36033.c369117558@nixpkgs.nixlore.dev>
-In-Reply-To: <36033@nixpkgs.nixlore.dev>
-References: <36033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stfl: 0.22 -> 0.24
+Date: Wed, 28 Feb 2018 04:25:37 +0000
+Message-ID: <36035.c369117583@nixpkgs.nixlore.dev>
+In-Reply-To: <36035@nixpkgs.nixlore.dev>
+References: <36035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36033#issuecomment-369117558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36035#issuecomment-369117583
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36033&attempt_id=5e4a8cbe-8bfd-4b34-9281-f185547c97e9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36035&attempt_id=06790832-3b9a-497e-8adc-dd38aebe7012)
 
 Partial log (click to expand)
 ```
-gcc init.o readconf.o util.o socks.o relay.o main.o auth-pwd.o get-bind.o -lcrypt  -pthread -o srelay
-installing
+install -m 644 libstfl.so.0.24 /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24""/lib
+ln -fs libstfl.so.0.24 /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24""/lib/libstfl.so
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0wb5vj0zlgl16yfzs26r11f3r7767w4v-srelay-0.4.8
-shrinking /nix/store/0wb5vj0zlgl16yfzs26r11f3r7767w4v-srelay-0.4.8/bin/srelay
+shrinking RPATHs of ELF executables and libraries in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24
+shrinking /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24/lib/libstfl.so.0.24
 strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0wb5vj0zlgl16yfzs26r11f3r7767w4v-srelay-0.4.8/bin 
-patching script interpreter paths in /nix/store/0wb5vj0zlgl16yfzs26r11f3r7767w4v-srelay-0.4.8
-checking for references to /tmp/nix-build-srelay-0.4.8.drv-0 in /nix/store/0wb5vj0zlgl16yfzs26r11f3r7767w4v-srelay-0.4.8...
-/nix/store/0wb5vj0zlgl16yfzs26r11f3r7767w4v-srelay-0.4.8
+stripping (with command strip and flags -S) in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24/lib 
+patching script interpreter paths in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24
+checking for references to /tmp/nix-build-stfl-0.24.drv-0 in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24...
+/nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24
 ```
