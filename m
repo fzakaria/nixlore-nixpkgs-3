@@ -1,33 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml: 4.06.0 -> 4.06.1
-Date: Wed, 28 Feb 2018 18:52:08 +0000
-Message-ID: <36138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml: 4.06.0 -> 4.06.1
+Date: Wed, 28 Feb 2018 18:52:09 +0000
+Message-ID: <36138.patch.d2d1f52ff4a1@nixpkgs.nixlore.dev>
+In-Reply-To: <36138@nixpkgs.nixlore.dev>
+References: <36138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36138/commits/d2d1f52ff4a1da9261efc8bd330317f185805f37
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ocaml/4.06.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36138
-base-commit: f1dd205c4e5ac28931ae8cdcde9d3c9a8ed2a0f5
+diff --git a/pkgs/development/compilers/ocaml/4.06.nix b/pkgs/development/compilers/ocaml/4.06.nix
+index b913d169e97a..b54b8a6288fe 100644
+--- a/pkgs/development/compilers/ocaml/4.06.nix
++++ b/pkgs/development/compilers/ocaml/4.06.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+   major_version = "4";
+   minor_version = "06";
+-  patch_version = "0";
+-  sha256 = "1dy542yfnnw10zvh5s9qzswliq11mg7l0bcyss3501qw3vwvadhj";
++  patch_version = "1";
++  sha256 = "1n3pygfssd6nkrq876wszm5nm3v4605q4k16a66h1nmq9wvf01vg";
+ 
+   # If the executable is stipped it does not work
+   dontStrip = true;
