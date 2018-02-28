@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ola: 0.10.5 -> 0.10.6
-Date: Wed, 28 Feb 2018 02:13:05 +0000
-Message-ID: <35929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ola: 0.10.5 -> 0.10.6
+Date: Wed, 28 Feb 2018 02:13:06 +0000
+Message-ID: <35929.patch.1409fb25e687@nixpkgs.nixlore.dev>
+In-Reply-To: <35929@nixpkgs.nixlore.dev>
+References: <35929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35929/commits/1409fb25e687d92c5278e53f8744f0a8511dd9bc
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -94,7 +96,27 @@ Semi-automatic update. These checks were performed:
 - found 0.10.6 in filename of file in /nix/store/vsgqasz32h5fmhmka4s357yf5341bmh0-ola-0.10.6
 
 cc "@globin"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/35929
-base-commit: 4ae133f45a52651ce98476c555ed36393dda21ea
+ pkgs/applications/misc/ola/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ola/default.nix b/pkgs/applications/misc/ola/default.nix
+index 499653b14359..9e460bf2611a 100644
+--- a/pkgs/applications/misc/ola/default.nix
++++ b/pkgs/applications/misc/ola/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ola-${version}";
+-  version = "0.10.5";
++  version = "0.10.6";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenLightingProject";
+     repo = "ola";
+     rev = version;
+-    sha256 = "1296iiq8fxbvv8sghpj3nambfmixps48dd77af0gpwf7hmjjm8al";
++    sha256 = "1qazhkcakvzkf1dvav0alk33aaklawf8vckgwpf6fvwf7g2kyh63";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook bison flex pkgconfig perl ];
