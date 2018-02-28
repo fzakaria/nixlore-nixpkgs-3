@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Leftover -I${efivar}/include/efivar CFLAGS
-Date: Wed, 28 Feb 2018 23:07:42 +0000
-Message-ID: <35011.closed.1519859262@nixpkgs.nixlore.dev>
-In-Reply-To: <35011@nixpkgs.nixlore.dev>
-References: <35011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] stubby: init at 0.2.1
+Date: Wed, 28 Feb 2018 23:43:33 +0000
+Message-ID: <34975.c369423090@nixpkgs.nixlore.dev>
+In-Reply-To: <34975@nixpkgs.nixlore.dev>
+References: <34975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35011
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34975#issuecomment-369423090
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I didnt merge this...
