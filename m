@@ -1,12 +1,10 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdo: 0.5.6 -> 0.5.7
-Date: Wed, 28 Feb 2018 04:30:39 +0000
-Message-ID: <36095.patch.b2273254449b@nixpkgs.nixlore.dev>
-In-Reply-To: <36095@nixpkgs.nixlore.dev>
-References: <36095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xidel: 0.8.4 -> 0.9.6
+Date: Wed, 28 Feb 2018 04:30:58 +0000
+Message-ID: <36096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36095/commits/b2273254449b2aff75e98dc69764a38682e0b179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36096
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,33 +13,17 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- ran `/nix/store/qbdnwwzhmilpjybrw73nn632d531w2n3-xdo-0.5.7/bin/xdo -h` got 0 exit code
-- ran `/nix/store/qbdnwwzhmilpjybrw73nn632d531w2n3-xdo-0.5.7/bin/xdo -v` and found version 0.5.7
-- found 0.5.7 with grep in /nix/store/qbdnwwzhmilpjybrw73nn632d531w2n3-xdo-0.5.7
-- found 0.5.7 in filename of file in /nix/store/qbdnwwzhmilpjybrw73nn632d531w2n3-xdo-0.5.7
+- ran `/nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6/bin/xidel -h` got 0 exit code
+- ran `/nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6/bin/xidel --help` got 0 exit code
+- ran `/nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6/bin/xidel -V` and found version 0.9.6
+- ran `/nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6/bin/xidel -v` and found version 0.9.6
+- ran `/nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6/bin/xidel --version` and found version 0.9.6
+- ran `/nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6/bin/xidel -h` and found version 0.9.6
+- ran `/nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6/bin/xidel --help` and found version 0.9.6
+- found 0.9.6 in filename of file in /nix/store/1fxha1zsb54kakf7y59a8sqdav71lvgr-xidel-0.9.6
 
-cc "@meisternu"
+cc "@bjornfor"
+
 ---
- pkgs/tools/misc/xdo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/xdo/default.nix b/pkgs/tools/misc/xdo/default.nix
-index b3c97207b1d6..c33e01fa0e71 100644
---- a/pkgs/tools/misc/xdo/default.nix
-+++ b/pkgs/tools/misc/xdo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-    name = "xdo-${version}";
--   version = "0.5.6";
-+   version = "0.5.7";
- 
-    src = fetchFromGitHub {
-      owner = "baskerville";
-      repo = "xdo";
-      rev = version;
--     sha256 = "1i8xlsp36ji7cvyh66ajqsf59hxpwm0xvnn9laq7nbajcx3qqlnh";
-+     sha256 = "1h3jrygcjjbavdbkpx2hscsf0yf97gk487lzjdlvymd7dxdv9hy9";
-    };
- 
-    makeFlags = "PREFIX=$(out)";
+GitHub: https://github.com/NixOS/nixpkgs/pull/36096
+base-commit: 1e4ac41b570f27f6a557fc09e365be9d7e043441
