@@ -1,29 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readosm: 1.0.0b -> 1.1.0
-Date: Wed, 28 Feb 2018 03:47:05 +0000
-Message-ID: <35993.c369112307@nixpkgs.nixlore.dev>
-In-Reply-To: <35993@nixpkgs.nixlore.dev>
-References: <35993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sawfish: 1.12.0 -> 1.12.90
+Date: Wed, 28 Feb 2018 03:48:46 +0000
+Message-ID: <36011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35993#issuecomment-369112307
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36011
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35993&attempt_id=d92d83fa-d2a2-41b3-85c6-d92ef5d0f3db)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘readosm-1.1.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/readosm/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish --help` got 0 exit code
+- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish --version` and found version 1.12.90
+- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/sawfish --help` and found version 1.12.90
+- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-wrapped --help` got 0 exit code
+- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-wrapped --version` and found version 1.12.90
+- ran `/nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90/bin/.sawfish-wrapped --help` and found version 1.12.90
+- found 1.12.90 with grep in /nix/store/yhvv6999gbqbjv952yk54g41flzsa8ca-sawfish-1.12.90
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+cc "@AndersonTorres"
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36011
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
