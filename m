@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostinato: 0.8 -> 0.9
-Date: Wed, 28 Feb 2018 02:40:43 +0000
-Message-ID: <35944.c369101873@nixpkgs.nixlore.dev>
-In-Reply-To: <35944@nixpkgs.nixlore.dev>
-References: <35944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspades: 0.1.1b -> 0.1.2
+Date: Wed, 28 Feb 2018 02:41:39 +0000
+Message-ID: <35941.c369102058@nixpkgs.nixlore.dev>
+In-Reply-To: <35941@nixpkgs.nixlore.dev>
+References: <35941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35944#issuecomment-369101873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35941#issuecomment-369102058
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35944&attempt_id=f3701b30-5599-47ec-a535-b02511c0c44f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35941&attempt_id=e9852285-ea23-4bac-a89f-a6346dabf207)
 
 Partial log (click to expand)
 ```
-Package ‘wireshark-qt-2.4.4’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/networking/sniffers/wireshark/default.nix:69 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+-- Installing: /nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2/share/applications/openspades.desktop
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2
+shrinking /nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2/bin/openspades
+gzipping man pages under /nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2/bin 
+patching script interpreter paths in /nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2
+checking for references to /tmp/nix-build-openspades-0.1.2.drv-0 in /nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2...
+/nix/store/8s6lwg583x8867mjc29znp9a1cdiqdri-openspades-0.1.2
 ```
