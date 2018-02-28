@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ostinato: 0.8 -> 0.9
-Date: Wed, 28 Feb 2018 02:25:41 +0000
-Message-ID: <35944.patch.f030781be92f@nixpkgs.nixlore.dev>
-In-Reply-To: <35944@nixpkgs.nixlore.dev>
-References: <35944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxproxy: 3.5.0.32 -> 3.5.0.33
+Date: Wed, 28 Feb 2018 02:26:17 +0000
+Message-ID: <35928.c369099351@nixpkgs.nixlore.dev>
+In-Reply-To: <35928@nixpkgs.nixlore.dev>
+References: <35928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35944/commits/f030781be92f3b51ff3b45930027e322b1f2c0de
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35928#issuecomment-369099351
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35928&attempt_id=16bf9072-ff3d-4833-b7f3-303a091a5421)
 
-- built on NixOS
-- found 0.9 with grep in /nix/store/k19kx1lh4211srqcgnrwq7yfkvqclf9m-ostinato-0.9
-- found 0.9 in filename of file in /nix/store/k19kx1lh4211srqcgnrwq7yfkvqclf9m-ostinato-0.9
+Partial log (click to expand)
+```
+Package ‘nxproxy-3.5.0.33’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/admin/nxproxy/default.nix:24 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@rick68"
----
- pkgs/applications/networking/ostinato/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/applications/networking/ostinato/default.nix b/pkgs/applications/networking/ostinato/default.nix
-index f2b7a4a4e999..b3a1c1a23b37 100644
---- a/pkgs/applications/networking/ostinato/default.nix
-+++ b/pkgs/applications/networking/ostinato/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name    = "ostinato-${version}";
--  version = "0.8";
-+  version = "0.9";
- 
-   src = fetchFromGitHub  {
-     owner  = "pstavirs";
-     repo   = "ostinato";
-     rev    = "v${version}";
--    sha256 = "1b5a5gypcy9i03mj6md3lkrq05rqmdyhfykrr1z0sv8n3q48xca3";
-+    sha256 = "109gxj6djdsk7rp1nxpx39kfi75xfl9p9qgffh1cpcdpbsbvq5bx";
-   };
- 
-   ostinatoIcon = fetchurl {
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
