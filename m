@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shc: 3.9.3 -> 3.9.6
-Date: Wed, 28 Feb 2018 03:54:16 +0000
-Message-ID: <36020.patch.9648aebf11ae@nixpkgs.nixlore.dev>
-In-Reply-To: <36020@nixpkgs.nixlore.dev>
-References: <36020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: 1.6.5 -> 1.6.6
+Date: Wed, 28 Feb 2018 03:54:35 +0000
+Message-ID: <36003.c369113348@nixpkgs.nixlore.dev>
+In-Reply-To: <36003@nixpkgs.nixlore.dev>
+References: <36003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36020/commits/9648aebf11ae7b00aaef458bd61dc79cb1b628a0
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36003#issuecomment-369113348
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36003&attempt_id=b97c46ba-f505-43f4-8507-670af96e8443)
 
-- built on NixOS
-- ran `/nix/store/9gwfzrfmah4n4lf69anhqgxrj0p9f77l-shc-3.9.6/bin/shc -h` got 0 exit code
-- ran `/nix/store/9gwfzrfmah4n4lf69anhqgxrj0p9f77l-shc-3.9.6/bin/shc --help` got 0 exit code
-- ran `/nix/store/9gwfzrfmah4n4lf69anhqgxrj0p9f77l-shc-3.9.6/bin/shc -h` and found version 3.9.6
-- ran `/nix/store/9gwfzrfmah4n4lf69anhqgxrj0p9f77l-shc-3.9.6/bin/shc --help` and found version 3.9.6
-- found 3.9.6 with grep in /nix/store/9gwfzrfmah4n4lf69anhqgxrj0p9f77l-shc-3.9.6
-- found 3.9.6 in filename of file in /nix/store/9gwfzrfmah4n4lf69anhqgxrj0p9f77l-shc-3.9.6
----
- pkgs/tools/security/shc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/shc/default.nix b/pkgs/tools/security/shc/default.nix
-index 5348ecce6479..9c7b24be69c9 100644
---- a/pkgs/tools/security/shc/default.nix
-+++ b/pkgs/tools/security/shc/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "shc-${version}";
--  version = "3.9.3";
-+  version = "3.9.6";
-   rev = "${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "neurobin";
-     repo = "shc";
--    sha256 = "00fqzg4a0f4kp4wr8swhi5zqds3gh3gf7cgi1cipn16av0818xsa";
-+    sha256 = "07l6m24ivjnvbglxkx9mvarpzc453qrlq5ybkyz7jdilh481aj33";
-   };
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+shrinking /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/bin/rspamadm
+shrinking /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/bin/rspamc
+shrinking /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/bin/rspamd
+shrinking /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/lib/rspamd/librspamd-actrie.so
+gzipping man pages under /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/lib  /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/bin 
+patching script interpreter paths in /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6
+/nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6/bin/rspamd_stats: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/s029gmjpgvm776wfb56naqny9qja9339-perl-5.24.3/bin/perl"
+checking for references to /tmp/nix-build-rspamd-1.6.6.drv-0 in /nix/store/9amnrkqxnjyf4fj463dglp0cvkf5wh52-rspamd-1.6.6...
+```
