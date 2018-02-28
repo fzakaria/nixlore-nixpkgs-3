@@ -1,17 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
-Date: Wed, 28 Feb 2018 15:55:04 +0000
-Message-ID: <36119.c369284586@nixpkgs.nixlore.dev>
-In-Reply-To: <36119@nixpkgs.nixlore.dev>
-References: <36119@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 15:59:38 +0000
+Message-ID: <36119.rc171293150@nixpkgs.nixlore.dev>
+In-Reply-To: <36119.rc171271543@nixpkgs.nixlore.dev>
+References: <36119@nixpkgs.nixlore.dev> <36119.rc171271543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#issuecomment-369284586
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r171293150
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's why I suggested merging #34842 first
+> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+> @@ -1,799 +1,3946 @@
+> [...]
+> +  disassembler = {
+> +    email = "disasm@gmail.com";
+> +    github = "disassembler";
+> +    name = "Samuel Leathers";
+> +  };
+> +  dizfer = {
+> +    email = "david@izquierdofernandez.com";
+> +    githu
 
-The problem with that commit is that lots of github handles are simply wrong, because the maintainer names don’t translate. So we are going to mention lots of non-nixos people.
+ok
