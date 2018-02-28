@@ -1,15 +1,20 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.exa fails to compile on macOS
-Date: Wed, 28 Feb 2018 19:24:15 +0000
-Message-ID: <36140.c369353160@nixpkgs.nixlore.dev>
-In-Reply-To: <36140@nixpkgs.nixlore.dev>
-References: <36140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] callCabal2nix: Fix filtering for non-cleanSourceable sources.
+Date: Wed, 28 Feb 2018 19:24:21 +0000
+Message-ID: <36141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36140#issuecomment-369353160
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36141
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~The issue on exa's issue tracker for this is ogham/exa#353~~
+What was here before wasn't correct anyway, and now it works in
+restricted mode.
+
+Fixes #35207
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36141
+base-commit: edf0a762117c589eece24b5cbcef11f0ebcc9011
