@@ -1,65 +1,63 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.aiohttp-jinja2: init at 0.16.0
-Date: Wed, 28 Feb 2018 05:49:23 +0000
-Message-ID: <36108.patch.2ca4e73fbaea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.sseclient: init at 0.0.19
+Date: Wed, 28 Feb 2018 05:49:24 +0000
+Message-ID: <36108.patch.91456c67059e@nixpkgs.nixlore.dev>
 In-Reply-To: <36108@nixpkgs.nixlore.dev>
 References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/2ca4e73fbaea47e94b9c3f76572d962f7e1deb03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/91456c67059e7921fb2c255a210fcf0fac50efdb
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiohttp-jinja2/default.nix | 26 +++++++++++++++++++
+ .../python-modules/sseclient/default.nix      | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-jinja2/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sseclient/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohttp-jinja2/default.nix b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
+diff --git a/pkgs/development/python-modules/sseclient/default.nix b/pkgs/development/python-modules/sseclient/default.nix
 new file mode 100644
-index 000000000000..7b3bd6bbcc52
+index 000000000000..9ac04e18e4f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, buildPythonPackage, fetchPypi, aiohttp, jinja2, pytest, pytest-aiohttp }:
++++ b/pkgs/development/python-modules/sseclient/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, requests, six
++, backports_unittest-mock, pluggy, pytest, pytestrunner }:
 +
 +buildPythonPackage rec {
-+  pname = "aiohttp-jinja2";
-+  version = "0.16.0";
++  pname = "sseclient";
++  version = "0.0.19";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ps182yrc5g9ph55927a7ssqx6m9kx0bivfxpaj8sa3znrdkl94d";
++    sha256 = "7a2ea3f4c8525ae9a677bc8193df5db88e23bcaafcc34938a1ee665975703a9f";
 +  };
 +
-+  propagatedBuildInputs = [ aiohttp jinja2 ];
++  propagatedBuildInputs = [ requests six ];
 +
-+  checkInputs = [ pytest pytest-aiohttp ];
++  checkInputs = [ backports_unittest-mock pytest pytestrunner ];
 +
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  meta = with lib; {
-+    description = "Jinja2 support for aiohttp";
-+    homepage = https://github.com/aio-libs/aiohttp_jinja2;
-+    license = licenses.asl20;
++  meta = with stdenv.lib; {
++    description = "Client library for reading Server Sent Event streams";
++    homepage = https://github.com/btubbs/sseclient;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0fb4e9cd8057..fb0eb31be5c5 100644
+index fb0eb31be5c5..15b1b3eaa493 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -430,6 +430,8 @@ in {
+@@ -21173,6 +21173,8 @@ EOF
  
-   aiohttp-cors = callPackage ../development/python-modules/aiohttp/cors.nix { };
+   spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
  
-+  aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
++  sseclient = callPackage ../development/python-modules/sseclient { };
 +
-   alabaster = callPackage ../development/python-modules/alabaster {};
+   textacy = callPackage ../development/python-modules/textacy { };
  
-   alembic = callPackage ../development/python-modules/alembic {};
+   pyemd  = callPackage ../development/python-modules/pyemd { };
