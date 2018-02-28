@@ -1,29 +1,51 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bbc2" <bbc2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkvtoolnix: 20.0.0. -> 21.0.0
-Date: Wed, 28 Feb 2018 22:55:47 +0000
-Message-ID: <36145.c369412832@nixpkgs.nixlore.dev>
-In-Reply-To: <36145@nixpkgs.nixlore.dev>
-References: <36145@nixpkgs.nixlore.dev>
+Subject: fish: Could not set up terminal
+Date: Wed, 28 Feb 2018 22:56:20 +0000
+Message-ID: <36146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36145#issuecomment-369412832
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36146
+X-GitHub-Login: bbc2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36145&attempt_id=f10316a2-b334-4e06-9b37-6e1a4ddb297e)
+## Issue description
 
-Partial log (click to expand)
+After logging into my host via SSH, I get the following output despite `rxvt_unicode.terminfo` being installed system-wide:
 ```
-Package ‘mkvtoolnix-21.0.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/video/mkvtoolnix/default.nix:53 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+<W> fish: Could not set up terminal.
+<W> fish: TERM environment variable set to 'rxvt-unicode-256color'.
+<W> fish: Check that this terminal type is supported on this system.
+<W> fish: Using fallback terminal type 'ansi'.
+Welcome to fish, the friendly interactive shell
 ```
+Subsequent invocations of fish (`fish`, `sudo -s`) are not affected unless `rxvt_unicode.terminfo` is removed (in which case the warning appears twice instead of once on initial SSH login).
+
+### Steps to reproduce
+
+Use the following configuration:
+```
+users.extraUsers.<username> = {
+  shell = pkgs.fish;
+  [...]
+};
+environment.systemPackages = with pkgs; [
+  rxvt_unicode.terminfo
+];
+programs.fish.enable = true;
+```
+Then, connect to the machine using SSH from `urxvt` (rxvt-unicode) or `termite`.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.84, NixOS, 17.09.3094.211309626af (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3094.211309626af"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36146
