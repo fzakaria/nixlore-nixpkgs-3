@@ -1,21 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
-Date: Wed, 28 Feb 2018 07:06:32 +0000
-Message-ID: <36108.rc171157553@nixpkgs.nixlore.dev>
-In-Reply-To: <36108.patch.33e16997b98d@nixpkgs.nixlore.dev>
-References: <36108@nixpkgs.nixlore.dev> <36108.patch.33e16997b98d@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 07:07:52 +0000
+Message-ID: <36108.c369142278@nixpkgs.nixlore.dev>
+In-Reply-To: <36108@nixpkgs.nixlore.dev>
+References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#discussion_r171157553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-369142278
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -629,16 +629,15 @@ in {
->    arrow = callPackage ../development/python-modules/arrow { };
->  
->    async = buildPythonPackage rec {
-
-If that's okay, I'd ask you to move the package to development/python-modules.
+@peterhoeg Do you have an idea for a simple test involving AppDaemon that could be added to https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/home-assistant.nix?
