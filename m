@@ -1,30 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Help welcome (but not required) for finishing LibreOffice 6.0 update or improving LO package
-Date: Wed, 28 Feb 2018 08:20:34 +0000
-Message-ID: <36111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccache: 3.3.5 -> 3.4.1
+Date: Wed, 28 Feb 2018 08:25:50 +0000
+Message-ID: <36110.rc171169987@nixpkgs.nixlore.dev>
+In-Reply-To: <36110.patch.dba71d8659db@nixpkgs.nixlore.dev>
+References: <36110@nixpkgs.nixlore.dev> <36110.patch.dba71d8659db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36111
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36110#discussion_r171169987
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need a new LibreOffice Fresh before 18.03.
+> diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+> @@ -1,18 +1,23 @@
+> -{ stdenv, fetchurl, fetchpatch, runCommand, zlib, makeWrapper }:
+> +{ stdenv, fetchurl, fetchpatch, runCommand, perl, gcc, zlib, makeWrapper }:
 
-I have a good chance of doing it in time, but in case anyone wants to speed the things up without re-doing all that I have done…
-
-I think I can already make it build, but the tests fail. Rebuilds take a lot of background time, and I am not ready to commit foreground (human) time to doing detailed `nix-shell` debugging right now.
-
-The current problem is that the LibreOffice test suite complains about no fonts being available despite `FONTCONFIG_FILE` being set. I haven't finished building with Liberation fonts added to the font configuration yet.
-
-If someone wants to suggest some changes or try to take over, my current state is in the branch https://github.com/7c6f434c/nixpkgs/tree/libreoffice-6
-
-The source list generator fixes are already in `master` because they are purely additive.
-
-I will likely fix the issues myself… eventually, but help appreciated.
-
-Also, if someone wants to propose any changes like a fix for the `.desktop` files, now is a good time.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36111
+Is there a particular reason why gcc is a native build input? gcc should be part of stdenv.
