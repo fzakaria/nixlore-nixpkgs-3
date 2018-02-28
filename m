@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-client: 6.1.0 -> 6.1.5
-Date: Wed, 28 Feb 2018 04:03:40 +0000
-Message-ID: <36015.c369114599@nixpkgs.nixlore.dev>
-In-Reply-To: <36015@nixpkgs.nixlore.dev>
-References: <36015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strongswan: 5.6.1 -> 5.6.2
+Date: Wed, 28 Feb 2018 04:03:52 +0000
+Message-ID: <36036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36015#issuecomment-369114599
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36036
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36015&attempt_id=e23f50c9-7a41-48da-af62-4ace855c7f80)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘seafile-client-6.1.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/networking/seafile-client/default.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/pki -h` got 0 exit code
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/pki --help` got 0 exit code
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/pki -h` and found version 5.6.2
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/pki --help` and found version 5.6.2
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/charon-cmd --help` got 0 exit code
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/charon-cmd --version` and found version 5.6.2
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/charon-cmd --help` and found version 5.6.2
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/ipsec --help` got 0 exit code
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/ipsec --version` and found version 5.6.2
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/ipsec version` and found version 5.6.2
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/swanctl -h` got 0 exit code
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/swanctl --help` got 0 exit code
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/swanctl -h` and found version 5.6.2
+- ran `/nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2/bin/swanctl --help` and found version 5.6.2
+- found 5.6.2 with grep in /nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2
+- found 5.6.2 in filename of file in /nix/store/jd04xpik9zwmy39nh0axfss0m4hmw8yv-strongswan-5.6.2
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36036
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
