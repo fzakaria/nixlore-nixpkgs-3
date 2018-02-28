@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snort: 2.9.8.2 -> 2.9.11.1
-Date: Wed, 28 Feb 2018 04:14:46 +0000
-Message-ID: <36026.c369116133@nixpkgs.nixlore.dev>
-In-Reply-To: <36026@nixpkgs.nixlore.dev>
-References: <36026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundtouch: 1.9.2 -> 2.0.0
+Date: Wed, 28 Feb 2018 04:15:39 +0000
+Message-ID: <36028.c369116245@nixpkgs.nixlore.dev>
+In-Reply-To: <36028@nixpkgs.nixlore.dev>
+References: <36028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36026#issuecomment-369116133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36028#issuecomment-369116245
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36026&attempt_id=6d8eea8f-c437-4ca0-8425-0312aeee6d95)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36028&attempt_id=76a944db-a380-4350-8e1b-ecba91f25fa0)
 
 Partial log (click to expand)
 ```
-Package ‘snort-2.9.11.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/networking/ids/snort/default.nix:24 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+make[1]: Leaving directory '/tmp/nix-build-soundtouch-2.0.0.drv-0/soundtouch'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0
+shrinking /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0/bin/soundstretch
+shrinking /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0/lib/libSoundTouch.so.1.0.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0/lib  /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0/bin 
+patching script interpreter paths in /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0
+checking for references to /tmp/nix-build-soundtouch-2.0.0.drv-0 in /nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0...
+/nix/store/mccg5fjzlk40fic8crh6mj0nknwmr774-soundtouch-2.0.0
 ```
