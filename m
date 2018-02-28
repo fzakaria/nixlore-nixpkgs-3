@@ -1,18 +1,21 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to handle optional dependencies not available on the given (host) platform?
-Date: Wed, 28 Feb 2018 01:09:14 +0000
-Message-ID: <35906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msilbc: 2.0.3 -> 2.1.2
+Date: Wed, 28 Feb 2018 01:50:21 +0000
+Message-ID: <35907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35906
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35907
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example: `strace` optionally depends on `libunwind`, which hasn't yet been ported to `RISC-V`. Do we want the `strace` build expression to explicitly say `optional libunwind.supportsTarget libunwind`, or do we want the `libunwind` expression to simply be `null` on unsupported systems? Or is there another alternative?
+Semi-automatic update. These checks were performed:
 
-@Ericson2314 @bgamari @dtzWill (we need @nixpkgs-cross...)
+- built on NixOS
+- found 2.1.2 with grep in /nix/store/382shdj4qs6hl916ycw7ai4c7xz1sd40-msilbc-2.1.2
+- found 2.1.2 in filename of file in /nix/store/382shdj4qs6hl916ycw7ai4c7xz1sd40-msilbc-2.1.2
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/35906
+GitHub: https://github.com/NixOS/nixpkgs/pull/35907
+base-commit: 79c876b1e59b433fe8cebf445749f6f784809886
