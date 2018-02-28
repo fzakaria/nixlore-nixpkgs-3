@@ -1,40 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcllib: 1.18 -> 1.19
-Date: Wed, 28 Feb 2018 04:09:18 +0000
-Message-ID: <36046.patch.381dc7b2e13e@nixpkgs.nixlore.dev>
-In-Reply-To: <36046@nixpkgs.nixlore.dev>
-References: <36046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: 4.5.0 -> 4.6.0
+Date: Wed, 28 Feb 2018 04:09:24 +0000
+Message-ID: <36022.c369115378@nixpkgs.nixlore.dev>
+In-Reply-To: <36022@nixpkgs.nixlore.dev>
+References: <36022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36046/commits/381dc7b2e13e25cadf2cbbd27453f918ee73bf23
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36022#issuecomment-369115378
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36022&attempt_id=3286abe1-f15a-4b00-b4bc-5cddabff80f8)
 
-- built on NixOS
-- found 1.19 with grep in /nix/store/6125kc5ryhd9vxwf6j7bbdv57ajsi2hs-tcllib-1.19
----
- pkgs/development/libraries/tcllib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partial log (click to expand)
+```
+Package ‘sleuthkit-4.6.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/system/sleuthkit/default.nix:27 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-diff --git a/pkgs/development/libraries/tcllib/default.nix b/pkgs/development/libraries/tcllib/default.nix
-index 75b811df30c3..6ffbe5dc60c5 100644
---- a/pkgs/development/libraries/tcllib/default.nix
-+++ b/pkgs/development/libraries/tcllib/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "tcllib-${version}";
--  version = "1.18";
-+  version = "1.19";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/tcllib/tcllib-${version}.tar.gz";
--    sha256 = "05dmrk9qsryah2n17z6z85dj9l9lfyvnsd7faw0p9bs1pp5pwrkj";
-+    sha256 = "173abxaazdmf210v651708ab6h7xhskvd52krxk6ifam337qgzh1";
-   };
- 
-   passthru = {
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
