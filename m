@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] padthv1: 0.8.5 -> 0.8.6
-Date: Wed, 28 Feb 2018 02:44:20 +0000
-Message-ID: <35946.c369102524@nixpkgs.nixlore.dev>
-In-Reply-To: <35946@nixpkgs.nixlore.dev>
-References: <35946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pamixer: 1.3 -> 1.3.1
+Date: Wed, 28 Feb 2018 02:44:34 +0000
+Message-ID: <35949.c369102564@nixpkgs.nixlore.dev>
+In-Reply-To: <35949@nixpkgs.nixlore.dev>
+References: <35949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35946#issuecomment-369102524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35949#issuecomment-369102564
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35946&attempt_id=33a4c934-b656-4cb1-ac69-b8e6af432ba1)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35949&attempt_id=6a5aead8-226b-4356-afa5-a63ded824940)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6/lib/lv2/padthv1.lv2/padthv1_ui.so
-shrinking /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6/lib/lv2/padthv1.lv2/padthv1.so
-shrinking /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6/lib/libpadthv1.so.0.8.6
-gzipping man pages under /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6/lib  /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6/bin 
-patching script interpreter paths in /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6
-checking for references to /tmp/nix-build-padthv1-0.8.6.drv-0 in /nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6...
-postPatchMkspecs
-/nix/store/qym51fhm41wgvcfjx3r36n9ldh5y25qv-padthv1-0.8.6
+Package ‘pamixer-1.3.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/audio/pamixer/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
