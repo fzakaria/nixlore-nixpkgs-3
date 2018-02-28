@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: 2.2.4 -> 2.3.0
-Date: Wed, 28 Feb 2018 19:36:51 +0000
-Message-ID: <36133.c369357126@nixpkgs.nixlore.dev>
-In-Reply-To: <36133@nixpkgs.nixlore.dev>
-References: <36133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.6 -> 5.2.8
+Date: Wed, 28 Feb 2018 19:54:51 +0000
+Message-ID: <36127.c369362571@nixpkgs.nixlore.dev>
+In-Reply-To: <36127@nixpkgs.nixlore.dev>
+References: <36127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36133#issuecomment-369357126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36127#issuecomment-369362571
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36133&attempt_id=be82a7d7-9d68-4d04-814a-d8e617fb7f9a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36127&attempt_id=cd05cb6c-73f4-4b9e-a62d-370f076cab7f)
 
 Partial log (click to expand)
 ```
-[ 72%] Built target testcsvparser_autogen
-[ 73%] Built target testcsvparser
-[ 74%] Automatic MOC, UIC and RCC for target testmerge
-[ 74%] Built target testmerge_autogen
-[ 74%] Built target testmerge
-[ 74%] Automatic MOC, UIC and RCC for target testkdbx4
-[ 74%] Built target testkdbx4_autogen
-[ 76%] Built target testkdbx4
-building of '/nix/store/nzdknsyi8pjfj8j20kkcmqrwbjz1wfx6-keepassxc-2.3.0.drv' timed out after 3600 seconds
-[31;1merror:[0m build of '/nix/store/nzdknsyi8pjfj8j20kkcmqrwbjz1wfx6-keepassxc-2.3.0.drv' failed
+strange: no string table
+shrinking /nix/store/94gaaa48lzk945wk2p43phcg69rlxiah-virtualbox-5.2.8/libexec/virtualbox/VBoxExtPackHelperApp
+shrinking /nix/store/94gaaa48lzk945wk2p43phcg69rlxiah-virtualbox-5.2.8/libexec/virtualbox/VBoxXPCOMIPCD
+shrinking RPATHs of ELF executables and libraries in /nix/store/cka0nq6blvh40fpz8kdxvix31nby7h57-virtualbox-5.2.8-modsrc
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/cka0nq6blvh40fpz8kdxvix31nby7h57-virtualbox-5.2.8-modsrc
+/nix/store/cka0nq6blvh40fpz8kdxvix31nby7h57-virtualbox-5.2.8-modsrc/build_in_tmp: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-virtualbox-5.2.8.drv-0 in /nix/store/cka0nq6blvh40fpz8kdxvix31nby7h57-virtualbox-5.2.8-modsrc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/cka0nq6blvh40fpz8kdxvix31nby7h57-virtualbox-5.2.8-modsrc
+postPatchMkspecs
 ```
