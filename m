@@ -1,46 +1,29 @@
-From: "Adam Ruzicka" <a.ruzicka@outlook.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hg-git: 0.8.10 -> 0.8.11
-Date: Wed, 28 Feb 2018 22:28:45 +0000
-Message-ID: <36144.patch.98c8e99da86f@nixpkgs.nixlore.dev>
-In-Reply-To: <36144@nixpkgs.nixlore.dev>
-References: <36144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.0.0rc3 -> 7.0.1
+Date: Wed, 28 Feb 2018 22:31:52 +0000
+Message-ID: <36124.c369406722@nixpkgs.nixlore.dev>
+In-Reply-To: <36124@nixpkgs.nixlore.dev>
+References: <36124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36144/commits/98c8e99da86f2cb1fdaa0da65de1453d694a8b92
-X-GitHub-Login: adamruzicka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36124#issuecomment-369406722
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.8.10 is not compatible with mercurial-4.5
----
- pkgs/top-level/python-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36124&attempt_id=bc858eaf-c8ea-4925-b7a9-35fb752dee93)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a62945849a9..a4b6ddacf802 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7183,12 +7183,12 @@ in {
- 
-   hg-git = buildPythonPackage rec {
-     name = "hg-git-${version}";
--    version = "0.8.10";
-+    version = "0.8.11";
-     disabled = isPy3k;
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/h/hg-git/${name}.tar.gz";
--      sha256 = "03dzcs4l7hzq59sgjhngxgmi34xfyd7jcxyjl0f68rwq8b1yqrp3";
-+      sha256 = "08kw1sj3sq1q1571hwkc51w20ks9ysmlg93pcnmd6gr66bz02dyn";
-     };
- 
-     propagatedBuildInputs = with self; [ dulwich ];
-@@ -7197,6 +7197,7 @@ in {
-       description = "Push and pull from a Git server using Mercurial";
-       homepage = http://hg-git.github.com/;
-       maintainers = with maintainers; [ koral ];
-+      license = stdenv.lib.licenses.gpl2;
-     };
-   };
- 
+Partial log (click to expand)
+```
+[5067/17378] CXX obj/third_party/libyuv/libyuv_neon/rotate_neon.o
+[5068/17378] CXX obj/third_party/libyuv/libyuv_internal/planar_functions.o
+[5069/17378] CXX obj/third_party/libyuv/libyuv_internal/rotate_common.o
+[5070/17378] CXX obj/third_party/libyuv/libyuv_internal/cpu_id.o
+[5071/17378] CXX obj/third_party/libyuv/libyuv_neon/scale_neon64.o
+[5072/17378] CXX obj/third_party/libyuv/libyuv_neon/rotate_neon64.o
+building of '/nix/store/pwq8dpxp76ka2jri87bdhn2hclq3l5q7-qtwebengine-5.10.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/41ydmq7dpjjdkzli60ba95bly8nyydg6-python2.7-PyQt-5.10.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/4irscbn0s4sgivjg8pi2cnpc7j6jm10k-tribler-7.0.1.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/4irscbn0s4sgivjg8pi2cnpc7j6jm10k-tribler-7.0.1.drv' failed
+```
