@@ -1,46 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtaudio: 4.1.2 -> 5.0.0
-Date: Wed, 28 Feb 2018 03:43:43 +0000
-Message-ID: <36005.patch.d37b43f434e5@nixpkgs.nixlore.dev>
-In-Reply-To: <36005@nixpkgs.nixlore.dev>
-References: <36005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: 0.9.5 -> 0.11.3
+Date: Wed, 28 Feb 2018 03:43:51 +0000
+Message-ID: <35991.c369111868@nixpkgs.nixlore.dev>
+In-Reply-To: <35991@nixpkgs.nixlore.dev>
+References: <35991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36005/commits/d37b43f434e5752bdcd2262365dcfedd15b622b5
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35991#issuecomment-369111868
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35991&attempt_id=2a262db0-1760-46d7-b17d-fa0b45e4de2c)
 
-- built on NixOS
-- found 5.0.0 with grep in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
-- found 5.0.0 in filename of file in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
-
-cc "@magnetophon"
----
- pkgs/development/libraries/audio/rtaudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/audio/rtaudio/default.nix b/pkgs/development/libraries/audio/rtaudio/default.nix
-index 326572996b48..1df696c0ec64 100644
---- a/pkgs/development/libraries/audio/rtaudio/default.nix
-+++ b/pkgs/development/libraries/audio/rtaudio/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2,  alsaLib, rtmidi }:
- 
- stdenv.mkDerivation rec {
--  version = "4.1.2";
-+  version = "5.0.0";
-   name = "rtaudio-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "thestk";
-     repo = "rtaudio";
-     rev = "${version}";
--    sha256 = "09j84l9l3q0g238z5k89rm8hgk0i1ir8917an7amq474nwjp80pq";
-+    sha256 = "0jkqnhc2pq31nmq4daxhmqdjgv2qi4ib27hwms2r5zhnmvvzlr67";
-   };
- 
-   buildInputs = [ autoconf automake libtool libjack2 alsaLib rtmidi ];
+Partial log (click to expand)
+```
+	install -d $DESTDIR/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib/pkgconfig ; \
+	install -m 0644 rdkafka++.pc $DESTDIR/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib/pkgconfig \
+) ; \
+(cd $DESTDIR/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib && ln -sf librdkafka++.1.dylib librdkafka++.dylib)
+make[1]: Leaving directory '/private/tmp/nix-build-rdkafka-0.11.3.drv-0/source/src-cpp'
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib
+patching script interpreter paths in /nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3
+/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3
+```
