@@ -1,39 +1,27 @@
-From: "georgewhewell" <georgerw@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtlwifi: 2017-07-18 -> 2018-02-17
-Date: Wed, 28 Feb 2018 15:29:58 +0000
-Message-ID: <36128.patch.890c0dbe47a0@nixpkgs.nixlore.dev>
-In-Reply-To: <36128@nixpkgs.nixlore.dev>
-References: <36128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-gtk: init at 0.1.1
+Date: Wed, 28 Feb 2018 15:30:54 +0000
+Message-ID: <36109.rc171282520@nixpkgs.nixlore.dev>
+In-Reply-To: <36109.patch.6ef317bb7ca3@nixpkgs.nixlore.dev>
+References: <36109@nixpkgs.nixlore.dev> <36109.patch.6ef317bb7ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36128/commits/890c0dbe47a021acc3735066d41ff0ff2e04d27c
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36109#discussion_r171282520
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtlwifi_new/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    repo = "neovim-gtk";
+> +    rev = "30b7fc87e1e92ac2bb102fd6af6a960fc75017ac";
+> +    sha256 = "14yy611b6pgy3qay0g1nnwss66xckz0ljw7ixpsqbwi0imjvda27";
+> +  };
+> +
+> +  nativeBuildInputs = [ wrapGAppsHook ];
+> +
+> +  propagatedBuildInputs= [
 
-diff --git a/pkgs/os-specific/linux/rtlwifi_new/default.nix b/pkgs/os-specific/linux/rtlwifi_new/default.nix
-index 4bf3ef82978e..b29b1f639cf7 100644
---- a/pkgs/os-specific/linux/rtlwifi_new/default.nix
-+++ b/pkgs/os-specific/linux/rtlwifi_new/default.nix
-@@ -6,13 +6,13 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
- 
- in stdenv.mkDerivation rec {
-   name = "rtlwifi_new-${version}";
--  version = "2017-07-18";
-+  version = "2018-02-17";
- 
-   src = fetchFromGitHub {
-     owner = "lwfinger";
-     repo = "rtlwifi_new";
--    rev = "a24cb561b4d23187ea103255336daa7ca88791a7";
--    sha256 = "1w9rx5wafcp1vc4yh7lj332bv78szl6gmx3ckr8yl6c39alqcv0d";
-+    rev = "0588ac0cc5f530e7764705416370b70d3c2afedc";
-+    sha256 = "1vs8rfw19lcs04bapa97zlnl5x0kf02sdw5ik0hdm27wgk0z969m";
-   };
- 
-   hardeningDisable = [ "pic" "format" ];
+This definitely should not be propagated – the `wrapGAppsHook` will take care of it.
