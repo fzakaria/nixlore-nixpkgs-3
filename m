@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitvcs: 0.16 -> 0.17.1
-Date: Wed, 28 Feb 2018 03:31:29 +0000
-Message-ID: <35987.c369110030@nixpkgs.nixlore.dev>
-In-Reply-To: <35987@nixpkgs.nixlore.dev>
-References: <35987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pioneer: 20171001 -> 20180203
+Date: Wed, 28 Feb 2018 03:31:43 +0000
+Message-ID: <35966.c369110061@nixpkgs.nixlore.dev>
+In-Reply-To: <35966@nixpkgs.nixlore.dev>
+References: <35966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35987#issuecomment-369110030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35966#issuecomment-369110061
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35987&attempt_id=91fa17f2-6411-478b-94d6-300571df0a62)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35966&attempt_id=f103ae8e-5f3f-455c-ba92-b1d4511f082d)
 
 Partial log (click to expand)
 ```
-Package ‘rabbitvcs-0.17.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/version-management/rabbitvcs/default.nix:36 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+make[1]: Leaving directory '/tmp/nix-build-pioneer-20180203.drv-0/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cdss984bbgybydbx2y0vsih49759cigd-pioneer-20180203
+shrinking /nix/store/cdss984bbgybydbx2y0vsih49759cigd-pioneer-20180203/bin/pioneer
+shrinking /nix/store/cdss984bbgybydbx2y0vsih49759cigd-pioneer-20180203/bin/modelcompiler
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cdss984bbgybydbx2y0vsih49759cigd-pioneer-20180203/bin 
+patching script interpreter paths in /nix/store/cdss984bbgybydbx2y0vsih49759cigd-pioneer-20180203
+checking for references to /tmp/nix-build-pioneer-20180203.drv-0 in /nix/store/cdss984bbgybydbx2y0vsih49759cigd-pioneer-20180203...
+/nix/store/cdss984bbgybydbx2y0vsih49759cigd-pioneer-20180203
 ```
