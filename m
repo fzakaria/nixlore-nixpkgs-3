@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xpdf is broken on darwin
-Date: Wed, 28 Feb 2018 15:36:18 +0000
-Message-ID: <34907.c369277908@nixpkgs.nixlore.dev>
-In-Reply-To: <34907@nixpkgs.nixlore.dev>
-References: <34907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Switch to Nix 2.0
+Date: Wed, 28 Feb 2018 16:08:20 +0000
+Message-ID: <34636.rc171296177@nixpkgs.nixlore.dev>
+In-Reply-To: <34636.rc167273899@nixpkgs.nixlore.dev>
+References: <34636@nixpkgs.nixlore.dev> <34636.rc167273899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34907#issuecomment-369277908
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636#discussion_r171296177
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose qt should be disabled on macOS then.
+> diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
+> @@ -0,0 +1,60 @@
+> [...]
+> +fi
+> +
+> +mkdir -m 0755 -p "$mountPoint/dev"
+> +mount --rbind /dev "$mountPoint/dev"
+> +
+> +# Run the activation script. Set $LOCALE_ARCHIVE to supress some Perl locale warnings.
+> +LOCALE_ARCHIVE=$system/sw/lib/locale/locale-archive chroot "$mountPoint" "$system/activate" >&2 || true
+> +
+
+Yeah that would be nice.
