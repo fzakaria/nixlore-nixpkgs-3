@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtaudio: 4.1.2 -> 5.0.0
-Date: Wed, 28 Feb 2018 03:58:52 +0000
-Message-ID: <36005.c369113947@nixpkgs.nixlore.dev>
-In-Reply-To: <36005@nixpkgs.nixlore.dev>
-References: <36005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sabnzbd: 1.2.1 -> 2.3.2
+Date: Wed, 28 Feb 2018 03:59:00 +0000
+Message-ID: <36007.c369113972@nixpkgs.nixlore.dev>
+In-Reply-To: <36007@nixpkgs.nixlore.dev>
+References: <36007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36005#issuecomment-369113947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36007#issuecomment-369113972
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36005&attempt_id=a3eed8a2-2822-49c3-8faa-0797f9983cc7)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36007&attempt_id=db143851-fa87-4c6f-bcca-f48c5cfabe3f)
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/tmp/nix-build-rtaudio-5.0.0.drv-0/source/tests'
-make[1]: Leaving directory '/tmp/nix-build-rtaudio-5.0.0.drv-0/source/tests'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
-shrinking /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0/lib/librtaudio.so.6.0.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0/lib 
-patching script interpreter paths in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
-checking for references to /tmp/nix-build-rtaudio-5.0.0.drv-0 in /nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0...
-/nix/store/sxxwa9mma9933vxb4w3d2szxjqx5w773-rtaudio-5.0.0
+Package ‘unrar-5.5.8’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/tools/archivers/unrar/default.nix:39 has an unfree license (‘unfreeRedistributable’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
