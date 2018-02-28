@@ -1,49 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sassc: 3.4.5 -> 3.4.8
-Date: Wed, 28 Feb 2018 03:46:03 +0000
-Message-ID: <36010.patch.10665a956da7@nixpkgs.nixlore.dev>
-In-Reply-To: <36010@nixpkgs.nixlore.dev>
-References: <36010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resolv_wrapper: 1.1.3 -> 1.1.5
+Date: Wed, 28 Feb 2018 03:46:42 +0000
+Message-ID: <35997.c369112248@nixpkgs.nixlore.dev>
+In-Reply-To: <35997@nixpkgs.nixlore.dev>
+References: <35997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36010/commits/10665a956da7d4b8113289aa46b6d4a8faf11f36
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35997#issuecomment-369112248
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35997&attempt_id=5efa307a-d160-4a7c-96bf-c29544fef660)
 
-- built on NixOS
-- ran `/nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8/bin/sassc -h` got 0 exit code
-- ran `/nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8/bin/sassc --help` got 0 exit code
-- ran `/nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8/bin/sassc -v` and found version 3.4.8
-- ran `/nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8/bin/sassc --version` and found version 3.4.8
-- ran `/nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8/bin/sassc -h` and found version 3.4.8
-- ran `/nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8/bin/sassc --help` and found version 3.4.8
-- found 3.4.8 with grep in /nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8
-- found 3.4.8 in filename of file in /nix/store/wwc3p4pi03aj49w3qgmp5sq8d1hx2h6f-sassc-3.4.8
+Partial log (click to expand)
+```
+Package ‘resolv_wrapper-1.1.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/resolv_wrapper/default.nix:14 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@codyopel @pjones"
----
- pkgs/development/tools/sassc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/development/tools/sassc/default.nix b/pkgs/development/tools/sassc/default.nix
-index eb82cf849660..326fa84f472a 100644
---- a/pkgs/development/tools/sassc/default.nix
-+++ b/pkgs/development/tools/sassc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "sassc-${version}";
--  version = "3.4.5";
-+  version = "3.4.8";
- 
-   src = fetchurl {
-     url = "https://github.com/sass/sassc/archive/${version}.tar.gz";
--    sha256 = "1xk4kmmvziz9sal3swpqa10q0s289xjpcz8aggmly8mvxvmngsi9";
-+    sha256 = "02lnibrl6zgczkhvz01bdp0d2b0rbl69dfv5mdnbr4l8km7sa7b1";
-   };
- 
-   patchPhase = ''
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
