@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] worker: 3.8.5 -> 3.15.0
-Date: Wed, 28 Feb 2018 04:29:39 +0000
-Message-ID: <36092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] worker: 3.8.5 -> 3.15.0
+Date: Wed, 28 Feb 2018 04:29:40 +0000
+Message-ID: <36092.patch.ab0360754064@nixpkgs.nixlore.dev>
+In-Reply-To: <36092@nixpkgs.nixlore.dev>
+References: <36092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36092/commits/ab03607540642e876811ac990fb408666e32fb02
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +27,25 @@ Semi-automatic update. These checks were performed:
 - found 3.15.0 in filename of file in /nix/store/r4nbmymh7w5xqig9szbc6rmw2ld2gc91-worker-3.15.0
 
 cc "@ndowens"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36092
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+ pkgs/applications/misc/worker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/worker/default.nix b/pkgs/applications/misc/worker/default.nix
+index 0d38f1b93e73..968539336a9c 100644
+--- a/pkgs/applications/misc/worker/default.nix
++++ b/pkgs/applications/misc/worker/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "worker-${version}";
+-  version = "3.8.5";
++  version = "3.15.0";
+ 
+   src = fetchurl {
+     url = "http://www.boomerangsworld.de/cms/worker/downloads/${name}.tar.gz";
+-    sha256 = "1xy02jdf60wg2jycinl6682xg4zvphdj80f8xgs26ip45iqgkmvw";
++    sha256 = "0baaxa10jnf4nralhjdi7525wd1wj0161z2ixz1j5pb0rl38brl8";
+   };
+ 
+   buildInputs = [ libX11 ];
