@@ -1,42 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaarli: 0.9.2 -> 0.9.5
-Date: Wed, 28 Feb 2018 03:52:28 +0000
-Message-ID: <36018.patch.e9466c16519e@nixpkgs.nixlore.dev>
-In-Reply-To: <36018@nixpkgs.nixlore.dev>
-References: <36018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 0.16 -> 1.0.3
+Date: Wed, 28 Feb 2018 03:52:41 +0000
+Message-ID: <35992.c369113059@nixpkgs.nixlore.dev>
+In-Reply-To: <35992@nixpkgs.nixlore.dev>
+References: <35992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36018/commits/e9466c16519e5cdde335ea0f7f6c31af2ddbae35
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35992#issuecomment-369113059
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35992&attempt_id=b0211dbd-3dba-43d7-8713-64597580338c)
 
-- built on NixOS
-- found 0.9.5 with grep in /nix/store/y80qhglfgb3f2c3zjdn3sz2kqj5v24w8-shaarli-0.9.5
-
-cc "@schneefux"
----
- pkgs/servers/web-apps/shaarli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/shaarli/default.nix b/pkgs/servers/web-apps/shaarli/default.nix
-index a74221cfbd33..4c4cd21cddf4 100644
---- a/pkgs/servers/web-apps/shaarli/default.nix
-+++ b/pkgs/servers/web-apps/shaarli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "shaarli-${version}";
--  version = "0.9.2";
-+  version = "0.9.5";
- 
-   src = fetchurl {
-     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
--    sha256 = "07wn5pg7pkya8d4k2khp2jyvkdkmm5431fj1k0m1i5k65yyvfqzr";
-+    sha256 = "133ffxyw9bf61rky01d3rkkm34np5z4kwmgwx6ygshl83y0ylnwf";
-   };
- 
-   outputs = [ "out" "doc" ];
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/tmp/nix-build-re2c-1.0.3.drv-0/source/re2c'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/nakhmqvpq4y9jdqs0n974wqmasvsypp9-re2c-1.0.3
+shrinking /nix/store/nakhmqvpq4y9jdqs0n974wqmasvsypp9-re2c-1.0.3/bin/re2c
+gzipping man pages under /nix/store/nakhmqvpq4y9jdqs0n974wqmasvsypp9-re2c-1.0.3/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nakhmqvpq4y9jdqs0n974wqmasvsypp9-re2c-1.0.3/bin 
+patching script interpreter paths in /nix/store/nakhmqvpq4y9jdqs0n974wqmasvsypp9-re2c-1.0.3
+checking for references to /tmp/nix-build-re2c-1.0.3.drv-0 in /nix/store/nakhmqvpq4y9jdqs0n974wqmasvsypp9-re2c-1.0.3...
+/nix/store/nakhmqvpq4y9jdqs0n974wqmasvsypp9-re2c-1.0.3
+```
