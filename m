@@ -1,15 +1,32 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin: 0.15.1 -> 0.16.0
-Date: Wed, 28 Feb 2018 14:37:52 +0000
-Message-ID: <36121.c369258877@nixpkgs.nixlore.dev>
-In-Reply-To: <36121@nixpkgs.nixlore.dev>
-References: <36121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tribler: 7.0.0rc3 -> 7.0.1
+Date: Wed, 28 Feb 2018 14:42:12 +0000
+Message-ID: <36124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36121#issuecomment-369258877
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36124
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 Would you like to review?
+###### Motivation for this change
+Version bump to reflect official release of Tribler 7.0.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions. **Current version does not work on e.g. Debian, version bump has no effect**
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36124
+base-commit: 69285b5f132f5f58ccdac4e9aaf80749d5a2112c
