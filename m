@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zap: 2.5.0 -> 2.7.0
-Date: Wed, 28 Feb 2018 05:24:10 +0000
-Message-ID: <36103.c369125507@nixpkgs.nixlore.dev>
-In-Reply-To: <36103@nixpkgs.nixlore.dev>
-References: <36103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofree: 1.1.0 -> 1.1.1
+Date: Wed, 28 Feb 2018 05:24:22 +0000
+Message-ID: <36104.c369125534@nixpkgs.nixlore.dev>
+In-Reply-To: <36104@nixpkgs.nixlore.dev>
+References: <36104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36103#issuecomment-369125507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36104#issuecomment-369125534
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36103&attempt_id=cc366581-ab6a-47b2-ad03-11a5263cb675)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36104&attempt_id=276cfe44-952b-4d6b-85cd-70e56fef127d)
 
 Partial log (click to expand)
 ```
-ZAP_2.7.0/zap.sh
+gcc  -o zerofree zerofree.c -lext2fs
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7yw2vm6f6mpj22hyhhirz3ffdmcl58xq-zap-2.7.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/izfdcr9hld3rmcwcmvwfv9mc2pd414x3-zerofree-1.1.1
+shrinking /nix/store/izfdcr9hld3rmcwcmvwfv9mc2pd414x3-zerofree-1.1.1/bin/zerofree
 strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7yw2vm6f6mpj22hyhhirz3ffdmcl58xq-zap-2.7.0/bin 
-patching script interpreter paths in /nix/store/7yw2vm6f6mpj22hyhhirz3ffdmcl58xq-zap-2.7.0
-/nix/store/7yw2vm6f6mpj22hyhhirz3ffdmcl58xq-zap-2.7.0/bin/zap: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/7yw2vm6f6mpj22hyhhirz3ffdmcl58xq-zap-2.7.0/share/ZAP_2.7.0/zap.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-checking for references to /tmp/nix-build-zap-2.7.0.drv-0 in /nix/store/7yw2vm6f6mpj22hyhhirz3ffdmcl58xq-zap-2.7.0...
-/nix/store/7yw2vm6f6mpj22hyhhirz3ffdmcl58xq-zap-2.7.0
+stripping (with command strip and flags -S) in /nix/store/izfdcr9hld3rmcwcmvwfv9mc2pd414x3-zerofree-1.1.1/bin 
+patching script interpreter paths in /nix/store/izfdcr9hld3rmcwcmvwfv9mc2pd414x3-zerofree-1.1.1
+checking for references to /tmp/nix-build-zerofree-1.1.1.drv-0 in /nix/store/izfdcr9hld3rmcwcmvwfv9mc2pd414x3-zerofree-1.1.1...
+/nix/store/izfdcr9hld3rmcwcmvwfv9mc2pd414x3-zerofree-1.1.1
 ```
