@@ -1,15 +1,27 @@
-From: "bbc2" <bbc2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish: Could not set up terminal
-Date: Wed, 28 Feb 2018 23:03:51 +0000
-Message-ID: <36146.c369414695@nixpkgs.nixlore.dev>
-In-Reply-To: <36146@nixpkgs.nixlore.dev>
-References: <36146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
+Date: Wed, 28 Feb 2018 23:18:51 +0000
+Message-ID: <36122.rc171418171@nixpkgs.nixlore.dev>
+In-Reply-To: <36122@nixpkgs.nixlore.dev>
+References: <36122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36146#issuecomment-369414695
-X-GitHub-Login: bbc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r171418171
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried grabbing `fish` and `fish-foreign-env` from `unstable-18.03pre129076.831ef4756e3` but that didn't help.
+> diff --git a/pkgs/applications/networking/python-eduvpn-client/default.nix b/pkgs/applications/networking/python-eduvpn-client/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      --replace "/usr/local" "$out"
+> +  '';
+> +
+> +  checkInputs = with pythonPackages; [
+> +    pytest pytestrunner mock
+> +  ];
+> +
+> +  nativeBuildInputs = [ wrapGAppsHook ];
+
+`pytestrunner` needs to be moved here.
