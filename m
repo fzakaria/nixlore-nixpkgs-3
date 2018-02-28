@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pioneer: 20171001 -> 20180203
-Date: Wed, 28 Feb 2018 12:32:51 +0000
-Message-ID: <35966.c369225524@nixpkgs.nixlore.dev>
-In-Reply-To: <35966@nixpkgs.nixlore.dev>
-References: <35966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pjsip: 2.7.1 -> 2.7.2
+Date: Wed, 28 Feb 2018 12:39:16 +0000
+Message-ID: <35968.c369227003@nixpkgs.nixlore.dev>
+In-Reply-To: <35968@nixpkgs.nixlore.dev>
+References: <35968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35966#issuecomment-369225524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35968#issuecomment-369227003
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35966&attempt_id=f7abcd97-0479-4604-a714-8863cd68ea62)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35968&attempt_id=2b230672-7a39-44a8-a51f-de104a3d272d)
 
 Partial log (click to expand)
 ```
-Package ‘pioneer-20180203’ in /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/games/pioneer/default.nix:32 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+compilation terminated.
+make[3]: *** [/build/pjproject-2.7.2/build/rules.mak:163: output/libwebrtc-aarch64-unknown-linux-gnu/modules/audio_processing/aec/aec_core_sse2.o] Error 1
+make[3]: Leaving directory '/build/pjproject-2.7.2/third_party/build/webrtc'
+make[2]: *** [Makefile:89: libwebrtc-aarch64-unknown-linux-gnu.a] Error 2
+make[2]: Leaving directory '/build/pjproject-2.7.2/third_party/build/webrtc'
+make[1]: *** [Makefile:7: all] Error 1
+make[1]: Leaving directory '/build/pjproject-2.7.2/third_party/build'
+make: *** [Makefile:14: all] Error 1
+builder for '/nix/store/r23sm12dz1zw6ikq27ijy76j6mj12s63-pjsip-2.7.2.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/r23sm12dz1zw6ikq27ijy76j6mj12s63-pjsip-2.7.2.drv' failed
 ```
