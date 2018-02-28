@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_wrapper: 1.0.3 -> 1.1.3
-Date: Wed, 28 Feb 2018 02:11:44 +0000
-Message-ID: <35927.patch.addda1d4b8c2@nixpkgs.nixlore.dev>
-In-Reply-To: <35927@nixpkgs.nixlore.dev>
-References: <35927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanomsg: 1.0.0 -> 1.1.2
+Date: Wed, 28 Feb 2018 02:12:05 +0000
+Message-ID: <35915.c369096755@nixpkgs.nixlore.dev>
+In-Reply-To: <35915@nixpkgs.nixlore.dev>
+References: <35915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35927/commits/addda1d4b8c21ad80056bdf65d632eb6521d1754
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35915#issuecomment-369096755
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35915&attempt_id=2e0016a8-b0e2-48a8-aef1-5cbdab8fcfbd)
 
-- built on NixOS
-- found 1.1.3 with grep in /nix/store/bd1rzjn4xykl4pqdcv2klym37sc7kbgb-nss_wrapper-1.1.3
-- found 1.1.3 in filename of file in /nix/store/bd1rzjn4xykl4pqdcv2klym37sc7kbgb-nss_wrapper-1.1.3
-
-cc "@wkennington"
----
- pkgs/development/libraries/nss_wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss_wrapper/default.nix b/pkgs/development/libraries/nss_wrapper/default.nix
-index 9051d96eff79..969e7534eac4 100644
---- a/pkgs/development/libraries/nss_wrapper/default.nix
-+++ b/pkgs/development/libraries/nss_wrapper/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, cmake, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  name = "nss_wrapper-1.0.3";
-+  name = "nss_wrapper-1.1.3";
- 
-   src = fetchurl {
-     url = "mirror://samba/cwrap/${name}.tar.gz";
--    sha256 = "0bysdijvi9n0jk74iklbfhbp0kvv81a727lcfd5q03q2hkzjfm18";
-+    sha256 = "18rsaw8r8xwn5003arc7xw8iliwbmzxfxgacmp6lhsdwqla4rf69";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Partial log (click to expand)
+```
+-- Installing: /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2/include/nanomsg/bus.h
+-- Installing: /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2/bin/nanocat
+-- Installing: /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2/lib/pkgconfig/nanomsg.pc
+-- Installing: /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2/lib/libnanomsg.5.1.0.dylib
+-- Installing: /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2/lib/libnanomsg.dylib
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2/lib  /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2/bin
+patching script interpreter paths in /nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2
+/nix/store/fnxi96fshyc1lww2r17d4cg0f25ns9h0-nanomsg-1.1.2
+```
