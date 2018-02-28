@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peru: 1.1.0 -> 1.1.3
-Date: Wed, 28 Feb 2018 02:58:26 +0000
-Message-ID: <35957.c369104968@nixpkgs.nixlore.dev>
-In-Reply-To: <35957@nixpkgs.nixlore.dev>
-References: <35957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: 4.2.0 -> 4.8.2
+Date: Wed, 28 Feb 2018 03:04:27 +0000
+Message-ID: <35932.c369105963@nixpkgs.nixlore.dev>
+In-Reply-To: <35932@nixpkgs.nixlore.dev>
+References: <35932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35957#issuecomment-369104968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35932#issuecomment-369105963
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35957&attempt_id=79210bdb-ae30-454a-842d-1ef53c1ffc59)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35932&attempt_id=6ba10c05-f10e-4a14-b46b-047ef4658375)
 
 Partial log (click to expand)
 ```
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/hg/hg_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3"
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/noop_cache/noop_cache_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3"
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/empty/empty_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3"
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/print/print_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3"
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/rsync/rsync_plugin.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/curl/curl_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3"
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/lib/python3.6/site-packages/peru/resources/plugins/svn/svn_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3"
-checking for references to /tmp/nix-build-peru-1.1.3.drv-0 in /nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3...
-wrapping `/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3/bin/peru'...
-/nix/store/am3inbmcx4clhav76xvryzy9bs2laiwb-peru-1.1.3
+shrinking RPATHs of ELF executables and libraries in /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2
+shrinking /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2/bin/opencpn
+shrinking /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2/lib/opencpn/libgrib_pi.so
+shrinking /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2/lib/opencpn/libchartdldr_pi.so
+shrinking /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2/lib/opencpn/libdashboard_pi.so
+shrinking /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2/lib/opencpn/libwmm_pi.so
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2/lib  /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2/bin 
+patching script interpreter paths in /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2
+checking for references to /tmp/nix-build-opencpn-4.8.2.drv-0 in /nix/store/rx2zdc2i670vi31vb9bvlcb748h0b8bj-opencpn-4.8.2...
 ```
