@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netsniff-ng: 0.6.3 -> 0.6.4
-Date: Wed, 28 Feb 2018 02:03:50 +0000
-Message-ID: <35918.patch.330899632965@nixpkgs.nixlore.dev>
-In-Reply-To: <35918@nixpkgs.nixlore.dev>
-References: <35918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mopidy-iris: 3.12.4 -> 3.14.0
+Date: Wed, 28 Feb 2018 02:05:08 +0000
+Message-ID: <35853.c369095512@nixpkgs.nixlore.dev>
+In-Reply-To: <35853@nixpkgs.nixlore.dev>
+References: <35853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35918/commits/33089963296569a73cbb683bc22cf3c2e4091bc3
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35853#issuecomment-369095512
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35853&attempt_id=24c204bf-8618-4c39-b05b-b4b9448b76e0)
 
-- built on NixOS
-- ran `/nix/store/gazzj2la9diafgf11ay2a9pgvvwvjvd2-netsniff-ng-0.6.4/bin/mausezahn help` got 0 exit code
-- found 0.6.4 with grep in /nix/store/gazzj2la9diafgf11ay2a9pgvvwvjvd2-netsniff-ng-0.6.4
-- found 0.6.4 in filename of file in /nix/store/gazzj2la9diafgf11ay2a9pgvvwvjvd2-netsniff-ng-0.6.4
----
- pkgs/tools/networking/netsniff-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/netsniff-ng/default.nix b/pkgs/tools/networking/netsniff-ng/default.nix
-index aca7643e7ac3..60f7b647eea5 100644
---- a/pkgs/tools/networking/netsniff-ng/default.nix
-+++ b/pkgs/tools/networking/netsniff-ng/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "netsniff-ng-${version}";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   # Upstream recommends and supports git
-   src = fetchFromGitHub rec {
-     repo = "netsniff-ng";
-     owner = repo;
-     rev = "v${version}";
--    sha256 = "0g3105c5ha897bpwsnrp72gx4n61gspxmld594i37g8k7vwzny4l";
-+    sha256 = "0nip1gmzxq5kak41n0y0qzbhk2876fypk83q14ssy32fk49lxjly";
-   };
- 
-   patches = [ ./glibc-2.26.patch ];
+Partial log (click to expand)
+```
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.24.0-src/src/libsyntax_ext)
+building of '/nix/store/r0lzxfinfj4zpza29cvc9pj1sl28178r-rustc-1.24.0.drv' timed out after 3200 seconds
+cannot build derivation '/nix/store/pb2djlbc65vsdxms17jzkmikrqh9xq7s-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ikcfw3k6dq0sf3ll7q4smi6s590n929m-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5yq67z9hkzsp840g2m4mziaa16bn60h0-gst-plugins-bad-1.12.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ar3740wwpp3iiiw6d1fjd1rqq626zl5r-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/1g1l4xvhpfznzgcqryd1k2dgbb1dw6h4-mopidy-2.1.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/x7qki2gha2y2gzqgyy30jqmfvid7i1h0-mopidy-local-images-1.0.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/50ph2qxps37m8hkqnrx9zalfb5j4pid9-Mopidy-Iris-3.14.0.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/50ph2qxps37m8hkqnrx9zalfb5j4pid9-Mopidy-Iris-3.14.0.drv' failed
+```
