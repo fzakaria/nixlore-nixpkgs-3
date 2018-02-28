@@ -1,23 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wxmaxima: 17.10.1 -> 18.02.0
-Date: Wed, 28 Feb 2018 04:30:18 +0000
-Message-ID: <36094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 1.5.0 -> 1.5.2
+Date: Wed, 28 Feb 2018 04:30:19 +0000
+Message-ID: <36062.merged.1519792219@nixpkgs.nixlore.dev>
+In-Reply-To: <36062@nixpkgs.nixlore.dev>
+References: <36062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36094
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36062
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
-
-- built on NixOS
-- found 18.02.0 with grep in /nix/store/q3pav5f98v0imlk0bsr295k8xf2w8njr-wxmaxima-18.02.0
-- found 18.02.0 in filename of file in /nix/store/q3pav5f98v0imlk0bsr295k8xf2w8njr-wxmaxima-18.02.0
-
-cc "@peti"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36094
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+Merged into master as 1e4ac41b570f27f6a557fc09e365be9d7e043441.
