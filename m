@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 0.9.0 -> 0.9.4
-Date: Wed, 28 Feb 2018 06:46:24 +0000
-Message-ID: <36082.merged.1519800384@nixpkgs.nixlore.dev>
-In-Reply-To: <36082@nixpkgs.nixlore.dev>
-References: <36082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
+Date: Wed, 28 Feb 2018 06:47:44 +0000
+Message-ID: <36108.c369138737@nixpkgs.nixlore.dev>
+In-Reply-To: <36108@nixpkgs.nixlore.dev>
+References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36082
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-369138737
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00ff17909a795716898b359968cb5beb55266cb8.
+@grahamc - is this failure the same as #35659?
