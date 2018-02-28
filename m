@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reiser4progs: 1.1.0 -> 1.2.1
-Date: Wed, 28 Feb 2018 03:45:35 +0000
-Message-ID: <35995.c369112096@nixpkgs.nixlore.dev>
-In-Reply-To: <35995@nixpkgs.nixlore.dev>
-References: <35995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samplv1: 0.8.5 -> 0.8.6
+Date: Wed, 28 Feb 2018 03:45:38 +0000
+Message-ID: <36009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35995#issuecomment-369112096
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36009
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35995&attempt_id=487621eb-0bda-4866-ae88-da2b7a98d2a0)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘reiser4progs-1.2.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/filesystems/reiser4progs/default.nix:27 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- found 0.8.6 with grep in /nix/store/129kph83v0yw4jx5bgzb31127w3d1jwp-samplv1-0.8.6
+- found 0.8.6 in filename of file in /nix/store/129kph83v0yw4jx5bgzb31127w3d1jwp-samplv1-0.8.6
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+cc "@goibhniu"
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36009
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
