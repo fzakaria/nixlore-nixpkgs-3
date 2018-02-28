@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trytond: 4.2.1 -> 4.6.2
-Date: Wed, 28 Feb 2018 18:47:46 +0000
-Message-ID: <36067.c369341567@nixpkgs.nixlore.dev>
-In-Reply-To: <36067@nixpkgs.nixlore.dev>
-References: <36067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml: 4.06.0 -> 4.06.1
+Date: Wed, 28 Feb 2018 18:52:08 +0000
+Message-ID: <36138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36067#issuecomment-369341567
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36138
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36067&attempt_id=4365762f-6fc4-46e5-87e4-03c4020aa52d)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-test_null_ordering (trytond.tests.test_modelsql.ModelSQLTestCase)
-Test NULL ordering ... ok
-test_required_field_missing (trytond.tests.test_modelsql.ModelSQLTestCase)
-Test error message when a required field is missing ... skipped 'SQLite not concerned because tryton don\'t set "NOT NULL"constraint: "ALTER TABLE" don\'t support NOT NULL constraintwithout default value'
+Update.
 
-----------------------------------------------------------------------
-Ran 266 tests in 3267.359s
+###### Things done
 
-OK (skipped=5)
-/nix/store/zi3mc8ypy6bv57jycmrq22s61ab5zpdp-trytond-4.6.2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36138
+base-commit: f1dd205c4e5ac28931ae8cdcde9d3c9a8ed2a0f5
