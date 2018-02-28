@@ -1,21 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidel: 0.8.4 -> 0.9.6
-Date: Wed, 28 Feb 2018 18:14:36 +0000
-Message-ID: <36096.c369331237@nixpkgs.nixlore.dev>
-In-Reply-To: <36096@nixpkgs.nixlore.dev>
-References: <36096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtitle: 0.3 -> 0.4.3
+Date: Wed, 28 Feb 2018 18:15:56 +0000
+Message-ID: <36097.c369331640@nixpkgs.nixlore.dev>
+In-Reply-To: <36097@nixpkgs.nixlore.dev>
+References: <36097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36096#issuecomment-369331237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36097#issuecomment-369331640
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36096&attempt_id=d72de3dc-46be-448b-98ad-69db2bcb0d17)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36097&attempt_id=d7afb27e-61af-432d-9ee2-168d2d363a5a)
 
 Partial log (click to expand)
 ```
-[31;1merror:[0m while evaluating the attribute 'src' of the derivation 'xidel-0.9.6' at [1m/var/lib/gc-of-borg/nix-test-rs-32/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-32/pkgs/stdenv/generic/make-derivation.nix[0m:148:11:
-xidel is not supported on aarch64-linux
+mkdir -p "/nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3/bin"
+cp -p xtitle "/nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3/bin"
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3
+shrinking /nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3/bin/xtitle
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3/bin
+patching script interpreter paths in /nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3
+checking for references to /build in /nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3...
+/nix/store/xx1pcm9w863qf988i4f0cwzj8gk872wn-xtitle-0.4.3
 ```
