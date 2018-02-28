@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-gtk: init at 0.1.1
-Date: Wed, 28 Feb 2018 18:52:38 +0000
-Message-ID: <36109.rc171347415@nixpkgs.nixlore.dev>
-In-Reply-To: <36109.rc171216696@nixpkgs.nixlore.dev>
-References: <36109@nixpkgs.nixlore.dev> <36109.rc171216696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tulip: 4.9.0 -> 5.1.0
+Date: Wed, 28 Feb 2018 18:52:54 +0000
+Message-ID: <36071.c369343327@nixpkgs.nixlore.dev>
+In-Reply-To: <36071@nixpkgs.nixlore.dev>
+References: <36071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36109#discussion_r171347415
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36071#issuecomment-369343327
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/neovim-gtk.nix b/pkgs/applications/editors/neovim/neovim-gtk.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  cargoSha256 = "0zpdsq96xffdcgi4b9s5gj0v0j4riqp0frqwqv8d4sczhlp2yq31";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "GTK ui for neovim written in rust using gtk-rs bindings. With ligatures support.";
-> +    homepage = https://github.com/daa84/neovim-gtk;
-> +    license = with licenses; [ gpl3 ];
-> +    platforms = platforms.all;
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36071&attempt_id=c408e2ce-0db6-4b74-ad3d-4231457837cc)
 
-I have not yet concrete ideas, how this could look like. But I have created the repository: https://github.com/nixos-users/NUR/tree/master
+Partial log (click to expand)
+```
+Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/planarlayout/MMCBBase.cpp.o
+Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/energybased/multilevelmixer/MMMExampleNiceLayout.cpp.o
+[ 18%] Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/abacus/variable.cpp.o
+[ 18%] Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/abacus/infeascon.cpp.o
+[ 18%] Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/abacus/conbranchrule.cpp.o
+[ 18%] Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/abacus/global.cpp.o
+[ 18%] Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/abacus/branchrule.cpp.o
+[ 18%] Building CXX object thirdparty/OGDF/CMakeFiles/OGDF-tulip-5.1.dir/src/ogdf/abacus/conclass.cpp.o
+building of '/nix/store/pgqxwb1bdqzq55r07g1ia3p6gwc121v2-tulip-5.1.0.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/pgqxwb1bdqzq55r07g1ia3p6gwc121v2-tulip-5.1.0.drv' failed
+```
