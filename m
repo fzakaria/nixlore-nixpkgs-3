@@ -1,57 +1,45 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] pythonPackages.miniupnpc: init at 2.0.2
-Date: Wed, 28 Feb 2018 05:49:29 +0000
-Message-ID: <36108.patch.b1d7d13e641b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] pythonPackages.async: uninit because deprecated
+Date: Wed, 28 Feb 2018 05:49:30 +0000
+Message-ID: <36108.patch.33e16997b98d@nixpkgs.nixlore.dev>
 In-Reply-To: <36108@nixpkgs.nixlore.dev>
 References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/b1d7d13e641b4db8f46959c29fd6644a3ec4f198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108/commits/33e16997b98d89fbe55ff44795db55df88b87fbf
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Citing from PyPI:
+DEPRECATION NOTE: Please do not use this library ! It’s not working correctly in python 3, and besides that might be called a failed experiment.
 ---
- .../python-modules/miniupnpc/default.nix       | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/miniupnpc/default.nix
+ pkgs/top-level/python-packages.nix | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/miniupnpc/default.nix b/pkgs/development/python-modules/miniupnpc/default.nix
-new file mode 100644
-index 000000000000..d267cb6a9762
---- /dev/null
-+++ b/pkgs/development/python-modules/miniupnpc/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "miniupnpc";
-+  version = "2.0.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ca94zz7sr2x57j218aypxqcwkr23n8js30f3yrvvqbg929nr93y";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "miniUPnP client";
-+    homepage = http://miniupnp.free.fr/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ peterhoeg ];
-+  };
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68a8ff360509..736c8b937670 100644
+index 736c8b937670..4d67ef23fb3e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2888,6 +2888,8 @@ in {
-     };
-   };
+@@ -630,20 +630,6 @@ in {
  
-+  miniupnpc = callPackage ../development/python-modules/miniupnpc {};
-+
-   mixpanel = buildPythonPackage rec {
-     version = "4.0.2";
-     name = "mixpanel-${version}";
+   arrow = callPackage ../development/python-modules/arrow { };
+ 
+-  async = buildPythonPackage rec {
+-    name = "async-0.6.1";
+-    disabled = isPy3k;
+-    meta.maintainers = with maintainers; [ ];
+-
+-    buildInputs = with self; [ pkgs.zlib ];
+-    doCheck = false;
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/a/async/${name}.tar.gz";
+-      sha256 = "1lfmjm8apy9qpnpbq8g641fd01qxh9jlya5g2d6z60vf8p04rla1";
+-    };
+-  };
+-
+   asynctest = callPackage ../development/python-modules/asynctest { };
+ 
+   async-timeout = callPackage ../development/python-modules/async_timeout { };
