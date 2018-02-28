@@ -1,23 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containers: automatically use user namespaces on supporting systems
-Date: Mon, 26 Feb 2018 19:45:16 +0000
-Message-ID: <28425.rc170712538@nixpkgs.nixlore.dev>
-In-Reply-To: <28425.rc135383269@nixpkgs.nixlore.dev>
-References: <28425@nixpkgs.nixlore.dev> <28425.rc135383269@nixpkgs.nixlore.dev>
+Subject: Re: uutils/coreutils
+Date: Wed, 28 Feb 2018 12:39:00 +0000
+Message-ID: <28114.closed.1519821540@nixpkgs.nixlore.dev>
+In-Reply-To: <28114@nixpkgs.nixlore.dev>
+References: <28114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28425#discussion_r170712538
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28114
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -123,7 +123,7 @@ let
->        EXIT_ON_REBOOT=1 \
->        exec ${config.systemd.package}/bin/systemd-nspawn \
->          --keep-unit \
-> -        -M "$INSTANCE" -D "$root" $extraFlags \
-> +        -M "$INSTANCE" -D "$root" -U $extraFlags \
-
-Guess we'll have to wait then...
+Closed.
