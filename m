@@ -1,23 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysbench: 1.0.6 -> 1.0.13
-Date: Wed, 28 Feb 2018 04:07:48 +0000
-Message-ID: <36043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrooge: 2.10.5 -> 2.11.0
+Date: Wed, 28 Feb 2018 04:07:49 +0000
+Message-ID: <36021.c369115150@nixpkgs.nixlore.dev>
+In-Reply-To: <36021@nixpkgs.nixlore.dev>
+References: <36021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36043
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36021#issuecomment-369115150
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36021&attempt_id=93a08d64-4f0d-40f1-9b77-d8815c715772)
 
-- built on NixOS
-- ran `/nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13/bin/sysbench --help` got 0 exit code
-- ran `/nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13/bin/sysbench --version` and found version 1.0.13
-- found 1.0.13 with grep in /nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13
-- found 1.0.13 in filename of file in /nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13
+Partial log (click to expand)
+```
+Package ‘kxmlgui-5.43.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/kde-frameworks/default.nix:94 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36043
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
