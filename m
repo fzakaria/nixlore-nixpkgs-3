@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vis: 0.3 -> 0.4
-Date: Wed, 28 Feb 2018 04:27:20 +0000
-Message-ID: <36085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vis: 0.3 -> 0.4
+Date: Wed, 28 Feb 2018 04:27:21 +0000
+Message-ID: <36085.patch.4a857f796867@nixpkgs.nixlore.dev>
+In-Reply-To: <36085@nixpkgs.nixlore.dev>
+References: <36085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36085/commits/4a857f796867978e0b4b3b193b73e939d8d78db8
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,7 +32,25 @@ Semi-automatic update. These checks were performed:
 - found 0.4 in filename of file in /nix/store/zr63rvkc5wimxwiwglp97yvdg71yj1jx-vis-0.4
 
 cc "@vrthra @ramkromberg"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36085
-base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
+ pkgs/applications/editors/vis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vis/default.nix b/pkgs/applications/editors/vis/default.nix
+index eef1746ff380..0db93f78781d 100644
+--- a/pkgs/applications/editors/vis/default.nix
++++ b/pkgs/applications/editors/vis/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "vis-${version}";
+-  version  = "0.3";
++  version  = "0.4";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+-    sha256 = "13xyyq30dg66v4azl2jvlyfyglxmc3r9p7p87vrganq0p6lmb0bk";
++    sha256 = "1crsg3ssqv4xix9z16hwl0zyx7hxk686s52zmrp7yfak3m5igf9k";
+     repo = "vis";
+     owner = "martanne";
+   };
