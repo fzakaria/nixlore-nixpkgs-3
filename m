@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stfl: 0.22 -> 0.24
-Date: Wed, 28 Feb 2018 04:22:37 +0000
-Message-ID: <36035.c369117160@nixpkgs.nixlore.dev>
-In-Reply-To: <36035@nixpkgs.nixlore.dev>
-References: <36035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: 5.6.1 -> 5.6.2
+Date: Wed, 28 Feb 2018 04:22:46 +0000
+Message-ID: <36036.c369117184@nixpkgs.nixlore.dev>
+In-Reply-To: <36036@nixpkgs.nixlore.dev>
+References: <36036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36035#issuecomment-369117160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36036#issuecomment-369117184
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36035&attempt_id=48bfa362-0840-404c-9ff1-a2ce485c882d)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36036&attempt_id=8537f104-89fa-4ee9-97e4-541b263200b7)
 
 Partial log (click to expand)
 ```
-install -m 644 libstfl.a /nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24""/lib
-install -m 644 stfl.h /nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24""/include/
-install -m 644 stfl.pc /nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24""/lib/pkgconfig/
-install -m 644 libstfl.so.0.24 /nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24""/lib
-ln -fs libstfl.so.0.24 /nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24""/lib/libstfl.so
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24/lib
-patching script interpreter paths in /nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24
-/nix/store/rznscfzpdini23nfavqfscjbdlqfqvgq-stfl-0.24
+Package ‘iptables-1.6.2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/iptables/default.nix:29 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
