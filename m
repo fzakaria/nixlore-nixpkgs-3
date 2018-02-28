@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diceware: 0.9.3 -> 0.9.4
-Date: Wed, 28 Feb 2018 11:24:04 +0000
-Message-ID: <36114.rc171214723@nixpkgs.nixlore.dev>
-In-Reply-To: <36114.patch.909ebb23aeb7@nixpkgs.nixlore.dev>
-References: <36114@nixpkgs.nixlore.dev> <36114.patch.909ebb23aeb7@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 11:25:50 +0000
+Message-ID: <36114.rc171215316@nixpkgs.nixlore.dev>
+In-Reply-To: <36114.rc171214723@nixpkgs.nixlore.dev>
+References: <36114@nixpkgs.nixlore.dev> <36114.rc171214723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36114#discussion_r171214723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36114#discussion_r171215316
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  nativeBuildInputs = [ coverage pytest pytestrunner ];
 
-Those should be `checkInputs` instead.
+I don't we think we could use these dependencies for cross compiling.
