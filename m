@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pptp: 1.9.0 -> 1.10.0
-Date: Wed, 28 Feb 2018 03:29:44 +0000
-Message-ID: <35974.c369109776@nixpkgs.nixlore.dev>
-In-Reply-To: <35974@nixpkgs.nixlore.dev>
-References: <35974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quagga: 1.2.2 -> 1.2.4
+Date: Wed, 28 Feb 2018 03:31:00 +0000
+Message-ID: <35985.c369109957@nixpkgs.nixlore.dev>
+In-Reply-To: <35985@nixpkgs.nixlore.dev>
+References: <35985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35974#issuecomment-369109776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35985#issuecomment-369109957
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35974&attempt_id=b0cddb3d-3ba4-4d47-a8de-596537dd6f97)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35985&attempt_id=770f455a-0d8d-43c1-96ce-8f36fd963efb)
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0
-shrinking /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0/sbin/pptp
-gzipping man pages under /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0/sbin 
-patching script interpreter paths in /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0
-/nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0/sbin/pptpsetup: interpreter directive changed from "/usr/bin/perl" to "/nix/store/s029gmjpgvm776wfb56naqny9qja9339-perl-5.24.3/bin/perl"
-checking for references to /tmp/nix-build-pptp-1.10.0.drv-0 in /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0...
-moving /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0/sbin/* to /nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0/bin
-/nix/store/fg5s243j07wch18a51gi22ayyyq6l2wl-pptp-1.10.0
+Package ‘net-snmp-5.7.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/monitoring/net-snmp/default.nix:55 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
