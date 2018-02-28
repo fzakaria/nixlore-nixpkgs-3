@@ -1,15 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos: add the strongswan-swanctl service
-Date: Tue, 27 Feb 2018 23:57:10 +0000
-Message-ID: <27958.c369070603@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 11:04:39 +0000
+Message-ID: <27958.c369205482@nixpkgs.nixlore.dev>
 In-Reply-To: <27958@nixpkgs.nixlore.dev>
 References: <27958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958#issuecomment-369070603
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958#issuecomment-369205482
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can see the value in having a more structured representation of configuration but I can also see how others might think that it unduly clutters the option namespace and documentation. Perhaps we can split up the options from the core change of moving from `ipsec` to `swanctl` so these can be discussed in isolation?
+I've rebased this PR on the current `master`, I've updated the options to the just released StrongSwan-5.6.2, I fixed the `file` options and the test and I implemented my proposed compromise by dropping the 600+ strongswan options in favor of a literal configuration. Now we have a respectable 134 new options.
