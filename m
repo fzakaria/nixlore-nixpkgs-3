@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 17.02.9 -> 17.11.3
-Date: Wed, 28 Feb 2018 04:10:46 +0000
-Message-ID: <36023.c369115573@nixpkgs.nixlore.dev>
-In-Reply-To: <36023@nixpkgs.nixlore.dev>
-References: <36023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] securefs: 0.3.2 -> 0.8.1
+Date: Wed, 28 Feb 2018 04:10:47 +0000
+Message-ID: <36017.c369115579@nixpkgs.nixlore.dev>
+In-Reply-To: <36017@nixpkgs.nixlore.dev>
+References: <36017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36023#issuecomment-369115573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36017#issuecomment-369115579
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36023&attempt_id=aa4cbdca-966d-4126-932e-97e3c67aee28)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36017&attempt_id=19283ad7-462c-4975-a08a-253d8a34df7b)
 
 Partial log (click to expand)
 ```
-Package ‘slurm-17.11.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/computing/slurm/default.nix:45 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+-- Install configuration: "Release"
+-- Installing: /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1/bin/securefs
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1
+shrinking /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1/bin/securefs
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1/bin 
+patching script interpreter paths in /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1
+checking for references to /tmp/nix-build-securefs-0.8.1.drv-0 in /nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1...
+/nix/store/r1icgafqy02cz35kjkxr86hxj8mj1nyv-securefs-0.8.1
 ```
