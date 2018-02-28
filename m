@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencpn: 4.2.0 -> 4.8.2
-Date: Wed, 28 Feb 2018 02:30:00 +0000
-Message-ID: <35932.c369100004@nixpkgs.nixlore.dev>
-In-Reply-To: <35932@nixpkgs.nixlore.dev>
-References: <35932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencollada: 1.6.59 -> 1.6.62
+Date: Wed, 28 Feb 2018 02:30:15 +0000
+Message-ID: <35931.c369100039@nixpkgs.nixlore.dev>
+In-Reply-To: <35931@nixpkgs.nixlore.dev>
+References: <35931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35932#issuecomment-369100004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35931#issuecomment-369100039
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35932&attempt_id=b1401eed-a1fd-4186-8e28-08615a23de44)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35931&attempt_id=b6c01faa-04ee-4d44-beec-73474dcdf436)
 
 Partial log (click to expand)
 ```
-applying patch /nix/store/r6sjxxbg9rpsm58rji4xq474rfidp0mg-clang.patch
-patching file tests/test.cpp
-Hunk #1 FAILED at 479.
-1 out of 2 hunks FAILED -- saving rejects to file tests/test.cpp.rej
-builder for '/nix/store/677rn7ffcw238vb7b42ksxc6d1z3g9xm-libjack2-1.9.12.drv' failed with exit code 1
-cannot build derivation '/nix/store/fb17mp2s217q81yy8w16c7fwk67cravs-portaudio-190600-20161030.drv': 1 dependencies couldn't be built
-100 56.4M    0 56.4M    0     0  3705k      0 --:--:--  0:00:15 --:--:-- 8834k
-unpacking source archive /private/tmp/nix-build-source.drv-0/v4.8.2.tar.gz
-cannot build derivation '/nix/store/6ijq7hahqiph6hi7jmfqvcf415zqg3sq-opencpn-4.8.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6ijq7hahqiph6hi7jmfqvcf415zqg3sq-opencpn-4.8.2.drv' failed
+Package ‘opencollada-1.6.62’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/opencollada/default.nix:23 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
