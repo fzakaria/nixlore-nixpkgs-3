@@ -1,50 +1,30 @@
-From: "Timofei Kushnir" <timophey@rdp.ru>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Follow-ups to contributors' comments
-Date: Wed, 28 Feb 2018 07:36:55 +0000
-Message-ID: <36110.patch.dba71d8659db@nixpkgs.nixlore.dev>
-In-Reply-To: <36110@nixpkgs.nixlore.dev>
-References: <36110@nixpkgs.nixlore.dev>
+Subject: Help welcome (but not required) for finishing LibreOffice 6.0 update or improving LO package
+Date: Wed, 28 Feb 2018 08:20:34 +0000
+Message-ID: <36111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36110/commits/dba71d8659dbe53d0657fa8b1509ed86dff03f34
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36111
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `gcc` was removed from `nativeBuildInputs`
-- ccache version updated to 3.4.1
-- added `man` subpackage
----
- pkgs/development/tools/misc/ccache/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+We need a new LibreOffice Fresh before 18.03.
 
-diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-index 9d44e0b707ba..34d1d8a829b1 100644
---- a/pkgs/development/tools/misc/ccache/default.nix
-+++ b/pkgs/development/tools/misc/ccache/default.nix
-@@ -1,18 +1,20 @@
--{ stdenv, fetchurl, fetchpatch, runCommand, perl, gcc, zlib, makeWrapper }:
-+{ stdenv, fetchurl, fetchpatch, runCommand, perl, zlib, makeWrapper }:
- 
- let ccache = stdenv.mkDerivation rec {
-   name = "ccache-${version}";
--  version = "3.4";
-+  version = "3.4.1";
- 
-   src = fetchurl {
--    sha256 = "0sfisvjs2iham29flxgmnfg7kzqz66bhk6q0qcwbdv1n569say5j";
-+    sha256 = "1pppi4jbkkj641cdynmc35jaj40jjicw7gj75ran5qs5886jcblc";
-     url = "mirror://samba/ccache/${name}.tar.xz";
-   };
- 
--  nativeBuildInputs = [ perl gcc ];
-+  nativeBuildInputs = [ perl ];
- 
-   buildInputs = [ zlib ];
- 
-+  outputs = [ "out" "man" ];
-+
-   # non to be fail on filesystems with unconventional blocksizes (zfs on Hydra?)
-   patches = [
-     ./fix-debug-prefix-map-suite.patch
+I have a good chance of doing it in time, but in case anyone wants to speed the things up without re-doing all that I have done…
+
+I think I can already make it build, but the tests fail. Rebuilds take a lot of background time, and I am not ready to commit foreground (human) time to doing detailed `nix-shell` debugging right now.
+
+The current problem is that the LibreOffice test suite complains about no fonts being available despite `FONTCONFIG_FILE` being set. I haven't finished building with Liberation fonts added to the font configuration yet.
+
+If someone wants to suggest some changes or try to take over, my current state is in the branch https://github.com/7c6f434c/nixpkgs/tree/libreoffice-6
+
+The source list generator fixes are already in `master` because they are purely additive.
+
+I will likely fix the issues myself… eventually, but help appreciated.
+
+Also, if someone wants to propose any changes like a fix for the `.desktop` files, now is a good time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36111
