@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] par2cmdline: 0.7.3 -> 0.8.0
-Date: Wed, 28 Feb 2018 02:29:49 +0000
-Message-ID: <35951.patch.d56ffd98c3ba@nixpkgs.nixlore.dev>
-In-Reply-To: <35951@nixpkgs.nixlore.dev>
-References: <35951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: 4.2.0 -> 4.8.2
+Date: Wed, 28 Feb 2018 02:30:00 +0000
+Message-ID: <35932.c369100004@nixpkgs.nixlore.dev>
+In-Reply-To: <35932@nixpkgs.nixlore.dev>
+References: <35932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35951/commits/d56ffd98c3ba1096e431db077f5e509826e7815a
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35932#issuecomment-369100004
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35932&attempt_id=b1401eed-a1fd-4186-8e28-08615a23de44)
 
-- built on NixOS
-- ran `/nix/store/j0cc1ys2lb4hxa5zqcq2a43pkaii585d-par2cmdline-0.8.0/bin/par2 -h` got 0 exit code
-- ran `/nix/store/j0cc1ys2lb4hxa5zqcq2a43pkaii585d-par2cmdline-0.8.0/bin/par2 --help` got 0 exit code
-- ran `/nix/store/j0cc1ys2lb4hxa5zqcq2a43pkaii585d-par2cmdline-0.8.0/bin/par2 -V` and found version 0.8.0
-- found 0.8.0 with grep in /nix/store/j0cc1ys2lb4hxa5zqcq2a43pkaii585d-par2cmdline-0.8.0
-- found 0.8.0 in filename of file in /nix/store/j0cc1ys2lb4hxa5zqcq2a43pkaii585d-par2cmdline-0.8.0
-
-cc "@muflax"
----
- pkgs/tools/networking/par2cmdline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/par2cmdline/default.nix b/pkgs/tools/networking/par2cmdline/default.nix
-index aa9e5483408f..f2c92d689f35 100644
---- a/pkgs/tools/networking/par2cmdline/default.nix
-+++ b/pkgs/tools/networking/par2cmdline/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name    = "par2cmdline-${version}";
--  version = "0.7.3";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "Parchive";
-     repo = "par2cmdline";
-     rev = "v${version}";
--    sha256 = "1hkb1brz70p79rv7dlzhnl1invjmkll81rcpnhwvafv1yriklfai";
-+    sha256 = "0f1jsd5sw2wynjzi7yjqjaf13yhyjfdid91p8yh0jn32y03kjyrz";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Partial log (click to expand)
+```
+applying patch /nix/store/r6sjxxbg9rpsm58rji4xq474rfidp0mg-clang.patch
+patching file tests/test.cpp
+Hunk #1 FAILED at 479.
+1 out of 2 hunks FAILED -- saving rejects to file tests/test.cpp.rej
+builder for '/nix/store/677rn7ffcw238vb7b42ksxc6d1z3g9xm-libjack2-1.9.12.drv' failed with exit code 1
+cannot build derivation '/nix/store/fb17mp2s217q81yy8w16c7fwk67cravs-portaudio-190600-20161030.drv': 1 dependencies couldn't be built
+100 56.4M    0 56.4M    0     0  3705k      0 --:--:--  0:00:15 --:--:-- 8834k
+unpacking source archive /private/tmp/nix-build-source.drv-0/v4.8.2.tar.gz
+cannot build derivation '/nix/store/6ijq7hahqiph6hi7jmfqvcf415zqg3sq-opencpn-4.8.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6ijq7hahqiph6hi7jmfqvcf415zqg3sq-opencpn-4.8.2.drv' failed
+```
