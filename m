@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_spidermonkey=5F52:_52.2.1gnome1_=E2=86=92_52.6.?= =?utf-8?q?0?=
-Date: Wed, 28 Feb 2018 12:40:04 +0000
-Message-ID: <35592.c369227178@nixpkgs.nixlore.dev>
-In-Reply-To: <35592@nixpkgs.nixlore.dev>
-References: <35592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponysay: 3.0.2 -> 3.0.3
+Date: Wed, 28 Feb 2018 12:40:22 +0000
+Message-ID: <35971.c369227258@nixpkgs.nixlore.dev>
+In-Reply-To: <35971@nixpkgs.nixlore.dev>
+References: <35971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35592#issuecomment-369227178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35971#issuecomment-369227258
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35592&attempt_id=8d5c2a10-8732-4f23-b827-79bccedb5306)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35971&attempt_id=b5fc130c-161a-46a9-8965-172d1fc4f3d3)
 
 Partial log (click to expand)
 ```
-Package ‘spidermonkey-52.6.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/interpreters/spidermonkey/52.nix:47 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Unlinking file completion/zsh-completion.ponysay-tool.install
+Cascadingly removing directory quotes
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4ijfq8gk025zwskdj80k1ijv7ckhh7rh-ponysay-3.0.3
+gzipping man pages under /nix/store/4ijfq8gk025zwskdj80k1ijv7ckhh7rh-ponysay-3.0.3/share/man/
+strip is /nix/store/viv0il4zpdqj4p7yamwbmn2k9pb8dcnv-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4ijfq8gk025zwskdj80k1ijv7ckhh7rh-ponysay-3.0.3/bin
+patching script interpreter paths in /nix/store/4ijfq8gk025zwskdj80k1ijv7ckhh7rh-ponysay-3.0.3
+checking for references to /build in /nix/store/4ijfq8gk025zwskdj80k1ijv7ckhh7rh-ponysay-3.0.3...
 ```
