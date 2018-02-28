@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsd: 4.1.19 -> 4.1.20
-Date: Wed, 28 Feb 2018 02:10:23 +0000
-Message-ID: <35925.patch.1c60054df37a@nixpkgs.nixlore.dev>
-In-Reply-To: <35925@nixpkgs.nixlore.dev>
-References: <35925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neo4j: 3.1.2 -> 3.3.2
+Date: Wed, 28 Feb 2018 02:10:35 +0000
+Message-ID: <35917.c369096481@nixpkgs.nixlore.dev>
+In-Reply-To: <35917@nixpkgs.nixlore.dev>
+References: <35917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35925/commits/1c60054df37a108c792181fd3b1e65c5f7f04a5f
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35917#issuecomment-369096481
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35917&attempt_id=995a0804-c73e-478c-9373-6316698b5252)
 
-- built on NixOS
-- ran `/nix/store/4za086gx5nlvf44i0syc2y6lprhh49kz-nsd-4.1.20/bin/nsd -h` got 0 exit code
-- ran `/nix/store/4za086gx5nlvf44i0syc2y6lprhh49kz-nsd-4.1.20/bin/nsd -v` and found version 4.1.20
-- ran `/nix/store/4za086gx5nlvf44i0syc2y6lprhh49kz-nsd-4.1.20/bin/nsd -h` and found version 4.1.20
-- ran `/nix/store/4za086gx5nlvf44i0syc2y6lprhh49kz-nsd-4.1.20/bin/nsd-checkzone -h` got 0 exit code
-- ran `/nix/store/4za086gx5nlvf44i0syc2y6lprhh49kz-nsd-4.1.20/bin/nsd-checkzone -h` and found version 4.1.20
-- found 4.1.20 with grep in /nix/store/4za086gx5nlvf44i0syc2y6lprhh49kz-nsd-4.1.20
-- found 4.1.20 in filename of file in /nix/store/4za086gx5nlvf44i0syc2y6lprhh49kz-nsd-4.1.20
-
-cc "@hrdinka"
----
- pkgs/servers/dns/nsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
-index d14233016d86..b4bd6175f3e7 100644
---- a/pkgs/servers/dns/nsd/default.nix
-+++ b/pkgs/servers/dns/nsd/default.nix
-@@ -15,11 +15,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "nsd-4.1.19";
-+  name = "nsd-4.1.20";
- 
-   src = fetchurl {
-     url = "http://www.nlnetlabs.nl/downloads/nsd/${name}.tar.gz";
--    sha256 = "1i82kvgxv4vz79dqd0ckz6syr1fdf6q60r4b926qh5klnnwjqy5h";
-+    sha256 = "04zph9zli3a0zx1sfphwbxx6f8whdxcjai6w0k7a565vgcfzd5wa";
-   };
- 
-   prePatch = ''
+Partial log (click to expand)
+```
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2/bin
+patching script interpreter paths in /nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2
+/nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2/share/neo4j/bin/cypher-shell: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2/share/neo4j/bin/neo4j: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2/share/neo4j/bin/neo4j-admin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2/share/neo4j/bin/neo4j-import: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2/share/neo4j/bin/neo4j-shell: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
+/nix/store/vmm51lp8akaz7y0yjfp7cwwaw4nndd13-neo4j-3.3.2
+```
