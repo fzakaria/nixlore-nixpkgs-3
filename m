@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Multiple modules in support of POE-1.367
-Date: Wed, 28 Feb 2018 11:50:52 +0000
-Message-ID: <35218.c369216126@nixpkgs.nixlore.dev>
-In-Reply-To: <35218@nixpkgs.nixlore.dev>
-References: <35218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkcrontab: init at 1.7
+Date: Wed, 28 Feb 2018 11:53:25 +0000
+Message-ID: <35347.r100022110@nixpkgs.nixlore.dev>
+In-Reply-To: <35347@nixpkgs.nixlore.dev>
+References: <35347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35218#issuecomment-369216126
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35347#pullrequestreview-100022110
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple simple packages in one PR are ok. Your pull request just went under, which happen sometimes.
+Changes requested.
+
+Two final changes, then it's good to go.
