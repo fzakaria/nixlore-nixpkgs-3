@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
-Date: Wed, 28 Feb 2018 15:45:37 +0000
-Message-ID: <36119.rc171287692@nixpkgs.nixlore.dev>
-In-Reply-To: <36119.rc171271164@nixpkgs.nixlore.dev>
-References: <36119@nixpkgs.nixlore.dev> <36119.rc171271164@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 15:45:50 +0000
+Message-ID: <36119.rc171287792@nixpkgs.nixlore.dev>
+In-Reply-To: <36119.rc171271543@nixpkgs.nixlore.dev>
+References: <36119@nixpkgs.nixlore.dev> <36119.rc171271543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r171287692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r171287792
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    email = "david@izquierdofernandez.com";
 > +    githu
 
-`gavin` → `gavinrogers`
+`genesis` → `bignaux`
