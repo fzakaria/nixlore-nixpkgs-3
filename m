@@ -1,29 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: 2.10.5 -> 2.11.0
+Subject: [PATCH 1/1] sysbench: 1.0.6 -> 1.0.13
 Date: Wed, 28 Feb 2018 04:07:49 +0000
-Message-ID: <36021.c369115150@nixpkgs.nixlore.dev>
-In-Reply-To: <36021@nixpkgs.nixlore.dev>
-References: <36021@nixpkgs.nixlore.dev>
+Message-ID: <36043.patch.239f9376aee2@nixpkgs.nixlore.dev>
+In-Reply-To: <36043@nixpkgs.nixlore.dev>
+References: <36043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36021#issuecomment-369115150
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36043/commits/239f9376aee21e8c3d65632d839c6f801cc0805f
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36021&attempt_id=93a08d64-4f0d-40f1-9b77-d8815c715772)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-Package ‘kxmlgui-5.43.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/libraries/kde-frameworks/default.nix:94 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- ran `/nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13/bin/sysbench --help` got 0 exit code
+- ran `/nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13/bin/sysbench --version` and found version 1.0.13
+- found 1.0.13 with grep in /nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13
+- found 1.0.13 in filename of file in /nix/store/g7j0xbs2izhmr4jy7zj4q7b2nqgs5wn2-sysbench-1.0.13
+---
+ pkgs/development/tools/misc/sysbench/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
+index 612df55471ba..d72fc86d7ee5 100644
+--- a/pkgs/development/tools/misc/sysbench/default.nix
++++ b/pkgs/development/tools/misc/sysbench/default.nix
+@@ -2,7 +2,7 @@
+ , libaio }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sysbench-1.0.6";
++  name = "sysbench-1.0.13";
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ vim mysql.connector-c libaio ];
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "akopytov";
+     repo = "sysbench";
+-    rev = "1.0.6";
+-    sha256 = "0y3hlhzrggyyxwf378n006zlg2kwhmhh6vq6il0qn9agjmjmhl5l";
++    rev = "1.0.13";
++    sha256 = "1inxyjpcyv2ag3k5riwlaq91362y16yks75vs2crmhjxlxdspy8c";
+   };
+ 
+   meta = {
