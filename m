@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfdump: 1.6.15 -> 1.6.16
-Date: Wed, 28 Feb 2018 02:18:09 +0000
-Message-ID: <35920.c369097874@nixpkgs.nixlore.dev>
-In-Reply-To: <35920@nixpkgs.nixlore.dev>
-References: <35920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoflann: 1.1.9 -> 1.2.3
+Date: Wed, 28 Feb 2018 02:18:18 +0000
+Message-ID: <35914.c369097911@nixpkgs.nixlore.dev>
+In-Reply-To: <35914@nixpkgs.nixlore.dev>
+References: <35914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35920#issuecomment-369097874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35914#issuecomment-369097911
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35920&attempt_id=a7f7682b-6684-4d81-8c32-06d75ce5a7d1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35914&attempt_id=865bbdde-1c90-4091-8771-7ef10f6ecd10)
 
 Partial log (click to expand)
 ```
- /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/mkdir -p '/nix/store/vvqkvhysfmydjaj1ni1z2cg41l2dlrn7-nfdump-1.6.16/share/man/man1'
- /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 ft2nfdump.1 nfcapd.1 nfdump.1 nfexpire.1 nfprofile.1 nfreplay.1 nfanon.1 sfcapd.1 '/nix/store/vvqkvhysfmydjaj1ni1z2cg41l2dlrn7-nfdump-1.6.16/share/man/man1'
-make[2]: Leaving directory '/private/tmp/nix-build-nfdump-1.6.16.drv-0/source/man'
-make[1]: Leaving directory '/private/tmp/nix-build-nfdump-1.6.16.drv-0/source/man'
+-- Install configuration: "Release"
+-- Installing: /nix/store/gglvdgfxscxg7hhdgbxyzdvd01kv4nxa-nanoflann-1.2.3/lib/pkgconfig/nanoflann.pc
+-- Installing: /nix/store/gglvdgfxscxg7hhdgbxyzdvd01kv4nxa-nanoflann-1.2.3/include/nanoflann.hpp
 post-installation fixup
-gzipping man pages under /nix/store/vvqkvhysfmydjaj1ni1z2cg41l2dlrn7-nfdump-1.6.16/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vvqkvhysfmydjaj1ni1z2cg41l2dlrn7-nfdump-1.6.16/lib  /nix/store/vvqkvhysfmydjaj1ni1z2cg41l2dlrn7-nfdump-1.6.16/bin
-patching script interpreter paths in /nix/store/vvqkvhysfmydjaj1ni1z2cg41l2dlrn7-nfdump-1.6.16
-/nix/store/vvqkvhysfmydjaj1ni1z2cg41l2dlrn7-nfdump-1.6.16
+shrinking RPATHs of ELF executables and libraries in /nix/store/gglvdgfxscxg7hhdgbxyzdvd01kv4nxa-nanoflann-1.2.3
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gglvdgfxscxg7hhdgbxyzdvd01kv4nxa-nanoflann-1.2.3/lib 
+patching script interpreter paths in /nix/store/gglvdgfxscxg7hhdgbxyzdvd01kv4nxa-nanoflann-1.2.3
+checking for references to /tmp/nix-build-nanoflann-1.2.3.drv-0 in /nix/store/gglvdgfxscxg7hhdgbxyzdvd01kv4nxa-nanoflann-1.2.3...
+/nix/store/gglvdgfxscxg7hhdgbxyzdvd01kv4nxa-nanoflann-1.2.3
 ```
