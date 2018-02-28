@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.6 -> 5.2.8
-Date: Wed, 28 Feb 2018 18:35:37 +0000
-Message-ID: <36127.c369337752@nixpkgs.nixlore.dev>
-In-Reply-To: <36127@nixpkgs.nixlore.dev>
-References: <36127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-personalization-gui: 3.1.24 -> 3.1.25
+Date: Wed, 28 Feb 2018 18:35:38 +0000
+Message-ID: <36102.c369337756@nixpkgs.nixlore.dev>
+In-Reply-To: <36102@nixpkgs.nixlore.dev>
+References: <36102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36127#issuecomment-369337752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36102#issuecomment-369337756
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36127&attempt_id=b0ff06a3-34fc-429b-96c7-e72b12beaf59)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36102&attempt_id=74742b69-3204-4477-9935-d02436e688ec)
 
 Partial log (click to expand)
 ```
-Package ‘virtualbox-modules-5.2.8-4.15.7’ in /var/lib/gc-of-borg/nix-test-rs-10/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-10/pkgs/os-specific/linux/virtualbox/default.nix:31 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+installing
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cka204d8qjr878fhyfkn83kx1hhc2z92-yubikey-personalization-gui-3.1.25
+shrinking /nix/store/cka204d8qjr878fhyfkn83kx1hhc2z92-yubikey-personalization-gui-3.1.25/bin/yubikey-personalization-gui
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cka204d8qjr878fhyfkn83kx1hhc2z92-yubikey-personalization-gui-3.1.25/bin
+patching script interpreter paths in /nix/store/cka204d8qjr878fhyfkn83kx1hhc2z92-yubikey-personalization-gui-3.1.25
+checking for references to /build in /nix/store/cka204d8qjr878fhyfkn83kx1hhc2z92-yubikey-personalization-gui-3.1.25...
+/nix/store/cka204d8qjr878fhyfkn83kx1hhc2z92-yubikey-personalization-gui-3.1.25
 ```
