@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luatex: patch to fix crash w/gcc7
-Date: Wed, 28 Feb 2018 03:20:19 +0000
-Message-ID: <35887.c369108370@nixpkgs.nixlore.dev>
-In-Reply-To: <35887@nixpkgs.nixlore.dev>
-References: <35887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pptp: 1.9.0 -> 1.10.0
+Date: Wed, 28 Feb 2018 03:20:51 +0000
+Message-ID: <35974.c369108457@nixpkgs.nixlore.dev>
+In-Reply-To: <35974@nixpkgs.nixlore.dev>
+References: <35974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35887#issuecomment-369108370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35974#issuecomment-369108457
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35887&attempt_id=fbde8c8d-f332-41c2-8c6c-05d6549de77f)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35974&attempt_id=b1c935d1-6d80-46fd-99cf-05d3893ba8d6)
 
 Partial log (click to expand)
 ```
-building '/nix/store/4421xrqncl2sf1wrd4ic3ws8gzyhrrxk-aecc-1.0.drv'...
-building '/nix/store/8pb32hyyjv3f9qidmcs0p9h517s3gars-afparticle-1.3.drv'...
-building '/nix/store/i5gdh5d0xax5y3y4sk6lx2q0f4dlmwyf-afthesis-2.7.drv'...
-building '/nix/store/zvfd2bsaqnbwv623qh0jns2891ks0hb5-aguplus-1.6b.drv'...
-building '/nix/store/f98n2d74a6q772qk1hd23h01chvqhyzm-aiaa-3.6.drv'...
-building '/nix/store/iaavam87v1k31506a6fidjf41cgfdss5-aichej-2017.drv'...
-building '/nix/store/hbk938hq3q0pi3adjl80h3h8ali0r891-ajl-2017.drv'...
-building '/nix/store/fmvbiv8zpn9m0022j550ga0gq3d0gmvq-akktex-0.3.2.drv'...
-building '/nix/store/vimcnwiyvrgj59qv1l0k704wcz3y72h4-akletter-1.5i.drv'...
-[31;1merror:[0m all build users are currently in use; consider creating additional users and adding them to the 'nixbld' group
+Package ‘pptp-1.10.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/tools/networking/pptp/default.nix:26 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
