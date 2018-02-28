@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 5.10.2 -> 5.10.3
-Date: Wed, 28 Feb 2018 03:55:49 +0000
-Message-ID: <35999.c369113530@nixpkgs.nixlore.dev>
-In-Reply-To: <35999@nixpkgs.nixlore.dev>
-References: <35999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: 1.6.5 -> 1.6.6
+Date: Wed, 28 Feb 2018 03:56:01 +0000
+Message-ID: <36003.c369113565@nixpkgs.nixlore.dev>
+In-Reply-To: <36003@nixpkgs.nixlore.dev>
+References: <36003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35999#issuecomment-369113530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36003#issuecomment-369113565
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35999&attempt_id=97ff7aa9-b511-4a86-8557-7e5fbea1ad34)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36003&attempt_id=b2cea03c-5a43-4c4b-a232-c827438851ad)
 
 Partial log (click to expand)
 ```
-PROFILING_FLAGS=-pg
-JEMALLOC=1
-WITH_JEMALLOC_FLAG=1
-LUA_PATH=
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3/lib
-patching script interpreter paths in /nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3
-/nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3/lib/librocksdb.5.10.3.dylib: fixing dylib
-/nix/store/7gwrv72wsk2yk1n40lhvpwx73gcql1js-rocksdb-5.10.3
+Package ‘rspamd-1.6.6’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/mail/rspamd/default.nix:36 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
