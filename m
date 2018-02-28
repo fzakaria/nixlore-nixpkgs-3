@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiggle: 1.0 -> 1.1
-Date: Wed, 28 Feb 2018 05:17:45 +0000
-Message-ID: <36090.c369124591@nixpkgs.nixlore.dev>
-In-Reply-To: <36090@nixpkgs.nixlore.dev>
-References: <36090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fix permanent redirct issues detected by Repology
+Date: Wed, 28 Feb 2018 05:17:46 +0000
+Message-ID: <36107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36090#issuecomment-369124591
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36107
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36090&attempt_id=ef535c95-6a0c-426c-a9cc-35f5f8912f2e)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-install -m 644 wiggle.1 /nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1/share/man/man1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1
-shrinking /nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1/bin/wiggle
-gzipping man pages under /nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1/bin 
-patching script interpreter paths in /nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1
-checking for references to /tmp/nix-build-wiggle-1.1.drv-0 in /nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1...
-/nix/store/hs0xavmd2pyi30l05s20hp5q70bc63br-wiggle-1.1
-```
+Trivial search-and-replace for urls that have permanent redirects.
+This partially addresses https://github.com/NixOS/nixpkgs/issues/30636.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36107
+base-commit: f8f10870874a1080ab7c4adae83d8210c41a2b8f
