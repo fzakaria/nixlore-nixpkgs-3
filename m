@@ -1,20 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin: 0.15.1 -> 0.16.0
-Date: Wed, 28 Feb 2018 17:00:19 +0000
-Message-ID: <36121.c369307029@nixpkgs.nixlore.dev>
-In-Reply-To: <36121@nixpkgs.nixlore.dev>
-References: <36121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] searx: 0.13.1 -> 0.14.0
+Date: Wed, 28 Feb 2018 17:22:43 +0000
+Message-ID: <36132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36121#issuecomment-369307029
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36132
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36121&attempt_id=160e8c67-7357-4822-ad26-a3027a900c41)
+###### Motivation for this change
+Version bump. Note that tests are temporarily disabled because Geckodriver is broken (https://github.com/NixOS/nixpkgs/issues/35301).
 
-Partial log (click to expand)
-```
-/nix/store/bfqwgvk44b89cf2x7nfswgp9q4pn50xj-bitcoind-0.16.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36132
+base-commit: 4cd5eaedf12dd0ddd7453960b4ce86312bae77b6
