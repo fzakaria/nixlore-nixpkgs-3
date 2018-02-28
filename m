@@ -1,29 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.6 -> 5.2.8
-Date: Wed, 28 Feb 2018 18:57:24 +0000
-Message-ID: <36127.c369344833@nixpkgs.nixlore.dev>
-In-Reply-To: <36127@nixpkgs.nixlore.dev>
-References: <36127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: 2.2.4 -> 2.3.0
+Date: Wed, 28 Feb 2018 18:57:30 +0000
+Message-ID: <36133.rc171349069@nixpkgs.nixlore.dev>
+In-Reply-To: <36133.patch.6ee7d2bcb251@nixpkgs.nixlore.dev>
+References: <36133@nixpkgs.nixlore.dev> <36133.patch.6ee7d2bcb251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36127#issuecomment-369344833
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36133#discussion_r171349069
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36127&attempt_id=ea721f51-ddf6-4a03-a7e9-100f5e326c58)
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -1,23 +1,33 @@
+> [...]
+> +, libgpgerror
+> +, libmicrohttpd
+> +, libyubikey
+> +, qtbase
+> +, qtx11extras
+> +, yubikey-personalization
+> +, zlib
+>  , withKeePassHTTP ? true
 
-Partial log (click to expand)
-```
-Package ‘virtualbox-5.2.8’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/virtualization/virtualbox/default.nix:208 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+This is missing options for `withKeePassBrowser` (requires a new dependency on `libsodium`), `withNetworking`, and `withSSHAgent` and their equivalent CMAKE flags.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+To preserve the spirit of the existing configuration, `withKeePassBrowser` should likely default to `true`.
