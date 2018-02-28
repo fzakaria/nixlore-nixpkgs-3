@@ -1,32 +1,46 @@
-From: "adamruzicka" <adamruzicka@users.noreply.github.com>
+From: "Adam Ruzicka" <a.ruzicka@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hg-git: 0.8.10 -> 0.8.11
-Date: Wed, 28 Feb 2018 22:28:44 +0000
-Message-ID: <36144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hg-git: 0.8.10 -> 0.8.11
+Date: Wed, 28 Feb 2018 22:28:45 +0000
+Message-ID: <36144.patch.98c8e99da86f@nixpkgs.nixlore.dev>
+In-Reply-To: <36144@nixpkgs.nixlore.dev>
+References: <36144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36144/commits/98c8e99da86f2cb1fdaa0da65de1453d694a8b92
 X-GitHub-Login: adamruzicka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-0.8.10 is not compatible with mercurial-4.5. I also added `meta.license` as part of this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`) - there are none
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+0.8.10 is not compatible with mercurial-4.5
 ---
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36144
-base-commit: b8b2225f6b2f9416b18906e28b294ed8b099095a
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3a62945849a9..a4b6ddacf802 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7183,12 +7183,12 @@ in {
+ 
+   hg-git = buildPythonPackage rec {
+     name = "hg-git-${version}";
+-    version = "0.8.10";
++    version = "0.8.11";
+     disabled = isPy3k;
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/h/hg-git/${name}.tar.gz";
+-      sha256 = "03dzcs4l7hzq59sgjhngxgmi34xfyd7jcxyjl0f68rwq8b1yqrp3";
++      sha256 = "08kw1sj3sq1q1571hwkc51w20ks9ysmlg93pcnmd6gr66bz02dyn";
+     };
+ 
+     propagatedBuildInputs = with self; [ dulwich ];
+@@ -7197,6 +7197,7 @@ in {
+       description = "Push and pull from a Git server using Mercurial";
+       homepage = http://hg-git.github.com/;
+       maintainers = with maintainers; [ koral ];
++      license = stdenv.lib.licenses.gpl2;
+     };
+   };
+ 
