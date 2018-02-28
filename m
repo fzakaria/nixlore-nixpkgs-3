@@ -1,17 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
-Date: Wed, 28 Feb 2018 17:38:50 +0000
-Message-ID: <36119.c369319530@nixpkgs.nixlore.dev>
-In-Reply-To: <36119@nixpkgs.nixlore.dev>
-References: <36119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thttpd: 2.27 -> 2.28
+Date: Wed, 28 Feb 2018 17:42:10 +0000
+Message-ID: <36057.c369320621@nixpkgs.nixlore.dev>
+In-Reply-To: <36057@nixpkgs.nixlore.dev>
+References: <36057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#issuecomment-369319530
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36057#issuecomment-369320621
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How hard would it be to check if given handle contributed to the nixpkgs repo and (manually) fix those that did not?
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36057&attempt_id=7ecf43f2-a80e-40ac-90f8-d5c3c86a3f06)
 
-Probably not very, might be sensible to use the Github API for that and rewrite the script (in the commit) a bit.
+Partial log (click to expand)
+```
+these paths will be fetched (0.06 MiB download, 0.20 MiB unpacked):
+  /nix/store/yvs7x8nhrj9yjlncqwcvz261idj65i2b-thttpd-2.28
+copying path '/nix/store/yvs7x8nhrj9yjlncqwcvz261idj65i2b-thttpd-2.28' from 'https://cache.nixos.org'...
+/nix/store/yvs7x8nhrj9yjlncqwcvz261idj65i2b-thttpd-2.28
+```
