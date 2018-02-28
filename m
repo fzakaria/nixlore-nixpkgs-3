@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sslmate: 1.5.0 -> 1.6.0
-Date: Wed, 28 Feb 2018 04:02:54 +0000
-Message-ID: <36034.patch.4dcb02914158@nixpkgs.nixlore.dev>
-In-Reply-To: <36034@nixpkgs.nixlore.dev>
-References: <36034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: 0.4.0.1 -> 0.4.0.2
+Date: Wed, 28 Feb 2018 04:02:59 +0000
+Message-ID: <36012.c369114508@nixpkgs.nixlore.dev>
+In-Reply-To: <36012@nixpkgs.nixlore.dev>
+References: <36012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36034/commits/4dcb0291415804d3e1804070cdb0766b7cc88402
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36012#issuecomment-369114508
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36012&attempt_id=15058cbc-c801-4037-b625-0cee0aa1bbef)
 
-- built on NixOS
-- ran `/nix/store/cifmnprcfrgiz551lg7n5js4fblmhrr4-sslmate-1.6.0/bin/sslmate help` got 0 exit code
-- ran `/nix/store/cifmnprcfrgiz551lg7n5js4fblmhrr4-sslmate-1.6.0/bin/sslmate version` and found version 1.6.0
-- found 1.6.0 with grep in /nix/store/cifmnprcfrgiz551lg7n5js4fblmhrr4-sslmate-1.6.0
-- found 1.6.0 in filename of file in /nix/store/cifmnprcfrgiz551lg7n5js4fblmhrr4-sslmate-1.6.0
+Partial log (click to expand)
+```
+Package ‘sc-controller-0.4.0.2’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/misc/drivers/sc-controller/default.nix:57 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@domenkozar"
----
- pkgs/development/tools/sslmate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/development/tools/sslmate/default.nix b/pkgs/development/tools/sslmate/default.nix
-index deb5c8106282..279bce20d142 100644
---- a/pkgs/development/tools/sslmate/default.nix
-+++ b/pkgs/development/tools/sslmate/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perlPackages, perl, makeWrapper, openssl }:
- 
- stdenv.mkDerivation rec {
--  name = "sslmate-1.5.0";
-+  name = "sslmate-1.6.0";
- 
-   src = fetchurl {
-     url = "https://packages.sslmate.com/other/${name}.tar.gz";
--    sha256 = "1vxdkydwww4awi6ishvq68jvlj6vkbfw7pin1cdqpl84vs9q7ycg";
-+    sha256 = "1ypabdk0nlqjzpmn3m1szjyw7yq20svgbm92sqd5wqmsapyn3a6s";
-   };
- 
-   makeFlags = "PREFIX=$(out)";
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
