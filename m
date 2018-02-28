@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdkafka: 0.9.5 -> 0.11.3
-Date: Wed, 28 Feb 2018 03:43:51 +0000
-Message-ID: <35991.c369111868@nixpkgs.nixlore.dev>
-In-Reply-To: <35991@nixpkgs.nixlore.dev>
-References: <35991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] s3cmd: 1.6.1 -> 2.0.1
+Date: Wed, 28 Feb 2018 03:44:03 +0000
+Message-ID: <36006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35991#issuecomment-369111868
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36006
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35991&attempt_id=2a262db0-1760-46d7-b17d-fa0b45e4de2c)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
-	install -d $DESTDIR/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib/pkgconfig ; \
-	install -m 0644 rdkafka++.pc $DESTDIR/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib/pkgconfig \
-) ; \
-(cd $DESTDIR/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib && ln -sf librdkafka++.1.dylib librdkafka++.dylib)
-make[1]: Leaving directory '/private/tmp/nix-build-rdkafka-0.11.3.drv-0/source/src-cpp'
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3/lib
-patching script interpreter paths in /nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3
-/nix/store/83scm46zljad8yjbrm08w2db0x6gapqb-rdkafka-0.11.3
-```
+- built on NixOS
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/.s3cmd-wrapped -h` got 0 exit code
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/.s3cmd-wrapped --help` got 0 exit code
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/.s3cmd-wrapped --version` and found version 2.0.1
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/.s3cmd-wrapped -h` and found version 2.0.1
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/.s3cmd-wrapped --help` and found version 2.0.1
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/s3cmd -h` got 0 exit code
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/s3cmd --help` got 0 exit code
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/s3cmd --version` and found version 2.0.1
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/s3cmd -h` and found version 2.0.1
+- ran `/nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1/bin/s3cmd --help` and found version 2.0.1
+- found 2.0.1 with grep in /nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1
+- found 2.0.1 in filename of file in /nix/store/pfd3ki3ylyx10vjkg99wjzhjs004iwb9-s3cmd-2.0.1
+
+cc "@spwhitt"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36006
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
