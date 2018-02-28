@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-autosuggestions: 0.4.0 -> 0.4.2
-Date: Wed, 28 Feb 2018 05:27:54 +0000
-Message-ID: <36106.c369126103@nixpkgs.nixlore.dev>
-In-Reply-To: <36106@nixpkgs.nixlore.dev>
-References: <36106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtitle: 0.3 -> 0.4.3
+Date: Wed, 28 Feb 2018 05:29:00 +0000
+Message-ID: <36097.c369126345@nixpkgs.nixlore.dev>
+In-Reply-To: <36097@nixpkgs.nixlore.dev>
+References: <36097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36106#issuecomment-369126103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36097#issuecomment-369126345
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36106&attempt_id=02d8c7ab-2657-4b82-baf0-5dd5bb762e73)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36097&attempt_id=bfc6f09c-8ef0-49da-90cf-93325dc16ab5)
 
 Partial log (click to expand)
 ```
-configuring
-no configure script, doing nothing
-building
-build flags: SHELL=/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash
-make: Nothing to be done for 'all'.
-installing
+mkdir -p "/nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3/bin"
+cp -p xtitle "/nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3/bin"
 post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/fycib9a9bnfxkcw43iy2yp6jbzbkcr3h-zsh-autosuggestions-0.4.2
-/nix/store/fycib9a9bnfxkcw43iy2yp6jbzbkcr3h-zsh-autosuggestions-0.4.2
+shrinking RPATHs of ELF executables and libraries in /nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3
+shrinking /nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3/bin/xtitle
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3/bin 
+patching script interpreter paths in /nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3
+checking for references to /tmp/nix-build-xtitle-0.4.3.drv-0 in /nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3...
+/nix/store/pxkzrgjcbd0ppv4xgnwml53xaswbb899-xtitle-0.4.3
 ```
