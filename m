@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thin-provisioning-tools: 0.6.3 -> 0.7.5
-Date: Wed, 28 Feb 2018 04:13:39 +0000
-Message-ID: <36055.patch.76a1e39e1213@nixpkgs.nixlore.dev>
-In-Reply-To: <36055@nixpkgs.nixlore.dev>
-References: <36055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 17.02.9 -> 17.11.3
+Date: Wed, 28 Feb 2018 04:14:07 +0000
+Message-ID: <36023.c369116046@nixpkgs.nixlore.dev>
+In-Reply-To: <36023@nixpkgs.nixlore.dev>
+References: <36023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36055/commits/76a1e39e1213f6d0ce262226445c18747cc64294
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36023#issuecomment-369116046
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36023&attempt_id=c7ee7801-0623-49cb-9e5e-bd1f7694b7e2)
 
-- built on NixOS
-- found 0.7.5 with grep in /nix/store/7y3a77lh1w5ghqlmy5l00bsx90dpwyy4-thin-provisioning-tools-0.7.5
-- found 0.7.5 in filename of file in /nix/store/7y3a77lh1w5ghqlmy5l00bsx90dpwyy4-thin-provisioning-tools-0.7.5
-
-cc "@globin"
----
- pkgs/tools/misc/thin-provisioning-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-index 5d43679b6fe6..8b9fa4f2f3fc 100644
---- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
-+++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "thin-provisioning-tools-${version}";
--  version = "0.6.3";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "jthornber";
-     repo = "thin-provisioning-tools";
-     rev = "v${version}";
--    sha256 = "0glwhfzwj9afbqdv59ppgfqy7rik8m0vcap7279fpnvwpr1c2p5n";
-+    sha256 = "1ibg5wxrbqg4pr3f6aacqm42fxpwn5q00j8ldy9mw4an3ck41cwa";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/lib  /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin  /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/sbin 
+patching script interpreter paths in /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3
+checking for references to /tmp/nix-build-slurm-17.11.3.drv-0 in /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3...
+moving /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/sbin/* to /nix/store/lp32291f98zl5fzhbzvd4icjl2s6mdad-slurm-17.11.3/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/w1zfyq1lsz5m01p7wvr6p3i750cijvpr-slurm-17.11.3-dev
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/w1zfyq1lsz5m01p7wvr6p3i750cijvpr-slurm-17.11.3-dev
+checking for references to /tmp/nix-build-slurm-17.11.3.drv-0 in /nix/store/w1zfyq1lsz5m01p7wvr6p3i750cijvpr-slurm-17.11.3-dev...
+```
