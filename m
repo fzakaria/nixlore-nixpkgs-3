@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcapfix: 1.1.0 -> 1.1.1
-Date: Wed, 28 Feb 2018 02:31:16 +0000
-Message-ID: <35954.patch.e4dbde24c1f8@nixpkgs.nixlore.dev>
-In-Reply-To: <35954@nixpkgs.nixlore.dev>
-References: <35954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio: 1.7.17 -> 1.8.8
+Date: Wed, 28 Feb 2018 02:31:20 +0000
+Message-ID: <35937.c369100235@nixpkgs.nixlore.dev>
+In-Reply-To: <35937@nixpkgs.nixlore.dev>
+References: <35937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35954/commits/e4dbde24c1f8c69434404940b444a9eab40f4822
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35937#issuecomment-369100235
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35937&attempt_id=5d4d275a-1774-4b50-a8e2-3d4cfd8d5725)
 
-- built on NixOS
-- found 1.1.1 with grep in /nix/store/bri5ks0ab6lf6plcklwlqanf271w0rlw-pcapfix-1.1.1
-- found 1.1.1 in filename of file in /nix/store/bri5ks0ab6lf6plcklwlqanf271w0rlw-pcapfix-1.1.1
+Partial log (click to expand)
+```
+Package ‘openimageio-1.8.8’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/graphics/openimageio/default.nix:43 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@ehmry"
----
- pkgs/tools/networking/pcapfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/tools/networking/pcapfix/default.nix b/pkgs/tools/networking/pcapfix/default.nix
-index ee47a6cb2ea1..98113551c0cc 100644
---- a/pkgs/tools/networking/pcapfix/default.nix
-+++ b/pkgs/tools/networking/pcapfix/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "pcapfix-1.1.0";
-+  name = "pcapfix-1.1.1";
- 
-   src = fetchurl {
-     url = "https://f00l.de/pcapfix/${name}.tar.gz";
--    sha256 = "025jpsqav9wg9lql7jfpd67z1113j8gzmjc5nqf5q07b01nnpfgj";
-+    sha256 = "07dfgl99iv88mgpnpfcb9y7h0zjq9fcf4sp5s7d0d3d5a5sshjay";
-   };
- 
-   postPatch = ''sed -i "s|/usr|$out|" Makefile'';
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
