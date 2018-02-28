@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythia: 8.219 -> 8.226
-Date: Wed, 28 Feb 2018 03:28:31 +0000
-Message-ID: <35980.c369109603@nixpkgs.nixlore.dev>
-In-Reply-To: <35980@nixpkgs.nixlore.dev>
-References: <35980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponysay: 3.0.2 -> 3.0.3
+Date: Wed, 28 Feb 2018 03:28:45 +0000
+Message-ID: <35971.c369109635@nixpkgs.nixlore.dev>
+In-Reply-To: <35971@nixpkgs.nixlore.dev>
+References: <35971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35980#issuecomment-369109603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35971#issuecomment-369109635
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35980&attempt_id=ea5b6bfd-ebf6-4074-a6ec-ca2d3a7e20e7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35971&attempt_id=18f53ab9-adb3-43cd-9387-ceb6338ab537)
 
 Partial log (click to expand)
 ```
-rsync -a include/* /nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226/include --exclude .svn
-rsync -a lib/* /nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226/lib --exclude .svn
-rsync -a share/Pythia8/* /nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226/share/Pythia8 --exclude .svn
-rsync -a examples /nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226/share/Pythia8 --exclude .svn
+Unlinking file completion/zsh-completion.ponysay-tool.install
+Cascadingly removing directory quotes
+
 post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226/lib  /nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226/bin
-patching script interpreter paths in /nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226
-/nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226/bin/pythia8-config: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
-/nix/store/r5db2yjvslzj4r5n2xrhp3fviy7vwvqr-pythia-8.226
+shrinking RPATHs of ELF executables and libraries in /nix/store/gjj3sdwcxbdcgz730lh2sj9svfadifdf-ponysay-3.0.3
+gzipping man pages under /nix/store/gjj3sdwcxbdcgz730lh2sj9svfadifdf-ponysay-3.0.3/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gjj3sdwcxbdcgz730lh2sj9svfadifdf-ponysay-3.0.3/bin 
+patching script interpreter paths in /nix/store/gjj3sdwcxbdcgz730lh2sj9svfadifdf-ponysay-3.0.3
+checking for references to /tmp/nix-build-ponysay-3.0.3.drv-0 in /nix/store/gjj3sdwcxbdcgz730lh2sj9svfadifdf-ponysay-3.0.3...
 ```
