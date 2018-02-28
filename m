@@ -1,43 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] seafile-client: use fetchFromGitHub
-Date: Wed, 28 Feb 2018 03:51:18 +0000
-Message-ID: <36015.patch.0cbaa18fe10d@nixpkgs.nixlore.dev>
-In-Reply-To: <36015@nixpkgs.nixlore.dev>
-References: <36015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sec: 2.7.7 -> 2.7.12
+Date: Wed, 28 Feb 2018 03:51:35 +0000
+Message-ID: <36016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36015/commits/0cbaa18fe10d10361f341c1b00dea18d833282a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36016
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/seafile-client/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Semi-automatic update. These checks were performed:
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 5f337f485a7c..e47a6ba6be3d 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, writeScript, pkgconfig, cmake, qtbase, qttools
-+{ stdenv, fetchFromGitHub, writeScript, pkgconfig, cmake, qtbase, qttools
- , seafile-shared, ccnet, makeWrapper
- , withShibboleth ? true, qtwebengine }:
- 
-@@ -8,9 +8,11 @@ stdenv.mkDerivation rec {
-   version = "6.1.5";
-   name = "seafile-client-${version}";
- 
--  src = fetchurl {
--    url = "https://github.com/haiwen/seafile-client/archive/v${version}.tar.gz";
--    sha256 = "09m1k99pb8vj37zfr8a0j5xyghyvxindmdpgxvvxh589q4ngfsx8";
-+  src = fetchFromGitHub {
-+    owner = "haiwen";
-+    repo = "seafile-client";
-+    rev = "v${version}";
-+    sha256 = "1ahz55cw2p3s78x5f77drz4h2jhknfzpkk83qd0ggma31q1pnpl9";
-   };
- 
-   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
+- built on NixOS
+- ran `/nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12/bin/sec -h` got 0 exit code
+- ran `/nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12/bin/sec --help` got 0 exit code
+- ran `/nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12/bin/sec -V` and found version 2.7.12
+- ran `/nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12/bin/sec -v` and found version 2.7.12
+- ran `/nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12/bin/sec --version` and found version 2.7.12
+- ran `/nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12/bin/sec -h` and found version 2.7.12
+- ran `/nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12/bin/sec --help` and found version 2.7.12
+- found 2.7.12 with grep in /nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12
+- found 2.7.12 in filename of file in /nix/store/586lmj690hk6bvlsbzmx44kfcpamxs1l-sec-2.7.12
+
+cc "@tv"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36016
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
