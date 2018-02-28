@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_spidermonkey=5F52:_52.2.1gnome1_=E2=86=92_52.6.?= =?utf-8?q?0?=
-Date: Wed, 28 Feb 2018 12:55:54 +0000
-Message-ID: <35592.c369230889@nixpkgs.nixlore.dev>
-In-Reply-To: <35592@nixpkgs.nixlore.dev>
-References: <35592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-xmpp-receipts: 0.7 -> 0.8
+Date: Wed, 28 Feb 2018 13:12:13 +0000
+Message-ID: <35965.c369234690@nixpkgs.nixlore.dev>
+In-Reply-To: <35965@nixpkgs.nixlore.dev>
+References: <35965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35592#issuecomment-369230889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35965#issuecomment-369234690
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35592&attempt_id=ebc72bfb-ac46-4b36-8481-bad7a4fc1667)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35965&attempt_id=89698e75-4cf3-4655-8bd0-66e8f56b8a3d)
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0
-shrinking /nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0/bin/js52
-shrinking /nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0/lib/libmozjs-52.so
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0/lib  /nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0/bin 
-patching script interpreter paths in /nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0
-/nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0/bin/js52-config: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-spidermonkey-52.6.0.drv-0 in /nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0...
-/nix/store/vmk2hgm687yx24jwacbr843r32gg5sic-spidermonkey-52.6.0
+   Compiling panic_abort v0.0.0 (file:///build/rustc-1.24.0-src/src/libpanic_abort)
+   Compiling alloc v0.0.0 (file:///build/rustc-1.24.0-src/src/liballoc)
+building of '/nix/store/r0lzxfinfj4zpza29cvc9pj1sl28178r-rustc-1.24.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/pb2djlbc65vsdxms17jzkmikrqh9xq7s-cargo-0.24.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ikcfw3k6dq0sf3ll7q4smi6s590n929m-librsvg-2.42.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5yq67z9hkzsp840g2m4mziaa16bn60h0-gst-plugins-bad-1.12.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/6ff3k56khdmxnbfkqz30a99f3m85b9sp-farstream-0.2.8.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ls3ha75b00mzj71cwbr3dnz5zwn55jjf-pidgin-2.12.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/mk1vshl753j1fyirgxkp1994xmcfd1k4-pidgin-xmpp-receipts-0.8.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/mk1vshl753j1fyirgxkp1994xmcfd1k4-pidgin-xmpp-receipts-0.8.drv' failed
 ```
