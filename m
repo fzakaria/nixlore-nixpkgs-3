@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skrooge: 2.10.5 -> 2.11.0
-Date: Wed, 28 Feb 2018 03:54:56 +0000
-Message-ID: <36021.patch.ca1c05647e71@nixpkgs.nixlore.dev>
-In-Reply-To: <36021@nixpkgs.nixlore.dev>
-References: <36021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rt: 4.4.0 -> 4.4.2
+Date: Wed, 28 Feb 2018 03:55:03 +0000
+Message-ID: <36004.c369113421@nixpkgs.nixlore.dev>
+In-Reply-To: <36004@nixpkgs.nixlore.dev>
+References: <36004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36021/commits/ca1c05647e718884909ab81ef5a87ac8dbe410ff
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36004#issuecomment-369113421
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36004&attempt_id=58d7e24d-2eba-4602-9a1b-afd002bc508b)
 
-- built on NixOS
-- ran `/nix/store/a0n4s1xpwchl3d7d3pk50bd1pf2acldp-skrooge-2.11.0/bin/skroogeconvert -h` got 0 exit code
-- ran `/nix/store/a0n4s1xpwchl3d7d3pk50bd1pf2acldp-skrooge-2.11.0/bin/skroogeconvert --help` got 0 exit code
-- ran `/nix/store/a0n4s1xpwchl3d7d3pk50bd1pf2acldp-skrooge-2.11.0/bin/skroogeconvert -v` and found version 2.11.0
-- ran `/nix/store/a0n4s1xpwchl3d7d3pk50bd1pf2acldp-skrooge-2.11.0/bin/skroogeconvert --version` and found version 2.11.0
-- ran `/nix/store/a0n4s1xpwchl3d7d3pk50bd1pf2acldp-skrooge-2.11.0/bin/skroogeconvert -h` and found version 2.11.0
-- ran `/nix/store/a0n4s1xpwchl3d7d3pk50bd1pf2acldp-skrooge-2.11.0/bin/skroogeconvert --help` and found version 2.11.0
-- found 2.11.0 with grep in /nix/store/a0n4s1xpwchl3d7d3pk50bd1pf2acldp-skrooge-2.11.0
-
-cc "@joko"
----
- pkgs/applications/office/skrooge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
-index 0e0cb2ecf1d2..de9bfe64e5cc 100644
---- a/pkgs/applications/office/skrooge/default.nix
-+++ b/pkgs/applications/office/skrooge/default.nix
-@@ -7,11 +7,11 @@
- 
- mkDerivation rec {
-   name = "skrooge-${version}";
--  version = "2.10.5";
-+  version = "2.11.0";
- 
-   src = fetchurl {
-     url = "http://download.kde.org/stable/skrooge/${name}.tar.xz";
--    sha256 = "1c1yihypb6qgbzfcrw4ylqr9zivyba10xzvibrmfkrilxi6i582n";
-+    sha256 = "11ns0j3ss09aqd8snfzd52xf0cgsjjcgzalb031p7v17rn14yqaq";
-   };
- 
-   nativeBuildInputs = [
+Partial log (click to expand)
+```
+ 'make initialize-database'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2/lib  /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2/bin  /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2/sbin 
+patching script interpreter paths in /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2
+/nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2/etc/upgrade/upgrade-mysql-schema.pl: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/s029gmjpgvm776wfb56naqny9qja9339-perl-5.24.3/bin/perl"
+checking for references to /tmp/nix-build-rt-4.4.2.drv-0 in /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2...
+moving /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2/sbin/* to /nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2/bin
+/nix/store/5n51wrhcy36qriag40rrfz0iq8li887q-rt-4.4.2
+```
