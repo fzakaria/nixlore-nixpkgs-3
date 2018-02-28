@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdownloader: 4.2.0 -> 4.3.0
-Date: Mon, 14 Dec 2026 14:01:55 +0000
-Message-ID: <602036.merged.1797256915@nixpkgs.nixlore.dev>
-In-Reply-To: <602036@nixpkgs.nixlore.dev>
-References: <602036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thrift: 0.10.0 -> 0.11.0
+Date: Wed, 28 Feb 2018 04:13:55 +0000
+Message-ID: <36056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602036
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36056
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03f857f6af7a71eee1e0510bf72bae0a44751d3b.
+Semi-automatic update. These checks were performed:
+
+- built on NixOS
+- ran `/nix/store/3vw7qlk7mlknydvnfps6wsp1wqrmcv08-thrift-0.11.0/bin/thrift --version` and found version 0.11.0
+- found 0.11.0 with grep in /nix/store/3vw7qlk7mlknydvnfps6wsp1wqrmcv08-thrift-0.11.0
+- found 0.11.0 in filename of file in /nix/store/3vw7qlk7mlknydvnfps6wsp1wqrmcv08-thrift-0.11.0
+
+cc "@bjornfor"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36056
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
