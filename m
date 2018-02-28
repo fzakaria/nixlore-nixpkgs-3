@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: 1.2.1 -> 2.3.2
-Date: Wed, 28 Feb 2018 17:38:21 +0000
-Message-ID: <36007.c369319358@nixpkgs.nixlore.dev>
-In-Reply-To: <36007@nixpkgs.nixlore.dev>
-References: <36007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shapelib: 1.4.0 -> 1.4.1
+Date: Wed, 28 Feb 2018 17:39:41 +0000
+Message-ID: <36019.c369319784@nixpkgs.nixlore.dev>
+In-Reply-To: <36019@nixpkgs.nixlore.dev>
+References: <36019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36007#issuecomment-369319358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36019#issuecomment-369319784
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36007&attempt_id=d8242a49-806d-4195-9535-f192c4a42727)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36019&attempt_id=8e250f47-764e-48de-b3a3-6a65d6a74a59)
 
 Partial log (click to expand)
 ```
-Package ‘unrar-5.5.8’ in /var/lib/gc-of-borg/nix-test-rs-4/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-4/pkgs/tools/archivers/unrar/default.nix:39 has an unfree license (‘unfreeRedistributable’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1/bin/shpadd
+shrinking /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1/bin/dbfdump
+shrinking /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1/bin/dbfcreate
+shrinking /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1/bin/dbfadd
+shrinking /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1/lib/libshp.so.2.0.2
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1/lib  /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1/bin
+patching script interpreter paths in /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1
+checking for references to /build in /nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1...
+/nix/store/w6gi1d802bqngg7abzml9g88z1vp3nfn-shapelib-1.4.1
 ```
