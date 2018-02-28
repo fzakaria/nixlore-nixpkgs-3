@@ -1,15 +1,29 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to handle optional dependencies not available on the given (host) platform?
-Date: Wed, 28 Feb 2018 18:04:36 +0000
-Message-ID: <35906.closed.1519841076@nixpkgs.nixlore.dev>
-In-Reply-To: <35906@nixpkgs.nixlore.dev>
-References: <35906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksndiamonds: 4.0.0.2 -> 4.0.1.1
+Date: Wed, 28 Feb 2018 18:05:14 +0000
+Message-ID: <36000.c369328372@nixpkgs.nixlore.dev>
+In-Reply-To: <36000@nixpkgs.nixlore.dev>
+References: <36000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35906
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36000#issuecomment-369328372
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36000&attempt_id=925189b3-fa7f-4af6-850b-3b0e7aa43bbb)
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/rocksndiamonds-4.0.1.1/src'
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vj0flywd6f67p27z7q7jlc6mz8fikdyg-rocksndiamonds-4.0.1.1
+shrinking /nix/store/vj0flywd6f67p27z7q7jlc6mz8fikdyg-rocksndiamonds-4.0.1.1/bin/rocksndiamonds
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vj0flywd6f67p27z7q7jlc6mz8fikdyg-rocksndiamonds-4.0.1.1/bin
+patching script interpreter paths in /nix/store/vj0flywd6f67p27z7q7jlc6mz8fikdyg-rocksndiamonds-4.0.1.1
+checking for references to /build in /nix/store/vj0flywd6f67p27z7q7jlc6mz8fikdyg-rocksndiamonds-4.0.1.1...
+/nix/store/vj0flywd6f67p27z7q7jlc6mz8fikdyg-rocksndiamonds-4.0.1.1
+```
