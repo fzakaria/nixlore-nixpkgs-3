@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdb: 1.3.11 -> 1.3.15
-Date: Wed, 28 Feb 2018 04:11:06 +0000
-Message-ID: <36049.patch.8afc5c3b5654@nixpkgs.nixlore.dev>
-In-Reply-To: <36049@nixpkgs.nixlore.dev>
-References: <36049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 5.10.2 -> 5.10.3
+Date: Wed, 28 Feb 2018 04:11:14 +0000
+Message-ID: <35999.c369115645@nixpkgs.nixlore.dev>
+In-Reply-To: <35999@nixpkgs.nixlore.dev>
+References: <35999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36049/commits/8afc5c3b56544d9116f0c83de019209ddab270f6
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35999#issuecomment-369115645
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35999&attempt_id=11b6adf3-421b-4820-a09c-e053429c0798)
 
-- built on NixOS
-- ran `/nix/store/3dmmnilw4rsyrnz164vy04advblps0h5-tdb-1.3.15/bin/tdbdump -h` got 0 exit code
-- ran `/nix/store/3dmmnilw4rsyrnz164vy04advblps0h5-tdb-1.3.15/bin/tdbbackup -h` got 0 exit code
-- ran `/nix/store/3dmmnilw4rsyrnz164vy04advblps0h5-tdb-1.3.15/bin/tdbbackup --help` got 0 exit code
-- ran `/nix/store/3dmmnilw4rsyrnz164vy04advblps0h5-tdb-1.3.15/bin/tdbbackup --help` and found version 1.3.15
-- found 1.3.15 with grep in /nix/store/3dmmnilw4rsyrnz164vy04advblps0h5-tdb-1.3.15
-- found 1.3.15 in filename of file in /nix/store/3dmmnilw4rsyrnz164vy04advblps0h5-tdb-1.3.15
-
-cc "@wkennington"
----
- pkgs/development/libraries/tdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
-index 7ccd98856f62..d372c61dbe28 100644
---- a/pkgs/development/libraries/tdb/default.nix
-+++ b/pkgs/development/libraries/tdb/default.nix
-@@ -3,11 +3,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "tdb-1.3.11";
-+  name = "tdb-1.3.15";
- 
-   src = fetchurl {
-     url = "mirror://samba/tdb/${name}.tar.gz";
--    sha256 = "0i1l38h0vyck6zkcj4fn2l03spadlmyr1qa1xpdp9dy2ccbm3s1r";
-+    sha256 = "0a37jhpij8wr4f4pjqdlwnffy2l6a2vkqdpz1bqxj6v06cwbz8dl";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Partial log (click to expand)
+```
+WITH_JEMALLOC_FLAG=1
+LUA_PATH=
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4db33wajzz0lsdms0bnpqizl280l3kwc-rocksdb-5.10.3
+shrinking /nix/store/4db33wajzz0lsdms0bnpqizl280l3kwc-rocksdb-5.10.3/lib/librocksdb.so.5.10.3
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4db33wajzz0lsdms0bnpqizl280l3kwc-rocksdb-5.10.3/lib 
+patching script interpreter paths in /nix/store/4db33wajzz0lsdms0bnpqizl280l3kwc-rocksdb-5.10.3
+checking for references to /tmp/nix-build-rocksdb-5.10.3.drv-0 in /nix/store/4db33wajzz0lsdms0bnpqizl280l3kwc-rocksdb-5.10.3...
+/nix/store/4db33wajzz0lsdms0bnpqizl280l3kwc-rocksdb-5.10.3
+```
