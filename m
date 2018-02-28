@@ -1,8 +1,8 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] udisks: point to udisks2
-Date: Wed, 28 Feb 2018 15:17:19 +0000
-Message-ID: <35492.closed.1519831039@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2018 15:18:58 +0000
+Message-ID: <35492.merged.1519831138@nixpkgs.nixlore.dev>
 In-Reply-To: <35492@nixpkgs.nixlore.dev>
 References: <35492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0a288a262029e0a8f3d3f9a5365cbd285df31f69.
