@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolv_wrapper: 1.1.3 -> 1.1.5
-Date: Wed, 28 Feb 2018 04:03:15 +0000
-Message-ID: <35997.c369114543@nixpkgs.nixlore.dev>
-In-Reply-To: <35997@nixpkgs.nixlore.dev>
-References: <35997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stfl: 0.22 -> 0.24
+Date: Wed, 28 Feb 2018 04:03:21 +0000
+Message-ID: <36035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35997#issuecomment-369114543
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36035
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35997&attempt_id=e82e39f3-9d82-481b-9bd2-63037055dd0f)
+Semi-automatic update. These checks were performed:
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5/share/man/man1/resolv_wrapper.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5
-shrinking /nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5/lib/libresolv_wrapper.so.0.0.5
-gzipping man pages under /nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5/lib 
-patching script interpreter paths in /nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5
-checking for references to /tmp/nix-build-resolv_wrapper-1.1.5.drv-0 in /nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5...
-/nix/store/wfbq0x34zgwrazsib5pv5wbv1zb1yrpk-resolv_wrapper-1.1.5
-```
+- built on NixOS
+- found 0.24 with grep in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24
+- found 0.24 in filename of file in /nix/store/9xdm9pfw8ckr8n58f2n2pz7vpz54wj72-stfl-0.24
+
+cc "@lovek323"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36035
+base-commit: a9a786943af1ef4c3451985a9364409b0cf77c74
