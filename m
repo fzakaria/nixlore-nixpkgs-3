@@ -1,48 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squirrel-sql: 3.7.1 -> 3.8.1
-Date: Wed, 28 Feb 2018 04:00:55 +0000
-Message-ID: <36032.patch.248bdb910e02@nixpkgs.nixlore.dev>
-In-Reply-To: <36032@nixpkgs.nixlore.dev>
-References: <36032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sabnzbd: 1.2.1 -> 2.3.2
+Date: Wed, 28 Feb 2018 04:01:01 +0000
+Message-ID: <36007.c369114249@nixpkgs.nixlore.dev>
+In-Reply-To: <36007@nixpkgs.nixlore.dev>
+References: <36007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36032/commits/248bdb910e0243b7332101d9f90d6e08370be445
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36007#issuecomment-369114249
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36007&attempt_id=eb8e4ceb-fa68-42f0-8115-9a8de19300f0)
 
-- built on NixOS
-- ran `/nix/store/d1xb2sv0zhj3q10zrggffmsjlgl8a4n9-squirrel-sql-3.8.1/bin/squirrel-sql -h` got 0 exit code
-- ran `/nix/store/d1xb2sv0zhj3q10zrggffmsjlgl8a4n9-squirrel-sql-3.8.1/bin/squirrel-sql --help` got 0 exit code
-- ran `/nix/store/d1xb2sv0zhj3q10zrggffmsjlgl8a4n9-squirrel-sql-3.8.1/bin/squirrel-sql help` got 0 exit code
-- found 3.8.1 with grep in /nix/store/d1xb2sv0zhj3q10zrggffmsjlgl8a4n9-squirrel-sql-3.8.1
-- found 3.8.1 in filename of file in /nix/store/d1xb2sv0zhj3q10zrggffmsjlgl8a4n9-squirrel-sql-3.8.1
+Partial log (click to expand)
+```
+Package ‘sabnzbd-2.3.2’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/sabnzbd/default.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-cc "@khumba"
----
- pkgs/development/tools/database/squirrel-sql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/development/tools/database/squirrel-sql/default.nix b/pkgs/development/tools/database/squirrel-sql/default.nix
-index afac17e121ad..7d4cf6ea5d5e 100644
---- a/pkgs/development/tools/database/squirrel-sql/default.nix
-+++ b/pkgs/development/tools/database/squirrel-sql/default.nix
-@@ -5,13 +5,13 @@
- , drivers ? []
- }:
- let
--  version = "3.7.1";
-+  version = "3.8.1";
- in stdenv.mkDerivation rec {
-   name = "squirrel-sql-${version}";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/squirrel-sql/1-stable/${version}-plainzip/squirrelsql-${version}-standard.zip";
--    sha256 = "1v141ply57k5krwbnnmz4mbs9hs8rbys0bkjz69gvxlqjizyiq23";
-+    sha256 = "1vv38i4rwm8c8h0p9mmz21dyafd71pqprj7b8i5vx7f4q8xns2d2";
-   };
- 
-   buildInputs = [
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
