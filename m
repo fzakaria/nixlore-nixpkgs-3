@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpreplay: 4.2.5 -> 4.2.6
-Date: Wed, 28 Feb 2018 04:35:08 +0000
-Message-ID: <36048.c369118831@nixpkgs.nixlore.dev>
-In-Reply-To: <36048@nixpkgs.nixlore.dev>
-References: <36048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 2.4.0 -> 2.4.1
+Date: Wed, 28 Feb 2018 04:36:38 +0000
+Message-ID: <36050.c369119046@nixpkgs.nixlore.dev>
+In-Reply-To: <36050@nixpkgs.nixlore.dev>
+References: <36050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36048#issuecomment-369118831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36050#issuecomment-369119046
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36048&attempt_id=a59266a2-93d0-4970-9aa9-c50725119e47)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36050&attempt_id=e516228e-e0c3-49c8-a3c5-2ff35bd43064)
 
 Partial log (click to expand)
 ```
-Package ‘tcpreplay-4.2.6’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/networking/tcpreplay/default.nix:25 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Package ‘teleport-2.4.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/servers/teleport/default.nix:35 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
