@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] move python packages owned by makefu into separate folders in python-modules
-Date: Wed, 28 Feb 2018 18:30:14 +0000
-Message-ID: <35842.c369336134@nixpkgs.nixlore.dev>
-In-Reply-To: <35842@nixpkgs.nixlore.dev>
-References: <35842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 17.8 -> 18.1
+Date: Wed, 28 Feb 2018 18:30:27 +0000
+Message-ID: <36025.c369336194@nixpkgs.nixlore.dev>
+In-Reply-To: <36025@nixpkgs.nixlore.dev>
+References: <36025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35842#issuecomment-369336134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36025#issuecomment-369336194
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35842&attempt_id=dd5d5915-eca1-435c-b9bb-22a7d1cd4022)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36025&attempt_id=07cb889e-8dc3-4b2b-adfa-cf6a466684df)
 
 Partial log (click to expand)
 ```
-reading manifest template 'MANIFEST.in'
-writing manifest file 'colour.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/86yr45cz0nf4vzix8x8bywwq8lchx95c-python2.7-colour-0.1.2
-/nix/store/yfmx6lal6rm036xq2i4l4ag4zx0mlrsb-python3.6-colour-0.1.2
+make[1]: Entering directory '/build/gsl-2.4/matrix'
+make  test test_static
+make[2]: Entering directory '/build/gsl-2.4/matrix'
+gcc -DHAVE_CONFIG_H -I. -I..  -I..   -g -O2 -c test.c
+/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash ../libtool  --tag=CC   --mode=link gcc  -g -O2   -o test test.o libgslmatrix.la ../vector/libgslvector.la ../block/libgslblock.la ../ieee-utils/libgslieeeutils.la  ../err/libgslerr.la ../test/libgsltest.la ../sys/libgslsys.la ../utils/libutils.la -lm
+libtool: link: gcc -g -O2 -o test test.o  ./.libs/libgslmatrix.a ../vector/.libs/libgslvector.a ../block/.libs/libgslblock.a ../ieee-utils/.libs/libgslieeeutils.a ../err/.libs/libgslerr.a ../test/.libs/libgsltest.a ../sys/.libs/libgslsys.a ../utils/.libs/libutils.a -lm
+gcc -DHAVE_CONFIG_H -I. -I..  -I..   -g -O2 -c test_static.c
+building of '/nix/store/vphhsb14n5nq6kbyihcz8xf93y0sgnzz-gsl-2.4.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/6n4gxmyw87ni2ghwlrpmgdfz49l7rq4q-snd-18.1.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/6n4gxmyw87ni2ghwlrpmgdfz49l7rq4q-snd-18.1.drv' failed
 ```
