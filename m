@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hg-git: 0.8.10 -> 0.8.11
-Date: Thu, 01 Mar 2018 14:37:03 +0000
-Message-ID: <36144.c369611249@nixpkgs.nixlore.dev>
-In-Reply-To: <36144@nixpkgs.nixlore.dev>
-References: <36144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.70.399.g5ffabd56-26 -> 1.0.72.117.g6bd7cc73-35
+Date: Thu, 01 Mar 2018 14:37:04 +0000
+Message-ID: <36169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36144#issuecomment-369611249
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36169
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36144&attempt_id=96867446-d468-4630-baf6-29a263d62958)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/18gb45ps4y6s9wxv3z7fd7f2qdckvs7n-apple-framework-CoreText.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/2zrxrvqykb1n4iaxcjf9fhgsz64k282q-apple-framework-ImageIO.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/y4hy3hqynxy3zgd4cyll5b3k6zcg2h7a-python2.7-mock-2.0.0.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/j29vhhhncyixzaknjsa5k0lv5psrp0bl-python2.7-pytest-3.4.1.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/0vxdw66d14xph1ack9fwzq603z7yz0g2-apple-framework-ApplicationServices.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/j3r86hax3icynii16ns1ii99qf5bigfn-python2.7-geventhttpclient-1.3.1.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/r77qvswpjhbskqriqvd1c93qvn1hixvw-python2.7-dulwich-0.18.6.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/v86nqcpr2lfmlc7wncy8iipf1dpsbgj2-python2.7-hg-git-0.8.11.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/fq3f2fqrssij0hmbfgkw1pc7x77w8ds3-mercurial-4.5.drv': 11 dependencies couldn't be built
-error: build of '/nix/store/fq3f2fqrssij0hmbfgkw1pc7x77w8ds3-mercurial-4.5.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36169
+base-commit: 15893aab4795d44976151e30459da1e3f7f77de2
