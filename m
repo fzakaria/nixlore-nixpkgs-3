@@ -1,17 +1,27 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update postgresql
-Date: Thu, 01 Mar 2018 09:18:10 +0000
-Message-ID: <35275.c369528462@nixpkgs.nixlore.dev>
-In-Reply-To: <35275@nixpkgs.nixlore.dev>
-References: <35275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/tomcat: allow verbatim config override
+Date: Thu, 01 Mar 2018 09:28:30 +0000
+Message-ID: <35443.rc171501846@nixpkgs.nixlore.dev>
+In-Reply-To: <35443.rc171391703@nixpkgs.nixlore.dev>
+References: <35443@nixpkgs.nixlore.dev> <35443.rc171391703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35275#issuecomment-369528462
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35443#discussion_r171501846
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have cherry-picked those commits to `release-17.09` since they bring bugfixes to versions present in the stable branch.
+> diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+> @@ -36,42 +32,76 @@ in
+> [...]
+>        group = mkOption {
+> +        type = types.str;
+>          default = "tomcat";
+>          description = "Group account under which Apache Tomcat runs.";
+>        };
+>  
+>        javaOpts = mkOption {
+> +        type = types.str;
 
-Sorry for the load on hydra…
+We could accept both actually.
