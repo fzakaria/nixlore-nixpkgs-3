@@ -1,23 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
-Date: Thu, 01 Mar 2018 08:39:21 +0000
-Message-ID: <36108.rc171490917@nixpkgs.nixlore.dev>
-In-Reply-To: <36108@nixpkgs.nixlore.dev>
-References: <36108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infiniband-diags: init at 2.0.0
+Date: Thu, 01 Mar 2018 08:46:49 +0000
+Message-ID: <36152.rc171492517@nixpkgs.nixlore.dev>
+In-Reply-To: <36152.patch.6dfe15185255@nixpkgs.nixlore.dev>
+References: <36152@nixpkgs.nixlore.dev> <36152.patch.6dfe15185255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#discussion_r171490917
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36152#discussion_r171492517
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/async/default.nix b/pkgs/development/python-modules/async/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, buildPythonPackage, fetchPypi, nose
-> +, zlib }:
+> diff --git a/pkgs/tools/networking/infiniband-diags/default.nix b/pkgs/tools/networking/infiniband-diags/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "linux-rdma";
+> +    repo = "infiniband-diags";
+> +    rev = version;
+> +    sha256 = "06x8yy3ly1vzraznc9r8pfsal9mjavxzhgrla3q2493j5jz0sx76";
+> +  };
 > +
-> +# The only user of this is "appdaemon" and we should drop it when appdaemon moves away from it:
-> +# https://github.com/home-assistant/appdaemon/issues/246
+> +  nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
 
-I'm wondering why ofborg labeled 11-100 rebuilds, then. However, I cannot find any other users of async as well
+add perl
