@@ -1,22 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Thu, 01 Mar 2018 21:16:03 +0000
-Message-ID: <36187.rc171695924@nixpkgs.nixlore.dev>
-In-Reply-To: <36187.rc171693033@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev> <36187.rc171693033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infiniband-diags: init at 2.0.0
+Date: Thu, 01 Mar 2018 21:19:10 +0000
+Message-ID: <36152.rc171696683@nixpkgs.nixlore.dev>
+In-Reply-To: <36152.rc171492517@nixpkgs.nixlore.dev>
+References: <36152@nixpkgs.nixlore.dev> <36152.rc171492517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r171695924
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36152#discussion_r171696683
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-> @@ -13,6 +14,8 @@ stdenv.mkDerivation rec {
->      sha256 = "10iwkghl5g50b7wc17bsb9wa0dh2gd57bjlk6ynixhywz6dhx1r9";
->    };
->  
-> +  preConfigure = "export AR=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ar";
+> diff --git a/pkgs/tools/networking/infiniband-diags/default.nix b/pkgs/tools/networking/infiniband-diags/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "linux-rdma";
+> +    repo = "infiniband-diags";
+> +    rev = version;
+> +    sha256 = "06x8yy3ly1vzraznc9r8pfsal9mjavxzhgrla3q2493j5jz0sx76";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/bintools-wrapper/setup-hook.sh#L75
+Sorry, I missed it. buildInputs is the right place.
