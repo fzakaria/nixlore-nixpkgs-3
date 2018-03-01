@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rangev3: 2017-01-30 -> 0.3.5, build and run tests
-Date: Thu, 01 Mar 2018 21:52:20 +0000
-Message-ID: <36192.c369743593@nixpkgs.nixlore.dev>
-In-Reply-To: <36192@nixpkgs.nixlore.dev>
-References: <36192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpdf: fix icons on Darwin
+Date: Thu, 01 Mar 2018 21:55:17 +0000
+Message-ID: <36191.c369744409@nixpkgs.nixlore.dev>
+In-Reply-To: <36191@nixpkgs.nixlore.dev>
+References: <36191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36192#issuecomment-369743593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36191#issuecomment-369744409
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36192&attempt_id=fcafc75c-eb05-4785-abd0-0d956fda368c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36191&attempt_id=e4961b14-09f9-4a46-afd5-52890def547e)
 
 Partial log (click to expand)
 ```
-Package ‘telegram-desktop-1.2.6’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix:125 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking /nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00/bin/pdftohtml
+shrinking /nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00/bin/pdftotext
+shrinking /nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00/bin/pdftops
+gzipping man pages under /nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00/bin
+patching script interpreter paths in /nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00
+checking for references to /build in /nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00...
+postPatchMkspecs
+/nix/store/6f6jnnpvj312kjyk0dgccbs9a5y99687-xpdf-4.00
 ```
