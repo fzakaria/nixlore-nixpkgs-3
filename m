@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nasm: 2.13.02 -> 2.13.03
-Date: Thu, 01 Mar 2018 16:33:46 +0000
-Message-ID: <35675.closed.1519922026@nixpkgs.nixlore.dev>
-In-Reply-To: <35675@nixpkgs.nixlore.dev>
-References: <35675@nixpkgs.nixlore.dev>
+Subject: Re: Weird memory leak.
+Date: Thu, 01 Mar 2018 16:43:31 +0000
+Message-ID: <35963.c369653283@nixpkgs.nixlore.dev>
+In-Reply-To: <35963@nixpkgs.nixlore.dev>
+References: <35963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35675
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35963#issuecomment-369653283
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe it's really amdgpu. See this: https://github.com/RadeonOpenCompute/ROCm/issues/176
