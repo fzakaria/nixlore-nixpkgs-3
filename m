@@ -1,64 +1,31 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/36] nixos: kexec: Disable on non-keexecable systems.
-Date: Thu, 01 Mar 2018 20:02:22 +0000
-Message-ID: <36187.patch.a92930128145@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/36] nixos: udev: Generate hwdb with build-native udevadm.
+Date: Thu, 01 Mar 2018 20:02:23 +0000
+Message-ID: <36187.patch.c0e814a434fe@nixpkgs.nixlore.dev>
 In-Reply-To: <36187@nixpkgs.nixlore.dev>
 References: <36187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/a92930128145113d3a7d1eb91c449dc7bb7cc455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/c0e814a434fe570282a67f8e27768cab57bba732
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/kexec.nix | 37 +++++++++++++++--------------
- 1 file changed, 19 insertions(+), 18 deletions(-)
+ nixos/modules/services/hardware/udev.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/kexec.nix b/nixos/modules/system/boot/kexec.nix
-index b7821f9509f1..14ebe66e6320 100644
---- a/nixos/modules/system/boot/kexec.nix
-+++ b/nixos/modules/system/boot/kexec.nix
-@@ -1,21 +1,22 @@
--{ config, pkgs, ... }:
-+{ config, pkgs, lib, ... }:
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 9f42f9e59ad5..7bfc3bb64872 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -146,7 +146,7 @@ let
  
- {
--  environment.systemPackages = [ pkgs.kexectools ];
-+  config = lib.mkIf (pkgs.kexectools != null) {
-+    environment.systemPackages = [ pkgs.kexectools ];
- 
--  systemd.services."prepare-kexec" =
--    { description = "Preparation for kexec";
--      wantedBy = [ "kexec.target" ];
--      before = [ "systemd-kexec.service" ];
--      unitConfig.DefaultDependencies = false;
--      serviceConfig.Type = "oneshot";
--      path = [ pkgs.kexectools ];
--      script =
--        ''
--          p=$(readlink -f /nix/var/nix/profiles/system)
--          if ! [ -d $p ]; then exit 1; fi
--          exec kexec --load $p/kernel --initrd=$p/initrd --append="$(cat $p/kernel-params) init=$p/init"
--        '';
--    };
--
--}
-\ No newline at end of file
-+    systemd.services."prepare-kexec" =
-+      { description = "Preparation for kexec";
-+        wantedBy = [ "kexec.target" ];
-+        before = [ "systemd-kexec.service" ];
-+        unitConfig.DefaultDependencies = false;
-+        serviceConfig.Type = "oneshot";
-+        path = [ pkgs.kexectools ];
-+        script =
-+          ''
-+            p=$(readlink -f /nix/var/nix/profiles/system)
-+            if ! [ -d $p ]; then exit 1; fi
-+            exec kexec --load $p/kernel --initrd=$p/initrd --append="$(cat $p/kernel-params) init=$p/init"
-+          '';
-+      };
-+  };
-+}
+       echo "Generating hwdb database..."
+       # hwdb --update doesn't return error code even on errors!
+-      res="$(${udev}/bin/udevadm hwdb --update --root=$(pwd) 2>&1)"
++      res="$(${pkgs.buildPackages.udev}/bin/udevadm hwdb --update --root=$(pwd) 2>&1)"
+       echo "$res"
+       [ -z "$(echo "$res" | egrep '^Error')" ]
+       mv etc/udev/hwdb.bin $out
