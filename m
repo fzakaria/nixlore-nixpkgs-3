@@ -1,16 +1,23 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencv fails to build
-Date: Thu, 01 Mar 2018 22:04:03 +0000
-Message-ID: <36186.c369746869@nixpkgs.nixlore.dev>
-In-Reply-To: <36186@nixpkgs.nixlore.dev>
-References: <36186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rangev3: 2017-01-30 -> 0.3.5, build and run tests
+Date: Thu, 01 Mar 2018 22:04:41 +0000
+Message-ID: <36192.c369747041@nixpkgs.nixlore.dev>
+In-Reply-To: <36192@nixpkgs.nixlore.dev>
+References: <36192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36186#issuecomment-369746869
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36192#issuecomment-369747041
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The log output provided suggests a build failure of `libsForQt5.mlt` (aka `mlt-qt5`). Bumping `mlt` to the latest upstream release appears to fix the build failure (and allows dropping glibc 2.26 compat patches, now included upstream). As alternative applying https://github.com/mltframework/mlt/commit/9076b7100f5dd028cfd710735da27e47e63b57ea.patch on top of 6.4.1 also fixes the build failure.
-I haven't tested or verified either of those options beyond checking the package builds.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36192&attempt_id=6d62428b-aff0-4861-a663-32095ca8f0de)
+
+Partial log (click to expand)
+```
+these derivations will be built:
+  /nix/store/0mlfh28amd4234l3x0zws0qmg77d3yiy-range-v3-0.3.5.drv
+waiting for locks or build slots...
+/nix/store/pnkpna0g2ppk6phv3wblldnp74syj3x7-range-v3-0.3.5
+```
