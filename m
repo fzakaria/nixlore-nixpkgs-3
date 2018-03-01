@@ -1,17 +1,40 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: 1.0.70 -> 1.0.72
-Date: Thu, 01 Mar 2018 18:48:08 +0000
-Message-ID: <36181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: 1.0.70 -> 1.0.72
+Date: Thu, 01 Mar 2018 18:48:09 +0000
+Message-ID: <36181.patch.c4ad436856ec@nixpkgs.nixlore.dev>
+In-Reply-To: <36181@nixpkgs.nixlore.dev>
+References: <36181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36181/commits/c4ad436856ec62d5ea0003af4ba1a5969f68adc5
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regular package update
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36181
-base-commit: 6a5cc4f8cc34ff3cf455a8c4814e6433391bcc98
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 35c5dff27106..7b78ceddda29 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -9,7 +9,7 @@ let
+   # Latest version number can be found at:
+   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+   # Be careful not to pick the testing version.
+-  version = "1.0.70.399.g5ffabd56-26";
++  version = "1.0.72.117.g6bd7cc73-35";
+ 
+   deps = [
+     alsaLib
+@@ -54,7 +54,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-    sha256 = "0kpakz11xkyqqjvln4jkhc3z5my8zgpw8m6jx954cjdbc6vkxd29";
++    sha256 = "0yicwvg6jx8r657ff53326akq3g4ayiinlracjw5jrcs8x9whjap";
+   };
+ 
+   buildInputs = [ dpkg makeWrapper ];
