@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searx: 0.13.1 -> 0.14.0
-Date: Wed, 28 Feb 2018 23:58:58 +0000
-Message-ID: <36132.c369426080@nixpkgs.nixlore.dev>
-In-Reply-To: <36132@nixpkgs.nixlore.dev>
-References: <36132@nixpkgs.nixlore.dev>
+Subject: Re: Help welcome (but not required) for finishing LibreOffice 6.0 update or improving LO package
+Date: Thu, 01 Mar 2018 00:12:09 +0000
+Message-ID: <36111.c369428843@nixpkgs.nixlore.dev>
+In-Reply-To: <36111@nixpkgs.nixlore.dev>
+References: <36111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36132#issuecomment-369426080
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36111#issuecomment-369428843
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes more sense to wait until the geckodriver update is merged.
+Update: if I disable this test, everything builds fine, and launching LibreOffice/creating a spreadhseet works. Sigh.
