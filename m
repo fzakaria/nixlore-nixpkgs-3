@@ -1,20 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: many qt apps crash on launch??
-Date: Thu, 01 Mar 2018 16:39:51 +0000
-Message-ID: <36173.c369652034@nixpkgs.nixlore.dev>
-In-Reply-To: <36173@nixpkgs.nixlore.dev>
-References: <36173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.0.70.399.g5ffabd56-26 -> 1.0.72.117.g6bd7cc73-35
+Date: Thu, 01 Mar 2018 16:41:58 +0000
+Message-ID: <36169.rc171619127@nixpkgs.nixlore.dev>
+In-Reply-To: <36169.patch.863985604fad@nixpkgs.nixlore.dev>
+References: <36169@nixpkgs.nixlore.dev> <36169.patch.863985604fad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36173#issuecomment-369652034
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36169#discussion_r171619127
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a look at those out of curiosity but I didn't mean to imply this was anyone's failing :).
+> diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+> @@ -9,7 +9,7 @@ let
+>    # Latest version number can be found at:
+>    # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+>    # Be careful not to pick the testing version.
+> -  version = "1.0.70.399.g5ffabd56-26";
+> +  version = "1.0.72.117.g6bd7cc73-35";
 
-Hey, quick question if you don't mind-- is it intended/expected for qt 5.10 to use qtwebkit 5.9?
-Is that an oversight or intentional? Stumbled on it while trying to purge my profile of Qt apps... xD.
-
-EDIT: quick google suggests there is no 5.10 qtwebkit? Anyway if nothing else good to know while purging old qt apps in my profile :).
+Is this the latest stable or is this a testing version?
