@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireshark: Add Darwin support
-Date: Thu, 01 Mar 2018 14:04:21 +0000
-Message-ID: <36162.rc171566601@nixpkgs.nixlore.dev>
+Date: Thu, 01 Mar 2018 14:05:20 +0000
+Message-ID: <36162.rc171566826@nixpkgs.nixlore.dev>
 In-Reply-To: <36162.rc171566169@nixpkgs.nixlore.dev>
 References: <36162@nixpkgs.nixlore.dev> <36162.rc171566169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36162#discussion_r171566601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36162#discussion_r171566826
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,5 +22,4 @@ Content-Transfer-Encoding: 8bit
 > + 
 > ++cmake_minimum_required(VERSION 3.7)
 
-Does this looks interesting too you? @alagoutte
-It fixes compilation in nixpkgs on macOS for us.
+the problem here is that the minimum version must be defined before `project`. Otherwise it complains about clang.
