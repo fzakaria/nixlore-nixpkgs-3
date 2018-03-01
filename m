@@ -1,55 +1,64 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/36] strace: Fix cross-compilation
-Date: Thu, 01 Mar 2018 20:02:21 +0000
-Message-ID: <36187.patch.d61a22fb0e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/36] nixos: kexec: Disable on non-keexecable systems.
+Date: Thu, 01 Mar 2018 20:02:22 +0000
+Message-ID: <36187.patch.a92930128145@nixpkgs.nixlore.dev>
 In-Reply-To: <36187@nixpkgs.nixlore.dev>
 References: <36187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/d61a22fb0e5f48f7559e1ff91dad228a37d6cb9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/a92930128145113d3a7d1eb91c449dc7bb7cc455
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libunwind/default.nix | 2 ++
- pkgs/development/tools/misc/strace/default.nix   | 7 ++++---
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ nixos/modules/system/boot/kexec.nix | 37 +++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index 6afdac3fdf5c..b901d352808e 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -33,4 +33,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = licenses.mit;
-   };
-+
-+  passthru.supportsHost = !stdenv.hostPlatform.isRiscV;
- }
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 80d1a75e801d..f5da3f9daa4d 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, perl, libunwind }:
-+{ stdenv, fetchurl, perl, libunwind, buildPackages }:
+diff --git a/nixos/modules/system/boot/kexec.nix b/nixos/modules/system/boot/kexec.nix
+index b7821f9509f1..14ebe66e6320 100644
+--- a/nixos/modules/system/boot/kexec.nix
++++ b/nixos/modules/system/boot/kexec.nix
+@@ -1,21 +1,22 @@
+-{ config, pkgs, ... }:
++{ config, pkgs, lib, ... }:
  
- stdenv.mkDerivation rec {
-   name = "strace-${version}";
-@@ -9,11 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0dsw6xcfrmygidp1dj2ch8cl8icrar7789snkb2r8gh78kdqhxjw";
-   };
+ {
+-  environment.systemPackages = [ pkgs.kexectools ];
++  config = lib.mkIf (pkgs.kexectools != null) {
++    environment.systemPackages = [ pkgs.kexectools ];
  
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ perl ];
- 
--  buildInputs = [ libunwind ]; # support -k
-+  buildInputs = stdenv.lib.optional libunwind.supportsHost [ libunwind ]; # support -k
- 
--  configureFlags = stdenv.lib.optional stdenv.hostPlatform.isAarch64 "--enable-mpers=check";
-+  configureFlags = stdenv.lib.optional (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV) "--enable-mpers=check";
- 
-   meta = with stdenv.lib; {
-     homepage = http://strace.io/;
+-  systemd.services."prepare-kexec" =
+-    { description = "Preparation for kexec";
+-      wantedBy = [ "kexec.target" ];
+-      before = [ "systemd-kexec.service" ];
+-      unitConfig.DefaultDependencies = false;
+-      serviceConfig.Type = "oneshot";
+-      path = [ pkgs.kexectools ];
+-      script =
+-        ''
+-          p=$(readlink -f /nix/var/nix/profiles/system)
+-          if ! [ -d $p ]; then exit 1; fi
+-          exec kexec --load $p/kernel --initrd=$p/initrd --append="$(cat $p/kernel-params) init=$p/init"
+-        '';
+-    };
+-
+-}
+\ No newline at end of file
++    systemd.services."prepare-kexec" =
++      { description = "Preparation for kexec";
++        wantedBy = [ "kexec.target" ];
++        before = [ "systemd-kexec.service" ];
++        unitConfig.DefaultDependencies = false;
++        serviceConfig.Type = "oneshot";
++        path = [ pkgs.kexectools ];
++        script =
++          ''
++            p=$(readlink -f /nix/var/nix/profiles/system)
++            if ! [ -d $p ]; then exit 1; fi
++            exec kexec --load $p/kernel --initrd=$p/initrd --append="$(cat $p/kernel-params) init=$p/init"
++          '';
++      };
++  };
++}
