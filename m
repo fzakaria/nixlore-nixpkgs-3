@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccache: 3.3.5 -> 3.4.1
-Date: Thu, 01 Mar 2018 14:12:57 +0000
-Message-ID: <36110.c369603645@nixpkgs.nixlore.dev>
-In-Reply-To: <36110@nixpkgs.nixlore.dev>
-References: <36110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmanage: fix build
+Date: Thu, 01 Mar 2018 14:13:56 +0000
+Message-ID: <36164.c369604011@nixpkgs.nixlore.dev>
+In-Reply-To: <36164@nixpkgs.nixlore.dev>
+References: <36164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36110#issuecomment-369603645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36164#issuecomment-369604011
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36110&attempt_id=10f0bd4a-b6a0-4f20-b95c-3139deed2057)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36164&attempt_id=0c8f7d11-3e73-4717-935c-3f86cbbef992)
 
 Partial log (click to expand)
 ```
-/nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -d /nix/store/q234rd1y99qrjbklq5pq8667yp5n7y24-ccache-3.4.1-man/share/man/man1
-/nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 ./ccache.1 /nix/store/q234rd1y99qrjbklq5pq8667yp5n7y24-ccache-3.4.1-man/share/man/man1/
+Installation Successful
 post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6f5yv3jg1gwf29fa8a1pa76ngfrdghj3-ccache-3.4.1/bin
-patching script interpreter paths in /nix/store/6f5yv3jg1gwf29fa8a1pa76ngfrdghj3-ccache-3.4.1
-gzipping man pages under /nix/store/q234rd1y99qrjbklq5pq8667yp5n7y24-ccache-3.4.1-man/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/q234rd1y99qrjbklq5pq8667yp5n7y24-ccache-3.4.1-man
-/nix/store/6f5yv3jg1gwf29fa8a1pa76ngfrdghj3-ccache-3.4.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2
+shrinking /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2/sbin/pgmanage
+gzipping man pages under /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2/share/man/
+stripping (with flags -S) in /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2/sbin 
+patching script interpreter paths in /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2
+checking for references to /tmp/nix-build-pgmanage-10.0.2.drv-0 in /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2...
+moving /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2/sbin/* to /nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2/bin
+/nix/store/badk522ww4jagql7gr1hh0h4ppqp8y4b-pgmanage-10.0.2
 ```
