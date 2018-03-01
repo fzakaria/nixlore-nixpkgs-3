@@ -1,40 +1,67 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/36] groff: Fix cross-compilation
-Date: Thu, 01 Mar 2018 20:02:39 +0000
-Message-ID: <36187.patch.bcb1bb5c11b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/36] nixos: manual: Fix cross-compilation.
+Date: Thu, 01 Mar 2018 20:02:40 +0000
+Message-ID: <36187.patch.20072d733bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <36187@nixpkgs.nixlore.dev>
 References: <36187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/bcb1bb5c11b311b08bb8326e1bf2760c5500d2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/20072d733bd6ecf9afd98c7cfbb3f3574de4eaef
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/groff/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/doc/manual/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index 6d01c42f93d1..4495a85b2885 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-   ] ++ stdenv.lib.optionals (ghostscript != null) [
-     "--with-gs=${ghostscript}/bin/gs"
-   ] ++ stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "ac_cv_path_PERL=${perl}/bin/perl"
-+    "ac_cv_path_PERL=${buildPackages.perl}/bin/perl"
-   ];
- 
-   doCheck = true;
-@@ -103,6 +103,8 @@ stdenv.mkDerivation rec {
-     substituteInPlace $perl/bin/grog \
-       --replace $out/lib/groff/grog $perl/lib/groff/grog
- 
-+  '' + stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-+    find $perl/ -type f -print0 | xargs --null sed -i 's|${buildPackages.perl}|${perl}|'
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 6098b057a370..3b01f4fed35a 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -87,7 +87,7 @@ let
+       echo "for hints about the offending path)."
+       exit 1
+     fi
+-    ${libxslt.bin}/bin/xsltproc \
++    ${buildPackages.libxslt.bin}/bin/xsltproc \
+       --stringparam revision '${revision}' \
+       -o $out ${./options-to-docbook.xsl} $optionsXML
    '';
+@@ -139,7 +139,7 @@ let
  
-   meta = with stdenv.lib; {
+   manual-combined = runCommand "nixos-manual-combined"
+     { inherit sources;
+-      buildInputs = [ libxml2 libxslt ];
++      nativeBuildInputs = [ buildPackages.libxml2 buildPackages.libxslt ];
+       meta.description = "The NixOS manual as plain docbook XML";
+     }
+     ''
+@@ -194,7 +194,7 @@ let
+ 
+   olinkDB = runCommand "manual-olinkdb"
+     { inherit sources;
+-      buildInputs = [ libxml2 libxslt ];
++      nativeBuildInputs = [ buildPackages.libxml2 buildPackages.libxslt ];
+     }
+     ''
+       xsltproc \
+@@ -244,7 +244,7 @@ in rec {
+   # Generate the NixOS manual.
+   manual = runCommand "nixos-manual"
+     { inherit sources;
+-      buildInputs = [ libxml2 libxslt ];
++      nativeBuildInputs = [ buildPackages.libxml2 buildPackages.libxslt ];
+       meta.description = "The NixOS manual in HTML format";
+       allowedReferences = ["out"];
+     }
+@@ -302,7 +302,7 @@ in rec {
+   # Generate the NixOS manpages.
+   manpages = runCommand "nixos-manpages"
+     { inherit sources;
+-      buildInputs = [ libxml2 libxslt ];
++      nativeBuildInputs = [ buildPackages.libxml2 buildPackages.libxslt ];
+       allowedReferences = ["out"];
+     }
+     ''
