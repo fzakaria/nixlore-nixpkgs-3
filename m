@@ -1,50 +1,30 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/36] nixos: Add nixpkgs.crossSystem option for cross-compilation
-Date: Thu, 01 Mar 2018 20:02:48 +0000
-Message-ID: <36187.patch.34487947ce66@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/36] dhcpcd: Add TODO to cleanup after patchShebangs fix
+Date: Thu, 01 Mar 2018 20:02:49 +0000
+Message-ID: <36187.patch.600b08cf9b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <36187@nixpkgs.nixlore.dev>
 References: <36187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/34487947ce665d14c340719d844de0be08d7c85f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/600b08cf9b4de904e5050ea399abdac296c288a4
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/nixpkgs.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/dhcpcd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 11bd148d5dee..9217250eec29 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -61,7 +61,7 @@ in
-             inherit (config.nixpkgs) config overlays system;
-           }
-         '';
--      default = import ../../.. { inherit (cfg) config overlays system; };
-+      default = import ../../.. { inherit (cfg) config overlays system crossSystem; };
-       type = pkgsType;
-       example = literalExample ''import <nixpkgs> {}'';
-       description = ''
-@@ -130,6 +130,18 @@ in
-       '';
-     };
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index a151f1d61e1c..255f3bb0aeb0 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+   # Check that the udev plugin got built.
+   postInstall = stdenv.lib.optional (udev != null) "[ -e $out/lib/dhcpcd/dev/udev.so ]";
  
-+    crossSystem = mkOption {
-+      type = types.nullOr types.attrs;
-+      default = null;
-+      description = ''
-+        The description of the system we're cross-compiling to, or null
-+        if this isn't a cross-compile. See the description of the
-+        crossSystem argument in the nixpkgs manual.
-+
-+        Ignored when <code>nixpkgs.pkgs</code> is set.
-+      '';
-+    };
-+
-     system = mkOption {
-       type = types.str;
-       example = "i686-linux";
++  # TODO shlevy remove once patchShebangs is fixed
+   postFixup = ''
+     find $out -type f -print0 | xargs --null sed -i 's|${stdenv.shellPackage}|${runtimeShellPackage}|'
+   '';
