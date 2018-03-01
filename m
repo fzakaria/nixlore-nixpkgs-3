@@ -1,52 +1,46 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xpdf: fix a runtime error
-Date: Thu, 01 Mar 2018 17:23:52 +0000
-Message-ID: <36177.patch.ea66292a1615@nixpkgs.nixlore.dev>
-In-Reply-To: <36177@nixpkgs.nixlore.dev>
-References: <36177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bear: fix LD_PRELOAD error
+Date: Thu, 01 Mar 2018 17:25:22 +0000
+Message-ID: <36178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36177/commits/ea66292a1615a1455ccdf0b8a3641bc5f02ca14b
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36178
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-'This application failed to start because it could not find or load the Qt platform plugin "cocoa" in "".'
----
- pkgs/applications/misc/xpdf/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
-index 87c267bbff14..42622b62f61b 100644
---- a/pkgs/applications/misc/xpdf/default.nix
-+++ b/pkgs/applications/misc/xpdf/default.nix
-@@ -1,6 +1,6 @@
- { enableGUI ? true, enablePDFtoPPM ? true, useT1Lib ? false
- , stdenv, fetchurl, zlib, libpng, freetype ? null, t1lib ? null
--, cmake, qtbase ? null
-+, cmake, qtbase ? null, makeWrapper
- }:
- 
- assert enableGUI -> qtbase != null && freetype != null;
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
-   # https://cmake.org/cmake/help/v3.10/command/cmake_minimum_required.html
-   patches = stdenv.lib.optional stdenv.isDarwin  ./cmake_version.patch;
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake makeWrapper ];
- 
-   cmakeFlags = ["-DSYSTEM_XPDFRC=/etc/xpdfrc" "-DA4_PAPER=ON"];
- 
-@@ -36,6 +36,11 @@ stdenv.mkDerivation {
- 
-   hardeningDisable = [ "format" ];
- 
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    wrapProgram $out/bin/xpdf \
-+      --set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase.bin}/lib/qt-*/plugins/platforms
-+  '';
-+
-   meta = {
-     homepage = http://www.foolabs.com/xpdf/;
-     description = "Viewer for Portable Document Format (PDF) files";
+Bear wasn't able to execute properly. Each time I run it, I have this error:
+```
+[nix-shell:~/42/libft]$ bear make re
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+```
+###### Things done
+
+I just removed `CMAKE_INSTALL_PREFIX` in CMakeFiles.txt to avoid having twice the same prefix.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36178
+base-commit: 8d3aa2f2b9e9ce8bb3e24468023af298fd72cdbb
