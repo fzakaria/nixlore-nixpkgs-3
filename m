@@ -1,31 +1,42 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/36] nixos: sudo: Use build-time visudo for syntax check.
-Date: Thu, 01 Mar 2018 20:02:33 +0000
-Message-ID: <36187.patch.fe406d66b24e@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/36] make-dbus-conf: Fix cross-compilation.
+Date: Thu, 01 Mar 2018 20:02:34 +0000
+Message-ID: <36187.patch.e51a76ce730e@nixpkgs.nixlore.dev>
 In-Reply-To: <36187@nixpkgs.nixlore.dev>
 References: <36187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/fe406d66b24e528e6775fd0f5684cb02a6699849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/e51a76ce730e2193f0ee12164eb79f242297a443
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/sudo.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/dbus/make-dbus-conf.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-index a57f14bb5ae1..e0ec77a29594 100644
---- a/nixos/modules/security/sudo.nix
-+++ b/nixos/modules/security/sudo.nix
-@@ -215,7 +215,7 @@ in
-           { src = pkgs.writeText "sudoers-in" cfg.configFile; }
-           # Make sure that the sudoers file is syntactically valid.
-           # (currently disabled - NIXOS-66)
--          "${pkgs.sudo}/sbin/visudo -f $src -c && cp $src $out";
-+          "${pkgs.buildPackages.sudo}/sbin/visudo -f $src -c && cp $src $out";
-         target = "sudoers";
-         mode = "0440";
-       };
+diff --git a/pkgs/development/libraries/dbus/make-dbus-conf.nix b/pkgs/development/libraries/dbus/make-dbus-conf.nix
+index 71da22ee3748..c3c41b74f099 100644
+--- a/pkgs/development/libraries/dbus/make-dbus-conf.nix
++++ b/pkgs/development/libraries/dbus/make-dbus-conf.nix
+@@ -24,16 +24,17 @@ runCommand "dbus-1"
+           rewritePrefix="file://${dbus}/share/xml/dbus/"/>
+       </catalog>
+     '';
++    nativeBuildInputs = [ libxslt ];
+   }
+   ''
+     mkdir -p $out
+ 
+-    ${libxslt.bin}/bin/xsltproc --nonet \
++    xsltproc --nonet \
+       --stringparam serviceDirectories "$serviceDirectories" \
+       --stringparam suidHelper "$suidHelper" \
+       ${./make-system-conf.xsl} ${dbus}/share/dbus-1/system.conf \
+       > $out/system.conf
+-    ${libxslt.bin}/bin/xsltproc --nonet \
++    xsltproc --nonet \
+       --stringparam serviceDirectories "$serviceDirectories" \
+       ${./make-session-conf.xsl} ${dbus}/share/dbus-1/session.conf \
+       > $out/session.conf
