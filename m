@@ -1,15 +1,40 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <philhorst@science.ru.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] Merge branch 'master' of https://github.com/NixOS/nixpkgs
-Date: Thu, 01 Mar 2018 17:18:37 +0000
-Message-ID: <36176.patch.f07185c816bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] spotify: 1.0.70.399 -> 1.0.72.117
+Date: Thu, 01 Mar 2018 17:18:38 +0000
+Message-ID: <36176.patch.00834196124d@nixpkgs.nixlore.dev>
 In-Reply-To: <36176@nixpkgs.nixlore.dev>
 References: <36176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36176/commits/f07185c816bc411757529a662e87c7af5631a599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36176/commits/00834196124d25509951ccef6c848e618aa1a82c
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f07185c816bc411757529a662e87c7af5631a599 is a merge and has no patch of its own.]
+---
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 35c5dff27106..7b78ceddda29 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -9,7 +9,7 @@ let
+   # Latest version number can be found at:
+   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+   # Be careful not to pick the testing version.
+-  version = "1.0.70.399.g5ffabd56-26";
++  version = "1.0.72.117.g6bd7cc73-35";
+ 
+   deps = [
+     alsaLib
+@@ -54,7 +54,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-    sha256 = "0kpakz11xkyqqjvln4jkhc3z5my8zgpw8m6jx954cjdbc6vkxd29";
++    sha256 = "0yicwvg6jx8r657ff53326akq3g4ayiinlracjw5jrcs8x9whjap";
+   };
+ 
+   buildInputs = [ dpkg makeWrapper ];
