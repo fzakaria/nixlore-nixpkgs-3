@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gecode_3: use bash to run "configure", fix error
-Date: Thu, 01 Mar 2018 15:17:07 +0000
-Message-ID: <36171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gecode_3: use bash to run "configure", fix error
+Date: Thu, 01 Mar 2018 15:17:08 +0000
+Message-ID: <36171.patch.fbaa334bcdfa@nixpkgs.nixlore.dev>
+In-Reply-To: <36171@nixpkgs.nixlore.dev>
+References: <36171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36171/commits/fbaa334bcdfa59ca7603bcc9694d2aa3b7d5e8f4
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,21 +15,28 @@ Content-Transfer-Encoding: 8bit
 Error:
 
 /configure: ./configure.lineno: line 11561: syntax error: unexpected "("
-
-Likely is specific to builder's /bin/sh.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gecode/3.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36171
-base-commit: 7c77ab5100a91c51b926d46ee1277e4066c3a4e7
+diff --git a/pkgs/development/libraries/gecode/3.nix b/pkgs/development/libraries/gecode/3.nix
+index a0f3dc636f92..db2b14d71fdb 100644
+--- a/pkgs/development/libraries/gecode/3.nix
++++ b/pkgs/development/libraries/gecode/3.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, perl }:
++{ stdenv, fetchurl, bash, perl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "gecode-${version}";
+@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0k45jas6p3cyldgyir1314ja3174sayn2h2ly3z9b4dl3368pk77";
+   };
+ 
+-  buildInputs = [ perl ];
++  nativeBuildInputs = [ bash perl ];
++
++  preConfigure = "patchShebangs configure";
+ 
+   meta = with stdenv.lib; {
+     license = licenses.mit;
