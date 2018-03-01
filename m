@@ -1,15 +1,33 @@
-From: "roelvandijk" <roelvandijk@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: flag to enable tbb
-Date: Thu, 01 Mar 2018 15:10:55 +0000
-Message-ID: <36170.c369622192@nixpkgs.nixlore.dev>
-In-Reply-To: <36170@nixpkgs.nixlore.dev>
-References: <36170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gecode_3: use bash to run "configure", fix error
+Date: Thu, 01 Mar 2018 15:17:07 +0000
+Message-ID: <36171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36170#issuecomment-369622192
-X-GitHub-Login: roelvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36171
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When testing with `nix-shell -p nox --run "nox-review wip --against 8a10de3749cedc960dee9cdba088193f70f7e771"` I got a build error for `mlt-6.4.1`, but that seems unrelated to my proposed change. It looks like `mlt-6.4.1` doesn't support opencv 3.4.
+Error:
+
+/configure: ./configure.lineno: line 11561: syntax error: unexpected "("
+
+Likely is specific to builder's /bin/sh.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36171
+base-commit: 7c77ab5100a91c51b926d46ee1277e4066c3a4e7
