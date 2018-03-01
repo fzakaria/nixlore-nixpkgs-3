@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
-Date: Wed, 28 Feb 2018 23:58:19 +0000
-Message-ID: <35557.rc171425999@nixpkgs.nixlore.dev>
-In-Reply-To: <35557.patch.7c680e1f3940@nixpkgs.nixlore.dev>
-References: <35557@nixpkgs.nixlore.dev> <35557.patch.7c680e1f3940@nixpkgs.nixlore.dev>
+Date: Thu, 01 Mar 2018 00:06:24 +0000
+Message-ID: <35557.rc171427380@nixpkgs.nixlore.dev>
+In-Reply-To: <35557.rc171425999@nixpkgs.nixlore.dev>
+References: <35557@nixpkgs.nixlore.dev> <35557.rc171425999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#discussion_r171425999
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#discussion_r171427380
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license     = licenses.mit;
 > +    maintainers = with maintainers; [ domenkozar tari ];
 
-Do you use flexget on a regular base?
+No, never in fact. I have been trying to fix packages reported in https://github.com/NixOS/nixpkgs/issues/34775
