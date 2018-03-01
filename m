@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: many qt apps crash on launch??
-Date: Thu, 01 Mar 2018 16:09:41 +0000
-Message-ID: <36173.c369641719@nixpkgs.nixlore.dev>
-In-Reply-To: <36173@nixpkgs.nixlore.dev>
-References: <36173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmanage: fix build
+Date: Thu, 01 Mar 2018 16:11:44 +0000
+Message-ID: <36164.merged.1519920704@nixpkgs.nixlore.dev>
+In-Reply-To: <36164@nixpkgs.nixlore.dev>
+References: <36164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36173#issuecomment-369641719
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36164
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed it too yesterday when building an application (mkvtoolnix) using 5.10. It sometimes says `Cannot mix incompatible Qt library (version 0x50a00) with this library (version 0x50a01)` before dumping core. I figured out it was picking some Qt plugin from my nix profile.
+Merged into release-17.09 as 159a021bd83bc3e1bd385fe89522aea877eea29c.
