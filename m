@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bear: fix LD_PRELOAD error
-Date: Thu, 01 Mar 2018 17:44:47 +0000
-Message-ID: <36178.c369671815@nixpkgs.nixlore.dev>
+Date: Thu, 01 Mar 2018 17:44:54 +0000
+Message-ID: <36178.merged.1519926294@nixpkgs.nixlore.dev>
 In-Reply-To: <36178@nixpkgs.nixlore.dev>
 References: <36178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36178#issuecomment-369671815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36178
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, thanks!
+Merged into master as 6a5cc4f8cc34ff3cf455a8c4814e6433391bcc98.
