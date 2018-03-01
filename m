@@ -1,33 +1,40 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Keybase 1.0.44
-Date: Thu, 01 Mar 2018 07:50:18 +0000
-Message-ID: <36154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] keybase: 1.0.42 -> 1.0.44
+Date: Thu, 01 Mar 2018 07:50:19 +0000
+Message-ID: <36154.patch.305fd2110097@nixpkgs.nixlore.dev>
+In-Reply-To: <36154@nixpkgs.nixlore.dev>
+References: <36154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36154/commits/305fd2110097a7f52b90b9c0f5926d66bd704a94
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor version bumps for keybase packages. Note: updating these packages together prevents runtime errors that can be caused by version mismatches.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36154
-base-commit: e65676d25dd1789b714596e1204891749b45ad1f
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index ee62ef3782ae..331375273edd 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "1.0.42";
++  version = "1.0.44";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner  = "keybase";
+     repo   = "client";
+     rev    = "v${version}";
+-    sha256 = "0vjwyg542hiswcs89csh2vbkfyixlzk3zswjn7x7d1pifrckys0r";
++    sha256 = "1np8fk15wwqkswzcyygga52r74dp101ny63i3m1wypgfky4hvsbb";
+   };
+ 
+   buildFlags = [ "-tags production" ];
