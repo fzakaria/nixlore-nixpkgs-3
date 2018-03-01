@@ -1,34 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xpdf doesn't have icons on Darwin
-Date: Thu, 01 Mar 2018 21:08:45 +0000
-Message-ID: <36188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Cross-compiled NixOS
+Date: Thu, 01 Mar 2018 21:09:51 +0000
+Message-ID: <36187.rc171694381@nixpkgs.nixlore.dev>
+In-Reply-To: <36187.rc171693033@nixpkgs.nixlore.dev>
+References: <36187@nixpkgs.nixlore.dev> <36187.rc171693033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36188
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r171694381
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+> @@ -13,6 +14,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "10iwkghl5g50b7wc17bsb9wa0dh2gd57bjlk6ynixhywz6dhx1r9";
+>    };
+>  
+> +  preConfigure = "export AR=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ar";
 
-![missing icons](http://aspid.ru/~dump/xpdf.png)
-
-### Steps to reproduce
-
-```
-wget https://nixos.org/\~eelco/pubs/phd-thesis.pdf
-nix-shell -p xpdf --run "xpdf phd-thesis.pdf"
-```
-
-## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 16.7.0, macOS 10.12.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - nixpkgs: `/Users/user/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36188
+https://gitlab.isc.org/isc-projects/bind9/blob/master/configure.in#L119
