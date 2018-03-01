@@ -1,30 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rangev3: 2017-01-30 -> 0.3.5, build and run tests
-Date: Thu, 01 Mar 2018 21:49:58 +0000
-Message-ID: <36192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] range-v3: 2017-01-30 -> 0.3.5
+Date: Thu, 01 Mar 2018 21:49:59 +0000
+Message-ID: <36192.patch.17af21d2316d@nixpkgs.nixlore.dev>
+In-Reply-To: <36192@nixpkgs.nixlore.dev>
+References: <36192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36192/commits/17af21d2316dd13d1602e33fd9e6892725272e82
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests ensure everything's working for a particular
-compiler and c++ library.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/range-v3/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36192
-base-commit: 31eb999cb9ae14d99fa441a66d71a3844dd4ac6b
+diff --git a/pkgs/development/libraries/range-v3/default.nix b/pkgs/development/libraries/range-v3/default.nix
+index f1d9026b5f92..044a0f86c6c7 100644
+--- a/pkgs/development/libraries/range-v3/default.nix
++++ b/pkgs/development/libraries/range-v3/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "range-v3-${version}";
+-  version = "2017-01-30";
++  version = "0.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ericniebler";
+     repo = "range-v3";
+-    rev = "bab29767cce120e11872d79a2537bc6f0be76963";
+-    sha256 = "0kncpxms3f0nmn6jppp484244xq15d9298g3h3nlm1wvq8ib1jhi";
++    rev = version;
++    sha256 = "00bwm7n3wyf49xpr7zjhm08dzwx3lwibgafi6isvfls3dhk1m4kp";
+   };
+ 
+   dontBuild = true;
