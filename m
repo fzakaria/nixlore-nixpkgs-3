@@ -1,72 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] pythonPackages.pylama: init at 7.4.3
-Date: Thu, 01 Mar 2018 11:22:39 +0000
-Message-ID: <36159.patch.8740e363806f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] pythonPackages.flake8-import-order: init at 0.17
+Date: Thu, 01 Mar 2018 11:22:40 +0000
+Message-ID: <36159.patch.2757ac8f627f@nixpkgs.nixlore.dev>
 In-Reply-To: <36159@nixpkgs.nixlore.dev>
 References: <36159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36159/commits/8740e363806fd7d8cd14bc88c38c623d0e82f81c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36159/commits/2757ac8f627fa35440a8a0307279fccc8263beb8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylama/default.nix         | 33 +++++++++++++++++++
+ .../flake8-import-order/default.nix           | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylama/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flake8-import-order/default.nix
 
-diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
+diff --git a/pkgs/development/python-modules/flake8-import-order/default.nix b/pkgs/development/python-modules/flake8-import-order/default.nix
 new file mode 100644
-index 000000000000..c4ef98b43ef6
+index 000000000000..128a8d18d819
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylama/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonPackage, fetchPypi, fetchpatch
-+, mccabe, pycodestyle, pydocstyle, pyflakes
-+, pytest, ipdb }:
++++ b/pkgs/development/python-modules/flake8-import-order/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k, enum34, pycodestyle, pytest, flake8, pylama }:
 +
 +buildPythonPackage rec {
-+  pname = "pylama";
-+  version = "7.4.3";
++  pname = "flake8-import-order";
++  version = "0.17";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "390c1dab1daebdf3d6acc923e551b035c3faa77d8b96b98530c230493f9ec712";
++    sha256 = "60ea6674c77e4d916071beabf2b31b9b45e2f5b3bbda48a34db65766a5b25678";
 +  };
 +
-+  patches = fetchpatch {
-+    url = "${meta.homepage}/pull/116.patch";
-+    sha256 = "00jz5k2w0xahs1m3s603j6l4cwzz92qsbbk81fh17nq0f47999mv";
-+  };
++  propagatedBuildInputs = [ pycodestyle ] ++ lib.optional (!isPy3k) enum34;
 +
-+  propagatedBuildInputs = [ mccabe pycodestyle pydocstyle pyflakes ];
++  checkInputs = [ pytest flake8 pycodestyle pylama ];
 +
-+  checkInputs = [ pytest ipdb ];
-+
-+  # tries to mess with the file system
-+  doCheck = false;
++  checkPhase = ''
++    pytest --strict
++  '';
 +
 +  meta = with lib; {
-+    description = "Code audit tool for python";
-+    homepage = https://github.com/klen/pylama;
-+    # ambiguous license declarations: https://github.com/klen/pylama/issues/64
-+    license = licenses.lgpl3;
-+    maintainers = with maintainers; [ dotlambda ];
++    description = "Flake8 and pylama plugin that checks the ordering of import statements";
++    homepage = https://github.com/PyCQA/flake8-import-order;
++    license = with licenses; [ lgpl3 mit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 32dbef223066..13d380fd0a62 100644
+index 13d380fd0a62..3e6f4fcdafc8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6024,6 +6024,8 @@ in {
+@@ -7577,6 +7577,8 @@ in {
  
-   pyhomematic = callPackage ../development/python-modules/pyhomematic { };
+   flake8-future-import = callPackage ../development/python-modules/flake8-future-import { };
  
-+  pylama = callPackage ../development/python-modules/pylama { };
++  flake8-import-order = callPackage ../development/python-modules/flake8-import-order { };
 +
-   pyphen = callPackage ../development/python-modules/pyphen {};
- 
-   pypoppler = buildPythonPackage rec {
+   flaky = buildPythonPackage rec {
+     name = "flaky-${version}";
+     version = "3.1.0";
