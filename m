@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpc-qt: init at 17.11
-Date: Thu, 01 Mar 2018 14:10:58 +0000
-Message-ID: <36120.c369603022@nixpkgs.nixlore.dev>
-In-Reply-To: <36120@nixpkgs.nixlore.dev>
-References: <36120@nixpkgs.nixlore.dev>
+Subject: Re: NVIDIA glm failing to compile on unstable
+Date: Thu, 01 Mar 2018 14:10:59 +0000
+Message-ID: <36165.c369603028@nixpkgs.nixlore.dev>
+In-Reply-To: <36165@nixpkgs.nixlore.dev>
+References: <36165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36120#issuecomment-369603022
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36165#issuecomment-369603028
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36120&attempt_id=22b91fb5-a938-460b-a6d1-5aca97bfd55e)
-
-Partial log (click to expand)
-```
-Package ‘libpciaccess-0.14’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/x11/xorg/default.nix:1115 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Related? #35420
