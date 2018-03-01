@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: 0.4.0.2 -> 0.4.1
-Date: Thu, 01 Mar 2018 01:16:53 +0000
-Message-ID: <36148.merged.1519867013@nixpkgs.nixlore.dev>
-In-Reply-To: <36148@nixpkgs.nixlore.dev>
-References: <36148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-icon-theme: init at 15.12.52
+Date: Thu, 01 Mar 2018 01:27:18 +0000
+Message-ID: <36142.c369443247@nixpkgs.nixlore.dev>
+In-Reply-To: <36142@nixpkgs.nixlore.dev>
+References: <36142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36148
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36142#issuecomment-369443247
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c360fbc101e516a9af740c367ce304feb4bb930a.
+This is probably due to case-insensitivity in the Darwin filesystem, as fetchFromGitHub normalizes the tarball... Ugh.
