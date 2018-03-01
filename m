@@ -1,36 +1,30 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] German Dictionary for Hunspell
-Date: Thu, 01 Mar 2018 08:21:17 +0000
-Message-ID: <36155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add myself
+Date: Thu, 01 Mar 2018 08:21:18 +0000
+Message-ID: <36155.patch.e53408c49d3f@nixpkgs.nixlore.dev>
+In-Reply-To: <36155@nixpkgs.nixlore.dev>
+References: <36155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36155/commits/e53408c49d3f4ba4a9c0f3e0617ffd94177f1da6
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add german dictionary to hunspell.
-
-###### Things done
-Building these dicts needs ispell, so I re-used the PR #3320 for that.
-For the actual dict, used the code from this: #32777
-
-Tested by building hunspell with german and en-US dictionaries on 17.09 and master and running `hunspell -D`, which then shows the german dictionary.  Also tested actual spelling correction, which gives the same result as the online spell checker (https://j3e.de/cgi-bin/spellchecker)
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36155
-base-commit: ede5d948c642e8a67868362a354de6ff1cae58b3
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a2aa88a807de..bd5dc7445b8d 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -705,6 +705,7 @@
+   tilpner = "Till Höppner <till@hoeppner.ws>";
+   timbertson = "Tim Cuthbertson <tim@gfxmonk.net>";
+   timokau = "Timo Kaufmann <timokau@zoho.com>";
++  timor = "timor <timor.dd@googlemail.com>";
+   tiramiseb = "Sébastien Maccagnoni <sebastien@maccagnoni.eu>";
+   titanous = "Jonathan Rudenberg <jonathan@titanous.com>";
+   tnias = "Philipp Bartsch <phil@grmr.de>";
