@@ -1,40 +1,31 @@
-From: "Patrick Hilhorst" <philhorst@science.ru.nl>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] spotify: 1.0.70.399 -> 1.0.72.117
-Date: Thu, 01 Mar 2018 17:18:38 +0000
-Message-ID: <36176.patch.00834196124d@nixpkgs.nixlore.dev>
-In-Reply-To: <36176@nixpkgs.nixlore.dev>
-References: <36176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix Xpdf on darwin
+Date: Thu, 01 Mar 2018 17:23:50 +0000
+Message-ID: <36177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36176/commits/00834196124d25509951ccef6c848e618aa1a82c
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36177
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index 35c5dff27106..7b78ceddda29 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -9,7 +9,7 @@ let
-   # Latest version number can be found at:
-   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
-   # Be careful not to pick the testing version.
--  version = "1.0.70.399.g5ffabd56-26";
-+  version = "1.0.72.117.g6bd7cc73-35";
- 
-   deps = [
-     alsaLib
-@@ -54,7 +54,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
--    sha256 = "0kpakz11xkyqqjvln4jkhc3z5my8zgpw8m6jx954cjdbc6vkxd29";
-+    sha256 = "0yicwvg6jx8r657ff53326akq3g4ayiinlracjw5jrcs8x9whjap";
-   };
- 
-   buildInputs = [ dpkg makeWrapper ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36177
+base-commit: 8d3aa2f2b9e9ce8bb3e24468023af298fd72cdbb
