@@ -1,36 +1,31 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/36] perlPackages.JSON: Fix cross-compilation.
-Date: Thu, 01 Mar 2018 20:02:32 +0000
-Message-ID: <36187.patch.b0d6c67505e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/36] nixos: sudo: Use build-time visudo for syntax check.
+Date: Thu, 01 Mar 2018 20:02:33 +0000
+Message-ID: <36187.patch.fe406d66b24e@nixpkgs.nixlore.dev>
 In-Reply-To: <36187@nixpkgs.nixlore.dev>
 References: <36187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/b0d6c67505e1df13220c29970cd16e24873f986b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187/commits/fe406d66b24e528e6775fd0f5684cb02a6699849
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/modules/security/sudo.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c92a55721788..39a7a55b30b3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7646,6 +7646,13 @@ let self = _self // overrides; _self = with self; {
-       url = mirror://cpan/authors/id/M/MA/MAKAMAKA/JSON-2.90.tar.gz;
-       sha256 = "127yppvr17qik9pkd1vy901hs4l13kg6rhp76jdgcyask35v7nsd";
-     };
-+    preConfigure = ''
-+      cp lib/JSON/backportPP.pm{,orig}
-+      echo "1;" > lib/JSON/backportPP.pm
-+    '';
-+    postConfigure = ''
-+      cp lib/JSON/backportPP.pm{,orig}
-+    '';
-     buildInputs = [ TestPod ];
-     meta = {
-       description = "JSON (JavaScript Object Notation) encoder/decoder";
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index a57f14bb5ae1..e0ec77a29594 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -215,7 +215,7 @@ in
+           { src = pkgs.writeText "sudoers-in" cfg.configFile; }
+           # Make sure that the sudoers file is syntactically valid.
+           # (currently disabled - NIXOS-66)
+-          "${pkgs.sudo}/sbin/visudo -f $src -c && cp $src $out";
++          "${pkgs.buildPackages.sudo}/sbin/visudo -f $src -c && cp $src $out";
+         target = "sudoers";
+         mode = "0440";
+       };
