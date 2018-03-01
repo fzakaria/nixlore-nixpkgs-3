@@ -1,48 +1,29 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: many qt apps crash on launch??
-Date: Thu, 01 Mar 2018 15:51:39 +0000
-Message-ID: <36173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin: 0.15.1 -> 0.16.0
+Date: Thu, 01 Mar 2018 15:56:27 +0000
+Message-ID: <36121.c369637341@nixpkgs.nixlore.dev>
+In-Reply-To: <36121@nixpkgs.nixlore.dev>
+References: <36121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36173
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36121#issuecomment-369637341
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36121&attempt_id=06f6c774-eb51-4c5d-9b24-faab6eaba0f3)
 
-Seems to be due to the 5.10.1 update, but I haven't personally checked if reverting that resolves the issue.
-
-* lxterminal: #36160 
-* VirtualBox gui
-* okular
-* snowman
-
-... Probably most of them?
-
-### Steps to reproduce
-
-Using recent master:
+Partial log (click to expand)
 ```
-$ nix run -f https://github.com/NixOS/nixpkgs/archive/798fb575c23d3f457fccfdf1e1e6b126894bd26e.tar.gz okular -c okular
-zsh: segmentation fault (core dumped)  nix run -f  okular -c okular
-$ # :(
+  CXX      rpc/libbitcoin_util_a-util.o
+  CXX      support/libbitcoin_util_a-cleanse.o
+  CXX      libbitcoin_util_a-sync.o
+  CXX      libbitcoin_util_a-threadinterrupt.o
+  CXX      libbitcoin_util_a-util.o
+  CXX      libbitcoin_util_a-utilmoneystr.o
+  CXX      libbitcoin_util_a-utilstrencodings.o
+  CXX      libbitcoin_util_a-utiltime.o
+building of '/nix/store/fahgs13jyam3bbcmkgld52b5224g4sf9-bitcoind-0.16.0.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/fahgs13jyam3bbcmkgld52b5224g4sf9-bitcoind-0.16.0.drv' failed
 ```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.6, NixOS, 18.03.git.77cf44f (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0dtz6016_e761dc3`
- - channels(will): `"allvm, nixos-1609-16.09.1943.25f4906da6, unstable-18.03pre129076.831ef4756e3"`
- - channels(root): `"nixos-18.03pre129076.831ef4756e3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36173
