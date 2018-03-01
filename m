@@ -1,27 +1,15 @@
 From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/networkd: improved behavior with networking.enableIPv6=false
-Date: Thu, 01 Mar 2018 18:07:57 +0000
-Message-ID: <35841.rc171644097@nixpkgs.nixlore.dev>
-In-Reply-To: <35841.rc171500965@nixpkgs.nixlore.dev>
-References: <35841@nixpkgs.nixlore.dev> <35841.rc171500965@nixpkgs.nixlore.dev>
+Date: Thu, 01 Mar 2018 18:09:19 +0000
+Message-ID: <35841.c369679512@nixpkgs.nixlore.dev>
+In-Reply-To: <35841@nixpkgs.nixlore.dev>
+References: <35841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841#discussion_r171644097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841#issuecomment-369679512
 X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-> @@ -53,20 +59,27 @@ in
-> [...]
->              DHCP = override (dhcpStr cfg.useDHCP);
-> -          } // optionalAttrs (gateway != [ ]) {
-> -            gateway = override gateway;
-> +          } // optionalAttrs (defaultGateways != [ ]) {
-> +            gateway = override defaultGateways;
->            } // optionalAttrs (domains != [ ]) {
->              domains = override domains;
-> +          } // optionalAttrs (! cfg.enableIPv6) {
-
-The  default value for `networking.enableIPv6` is `true`.
+I think patching `genericNerwork` is best because it applies ipv6 de-activation everywhere it's needed, but that what is giving me trouble... Maybe there is a better way ?
