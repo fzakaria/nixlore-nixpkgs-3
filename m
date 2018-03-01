@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Thu, 01 Mar 2018 20:40:17 +0000
-Message-ID: <36187.c369723591@nixpkgs.nixlore.dev>
-In-Reply-To: <36187@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searx: 0.13.1 -> 0.14.0
+Date: Thu, 01 Mar 2018 20:49:38 +0000
+Message-ID: <36132.c369726179@nixpkgs.nixlore.dev>
+In-Reply-To: <36132@nixpkgs.nixlore.dev>
+References: <36132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#issuecomment-369723591
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36132#issuecomment-369726179
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I just took a quick look at this as well and it's all pretty rote stuff, so I'm 👍 as well and excited to see these pieces making it in!
+I did. That breaks the build. So that test has another (longer standing) issue, not related to the issue now fixed. 
+
+I will report upstream. However, this does not prevent the improved Searx in nixpkgs, I presume. Because it actually works beautifully, it is that particular test (which is one of many tests) that is broken somehow upstream...
+
+So the closure should stay as is, and should be ready for merge.
