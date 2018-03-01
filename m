@@ -1,37 +1,29 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] phpPackages.composer: 1.6.2 -> 1.6.3
-Date: Thu, 01 Mar 2018 19:08:58 +0000
-Message-ID: <36185.patch.a7c8b8e83138@nixpkgs.nixlore.dev>
-In-Reply-To: <36185@nixpkgs.nixlore.dev>
-References: <36185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrbinutils: 2.26 -> 2.30
+Date: Thu, 01 Mar 2018 19:12:50 +0000
+Message-ID: <36184.c369698272@nixpkgs.nixlore.dev>
+In-Reply-To: <36184@nixpkgs.nixlore.dev>
+References: <36184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36185/commits/a7c8b8e83138824f1e9d8fedc96919dacfa09b3b
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36184#issuecomment-369698272
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/composer/composer/releases/tag/1.6.3
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36184&attempt_id=935e6c8f-591b-405c-8b94-ce9d6e671eef)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 4c91518e4329..0e00783c61a3 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -328,11 +328,11 @@ let
- 
-   composer = pkgs.stdenv.mkDerivation rec {
-     name = "composer-${version}";
--    version = "1.6.2";
-+    version = "1.6.3";
- 
-     src = pkgs.fetchurl {
-       url = "https://getcomposer.org/download/${version}/composer.phar";
--      sha256 = "0xjjnbpzar6ybpad77r0b4a96bwrayza8s1s9vz6s634ir98dhvf";
-+      sha256 = "1dna9ng77nw002l7hq60b6vz0f1snmnsxj1l7cg4f877msxppjsj";
-     };
- 
-     unpackPhase = ":";
+Partial log (click to expand)
+```
+shrinking /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30/bin/avr-strings
+shrinking /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30/bin/avr-ar
+shrinking /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30/bin/avr-objdump
+shrinking /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30/bin/avr-size
+gzipping man pages under /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30/bin
+patching script interpreter paths in /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30
+checking for references to /build in /nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30...
+/nix/store/wc11iwsx9yqzjq5mnb8381b766cnmvgj-avr-binutils-2.30
+```
