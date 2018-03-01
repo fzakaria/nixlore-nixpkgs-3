@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] untrunc: init at 2018.01.13
-Date: Thu, 01 Mar 2018 17:50:19 +0000
-Message-ID: <36167.rc171639281@nixpkgs.nixlore.dev>
-In-Reply-To: <36167.patch.f9f360883bd8@nixpkgs.nixlore.dev>
-References: <36167@nixpkgs.nixlore.dev> <36167.patch.f9f360883bd8@nixpkgs.nixlore.dev>
+Date: Thu, 01 Mar 2018 17:52:57 +0000
+Message-ID: <36167.rc171640006@nixpkgs.nixlore.dev>
+In-Reply-To: <36167.rc171639281@nixpkgs.nixlore.dev>
+References: <36167@nixpkgs.nixlore.dev> <36167.rc171639281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36167#discussion_r171639281
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36167#discussion_r171640006
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    outputs = [ "out" ];
 > +    phases = [ "unpackPhase" "configurePhase" "copyConfiguredSrc" ];
 
-`patchPhase` should be added here as well.
+Done. 
+Should I rename `copyConfiguredSrc` to just `installPhase`?
