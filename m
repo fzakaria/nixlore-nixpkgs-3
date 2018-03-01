@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
-Date: Thu, 01 Mar 2018 14:51:19 +0000
-Message-ID: <36168.c369615746@nixpkgs.nixlore.dev>
-In-Reply-To: <36168@nixpkgs.nixlore.dev>
-References: <36168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hg-git: 0.8.10 -> 0.8.11
+Date: Thu, 01 Mar 2018 14:51:25 +0000
+Message-ID: <36144.c369615773@nixpkgs.nixlore.dev>
+In-Reply-To: <36144@nixpkgs.nixlore.dev>
+References: <36144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#issuecomment-369615746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36144#issuecomment-369615773
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36168&attempt_id=420b5a67-0d7a-4b48-ba02-43d6cdd7d294)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36144&attempt_id=7e1da4d7-eb93-41d7-85a7-cf14f44ca73c)
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9
-shrinking /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin/haproxy
-shrinking /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin/haproxy-systemd-wrapper
-gzipping man pages under /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin 
-patching script interpreter paths in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9
-checking for references to /tmp/nix-build-haproxy-1.7.9.drv-0 in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9...
-moving /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin/* to /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/bin
-/nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9
+shrinking /nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5/lib/python2.7/site-packages/mercurial/cext/bdiff.so
+shrinking /nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5/lib/python2.7/site-packages/mercurial/cext/osutil.so
+gzipping man pages under /nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5/share/man/
+strip is /nix/store/ki5nz16mh8h8qngsxi6wfr38ifzi064i-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5/lib  /nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5/bin 
+patching script interpreter paths in /nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5
+/nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5/share/cgi-bin/hgweb.cgi: interpreter directive changed from "/usr/bin/env python" to "/nix/store/5972adnj2q91bc4wd6azryinj2y4bpxa-python-2.7.14/bin/python"
+checking for references to /tmp/nix-build-mercurial-4.5.drv-0 in /nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5...
+wrapping `/nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5/bin/.hg-wrapped'...
+/nix/store/igxayr4bpajlciw09h5asw8m25061l7x-mercurial-4.5
 ```
