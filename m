@@ -1,27 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infiniband-diags: init at 2.0.0
-Date: Thu, 01 Mar 2018 21:19:10 +0000
-Message-ID: <36152.rc171696683@nixpkgs.nixlore.dev>
-In-Reply-To: <36152.rc171492517@nixpkgs.nixlore.dev>
-References: <36152@nixpkgs.nixlore.dev> <36152.rc171492517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Cross-compiled NixOS
+Date: Thu, 01 Mar 2018 21:21:42 +0000
+Message-ID: <36187.rc171697335@nixpkgs.nixlore.dev>
+In-Reply-To: <36187.rc171692990@nixpkgs.nixlore.dev>
+References: <36187@nixpkgs.nixlore.dev> <36187.rc171692990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36152#discussion_r171696683
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r171697335
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/infiniband-diags/default.nix b/pkgs/tools/networking/infiniband-diags/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "linux-rdma";
-> +    repo = "infiniband-diags";
-> +    rev = version;
-> +    sha256 = "06x8yy3ly1vzraznc9r8pfsal9mjavxzhgrla3q2493j5jz0sx76";
-> +  };
-> +
-> +  nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
+> diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+> @@ -24,6 +27,10 @@ stdenv.mkDerivation rec {
+>  
+>    STD_CDEFINES = [ "-DDIG_SIGCHASE=1" ]; # support +sigchase
+>  
+> +  BUILD_CC = "cc";
 
-Sorry, I missed it. buildInputs is the right place.
+Hmm, will try again without these a bit later
