@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird memory leak.
-Date: Thu, 01 Mar 2018 16:43:31 +0000
-Message-ID: <35963.c369653283@nixpkgs.nixlore.dev>
-In-Reply-To: <35963@nixpkgs.nixlore.dev>
-References: <35963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: improved behavior with networking.enableIPv6=false
+Date: Thu, 01 Mar 2018 18:07:57 +0000
+Message-ID: <35841.rc171644097@nixpkgs.nixlore.dev>
+In-Reply-To: <35841.rc171500965@nixpkgs.nixlore.dev>
+References: <35841@nixpkgs.nixlore.dev> <35841.rc171500965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35963#issuecomment-369653283
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841#discussion_r171644097
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's really amdgpu. See this: https://github.com/RadeonOpenCompute/ROCm/issues/176
+> diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+> @@ -53,20 +59,27 @@ in
+> [...]
+>              DHCP = override (dhcpStr cfg.useDHCP);
+> -          } // optionalAttrs (gateway != [ ]) {
+> -            gateway = override gateway;
+> +          } // optionalAttrs (defaultGateways != [ ]) {
+> +            gateway = override defaultGateways;
+>            } // optionalAttrs (domains != [ ]) {
+>              domains = override domains;
+> +          } // optionalAttrs (! cfg.enableIPv6) {
+
+The  default value for `networking.enableIPv6` is `true`.
