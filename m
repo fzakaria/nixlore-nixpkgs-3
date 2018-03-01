@@ -1,23 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Thu, 01 Mar 2018 22:46:09 +0000
-Message-ID: <36187.rc171718565@nixpkgs.nixlore.dev>
-In-Reply-To: <36187.rc171684636@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev> <36187.rc171684636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] German Dictionary for Hunspell
+Date: Thu, 01 Mar 2018 22:54:05 +0000
+Message-ID: <36155.merged.1519944845@nixpkgs.nixlore.dev>
+In-Reply-To: <36155@nixpkgs.nixlore.dev>
+References: <36155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r171718565
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36155
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -130,6 +130,18 @@ in
->        '';
->      };
->  
-> +    crossSystem = mkOption {
-> +      type = types.nullOr types.attrs;
-
-I'd be happy to do this in a follow-up PR though.
+Merged into master as 76a01ad9d15e798fcf8e55adaa659c389a4c3fdf.
