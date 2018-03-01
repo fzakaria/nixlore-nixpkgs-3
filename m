@@ -1,33 +1,46 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpdf: fix icons on Darwin
-Date: Thu, 01 Mar 2018 21:42:27 +0000
-Message-ID: <36191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpdf: specify paths to Qt plugins
+Date: Thu, 01 Mar 2018 21:42:28 +0000
+Message-ID: <36191.patch.a3c57acef4a0@nixpkgs.nixlore.dev>
+In-Reply-To: <36191@nixpkgs.nixlore.dev>
+References: <36191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36191/commits/a3c57acef4a0c7ade1e1ee5a5deed748a90da2f9
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+On Darwing this fixes icons and "native" look.
 
 Fixes: #36188
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/xpdf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36191
-base-commit: 0feffd223200ca415ee58d73b40597d656b2040b
+diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
+index 42622b62f61b..3b05c9be451f 100644
+--- a/pkgs/applications/misc/xpdf/default.nix
++++ b/pkgs/applications/misc/xpdf/default.nix
+@@ -1,9 +1,9 @@
+ { enableGUI ? true, enablePDFtoPPM ? true, useT1Lib ? false
+ , stdenv, fetchurl, zlib, libpng, freetype ? null, t1lib ? null
+-, cmake, qtbase ? null, makeWrapper
++, cmake, qtbase ? null, qtsvg ? null, makeWrapper
+ }:
+ 
+-assert enableGUI -> qtbase != null && freetype != null;
++assert enableGUI -> qtbase != null && qtsvg != null && freetype != null;
+ assert enablePDFtoPPM -> freetype != null;
+ assert useT1Lib -> t1lib != null;
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+ 
+   postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+     wrapProgram $out/bin/xpdf \
+-      --set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase.bin}/lib/qt-*/plugins/platforms
++      --set QT_PLUGIN_PATH ${qtbase.bin}/${qtbase.qtPluginPrefix}:${qtsvg.bin}/${qtbase.qtPluginPrefix}
+   '';
+ 
+   meta = {
