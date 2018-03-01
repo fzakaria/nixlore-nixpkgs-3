@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.70 -> 1.0.72
-Date: Thu, 01 Mar 2018 22:31:31 +0000
-Message-ID: <36181.closed.1519943491@nixpkgs.nixlore.dev>
-In-Reply-To: <36181@nixpkgs.nixlore.dev>
-References: <36181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrbinutils: 2.26 -> 2.30
+Date: Thu, 01 Mar 2018 22:33:08 +0000
+Message-ID: <36184.merged.1519943588@nixpkgs.nixlore.dev>
+In-Reply-To: <36184@nixpkgs.nixlore.dev>
+References: <36184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36181
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36184
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 786f4020129fe7329caf48d2d2a82b641041d448.
