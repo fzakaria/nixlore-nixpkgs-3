@@ -1,15 +1,20 @@
-From: "MoritzMaxeiner" <MoritzMaxeiner@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-client: 6.1.0 -> 6.1.5
-Date: Thu, 01 Mar 2018 00:18:30 +0000
-Message-ID: <36015.c369430078@nixpkgs.nixlore.dev>
-In-Reply-To: <36015@nixpkgs.nixlore.dev>
-References: <36015@nixpkgs.nixlore.dev>
+Subject: Re: Hyper-V triggered shutdown does not work
+Date: Thu, 01 Mar 2018 00:18:36 +0000
+Message-ID: <35902.c369430103@nixpkgs.nixlore.dev>
+In-Reply-To: <35902@nixpkgs.nixlore.dev>
+References: <35902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36015#issuecomment-369430078
-X-GitHub-Login: MoritzMaxeiner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35902#issuecomment-369430103
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm @dotlambda Sorry, I don't use these packages (or NixOS) at the moment, I just haven't had the time to send a PR to be removed as a contact point.
+>   virtualisation.hypervGuest.enable was not available in 17.09
+>   So, this seems like a regression.
+
+We are using 17.09 but with the HyperV bits backported - that explains it.
+
+Are you using the latest kernel or 4.9?
