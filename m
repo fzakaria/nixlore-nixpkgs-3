@@ -1,23 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Thu, 01 Mar 2018 21:56:41 +0000
-Message-ID: <36187.rc171706539@nixpkgs.nixlore.dev>
-In-Reply-To: <36187.rc171684636@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev> <36187.rc171684636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: 7.2.2 -> 7.2.3
+Date: Thu, 01 Mar 2018 21:56:53 +0000
+Message-ID: <36193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r171706539
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36193
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -130,6 +130,18 @@ in
->        '';
->      };
->  
-> +    crossSystem = mkOption {
-> +      type = types.nullOr types.attrs;
+###### Motivation for this change
+Changelog: http://www.php.net/ChangeLog-7.php#7.2.3
 
-Can we have a similar value for localSystem? O:).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36193
+base-commit: 31eb999cb9ae14d99fa441a66d71a3844dd4ac6b
