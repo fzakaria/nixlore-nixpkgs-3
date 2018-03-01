@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hunspell support for german spelling
-Date: Tue, 27 Feb 2018 11:46:44 +0000
-Message-ID: <32777.c368848047@nixpkgs.nixlore.dev>
-In-Reply-To: <32777@nixpkgs.nixlore.dev>
-References: <32777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] RFC: Separate profiles
+Date: Thu, 01 Mar 2018 16:05:28 +0000
+Message-ID: <32776.r100489497@nixpkgs.nixlore.dev>
+In-Reply-To: <32776@nixpkgs.nixlore.dev>
+References: <32776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32777#issuecomment-368848047
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776#pullrequestreview-100489497
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, feel free to open it.
+Approved.
+
+I consent with the idea. I have not tested the correctness of this pull request.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
