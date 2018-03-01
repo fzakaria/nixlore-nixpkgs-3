@@ -1,15 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix Xpdf on darwin
-Date: Thu, 01 Mar 2018 21:03:49 +0000
-Message-ID: <36177.c369730041@nixpkgs.nixlore.dev>
-In-Reply-To: <36177@nixpkgs.nixlore.dev>
-References: <36177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Cross-compiled NixOS
+Date: Thu, 01 Mar 2018 21:03:53 +0000
+Message-ID: <36187.rc171692990@nixpkgs.nixlore.dev>
+In-Reply-To: <36187.patch.60c8c0287749@nixpkgs.nixlore.dev>
+References: <36187@nixpkgs.nixlore.dev> <36187.patch.60c8c0287749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36177#issuecomment-369730041
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r171692990
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Let's merge. I'm not sure how to start dealing with icons.
+> diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+> @@ -24,6 +27,10 @@ stdenv.mkDerivation rec {
+>  
+>    STD_CDEFINES = [ "-DDIG_SIGCHASE=1" ]; # support +sigchase
+>  
+> +  BUILD_CC = "cc";
+
+This also surprises me, I think the setup hook should also do this.
