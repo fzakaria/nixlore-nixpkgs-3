@@ -1,83 +1,29 @@
-From: "Ivan Jager" <aij+git@mrph.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infiniband-diags: init at 2.0.0
-Date: Thu, 01 Mar 2018 03:37:12 +0000
-Message-ID: <36152.patch.6dfe15185255@nixpkgs.nixlore.dev>
-In-Reply-To: <36152@nixpkgs.nixlore.dev>
-References: <36152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
+Date: Thu, 01 Mar 2018 03:39:25 +0000
+Message-ID: <36108.c369464446@nixpkgs.nixlore.dev>
+In-Reply-To: <36108@nixpkgs.nixlore.dev>
+References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36152/commits/6dfe15185255ed70466313160f8d591c96e503b3
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-369464446
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/infiniband-diags/default.nix   | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/tools/networking/infiniband-diags/default.nix
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36108&attempt_id=b41f914a-005e-4179-b142-01550b20b75f)
 
-diff --git a/pkgs/tools/networking/infiniband-diags/default.nix b/pkgs/tools/networking/infiniband-diags/default.nix
-new file mode 100644
-index 000000000000..f769a3fcffac
---- /dev/null
-+++ b/pkgs/tools/networking/infiniband-diags/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, rdma-core,
-+  glib, opensm, perl, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  name = "infiniband-diags-${version}";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "linux-rdma";
-+    repo = "infiniband-diags";
-+    rev = version;
-+    sha256 = "06x8yy3ly1vzraznc9r8pfsal9mjavxzhgrla3q2493j5jz0sx76";
-+  };
-+
-+  nativeBuildInputs = [ autoconf automake libtool pkgconfig makeWrapper ];
-+
-+  buildInputs = [ rdma-core glib opensm perl ];
-+
-+  preConfigure = ''
-+    export CFLAGS="-I${opensm}/include/infiniband"
-+    ./autogen.sh
-+  '';
-+
-+  configureFlags = "--with-perl-installdir=\${out}/lib/perl5/site_perl --sbindir=\${out}/bin";
-+
-+  postInstall = ''
-+    rmdir $out/var/run $out/var
-+  '';
-+
-+  postFixup = ''
-+    for pls in $out/bin/{ibfindnodesusing.pl,ibidsverify.pl}; do
-+      echo "wrapping $pls"
-+      wrapProgram $pls --prefix PERL5LIB : "$out/lib/perl5/site_perl"
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Utilities designed to help configure, debug, and maintain infiniband fabrics";
-+    homepage = http://linux-rdma.org/;
-+    license =  licenses.bsd2; # Or GPL 2
-+    maintainers = [ maintainers.aij ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e4629dc9a50..d17837694b2f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2918,6 +2918,8 @@ with pkgs;
- 
-   inetutils = callPackage ../tools/networking/inetutils { };
- 
-+  infiniband-diags = callPackage ../tools/networking/infiniband-diags { };
-+
-   inform7 = callPackage ../development/compilers/inform7 { };
- 
-   infamousPlugins = callPackage ../applications/audio/infamousPlugins { };
+Partial log (click to expand)
+```
+checking for references to /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0 in /nix/store/hhadzkk09im45hqvks9bx0nlxdx52q1f-python3.6-requests-mock-1.3.0...
+running install tests
+running test
+running=/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock --list 
+running=/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmp5seucc26
+running=/nix/store/p1bp0kpmxi7nzrla7n7c4waqic0a2myk-python3-3.6.4/bin/python3.6m -m subunit.run discover requests_mock  --load-list /tmp/nix-build-python3.6-requests-mock-1.3.0.drv-0/tmpjrdxdkcm
+Ran 114 tests in 0.298s
+PASSED (id=0)
+cannot build derivation ‘/nix/store/anh04rfpb4brp9hc2bn5gkxln64m3csj-homeassistant-0.63.3.drv’: 3 dependencies couldn't be built
+error: build of ‘/nix/store/anh04rfpb4brp9hc2bn5gkxln64m3csj-homeassistant-0.63.3.drv’ failed
+```
