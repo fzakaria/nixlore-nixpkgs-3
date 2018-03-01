@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zsdcc: init at unstable-2018-02-24
-Date: Wed, 28 Feb 2018 23:21:11 +0000
-Message-ID: <35463.c369418647@nixpkgs.nixlore.dev>
-In-Reply-To: <35463@nixpkgs.nixlore.dev>
-References: <35463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/ceph: Add a service module that enables the configuration of ceph through nixos
+Date: Thu, 01 Mar 2018 00:04:59 +0000
+Message-ID: <35299.c369427378@nixpkgs.nixlore.dev>
+In-Reply-To: <35299@nixpkgs.nixlore.dev>
+References: <35299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35463#issuecomment-369418647
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35299#issuecomment-369427378
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and please squash the commits. (It looks like only one logical change to me.)
+@GrahamcOfBorg test ceph
