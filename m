@@ -1,27 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infiniband-diags: init at 2.0.0
-Date: Thu, 01 Mar 2018 19:46:03 +0000
-Message-ID: <36152.rc171672833@nixpkgs.nixlore.dev>
-In-Reply-To: <36152.rc171492517@nixpkgs.nixlore.dev>
-References: <36152@nixpkgs.nixlore.dev> <36152.rc171492517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] untrunc: init at 2018.01.13
+Date: Thu, 01 Mar 2018 19:46:53 +0000
+Message-ID: <36167.c369708603@nixpkgs.nixlore.dev>
+In-Reply-To: <36167@nixpkgs.nixlore.dev>
+References: <36167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36152#discussion_r171672833
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36167#issuecomment-369708603
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/infiniband-diags/default.nix b/pkgs/tools/networking/infiniband-diags/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "linux-rdma";
-> +    repo = "infiniband-diags";
-> +    rev = version;
-> +    sha256 = "06x8yy3ly1vzraznc9r8pfsal9mjavxzhgrla3q2493j5jz0sx76";
-> +  };
-> +
-> +  nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
-
-Should be `perl` in `buildInputs` not enough?
+Thanks for guiding me through this. :smiley: 
+Grüße nach Hamburg!
