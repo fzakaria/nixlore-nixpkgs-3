@@ -1,15 +1,15 @@
-From: "dalaing" <dalaing@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callCabal2nix doesn't seem to work with recent Hydra / restricted eval mode
-Date: Thu, 01 Mar 2018 00:15:58 +0000
-Message-ID: <35207.c369429533@nixpkgs.nixlore.dev>
-In-Reply-To: <35207@nixpkgs.nixlore.dev>
-References: <35207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add regextester
+Date: Thu, 01 Mar 2018 04:46:33 +0000
+Message-ID: <35317.merged.1519879593@nixpkgs.nixlore.dev>
+In-Reply-To: <35317@nixpkgs.nixlore.dev>
+References: <35317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35207#issuecomment-369429533
-X-GitHub-Login: dalaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35317
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks heaps for that @shlevy!
+Merged into master as 1c4298f3849a190127478dc163a5616c1bc23b83.
