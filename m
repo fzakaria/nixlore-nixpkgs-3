@@ -1,70 +1,83 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "Ivan Jager" <aij+git@mrph.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] infiniband-diags: init at 2.0.0
-Date: Thu, 01 Mar 2018 03:37:11 +0000
-Message-ID: <36152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] infiniband-diags: init at 2.0.0
+Date: Thu, 01 Mar 2018 03:37:12 +0000
+Message-ID: <36152.patch.6dfe15185255@nixpkgs.nixlore.dev>
+In-Reply-To: <36152@nixpkgs.nixlore.dev>
+References: <36152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36152/commits/6dfe15185255ed70466313160f8d591c96e503b3
 X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tools for InfiniBand
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Executables tested (some quite minimally):
-
-- [x] check_lft_balance.pl
-- [x] dump_fts
-- [x] dump_lfts.sh
-- [x] dump_mfts.sh
-- [x] ibaddr
-- [x] ibcacheedit
-- [x] ibccconfig
-- [x] ibccquery
-- [x] ibfindnodesusing.pl
-- [x] ibhosts
-- [x] ibidsverify.pl
-- [x] iblinkinfo
-- [x] ibnetdiscover
-- [x] ibnodes
-- [x] ibping
-- [x] ibportstate
-- [x] ibqueryerrors
-- [x] ibroute
-- [x] ibrouters
-- [x] ibstat
-- [x] ibstatus
-- [x] ibswitches
-- [x] ibsysstat
-- [x] ibtracert
-- [x] perfquery
-- [x] saquery
-- [x] sminfo
-- [x] smpdump
-- [x] smpquery
-- [x] vendstat
-
-I'm only just learning about these tools though, so testing is minimal at best...
-
-@markuskowa I saw you packaged rdma-core. Do you happen to have IB hardware to test on?
-
-cc @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36152
-base-commit: 76a01ad9d15e798fcf8e55adaa659c389a4c3fdf
+ .../networking/infiniband-diags/default.nix   | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/networking/infiniband-diags/default.nix
+
+diff --git a/pkgs/tools/networking/infiniband-diags/default.nix b/pkgs/tools/networking/infiniband-diags/default.nix
+new file mode 100644
+index 000000000000..f769a3fcffac
+--- /dev/null
++++ b/pkgs/tools/networking/infiniband-diags/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, rdma-core,
++  glib, opensm, perl, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  name = "infiniband-diags-${version}";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "linux-rdma";
++    repo = "infiniband-diags";
++    rev = version;
++    sha256 = "06x8yy3ly1vzraznc9r8pfsal9mjavxzhgrla3q2493j5jz0sx76";
++  };
++
++  nativeBuildInputs = [ autoconf automake libtool pkgconfig makeWrapper ];
++
++  buildInputs = [ rdma-core glib opensm perl ];
++
++  preConfigure = ''
++    export CFLAGS="-I${opensm}/include/infiniband"
++    ./autogen.sh
++  '';
++
++  configureFlags = "--with-perl-installdir=\${out}/lib/perl5/site_perl --sbindir=\${out}/bin";
++
++  postInstall = ''
++    rmdir $out/var/run $out/var
++  '';
++
++  postFixup = ''
++    for pls in $out/bin/{ibfindnodesusing.pl,ibidsverify.pl}; do
++      echo "wrapping $pls"
++      wrapProgram $pls --prefix PERL5LIB : "$out/lib/perl5/site_perl"
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Utilities designed to help configure, debug, and maintain infiniband fabrics";
++    homepage = http://linux-rdma.org/;
++    license =  licenses.bsd2; # Or GPL 2
++    maintainers = [ maintainers.aij ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e4629dc9a50..d17837694b2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2918,6 +2918,8 @@ with pkgs;
+ 
+   inetutils = callPackage ../tools/networking/inetutils { };
+ 
++  infiniband-diags = callPackage ../tools/networking/infiniband-diags { };
++
+   inform7 = callPackage ../development/compilers/inform7 { };
+ 
+   infamousPlugins = callPackage ../applications/audio/infamousPlugins { };
