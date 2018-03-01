@@ -1,46 +1,73 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "babariviere" <babariviere@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bear: fix LD_PRELOAD error
-Date: Thu, 01 Mar 2018 17:25:22 +0000
-Message-ID: <36178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix LD_PRELOAD error for bear
+Date: Thu, 01 Mar 2018 17:25:23 +0000
+Message-ID: <36178.patch.696749837079@nixpkgs.nixlore.dev>
+In-Reply-To: <36178@nixpkgs.nixlore.dev>
+References: <36178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36178/commits/6967498370791ef38ec4d8d5c19b3b744ae28882
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bear wasn't able to execute properly. Each time I run it, I have this error:
-```
-[nix-shell:~/42/libft]$ bear make re
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object '/nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11//nix/store/c5fmm1470zbsfrw2cysjsfcl4yihznhi-bear-2.3.11/lib/bear/libear.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-```
-###### Things done
-
-I just removed `CMAKE_INSTALL_PREFIX` in CMakeFiles.txt to avoid having twice the same prefix.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix                                 |  1 +
+ .../tools/build-managers/bear/cmakepaths.patch      | 13 +++++++++++++
+ .../tools/build-managers/bear/default.nix           |  4 ++--
+ 3 files changed, 16 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/tools/build-managers/bear/cmakepaths.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36178
-base-commit: 8d3aa2f2b9e9ce8bb3e24468023af298fd72cdbb
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 71b2a7a08bba..76379a02ffbb 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -71,6 +71,7 @@
+   auntie = "Jonathan Glines <auntieNeo@gmail.com>";
+   avnik = "Alexander V. Nikolaev <avn@avnik.info>";
+   aycanirican = "Aycan iRiCAN <iricanaycan@gmail.com>";
++  babariviere = "Bastien Riviere <babariviere@protonmail.com>";
+   bachp = "Pascal Bach <pascal.bach@nextrem.ch>";
+   backuitist = "Bruno Bieth";
+   badi = "Badi' Abdul-Wahid <abdulwahidc@gmail.com>";
+diff --git a/pkgs/development/tools/build-managers/bear/cmakepaths.patch b/pkgs/development/tools/build-managers/bear/cmakepaths.patch
+new file mode 100644
+index 000000000000..d237267078e6
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/bear/cmakepaths.patch
+@@ -0,0 +1,13 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 04c5c58..429ca47 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -24,7 +24,7 @@ set(CMAKE_OSX_ARCHITECTURES "i386;x86_64" CACHE STRING  "Rogue")
++ 
++ set(EAR_LIB_FILE ${CMAKE_SHARED_LIBRARY_PREFIX}ear${CMAKE_SHARED_LIBRARY_SUFFIX})
++ set(EAR_LIB_PATH "${CMAKE_INSTALL_LIBDIR}/bear")
++-set(DEFAULT_PRELOAD_FILE ${CMAKE_INSTALL_PREFIX}/${EAR_LIB_PATH}/${EAR_LIB_FILE} CACHE STRING "Default path to libear.")
+++set(DEFAULT_PRELOAD_FILE ${EAR_LIB_PATH}/${EAR_LIB_FILE} CACHE STRING "Default path to libear.")
++ 
++ add_subdirectory(libear)
++ add_subdirectory(bear)
+diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
+index 6afec72de5fd..8f352f84b228 100644
+--- a/pkgs/development/tools/build-managers/bear/default.nix
++++ b/pkgs/development/tools/build-managers/bear/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # all fail
+ 
+-  patches = [ ./ignore_wrapper.patch ];
++  patches = [ ./ignore_wrapper.patch ./cmakepaths.patch ];
+ 
+   meta = with stdenv.lib; {
+     description = "Tool that generates a compilation database for clang tooling";
+@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/rizsotto/Bear;
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+-    maintainers = [ maintainers.vcunat ];
++    maintainers = [ maintainers.vcunat maintainers.babariviere ];
+   };
+ }
