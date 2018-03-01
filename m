@@ -1,25 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Kaali" <Kaali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] stubby: init at 0.2.1
-Date: Thu, 01 Mar 2018 02:06:17 +0000
-Message-ID: <34975.c369449966@nixpkgs.nixlore.dev>
-In-Reply-To: <34975@nixpkgs.nixlore.dev>
-References: <34975@nixpkgs.nixlore.dev>
+Subject: Re: xpdf is broken on darwin
+Date: Thu, 01 Mar 2018 06:58:45 +0000
+Message-ID: <34907.c369494987@nixpkgs.nixlore.dev>
+In-Reply-To: <34907@nixpkgs.nixlore.dev>
+References: <34907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34975#issuecomment-369449966
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34907#issuecomment-369494987
+X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```I took a look at the pull request, and I noticed this right above the merge commit:
-
-leenaars force-pushed the leenaars:stubby branch from 282b2b5 to 6ec8fe0 13 days ago
-
-I think this might have triggered an automatic merging of the pull request, which is how people merge pull requests using the command line.
-
-The logic to automatically merge a Pull Request looks at the commit SHA's present on the Pull Request.
-
-If all of the commit SHA's have been pushed to the base branch already, we'll automatically mark it as merged.
-
-Would it be the case that commits that are already present in the base branch NixOS:master were force pushed to the head branch leenaars:stubby, therefore producing what we see now?```
+I'm just now solving a similar issue with wireshark. CMake version has to be quite high, and it has to be defined even before the project is defined. Similar patch was done here: https://github.com/NixOS/nixpkgs/commit/b693f989f65d55d2213c52b716cf26fe60e40ad0
