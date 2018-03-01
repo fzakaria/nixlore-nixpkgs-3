@@ -1,31 +1,49 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Upgrades of some userspace utils for PHP
-Date: Thu, 01 Mar 2018 19:08:54 +0000
-Message-ID: <36185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] phpPackages.phpcs: 2.6.0 -> 3.2.3
+Date: Thu, 01 Mar 2018 19:08:55 +0000
+Message-ID: <36185.patch.8061a9a46266@nixpkgs.nixlore.dev>
+In-Reply-To: <36185@nixpkgs.nixlore.dev>
+References: <36185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36185/commits/8061a9a46266d7c97272504d936229bad19d4326
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Release notes:
+https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.2.3
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Plus an infinite of versions before that.
 ---
+ pkgs/top-level/php-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36185
-base-commit: 9f4b1ee6867a2734f7b22d67d7b13fdb4e52e715
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 39044b9ccacd..b91e0bd87bba 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -443,11 +443,11 @@ let
+ 
+   phpcs = pkgs.stdenv.mkDerivation rec {
+     name = "phpcs-${version}";
+-    version = "2.6.0";
++    version = "3.2.3";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
+-      sha256 = "02mlv44x508rnkzkwiyh7lg2ah7aqyxcq65q9ycj06czm0xdzs41";
++      sha256 = "193axz56j1kyq458q0y38m99bx31jjjldfg6bv71vgm6zh4rvvs1";
+     };
+ 
+     phases = [ "installPhase" ];
+@@ -464,7 +464,7 @@ let
+       description = "PHP coding standard tool";
+       license = licenses.bsd3;
+       homepage = https://squizlabs.github.io/PHP_CodeSniffer/;
+-      maintainers = with maintainers; [ javaguirre ];
++      maintainers = with maintainers; [ javaguirre etu ];
+     };
+   };
+ 
