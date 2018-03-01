@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help welcome (but not required) for finishing LibreOffice 6.0 update or improving LO package
-Date: Thu, 01 Mar 2018 00:12:09 +0000
-Message-ID: <36111.c369428843@nixpkgs.nixlore.dev>
-In-Reply-To: <36111@nixpkgs.nixlore.dev>
-References: <36111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: 0.4.0.2 -> 0.4.1
+Date: Thu, 01 Mar 2018 00:12:37 +0000
+Message-ID: <36148.c369428938@nixpkgs.nixlore.dev>
+In-Reply-To: <36148@nixpkgs.nixlore.dev>
+References: <36148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36111#issuecomment-369428843
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36148#issuecomment-369428938
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: if I disable this test, everything builds fine, and launching LibreOffice/creating a spreadhseet works. Sigh.
+@rnhmjoj can you ask for borg access? https://github.com/NixOS/ofborg/pull/92
