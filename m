@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnujump: init at 1.0.8
-Date: Thu, 01 Mar 2018 13:19:42 +0000
-Message-ID: <35494.c369589061@nixpkgs.nixlore.dev>
-In-Reply-To: <35494@nixpkgs.nixlore.dev>
-References: <35494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/ceph: Add a service module that enables the configuration of ceph through nixos
+Date: Thu, 01 Mar 2018 13:33:52 +0000
+Message-ID: <35299.c369592527@nixpkgs.nixlore.dev>
+In-Reply-To: <35299@nixpkgs.nixlore.dev>
+References: <35299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35494#issuecomment-369589061
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35299#issuecomment-369592527
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35494&attempt_id=aa2ec56c-317e-4ea1-b4de-47f17335c35e)
-
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/gnujump-1.0.8'
-make[1]: Leaving directory '/build/gnujump-1.0.8'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ig9gm445fn718csn0bvf15w3k22ihplb-gnujump-1.0.8
-shrinking /nix/store/ig9gm445fn718csn0bvf15w3k22ihplb-gnujump-1.0.8/bin/gnujump
-gzipping man pages under /nix/store/ig9gm445fn718csn0bvf15w3k22ihplb-gnujump-1.0.8/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ig9gm445fn718csn0bvf15w3k22ihplb-gnujump-1.0.8/bin
-patching script interpreter paths in /nix/store/ig9gm445fn718csn0bvf15w3k22ihplb-gnujump-1.0.8
-checking for references to /build in /nix/store/ig9gm445fn718csn0bvf15w3k22ihplb-gnujump-1.0.8...
-```
+Did we ever verify that the test passed?
