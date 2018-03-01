@@ -1,15 +1,15 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-completion: allow lazy loading where possible
-Date: Thu, 01 Mar 2018 19:13:33 +0000
-Message-ID: <31445.closed.1519931613@nixpkgs.nixlore.dev>
-In-Reply-To: <31445@nixpkgs.nixlore.dev>
-References: <31445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudnn*_cudatoolkit*: use public NVIDIA mirror
+Date: Thu, 01 Mar 2018 23:14:41 +0000
+Message-ID: <31551.c369764766@nixpkgs.nixlore.dev>
+In-Reply-To: <31551@nixpkgs.nixlore.dev>
+References: <31551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31445
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31551#issuecomment-369764766
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased 2018-03-01
