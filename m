@@ -1,31 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
-Date: Thu, 01 Mar 2018 07:49:17 +0000
-Message-ID: <36108.rc171482602@nixpkgs.nixlore.dev>
-In-Reply-To: <36108.rc171158685@nixpkgs.nixlore.dev>
-References: <36108@nixpkgs.nixlore.dev> <36108.rc171158685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Keybase 1.0.44
+Date: Thu, 01 Mar 2018 07:50:18 +0000
+Message-ID: <36154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#discussion_r171482602
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36154
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/appdaemon/default.nix b/pkgs/development/python-modules/appdaemon/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, buildPythonPackage, fetchPypi
-> +, aiohttp, aiohttp-jinja2, astral, async, bcrypt, configparser, daemonize
-> +, feedparser, iso8601, jinja2, pyyaml, requests, sseclient
-> +, voluptuous, websocket-client, yarl }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "appdaemon";
-> +  version = "3.0.0b3";
+###### Motivation for this change
 
-That will probably be a problem in the future as well. However, I think AppDaemon is never used as a library even though the `import` statements on http://appdaemon.readthedocs.io/en/stable/APPGUIDE.html suggest otherwise. These apps that import the `homeassistant.appdaemon` module are not executables on their own but imported by AppDaemon.
+Minor version bumps for keybase packages. Note: updating these packages together prevents runtime errors that can be caused by version mismatches.
 
-This means we can move `appdaemon` oy of `pythonPackages` without a problem. You might want to create an `appdaemon.nix` file in the `servers/home-assistant` directory.
-Then, we can pin the versions of AppDaemon's dependencies to whatever is needed, just like in https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/home-assistant/default.nix.
+###### Things done
 
-I leave choosing the beta or the stable version up to you :)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36154
+base-commit: e65676d25dd1789b714596e1204891749b45ad1f
