@@ -1,10 +1,12 @@
-From: "roelvandijk" <roelvandijk@users.noreply.github.com>
+From: "Roel van Dijk" <roel@lambdacube.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencv: flag to enable tbb
-Date: Thu, 01 Mar 2018 15:09:02 +0000
-Message-ID: <36170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv: flag to enable tbb
+Date: Thu, 01 Mar 2018 15:09:03 +0000
+Message-ID: <36170.patch.da134f8a8a99@nixpkgs.nixlore.dev>
+In-Reply-To: <36170@nixpkgs.nixlore.dev>
+References: <36170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36170/commits/da134f8a8a99b699f6cab7707330e9388e1bc53b
 X-GitHub-Login: roelvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 enableTbb makes opencv use the "threading building blocks" library as
 the parallel framework
-
-###### Motivation for this change
-
-Allows users to select tbb as the parallel framework for opencv.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/opencv/3.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36170
-base-commit: 7c77ab5100a91c51b926d46ee1277e4066c3a4e7
+diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
+index ff3ac3b03635..3f36cca209f8 100644
+--- a/pkgs/development/libraries/opencv/3.x.nix
++++ b/pkgs/development/libraries/opencv/3.x.nix
+@@ -25,6 +25,7 @@
+ , enableFfmpeg    ? false, ffmpeg
+ , enableGStreamer ? false, gst_all_1
+ , enableTesseract ? false, tesseract, leptonica
++, enableTbb       ? false, tbb
+ , enableOvis      ? false, ogre
+ , enableGPhoto2   ? false, libgphoto2
+ , enableDC1394    ? false, libdc1394
+@@ -211,6 +212,7 @@ stdenv.mkDerivation rec {
+     # simply enabled automatically if contrib is built, and it detects
+     # tesseract & leptonica.
+     ++ lib.optionals enableTesseract [ tesseract leptonica ]
++    ++ lib.optional enableTbb tbb
+     ++ lib.optional enableCuda cudatoolkit
+     ++ lib.optionals stdenv.isDarwin [ AVFoundation Cocoa QTKit VideoDecodeAcceleration bzip2 ]
+     ++ lib.optionals enableDocs [ doxygen graphviz-nox ];
+@@ -240,6 +242,7 @@ stdenv.mkDerivation rec {
+     (opencvFlag "OPENEXR" enableEXR)
+     (opencvFlag "CUDA" enableCuda)
+     (opencvFlag "CUBLAS" enableCuda)
++    (opencvFlag "TBB" enableTbb)
+   ] ++ lib.optionals enableCuda [
+     "-DCUDA_FAST_MATH=ON"
+     "-DCUDA_HOST_COMPILER=${cudatoolkit.cc}/bin/cc"
