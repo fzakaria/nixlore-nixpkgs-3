@@ -1,23 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Thu, 01 Mar 2018 22:44:01 +0000
-Message-ID: <36187.rc171718139@nixpkgs.nixlore.dev>
-In-Reply-To: <36187.rc171684636@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev> <36187.rc171684636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] BAP update to 1.4
+Date: Thu, 01 Mar 2018 22:45:00 +0000
+Message-ID: <36194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r171718139
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36194
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -130,6 +130,18 @@ in
->        '';
->      };
->  
-> +    crossSystem = mkOption {
-> +      type = types.nullOr types.attrs;
+###### Motivation for this change
+Update BAP to latest version. Needed to roll back `jbuilder` (now `dune`) due to an [issue](https://github.com/ocaml/dune/issues/567) which should be fixed in the next release of `jbuilder`.
 
-Yes if `system` before is new in 18.03, it should be changed to local system instead. And the description of that config should in that case take into account `crossSystem`: "*for* which NixOS should be built" isn't generally true, should be "*on* which".
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36194
+base-commit: d545bb649a275758bdf2aea51e7cd5b5d70855f7
