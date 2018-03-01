@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: many qt apps crash on launch??
-Date: Thu, 01 Mar 2018 16:01:48 +0000
-Message-ID: <36173.c369639065@nixpkgs.nixlore.dev>
-In-Reply-To: <36173@nixpkgs.nixlore.dev>
-References: <36173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hg-git: 0.8.10 -> 0.8.11
+Date: Thu, 01 Mar 2018 16:04:53 +0000
+Message-ID: <36144.merged.1519920293@nixpkgs.nixlore.dev>
+In-Reply-To: <36144@nixpkgs.nixlore.dev>
+References: <36144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36173#issuecomment-369639065
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36144
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Erm, you should probably install the packages first, otherwise they have trouble finding the xcb plugin or something.  But anyway still crashes.
+Merged into staging as 020e80104a4723260684c8e672ac3c5c973be88d.
