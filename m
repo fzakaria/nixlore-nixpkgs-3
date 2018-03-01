@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrbinutils: 2.26 -> 2.30
-Date: Thu, 01 Mar 2018 19:07:49 +0000
-Message-ID: <36184.c369696737@nixpkgs.nixlore.dev>
-In-Reply-To: <36184@nixpkgs.nixlore.dev>
-References: <36184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Upgrades of some userspace utils for PHP
+Date: Thu, 01 Mar 2018 19:08:54 +0000
+Message-ID: <36185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36184#issuecomment-369696737
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36185
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36184&attempt_id=c42d2af4-f953-41d8-a938-6eff23d5c7fd)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30/bin/avr-addr2line
-shrinking /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30/bin/avr-size
-shrinking /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30/bin/avr-ar
-shrinking /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30/bin/avr-strip
-gzipping man pages under /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30/bin 
-patching script interpreter paths in /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30
-checking for references to /tmp/nix-build-avr-binutils-2.30.drv-0 in /nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30...
-/nix/store/7sjr07pbh8rc310xqh5jaz72h9ipdyia-avr-binutils-2.30
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36185
+base-commit: 9f4b1ee6867a2734f7b22d67d7b13fdb4e52e715
