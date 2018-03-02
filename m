@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Hangups at 0.4.4
-Date: Fri, 02 Mar 2018 00:53:20 +0000
-Message-ID: <36189.r100646087@nixpkgs.nixlore.dev>
-In-Reply-To: <36189@nixpkgs.nixlore.dev>
-References: <36189@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to install
+Date: Fri, 02 Mar 2018 00:55:22 +0000
+Message-ID: <36195.c369783704@nixpkgs.nixlore.dev>
+In-Reply-To: <36195@nixpkgs.nixlore.dev>
+References: <36195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36189#pullrequestreview-100646087
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36195#issuecomment-369783704
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please squash your commits and add seperate ones for the packages you add to `pythonPackages`.
+fixed in https://github.com/NixOS/nixpkgs/commit/ba58b425f10854cc4d7fb2dce9fbb79d09f882e8
