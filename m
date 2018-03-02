@@ -1,22 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
-Date: Fri, 02 Mar 2018 23:38:30 +0000
-Message-ID: <36122.rc171990064@nixpkgs.nixlore.dev>
-In-Reply-To: <36122.rc171956880@nixpkgs.nixlore.dev>
-References: <36122@nixpkgs.nixlore.dev> <36122.rc171956880@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_cantarell=5Ffonts:_0.0.25_=E2=86=92_0.100?=
+Date: Fri, 02 Mar 2018 23:41:42 +0000
+Message-ID: <36231.merged.1520034102@nixpkgs.nixlore.dev>
+In-Reply-To: <36231@nixpkgs.nixlore.dev>
+References: <36231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r171990064
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36231
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -997,6 +997,8 @@ with pkgs;
->  
->    edac-utils = callPackage ../os-specific/linux/edac-utils { };
->  
-> +  eduvpn-client = callPackage ../applications/networking/python-eduvpn-client { };
-
-Do they support multiple versions of python? That would be a reason to put it into `pythonPackages`. Otherwise it is not so important. In this case it could be in `pythonPackages` with an alias in `all-packages.nix`
+Merged into master as 618ac29687a650d854c8bea7efd4490387589ce2.
