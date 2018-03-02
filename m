@@ -1,15 +1,27 @@
 From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stubby: init at 0.2.2
-Date: Fri, 02 Mar 2018 22:33:36 +0000
-Message-ID: <36225.c370072074@nixpkgs.nixlore.dev>
-In-Reply-To: <36225@nixpkgs.nixlore.dev>
-References: <36225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
+Date: Fri, 02 Mar 2018 22:43:29 +0000
+Message-ID: <36122.rc171982343@nixpkgs.nixlore.dev>
+In-Reply-To: <36122.rc171955960@nixpkgs.nixlore.dev>
+References: <36122@nixpkgs.nixlore.dev> <36122.rc171955960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36225#issuecomment-370072074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r171982343
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have no access to a Mac, but I followed your advice - so let's see if that works. Otherwise I'll mark as broken.
+> diff --git a/pkgs/applications/networking/python-eduvpn-client/default.nix b/pkgs/applications/networking/python-eduvpn-client/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, gobjectIntrospection, networkmanager_openvpn, wrapGAppsHook
+> +, gdk_pixbuf }:
+> +
+> +  with pythonPackages;
+> +
+> +  buildPythonApplication rec {
+> +  pname = "eduvpn-client";
+> +  version = "1.0rc11";
+
+This is what is packaged by the project itself for Debian etc. And it is officially tagged as the latest release candidate ...
