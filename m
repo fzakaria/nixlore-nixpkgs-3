@@ -1,28 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
-Date: Fri, 02 Mar 2018 14:49:43 +0000
-Message-ID: <36168.rc171866178@nixpkgs.nixlore.dev>
-In-Reply-To: <36168@nixpkgs.nixlore.dev>
-References: <36168@nixpkgs.nixlore.dev>
+Subject: Move backwards-compatible yet cross-unsafe mkDerivation behavior behind a single switch
+Date: Fri, 02 Mar 2018 14:55:07 +0000
+Message-ID: <36219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#discussion_r171866178
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36219
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -403,6 +403,15 @@ rec {
-> [...]
-> +  /* Get string of the first two parts (major and minor in "Semantic Versioning")
-> +     of a version.
-> +
-> +     Example:
-> +       majorMinorVersion "1.2.3"
-> +       => "1.2"
-> +  */
-> +  majorMinorVersion = v: builtins.concatStringsSep "." (lib.lists.take 2 (splitString "." v));
+During a native build, `stdenv` has some behaviors that are inappropriate from a cross-compilation perspective yet were kept to reduce churn and increase compatibility (e.g. packages in `buildInputs` being in `PATH` during the build). We should have these "cheats" behind a single flag so we can easily track (ideally in CI) how much we need to fix before we can disable it altogether.
 
-How about `lib.semver.majorVersion` and `lib.semver.minorVersion` or is this too verbose?
-but maybe this also causes ambiguity.
+Action item from #35543
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36219
