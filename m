@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin-icon-theme: init at 15.12.52
-Date: Fri, 02 Mar 2018 10:37:26 +0000
-Message-ID: <36142.c369886414@nixpkgs.nixlore.dev>
-In-Reply-To: <36142@nixpkgs.nixlore.dev>
-References: <36142@nixpkgs.nixlore.dev>
+Subject: Re: services.mopidy.enable = true; fails
+Date: Fri, 02 Mar 2018 10:37:58 +0000
+Message-ID: <36205.c369886522@nixpkgs.nixlore.dev>
+In-Reply-To: <36205@nixpkgs.nixlore.dev>
+References: <36205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36142#issuecomment-369886414
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36205#issuecomment-369886522
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Using "systemsettings5" to explore/set icon themes, I noticed:
-
-I do not use Plasma5, so I cannot explain this behaviour from `systemsettings5`. Bu on my NixOS unstable system it works with `qt5ct` and `xsettingsd` on openbox window manager, and others.
+It happens whenever gst-python and pygobject3 are exposed together. I could try backport it but I have to find how it was fixed in master first.
