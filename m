@@ -1,22 +1,35 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] German Dictionary for Hunspell
-Date: Fri, 02 Mar 2018 13:49:55 +0000
-Message-ID: <36155.rc171851072@nixpkgs.nixlore.dev>
-In-Reply-To: <36155.rc171758326@nixpkgs.nixlore.dev>
-References: <36155@nixpkgs.nixlore.dev> <36155.rc171758326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv: 3.4.0 -> 3.4.1
+Date: Fri, 02 Mar 2018 13:53:02 +0000
+Message-ID: <36213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36155#discussion_r171851072
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36213
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ispell/default.nix b/pkgs/tools/text/ispell/default.nix
-> @@ -0,0 +1,47 @@
-> +{ stdenv, fetchurl, bison, ncurses }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "ispell-3.3.02";
+###### Motivation for this change
 
-Yes.  The reason why I did not try to use the newest one is that ispell here is only used as a build dependency for the dictionary.  So I basically stuck to the version that someone else deemed working.
+Changelog: https://github.com/opencv/opencv/wiki/ChangeLog#version341
+
+###### Things done
+
+As [reported here](https://github.com/NixOS/nixpkgs/pull/36170#issuecomment-369622192) `nox-review` currently fails on `mlt-6.4.1` but that's unrelated to this PR.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36213
+base-commit: 11d6ada7552cb3463d34501209eb5c26a2629322
