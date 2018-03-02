@@ -1,41 +1,46 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] release-17.09: update haskell package set to lts-9.21 plus latest versions of stack, cabal2nix, and git-annex
-Date: Fri, 02 Mar 2018 09:02:31 +0000
-Message-ID: <36204@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] haskell: extend generic builder to recognize mis-configured Cabal 2.x builds
+Date: Fri, 02 Mar 2018 09:02:32 +0000
+Message-ID: <36204.patch.353e9f0fd08d@nixpkgs.nixlore.dev>
+In-Reply-To: <36204@nixpkgs.nixlore.dev>
+References: <36204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36204/commits/353e9f0fd08d901fcaa74bdf15e249bacd86116b
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update bumps all Stackage packages from lts-9.3 to 9.21. These updates should be save since all those updates preserve the original API.
+Cabal 1.x says:
 
-Furthermore, we update the following Stackage packages to their respective latest version:
+ | Warning: This package indirectly depends on multiple versions of the same
+ | package. This is highly likely to cause a compile failure.
 
-- `cabal-install`
-- `cabal2nix`
-- `distribution-nixpkgs`
-- `git-annex`
-- `hindent`
-- `hledger`
-- `hlint`
-- `hoogle`
-- `hopenssl`
-- `language-nix`
-- `ShellCheck`
-- `stack` (fixes https://github.com/NixOS/nixpkgs/issues/35260)
-- `weeder`
+But in version 2.x, that warning is split into two lines differently:
 
-These updates will include API changes, but since the list is rather small I think we can deal with any issues that might arise as a consequence of these updates.
+ | Warning:
+ |     This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.
 
-Finally, all non-Stackage packages on Hackage are update to their latest version. This update is the riskiest one, because these updates will include API-breaking changes. There is precedent for taking that risk, however. We have done these kind of updates on release branches before and in the past everything has worked out okay.
+This commit modifies the call to "egrep" to recognize both versions by virtue
+of the "-z" flag, which essentially interprets the whole configure-time output
+as one long line.
 
-The current state of these builds can be seen at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
-
-Ping: @CMCDragonkai, @bjornfor, @rsoeldner
-
+(cherry picked from commit 016aa581a757d468e35a03c6f8a3a0309af95e31)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36204
-base-commit: f36b70112d3dc58f77c922473467e57f784bce7c
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 06903d833588..3db4ac36f8d5 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -275,7 +275,7 @@ stdenv.mkDerivation ({
+ 
+     echo configureFlags: $configureFlags
+     ${setupCommand} configure $configureFlags 2>&1 | ${coreutils}/bin/tee "$NIX_BUILD_TOP/cabal-configure.log"
+-    if ${gnugrep}/bin/egrep -q '^Warning:.*depends on multiple versions' "$NIX_BUILD_TOP/cabal-configure.log"; then
++    if ${gnugrep}/bin/egrep -q -z 'Warning:.*depends on multiple versions' "$NIX_BUILD_TOP/cabal-configure.log"; then
+       echo >&2 "*** abort because of serious configure-time warning from Cabal"
+       exit 1
+     fi
