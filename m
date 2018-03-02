@@ -1,143 +1,152 @@
 From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mame: init at 0.195
-Date: Fri, 02 Mar 2018 10:52:19 +0000
-Message-ID: <36206.patch.52534ed70f44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wip : add some wrapper script
+Date: Fri, 02 Mar 2018 10:52:20 +0000
+Message-ID: <36206.patch.0ceca129655d@nixpkgs.nixlore.dev>
 In-Reply-To: <36206@nixpkgs.nixlore.dev>
 References: <36206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36206/commits/52534ed70f44ce39340757b97735ef43ba56fe2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36206/commits/0ceca129655da1a7d9373b1a4988eb44f60c26e2
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/mame/default.nix | 104 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |   2 +
- 2 files changed, 106 insertions(+)
- create mode 100644 pkgs/misc/emulators/mame/default.nix
+ pkgs/misc/emulators/mame/default.nix | 21 +++++++---
+ pkgs/misc/emulators/mame/mame.sh     | 62 ++++++++++++++++++++++++++++
+ 2 files changed, 78 insertions(+), 5 deletions(-)
+ create mode 100755 pkgs/misc/emulators/mame/mame.sh
 
 diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
-new file mode 100644
-index 000000000000..5b85db0a9cd3
---- /dev/null
+index 5b85db0a9cd3..5c7de5831662 100644
+--- a/pkgs/misc/emulators/mame/default.nix
 +++ b/pkgs/misc/emulators/mame/default.nix
-@@ -0,0 +1,104 @@
-+{ stdenv, fetchurl, asio, makeWrapper, pkgconfig, python3, glm, glibcLocales,
-+  lua5_3, SDL2, fontconfig, freetype, SDL2_ttf, sqlite, libjpeg,
-+  expat, flac, portaudio, portmidi, zlib, utf8proc, xorg,
-+  alsaSupport ? true, alsaLib,
-+  tools ? false,
-+  debug ? false, qtbase, #  to use mame's debugger you need qt on linux
-+  openglSupport ? true, mesa # -> mesa_noglu
-+}:
-+
-+with stdenv.lib; stdenv.mkDerivation rec {
-+  version = "0.195";
-+  name    = "mame-${version}";
-+  mamename = "mame" + stdenv.lib.replaceStrings ["."] [""] (version);
-+
-+  src = fetchurl {
-+      url    = "https://github.com/mamedev/mame/archive/${mamename}.tar.gz";
-+      #sha256 = "07bn7q919hrmqblzi0awmy3f0867pvhgcwscl4r14rqd5nvzmbqz"; # 0194
-+      sha256 = "0mwaq8afs0a1wcfk0acxmmg60g0bhly22w377b21icpnxhihx3di"; # 0195
-+    };
-+
-+  #enableParallelBuilding = true;
-+  LC_ALL = "en_US.UTF-8";
-+
-+  nativeBuildInputs = [ makeWrapper python3 pkgconfig ];
-+  buildInputs = [ asio lua5_3 glibcLocales SDL2 fontconfig freetype
-+        SDL2_ttf libjpeg expat flac portaudio portmidi sqlite utf8proc zlib ]
-+      ++ optionals openglSupport [ mesa glm ]
-+      ++ optionals alsaSupport [ alsaLib portmidi ]
-+      ++ optional debug [ qtbase ];
-+
-+  #see scripts/target/mame/mess.lua
-+  sources="src/mame/drivers/amstrad.cpp";
-+  subtarget = "amstrad";
-+
-+  makeFlags = [
-+
-+        "SOURCES=${sources}"
-+        "SUBTARGET=${subtarget}"
-+
-+        # Disable using bundled libraries
-+        #"USE_SYSTEM_LIB_ASIO=1" # need  1.11.0
-+      	"USE_SYSTEM_LIB_EXPAT=1"
-+        "USE_SYSTEM_LIB_ZLIB=1"
-+        "USE_SYSTEM_LIB_JPEG=1"
-+      	"USE_SYSTEM_LIB_FLAC=1"
-+        "USE_SYSTEM_LIB_LUA=1" # need 5.3.4
-+      	"USE_SYSTEM_LIB_PORTAUDIO=1"
-+      	"USE_SYSTEM_LIB_SQLITE3=1"
-+        "USE_SYSTEM_LIB_UTF8PROC=1"
-+        "USE_SYSTEM_LIB_GLM=1"
-+        #"USE_SYSTEM_LIB_RAPIDJSON=1" #broken on nixos
-+
-+      	# Disable warnings being treated as errors and enable verbose build output
-+      	"NOWERROR=1"
-+      	"VERBOSE=1"
-+
-+        "OPENMP=1"
-+
-+        "REGENIE=1"
-+      ] ++ optional alsaSupport "USE_SYSTEM_LIB_PORTMIDI=1"
-+        ++ optional stdenv.is64bit "PTR64=1"
-+        ++ optional tools "TOOLS=1"
-+        ++ (if debug then [ "QT_HOME=${qtbase}" ] else [ "DEBUG=0" "USE_QTDEBUG=0" ]);
-+        #++ optional (!openglSupport) "USE_OPENGL=0";
-+
-+      MAINBIN = (subtarget) + optionalString stdenv.is64bit "64" + optionalString debug "d";
-+      BINARIES = "castool chdman floptool imgtool jedutil ldresample ldverify nltool nlwav romcmp unidasm";
-+
-+      installPhase = ''
-+        mkdir -p $out/{bin,share/$name,share/man/man6}
-+        cp $MAINBIN $out/bin
-+        cp docs/man/*.6 $out/share/man/man6
-+        cp -a artwork ctrlr keymaps hash language roms $out/share/$name
-+        '' + optionalString tools ''
-+        mkdir -p $out/share/man/man1
-+        for f in $BINARIES ; do
-+          if [ -f $f ]
-+            then
-+              cp $f $out/bin
-+              cp docs/man/$f.1 $out/share/man/man1
-+          fi
-+        done
-+        '';
-+
-+      meta = {
-+        homepage    = http://mamedev.org/;
-+        description = "Multiple Arcade Machine Emulator + Multi Emulator Super System (MESS)";
-+        longDescription = ''
-+        MAME's purpose is to preserve decades of software history. As electronic technology
-+        continues to rush forward, MAME prevents this important "vintage" software from being
-+        lost and forgotten. This is achieved by documenting the hardware and how it functions.
-+        The source code to MAME serves as this documentation. The fact that the software is
-+        usable serves primarily to validate the accuracy of the documentation
-+        (how else can you prove that you have recreated the hardware faithfully?).
-+        Over time, MAME (originally stood for Multiple Arcade Machine Emulator)
-+        absorbed the sister-project MESS (Multi Emulator Super System), so MAME now documents
-+        a wide variety of (mostly vintage) computers, video game consoles and calculators,
-+        in addition to the arcade video games that were its initial focus.
-+        '';
-+        license     = "MAME";
-+        maintainers = [ maintainers.genesis ];
-+        platforms   = platforms.linux; # should work on darwin with a little effort.
-+      };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c025469152b3..b3c7d5d4544d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20195,6 +20195,8 @@ with pkgs;
-     icu = icu58;
-   };
+@@ -14,7 +14,6 @@ with stdenv.lib; stdenv.mkDerivation rec {
  
-+  mame = libsForQt5.callPackage ../misc/emulators/mame { };
-+
-   martyr = callPackage ../development/libraries/martyr { };
+   src = fetchurl {
+       url    = "https://github.com/mamedev/mame/archive/${mamename}.tar.gz";
+-      #sha256 = "07bn7q919hrmqblzi0awmy3f0867pvhgcwscl4r14rqd5nvzmbqz"; # 0194
+       sha256 = "0mwaq8afs0a1wcfk0acxmmg60g0bhly22w377b21icpnxhihx3di"; # 0195
+     };
  
-   # previously known as flat-plat
+@@ -30,6 +29,8 @@ with stdenv.lib; stdenv.mkDerivation rec {
+ 
+   #see scripts/target/mame/mess.lua
+   sources="src/mame/drivers/amstrad.cpp";
++           /*src/devices/imagedev/bitbngr.cpp,
++           src/devices/bus/rs232/null_modem.cpp"; */
+   subtarget = "amstrad";
+ 
+   makeFlags = [
+@@ -46,6 +47,7 @@ with stdenv.lib; stdenv.mkDerivation rec {
+         "USE_SYSTEM_LIB_LUA=1" # need 5.3.4
+       	"USE_SYSTEM_LIB_PORTAUDIO=1"
+       	"USE_SYSTEM_LIB_SQLITE3=1"
++        "USE_BUNDLED_LIB_SDL2=0" # error while loading shared libraries: libSDL2-2.0.so.0:
+         "USE_SYSTEM_LIB_UTF8PROC=1"
+         "USE_SYSTEM_LIB_GLM=1"
+         #"USE_SYSTEM_LIB_RAPIDJSON=1" #broken on nixos
+@@ -67,21 +69,30 @@ with stdenv.lib; stdenv.mkDerivation rec {
+       BINARIES = "castool chdman floptool imgtool jedutil ldresample ldverify nltool nlwav romcmp unidasm";
+ 
+       installPhase = ''
+-        mkdir -p $out/{bin,share/$name,share/man/man6}
+-        cp $MAINBIN $out/bin
++        mkdir -p $out/{bin,/usr/share/mame,share/man/man6}
++        cp $MAINBIN $out/usr/share/mame
++        substitute ${./mame.sh} $out/bin/$MAINBIN \
++            --subst-var MAINBIN \
++            --subst-var out
+         cp docs/man/*.6 $out/share/man/man6
+-        cp -a artwork ctrlr keymaps hash language roms $out/share/$name
++        # docs ? remove *.po
++        cp -a  uismall.bdf artwork bgfx ctrlr keymaps hash ini language nl_examples \
++            plugins roms samples $out/usr/share/mame
+         '' + optionalString tools ''
+         mkdir -p $out/share/man/man1
+         for f in $BINARIES ; do
+           if [ -f $f ]
+             then
+               cp $f $out/bin
+-              cp docs/man/$f.1 $out/share/man/man1
++              #cp docs/man/$f.1 $out/share/man/man1
+           fi
+         done
+         '';
+ 
++      /* postInstall = ''
++        $out/mame/$MAINBIN -noreadconfig -showconfig > $out/share/$name/$MAINBIN.ini
++      ''; */
++
+       meta = {
+         homepage    = http://mamedev.org/;
+         description = "Multiple Arcade Machine Emulator + Multi Emulator Super System (MESS)";
+diff --git a/pkgs/misc/emulators/mame/mame.sh b/pkgs/misc/emulators/mame/mame.sh
+new file mode 100755
+index 000000000000..1fbab111250e
+--- /dev/null
++++ b/pkgs/misc/emulators/mame/mame.sh
+@@ -0,0 +1,62 @@
++#!/bin/sh
++
++# Create a variable equal to $HOME that will be used later in the ini creation
++home=('$HOME')
++
++if [ "$1" != "" ] && [ "$1" = "--newini" ]; then
++  echo "Rebuilding the ini file at $HOME/.mame/mame.ini"
++  echo "Modify this file for permanent changes to your @MAINBIN@"
++  echo "options and paths before running @MAINBIN@ again."
++  cd $HOME/.mame
++  if [ -e mame.ini ]; then
++    echo "Your old ini file has been renamed to mameini.bak"
++    mv mame.ini mameini.bak
++  fi
++  @out@/usr/share/mame/@MAINBIN@ \
++    -artpath "$home/.mame/artwork;artwork" \
++    -ctrlrpath "$home/.mame/ctrlr;ctrlr" \
++    -cheatpath "$home/.mame/cheat" \
++    -crosshairpath "$home/.mame/crosshair" \
++    -hashpath "$home/.mame/hash;hash" \
++    -inipath $home/.mame/ini \
++    -rompath $home/.mame/roms \
++    -samplepath $home/.mame/samples \
++    -cfg_directory $home/.mame/cfg \
++    -comment_directory $home/.mame/comments \
++    -diff_directory $home/.mame/diff \
++    -input_directory $home/.mame/inp \
++    -nvram_directory $home/.mame/nvram \
++    -snapshot_directory $home/.mame/snap \
++    -state_directory $home/.mame/sta \
++    -video opengl \
++    -createconfig
++elif [ ! -e $HOME/.mame ]; then
++  echo "Running @MAINBIN@ for the first time..."
++  echo "Creating an ini file for @MAINBIN@ at $HOME/.mame/mame.ini"
++  echo "Modify this file for permanent changes to your @MAINBIN@"
++  echo "options and paths before running @MAINBIN@ again."
++  mkdir $HOME/.mame
++  mkdir $HOME/.mame/{artwork,cfg,cheat,comments,crosshair,ctrlr,diff,hash,ini,inp,nvram,samples,snap,sta,roms}
++  cd $HOME/.mame
++  @out@/usr/share/mame/@MAINBIN@ \
++    -artpath "$home/.mame/artwork;artwork" \
++    -ctrlrpath "$home/.mame/ctrlr;ctrlr" \
++    -cheatpath "$home/.mame/cheat" \
++    -crosshairpath "$home/.mame/crosshair" \
++    -hashpath "$home/.mame/hash;hash" \
++    -inipath $home/.mame/ini \
++    -rompath $home/.mame/roms \
++    -samplepath $home/.mame/samples \
++    -cfg_directory $home/.mame/cfg \
++    -comment_directory $home/.mame/comments \
++    -diff_directory $home/.mame/diff \
++    -input_directory $home/.mame/inp \
++    -nvram_directory $home/.mame/nvram \
++    -snapshot_directory $home/.mame/snap \
++    -state_directory $home/.mame/sta \
++    -video opengl \
++    -createconfig
++else
++  cd @out@/usr/share/mame
++  ./@MAINBIN@ "$@"
++fi
