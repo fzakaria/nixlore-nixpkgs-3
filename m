@@ -1,20 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_cantarell=5Ffonts:_0.0.25_=E2=86=92_0.100?=
-Date: Fri, 02 Mar 2018 23:03:52 +0000
-Message-ID: <36231.c370080745@nixpkgs.nixlore.dev>
+Date: Fri, 02 Mar 2018 23:04:41 +0000
+Message-ID: <36231.c370080961@nixpkgs.nixlore.dev>
 In-Reply-To: <36231@nixpkgs.nixlore.dev>
 References: <36231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36231#issuecomment-370080745
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36231#issuecomment-370080961
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36231&attempt_id=cdb032e9-5a9d-4d33-9498-e8508a7223d0)
+hm, let me try again
 
-Partial log (click to expand)
-```
-[31;1merror:[0m attribute 'cantarell-fonts' in selection path 'cantarell-fonts' not found
-```
+@GrahamcOfBorg build cantarell-fonts-0.100
