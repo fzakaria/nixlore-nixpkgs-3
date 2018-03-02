@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add enableIfSupported helper
-Date: Fri, 02 Mar 2018 20:42:00 +0000
-Message-ID: <36226.c370046496@nixpkgs.nixlore.dev>
+Date: Fri, 02 Mar 2018 20:46:12 +0000
+Message-ID: <36226.c370047534@nixpkgs.nixlore.dev>
 In-Reply-To: <36226@nixpkgs.nixlore.dev>
 References: <36226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226#issuecomment-370046496
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226#issuecomment-370047534
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Between 507 and 551, still polishing the regex…
+Cool, thanks for leading the charge @7c6f434c!
