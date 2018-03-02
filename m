@@ -1,22 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Py junos eznc
-Date: Fri, 02 Mar 2018 20:05:55 +0000
-Message-ID: <36215.r100896156@nixpkgs.nixlore.dev>
-In-Reply-To: <36215@nixpkgs.nixlore.dev>
-References: <36215@nixpkgs.nixlore.dev>
+Subject: Re: Xcodebuild license check fails inside builds on MacOs
+Date: Fri, 02 Mar 2018 20:09:37 +0000
+Message-ID: <36221.c370038673@nixpkgs.nixlore.dev>
+In-Reply-To: <36221@nixpkgs.nixlore.dev>
+References: <36221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36215#pullrequestreview-100896156
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36221#issuecomment-370038673
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+In general we just remove these checks:
 
-Please ensure that tests are run for each package, if it provides some. You may have to set `checkInputs` and `checkPhase`.
-If there are no tests, add the following lines:
-```
-# no tests implemented
-doCheck = false;
-```
+https://github.com/NixOS/nixpkgs/blob/e51a982fec5f2017ac8d8ee1594996e4349083c2/pkgs/development/libraries/qt-5/5.9/qtbase.patch#L456-L468
+
+The ideal solution is to use Facebook's open source "xcbuild". I know that it doesn't always work well (some projects depend on weird xcodebuild configs). We can look into supporting native xcodebuild but remember that MacOS does not come with XCode installed by default.
