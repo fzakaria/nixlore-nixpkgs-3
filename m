@@ -1,23 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xnaveira" <xnaveira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add enableIfSupported helper
-Date: Fri, 02 Mar 2018 17:38:15 +0000
-Message-ID: <36226.c369994472@nixpkgs.nixlore.dev>
-In-Reply-To: <36226@nixpkgs.nixlore.dev>
-References: <36226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible: init at 1.9.4
+Date: Fri, 02 Mar 2018 17:42:49 +0000
+Message-ID: <36212.rc171914004@nixpkgs.nixlore.dev>
+In-Reply-To: <36212.rc171858558@nixpkgs.nixlore.dev>
+References: <36212@nixpkgs.nixlore.dev> <36212.rc171858558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226#issuecomment-369994472
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36212#discussion_r171914004
+X-GitHub-Login: xnaveira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I understand correctly that in the current Nixpkgs the entire implementation can be
-```nix
-{
-  enableIfSupported = x: if (builtins.tryEval outPath).success then x else null;
-  enableIfSupportedLight = x: if x.meta.available then x else null;
-  enableAllSupported = builtins.map enableIfSupported;
-}
-```
-or is there a more ambitious plan?
+> diff --git a/pkgs/tools/admin/ansible/1.9.nix b/pkgs/tools/admin/ansible/1.9.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      owner = "pallets";
+> +      repo = "jinja";
+> +      rev = version;
+> +      sha256 = "0m6g6fx6flxb6hrkw757mbx1gxyrmj50w27m2afdsvmvz0zpdi2a";
+> +    };
+> +  });
+> +in buildPythonPackage rec {
+> +  version = "1.9.4";
+
+Ok
