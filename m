@@ -1,20 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Improve parallels-tools
-Date: Fri, 02 Mar 2018 09:20:53 +0000
-Message-ID: <34070.c369866512@nixpkgs.nixlore.dev>
-In-Reply-To: <34070@nixpkgs.nixlore.dev>
-References: <34070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm 6: init
+Date: Fri, 02 Mar 2018 23:31:59 +0000
+Message-ID: <34457.c370087195@nixpkgs.nixlore.dev>
+In-Reply-To: <34457@nixpkgs.nixlore.dev>
+References: <34457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34070#issuecomment-369866512
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34457#issuecomment-370087195
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-shell -p linuxPackages_latest.prl-tools
-```
+Hold on to your lugnuts! LLVM 6 final has been tagged:
 
-fails to build, so I assume 4.15 is not yet supported.
-Can you adjust the kernel version accordingly like here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/wireguard/default.nix#L4
+http://lists.llvm.org/pipermail/release-testers/2018-March/000667.html
+
+Will be a few more days for them to prepare the release and official source tarballs but .... soon!!
