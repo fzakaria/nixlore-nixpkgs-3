@@ -1,49 +1,27 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neovim fails to install
-Date: Fri, 02 Mar 2018 00:50:10 +0000
-Message-ID: <36195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Hangups at 0.4.4
+Date: Fri, 02 Mar 2018 00:50:12 +0000
+Message-ID: <36189.rc171739604@nixpkgs.nixlore.dev>
+In-Reply-To: <36189.patch.726dda6065e2@nixpkgs.nixlore.dev>
+References: <36189@nixpkgs.nixlore.dev> <36189.patch.726dda6065e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36195
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36189#discussion_r171739604
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/networking/instant-messengers/hangups/default.nix b/pkgs/applications/networking/instant-messengers/hangups/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  ];
+> +
+> +  src = python3.pkgs.fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1sm8c9mfcdyhlb6k2cq1r4j3zpc4z47z7zs8yycmf45nmv0vg0h9";
+> +  };
+> + 
+> +  doCheck = false;
 
-Neovim fails to install
-
-```
-$ nix-shell -p neovim
-these derivations will be built:
-  /nix/store/lv4khjybbjhh4dgzbjg2xk3bgrgiw4za-neovim-ruby-env.drv
-  /nix/store/0m56d86bnxil80l808dz7a8dsc9xq6xb-neovim.drv
-building path(s) ‘/nix/store/hnr5cvavqcd12iiclcpqy2vvwz2pry7d-neovim-ruby-env’
-created 16 symlinks in user environment
-ln: failed to create symbolic link '/nix/store/hnr5cvavqcd12iiclcpqy2vvwz2pry7d-neovim-ruby-env/bin/bundle': File exists
-builder for ‘/nix/store/lv4khjybbjhh4dgzbjg2xk3bgrgiw4za-neovim-ruby-env.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/0m56d86bnxil80l808dz7a8dsc9xq6xb-neovim.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/0m56d86bnxil80l808dz7a8dsc9xq6xb-neovim.drv’ failed
-/run/current-system/sw/bin/nix-shell: failed to build all dependencies
-```
-
-### Steps to reproduce
-Use unstable channel, and then `nix-shell -p neovim`
-
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.20, NixOS, 18.03pre129076.831ef4756e3 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(srid): `""`
- - channels(root): `"nixpkgs-unstable-18.03pre129991.3265226fec3, nixos-18.03pre129076.831ef4756e3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36195
+Why? Please enable tests or add a comment why they are disabled.
