@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 6.11.5 -> 7.0.1
-Date: Fri, 02 Mar 2018 12:51:29 +0000
-Message-ID: <35622.c369912912@nixpkgs.nixlore.dev>
-In-Reply-To: <35622@nixpkgs.nixlore.dev>
-References: <35622@nixpkgs.nixlore.dev>
+Subject: Re: How to handle optional dependencies not available on the given (host) platform?
+Date: Fri, 02 Mar 2018 16:17:08 +0000
+Message-ID: <35906.c369969493@nixpkgs.nixlore.dev>
+In-Reply-To: <35906@nixpkgs.nixlore.dev>
+References: <35906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35622#issuecomment-369912912
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35906#issuecomment-369969493
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now dhcpcd was reverted instead.
+Action item tracked in #36226
