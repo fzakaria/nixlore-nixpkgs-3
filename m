@@ -1,56 +1,38 @@
-From: "Matthew O'Gorman" <mog@rldn.net>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xscreensaver: 5.37 -> 5.38
-Date: Fri, 02 Mar 2018 11:39:30 +0000
-Message-ID: <36208.patch.7ac8557155ee@nixpkgs.nixlore.dev>
-In-Reply-To: <36208@nixpkgs.nixlore.dev>
-References: <36208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php: 7.1.14 -> 7.1.15, 5.6.33 -> 5.6.34
+Date: Fri, 02 Mar 2018 11:40:04 +0000
+Message-ID: <36209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36208/commits/7ac8557155ee068383d8687510a11335f424b03e
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36209
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bc2025bb2184380ca20b0ce6a573dd4d495cb1e)
+###### Motivation for this change
+A bunch of security fixes and bug fixes.
 
-Also update links from http to https (selectively taken from 7b97c8c).
+Also added myself to the list of php maintainers.
+
+This shuould be the last updates of this months releases.
+
+cc @globin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/misc/screensavers/xscreensaver/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
-index 87b55e3948b8..b07c11a23dd3 100644
---- a/pkgs/misc/screensavers/xscreensaver/default.nix
-+++ b/pkgs/misc/screensavers/xscreensaver/default.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "5.37";
-+  version = "5.38";
-   name = "xscreensaver-${version}";
- 
-   src = fetchurl {
--    url = "http://www.jwz.org/xscreensaver/${name}.tar.gz";
--    sha256 = "1ng5ddzb4k2h1w54pvk9hzxvnxxmc54bc4a2ibk974nzjjjaxivs";
-+    url = "https://www.jwz.org/xscreensaver/${name}.tar.gz";
-+    sha256 = "1f58h5rgjbxr4hh40m6zkpkzbzg68l7nqzjwal0b17yysafbmsf6";
-   };
- 
-   buildInputs =
-@@ -47,12 +47,12 @@ stdenv.mkDerivation rec {
-   ;
- 
-   meta = {
--    homepage = http://www.jwz.org/xscreensaver/;
-+    homepage = https://www.jwz.org/xscreensaver/;
-     description = "A set of screensavers";
-     maintainers = with stdenv.lib.maintainers; [ raskin ];
-     platforms = with stdenv.lib.platforms; allBut cygwin;
-     inherit version;
--    downloadPage = "http://www.jwz.org/xscreensaver/download.html";
-+    downloadPage = "https://www.jwz.org/xscreensaver/download.html";
-     updateWalker = true;
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36209
+base-commit: e43dd6f164089e56fabb4d92638d5bcbaad203dc
