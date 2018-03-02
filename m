@@ -1,82 +1,74 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] pythonPackages.csvkit: fix build
-Date: Fri, 02 Mar 2018 02:44:42 +0000
-Message-ID: <36199.patch.c0466ef834ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] pythonPackages.ldappool: move expression
+Date: Fri, 02 Mar 2018 02:44:43 +0000
+Message-ID: <36199.patch.f14c9ae8837c@nixpkgs.nixlore.dev>
 In-Reply-To: <36199@nixpkgs.nixlore.dev>
 References: <36199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36199/commits/c0466ef834efee68eff58f5e8c36f5edc3f3563d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36199/commits/f14c9ae8837ce1349b6a08edf8a033ec2f653164
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/csvkit/default.nix         | 52 +++++++++++--------
- 1 file changed, 31 insertions(+), 21 deletions(-)
+ .../python-modules/ldappool/default.nix       | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-----------------
+ 2 files changed, 20 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ldappool/default.nix
 
-diff --git a/pkgs/development/python-modules/csvkit/default.nix b/pkgs/development/python-modules/csvkit/default.nix
-index bfabf4376e7a..badf33f8c12e 100644
---- a/pkgs/development/python-modules/csvkit/default.nix
-+++ b/pkgs/development/python-modules/csvkit/default.nix
-@@ -1,28 +1,38 @@
--{ stdenv, fetchPypi, buildPythonPackage,
--  dateutil, dbf, xlrd, sqlalchemy, openpyxl,
-- agate-excel, agate-dbf, agate-sql, isPy3k }:
-+{ lib, fetchPypi, buildPythonPackage, isPy3k
-+, agate, agate-excel, agate-dbf, agate-sql, six
-+, argparse, ordereddict, simplejson
-+, glibcLocales, nose, mock, unittest2
-+}:
- 
- buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "csvkit";
--    version = "1.0.2";
-+  pname = "csvkit";
-+  version = "1.0.2";
- 
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "05vfsba9nwh4islszgs18rq8sjkpzqni0cdwvvkw7pi0r63pz2as";
--    };
+diff --git a/pkgs/development/python-modules/ldappool/default.nix b/pkgs/development/python-modules/ldappool/default.nix
+new file mode 100644
+index 000000000000..83a731936a89
+--- /dev/null
++++ b/pkgs/development/python-modules/ldappool/default.nix
+@@ -0,0 +1,19 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k }:
++
++buildPythonPackage rec {
++  name = "ldappool-${version}";
++  version = "1.0";
++
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "05vfsba9nwh4islszgs18rq8sjkpzqni0cdwvvkw7pi0r63pz2as";
++    pname = "ldappool";
++    inherit version;
++    sha256 = "1akmzf51cjfvmd0nvvm562z1w9vq45zsx6fa72kraqgsgxhnrhqz";
 +  };
- 
--    propagatedBuildInputs = [ dateutil dbf xlrd sqlalchemy openpyxl
--      agate-excel agate-dbf agate-sql ];
-+  propagatedBuildInputs = [
-+    agate agate-excel agate-dbf agate-sql six
-+  ] ++ lib.optionals (!isPy3k) [
-+    argparse ordereddict simplejson
-+  ];
- 
--    doCheck = !isPy3k;
--    # (only) python 3 we had 9 failures and 57 errors out of a much larger
--    # number of tests.
-+  checkInputs = [
-+    glibcLocales nose
-+  ] ++ lib.optionals (!isPy3k) [
-+    mock unittest2
-+  ];
- 
--    meta = with stdenv.lib; {
--      description = "A library of utilities for working with CSV, the king of tabular file formats";
--      maintainers = with maintainers; [ vrthra ];
--      license = with licenses; [ mit ];
--      homepage = https://github.com/wireservice/csvkit;
--    };
-+  checkPhase = ''
-+    LC_ALL="en_US.UTF-8" nosetests -e test_csvsql
-+  '';
++
++  # Judging from SyntaxError
++  disabled = isPy3k;
 +
 +  meta = with lib; {
-+    description = "A library of utilities for working with CSV, the king of tabular file formats";
-+    maintainers = with maintainers; [ vrthra ];
-+    license = with licenses; [ mit ];
-+    homepage = https://github.com/wireservice/csvkit;
++    homepage = "https://github.com/mozilla-services/ldappool";
 +  };
- }
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb689085574c..43c6936e8480 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11678,23 +11678,7 @@ in {
+     };
+   };
+ 
+-  ldappool = buildPythonPackage rec {
+-    name = "ldappool-${version}";
+-    version = "1.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/l/ldappool/${name}.tar.gz";
+-      sha256 = "1akmzf51cjfvmd0nvvm562z1w9vq45zsx6fa72kraqgsgxhnrhqz";
+-    };
+-
+-    # Judging from SyntaxError
+-    disabled = isPy3k;
+-
+-    meta = with stdenv.lib; {
+-      homepage = "https://github.com/mozilla-services/ldappool";
+-    };
+-  };
+-
++  ldappool = callPackage ../development/python-modules/ldappool { };
+ 
+   lz4 = buildPythonPackage rec {
+     name = "lz4-0.8.2";
