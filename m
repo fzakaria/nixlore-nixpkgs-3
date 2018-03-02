@@ -1,34 +1,29 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtester: fix cross build
-Date: Fri, 02 Mar 2018 11:06:42 +0000
-Message-ID: <36207.patch.a9dd3847f6a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtester: fix cross build
+Date: Fri, 02 Mar 2018 11:18:59 +0000
+Message-ID: <36207.c369895305@nixpkgs.nixlore.dev>
 In-Reply-To: <36207@nixpkgs.nixlore.dev>
 References: <36207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36207/commits/a9dd3847f6a31573990eaf5d06549ae768afb532
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36207#issuecomment-369895305
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/memtester/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36207&attempt_id=d12b57fa-b55c-4640-b735-61a2dbaa1cb5)
 
-diff --git a/pkgs/tools/system/memtester/default.nix b/pkgs/tools/system/memtester/default.nix
-index 2663f3b852a6..d34fb939822d 100644
---- a/pkgs/tools/system/memtester/default.nix
-+++ b/pkgs/tools/system/memtester/default.nix
-@@ -4,6 +4,11 @@ stdenv.mkDerivation rec {
-   name = "memtester-${version}";
-   version = "4.3.0";
- 
-+  preConfigure = ''
-+    echo "$CC" > conf-cc
-+    echo "$CC" > conf-ld
-+  '';
-+
-   src = fetchurl {
-     url = "http://pyropus.ca/software/memtester/old-versions/memtester-${version}.tar.gz";
-     sha256 = "127xymmyzb9r6dxqrwd69v7gf8csv8kv7fjvagbglf3wfgyy5pzr";
+Partial log (click to expand)
+```
+post-installation fixup
+moving /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0/man to /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0
+shrinking /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0/bin/memtester
+gzipping man pages under /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0/bin 
+patching script interpreter paths in /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0
+checking for references to /tmp/nix-build-memtester-4.3.0.drv-0 in /nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0...
+/nix/store/65c55863x0ax8m471zn023vwdzgn0ys0-memtester-4.3.0
+```
