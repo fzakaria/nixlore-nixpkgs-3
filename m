@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
-Date: Fri, 02 Mar 2018 23:08:47 +0000
-Message-ID: <36122.rc171986221@nixpkgs.nixlore.dev>
-In-Reply-To: <36122.rc171956880@nixpkgs.nixlore.dev>
-References: <36122@nixpkgs.nixlore.dev> <36122.rc171956880@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_cantarell=5Ffonts:_0.0.25_=E2=86=92_0.100?=
+Date: Fri, 02 Mar 2018 23:10:55 +0000
+Message-ID: <36231.c370082787@nixpkgs.nixlore.dev>
+In-Reply-To: <36231@nixpkgs.nixlore.dev>
+References: <36231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r171986221
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36231#issuecomment-370082787
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -997,6 +997,8 @@ with pkgs;
->  
->    edac-utils = callPackage ../os-specific/linux/edac-utils { };
->  
-> +  eduvpn-client = callPackage ../applications/networking/python-eduvpn-client { };
-
-So, you don't think the API will be useful in the future?
+I am not sure if it should still be a fixed-output derivation. There might be changes in how `org.gnome.cantarell.metainfo.xml` is generated, for example, `gettext` deciding to change the indentation.
