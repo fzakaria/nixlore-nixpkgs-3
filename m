@@ -1,15 +1,17 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Fri, 02 Mar 2018 01:57:37 +0000
-Message-ID: <36187.c369794864@nixpkgs.nixlore.dev>
-In-Reply-To: <36187@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] initrd-ssh: Fix for new dropbear version.
+Date: Fri, 02 Mar 2018 02:21:57 +0000
+Message-ID: <36198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#issuecomment-369794864
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36198
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, great work!
+For some reason 2018.76 dropped the -m flag.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36198
+base-commit: 76a01ad9d15e798fcf8e55adaa659c389a4c3fdf
