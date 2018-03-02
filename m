@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
-Date: Fri, 02 Mar 2018 20:29:36 +0000
-Message-ID: <36122.rc171954982@nixpkgs.nixlore.dev>
-In-Reply-To: <36122.r100903515@nixpkgs.nixlore.dev>
-References: <36122@nixpkgs.nixlore.dev> <36122.r100903515@nixpkgs.nixlore.dev>
+Subject: Re: Add enableIfSupported helper
+Date: Fri, 02 Mar 2018 20:30:21 +0000
+Message-ID: <36226.c370043652@nixpkgs.nixlore.dev>
+In-Reply-To: <36226@nixpkgs.nixlore.dev>
+References: <36226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r171954982
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226#issuecomment-370043652
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/python-eduvpn-client/default.nix b/pkgs/applications/networking/python-eduvpn-client/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  with pythonPackages;
-> +
-> +  buildPythonApplication rec {
-> +  pname = "eduvpn-client";
-> +  version = "1.0rc11";
-> +  name = "${pname}-${version}";
-> +  namePrefix = "";
-
-The two lines above should be left out.
+One can, but not everyone does. Or do you want to create a tracking issue for `assert` in packages?
