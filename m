@@ -1,39 +1,27 @@
-From: "krofek" <krofek@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vagrant fails to run
-Date: Fri, 02 Mar 2018 16:33:51 +0000
-Message-ID: <36227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
+Date: Fri, 02 Mar 2018 17:00:53 +0000
+Message-ID: <36168.rc171903830@nixpkgs.nixlore.dev>
+In-Reply-To: <36168.rc171866178@nixpkgs.nixlore.dev>
+References: <36168@nixpkgs.nixlore.dev> <36168.rc171866178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36227
-X-GitHub-Login: krofek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#discussion_r171903830
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -403,6 +403,15 @@ rec {
+> [...]
+> +  /* Get string of the first two parts (major and minor in "Semantic Versioning")
+> +     of a version.
+> +
+> +     Example:
+> +       majorMinorVersion "1.2.3"
+> +       => "1.2"
+> +  */
+> +  majorMinorVersion = v: builtins.concatStringsSep "." (lib.lists.take 2 (splitString "." v));
 
-upon running vagrant the following error occurs:
-
-`/nix/store/dns77vf9frhd2s2xvcdd47rs2l08nqin-ruby-2.4.3/lib/ruby/site_ruby/2.4.0/rubygems/dependency.rb:312:in `to_specs': Could not find 'hashicorp-checkpoint' (~> 0.1.5) - did find: [hashicorp-checkpoint-0.1.4] (Gem::MissingSpecVersionError)`
-
-Updating https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/vagrant/gemset.nix with the following gems is needed to fix the problem
-
-- hashicorp-checkpoint to 0.1.5
-- net-ssh to 4.2.0
-
-### Steps to reproduce
-
-`vagrant`
-
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.9.66, NixOS, 18.03.git.3e0dc16 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre129076.831ef4756e3, nixpkgs-17.09pre105126.efe12d6658"`
- - nixpkgs: `/etc/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36227
+It seems like "major" and "minor" are pretty universally the first and second parts of a version, so how about we make `lib.version.major`, `lib.version.minor`, and `lib.version.majorMinor`? We can also move `lib.strings.versionOlder`, and `lib.strings.versionAtLeast` into there as `lib.version.older` and `lib.version.atLeast` later.
