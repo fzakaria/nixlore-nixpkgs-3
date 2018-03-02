@@ -1,15 +1,29 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlmmj: 1.2.19.0 -> 1.3.0
-Date: Fri, 02 Mar 2018 03:37:38 +0000
-Message-ID: <35858.merged.1519961858@nixpkgs.nixlore.dev>
-In-Reply-To: <35858@nixpkgs.nixlore.dev>
-References: <35858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbson: 1.8.0 -> 1.9.2
+Date: Fri, 02 Mar 2018 03:37:46 +0000
+Message-ID: <35758.c369810611@nixpkgs.nixlore.dev>
+In-Reply-To: <35758@nixpkgs.nixlore.dev>
+References: <35758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35858
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35758#issuecomment-369810611
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8f10870874a1080ab7c4adae83d8210c41a2b8f.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35758&attempt_id=7b9f969a-d9f4-439d-99d1-aafe8fada449)
+
+Partial log (click to expand)
+```
+Package ‘oraclejdk-8u161’ in /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:71 has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
