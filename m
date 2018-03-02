@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pymetar: 0.20 -> 0.21
-Date: Fri, 02 Mar 2018 16:14:02 +0000
-Message-ID: <36224.c369968460@nixpkgs.nixlore.dev>
-In-Reply-To: <36224@nixpkgs.nixlore.dev>
-References: <36224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stubby: init at 0.2.2
+Date: Fri, 02 Mar 2018 16:14:51 +0000
+Message-ID: <36225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36224#issuecomment-369968460
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36225
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36224&attempt_id=c6bca805-0353-4579-86eb-0971750dae31)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-writing dependency_links to pymetar.egg-info/dependency_links.txt
-reading manifest file 'pymetar.egg-info/SOURCES.txt'
-writing manifest file 'pymetar.egg-info/SOURCES.txt'
-running build_ext
+Previous pull request was autoclosed (https://github.com/NixOS/nixpkgs/pull/34975)
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+###### Things done
 
-OK
-/nix/store/gly003q49mqscmv5qippxh9yn03j4sas-python2.7-pymetar-0.21
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36225
+base-commit: e232ebe24457dc5aa629061ce6dbe4c989c584a7
