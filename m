@@ -1,41 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross Compiling Haskell to Windows
-Date: Fri, 02 Mar 2018 16:23:42 +0000
-Message-ID: <36200.c369971648@nixpkgs.nixlore.dev>
-In-Reply-To: <36200@nixpkgs.nixlore.dev>
-References: <36200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunistring: 0.9.8 -> 0.9.9
+Date: Fri, 02 Mar 2018 16:28:35 +0000
+Message-ID: <36203.c369973139@nixpkgs.nixlore.dev>
+In-Reply-To: <36203@nixpkgs.nixlore.dev>
+References: <36203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36200#issuecomment-369971648
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36203#issuecomment-369973139
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mingw64 is too old for GHC. GHC requires mingw-w64 >= 5
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36203&attempt_id=6345356b-0a7c-46c2-a5de-555699be7484)
 
-:+1: Definitely you can just bump mingw-w64 straight up. No one before you has seriously worked with that stuff in years.
-
-> cctools asserts `targetPlatform.isDarwin`, which fails.
-
-This should be correct / not affect you targeting windows? Are you working on mac -> windows too?
-
-> ghc binary expressions assert `stdenv.targetPlatform == stdenv.hostPlatform`, which fails during validation.
-
-This is intended. The binary ghcs are not cross compilers.
-
-> The `buildMK` in the ghc expressions is wrong and needs to also include the relevant `$flavour.mk`
-
-Oooo thanks. You obviously know more about this than me, so glad you could be here to catch my mistake :).
-
-> The generic builder uses `hsc2hs` from the `nativeGhc`, but should use `$targetPrefix-hsc2hs`.
-
-:+1: Yeah this was some last-minute hack done be somebody a year ago that was never revisited.
-
->  `haskellSetupDepends` should come from the `buildPackages` package set as they are compiled and run by the native compiler.
-
-I'd be loath to add more `callPackage`-based splicing, so it would be nice to just have `cabal2nix` get these from `buildHaskellPackages`.
-
-> [ ] `packageOverrides` and `buildPackages` don't play nice together. Injecting a custom `ghc` via `config` doesn't work anymore, as `buildPackages` is fixed prior to the overrides being applied, and `buildPackages` doesn't see any added packages from the `packageOverrides`.
-
-Oh hmm? This is the opposite of the conclusion I came to talking to you on IRC. Did you confirm this after the fact?
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/qlkbpnynnll5nb8jq72avqjp84ac4053-libiconv-osx-10.11.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/n6rzpsl9w84jd7l0j9bkw69fnhbfasik-perl-5.24.3.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/n8ah207dx5s193vjy5542m7h4vz06frf-openssl-1.0.2n.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/w5698m1m23xzbnmh436hicpzrbdp0am1-pkg-config-0.29.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/nldqy32p0l1433vhidjv2c2bzq71r8nq-libssh2-1.8.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/72p30q6180k6vnqp9j5x3n650iacxsk0-nghttp2-1.24.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/3jib9xz5khxc53bz644rxf348r1cwjv5-curl-7.58.0.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/fl7wgbd4k5v4zpqsr86jf7i7k62vl8xn-libunistring-0.9.9.tar.gz.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/sl8k7yhz91cqhlya7bhril0zg63anp2w-libunistring-0.9.9.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/sl8k7yhz91cqhlya7bhril0zg63anp2w-libunistring-0.9.9.drv' failed
+```
