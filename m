@@ -1,15 +1,15 @@
 From: "roelvandijk" <roelvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: flag to enable tbb
-Date: Fri, 02 Mar 2018 13:36:09 +0000
-Message-ID: <36170.c369922287@nixpkgs.nixlore.dev>
-In-Reply-To: <36170@nixpkgs.nixlore.dev>
-References: <36170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlt: 6.4.1 -> 6.6.0
+Date: Fri, 02 Mar 2018 13:46:37 +0000
+Message-ID: <36211.c369924655@nixpkgs.nixlore.dev>
+In-Reply-To: <36211@nixpkgs.nixlore.dev>
+References: <36211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36170#issuecomment-369922287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36211#issuecomment-369924655
 X-GitHub-Login: roelvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I may have spoken too early. It could be I have used a wrong `nox-review` invocation. Because the error contained code that is changed in mlt-6.6.0. I'm doing another run.
+You should also update https://github.com/Mic92/nixpkgs/blob/master/pkgs/development/libraries/mlt/qt-5.nix to mtl-6.6.0. This is what causes the failure in #36170.
