@@ -1,28 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "xnaveira" <xnaveira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: inotify.max_user_instances default very low for using containers
-Date: Fri, 02 Mar 2018 14:33:43 +0000
-Message-ID: <36214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Py junos eznc
+Date: Fri, 02 Mar 2018 14:37:03 +0000
+Message-ID: <36215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36214
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36215
+X-GitHub-Login: xnaveira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `max_user_instances` sysctl limit defaults to 128 on NixOS and per user. When NixOS containers (`nixos-container` or declarative containers) are used, the inotify instances for `root` add up _across_ containers, thus leading to exhaustion and `Too many open files` already for a few containers.
+###### Motivation for this change
 
-In my case it happened with ~20 containers.
+Some Pypi packages I was missing.
 
-This is explained in https://kdecherf.com/blog/2015/09/12/systemd-and-the-fd-exhaustion/
+###### Things done
 
-https://stackoverflow.com/questions/535768/what-is-a-reasonable-amount-of-inotify-watches-with-linux explains that one inotify _watch_ takes 1 KB (note, this is _not_ one of the 128 _instances_, but it allows to estimate how much RAM can be maximally used per user, by multiplying `1KB * max_user_instances * max_user_instances`).
-
-When watches are not used, the limit has no effect on RAM, so setting an upper limit is mainly a safeguard against accidental self-RAM-DoS (when a user goes wild and creates tons of watches; the 1KB are kernel memory so it cannot be swapped).
-
-Docker sets `fs.inotify.max_user_instances=8192` (https://github.com/moby/moby/issues/1044).
-
-Perhaps we want to set `max_user_instances` to a higher default than 128 (e.g. `boot.kernel.sysctl."max_user_instances" = 8192;`), or document in the manual that you should do that if you use `nixos-containers`?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/36214
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36215
+base-commit: 183f77f85f2aeeefff4b6fc1a92577542548c8a3
