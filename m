@@ -1,28 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [WIP] anbox: init at 2018-01-06
-Date: Thu, 01 Mar 2018 23:16:26 +0000
-Message-ID: <33970.rc171724632@nixpkgs.nixlore.dev>
-In-Reply-To: <33970.rc171259556@nixpkgs.nixlore.dev>
-References: <33970@nixpkgs.nixlore.dev> <33970.rc171259556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-hybrid-graphics module: remove
+Date: Fri, 02 Mar 2018 01:13:38 +0000
+Message-ID: <33915.c369787062@nixpkgs.nixlore.dev>
+In-Reply-To: <33915@nixpkgs.nixlore.dev>
+References: <33915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970#discussion_r171724632
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33915#issuecomment-369787062
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus-cpp/default.nix b/pkgs/development/libraries/dbus-cpp/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = http://dbus-cplusplus.sourceforge.net;
-> +    description = "C++ API for D-BUS";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.linux;
-> +    maintainers = [ maintainers.goibhniu ];
-
-maintainer left in due to copy-pasting ;)
-most of my commits will be replaced by those in Volth's branch when I get a chance to finish that
+I am using this, and I wouldn't like to see it go away in the next NixOS version. I will check that it is working as expected, and I will re-submit it. I'm happy to maintain this going for as long as I have this hybrid AMD hardware.
