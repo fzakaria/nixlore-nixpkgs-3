@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add enableIfSupported helper
-Date: Fri, 02 Mar 2018 21:14:19 +0000
-Message-ID: <36226.c370054204@nixpkgs.nixlore.dev>
-In-Reply-To: <36226@nixpkgs.nixlore.dev>
-References: <36226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partio: 1.1.0 -> 2018-03-01
+Date: Fri, 02 Mar 2018 21:17:11 +0000
+Message-ID: <36158.c370054916@nixpkgs.nixlore.dev>
+In-Reply-To: <36158@nixpkgs.nixlore.dev>
+References: <36158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226#issuecomment-370054204
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36158#issuecomment-370054916
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created the issue. Confitional on general support to #36229 I agree that `tryEval` should not be used when we can avoid it.
+@Mic92 I'm not used to the `platforms` field. Should I just set it to `platforms.linux` or this is too restrictive?
