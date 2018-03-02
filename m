@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Hangups at 0.4.4
-Date: Fri, 02 Mar 2018 00:44:59 +0000
-Message-ID: <36189.rc171738795@nixpkgs.nixlore.dev>
+Date: Fri, 02 Mar 2018 00:46:19 +0000
+Message-ID: <36189.rc171739027@nixpkgs.nixlore.dev>
 In-Reply-To: <36189.patch.726dda6065e2@nixpkgs.nixlore.dev>
 References: <36189@nixpkgs.nixlore.dev> <36189.patch.726dda6065e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36189#discussion_r171738795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36189#discussion_r171739027
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,7 @@ Content-Transfer-Encoding: 8bit
 > +  packageOverrides = self: super:{
 > +    ConfigArgParse = python3.pkgs.buildPythonPackage rec {
 > +      src = python3.pkgs.fetchPypi {
+> +        pname = "ConfigArgParse";
+> +        version = "0.11.0";
 
-`oldAttrs.src.override`
+`version` has to be specified inside `super.ConfigArgParse.override` instead of inside the `src`. You can use `inherit version` here.
