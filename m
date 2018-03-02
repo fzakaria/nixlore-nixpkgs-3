@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Keybase 1.0.44
-Date: Fri, 02 Mar 2018 21:09:32 +0000
-Message-ID: <36154.c370053083@nixpkgs.nixlore.dev>
+Date: Fri, 02 Mar 2018 21:11:37 +0000
+Message-ID: <36154.c370053566@nixpkgs.nixlore.dev>
 In-Reply-To: <36154@nixpkgs.nixlore.dev>
 References: <36154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36154#issuecomment-370053083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36154#issuecomment-370053566
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36154&attempt_id=feb8febf-0dde-471f-b284-e3ba2f3c81d2)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36154&attempt_id=2d439c0c-3a00-40c4-aa93-56aaee9839b6)
 
 Partial log (click to expand)
 ```
-/nix/store/53yk0v9y9gfgci5kifzirhbwzldwfb2b-keybase-1.0.44/share/go/src/github.com/keybase/client/packaging/github/kbfs.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/53yk0v9y9gfgci5kifzirhbwzldwfb2b-keybase-1.0.44/share/go/src/github.com/keybase/client/packaging/github/keybase.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/53yk0v9y9gfgci5kifzirhbwzldwfb2b-keybase-1.0.44/share/go/src/github.com/keybase/client/packaging/check_status_and_pull.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/53yk0v9y9gfgci5kifzirhbwzldwfb2b-keybase-1.0.44/share/go/src/github.com/keybase/client/packaging/ios/build_and_publish.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/53yk0v9y9gfgci5kifzirhbwzldwfb2b-keybase-1.0.44/share/go/src/github.com/keybase/client/packaging/slack/send.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/53yk0v9y9gfgci5kifzirhbwzldwfb2b-keybase-1.0.44/share/go/src/github.com/keybase/client/packaging/brew/brew.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-checking for references to /tmp/nix-build-keybase-1.0.44.drv-0 in /nix/store/53yk0v9y9gfgci5kifzirhbwzldwfb2b-keybase-1.0.44...
-/nix/store/slr907q9vd6lanr6p8n0lycg77d8vvc3-keybase-1.0.44-bin
-/nix/store/6khspp38lmrrvlxpyr176kbid480bzds-kbfs-1.0.44-bin
-/nix/store/n2lv5qhq17i6rwdj70bqvc4d5njl8hsm-keybase-gui-1.0.44-20180223200436.9a9ccec79
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/plgpvm50ywv1d4v40gvfyhcw408gd70j-keybase-1.0.44/share/go/src/github.com/keybase/client/shared/jenkins_test.sh: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+/nix/store/plgpvm50ywv1d4v40gvfyhcw408gd70j-keybase-1.0.44/share/go/src/github.com/keybase/client/shared/react-native/uploadApp.sh: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+/nix/store/plgpvm50ywv1d4v40gvfyhcw408gd70j-keybase-1.0.44/share/go/src/github.com/keybase/client/shared/react-native/android/gradlew: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+/nix/store/plgpvm50ywv1d4v40gvfyhcw408gd70j-keybase-1.0.44/share/go/src/github.com/keybase/client/shared/react-native/gobuild.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+checking for references to /build in /nix/store/plgpvm50ywv1d4v40gvfyhcw408gd70j-keybase-1.0.44...
+/nix/store/cq6qyzci88lmihc95sj90jmh8x6vdaf1-keybase-1.0.44-bin
+/nix/store/szln4hnx3wi72kcfpl1gvy75padz8v5i-kbfs-1.0.44-bin
+/nix/store/csa7aq4pc2k6mylljwjl20x2qvxipmdc-keybase-gui-1.0.44-20180223200436.9a9ccec79
 ```
