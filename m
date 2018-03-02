@@ -1,29 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stubby: init at 0.2.2
-Date: Fri, 02 Mar 2018 16:21:59 +0000
-Message-ID: <36225.c369971096@nixpkgs.nixlore.dev>
-In-Reply-To: <36225@nixpkgs.nixlore.dev>
-References: <36225@nixpkgs.nixlore.dev>
+Subject: Re: Cross Compiling Haskell to Windows
+Date: Fri, 02 Mar 2018 16:23:42 +0000
+Message-ID: <36200.c369971648@nixpkgs.nixlore.dev>
+In-Reply-To: <36200@nixpkgs.nixlore.dev>
+References: <36200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36225#issuecomment-369971096
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36200#issuecomment-369971648
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36225&attempt_id=d6fa066d-4043-4115-99a0-6cb157ece13d)
+> mingw64 is too old for GHC. GHC requires mingw-w64 >= 5
 
-Partial log (click to expand)
-```
-#include <Security/Authorization.h>
-         ^~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-make[2]: *** [Makefile:388: stubby-ui-helper.o] Error 1
-make[2]: Leaving directory '/private/tmp/nix-build-stubby-0.2.2.drv-0/source/macos'
-make[1]: *** [Makefile:495: all-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-stubby-0.2.2.drv-0/source'
-make: *** [Makefile:351: all] Error 2
-builder for '/nix/store/qqsx466ckbgxag8prz9jy69r2nmpaq1z-stubby-0.2.2.drv' failed with exit code 2
-error: build of '/nix/store/qqsx466ckbgxag8prz9jy69r2nmpaq1z-stubby-0.2.2.drv' failed
-```
+:+1: Definitely you can just bump mingw-w64 straight up. No one before you has seriously worked with that stuff in years.
+
+> cctools asserts `targetPlatform.isDarwin`, which fails.
+
+This should be correct / not affect you targeting windows? Are you working on mac -> windows too?
+
+> ghc binary expressions assert `stdenv.targetPlatform == stdenv.hostPlatform`, which fails during validation.
+
+This is intended. The binary ghcs are not cross compilers.
+
+> The `buildMK` in the ghc expressions is wrong and needs to also include the relevant `$flavour.mk`
+
+Oooo thanks. You obviously know more about this than me, so glad you could be here to catch my mistake :).
+
+> The generic builder uses `hsc2hs` from the `nativeGhc`, but should use `$targetPrefix-hsc2hs`.
+
+:+1: Yeah this was some last-minute hack done be somebody a year ago that was never revisited.
+
+>  `haskellSetupDepends` should come from the `buildPackages` package set as they are compiled and run by the native compiler.
+
+I'd be loath to add more `callPackage`-based splicing, so it would be nice to just have `cabal2nix` get these from `buildHaskellPackages`.
+
+> [ ] `packageOverrides` and `buildPackages` don't play nice together. Injecting a custom `ghc` via `config` doesn't work anymore, as `buildPackages` is fixed prior to the overrides being applied, and `buildPackages` doesn't see any added packages from the `packageOverrides`.
+
+Oh hmm? This is the opposite of the conclusion I came to talking to you on IRC. Did you confirm this after the fact?
