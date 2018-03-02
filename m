@@ -1,15 +1,27 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.70.399.g5ffabd56-26 -> 1.0.69.336.g7edcc575-39
-Date: Fri, 02 Mar 2018 15:05:14 +0000
-Message-ID: <36161.c369945260@nixpkgs.nixlore.dev>
-In-Reply-To: <36161@nixpkgs.nixlore.dev>
-References: <36161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
+Date: Fri, 02 Mar 2018 15:09:52 +0000
+Message-ID: <36168.rc171871549@nixpkgs.nixlore.dev>
+In-Reply-To: <36168.rc171866178@nixpkgs.nixlore.dev>
+References: <36168@nixpkgs.nixlore.dev> <36168.rc171866178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36161#issuecomment-369945260
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#discussion_r171871549
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin I updated this PR, please take a look
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -403,6 +403,15 @@ rec {
+> [...]
+> +  /* Get string of the first two parts (major and minor in "Semantic Versioning")
+> +     of a version.
+> +
+> +     Example:
+> +       majorMinorVersion "1.2.3"
+> +       => "1.2"
+> +  */
+> +  majorMinorVersion = v: builtins.concatStringsSep "." (lib.lists.take 2 (splitString "." v));
+
+How about `lib.semver.major`, `lib.semver.minor`, `lib.semver.majorMinor`?
