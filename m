@@ -1,33 +1,81 @@
-From: "xnaveira" <xnaveira@users.noreply.github.com>
+From: "Xavier Naveira" <xavier.naveira@ooyala.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Py junos eznc
-Date: Fri, 02 Mar 2018 14:37:03 +0000
-Message-ID: <36215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.scp: init at 0.10.2
+Date: Fri, 02 Mar 2018 14:37:04 +0000
+Message-ID: <36215.patch.284c6a59908c@nixpkgs.nixlore.dev>
+In-Reply-To: <36215@nixpkgs.nixlore.dev>
+References: <36215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36215/commits/284c6a59908c234d3d82205e685af42effb050c3
 X-GitHub-Login: xnaveira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some Pypi packages I was missing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix                           |  1 +
+ .../python-modules/scp/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scp/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36215
-base-commit: 183f77f85f2aeeefff4b6fc1a92577542548c8a3
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 642ecf0b6080..bbd987fe14f1 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -774,6 +774,7 @@
+   wyvie = "Elijah Rum <elijahrum@gmail.com>";
+   xaverdh = "Dominik Xaver Hörl <hoe.dom@gmx.de>";
+   xeji = "xeji <xeji@cat3.de>";
++  xnaveira = "Xavier Naveira <xnaveira@gmail.com>";
+   xnwdd = "Guillermo NWDD <nwdd+nixos@no.team>";
+   xurei = "Olivier Bourdoux <olivier.bourdoux@gmail.com>";
+   xvapx = "Marti Serra <marti.serra.coscollano@gmail.com>";
+diff --git a/pkgs/development/python-modules/scp/default.nix b/pkgs/development/python-modules/scp/default.nix
+new file mode 100644
+index 000000000000..0db9fd551564
+--- /dev/null
++++ b/pkgs/development/python-modules/scp/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonPackages
++, setuptools
++, paramiko
++}:
++
++buildPythonPackage rec {
++  pname = "scp";
++  version = "0.10.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "18f59e48df67fac0b069591609a0f4d50d781a101ddb8ec705f0c2e3501a8386";
++  };
++
++
++  buildInputs = [
++    paramiko
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/jbardin/scp.py;
++    description = "scp module for paramiko";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ xnaveira ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e6f4fcdafc8..807734dc94b7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -452,6 +452,8 @@ in {
+ 
+   python-sybase = callPackage ../development/python-modules/sybase {};
+ 
++  scp = callPackage ../development/python-modules/scp {};
++
+   alot = buildPythonPackage rec {
+     rev = "0.5.1";
+     name = "alot-${rev}";
