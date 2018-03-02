@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Solving #30396
-Date: Fri, 02 Mar 2018 10:32:43 +0000
-Message-ID: <35896.c369885404@nixpkgs.nixlore.dev>
-In-Reply-To: <35896@nixpkgs.nixlore.dev>
-References: <35896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: 0.9.5 -> 0.11.3
+Date: Fri, 02 Mar 2018 10:41:36 +0000
+Message-ID: <35991.merged.1519987296@nixpkgs.nixlore.dev>
+In-Reply-To: <35991@nixpkgs.nixlore.dev>
+References: <35991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35896#issuecomment-369885404
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35991
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my NixOS system `${config.system.path}/share/applications/emacsclient.desktop` is `/run/current-system/sw/share/applications/emacsclient.desktop`.
+Merged into master as 195f1725ebe3a5cb4d1ed01bb4ba8f043343ad0a.
