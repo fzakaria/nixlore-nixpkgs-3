@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: flag to enable tbb
-Date: Fri, 02 Mar 2018 12:23:10 +0000
-Message-ID: <36170.c369907331@nixpkgs.nixlore.dev>
-In-Reply-To: <36170@nixpkgs.nixlore.dev>
-References: <36170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlt: 6.4.1 -> 6.6.0
+Date: Fri, 02 Mar 2018 12:30:41 +0000
+Message-ID: <36211.c369908719@nixpkgs.nixlore.dev>
+In-Reply-To: <36211@nixpkgs.nixlore.dev>
+References: <36211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36170#issuecomment-369907331
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36211#issuecomment-369908719
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does nox-review succeed with https://github.com/NixOS/nixpkgs/pull/36211 ?
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36211&attempt_id=25d22ab2-93d2-480a-8120-6739490bf9d3)
+
+Partial log (click to expand)
+```
+Package ‘mlt-6.6.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/mlt/default.nix:43 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
