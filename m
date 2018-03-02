@@ -1,242 +1,67 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] uboot: 2017.11 -> 2018.03, cross fixes
-Date: Fri, 02 Mar 2018 23:32:01 +0000
-Message-ID: <36232.patch.f184747370c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] uboot: add Rock64 support
+Date: Fri, 02 Mar 2018 23:32:02 +0000
+Message-ID: <36232.patch.875388c5f775@nixpkgs.nixlore.dev>
 In-Reply-To: <36232@nixpkgs.nixlore.dev>
 References: <36232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232/commits/f184747370c295fc64939c0102be930b379fd128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232/commits/875388c5f77599b6b6518adbbc67a595c7f4291e
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The bootloader is currently non-functional because it lacks the ARM Trusted
+Firmware image (bl31.elf).
 ---
- pkgs/misc/uboot/default.nix | 77 ++++++++++++++++++-------------------
- 1 file changed, 38 insertions(+), 39 deletions(-)
+ pkgs/misc/uboot/rock64.nix      | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/misc/uboot/rock64.nix
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 1bfcea1057e9..2cee6d33e673 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -1,10 +1,9 @@
--{ stdenv, fetchurl, fetchpatch, bc, dtc, openssl, python2
--, hostPlatform
-+{ stdenv, fetchurl, fetchpatch, bc, dtc, openssl, python2, swig
-+, hostPlatform, buildPackages
- }:
+diff --git a/pkgs/misc/uboot/rock64.nix b/pkgs/misc/uboot/rock64.nix
+new file mode 100644
+index 000000000000..b6dd99ac6a6d
+--- /dev/null
++++ b/pkgs/misc/uboot/rock64.nix
+@@ -0,0 +1,26 @@
++{ buildUBoot, fetchFromGitHub }: buildUBoot rec {
++  name = "uboot-${defconfig}-${version}";
++  version = "2018.01";
++
++  src = fetchFromGitHub {
++    owner = "ayufan-rock64";
++    repo = "linux-u-boot";
++    rev = "19e31fac0dee3c4f6b2ea4371e4321f79db0f495";
++    sha256 = "1vmv7q9yafsc0zivd0qdfmf930dvhzkf4a3j6apxxgx9g10wgwrg";
++  };
++
++  extraMakeFlags = [ "u-boot.itb" "all" ];
++  postBuild = ''
++    ./tools/mkimage -n rk3328 -T rksd -d tpl/u-boot-tpl.bin idbloader.img
++    cat spl/u-boot-spl.bin >> idbloader.img
++    dd if=u-boot.itb of=idbloader.img seek=448 conv=notrunc
++  '';
++
++  defconfig = "rock64-rk3328_defconfig";
++  filesToInstall = [ "spl/u-boot-spl.bin" "tpl/u-boot-tpl.bin" "u-boot.itb" "idbloader.img"];
++
++  extraMeta = {
++    maintainers = [ lib.maintainers.lopsided98 ];
++    platforms = ["aarch64-linux"];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5c017f8d93a..03eaf4aef7ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13816,6 +13816,8 @@ with pkgs;
  
- let
--  buildUBoot = { targetPlatforms
--            , filesToInstall
-+  buildUBoot = { filesToInstall
-             , installDir ? "$out"
-             , defconfig
-             , extraMakeFlags ? []
-@@ -13,18 +12,14 @@ let
-            stdenv.mkDerivation (rec {
+   ubootGuruplug = callPackage ../misc/uboot/guruplug.nix { };
  
-     name = "uboot-${defconfig}-${version}";
--    version = "2017.11";
-+    version = "2018.03";
++  ubootRock64 = callPackage ../misc/uboot/rock64.nix { };
++
+   uclibc = callPackage ../os-specific/linux/uclibc { };
  
-     src = fetchurl {
-       url = "ftp://ftp.denx.de/pub/u-boot/u-boot-${version}.tar.bz2";
--      sha256 = "01bcsah5imy6m3fbjwhqywxg0pfk5fl8ks9ylb7kv3zmrb9qy0ba";
-+      sha256 = "1z9x635l5164c5hnf7qs19w7j3qghbkgs7rpn673dm898i9pfx3y";
-     };
- 
-     patches = [
--      (fetchpatch {
--        url = https://github.com/dezgeg/u-boot/commit/cbsize-2017-11.patch;
--        sha256 = "08rqsrj78aif8vaxlpwiwwv1jwf0diihbj0h88hc0mlp0kmyqxwm";
--      })
-       (fetchpatch {
-         url = https://github.com/dezgeg/u-boot/commit/rpi-2017-11-patch1.patch;
-         sha256 = "067yq55vv1slv4xy346px7h329pi14abdn04chg6s1s6hmf6c1x9";
-@@ -34,8 +29,8 @@ let
-         sha256 = "0bbw0q027xvzvdxxvpzjajg4rm30a8mb7z74b6ma9q0l7y7bi0c4";
-       })
-       (fetchpatch {
--        url = https://github.com/dezgeg/u-boot/commit/pythonpath-2017-11.patch;
--        sha256 = "162b2lglp307pzxsf9m7nnmzwxqd7xkwp5j85bm6bg1a38ngpl9v";
-+        url = https://github.com/dezgeg/u-boot/commit/pythonpath-2018-03.patch;
-+        sha256 = "1rhhlhrwhv7ic1n5i720jfh2cxwrkssrkvinllyjy3j9k9bpzcqd";
-       })
-     ];
- 
-@@ -43,14 +38,22 @@ let
-       patchShebangs tools
-     '';
- 
--    nativeBuildInputs = [ bc dtc openssl python2 ];
-+    nativeBuildInputs = [ bc dtc openssl python2 swig ];
-+    depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-     hardeningDisable = [ "all" ];
- 
--    makeFlags = [ "DTC=dtc" ] ++ extraMakeFlags;
-+    makeFlags = [
-+      "DTC=dtc"
-+      "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-+    ] ++ extraMakeFlags;
- 
-     configurePhase = ''
-+      runHook preConfigure
-+    
-       make ${defconfig}
-+      
-+      runHook postConfigure
-     '';
- 
-     installPhase = ''
-@@ -65,21 +68,13 @@ let
-     enableParallelBuilding = true;
-     dontStrip = true;
- 
--    crossAttrs = {
--      makeFlags = [
--        "ARCH=${hostPlatform.platform.kernelArch}"
--        "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
--      ];
--    };
--
-     meta = with stdenv.lib; {
-       homepage = http://www.denx.de/wiki/U-Boot/;
-       description = "Boot loader for embedded systems";
-       license = licenses.gpl2;
-       maintainers = [ maintainers.dezgeg ];
--      platforms = targetPlatforms;
-     } // extraMeta;
--  } // args);
-+  } // removeAttrs args [ "extraMeta" ]);
- 
- in rec {
-   inherit buildUBoot;
-@@ -88,10 +83,14 @@ in rec {
-     defconfig = "allnoconfig";
-     installDir = "$out/bin";
-     buildFlags = "tools NO_SDL=1";
-+    hardeningDisable = [];
-     dontStrip = false;
--    targetPlatforms = stdenv.lib.platforms.linux;
-+    extraMeta.platforms = stdenv.lib.platforms.linux;
-     # build tools/kwboot
-     extraMakeFlags = [ "CONFIG_KIRKWOOD=y" ];
-+    postConfigure = ''
-+      sed -i '/CONFIG_SYS_TEXT_BASE/c\CONFIG_SYS_TEXT_BASE=0x00000000' .config
-+    '';
-     filesToInstall = [
-       "tools/dumpimage"
-       "tools/fdtgrep"
-@@ -103,86 +102,86 @@ in rec {
- 
-   ubootA20OlinuxinoLime = buildUBoot rec {
-     defconfig = "A20-OLinuXino-Lime_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-   };
- 
-   ubootBananaPi = buildUBoot rec {
-     defconfig = "Bananapi_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-   };
- 
-   ubootBeagleboneBlack = buildUBoot rec {
-     defconfig = "am335x_boneblack_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["MLO" "u-boot.img"];
-   };
- 
-   # http://git.denx.de/?p=u-boot.git;a=blob;f=board/solidrun/clearfog/README;hb=refs/heads/master
-   ubootClearfog = buildUBoot rec {
-     defconfig = "clearfog_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot-spl.kwb"];
-   };
- 
-   ubootJetsonTK1 = buildUBoot rec {
-     defconfig = "jetson-tk1_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot" "u-boot.dtb" "u-boot-dtb-tegra.bin" "u-boot-nodtb-tegra.bin"];
-   };
- 
-   ubootOdroidXU3 = buildUBoot rec {
-     defconfig = "odroid-xu3_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot-dtb.bin"];
-   };
- 
-   ubootOrangePiPc = buildUBoot rec {
-     defconfig = "orangepi_pc_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-   };
- 
-   ubootPcduino3Nano = buildUBoot rec {
-     defconfig = "Linksprite_pcDuino3_Nano_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-   };
- 
-   ubootQemuArm = buildUBoot rec {
-     defconfig = "qemu_arm_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot.bin"];
-   };
- 
-   ubootRaspberryPi = buildUBoot rec {
-     defconfig = "rpi_defconfig";
--    targetPlatforms = ["armv6l-linux"];
-+    extraMeta.platforms = ["armv6l-linux"];
-     filesToInstall = ["u-boot.bin"];
-   };
- 
-   ubootRaspberryPi2 = buildUBoot rec {
-     defconfig = "rpi_2_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot.bin"];
-   };
- 
-   ubootRaspberryPi3_32bit = buildUBoot rec {
-     defconfig = "rpi_3_32b_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot.bin"];
-   };
- 
-   ubootRaspberryPi3_64bit = buildUBoot rec {
-     defconfig = "rpi_3_defconfig";
--    targetPlatforms = ["aarch64-linux"];
-+    extraMeta.platforms = ["aarch64-linux"];
-     filesToInstall = ["u-boot.bin"];
-   };
- 
-   ubootUtilite = buildUBoot rec {
-     defconfig = "cm_fx6_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot-with-nand-spl.imx"];
-     buildFlags = "u-boot-with-nand-spl.imx";
-     postConfigure = ''
-@@ -196,7 +195,7 @@ in rec {
- 
-   ubootWandboard = buildUBoot rec {
-     defconfig = "wandboard_defconfig";
--    targetPlatforms = ["armv7l-linux"];
-+    extraMeta.platforms = ["armv7l-linux"];
-     filesToInstall = ["u-boot.img" "SPL"];
-   };
- }
+   uclibcCross = lowPrio (callPackage ../os-specific/linux/uclibc {
