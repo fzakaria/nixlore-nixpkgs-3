@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
-Date: Fri, 02 Mar 2018 23:00:48 +0000
-Message-ID: <36122.rc171985004@nixpkgs.nixlore.dev>
-In-Reply-To: <36122@nixpkgs.nixlore.dev>
-References: <36122@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_cantarell=5Ffonts:_0.0.25_=E2=86=92_0.100?=
+Date: Fri, 02 Mar 2018 23:02:53 +0000
+Message-ID: <36231.r100940570@nixpkgs.nixlore.dev>
+In-Reply-To: <36231@nixpkgs.nixlore.dev>
+References: <36231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r171985004
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36231#pullrequestreview-100940570
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/python-eduvpn-client/default.nix b/pkgs/applications/networking/python-eduvpn-client/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    gdk_pixbuf
-> +  ];
-> +
-> +  # Checks need X environment
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/eduvpn/python-eduvpn-client";
+Approved.
 
-`inherit (src.meta) homepage`
+Reviewed-by: Fuuzetsu <Fuuzetsu@users.noreply.github.com>
