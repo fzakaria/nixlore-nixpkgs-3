@@ -1,15 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Fri, 02 Mar 2018 00:29:28 +0000
-Message-ID: <36187.merged.1519950568@nixpkgs.nixlore.dev>
-In-Reply-To: <36187@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Hangups at 0.4.4
+Date: Fri, 02 Mar 2018 00:42:36 +0000
+Message-ID: <36189.rc171738405@nixpkgs.nixlore.dev>
+In-Reply-To: <36189.patch.726dda6065e2@nixpkgs.nixlore.dev>
+References: <36189@nixpkgs.nixlore.dev> <36189.patch.726dda6065e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36189#discussion_r171738405
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 60c8c028774983d53c91905a8eab887190ea0c52.
+> diff --git a/pkgs/applications/networking/instant-messengers/hangups/default.nix b/pkgs/applications/networking/instant-messengers/hangups/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    }; 
+> +  };
+> +  pythonPackages = (python3.override { inherit packageOverrides;}).pkgs;
+> +
+> +in python3.pkgs.buildPythonPackage rec {
+> +  pname = "hangups";
+> +  version = "0.4.4";
+> +  name = "${pname}-${version}";
+
+no `name` for `buildPython*`
