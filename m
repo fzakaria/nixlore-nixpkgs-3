@@ -1,17 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add enableIfSupported helper
-Date: Fri, 02 Mar 2018 20:26:38 +0000
-Message-ID: <36226.c370042763@nixpkgs.nixlore.dev>
-In-Reply-To: <36226@nixpkgs.nixlore.dev>
-References: <36226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
+Date: Fri, 02 Mar 2018 20:28:55 +0000
+Message-ID: <36122.rc171954859@nixpkgs.nixlore.dev>
+In-Reply-To: <36122.r100903515@nixpkgs.nixlore.dev>
+References: <36122@nixpkgs.nixlore.dev> <36122.r100903515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226#issuecomment-370042763
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r171954859
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c one can do arbitrary predicate for `meta.broken` instead of `assert`, right?
+> diff --git a/pkgs/applications/networking/python-eduvpn-client/default.nix b/pkgs/applications/networking/python-eduvpn-client/default.nix
+> @@ -0,0 +1,46 @@
+> +{ pkgs, stdenv, fetchFromGitHub, pythonPackages, gtk3, libnotify
+> +, gobjectIntrospection, networkmanager_openvpn, wrapGAppsHook
+> +, gdk_pixbuf }:
+> +
+> +  with pythonPackages;
+> +
+> +  buildPythonApplication rec {
 
-I view the overall `nix-env` policy as working around broken nix code in nixpkgs, rather than known-broken packages. We should fail fast except for at the outer level.
+no indentation for above lines
