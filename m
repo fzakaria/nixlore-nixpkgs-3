@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] memtester: fix cross build
-Date: Fri, 02 Mar 2018 11:19:04 +0000
-Message-ID: <36207.c369895319@nixpkgs.nixlore.dev>
+Date: Fri, 02 Mar 2018 11:22:13 +0000
+Message-ID: <36207.c369895915@nixpkgs.nixlore.dev>
 In-Reply-To: <36207@nixpkgs.nixlore.dev>
 References: <36207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36207#issuecomment-369895319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36207#issuecomment-369895915
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36207&attempt_id=e3af542f-0d13-4b63-b82c-68dbe4eecee8)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36207&attempt_id=c999cdde-4859-4776-ad65-9f7e97a1462d)
 
 Partial log (click to expand)
 ```
-mkdir -m 755 -p /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0/{bin,man/man8}
-install -m 755 memtester /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0/bin/
-gzip -c memtester.8 >memtester.8.gz ; install -m 644 memtester.8.gz /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0/man/man8/
 post-installation fixup
-moving /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0/man to /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0/share/man
-gzipping man pages under /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0/bin
-patching script interpreter paths in /nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0
-/nix/store/c4kh55jyc8lf6yl8rhn5z0ibvc27hr68-memtester-4.3.0
+moving /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0/man to /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0
+shrinking /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0/bin/memtester
+gzipping man pages under /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0/bin
+patching script interpreter paths in /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0
+checking for references to /build in /nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0...
+/nix/store/ga67pifij7np7p02aka6lp6v4ydqs9ky-memtester-4.3.0
 ```
