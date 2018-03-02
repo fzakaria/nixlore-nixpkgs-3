@@ -1,15 +1,15 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.70.399.g5ffabd56-26 -> 1.0.69.336.g7edcc575-39
-Date: Fri, 02 Mar 2018 07:46:31 +0000
-Message-ID: <36161.c369847137@nixpkgs.nixlore.dev>
-In-Reply-To: <36161@nixpkgs.nixlore.dev>
-References: <36161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Cross-compiled NixOS
+Date: Fri, 02 Mar 2018 07:47:08 +0000
+Message-ID: <36187.c369847244@nixpkgs.nixlore.dev>
+In-Reply-To: <36187@nixpkgs.nixlore.dev>
+References: <36187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36161#issuecomment-369847137
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#issuecomment-369847244
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin wouldn't it be easier to just revert https://github.com/NixOS/nixpkgs/pull/34746?
+@shlevy: Can you show the Nix expression(s) you used to build the system in the screenshot?
