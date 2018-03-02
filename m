@@ -1,31 +1,82 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] python fixes
-Date: Fri, 02 Mar 2018 02:44:41 +0000
-Message-ID: <36199@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] pythonPackages.csvkit: fix build
+Date: Fri, 02 Mar 2018 02:44:42 +0000
+Message-ID: <36199.patch.c0466ef834ef@nixpkgs.nixlore.dev>
+In-Reply-To: <36199@nixpkgs.nixlore.dev>
+References: <36199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36199/commits/c0466ef834efee68eff58f5e8c36f5edc3f3563d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/csvkit/default.nix         | 52 +++++++++++--------
+ 1 file changed, 31 insertions(+), 21 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36199
-base-commit: 60c8c028774983d53c91905a8eab887190ea0c52
+diff --git a/pkgs/development/python-modules/csvkit/default.nix b/pkgs/development/python-modules/csvkit/default.nix
+index bfabf4376e7a..badf33f8c12e 100644
+--- a/pkgs/development/python-modules/csvkit/default.nix
++++ b/pkgs/development/python-modules/csvkit/default.nix
+@@ -1,28 +1,38 @@
+-{ stdenv, fetchPypi, buildPythonPackage,
+-  dateutil, dbf, xlrd, sqlalchemy, openpyxl,
+- agate-excel, agate-dbf, agate-sql, isPy3k }:
++{ lib, fetchPypi, buildPythonPackage, isPy3k
++, agate, agate-excel, agate-dbf, agate-sql, six
++, argparse, ordereddict, simplejson
++, glibcLocales, nose, mock, unittest2
++}:
+ 
+ buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "csvkit";
+-    version = "1.0.2";
++  pname = "csvkit";
++  version = "1.0.2";
+ 
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "05vfsba9nwh4islszgs18rq8sjkpzqni0cdwvvkw7pi0r63pz2as";
+-    };
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "05vfsba9nwh4islszgs18rq8sjkpzqni0cdwvvkw7pi0r63pz2as";
++  };
+ 
+-    propagatedBuildInputs = [ dateutil dbf xlrd sqlalchemy openpyxl
+-      agate-excel agate-dbf agate-sql ];
++  propagatedBuildInputs = [
++    agate agate-excel agate-dbf agate-sql six
++  ] ++ lib.optionals (!isPy3k) [
++    argparse ordereddict simplejson
++  ];
+ 
+-    doCheck = !isPy3k;
+-    # (only) python 3 we had 9 failures and 57 errors out of a much larger
+-    # number of tests.
++  checkInputs = [
++    glibcLocales nose
++  ] ++ lib.optionals (!isPy3k) [
++    mock unittest2
++  ];
+ 
+-    meta = with stdenv.lib; {
+-      description = "A library of utilities for working with CSV, the king of tabular file formats";
+-      maintainers = with maintainers; [ vrthra ];
+-      license = with licenses; [ mit ];
+-      homepage = https://github.com/wireservice/csvkit;
+-    };
++  checkPhase = ''
++    LC_ALL="en_US.UTF-8" nosetests -e test_csvsql
++  '';
++
++  meta = with lib; {
++    description = "A library of utilities for working with CSV, the king of tabular file formats";
++    maintainers = with maintainers; [ vrthra ];
++    license = with licenses; [ mit ];
++    homepage = https://github.com/wireservice/csvkit;
++  };
+ }
