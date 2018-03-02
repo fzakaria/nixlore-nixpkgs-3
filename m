@@ -1,21 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Replace `assert` with `meta.broken`
-Date: Fri, 02 Mar 2018 22:07:53 +0000
-Message-ID: <36229.c370066854@nixpkgs.nixlore.dev>
-In-Reply-To: <36229@nixpkgs.nixlore.dev>
-References: <36229@nixpkgs.nixlore.dev>
+Subject: Is `nixUnstable` necessary to build Hydra?
+Date: Fri, 02 Mar 2018 22:22:48 +0000
+Message-ID: <36230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36229#issuecomment-370066854
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36230
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say, if the assert *only* results from user error, and not any arbitrary broken packages situation, then the `assert` is fine. For example:
-```nix
-{ withFoo ? foo.meta.available, foo }:
+I ask because we've discovered, recently, that Hydra is using `nix-1.12pre5788_e3013543` when we expected it to be using `nix-1.11.16` from the pinned `nixpkgs-17.09` we use to build our Hydra configuration.
 
-assert withFoo -> foo.meta.available;
-```
-The assertion respects the default, so it would *only* fail in the presence of user overrides. And users should in fact only do overrides to make things *less* enabled. If some optional feature is needed downstream, but it in that downstream package's `meta.broken`.
+We noticed this is because of the [`nixUnstable`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/misc/hydra/default.nix#L1) argument to the function which returns the Hydra derivation, introduced in 3e63180 almost two years ago.
+
+CC: @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36230
