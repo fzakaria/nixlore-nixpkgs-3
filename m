@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtwebengine: build times?
-Date: Thu, 01 Mar 2018 22:23:31 +0000
-Message-ID: <35688.closed.1519943011@nixpkgs.nixlore.dev>
-In-Reply-To: <35688@nixpkgs.nixlore.dev>
-References: <35688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_wrapper: 1.0.3 -> 1.1.3
+Date: Fri, 02 Mar 2018 02:48:34 +0000
+Message-ID: <35927.c369803706@nixpkgs.nixlore.dev>
+In-Reply-To: <35927@nixpkgs.nixlore.dev>
+References: <35927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35688
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35927#issuecomment-369803706
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@grahamcofborg build autofs5 sssd nss_wrapper
