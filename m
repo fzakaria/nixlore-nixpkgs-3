@@ -1,18 +1,27 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add enableIfSupported helper
-Date: Fri, 02 Mar 2018 16:15:56 +0000
-Message-ID: <36226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stubby: init at 0.2.2
+Date: Fri, 02 Mar 2018 16:19:44 +0000
+Message-ID: <36225.rc171891818@nixpkgs.nixlore.dev>
+In-Reply-To: <36225.patch.61dc6030bf31@nixpkgs.nixlore.dev>
+References: <36225@nixpkgs.nixlore.dev> <36225.patch.61dc6030bf31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36225#discussion_r171891818
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages don't make sense on some platforms, either because of core OS support (e.g. `libseccomp` on darwin) or because of missing support in the code. Other packages would like to depend on them, but only if they're supported. A helper like `enableIfSupported` that could be used like `buildInputs = [ (enableIfSupported libseccomp) ]` would be a nice way to generally express this pattern.
+> diff --git a/pkgs/tools/networking/stubby/default.nix b/pkgs/tools/networking/stubby/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  nativeBuildInputs = [ libtool m4 libbsd libyaml autoreconfHook ];
+> +
+> +  buildInputs = [ doxygen getdns automake file check ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A local DNS Privacy stub resolver (using DNS-over-TLS)";
+> +    longDescription = ''
+> +Stubby is an application that acts as a local DNS Privacy stub
 
-Action item from #35906
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36226
+nit: Indentation (start two spaces past the `l` of `longDescription`
