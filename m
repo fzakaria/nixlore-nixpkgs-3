@@ -1,15 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "aswan89" <aswan89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.callCabal2nix: Depend on the expression.
-Date: Fri, 02 Mar 2018 18:26:25 +0000
-Message-ID: <36216.merged.1520015185@nixpkgs.nixlore.dev>
-In-Reply-To: <36216@nixpkgs.nixlore.dev>
-References: <36216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Hangups at 0.4.4
+Date: Fri, 02 Mar 2018 18:27:13 +0000
+Message-ID: <36189.rc171924890@nixpkgs.nixlore.dev>
+In-Reply-To: <36189.rc171739234@nixpkgs.nixlore.dev>
+References: <36189@nixpkgs.nixlore.dev> <36189.rc171739234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36216
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36189#discussion_r171924890
+X-GitHub-Login: aswan89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62a1abe20465a2fd1da08cfea3cdeedcf1913ebb.
+> diff --git a/pkgs/applications/networking/instant-messengers/hangups/default.nix b/pkgs/applications/networking/instant-messengers/hangups/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +        pythonPackages.multidict
+> +        pythonPackages.yarl
+> +        pythonPackages.idna-ssl
+> +      ];
+> +      doCheck = false; 
+> +      name = "aiohttp-2.3.10";
+> +    }; 
+> +    ReParser = python3.pkgs.buildPythonPackage rec {
+
+Should this be added to `python-packages` even though v3.0.1 of `aiohttp` is already there?
