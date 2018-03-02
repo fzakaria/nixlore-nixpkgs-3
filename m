@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
-Date: Fri, 02 Mar 2018 15:22:29 +0000
-Message-ID: <36168.rc171874966@nixpkgs.nixlore.dev>
-In-Reply-To: <36168.rc171866178@nixpkgs.nixlore.dev>
-References: <36168@nixpkgs.nixlore.dev> <36168.rc171866178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.0.70.399.g5ffabd56-26 -> 1.0.69.336.g7edcc575-39
+Date: Fri, 02 Mar 2018 15:24:59 +0000
+Message-ID: <36220.merged.1520004299@nixpkgs.nixlore.dev>
+In-Reply-To: <36220@nixpkgs.nixlore.dev>
+References: <36220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#discussion_r171874966
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36220
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -403,6 +403,15 @@ rec {
-> [...]
-> +  /* Get string of the first two parts (major and minor in "Semantic Versioning")
-> +     of a version.
-> +
-> +     Example:
-> +       majorMinorVersion "1.2.3"
-> +       => "1.2"
-> +  */
-> +  majorMinorVersion = v: builtins.concatStringsSep "." (lib.lists.take 2 (splitString "." v));
-
-It is not limited to semver – see the GNOME example.
+Merged into master as 6ef34c64069d125ccb50f671e349aba9e1d22256.
