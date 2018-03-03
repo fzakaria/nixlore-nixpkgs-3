@@ -1,64 +1,61 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] mimic: init at 1.2.0.2
-Date: Sat, 03 Mar 2018 14:20:06 +0000
-Message-ID: <36248.patch.92198de23136@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.pyalsaaudio: init at 0.8.4
+Date: Sat, 03 Mar 2018 14:20:07 +0000
+Message-ID: <36248.patch.65426fae2ab1@nixpkgs.nixlore.dev>
 In-Reply-To: <36248@nixpkgs.nixlore.dev>
 References: <36248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/92198de23136b19de232ec55dd14d824f638a8a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/65426fae2ab1e244e0b334eaf651291fd7804275
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mycroft/mimic.nix  | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/servers/mycroft/mimic.nix
+ .../python-modules/pyalsaaudio/default.nix    | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyalsaaudio/default.nix
 
-diff --git a/pkgs/servers/mycroft/mimic.nix b/pkgs/servers/mycroft/mimic.nix
+diff --git a/pkgs/development/python-modules/pyalsaaudio/default.nix b/pkgs/development/python-modules/pyalsaaudio/default.nix
 new file mode 100644
-index 000000000000..0248a043c297
+index 000000000000..ee5857fbb65d
 --- /dev/null
-+++ b/pkgs/servers/mycroft/mimic.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
-+, alsaLib, icu }:
++++ b/pkgs/development/python-modules/pyalsaaudio/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchPypi, buildPythonPackage
++, alsaLib }:
 +
-+stdenv.mkDerivation rec {
-+  name = "mycroft-mimic-${version}";
-+  version = "1.2.0.2";
++buildPythonPackage rec {
++  pname = "pyalsaaudio";
++  version = "0.8.4";
 +
-+  src = fetchFromGitHub {
-+    owner  = "mycroftai";
-+    repo   = "mimic";
-+    rev    = version;
-+    sha256 = "1wkpbwk88lsahzkc7pzbznmyy0lc02vsp0vkj8f1ags1gh0lc52j";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "84e8f8da544d7f4bd96479ce4a237600077984d9be1d7f16c1d9a492ecf50085";
 +  };
 +
-+  buildInputs = [ alsaLib icu ];
++  buildInputs = [ alsaLib ];
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+
-+  enableParallelBuilding = true;
++  # it requires physical hardware for testing
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Mycroft's TTS engine, based on CMU's Flite (Festival Lite)";
-+    homepage = https://mimic.mycroft.ai;
++    description = "ALSA bindings";
++    homepage = http://larsimmisch.github.io/pyalsaaudio;
++    license = licenses.psfl;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a286f16ca241..18c5e412cf21 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12281,6 +12281,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c17112e623c0..8562bb076cfc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2801,6 +2801,7 @@ in {
  
-   mlmmj = callPackage ../servers/mail/mlmmj { };
+   openidc-client = callPackage ../development/python-modules/openidc-client/default.nix {};
  
-+  mimic = callPackage ../servers/mycroft/mimic.nix { };
-+
-   mycroft = callPackage ../servers/mycroft { };
++  pyalsaaudio = callPackage ../development/python-modules/pyalsaaudio {};
  
-   myserver = callPackage ../servers/http/myserver { };
+   idna = callPackage ../development/python-modules/idna { };
+ 
