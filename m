@@ -1,61 +1,79 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pythonPackages.pyalsaaudio: init at 0.8.4
-Date: Sat, 03 Mar 2018 14:20:07 +0000
-Message-ID: <36248.patch.65426fae2ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] pythonpackages.pyaudio: use fetchPypi so we can override it
+Date: Sat, 03 Mar 2018 14:20:08 +0000
+Message-ID: <36248.patch.2becf1a47e57@nixpkgs.nixlore.dev>
 In-Reply-To: <36248@nixpkgs.nixlore.dev>
 References: <36248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/65426fae2ab1e244e0b334eaf651291fd7804275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/2becf1a47e57e869697268b8b6c75a3f6be8976a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyalsaaudio/default.nix    | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyalsaaudio/default.nix
+ .../python-modules/pyaudio/default.nix        | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +----------------
+ 2 files changed, 23 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyaudio/default.nix
 
-diff --git a/pkgs/development/python-modules/pyalsaaudio/default.nix b/pkgs/development/python-modules/pyalsaaudio/default.nix
+diff --git a/pkgs/development/python-modules/pyaudio/default.nix b/pkgs/development/python-modules/pyaudio/default.nix
 new file mode 100644
-index 000000000000..ee5857fbb65d
+index 000000000000..bc35a6c48f99
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyalsaaudio/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchPypi, buildPythonPackage
-+, alsaLib }:
++++ b/pkgs/development/python-modules/pyaudio/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPyPy
++, portaudio }:
 +
 +buildPythonPackage rec {
-+  pname = "pyalsaaudio";
-+  version = "0.8.4";
++  pname = "PyAudio";
++  version = "0.2.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "84e8f8da544d7f4bd96479ce4a237600077984d9be1d7f16c1d9a492ecf50085";
++    sha256 = "bfd694272b3d1efc51726d0c27650b3c3ba1345f7f8fdada7e86c9751ce0f2a1";
 +  };
 +
-+  buildInputs = [ alsaLib ];
++  disabled = isPyPy;
 +
-+  # it requires physical hardware for testing
-+  doCheck = false;
++  buildInputs = [ portaudio ];
 +
 +  meta = with stdenv.lib; {
-+    description = "ALSA bindings";
-+    homepage = http://larsimmisch.github.io/pyalsaaudio;
-+    license = licenses.psfl;
++    description = "Python bindings for PortAudio";
++    homepage = https://people.csail.mit.edu/hubert/pyaudio/;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c17112e623c0..8562bb076cfc 100644
+index 8562bb076cfc..7a1f13c33ae1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2801,6 +2801,7 @@ in {
+@@ -12765,25 +12765,7 @@ in {
  
-   openidc-client = callPackage ../development/python-modules/openidc-client/default.nix {};
+   pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
  
-+  pyalsaaudio = callPackage ../development/python-modules/pyalsaaudio {};
+-  pyaudio = buildPythonPackage rec {
+-    name = "python-pyaudio-${version}";
+-    version = "0.2.9";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/P/PyAudio/PyAudio-${version}.tar.gz";
+-      sha256 = "bfd694272b3d1efc51726d0c27650b3c3ba1345f7f8fdada7e86c9751ce0f2a1";
+-    };
+-
+-    disabled = isPyPy;
+-
+-    buildInputs = with self; [ pkgs.portaudio ];
+-
+-    meta = {
+-      description = "Python bindings for PortAudio";
+-      homepage = "http://people.csail.mit.edu/hubert/pyaudio/";
+-      license = licenses.mit;
+-    };
+-  };
++  pyaudio = callPackage ../development/python-modules/pyaudio { };
  
-   idna = callPackage ../development/python-modules/idna { };
+   pysam = callPackage ../development/python-modules/pysam { };
  
