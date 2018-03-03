@@ -1,25 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible-lint: init at 3.4.20
-Date: Sat, 03 Mar 2018 15:58:09 +0000
-Message-ID: <36250.rc172020739@nixpkgs.nixlore.dev>
-In-Reply-To: <36250.patch.10b1cb28a795@nixpkgs.nixlore.dev>
-References: <36250@nixpkgs.nixlore.dev> <36250.patch.10b1cb28a795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2-cutter: 1.1 -> 1.2
+Date: Sat, 03 Mar 2018 15:59:52 +0000
+Message-ID: <36251.c370158132@nixpkgs.nixlore.dev>
+In-Reply-To: <36251@nixpkgs.nixlore.dev>
+References: <36251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36250#discussion_r172020739
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36251#issuecomment-370158132
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ansible-lint/default.nix b/pkgs/development/tools/ansible-lint/default.nix
-> @@ -0,0 +1,20 @@
-> +{ stdenv, pythonPackages, fetchurl, ansible }:
-> +
-> +pythonPackages.buildPythonPackage rec {
-> +  name = "ansible-lint-${version}";
-> +  version = "3.4.20";
-> +
-> +  src = fetchurl {
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36251&attempt_id=ff8572eb-f3ff-4667-a7ab-23288b923240)
 
-`fetchPypi` is preferred unless tests are not included
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/fa39xibhn3l5q7ix7hnlgc92az039dlf-radare2-cutter-1.2
+shrinking /nix/store/fa39xibhn3l5q7ix7hnlgc92az039dlf-radare2-cutter-1.2/bin/cutter
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fa39xibhn3l5q7ix7hnlgc92az039dlf-radare2-cutter-1.2/bin
+patching script interpreter paths in /nix/store/fa39xibhn3l5q7ix7hnlgc92az039dlf-radare2-cutter-1.2
+checking for references to /build in /nix/store/fa39xibhn3l5q7ix7hnlgc92az039dlf-radare2-cutter-1.2...
+postPatchMkspecs
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/fa39xibhn3l5q7ix7hnlgc92az039dlf-radare2-cutter-1.2
+```
