@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] release-17.09: update haskell package set to lts-9.21 plus latest versions of stack, cabal2nix, and git-annex
-Date: Sat, 03 Mar 2018 09:30:57 +0000
-Message-ID: <36204.c370133982@nixpkgs.nixlore.dev>
-In-Reply-To: <36204@nixpkgs.nixlore.dev>
-References: <36204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.0.70.399.g5ffabd56-26 -> 1.0.69.336.g7edcc575-39
+Date: Sat, 03 Mar 2018 09:56:55 +0000
+Message-ID: <36161.merged.1520071015@nixpkgs.nixlore.dev>
+In-Reply-To: <36161@nixpkgs.nixlore.dev>
+References: <36161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36204#issuecomment-370133982
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36161
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://nixos.org/nixos/manual/#sec-upgrading
-- https://howoldis.herokuapp.com/
-- https://matrix.ai/2017/03/13/intro-to-nix-channels-and-reproducible-nixos-environment/
+Merged into master as b98e1601ddb7fed04245e49faa5aa4add33cd3d1.
