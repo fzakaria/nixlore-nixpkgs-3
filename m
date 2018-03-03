@@ -1,22 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: add hostname to /etc/hosts by default
-Date: Sat, 03 Mar 2018 19:40:20 +0000
-Message-ID: <36261.rc172026359@nixpkgs.nixlore.dev>
-In-Reply-To: <36261.rc172026084@nixpkgs.nixlore.dev>
-References: <36261@nixpkgs.nixlore.dev> <36261.rc172026084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qes: init at 0.0.2
+Date: Sat, 03 Mar 2018 19:48:19 +0000
+Message-ID: <36245.merged.1520106499@nixpkgs.nixlore.dev>
+In-Reply-To: <36245@nixpkgs.nixlore.dev>
+References: <36245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36261#discussion_r172026359
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36245
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -213,6 +213,10 @@ in
->                otherHosts = allToString ( removeAttrs cfg.hosts [ "127.0.0.1" "::1" ]);
->            in
->            ''
-> +            127.0.0.1 ${cfg.hostName}
-
-any ideas for the disable config option name?
+Merged into master as ebbe3cf8d19009e86b90e7176c0aa6f69262afd1.
