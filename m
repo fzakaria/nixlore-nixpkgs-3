@@ -1,31 +1,29 @@
-From: "Louis Taylor" <louis@kragniz.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Use 127.0.1.1 instead
-Date: Sat, 03 Mar 2018 19:09:37 +0000
-Message-ID: <36261.patch.8d1b1af439ae@nixpkgs.nixlore.dev>
-In-Reply-To: <36261@nixpkgs.nixlore.dev>
-References: <36261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: apply upstream patch to fix build w/gcc7
+Date: Sat, 03 Mar 2018 19:10:20 +0000
+Message-ID: <36259.c370172044@nixpkgs.nixlore.dev>
+In-Reply-To: <36259@nixpkgs.nixlore.dev>
+References: <36259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36261/commits/8d1b1af439ae5c8b67d5ce683a396bc616aeb3b1
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36259#issuecomment-370172044
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/networking.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36259&attempt_id=4b5d879f-32a7-4bff-ae32-e361123d1e27)
 
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index fcd80da4cb02..612f97f9f2d1 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -222,7 +222,7 @@ in
-           in
-           ''
-             ${optionalString cfg.hostnameInHosts ''
--              127.0.0.1 ${cfg.hostName}
-+              127.0.1.1 ${cfg.hostName}
-               ${optionalString cfg.enableIPv6 ''
-                 ::1 ${userLocalHosts6} ${cfg.hostName}
-               ''}
+Partial log (click to expand)
+```
+Package ‘clementine-1.3.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/audio/clementine/default.nix:130 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
