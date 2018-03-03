@@ -1,67 +1,29 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qes: init at 0.0.2
-Date: Sat, 03 Mar 2018 13:16:25 +0000
-Message-ID: <36245.patch.6a4cd9d74454@nixpkgs.nixlore.dev>
-In-Reply-To: <36245@nixpkgs.nixlore.dev>
-References: <36245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: 2.2.33.2 -> 2.2.34
+Date: Sat, 03 Mar 2018 13:18:37 +0000
+Message-ID: <36244.c370146962@nixpkgs.nixlore.dev>
+In-Reply-To: <36244@nixpkgs.nixlore.dev>
+References: <36244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36245/commits/6a4cd9d744543fdd844184cf5eb306bd84e4811e
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36244#issuecomment-370146962
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/qes/default.nix | 26 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  4 ++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/qes/default.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36244&attempt_id=5bc14d20-819b-4f11-9a19-b24f811eda8b)
 
-diff --git a/pkgs/os-specific/darwin/qes/default.nix b/pkgs/os-specific/darwin/qes/default.nix
-new file mode 100644
-index 000000000000..aa7bfb5c3be7
---- /dev/null
-+++ b/pkgs/os-specific/darwin/qes/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, Carbon }:
-+
-+stdenv.mkDerivation rec {
-+  name = "qes-${version}";
-+  version = "0.0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "koekeishiya";
-+    repo = "qes";
-+    rev = "ddedf008f0c38b134501ad9f328447b671423d34";  # no tag
-+    sha256 = "1w9ppid7jg6f4q7pq40lhm0whg7xmnxcmf3pb9xqfkq2zj2f7dxv";
-+  };
-+
-+  buildInputs = [ Carbon ];
-+
-+  makeFlags = [ "BUILD_PATH=$(out)/bin" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Quartz Event Synthesizer";
-+    homepage = https://github.com/koekeishiya/qes;
-+    platforms = platforms.darwin;
-+    maintainers = with maintainers; [ lnl7 ];
-+    license = licenses.mit;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2b4239314a3..d4a60b98e284 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -670,6 +670,10 @@ with pkgs;
- 
-   reattach-to-user-namespace = callPackage ../os-specific/darwin/reattach-to-user-namespace {};
- 
-+  qes = callPackage ../os-specific/darwin/qes {
-+    inherit (darwin.apple_sdk.frameworks) Carbon;
-+  };
-+
-   xcodeenv = callPackage ../development/mobile/xcodeenv { };
- 
-   titaniumenv = callPackage ../development/mobile/titaniumenv {
+Partial log (click to expand)
+```
+shrinking /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/lib/dovecot/lib11_imap_quota_plugin.so
+shrinking /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/bin/doveadm
+shrinking /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/bin/doveconf
+gzipping man pages under /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/share/man/
+stripping (with flags -S) in /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/lib  /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/libexec  /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/bin  /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/sbin
+patching script interpreter paths in /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34
+/nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/libexec/dovecot/decode2text.sh: interpreter directive changed from "/bin/sh" to "/nix/store/7b94zsymp6g5rzp2pgwhpkw0idjg52x5-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34...
+moving /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/sbin/* to /nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34/bin
+/nix/store/lrrim81ab87i3n86nalmcyk7r8agj7az-dovecot-2.2.34
+```
