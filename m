@@ -1,47 +1,63 @@
 From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dtools: 2.078.2 -> 2.079.0
-Date: Sat, 03 Mar 2018 18:37:40 +0000
-Message-ID: <36258.patch.80d6e9896466@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dub: 1.7.2 -> 1.8.0
+Date: Sat, 03 Mar 2018 18:37:41 +0000
+Message-ID: <36258.patch.659e641b90be@nixpkgs.nixlore.dev>
 In-Reply-To: <36258@nixpkgs.nixlore.dev>
 References: <36258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36258/commits/80d6e989646686a55a6907d1658e3959ff2580ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36258/commits/659e641b90be0b3f73475c6a7ad3c75d8d64f8d3
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dtools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/build-managers/dub/default.nix           | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/dtools/default.nix b/pkgs/development/tools/dtools/default.nix
-index d76bbb7f53a3..d5f691b0cac5 100644
---- a/pkgs/development/tools/dtools/default.nix
-+++ b/pkgs/development/tools/dtools/default.nix
-@@ -2,21 +2,21 @@
+diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
+index da404a63d85f..28894850bbd9 100644
+--- a/pkgs/development/tools/build-managers/dub/default.nix
++++ b/pkgs/development/tools/build-managers/dub/default.nix
+@@ -4,7 +4,7 @@ let
  
- stdenv.mkDerivation rec {
-   name = "dtools-${version}";
--  version = "2.078.2";
-+  version = "2.079.0";
+   dubBuild = stdenv.mkDerivation rec {
+     name = "dubBuild-${version}";
+-    version = "1.7.2";
++    version = "1.8.0";
  
-   srcs = [
-     (fetchFromGitHub {
+     enableParallelBuilding = true;
+ 
+@@ -12,21 +12,13 @@ let
        owner = "dlang";
-       repo = "dmd";
+       repo = "dub";
        rev = "v${version}";
--      sha256 = "0x9q4aw4jl36dz7m5111y2sm8jdaj3zg36zhj6vqg1lqpdn3bhls";
-+      sha256 = "1k6cky71pqnss6h6391p1ich2mjs598f5fda018aygnxg87qgh4y";
-       name = "dmd";
-     })
-     (fetchFromGitHub {
-       owner = "dlang";
-       repo = "tools";
-       rev = "v${version}";
--      sha256 = "1cydhn8g0h9i9mygzi80fb5fz3z1f6m8b9gypdvmyhkkzg63kf12";
-+      sha256 = "0fvpfwh3bh3fymrmis3n39x9hkfklmv81lrlqcyl8fmmk694yvad";
-       name = "dtools";
-     })
-   ];
+-      sha256 = "073ibvgm1gphcqs1yjrav9ryp677nh3b194nxmvicwgvdc0sb6w9";
++      sha256 = "0788d375sc6xdak9x6xclkkz243lb7di68yxfvl4v0n178mi22bk";
+     };
+ 
+     postUnpack = ''
+         patchShebangs .
+     '';
+ 
+-    patches = [
+-      # TODO Remove with next release which contains https://github.com/dlang/dub/pull/1354
+-      (fetchpatch {
+-        url = "https://patch-diff.githubusercontent.com/raw/dlang/dub/pull/1354.patch";
+-        sha256 = "01alky8a91qwjmlnfjbrn8kiivwr69f3j4c84cjlxrzfp1ph20ah";
+-      })
+-    ];
+-
+     # Can be removed with https://github.com/dlang/dub/pull/1368
+     dubvar = "\\$DUB";
+     postPatch = ''
+@@ -71,8 +63,6 @@ let
+ 
+     src = dubBuild.src;
+     
+-    patches = dubBuild.patches;
+-
+     postUnpack = dubBuild.postUnpack;
+     postPatch = dubBuild.postPatch;
+ 
