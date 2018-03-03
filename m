@@ -1,76 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/44] libhttpseverywhere: add updateScript
-Date: Sat, 03 Mar 2018 01:49:21 +0000
-Message-ID: <36236.patch.990036c59965@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/44] gvfs: add updateScript
+Date: Sat, 03 Mar 2018 01:49:22 +0000
+Message-ID: <36236.patch.1dacd66a77eb@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/990036c59965b38e211ac87b71a98369c24cd9c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/1dacd66a77eb7018c65683d86c4e0a673f7daebc
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libhttpseverywhere/default.nix  | 33 +++++++++++--------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+ pkgs/development/libraries/gvfs/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
-index f5bdb2069d99..bb269c4dc736 100644
---- a/pkgs/development/libraries/libhttpseverywhere/default.nix
-+++ b/pkgs/development/libraries/libhttpseverywhere/default.nix
-@@ -1,22 +1,21 @@
- { stdenv, fetchurl, pkgconfig, meson, ninja, valadoc
- , gnome3, glib, json-glib, libarchive, libsoup, gobjectIntrospection }:
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+index 22fc6cc19760..8d12bf7d2d55 100644
+--- a/pkgs/development/libraries/gvfs/default.nix
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, libtool
++{ stdenv, fetchurl, pkgconfig, intltool, libtool, gnome3
+ , glib, dbus, udev, libgudev, udisks2, libgcrypt, libcap, polkit
+ , libgphoto2, avahi, libarchive, fuse, libcdio, file, bzip2, lzma
+ , libxml2, libxslt, docbook_xsl, docbook_xml_dtd_42, samba, libmtp
+ , gnomeSupport ? false, gnome, makeWrapper }:
  
--stdenv.mkDerivation rec {
--  major = "0.6";
--  minor = "5";
--  version = "${major}.${minor}";
--
--  name = "libhttpseverywhere-${version}";
-+let
-+  pname = "libhttpseverywhere";
-+  version = "0.6.5";
-+in stdenv.mkDerivation rec {
+ let
+-  ver_maj = "1.34";
+-  version = "${ver_maj}.1";
++  pname = "gvfs";
++  version = "1.34.1";
+ in
+ stdenv.mkDerivation rec {
+-  name = "gvfs-${version}";
 +  name = "${pname}-${version}";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/libhttpseverywhere/${major}/libhttpseverywhere-${version}.tar.xz";
+-    url = "mirror://gnome/sources/gvfs/${ver_maj}/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0ksf6vqjyjii29dvy5147dmgqlqsq4d70xxai0p2prkx4jrwgj3z";
+     sha256 = "1d3j6f252mk316hrspwy63inrhxk6l78l4bmlmql401lqapb5yby";
    };
  
-   nativeBuildInputs = [ gnome3.vala gobjectIntrospection meson ninja pkgconfig valadoc ];
-   buildInputs = [ glib gnome3.libgee json-glib libsoup libarchive ];
+@@ -43,9 +43,16 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
--  mesonFlags = "-Denable_valadoc=true";
-+  mesonFlags = [ "-Denable_valadoc=true" ];
- 
-   doCheck = true;
- 
-@@ -24,11 +23,17 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "devdoc" ];
- 
--  meta = {
--    description = "library to use HTTPSEverywhere in desktop applications";
--    homepage    = https://git.gnome.org/browse/libhttpseverywhere;
--    license     = stdenv.lib.licenses.lgpl3;
--    platforms   = stdenv.lib.platforms.linux;
--    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
 +  passthru = {
 +    updateScript = gnome3.updateScript {
 +      packageName = pname;
 +    };
 +  };
 +
-+  meta = with stdenv.lib; {
-+    description = "Library to use HTTPSEverywhere in desktop applications";
-+    homepage = https://git.gnome.org/browse/libhttpseverywhere;
-+    license = licenses.lgpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ sternenseemann ] ++ gnome3.maintainers;
+   meta = with stdenv.lib; {
+     description = "Virtual Filesystem support library" + optionalString gnomeSupport " (full GNOME support)";
++    license = licenses.lgpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.lethalman ];
++    maintainers = [ maintainers.lethalman ] ++ gnome3.maintainers;
    };
  }
