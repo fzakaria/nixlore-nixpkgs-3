@@ -1,15 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: add hostname to /etc/hosts by default
-Date: Sat, 03 Mar 2018 23:29:00 +0000
-Message-ID: <36261.c370188228@nixpkgs.nixlore.dev>
-In-Reply-To: <36261@nixpkgs.nixlore.dev>
-References: <36261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] retroarch: 1.6.0 -> 1.7.1
+Date: Sat, 03 Mar 2018 23:32:36 +0000
+Message-ID: <36237.c370188413@nixpkgs.nixlore.dev>
+In-Reply-To: <36237@nixpkgs.nixlore.dev>
+References: <36237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36261#issuecomment-370188228
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36237#issuecomment-370188413
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not especially fond of that option name, though
+@GrahamcOfBorg build retroarch
