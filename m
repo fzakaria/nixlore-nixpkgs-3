@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] meson: fix rpath fixup
-Date: Sat, 03 Mar 2018 04:23:05 +0000
-Message-ID: <35513.c370116593@nixpkgs.nixlore.dev>
+Date: Sat, 03 Mar 2018 05:23:29 +0000
+Message-ID: <35513.c370120227@nixpkgs.nixlore.dev>
 In-Reply-To: <35513@nixpkgs.nixlore.dev>
 References: <35513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#issuecomment-370116593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#issuecomment-370120227
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35513&attempt_id=d375de3a-7a54-4bbb-8591-8b80ede5ba9e)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35513&attempt_id=c3070165-5726-40a9-905e-e0297f0ba72d)
 
 Partial log (click to expand)
 ```
