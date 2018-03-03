@@ -1,58 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/44] gnome3.dconf: add updateScript
-Date: Sat, 03 Mar 2018 01:49:10 +0000
-Message-ID: <36236.patch.1a91396e1a19@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/44] glib: add updateScript
+Date: Sat, 03 Mar 2018 01:49:11 +0000
+Message-ID: <36236.patch.c02794b6665d@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/1a91396e1a19f57293ce9bf9820edabb7675173d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/c02794b6665db24975ea116858009d583c11beda
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/dconf/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
-index c09a31c82264..a17228761216 100644
---- a/pkgs/desktops/gnome-3/core/dconf/default.nix
-+++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
-@@ -2,14 +2,14 @@
- , libxml2, intltool, docbook_xsl_ns, docbook_xsl, makeWrapper }:
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 5d60cf5e633a..e5163e933e13 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, hostPlatform, fetchurl, pkgconfig, gettext, perl, python
+-, libiconv, libintlOrEmpty, zlib, libffi, pcre, libelf
++, libiconv, libintlOrEmpty, zlib, libffi, pcre, libelf, gnome3
+ # use utillinuxMinimal to avoid circular dependency (utillinux, systemd, glib)
+ , utillinuxMinimal ? null
  
- let
--  majorVersion = "0.26";
-+  pname = "dconf";
- in
- stdenv.mkDerivation rec {
--  name = "dconf-${version}";
--  version = "${majorVersion}.1";
-+  name = "${pname}-${version}";
-+  version = "0.26.1";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/dconf/${majorVersion}/${name}.tar.xz";
-+    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0da587hpiqy8h3pswn1102h4b905x8k6mk3ajpi7kf4kzkvv30ym";
-   };
- 
-@@ -23,7 +23,16 @@ stdenv.mkDerivation rec {
-       --replace "-soname=libdconf.so.1" "-install_name,libdconf.so.1"
+@@ -42,15 +42,14 @@ let
+     ln -sr -t "''${!outputInclude}/include/" "''${!outputInclude}"/lib/*/include/* 2>/dev/null || true
    '';
  
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+      attrPath = "gnome3.${pname}";
-+    };
-+  };
-+
-   meta = with stdenv.lib; {
-+    homepage = https://wiki.gnome.org/Projects/dconf;
-+    license = licenses.lgpl21Plus;
-     platforms = platforms.linux ++ platforms.darwin;
-     maintainers = gnome3.maintainers;
+-  ver_maj = "2.54";
+-  ver_min = "3";
++  version = "2.54.3";
+ in
+ 
+ stdenv.mkDerivation rec {
+-  name = "glib-${ver_maj}.${ver_min}";
++  name = "glib-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/glib/${ver_maj}/${name}.tar.xz";
++    url = "mirror://gnome/sources/glib/${gnome3.versionBranch version}/${name}.tar.xz";
+     sha256 = "963fdc6685dc3da8e5381dfb9f15ca4b5709b28be84d9d05a9bb8e446abac0a8";
    };
+ 
+@@ -143,8 +142,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
+-     gioModuleDir = "lib/gio/modules";
+-     inherit flattenInclude;
++    gioModuleDir = "lib/gio/modules";
++    inherit flattenInclude;
++    updateScript = gnome3.updateScript { packageName = "glib"; };
+   };
+ 
+   meta = with stdenv.lib; {
