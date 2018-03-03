@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/38] Switch to Nix 2.0
-Date: Sat, 03 Mar 2018 16:22:05 +0000
-Message-ID: <34636.rc172021380@nixpkgs.nixlore.dev>
-In-Reply-To: <34636.patch.fab12188b855@nixpkgs.nixlore.dev>
-References: <34636@nixpkgs.nixlore.dev> <34636.patch.fab12188b855@nixpkgs.nixlore.dev>
+Date: Sat, 03 Mar 2018 16:27:23 +0000
+Message-ID: <34636.rc172021484@nixpkgs.nixlore.dev>
+In-Reply-To: <34636.rc172021380@nixpkgs.nixlore.dev>
+References: <34636@nixpkgs.nixlore.dev> <34636.rc172021380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636#discussion_r172021380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34636#discussion_r172021484
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      };
 >    }) // { perl-bindings = nixStable; };
 
-@edolstra: is it intentional that `perl-bindings` for `nix1` ~come from~ **are** `nix2`?
+Well, I see it's wrong, as `nixStable` itself has no perl stuff inside, but I still don't know surely if it should be `nixStable.perl-bindings` or `perl-bindings { nix = nix1; }`.
