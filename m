@@ -1,59 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/44] gdk-pixbuf: add updateScript
-Date: Sat, 03 Mar 2018 01:49:29 +0000
-Message-ID: <36236.patch.fd692bbc1180@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/44] libsecret: add updateScript
+Date: Sat, 03 Mar 2018 01:49:30 +0000
+Message-ID: <36236.patch.a218d431af49@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/fd692bbc1180f8cdff4fc7929cfd47677e650e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/a218d431af493bd7b50438bc456cde2c99b1f0eb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gdk-pixbuf/default.nix            | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libsecret/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 9c4296b23864..a1a9b10fca63 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchurl, pkgconfig, glib, libtiff, libjpeg, libpng, libX11
-+{ stdenv, fetchurl, pkgconfig, glib, libtiff, libjpeg, libpng, libX11, gnome3
- , jasper, libintlOrEmpty, gobjectIntrospection, doCheck ? false }:
- 
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index a116e2c0babd..4ff00d777691 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -1,13 +1,14 @@
+ { stdenv, fetchurl, glib, pkgconfig, intltool, libxslt, docbook_xsl, gtk-doc
+-, libgcrypt, gobjectIntrospection, vala_0_38 }:
++, libgcrypt, gobjectIntrospection, vala_0_38, gnome3 }:
  let
--  ver_maj = "2.36";
--  ver_min = "7";
-+  pname = "gdk-pixbuf";
-+  version = "2.36.7";
-   # TODO: since 2.36.8 gdk-pixbuf gets configured to use mime-type sniffing,
-   # which apparently requires access to shared-mime-info files during runtime.
++  pname = "libsecret";
+   version = "0.18.5";
  in
  stdenv.mkDerivation rec {
--  name = "gdk-pixbuf-${ver_maj}.${ver_min}";
+-  name = "libsecret-${version}";
 +  name = "${pname}-${version}";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gdk-pixbuf/${ver_maj}/${name}.tar.xz";
+-    url = "mirror://gnome/sources/libsecret/0.18/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "1b6e5eef09d98f05f383014ecd3503e25dfb03d7e5b5f5904e5a65b049a6a4d8";
+     sha256 = "1cychxc3ff8fp857iikw0n2s13s2mhw2dn1mr632f7w3sn6vvrww";
    };
  
-@@ -47,6 +47,13 @@ stdenv.mkDerivation rec {
-   # The tests take an excessive amount of time (> 1.5 hours) and memory (> 6 GB).
-   inherit (doCheck);
+@@ -20,6 +21,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libgcrypt gobjectIntrospection vala_0_38 ];
+   # optional: build docs with gtk-doc? (probably needs a flag as well)
  
 +  passthru = {
 +    updateScript = gnome3.updateScript {
 +      packageName = pname;
-+      attrPath = "gdk_pixbuf";
 +    };
 +  };
 +
-   meta = with stdenv.lib; {
-     description = "A library for image loading and manipulation";
-     homepage = http://library.gnome.org/devel/gdk-pixbuf/;
+   meta = {
+     description = "A library for storing and retrieving passwords and other secrets";
+     homepage = https://wiki.gnome.org/Projects/Libsecret;
