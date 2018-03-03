@@ -1,19 +1,23 @@
-From: "eternaleye" <eternaleye@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam module: enable pam_keyinit.so by default
-Date: Fri, 02 Mar 2018 20:19:03 +0000
-Message-ID: <30333.c370040867@nixpkgs.nixlore.dev>
-In-Reply-To: <30333@nixpkgs.nixlore.dev>
-References: <30333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
+Date: Sat, 03 Mar 2018 07:16:37 +0000
+Message-ID: <30429.c370126211@nixpkgs.nixlore.dev>
+In-Reply-To: <30429@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30333#issuecomment-370040867
-X-GitHub-Login: eternaleye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-370126211
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz Sorry I took so long to reply - that is correct, I think this should not be merged.
+I succeeded in building a wheel but first I had to generate an egg (I thought wheels were supposed to replace eggs ? )  but the wheel looks empty, it just contains metadata. so the install process is smooth but once running `import gpg`, nothing happens since there are no gpg headers
+```
+/nix/store/l8fv56j5162iymyv9514vnnjr10kfvyg-python2.7-gpg-1.10.0/lib/python2.7/site-packages:
+gpg-1.10.1.dist-info
 
-The issue is that this exposes shared, mutable, security-relevant state (the keyring) to all PAM sessions.
-
-In addition, the issue with ecryptfs and bcachefs was [fixed upstream](https://github.com/systemd/systemd/pull/8172); as a result, the next release of systemd (v238) will make this workaround superfluous.
+/nix/store/l8fv56j5162iymyv9514vnnjr10kfvyg-python2.7-gpg-1.10.0/lib/python2.7/site-packages/gpg-1.10.1.dist-info:
+DESCRIPTION.rst  INSTALLER  METADATA  metadata.json  RECORD  top_level.txt  WHEEL
+```
+I've tried other Makefile targets install-exec-local without success.
