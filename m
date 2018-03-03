@@ -1,79 +1,68 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pythonpackages.pyaudio: use fetchPypi so we can override it
-Date: Sat, 03 Mar 2018 14:20:08 +0000
-Message-ID: <36248.patch.2becf1a47e57@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] mycroft module
+Date: Sat, 03 Mar 2018 14:20:09 +0000
+Message-ID: <36248.patch.3e70bc537290@nixpkgs.nixlore.dev>
 In-Reply-To: <36248@nixpkgs.nixlore.dev>
 References: <36248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/2becf1a47e57e869697268b8b6c75a3f6be8976a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/3e70bc537290905e2f18b3add4603d548022416d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyaudio/default.nix        | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +----------------
- 2 files changed, 23 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyaudio/default.nix
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/services/misc/mycroft.nix | 30 +++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 nixos/modules/services/misc/mycroft.nix
 
-diff --git a/pkgs/development/python-modules/pyaudio/default.nix b/pkgs/development/python-modules/pyaudio/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3bb65c6b295a..f27cde73bf3d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -341,6 +341,7 @@
+   ./services/misc/mesos-master.nix
+   ./services/misc/mesos-slave.nix
+   ./services/misc/mwlib.nix
++  ./services/misc/mycroft.nix
+   ./services/misc/nix-daemon.nix
+   ./services/misc/nix-gc.nix
+   ./services/misc/nix-optimise.nix
+diff --git a/nixos/modules/services/misc/mycroft.nix b/nixos/modules/services/misc/mycroft.nix
 new file mode 100644
-index 000000000000..bc35a6c48f99
+index 000000000000..375bc8156a25
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyaudio/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPyPy
-+, portaudio }:
++++ b/nixos/modules/services/misc/mycroft.nix
+@@ -0,0 +1,30 @@
++{ config, lib, pkgs, ... }:
 +
-+buildPythonPackage rec {
-+  pname = "PyAudio";
-+  version = "0.2.9";
++let
++  cfg = config.services.mycroft;
++  uid = 9000;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "bfd694272b3d1efc51726d0c27650b3c3ba1345f7f8fdada7e86c9751ce0f2a1";
++in {
++  meta.maintainers = with lib.maintainers; [ peterhoeg ];
++
++  options.services.mycroft = {
++    enable = lib.mkEnableOption "Mycroft AI";
++
++    applianceMode = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Run mycroft as a system-wide service. You probably only want to do this on purpose-built hardware like a Raspberry Pi or similar.
++      '';
++    };
 +  };
 +
-+  disabled = isPyPy;
++  config = lib.mkIf cfg.enable {
++    hardware.pulseaudio.systemWide = lib.mkIf cfg.applianceMode true;
 +
-+  buildInputs = [ portaudio ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Python bindings for PortAudio";
-+    homepage = https://people.csail.mit.edu/hubert/pyaudio/;
-+    license = licenses.mit;
++    systemd = {
++      packages = with pkgs; [ mycroft ];
++      targets.mycroft.wantedBy = lib.mkIf cfg.applianceMode [ "multi-user.target" ];
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8562bb076cfc..7a1f13c33ae1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12765,25 +12765,7 @@ in {
- 
-   pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
- 
--  pyaudio = buildPythonPackage rec {
--    name = "python-pyaudio-${version}";
--    version = "0.2.9";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/P/PyAudio/PyAudio-${version}.tar.gz";
--      sha256 = "bfd694272b3d1efc51726d0c27650b3c3ba1345f7f8fdada7e86c9751ce0f2a1";
--    };
--
--    disabled = isPyPy;
--
--    buildInputs = with self; [ pkgs.portaudio ];
--
--    meta = {
--      description = "Python bindings for PortAudio";
--      homepage = "http://people.csail.mit.edu/hubert/pyaudio/";
--      license = licenses.mit;
--    };
--  };
-+  pyaudio = callPackage ../development/python-modules/pyaudio { };
- 
-   pysam = callPackage ../development/python-modules/pysam { };
- 
