@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Python: introduce toPythonApplication function
-Date: Sat, 03 Mar 2018 16:15:28 +0000
-Message-ID: <36252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Python: introduce toPythonApplication function
+Date: Sat, 03 Mar 2018 16:15:29 +0000
+Message-ID: <36252.patch.03e54c5e8831@nixpkgs.nixlore.dev>
+In-Reply-To: <36252@nixpkgs.nixlore.dev>
+References: <36252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36252/commits/03e54c5e8831def65208e65886e6e7afbfc29bb8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,27 +20,54 @@ part of the package are used instead.
 In this case, the package needs to be added to `python-packages.nix` in
 order for it to be available as a library. An alias with this function
 can then be added in `all-packages.nix`, e.g.:
+
 ```
 ansible = with pythonPackages; toPythonApplication ansible;
 ```
-###### Motivation for this change
-
-See https://github.com/NixOS/rfcs/pull/24.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36252
-base-commit: 9936ed4920974c558eded168d2e36e726bd56b11
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c17112e623c0..f216da0e0afa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -98,6 +98,9 @@ let
+   # providing Python modules.
+   makePythonPath = drvs: stdenv.lib.makeSearchPath python.sitePackages (requiredPythonModules drvs);
+ 
++  removePythonPrefix = name:
++    removePrefix namePrefix name;
++
+   # Convert derivation to a Python module.
+   toPythonModule = drv:
+     drv.overrideAttrs( oldAttrs: {
+@@ -109,14 +112,27 @@ let
+       };
+     });
+ 
++  # Convert a Python library to an application.
++  toPythonApplication = drv:
++    drv.overrideAttrs( oldAttrs: {
++      passthru = (oldAttrs.passthru or {}) // {
++        # Remove Python prefix from name so we have a "normal" name.
++        # While the prefix shows up in the store path, it won't be
++        # used by `nix-env`.
++        name = removePythonPrefix oldAttrs.name;
++        pythonModule = false;
++      };
++    });
++
+   disabledIf = x: drv:
+-    if x then throw "${removePrefix namePrefix (drv.pname or drv.name)} not supported for interpreter ${python.executable}" else drv;
++    if x then throw "${removePythonPrefix (drv.pname or drv.name)} not supported for interpreter ${python.executable}" else drv;
+ 
+ in {
+ 
+   inherit python bootstrapped-pip pythonAtLeast pythonOlder isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k buildPythonPackage buildPythonApplication;
+   inherit fetchPypi callPackage;
+   inherit hasPythonModule requiredPythonModules makePythonPath disabledIf;
++  inherit toPythonModule toPythonApplication;
+ 
+   # helpers
+ 
