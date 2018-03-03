@@ -1,48 +1,44 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/44] gnome3.caribou: add updateScript
-Date: Sat, 03 Mar 2018 01:49:39 +0000
-Message-ID: <36236.patch.2245555a3e12@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/44] gnome3.gsound: add updateScript
+Date: Sat, 03 Mar 2018 01:49:40 +0000
+Message-ID: <36236.patch.ed2e497286de@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/2245555a3e128b45844271af5763114c291171a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/ed2e497286def6621b61d65552679bb3a998ee8f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/gnome-3/core/caribou/default.nix | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome-3/core/gsound/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/caribou/default.nix b/pkgs/desktops/gnome-3/core/caribou/default.nix
-index 9b083ff5644b..48be01faf33f 100644
---- a/pkgs/desktops/gnome-3/core/caribou/default.nix
-+++ b/pkgs/desktops/gnome-3/core/caribou/default.nix
-@@ -3,14 +3,14 @@
- , wrapGAppsHook }:
+diff --git a/pkgs/desktops/gnome-3/core/gsound/default.nix b/pkgs/desktops/gnome-3/core/gsound/default.nix
+index c8a65bfb48f5..4978223c9b2b 100644
+--- a/pkgs/desktops/gnome-3/core/gsound/default.nix
++++ b/pkgs/desktops/gnome-3/core/gsound/default.nix
+@@ -1,18 +1,26 @@
+ { stdenv, fetchurl, pkgconfig, glib, libcanberra, gobjectIntrospection, libtool, gnome3 }:
  
  let
--  majorVersion = "0.4";
-+  pname = "caribou";
-+  version = "0.4.21";
-   pythonEnv = python3Packages.python.withPackages ( ps: with ps; [ pygobject3 ] );
--in
--stdenv.mkDerivation rec {
--  name = "caribou-${majorVersion}.21";
-+in stdenv.mkDerivation rec {
+-  majVer = "1.0";
++  pname = "gsound";
++  version = "1.0.2";
+ in stdenv.mkDerivation rec {
+-  name = "gsound-${majVer}.2";
 +  name = "${pname}-${version}";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/caribou/${majorVersion}/${name}.tar.xz";
+-    url = "mirror://gnome/sources/gsound/${majVer}/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0mfychh1q3dx0b96pjz9a9y112bm9yqyim40yykzxx1hppsdjhww";
+     sha256 = "bba8ff30eea815037e53bee727bbd5f0b6a2e74d452a7711b819a7c444e78e53";
    };
  
-@@ -27,8 +27,18 @@ stdenv.mkDerivation rec {
-     substituteInPlace libcaribou/Makefile.am --replace "--shared-library=libcaribou.so.0" "--shared-library=$out/lib/libcaribou.so.0"
-   '';
+   nativeBuildInputs = [ pkgconfig gobjectIntrospection libtool gnome3.vala ];
+   buildInputs = [ glib libcanberra ];
  
 +  passthru = {
 +    updateScript = gnome3.updateScript {
@@ -52,10 +48,5 @@ index 9b083ff5644b..48be01faf33f 100644
 +  };
 +
    meta = with stdenv.lib; {
-+    description = "An input assistive technology intended for switch and pointer users";
-+    homepage = https://wiki.gnome.org/Projects/Caribou;
-     platforms = platforms.linux;
-+    license = licenses.lgpl21;
-     maintainers = gnome3.maintainers;
-   };
- 
+     homepage = https://wiki.gnome.org/Projects/GSound;
+     description = "Small library for playing system sounds";
