@@ -1,29 +1,50 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin: add meta package for the Deepin Desktop Environment (DDE)
-Date: Sat, 03 Mar 2018 18:05:58 +0000
-Message-ID: <36163.c370167532@nixpkgs.nixlore.dev>
-In-Reply-To: <36163@nixpkgs.nixlore.dev>
-References: <36163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Openldap module declarative contents
+Date: Sat, 03 Mar 2018 18:09:13 +0000
+Message-ID: <36249.c370167780@nixpkgs.nixlore.dev>
+In-Reply-To: <36249@nixpkgs.nixlore.dev>
+References: <36249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36163#issuecomment-370167532
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36249#issuecomment-370167780
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36163&attempt_id=2228c74d-40e2-4f1d-851c-2c03f36a4329)
+Is `services.openldap` supposed to work without a configuration file? (the one generated is empty if `extraConfig` is empty)
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/40alb77w4jqv5kyh3h7yl919vx9pvbpg-deepin-terminal-2.9.2/share/applications/deepin-terminal.desktop
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/40alb77w4jqv5kyh3h7yl919vx9pvbpg-deepin-terminal-2.9.2
-shrinking /nix/store/40alb77w4jqv5kyh3h7yl919vx9pvbpg-deepin-terminal-2.9.2/bin/deepin-terminal
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/40alb77w4jqv5kyh3h7yl919vx9pvbpg-deepin-terminal-2.9.2/lib  /nix/store/40alb77w4jqv5kyh3h7yl919vx9pvbpg-deepin-terminal-2.9.2/bin
-patching script interpreter paths in /nix/store/40alb77w4jqv5kyh3h7yl919vx9pvbpg-deepin-terminal-2.9.2
-checking for references to /build in /nix/store/40alb77w4jqv5kyh3h7yl919vx9pvbpg-deepin-terminal-2.9.2...
+It works for me with this (ie. keeping the same `extraConfig` as before and adding the `declarativeContents`):
+```nix
+{
+  services.openldap = {
+    enable = true;
+    urlList = [ "ldap://127.0.0.1:389/" ];
+    extraConfig = ''
+      include ${pkgs.openldap}/etc/schema/core.schema
+      include ${pkgs.openldap}/etc/schema/cosine.schema
+      include ${pkgs.openldap}/etc/schema/inetorgperson.schema
+      include ${pkgs.openldap}/etc/schema/nis.schema
+  
+      database bdb
+      suffix dc=gaspard,dc=ninja
+      directory /var/db/openldap
+      rootdn cn=root,dc=gaspard,dc=ninja
+      rootpw [...]
+      index cn,sn,uid pres,eq,approx,sub
+      index objectClass eq
+    '';
+    declarativeContents = ''
+      dn: dc=gaspard,dc=ninja
+      objectClass: domain
+      dc: gaspard
+     
+      dn: ou=users,dc=gaspard,dc=ninja
+      objectClass: organizationalUnit
+      ou: users
+     
+      # ...
+    '';
+  };
+}
 ```
