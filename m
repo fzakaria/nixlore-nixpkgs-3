@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
-Date: Sat, 03 Mar 2018 16:16:41 +0000
-Message-ID: <36168.c370159398@nixpkgs.nixlore.dev>
-In-Reply-To: <36168@nixpkgs.nixlore.dev>
-References: <36168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Py junos eznc
+Date: Sat, 03 Mar 2018 16:20:01 +0000
+Message-ID: <36215.rc172021343@nixpkgs.nixlore.dev>
+In-Reply-To: <36215.rc171949243@nixpkgs.nixlore.dev>
+References: <36215@nixpkgs.nixlore.dev> <36215.rc171949243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#issuecomment-370159398
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36215#discussion_r172021343
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually I also don't have strong preference, but without looking at the source code I would not figure out what `versionBranch` does. @romildo has a point `versionParts` should be probably named `splitVersion`.
+> diff --git a/pkgs/development/python-modules/scp/default.nix b/pkgs/development/python-modules/scp/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    paramiko
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/jbardin/scp.py;
+> +    description = "scp module for paramiko";
+
+The name of scp seems to be lowercase `scp`, not capitalised even at the beginning of a sentence, at least in its manpage. I think this seems a reasonable place not to apply the rule blindly.
