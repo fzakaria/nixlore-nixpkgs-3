@@ -1,115 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Replace `assert` with `meta.broken`
-Date: Sat, 03 Mar 2018 21:09:16 +0000
-Message-ID: <36229.c370180008@nixpkgs.nixlore.dev>
-In-Reply-To: <36229@nixpkgs.nixlore.dev>
-References: <36229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
+Date: Sat, 03 Mar 2018 21:11:08 +0000
+Message-ID: <36232.rc172028859@nixpkgs.nixlore.dev>
+In-Reply-To: <36232.patch.b2d77fe60468@nixpkgs.nixlore.dev>
+References: <36232@nixpkgs.nixlore.dev> <36232.patch.b2d77fe60468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36229#issuecomment-370180008
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#discussion_r172028859
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Posting this as a separate comment to refer back to specifically this. This seems like a good place as any to remind you that all of those ideas I constantly talk here combined produce some awesome benefits.)
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -33,21 +33,26 @@ let
+>          url = https://github.com/dezgeg/u-boot/commit/rpi-2017-11-patch2.patch;
+>          sha256 = "0bbw0q027xvzvdxxvpzjajg4rm30a8mb7z74b6ma9q0l7y7bi0c4";
+>        })
+> -      (fetchpatch {
+> -        url = https://github.com/dezgeg/u-boot/commit/pythonpath-2017-11.patch;
+> -        sha256 = "162b2lglp307pzxsf9m7nnmzwxqd7xkwp5j85bm6bg1a38ngpl9v";
+> -      })
+> +      ./pythonpath-2018-01.patch
 
-Writing this despite the fact that, most likely, unless I frustrate myself to the point at which this thread will become a flamewar with many non-pretty words, this would just get ignored :(
+I uploaded these to:
 
-Anyway.
+https://github.com/dezgeg/u-boot/commit/pythonpath-2018-03.patch
+https://github.com/dezgeg/u-boot/commit/extlinux-path-length-2018-03.patch
 
-Anybody skeptic of that not having `null`s can be made short and beautiful is requested to proceed to read `pkgs/applications/audio/cmus/default.nix` on master (because it's an exemplary expression of AFAIK the best thing that can be done with master's infrastructure), and then proceed to imagine an expression that has no duplication of
-```
-{ stdenv,
-...
-, cddbSupport ? true, libcddb ? null
-...
-}:
-
-let
-
-  opts = [
-    ...
-    (mkFlag cddbSupport    "CONFIG_CDDB=y"    libcddb)
-    ...
-  ];
-
-in
-
-stdenv.mkDerivation {
-  ...
-  configureFlags = ... ++ concatMap (a: a.flags) opts);
-  buildInputs = ... ++ concatMap (a: a.deps) opts;
-};
-```
-kind, but instead does this
-```
-{ lib }: with lib; mkUFDerivation (attrs: with attrs; {
-  required   = mkRequired [ "stdenv" "pkgconfig" ];
-
-  # mkYNFlag : (defaultValue : Bool) -> (configureFlag : String) -> (buildInputs : [ String ]) -> mkUFDerivationMagic
-
-  darwin     = mkYNFlag stdenv.isDarwin null         [ "CoreAudio" ];
-  alsa       = mkYNFlag stdenv.isLinux  "ALSA"       [ "alsaLib" ];
-  jack       = mkYNFlag false           "JACK"       [ "libjack" ];
-  samplerate = mkYNFlag useFlags.jack   "SAMPLERATE" [ "libsamplerate" ];
-  ...
-  cddb       = mkYNFlag true            "CDDB"       [ "libcddb" ];
-  ...
-}) (attrs: with attrs; stdenv.mkDerivation {
-  ...
-  nativeBuildInputs = [ pkgconfig ];
-
-  configureFlags = useFlags.configureFlags;
-
-  buildInputs = useFlags.buildInputs;
-  ...
-})
-```
-- Note how short that is.
-  Adding a new dep with a use flag and configure options? Its a single line!
-  Disabling a dep? `nixpkgs.config.<package>.dep = false`!
-
-  It's shorter than your shortest `packageOverrides` thing with `null`s and it can also properly check any deps between flags (which `.override` fails to do and `null`s forbid you to even think about, btw).
-  But "in nixpkgs `nixpkgs.config` is deprecated, you should use overrides instead!" Right? Pfft!
-
-- Support for other build systems is really simple too: just make another kind of `mkYNFlag`.
-
-Isn't that _much_ better than what master has?
-
-SLNOS says "Yes!". Hence let me introduce you into how the above works line by line.
-
-- First line. We call `lib.mkUFDerivation` that does all the magic.
-  Note that we tie the knot with `attrs` there. That `attrs` feels like `attrs = { inherit useFlags pkgs; } // pkgs;` to the rest of the function.
-- Second line adds `stdenv` and `pkgconfig` to required `pkgs`.
-- Other attrs use `lib.mkYNFlag` to make up required `pkgs` and `useFlags` attributes.
-- The body (second argument of `mkUFDerivation`) gets the same `attrs` and does the rest pretty much as usual, but now it can use `useFlags` for awesome things.
-
-Calling this, as you might have noticed, does require a slightly different kind of infrastructure behind `callPackage`.
-
-Merging such expressions with changes to nixpkgs is paniful, so SLNOS doesn't use them much (yet).
-
-However, in the light of that expression above I fail to see why nixpkgs goes out of the way to reject use flags (#12877).
-Like, seriously, just, WHY?!
-
-Now, to completely blow your mind, look at the above expression and then remind yourself that many, if not most, packages in nixpkgs differ only in deps, `src` and some `meta` attributes, the rest is very copy-pastey.
-
-Wouldn't it be cool if all you needed to do to define most packages was: call some magical `lib.mkUFNoCopyPasteyDerivation`, specify use flags with deps, specify `src`, `meta.license` and `meta.description`, and it figures out the rest for you (`homepage` from `src`, `platforms` from deps, etc).
-
-Now, do you see the hidden agenda behind #35075 and
-
-> As a side note, `meta.platforms` should be checked (or just autogenerated, or maybe both, maybe with `config.checkMetaPlatforms` or something) against platforms
-> produced by intersecting platforms of derivations from `buildInputs`. But I have not implemented that properly yet.
-
-of https://github.com/NixOS/nixpkgs/issues/35906#issuecomment-369465393 ?
-
-Do you want to welcome such an agenda now (if you do, I can port `mkUFDerivation` infra to nixpkgs) or do you want to wait another 3-5 years until, maybe, somebody with commit access implements something like this (usually, worse) with little to no discussion.
-Let me remind you that this is, pretty much, my experience with nixpkgs merge process, e.g. see anything nixos related from https://github.com/NixOS/nixpkgs/pulls?page=1&q=is%3Apr+author%3Aoxij+is%3Aunmerged&utf8=%E2%9C%93 , which gave birth to SLNOS.
-
-I want SLNOS to be less than a 100 patches on top of master (most of which would be in OS department), but master makes good things hard to archive in less than 400, which is really painful to merge all the time.
-
-Why can't nixpkgs move in a better direction with use flags? Seriously. So much time is wasted by nixpkgs contributors doing copy-pastey things, and then by SLNOS contributors undoing those things and merging with SLNOS. So frustrating! Grrr.
-
-Can't anything be done with bikeshedding and "not invented here" syndrome in nixpkgs? Like, did you read GuixSD's sources yet? No? You should go read GuixSD's sources! Grrr.
-
-/cc @edolstra @shlevy @vcunat on this
+so we can keep using fetchpatch.
