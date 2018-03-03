@@ -1,68 +1,38 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] mycroft module
-Date: Sat, 03 Mar 2018 14:20:09 +0000
-Message-ID: <36248.patch.3e70bc537290@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] mimic
+Date: Sat, 03 Mar 2018 14:20:10 +0000
+Message-ID: <36248.patch.9ddf57159893@nixpkgs.nixlore.dev>
 In-Reply-To: <36248@nixpkgs.nixlore.dev>
 References: <36248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/3e70bc537290905e2f18b3add4603d548022416d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248/commits/9ddf57159893956b61ec1f3e4009ed8be3e2a23d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix           |  1 +
- nixos/modules/services/misc/mycroft.nix | 30 +++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/modules/services/misc/mycroft.nix
+ pkgs/servers/mycroft/mimic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3bb65c6b295a..f27cde73bf3d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -341,6 +341,7 @@
-   ./services/misc/mesos-master.nix
-   ./services/misc/mesos-slave.nix
-   ./services/misc/mwlib.nix
-+  ./services/misc/mycroft.nix
-   ./services/misc/nix-daemon.nix
-   ./services/misc/nix-gc.nix
-   ./services/misc/nix-optimise.nix
-diff --git a/nixos/modules/services/misc/mycroft.nix b/nixos/modules/services/misc/mycroft.nix
-new file mode 100644
-index 000000000000..375bc8156a25
---- /dev/null
-+++ b/nixos/modules/services/misc/mycroft.nix
-@@ -0,0 +1,30 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.mycroft;
-+  uid = 9000;
-+
-+in {
-+  meta.maintainers = with lib.maintainers; [ peterhoeg ];
-+
-+  options.services.mycroft = {
-+    enable = lib.mkEnableOption "Mycroft AI";
-+
-+    applianceMode = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Run mycroft as a system-wide service. You probably only want to do this on purpose-built hardware like a Raspberry Pi or similar.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    hardware.pulseaudio.systemWide = lib.mkIf cfg.applianceMode true;
-+
-+    systemd = {
-+      packages = with pkgs; [ mycroft ];
-+      targets.mycroft.wantedBy = lib.mkIf cfg.applianceMode [ "multi-user.target" ];
-+    };
-+  };
-+}
+diff --git a/pkgs/servers/mycroft/mimic.nix b/pkgs/servers/mycroft/mimic.nix
+index 0248a043c297..22405e687a77 100644
+--- a/pkgs/servers/mycroft/mimic.nix
++++ b/pkgs/servers/mycroft/mimic.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
+-, alsaLib, icu }:
++, alsaLib, icu, libpulseaudio, pcre, portaudio }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mycroft-mimic-${version}";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1wkpbwk88lsahzkc7pzbznmyy0lc02vsp0vkj8f1ags1gh0lc52j";
+   };
+ 
+-  buildInputs = [ alsaLib icu ];
++  buildInputs = [ alsaLib icu pcre portaudio ] ++ stdenv.lib.optional stdenv.isLinux libpulseaudio;
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
