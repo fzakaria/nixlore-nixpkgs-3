@@ -1,38 +1,27 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clementine fails to build with GCC 7
-Date: Sat, 03 Mar 2018 16:25:54 +0000
-Message-ID: <36254@nixpkgs.nixlore.dev>
+Subject: Re: Mosh/tmux/screen broken in NixOS 18.04
+Date: Sat, 03 Mar 2018 16:26:29 +0000
+Message-ID: <36247.c370160276@nixpkgs.nixlore.dev>
+In-Reply-To: <36247@nixpkgs.nixlore.dev>
+References: <36247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36254
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36247#issuecomment-370160276
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Clementine fails to build with latest nixpkgs, crashing with the following error:
-
-
-
-### Steps to reproduce
-
-1. Attempt to install clementine.
-
-## Technical details
-
+To troubleshoot further, as the user *guest* run: `mosh-server`. You should see an output similar to:
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-ck1, NixOS, 18.03.git.569af6c (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
+MOSH CONNECT 60004 4NeCCgvZFe2RnPgrcU1PQw
+
+mosh-server (mosh 1.3.2)
+Copyright 2012 Keith Winstein <mosh-devel@mit.edu>
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+[mosh-server detached, pid = 30261]
 ```
-
-(Using modified version of nixpkgs 831ef4756e372bfff77332713ae319daa3a42742)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36254
+Using the above as an example, then run `MOSH_KEY=4NeCCgvZFe2RnPgrcU1PQw mosh-client localhost 60004`. Essentially, you'd be by-passing the SSH-based setup procedure.
