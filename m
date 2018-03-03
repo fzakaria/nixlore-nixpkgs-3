@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
-Date: Sat, 03 Mar 2018 05:24:23 +0000
-Message-ID: <36168.c370120284@nixpkgs.nixlore.dev>
-In-Reply-To: <36168@nixpkgs.nixlore.dev>
-References: <36168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] tree-wide: Add some updateScripts
+Date: Sat, 03 Mar 2018 05:33:11 +0000
+Message-ID: <36236.c370120757@nixpkgs.nixlore.dev>
+In-Reply-To: <36236@nixpkgs.nixlore.dev>
+References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#issuecomment-370120284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236#issuecomment-370120757
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36168&attempt_id=15bb77c6-6ef8-499f-9c36-2dda5f2d1f65)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36236&attempt_id=45b9d779-60f9-42b1-bc5a-92e6940a0e1d)
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9
-shrinking /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin/haproxy-systemd-wrapper
-shrinking /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin/haproxy
-gzipping man pages under /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin 
-patching script interpreter paths in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9
-checking for references to /tmp/nix-build-haproxy-1.7.9.drv-0 in /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9...
-moving /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/sbin/* to /nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9/bin
-/nix/store/l4n8lj83gx0krhlrzxrh94m1f3nxvsic-haproxy-1.7.9
+Removing /nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16/share/gtk-doc
+rmdir: failed to remove '/nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16/share': Directory not empty
+shrinking RPATHs of ELF executables and libraries in /nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16
+shrinking /nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16/lib/libchamplain-gtk-0.12.so.0.10.0
+shrinking /nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16/lib/libchamplain-0.12.so.0.10.0
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16/lib
+patching script interpreter paths in /nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16
+checking for references to /build in /nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16...
+/nix/store/amfbfqi0bixs9s59zzm21zm4smba8s2j-libchamplain-0.12.16
 ```
