@@ -1,58 +1,58 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/44] gnome3.libgdata: add updateScript
-Date: Sat, 03 Mar 2018 01:49:05 +0000
-Message-ID: <36236.patch.0dd7c62959c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/44] gnome3.libgnome-keyring: add updateScript
+Date: Sat, 03 Mar 2018 01:49:06 +0000
+Message-ID: <36236.patch.c3117c4890dd@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/0dd7c62959c2a81050c5020d45b860a602365002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/c3117c4890dd1321ab259c5561118783edfa0618
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/libgdata/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ .../gnome-3/core/libgnome-keyring/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/libgdata/default.nix b/pkgs/desktops/gnome-3/core/libgdata/default.nix
-index 816ed6476e6b..f430986cc474 100644
---- a/pkgs/desktops/gnome-3/core/libgdata/default.nix
-+++ b/pkgs/desktops/gnome-3/core/libgdata/default.nix
-@@ -2,13 +2,14 @@
- , gobjectIntrospection, liboauth, gnome3, p11-kit, openssl, uhttpmock }:
+diff --git a/pkgs/desktops/gnome-3/core/libgnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/libgnome-keyring/default.nix
+index 689ece9ad788..d46cf489620a 100644
+--- a/pkgs/desktops/gnome-3/core/libgnome-keyring/default.nix
++++ b/pkgs/desktops/gnome-3/core/libgnome-keyring/default.nix
+@@ -1,10 +1,14 @@
+-{ stdenv, fetchurl, glib, dbus_libs, libgcrypt, pkgconfig, intltool, gobjectIntrospection }:
++{ stdenv, fetchurl, glib, dbus_libs, libgcrypt, pkgconfig, intltool, gobjectIntrospection, gnome3 }:
  
- let
--  majorVersion = "0.17";
-+  pname = "libgdata";
-+  version = "0.17.9";
- in
++let
++  pname = "libgnome-keyring";
++  version = "3.12.0";
++in
  stdenv.mkDerivation rec {
--  name = "libgdata-${majorVersion}.9";
+-  name = "libgnome-keyring-3.12.0";
 +  name = "${pname}-${version}";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/libgdata/${majorVersion}/${name}.tar.xz";
+-    url = "mirror://gnome/sources/libgnome-keyring/3.12/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0fj54yqxdapdppisqm1xcyrpgcichdmipq0a0spzz6009ikzgi45";
+     sha256 = "c4c178fbb05f72acc484d22ddb0568f7532c409b0a13e06513ff54b91e947783";
    };
  
-@@ -20,8 +21,17 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [ json-glib ];
+@@ -13,9 +17,16 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ glib gobjectIntrospection dbus_libs libgcrypt ];
+   nativeBuildInputs = [ pkgconfig intltool ];
  
 +  passthru = {
 +    updateScript = gnome3.updateScript {
 +      packageName = pname;
 +      attrPath = "gnome3.${pname}";
-+      versionPolicy = "none"; # Stable version has not been updated for a long time.
 +    };
 +  };
 +
-   meta = with stdenv.lib; {
-     description = "GData API library";
-+    homepage = https://wiki.gnome.org/Projects/libgdata;
-     maintainers = with maintainers; [ raskin lethalman ];
-     platforms = platforms.linux;
-     license = licenses.lgpl21Plus;
+   meta = {
+     description = "Framework for managing passwords and other secrets";
+-    homepage = http://live.gnome.org/GnomeKeyring;
++    homepage = https://wiki.gnome.org/Projects/GnomeKeyring;
+     license = with stdenv.lib.licenses; [ gpl2Plus lgpl2Plus ];
+     inherit (glib.meta) platforms maintainers;
+ 
