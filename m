@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "scode" <scode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] retroarch: 1.6.0 -> 1.7.1
-Date: Sat, 03 Mar 2018 23:34:05 +0000
-Message-ID: <36237.c370188477@nixpkgs.nixlore.dev>
-In-Reply-To: <36237@nixpkgs.nixlore.dev>
-References: <36237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flameshot: 0.5.0 -> 0.5.1
+Date: Sat, 03 Mar 2018 23:34:31 +0000
+Message-ID: <36271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36237#issuecomment-370188477
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36271
+X-GitHub-Login: scode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36237&attempt_id=4db494d8-b2cd-45e0-b601-a8e01b249162)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-CC libretro-common/audio/audio_mix.c
-frontend/drivers/platform_darwin.m:35:10: fatal error: 'Foundation/NSPathUtilities.h' file not found
-#include <Foundation/NSPathUtilities.h>
-         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-make: *** [Makefile:181: obj-unix/release/frontend/drivers/platform_darwin.o] Error 1
-make: *** Waiting for unfinished jobs....
-builder for '/nix/store/820d23v1alllbnhmsnhzbfmaasxb5vhw-retroarch-bare-1.7.1.drv' failed with exit code 2
-cannot build derivation '/nix/store/sm80npbd2wwbn7anhvqkiac44f8hww6y-retroarch-1.7.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/sm80npbd2wwbn7anhvqkiac44f8hww6y-retroarch-1.7.1.drv' failed
-```
+Upgrade.
+
+This version might build on Darwin, but I didn't test that. The upstream patch mentioned in #34096 is rolled into this one.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Ubuntu 17.10)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36271
+base-commit: 1aa59bfd3f4108a91cfd79e4d4fd85daab9a83df
