@@ -1,15 +1,17 @@
-From: "mfiano" <mfiano@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-gpt-auto-generator fails when switching configurations
-Date: Sat, 03 Mar 2018 12:24:08 +0000
-Message-ID: <35681.c370143785@nixpkgs.nixlore.dev>
-In-Reply-To: <35681@nixpkgs.nixlore.dev>
-References: <35681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
+Date: Sat, 03 Mar 2018 13:14:26 +0000
+Message-ID: <35557.c370146709@nixpkgs.nixlore.dev>
+In-Reply-To: <35557@nixpkgs.nixlore.dev>
+References: <35557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35681#issuecomment-370143785
-X-GitHub-Login: mfiano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#issuecomment-370146709
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also experience this. As such I cannot update the initrd and have to manually mount my root partition in a rescue shell via a kernel parameter.
+I tried with 2.13.0 but it fails again... problematic seems to be `sqlalchemy` which we only have in v. 1.2.3 and it should be 1.1.17
+
+howto get sqlalchemy 1.1.17 ?
