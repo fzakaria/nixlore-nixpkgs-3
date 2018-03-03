@@ -1,68 +1,57 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib: Add semver helper
-Date: Sat, 03 Mar 2018 00:41:35 +0000
-Message-ID: <36233.patch.80dc7b6fbaec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ammonite: Add update script
+Date: Sat, 03 Mar 2018 00:41:36 +0000
+Message-ID: <36233.patch.ac2a95ec6392@nixpkgs.nixlore.dev>
 In-Reply-To: <36233@nixpkgs.nixlore.dev>
 References: <36233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36233/commits/80dc7b6fbaecbf6f5fbb2479b9a40a45f28a6e75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36233/commits/ac2a95ec6392158ff73b33b28726bb09adef465b
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/increase-semver.sh | 43 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 nixos/lib/increase-semver.sh
+ pkgs/development/tools/ammonite/update.sh | 32 +++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/development/tools/ammonite/update.sh
 
-diff --git a/nixos/lib/increase-semver.sh b/nixos/lib/increase-semver.sh
+diff --git a/pkgs/development/tools/ammonite/update.sh b/pkgs/development/tools/ammonite/update.sh
 new file mode 100644
-index 000000000000..e92ac2d28e65
+index 000000000000..724b294aed59
 --- /dev/null
-+++ b/nixos/lib/increase-semver.sh
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/tools/ammonite/update.sh
+@@ -0,0 +1,32 @@
 +#!/usr/bin/env sh
 +
-+# https://github.com/fmahnke/shell-semver/blob/ba65f371f61b651ed95d6ebff42708f747e811b8/increment_version.sh
++set -e
 +
-+# Increment a version string using Semantic Versioning (SemVer) terminology.
-+# Parse command line options.
++declare -r dir=$(dirname $(readlink -f $0))
++declare -r derivation="${dir}/default.nix"
++declare -r version=$(grep 'version =' "${derivation}" | sed 's|version = "\([0-9\.]*\)";|\1|' | tr -d '[:space:]')
++declare -r scalaVersion=$(grep 'scalaVersion =' "${derivation}" | sed 's|scalaVersion = "\([0-9\.]*\)";|\1|' | tr -d '[:space:]')
++declare -r sha256=$(grep 'sha256 =' "${derivation}" | sed 's|sha256 = "\([0-9a-z]*\)";|\1|' | tr -d '[:space:]')
++declare -r url=$(grep 'url =' "${derivation}" | sed 's|url = "\(.*\)";|\1|' | tr -d '[:space:]')
 +
-+function increaseSemver() {
-+  v=$1
++source "${dir%%*pkgs/*}nixos/lib/increase-semver.sh"
 +
-+  case $2 in
-+    M ) major=true;;
-+    m ) minor=true;;
-+    p ) patch=true;;
-+  esac
++declare -r oldUrl=$(eval echo ${url})
 +
-+  # Build array from version string.
++declare -r nextPatch=$(increaseSemver ${version} p)
++declare -r nextMinor=$(increaseSemver ${version} m)
++declare -r nextMajor=$(increaseSemver ${version} M)
 +
-+  a=( ${v//./ } )
++function checkForVersion() {
++  local nextVersion=$1
++  local nextUrl=$(echo ${oldUrl} | sed "s|${version}|${nextVersion}|g")
 +
-+  # Increment version numbers as requested.
++  curl --output /dev/null --silent --head --fail "${nextUrl}" || return 1
 +
-+  if [ ! -z $major ]
-+  then
-+    ((a[0]++))
-+    a[1]=0
-+    a[2]=0
-+  fi
++  declare -r sha=$(nix-prefetch-url "${nextUrl}")
 +
-+  if [ ! -z $minor ]
-+  then
-+    ((a[1]++))
-+    a[2]=0
-+  fi
-+
-+  if [ ! -z $patch ]
-+  then
-+    ((a[2]++))
-+  fi
-+
-+  echo "${a[0]}.${a[1]}.${a[2]}"
++  sed -i "s|version = .*|version = \"${nextVersion}\";|g" ${derivation}
++  sed -i "s|sha256 = .*|sha256 = \"${sha}\";|g" ${derivation}
 +}
 +
++checkForVersion ${nextPatch} || checkForVersion ${nextMinor} || checkForVersion ${nextMajor} || echo "No update"
