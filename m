@@ -1,23 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Sat, 03 Mar 2018 21:37:54 +0000
-Message-ID: <36187.rc172029508@nixpkgs.nixlore.dev>
-In-Reply-To: <36187.rc172028202@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev> <36187.rc172028202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_`builder_for_=E2=80=98(...)neovim-ruby-env.drv=E2=80=99_fai?= =?utf-8?q?led_with_exit_code_1`?=
+Date: Sat, 03 Mar 2018 21:38:52 +0000
+Message-ID: <36196.c370181884@nixpkgs.nixlore.dev>
+In-Reply-To: <36196@nixpkgs.nixlore.dev>
+References: <36196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r172029508
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36196#issuecomment-370181884
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-> @@ -139,7 +139,7 @@ let
->  
->    manual-combined = runCommand "nixos-manual-combined"
->      { inherit sources;
-> -      buildInputs = [ libxml2 libxslt ];
-> +      nativeBuildInputs = [ buildPackages.libxml2 buildPackages.libxslt ];
-
-Ugh, I see.
+Thank you!
