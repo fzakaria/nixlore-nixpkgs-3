@@ -1,37 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uutils-coreutils: disable general unix build for now
-Date: Sat, 03 Mar 2018 00:52:08 +0000
-Message-ID: <36234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uutils-coreutils: disable general unix build for now
+Date: Sat, 03 Mar 2018 00:52:09 +0000
+Message-ID: <36234.patch.a820dba46917@nixpkgs.nixlore.dev>
+In-Reply-To: <36234@nixpkgs.nixlore.dev>
+References: <36234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36234/commits/a820dba46917597d4fe3383b0b10ba60ff80acd6
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Currently the installation on Darwin fails due to a bug in the
 installation script: https://github.com/NixOS/nixpkgs/pull/34840#issuecomment-369227222
 
 As I lack knowledge and resources to properly test this package against
 Darwin I'll disallow Darwin builds for now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/uutils-coreutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36234
-base-commit: 618ac29687a650d854c8bea7efd4490387589ce2
+diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+index 7f6e4f760b3b..411e0324457a 100644
+--- a/pkgs/tools/misc/uutils-coreutils/default.nix
++++ b/pkgs/tools/misc/uutils-coreutils/default.nix
+@@ -34,6 +34,6 @@ rustPlatform.buildRustPackage {
+     homepage = https://github.com/uutils/coreutils;
+     maintainers = with maintainers; [ ma27 ];
+     license = licenses.mit;
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+   };
+ }
