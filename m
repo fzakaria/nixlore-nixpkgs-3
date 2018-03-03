@@ -1,47 +1,47 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/44] gnome3.rest: add updateScript
-Date: Sat, 03 Mar 2018 01:49:09 +0000
-Message-ID: <36236.patch.1541c3109731@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/44] gnome3.dconf: add updateScript
+Date: Sat, 03 Mar 2018 01:49:10 +0000
+Message-ID: <36236.patch.1a91396e1a19@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/1541c3109731c55243496fb518fa6759cbeaa0c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/1a91396e1a19f57293ce9bf9820edabb7675173d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/rest/default.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/rest/default.nix b/pkgs/desktops/gnome-3/core/rest/default.nix
-index 59f7a53e3e3e..9cd36cd77503 100644
---- a/pkgs/desktops/gnome-3/core/rest/default.nix
-+++ b/pkgs/desktops/gnome-3/core/rest/default.nix
-@@ -1,12 +1,13 @@
- { stdenv, fetchurl, pkgconfig, glib, libsoup, gobjectIntrospection, gnome3 }:
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index c09a31c82264..a17228761216 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -2,14 +2,14 @@
+ , libxml2, intltool, docbook_xsl_ns, docbook_xsl, makeWrapper }:
  
--stdenv.mkDerivation rec {
--  name = "rest-${version}";
--  major = "0.8";
--  version = "${major}.1";
-+let
-+  pname = "rest";
-+  version = "0.8.1";
-+in stdenv.mkDerivation rec {
+ let
+-  majorVersion = "0.26";
++  pname = "dconf";
+ in
+ stdenv.mkDerivation rec {
+-  name = "dconf-${version}";
+-  version = "${majorVersion}.1";
 +  name = "${pname}-${version}";
++  version = "0.26.1";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/rest/${major}/${name}.tar.xz";
+-    url = "mirror://gnome/sources/dconf/${majorVersion}/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0513aad38e5d3cedd4ae3c551634e3be1b9baaa79775e53b2dba9456f15b01c9";
+     sha256 = "0da587hpiqy8h3pswn1102h4b905x8k6mk3ajpi7kf4kzkvv30ym";
    };
  
-@@ -15,7 +16,16 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt";
+@@ -23,7 +23,16 @@ stdenv.mkDerivation rec {
+       --replace "-soname=libdconf.so.1" "-install_name,libdconf.so.1"
+   '';
  
 +  passthru = {
 +    updateScript = gnome3.updateScript {
@@ -51,8 +51,8 @@ index 59f7a53e3e3e..9cd36cd77503 100644
 +  };
 +
    meta = with stdenv.lib; {
-+    homepage = https://wiki.gnome.org/Projects/Librest;
-+    license = licenses.lgpl21;
-     platforms = platforms.linux;
++    homepage = https://wiki.gnome.org/Projects/dconf;
++    license = licenses.lgpl21Plus;
+     platforms = platforms.linux ++ platforms.darwin;
      maintainers = gnome3.maintainers;
    };
