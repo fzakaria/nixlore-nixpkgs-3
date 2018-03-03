@@ -1,16 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Solving #30396
-Date: Sat, 03 Mar 2018 16:37:46 +0000
-Message-ID: <35896.c370161142@nixpkgs.nixlore.dev>
-In-Reply-To: <35896@nixpkgs.nixlore.dev>
-References: <35896@nixpkgs.nixlore.dev>
+Subject: Re: systemd-gpt-auto-generator fails when switching configurations
+Date: Sat, 03 Mar 2018 21:58:52 +0000
+Message-ID: <35681.c370183162@nixpkgs.nixlore.dev>
+In-Reply-To: <35681@nixpkgs.nixlore.dev>
+References: <35681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35896#issuecomment-370161142
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35681#issuecomment-370183162
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/share/applications/emacsclient.desktop` as `destination` of the `writeTextFile` causes the file to be linked to `/run/current-system/sw/share/applications/emacsclient.desktop`. So I still don't see the difference. what am i missing?
-What's still needed to be done to merge?
+@mfiano someone just mentioned this workaround in the related `systemd` bug: https://github.com/systemd/systemd/issues/5806#issuecomment-370148547
