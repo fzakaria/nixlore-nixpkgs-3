@@ -1,15 +1,32 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.1.14 -> 7.1.15, 5.6.33 -> 5.6.34
-Date: Sat, 03 Mar 2018 06:03:51 +0000
-Message-ID: <36209.c370122375@nixpkgs.nixlore.dev>
-In-Reply-To: <36209@nixpkgs.nixlore.dev>
-References: <36209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] facter: 3.9.3 -> 3.10.0 and deps
+Date: Sat, 03 Mar 2018 06:46:37 +0000
+Message-ID: <36241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36209#issuecomment-370122375
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36241
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Port to stable should have been done for #36174 as well, but I don't think it was.
+###### Motivation for this change
+
+- update to latest upstream
+- fix and update libwhereami dependency
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36241
+base-commit: 7270f2139ae75815fab81e7db7b61385cf07396e
