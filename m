@@ -1,15 +1,23 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RDY] Add skim and its vim plugin
-Date: Sat, 03 Mar 2018 14:55:34 +0000
-Message-ID: <33561.c370153214@nixpkgs.nixlore.dev>
-In-Reply-To: <33561@nixpkgs.nixlore.dev>
-References: <33561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/jupyter: init service
+Date: Sat, 03 Mar 2018 15:16:50 +0000
+Message-ID: <33673.c370154788@nixpkgs.nixlore.dev>
+In-Reply-To: <33673@nixpkgs.nixlore.dev>
+References: <33673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33561#issuecomment-370153214
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#issuecomment-370154788
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 could you please take a look?
+Here is my configuration (the password is "test", change it):
+```nix
+  services.jupyter = {
+    enable = true;
+    port = 8123;
+    notebookDir = "/var/www/jupyter";
+    password = "'sha1:1b961dc713fb:88483270a63e57d18d43cf337e629539de1436ba'";
+  };
+```
