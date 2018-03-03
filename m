@@ -1,35 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: disable general unix build for now
-Date: Sat, 03 Mar 2018 00:52:09 +0000
-Message-ID: <36234.patch.a820dba46917@nixpkgs.nixlore.dev>
-In-Reply-To: <36234@nixpkgs.nixlore.dev>
-References: <36234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
+Date: Sat, 03 Mar 2018 01:14:37 +0000
+Message-ID: <36232.c370102464@nixpkgs.nixlore.dev>
+In-Reply-To: <36232@nixpkgs.nixlore.dev>
+References: <36232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36234/commits/a820dba46917597d4fe3383b0b10ba60ff80acd6
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#issuecomment-370102464
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the installation on Darwin fails due to a bug in the
-installation script: https://github.com/NixOS/nixpkgs/pull/34840#issuecomment-369227222
-
-As I lack knowledge and resources to properly test this package against
-Darwin I'll disallow Darwin builds for now.
----
- pkgs/tools/misc/uutils-coreutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
-index 7f6e4f760b3b..411e0324457a 100644
---- a/pkgs/tools/misc/uutils-coreutils/default.nix
-+++ b/pkgs/tools/misc/uutils-coreutils/default.nix
-@@ -34,6 +34,6 @@ rustPlatform.buildRustPackage {
-     homepage = https://github.com/uutils/coreutils;
-     maintainers = with maintainers; [ ma27 ];
-     license = licenses.mit;
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- }
+Nice! I will take a closer look tomorrow. The U-Boot v2018.03 release is due on 12.03.2018 so I think we can skip straight to it when that's released.
