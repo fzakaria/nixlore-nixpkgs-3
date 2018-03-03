@@ -1,62 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/44] gnome3.libgnome-games-support: add updateScript
-Date: Sat, 03 Mar 2018 01:49:34 +0000
-Message-ID: <36236.patch.24cf244a18e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/44] gnome3.gnome-video-effects: add updateScript
+Date: Sat, 03 Mar 2018 01:49:35 +0000
+Message-ID: <36236.patch.a9719c6be2aa@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/24cf244a18e667d3118be7874174cca2a3c5a2d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/a9719c6be2aa946cadc9226724ec6a2fbe60d12e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/misc/libgames-support/default.nix | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ .../misc/gnome-video-effects/default.nix        | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/libgames-support/default.nix b/pkgs/desktops/gnome-3/misc/libgames-support/default.nix
-index 107200d0895b..29fdd3176561 100644
---- a/pkgs/desktops/gnome-3/misc/libgames-support/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/libgames-support/default.nix
-@@ -1,20 +1,31 @@
--{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, intltool }:
-+{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, intltool, gnome3 }:
- 
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-video-effects/default.nix b/pkgs/desktops/gnome-3/misc/gnome-video-effects/default.nix
+index 486898a4e1f2..38b33ff66671 100644
+--- a/pkgs/desktops/gnome-3/misc/gnome-video-effects/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gnome-video-effects/default.nix
+@@ -1,17 +1,26 @@
+ { stdenv, fetchurl, pkgconfig, intltool, gnome3 }:
+-
 -stdenv.mkDerivation rec {
+-  name = "gnome-video-effects-${version}";
 +let
-+  pname = "libgnome-games-support";
-   version = "1.2.3";
--  name = "libgnome-games-support-${version}";
++  pname = "gnome-video-effects";
+   version = "0.4.3";
 +in stdenv.mkDerivation rec {
 +  name = "${pname}-${version}";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/libgnome-games-support/1.2/${name}.tar.xz";
+-    url = "mirror://gnome/sources/gnome-video-effects/0.4/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "1vwad7kqy7yd6wqyr71nq0blh7m53r3lz6ya16dmh942kd0w48v1";
+     sha256 = "06c2f1kihyhawap1s3zg5w7q7fypsybkp7xry4hxkdz4mpsy0zjs";
    };
  
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib gtk3 libgee intltool ];
-+  nativeBuildInputs = [ pkgconfig intltool ];
-+  buildInputs = [ glib gtk3 libgee ];
-+
+   nativeBuildInputs = [ pkgconfig intltool ];
+ 
 +  passthru = {
 +    updateScript = gnome3.updateScript {
 +      packageName = pname;
-+      attrPath = "gnome3.libgames-support";
++      attrPath = "gnome3.${pname}";
 +    };
 +  };
- 
++
    meta = with stdenv.lib; {
-     description = "Small library intended for internal use by GNOME Games, but it may be used by others";
--    homepage = https://github.com/GNOME/libgames-support;
--    license = licenses.gpl3;
-+    homepage = https://wiki.gnome.org/Apps/Games;
-+    license = licenses.lgpl3;
-+    maintainers = gnome3.maintainers;
-+    platforms = platforms.unix;
-   };
- }
++    description = "A collection of GStreamer effects to be used in different GNOME Modules";
+     homepage = https://wiki.gnome.org/Projects/GnomeVideoEffects;
+     platforms = platforms.linux;
+     maintainers = gnome3.maintainers;
