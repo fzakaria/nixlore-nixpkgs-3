@@ -1,25 +1,31 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Sat, 03 Mar 2018 21:23:03 +0000
-Message-ID: <36187.rc172029137@nixpkgs.nixlore.dev>
-In-Reply-To: <36187.rc172028202@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev> <36187.rc172028202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: make package configurable
+Date: Sat, 03 Mar 2018 21:28:38 +0000
+Message-ID: <36265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r172029137
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36265
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-> @@ -139,7 +139,7 @@ let
->  
->    manual-combined = runCommand "nixos-manual-combined"
->      { inherit sources;
-> -      buildInputs = [ libxml2 libxslt ];
-> +      nativeBuildInputs = [ buildPackages.libxml2 buildPackages.libxslt ];
+Make `riot-web` more easy to configure for eg. a NixOS install: having a configured `riot-web` vhost becomes a matter of:
+```nix
+{
+  services.nginx.virtualHosts."riot.example.org" = {
+    enableACME = true; forceSSL = true;
+    root = pkgs.riot-web.override {
+      config = ''
+        { the config.json contents }
+      '';
+    };
+  };
+}
+```
 
-@dezgeg No, because the magic autoresolution for nativeBuildInputs essentially relies on being inside of a `callPackage`d function (this is an oversimplification, but I don't think it's misleading in this context. @Ericson2314 ?). Because we simply have a top-level `with pkgs` in this file, we don't get that benefit.
+cc @bachp
 
-Note that we are working toward infrastructure that doesn't rely on the "splicing" hack that causes this behavior.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36265
+base-commit: a381e988babab6f22b35601dcddf91d295f7550d
