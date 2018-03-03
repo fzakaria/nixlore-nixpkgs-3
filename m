@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idea: add `libsecret` to the library path
-Date: Sat, 03 Mar 2018 13:42:26 +0000
-Message-ID: <36246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idea: add `libsecret` to the library path
+Date: Sat, 03 Mar 2018 13:42:27 +0000
+Message-ID: <36246.patch.a38466a340c8@nixpkgs.nixlore.dev>
+In-Reply-To: <36246@nixpkgs.nixlore.dev>
+References: <36246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36246/commits/a38466a340c88688231b3fadcfa0a0bbc812fa62
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 This solves the `Cannot access native keychain` warning from
 IntelliJ-based IDEs. Previously IDEA was unable to find `libsecret` as
@@ -20,21 +19,28 @@ it was not part of its library path.
 Please keep in mind that the keyring daemon that can be enabled on
 NixOS with `services.gnome3.gnome-keyring.enable = true` must be
 running.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36246
-base-commit: 7a04c2ca296c0698f1c7d5c17be7f931f77691f7
+diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
+index a7ac367f048a..7715de153981 100644
+--- a/pkgs/applications/editors/jetbrains/common.nix
++++ b/pkgs/applications/editors/jetbrains/common.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, makeDesktopItem, makeWrapper, patchelf, p7zip
+-, coreutils, gnugrep, which, git, python, unzip }:
++, coreutils, gnugrep, which, git, python, unzip, libsecret
++}:
+ 
+ { name, product, version, src, wmClass, jdk, meta } @ attrs:
+ 
+@@ -65,7 +66,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
+       --prefix PATH : "$out/libexec/${name}:${stdenv.lib.makeBinPath [ jdk coreutils gnugrep which git ]}" \
+       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
+         # Some internals want libstdc++.so.6
+-        stdenv.cc.cc.lib
++        stdenv.cc.cc.lib libsecret
+       ]}" \
+       --set JDK_HOME "$jdk" \
+       --set ${hiName}_JDK "$jdk" \
