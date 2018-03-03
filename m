@@ -1,15 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "mfiano" <mfiano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudnn*_cudatoolkit*: use public NVIDIA mirror
-Date: Thu, 01 Mar 2018 23:14:41 +0000
-Message-ID: <31551.c369764766@nixpkgs.nixlore.dev>
-In-Reply-To: <31551@nixpkgs.nixlore.dev>
-References: <31551@nixpkgs.nixlore.dev>
+Subject: Re: Something happened to some part of font rendering on 17.09
+Date: Sat, 03 Mar 2018 04:59:56 +0000
+Message-ID: <31294.c370118923@nixpkgs.nixlore.dev>
+In-Reply-To: <31294@nixpkgs.nixlore.dev>
+References: <31294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31551#issuecomment-369764766
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31294#issuecomment-370118923
+X-GitHub-Login: mfiano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased 2018-03-01
+Was there any attempt at adding Iosevka Term, either in the same or a separate derivation yet? Just upgraded to unstable from 17.09 and fonts being completely wrong (due to missing the Term variant) led me to this issue.
