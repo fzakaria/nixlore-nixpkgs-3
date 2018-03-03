@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] a single version attribute for expressions previously using "majorVersion"
-Date: Sat, 03 Mar 2018 04:42:08 +0000
-Message-ID: <36168.c370117794@nixpkgs.nixlore.dev>
+Date: Sat, 03 Mar 2018 04:45:43 +0000
+Message-ID: <36168.c370117999@nixpkgs.nixlore.dev>
 In-Reply-To: <36168@nixpkgs.nixlore.dev>
 References: <36168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#issuecomment-370117794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36168#issuecomment-370117999
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36168&attempt_id=5562bc9c-902e-4156-a21a-676990e349b9)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36168&attempt_id=3084ed99-a280-4a8e-b4c7-eb8297b82e56)
 
 Partial log (click to expand)
 ```
-for x in intro SPOE close-options netscaler-client-ip-insertion-protocol 51Degrees-device-detection DeviceAtlas-device-detection network-namespaces linux-syn-cookies WURFL-device-detection lua cookie-options architecture proxy-protocol management configuration; do \
-	install -m 644 doc/$x.txt "/nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9/doc/haproxy" ; \
-done
-post-installation fixup
-moving /nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9/doc to /nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9/share/doc
-gzipping man pages under /nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9/share/man/
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9/sbin
-patching script interpreter paths in /nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9
-moving /nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9/sbin/* to /nix/store/ly8avzlpfmhid434cpks1nqi65lhr05v-haproxy-1.7.9/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9
+shrinking /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9/sbin/haproxy-systemd-wrapper
+shrinking /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9/sbin/haproxy
+gzipping man pages under /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9/sbin
+patching script interpreter paths in /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9
+checking for references to /build in /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9...
+moving /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9/sbin/* to /nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9/bin
+/nix/store/5hkdbhg0kqixvfrl4zv7qflqxs7dg99r-haproxy-1.7.9
 ```
