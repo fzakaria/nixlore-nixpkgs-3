@@ -1,22 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
-Date: Sat, 03 Mar 2018 22:54:50 +0000
-Message-ID: <36119.rc172031289@nixpkgs.nixlore.dev>
-In-Reply-To: <36119.patch.060657dfb123@nixpkgs.nixlore.dev>
-References: <36119@nixpkgs.nixlore.dev> <36119.patch.060657dfb123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible-lint: init at 3.4.20
+Date: Sat, 03 Mar 2018 22:57:47 +0000
+Message-ID: <36250.c370186668@nixpkgs.nixlore.dev>
+In-Reply-To: <36250@nixpkgs.nixlore.dev>
+References: <36250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#discussion_r172031289
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36250#issuecomment-370186668
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -1020,7 +1017,6 @@
->    };
->    drewkett = {
->      email = "burkett.andrew@gmail.com";
-> -    github = "drewkett";
+@FRidh Thanks for the feedback, much appreciated!
 
-https://github.com/NixOS/nixpkgs/pull/14878
+With fetchPypi I get an error similar to https://github.com/NixOS/nixpkgs/issues/29169
+With `doCheck = false;` it works, but that's probably not the right way to "fix" it?
+
+I probably need some help with the "make ansible a lib" topic. Should there be two packages, something like libansible and ansible? Is there a comparable package in nixpkgs where I could have a look?
