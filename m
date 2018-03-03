@@ -1,28 +1,67 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qes: init at 0.0.2
-Date: Sat, 03 Mar 2018 13:16:24 +0000
-Message-ID: <36245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qes: init at 0.0.2
+Date: Sat, 03 Mar 2018 13:16:25 +0000
+Message-ID: <36245.patch.6a4cd9d74454@nixpkgs.nixlore.dev>
+In-Reply-To: <36245@nixpkgs.nixlore.dev>
+References: <36245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36245/commits/6a4cd9d744543fdd844184cf5eb306bd84e4811e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] macOS
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/darwin/qes/default.nix | 26 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 ++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/qes/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36245
-base-commit: 7a04c2ca296c0698f1c7d5c17be7f931f77691f7
+diff --git a/pkgs/os-specific/darwin/qes/default.nix b/pkgs/os-specific/darwin/qes/default.nix
+new file mode 100644
+index 000000000000..aa7bfb5c3be7
+--- /dev/null
++++ b/pkgs/os-specific/darwin/qes/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, Carbon }:
++
++stdenv.mkDerivation rec {
++  name = "qes-${version}";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "koekeishiya";
++    repo = "qes";
++    rev = "ddedf008f0c38b134501ad9f328447b671423d34";  # no tag
++    sha256 = "1w9ppid7jg6f4q7pq40lhm0whg7xmnxcmf3pb9xqfkq2zj2f7dxv";
++  };
++
++  buildInputs = [ Carbon ];
++
++  makeFlags = [ "BUILD_PATH=$(out)/bin" ];
++
++  meta = with stdenv.lib; {
++    description = "Quartz Event Synthesizer";
++    homepage = https://github.com/koekeishiya/qes;
++    platforms = platforms.darwin;
++    maintainers = with maintainers; [ lnl7 ];
++    license = licenses.mit;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2b4239314a3..d4a60b98e284 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -670,6 +670,10 @@ with pkgs;
+ 
+   reattach-to-user-namespace = callPackage ../os-specific/darwin/reattach-to-user-namespace {};
+ 
++  qes = callPackage ../os-specific/darwin/qes {
++    inherit (darwin.apple_sdk.frameworks) Carbon;
++  };
++
+   xcodeenv = callPackage ../development/mobile/xcodeenv { };
+ 
+   titaniumenv = callPackage ../development/mobile/titaniumenv {
