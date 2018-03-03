@@ -1,68 +1,83 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/44] librsvg: add updateScript
-Date: Sat, 03 Mar 2018 01:49:17 +0000
-Message-ID: <36236.patch.dece1166c275@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/44] libchamplain: add updateScript
+Date: Sat, 03 Mar 2018 01:49:18 +0000
+Message-ID: <36236.patch.5ed7f2f61682@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/dece1166c275e97da9ff1517afc4ee69f6096127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/5ed7f2f61682f92d45cbfa77dc63097ddc848deb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/librsvg/default.nix | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ .../libraries/libchamplain/default.nix        | 40 +++++++++++--------
+ 1 file changed, 23 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index cf43bb951929..31e9e06dacb5 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -1,21 +1,19 @@
- { lib, stdenv, fetchurl, pkgconfig, glib, gdk_pixbuf, pango, cairo, libxml2, libgsf
--, bzip2, libcroco, libintlOrEmpty, darwin, rust
-+, bzip2, libcroco, libintlOrEmpty, darwin, rust, gnome3
- , withGTK ? false, gtk3 ? null
- , gobjectIntrospection ? null, enableIntrospection ? false }:
+diff --git a/pkgs/development/libraries/libchamplain/default.nix b/pkgs/development/libraries/libchamplain/default.nix
+index 9f60e724ac42..74e5bbc952ae 100644
+--- a/pkgs/development/libraries/libchamplain/default.nix
++++ b/pkgs/development/libraries/libchamplain/default.nix
+@@ -1,37 +1,43 @@
+-{ fetchurl, stdenv, pkgconfig, glib, gtk3, cairo, clutter, sqlite
++{ fetchurl, stdenv, pkgconfig, glib, gtk3, cairo, clutter, sqlite, gnome3
+ , clutter-gtk, libsoup, gobjectIntrospection /*, libmemphis */ }:
  
- # no introspection by default, it's too big
- 
- let
-+  pname = "librsvg";
-   version = "2.42.2";
--  releaseVersion = (lib.concatStringsSep "." (lib.lists.take 2
--    (lib.splitString "." version)));
--
- in
++let
++  pname = "libchamplain";
++  version = "0.12.16";
++in
  stdenv.mkDerivation rec {
--  name = "librsvg-${version}";
+-  major = "0.12";
+-  version = "${major}.16";
+-  name = "libchamplain-${version}";
 +  name = "${pname}-${version}";
  
    src = fetchurl {
--    url    = "mirror://gnome/sources/librsvg/${releaseVersion}/${name}.tar.xz";
+-    url = "mirror://gnome/sources/libchamplain/${major}/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "0c550a0bffef768a436286116c03d9f6cd3f97f5021c13e7f093b550fac12562";
+     sha256 = "13chvc2n074i0jw5jlb8i7cysda4yqx58ca6y3mrlrl9g37k2zja";
    };
  
-@@ -66,7 +64,17 @@ stdenv.mkDerivation rec {
-     rm $GDK_PIXBUF/loaders.cache.tmp
-   '';
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ gobjectIntrospection ];
++  nativeBuildInputs = [ pkgconfig gobjectIntrospection ];
  
--  meta = {
--    platforms = stdenv.lib.platforms.unix;
+   propagatedBuildInputs = [ glib gtk3 cairo clutter-gtk sqlite libsoup ];
+ 
 +  passthru = {
 +    updateScript = gnome3.updateScript {
 +      packageName = pname;
 +    };
 +  };
 +
-+  meta = with stdenv.lib; {
-+    description = "A small library to render SVG images to Cairo surfaces";
-+    homepage = https://wiki.gnome.org/Projects/LibRsvg;
-+    license = licenses.lgpl2Plus;
-+    maintainers = gnome3.maintainers;
-+    platforms = platforms.unix;
+   meta = with stdenv.lib; {
+-    inherit version;
+-    homepage = http://projects.gnome.org/libchamplain/;
++    homepage = https://wiki.gnome.org/Projects/libchamplain;
+     license = licenses.lgpl2Plus;
+ 
+     description = "C library providing a ClutterActor to display maps";
+ 
+-    longDescription =
+-      '' libchamplain is a C library providing a ClutterActor to display
+-         maps.  It also provides a Gtk+ widget to display maps in Gtk+
+-         applications.  Python and Perl bindings are also available.  It
+-         supports numerous free map sources such as OpenStreetMap,
+-         OpenCycleMap, OpenAerialMap, and Maps for free.
+-      '';
++    longDescription = ''
++      libchamplain is a C library providing a ClutterActor to display
++       maps.  It also provides a Gtk+ widget to display maps in Gtk+
++       applications.  Python and Perl bindings are also available.  It
++       supports numerous free map sources such as OpenStreetMap,
++       OpenCycleMap, OpenAerialMap, and Maps for free.
++    '';
+ 
+-     maintainers = [ ];
++     maintainers = gnome3.maintainers;
+      platforms = platforms.gnu;  # arbitrary choice
    };
  }
