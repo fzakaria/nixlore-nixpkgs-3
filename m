@@ -1,83 +1,63 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/44] libchamplain: add updateScript
-Date: Sat, 03 Mar 2018 01:49:18 +0000
-Message-ID: <36236.patch.5ed7f2f61682@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/44] libgtop: add updateScript
+Date: Sat, 03 Mar 2018 01:49:19 +0000
+Message-ID: <36236.patch.f15a13f4a646@nixpkgs.nixlore.dev>
 In-Reply-To: <36236@nixpkgs.nixlore.dev>
 References: <36236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/5ed7f2f61682f92d45cbfa77dc63097ddc848deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36236/commits/f15a13f4a646b37c14335d0775d9bf3b0ad3f300
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libchamplain/default.nix        | 40 +++++++++++--------
- 1 file changed, 23 insertions(+), 17 deletions(-)
+ .../development/libraries/libgtop/default.nix | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libchamplain/default.nix b/pkgs/development/libraries/libchamplain/default.nix
-index 9f60e724ac42..74e5bbc952ae 100644
---- a/pkgs/development/libraries/libchamplain/default.nix
-+++ b/pkgs/development/libraries/libchamplain/default.nix
-@@ -1,37 +1,43 @@
--{ fetchurl, stdenv, pkgconfig, glib, gtk3, cairo, clutter, sqlite
-+{ fetchurl, stdenv, pkgconfig, glib, gtk3, cairo, clutter, sqlite, gnome3
- , clutter-gtk, libsoup, gobjectIntrospection /*, libmemphis */ }:
- 
+diff --git a/pkgs/development/libraries/libgtop/default.nix b/pkgs/development/libraries/libgtop/default.nix
+index 49cd1d163a60..0a44eee90aa0 100644
+--- a/pkgs/development/libraries/libgtop/default.nix
++++ b/pkgs/development/libraries/libgtop/default.nix
+@@ -1,21 +1,32 @@
+-{ stdenv, fetchurl, glib, pkgconfig, perl, intltool, gobjectIntrospection, libintlOrEmpty }:
++{ stdenv, fetchurl, glib, pkgconfig, perl, gettext, gobjectIntrospection, libintlOrEmpty, gnome3 }:
 +let
-+  pname = "libchamplain";
-+  version = "0.12.16";
++  pname = "libgtop";
++  version = "2.38.0";
 +in
  stdenv.mkDerivation rec {
--  major = "0.12";
--  version = "${major}.16";
--  name = "libchamplain-${version}";
+-  name = "libgtop-${version}";
+-  major = "2.38";
+-  version = "${major}.0";
 +  name = "${pname}-${version}";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/libchamplain/${major}/${name}.tar.xz";
+-    url = "mirror://gnome/sources/libgtop/${major}/${name}.tar.xz";
 +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
-     sha256 = "13chvc2n074i0jw5jlb8i7cysda4yqx58ca6y3mrlrl9g37k2zja";
+     sha256 = "04mnxgzyb26wqk6qij4iw8cxwl82r8pcsna5dg8vz2j3pdi0wv2g";
    };
  
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ gobjectIntrospection ];
-+  nativeBuildInputs = [ pkgconfig gobjectIntrospection ];
+   propagatedBuildInputs = [ glib ];
+   buildInputs = libintlOrEmpty;
+-  nativeBuildInputs = [ pkgconfig perl intltool gobjectIntrospection ];
++  nativeBuildInputs = [ pkgconfig perl gettext gobjectIntrospection ];
  
-   propagatedBuildInputs = [ glib gtk3 cairo clutter-gtk sqlite libsoup ];
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
  
+-  meta = {
+-    platforms = with stdenv.lib.platforms; linux ++ darwin;
 +  passthru = {
 +    updateScript = gnome3.updateScript {
 +      packageName = pname;
 +    };
 +  };
 +
-   meta = with stdenv.lib; {
--    inherit version;
--    homepage = http://projects.gnome.org/libchamplain/;
-+    homepage = https://wiki.gnome.org/Projects/libchamplain;
-     license = licenses.lgpl2Plus;
- 
-     description = "C library providing a ClutterActor to display maps";
- 
--    longDescription =
--      '' libchamplain is a C library providing a ClutterActor to display
--         maps.  It also provides a Gtk+ widget to display maps in Gtk+
--         applications.  Python and Perl bindings are also available.  It
--         supports numerous free map sources such as OpenStreetMap,
--         OpenCycleMap, OpenAerialMap, and Maps for free.
--      '';
-+    longDescription = ''
-+      libchamplain is a C library providing a ClutterActor to display
-+       maps.  It also provides a Gtk+ widget to display maps in Gtk+
-+       applications.  Python and Perl bindings are also available.  It
-+       supports numerous free map sources such as OpenStreetMap,
-+       OpenCycleMap, OpenAerialMap, and Maps for free.
-+    '';
- 
--     maintainers = [ ];
-+     maintainers = gnome3.maintainers;
-      platforms = platforms.gnu;  # arbitrary choice
++  meta = with stdenv.lib; {
++    description = "A library that reads information about processes and the running system";
++    license = licenses.gpl2Plus;
++    maintainers = gnome3.maintainers;
++    platforms = with platforms; linux ++ darwin;
    };
  }
