@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dlang update
-Date: Sat, 03 Mar 2018 19:07:20 +0000
-Message-ID: <36258.c370171858@nixpkgs.nixlore.dev>
-In-Reply-To: <36258@nixpkgs.nixlore.dev>
-References: <36258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/networking: add hostname to /etc/hosts by default
+Date: Sat, 03 Mar 2018 19:09:34 +0000
+Message-ID: <36261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36258#issuecomment-370171858
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36261
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36258&attempt_id=11964a75-ad9d-40cc-ba7a-2cf801e67e24)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-Package ‘dmd-2.079.0’ in /var/lib/gc-of-borg/nix-test-rs-30/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-30/pkgs/development/compilers/dmd/default.nix:236 is not supported on ‘aarch64-linux’, refusing to evaluate.
+I'm testing some kubernetes related stuff, and it's assumed in a bunch of places that the hostname is resolvable. I could add this with `networking.extraHosts`, but I think it should be the default. See #1248 for some past discussion.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36261
+base-commit: 33c5d78300b91045a5786fa7b55e0e1d4e905a8c
