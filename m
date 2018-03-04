@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] you-get: 0.4.1025 -> 0.4.1040
-Date: Sun, 04 Mar 2018 18:29:26 +0000
-Message-ID: <36301.closed.1520188166@nixpkgs.nixlore.dev>
-In-Reply-To: <36301@nixpkgs.nixlore.dev>
-References: <36301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome-keyring: add option to enable the daemon as systemd service
+Date: Sun, 04 Mar 2018 18:29:44 +0000
+Message-ID: <36296.c370251668@nixpkgs.nixlore.dev>
+In-Reply-To: <36296@nixpkgs.nixlore.dev>
+References: <36296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36301
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36296#issuecomment-370251668
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+... and we shouldn’t forget to actually register the test :-)
