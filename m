@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cumber" <cumber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk=5Fpixbuf:_2.36.7_=E2=86=92_2.36.11?=
-Date: Sun, 04 Mar 2018 21:57:03 +0000
-Message-ID: <36312.c370267852@nixpkgs.nixlore.dev>
-In-Reply-To: <36312@nixpkgs.nixlore.dev>
-References: <36312@nixpkgs.nixlore.dev>
+Subject: Re: closure-info broken on nixos-rebuild
+Date: Sun, 04 Mar 2018 22:14:47 +0000
+Message-ID: <36268.c370269274@nixpkgs.nixlore.dev>
+In-Reply-To: <36268@nixpkgs.nixlore.dev>
+References: <36268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36312#issuecomment-370267852
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36268#issuecomment-370269274
+X-GitHub-Login: cumber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nitpick: the gtk3 update is in 01bf8381fd7719 also (staging).
+For the record, I've just been able to work around the `nixos-rebuild` blocker by following this procedure:
+
+1. `sudo sudo nix-channel --rollback` to get my nixos channel back to something I can `nixos-rebuild --switch` to
+2. add `nix.package = pkgs.nixUnstable` in my `configuration.nix`
+3. `sudo nixos-rebuild --switch`, so the system nix is now a pre-release version of nix 2.0
+4. remove the `nix.package = pkgs.nixUnstable` from `configuration.nix` again
+5. `sudo nixos-rebuild --switch --upgrade` to update channel and install the stable released nix 2.0
