@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 1.3.0 -> 1.5.2
-Date: Sun, 04 Mar 2018 05:35:45 +0000
-Message-ID: <36270.merged.1520141745@nixpkgs.nixlore.dev>
-In-Reply-To: <36270@nixpkgs.nixlore.dev>
-References: <36270@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpredict:_Added_hamlib_to_buildInputs_to_contro?= =?utf-8?q?l_radios,_and_wrapped_=E2=80=A6?=
+Date: Sun, 04 Mar 2018 05:37:14 +0000
+Message-ID: <36280.c370203667@nixpkgs.nixlore.dev>
+In-Reply-To: <36280@nixpkgs.nixlore.dev>
+References: <36280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36280#issuecomment-370203667
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9a2dfe664c8a60257ccdf3e4f7d211f7daccc63.
+@GrahamcOfBorg build gpredict
