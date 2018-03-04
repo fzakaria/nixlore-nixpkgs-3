@@ -1,40 +1,29 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: 2.18.16 -> 2.18.17
-Date: Sun, 04 Mar 2018 21:12:50 +0000
-Message-ID: <36311.patch.4aaf23a698b9@nixpkgs.nixlore.dev>
-In-Reply-To: <36311@nixpkgs.nixlore.dev>
-References: <36311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gnome3: semi-automated update
+Date: Sun, 04 Mar 2018 21:15:26 +0000
+Message-ID: <36309.c370264715@nixpkgs.nixlore.dev>
+In-Reply-To: <36309@nixpkgs.nixlore.dev>
+References: <36309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36311/commits/4aaf23a698b96cf11b36a4f4389f07d49d03d5ed
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36309#issuecomment-370264715
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36309&attempt_id=f40f6cea-eef1-4861-a826-68d3e0df5c06)
 
-diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
-index c2a09a507cc5..21ee4297599a 100644
---- a/pkgs/applications/gis/qgis/default.nix
-+++ b/pkgs/applications/gis/qgis/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "qgis-2.18.16";
-+  name = "qgis-2.18.17";
- 
-   buildInputs = [ gdal qt4 flex openssl bison proj geos xlibsWrapper sqlite gsl qwt qscintilla
-     fcgi libspatialindex libspatialite postgresql qjson qca2 txt2tags ] ++
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://qgis.org/downloads/${name}.tar.bz2";
--    sha256 = "0d880m013kzi4qiyr27yjx6hzpb652slp66gyqgw9ziw03wy12c9";
-+    sha256 = "1nxwl5lwibbiz9v3qaw3px7iyxg113zr4j8d99yj07mhk2ap082y";
-   };
- 
-   cmakeFlags = stdenv.lib.optional withGrass "-DGRASS_PREFIX7=${grass}/${grass.name}";
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/yyjda7jfdi6kk01kv8asj0q5f2zczakp-rhythmbox-3.4.2/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yyjda7jfdi6kk01kv8asj0q5f2zczakp-rhythmbox-3.4.2/lib  /nix/store/yyjda7jfdi6kk01kv8asj0q5f2zczakp-rhythmbox-3.4.2/libexec  /nix/store/yyjda7jfdi6kk01kv8asj0q5f2zczakp-rhythmbox-3.4.2/bin
+patching script interpreter paths in /nix/store/yyjda7jfdi6kk01kv8asj0q5f2zczakp-rhythmbox-3.4.2
+checking for references to /build in /nix/store/yyjda7jfdi6kk01kv8asj0q5f2zczakp-rhythmbox-3.4.2...
+/nix/store/svab1023gy3z2zdbfimhr4iwglb5wmn8-gexiv2-0.10.8
+/nix/store/yfpcx307i5krg6znidz38cd6mnsarh31-libgee-0.20.1
+/nix/store/859z1klcyr4241rl5km28r854d5x8jvf-libgepub-0.5.3
+/nix/store/yyjda7jfdi6kk01kv8asj0q5f2zczakp-rhythmbox-3.4.2
+/nix/store/7kmqkc2lislacl86fk3b5v75fwfl7hwx-shotwell-0.27.4
+```
