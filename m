@@ -1,61 +1,83 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Guillaume Bouchard" <guillaum.bouchard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] dovecot: 2.3.0 -> 2.3.0.1
-Date: Sun, 04 Mar 2018 14:15:02 +0000
-Message-ID: <36293.patch.515a6ad8437e@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] partio: 1.1.0 -> 2018-03-01
+Date: Sun, 04 Mar 2018 14:15:03 +0000
+Message-ID: <36293.patch.4f031c061b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/515a6ad8437e264ec488ffc7d886c586d9b628df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/4f031c061b2ce0932b82ed7c648c4a4bc09af52b
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://dovecot.org/list/dovecot-news/2018-February/000371.html
-
-CVE-2017-15132 is patched in this release, so the patches were removed.
-They were erroneously referencing CVE-2017-14132, but were indeed patches for CVE-2017-15132.
+- The version 1.1.0 is 6 years old and was not compiling anymore with GCC 7.0
+- Fixed buildInputs / nativeBuildInputs
+- Set platform to linux, it does not work on OSX
 ---
- pkgs/servers/mail/dovecot/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/partio/default.nix | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 6b2adf572175..0060a59d8071 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -8,7 +8,7 @@
- }:
+diff --git a/pkgs/development/libraries/partio/default.nix b/pkgs/development/libraries/partio/default.nix
+index 4f93ed562115..16a987f15e20 100644
+--- a/pkgs/development/libraries/partio/default.nix
++++ b/pkgs/development/libraries/partio/default.nix
+@@ -3,28 +3,26 @@
+ stdenv.mkDerivation rec
+ {
+   name = "partio-${version}";
+-  version = "1.1.0";
++  version = "2018-03-01";
  
- stdenv.mkDerivation rec {
--  name = "dovecot-2.3.0";
-+  name = "dovecot-2.3.0.1";
- 
-   nativeBuildInputs = [ perl pkgconfig ];
-   buildInputs =
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://dovecot.org/releases/2.3/${name}.tar.gz";
--    sha256 = "10c5myzgys866c3x6jdr1s9x9pqnjd5vpyz8z384sph21m3wnq6y";
-+    sha256 = "0lzisrdgrj5qqwjb7bv99mf2aljm568r6g108yisp0s644z2nxxb";
+   src = fetchFromGitHub {
+     owner = "wdas";
+     repo = "partio";
+-    rev = "v${version}";
+-    sha256 = "0z7n5ay21ca7g7xb80v6jmr96x9k7vm7zawawvmx71yj32rg1n34";
++    rev = "8b6ea0d20f1ab77cd7f18390999251e60932de4a";
++    sha256 = "16sdj103v02l2dgq9y9cna9jakafabz9jxzdxsd737ir6wn10ksb";
    };
  
-   preConfigure = ''
-@@ -47,16 +47,6 @@ stdenv.mkDerivation rec {
-     # so we can symlink plugins from several packages there.
-     # The symlinking needs to be done in NixOS.
-     ./2.2.x-module_dir.patch
--    (fetchpatch {
--      name = "CVE-2017-14132_part1.patch";
--      url = https://github.com/dovecot/core/commit/1a29ed2f96da1be22fa5a4d96c7583aa81b8b060.patch;
--      sha256 = "1pcfzxr8xlwbpa7z19grp7mlvdnan6ln8zw74dj4pdmynmlk4aw9";
--    })
--    (fetchpatch {
--      name = "CVE-2017-14132_part2.patch";
--      url = https://github.com/dovecot/core/commit/a9b135760aea6d1790d447d351c56b78889dac22.patch;
--      sha256 = "0082iid5rvjmh003xi9s09jld2rb31hbvni0yai1h1ggbmd5zf8l";
--    })
-   ];
+   outputs = [ "dev" "out" "lib" ];
  
-   configureFlags = [
+-  buildInputs = [ unzip cmake freeglut mesa zlib swig python doxygen xorg.libXi xorg.libXmu ];
++  nativeBuildInputs = [ unzip cmake doxygen ];
++  buildInputs = [ freeglut mesa zlib swig python xorg.libXi xorg.libXmu ];
+ 
+   enableParallelBuilding = true;
+ 
+   buildPhase = ''
+-    sed 's/ADD_LIBRARY (partio /ADD_LIBRARY (partio SHARED /' -i ../src/lib/CMakeLists.txt
+-    CXXFLAGS="-std=c++11" cmake .
+     make partio
+ 
+     mkdir $dev
+-    mkdir -p $lib/lib
+     mkdir $out
+       '';
+ 
+@@ -32,19 +30,16 @@ stdenv.mkDerivation rec
+   # Sexpr support
+ 
+   installPhase = ''
+-    mkdir $dev/lib
+-    mkdir -p $dev/include/partio
+-
+-    mv lib/libpartio.so $lib/lib
+-
+-    mv ../src/lib/* $dev/include/partio
++    make install prefix=$out
++    mkdir $dev/include/partio
++    mv $dev/include/*.h $dev/include/partio
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "C++ (with python bindings) library for easily reading/writing/manipulating common animation particle formats such as PDB, BGEO, PTC";
+     homepage = "https://www.disneyanimation.com/technology/partio.html";
+     license = licenses.bsd3;
+-    platforms = platforms.all;
++    platforms = platforms.linux;
+     maintainers = [ maintainers.guibou ];
+   };
+ }
