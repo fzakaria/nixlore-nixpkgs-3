@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: enable ssh agent sockets
-Date: Sun, 04 Mar 2018 20:02:01 +0000
-Message-ID: <36307.c370258977@nixpkgs.nixlore.dev>
-In-Reply-To: <36307@nixpkgs.nixlore.dev>
-References: <36307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome-keyring: add option to enable the daemon as systemd service
+Date: Sun, 04 Mar 2018 20:03:21 +0000
+Message-ID: <36296.c370259069@nixpkgs.nixlore.dev>
+In-Reply-To: <36296@nixpkgs.nixlore.dev>
+References: <36296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307#issuecomment-370258977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36296#issuecomment-370259069
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 so clang complains about os x standard includes?
+The test could stay though.
