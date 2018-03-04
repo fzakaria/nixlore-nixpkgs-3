@@ -1,79 +1,64 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] openldap module: allow defining contents declaratively
-Date: Sun, 04 Mar 2018 14:15:08 +0000
-Message-ID: <36293.patch.aeef7c91f14b@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] radare2-cutter: 1.1 -> 1.2
+Date: Sun, 04 Mar 2018 14:15:09 +0000
+Message-ID: <36293.patch.664deabf8fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/aeef7c91f14bfbf0db7527acd36fc550cd37ea65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/664deabf8fc0740cf28a44eb2a2de10d2198cc4e
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/openldap.nix | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ .../tools/analysis/radare2-cutter/default.nix | 25 ++-----------------
+ 1 file changed, 2 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-index 9c6b33a16bf1..a67c61eb9949 100644
---- a/nixos/modules/services/databases/openldap.nix
-+++ b/nixos/modules/services/databases/openldap.nix
-@@ -7,6 +7,7 @@ let
-   cfg = config.services.openldap;
-   openldap = pkgs.openldap;
+diff --git a/pkgs/development/tools/analysis/radare2-cutter/default.nix b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+index 3cd1d309e15d..2f82dc0fb8b5 100644
+--- a/pkgs/development/tools/analysis/radare2-cutter/default.nix
++++ b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+@@ -1,39 +1,18 @@
+ { stdenv, fetchFromGitHub, fetchpatch, qmake, pkgconfig, qtbase, qtsvg, radare2 }:
  
-+  dataFile = pkgs.writeText "ldap-contents.ldif" cfg.declarativeContents;
-   configFile = pkgs.writeText "slapd.conf" cfg.extraConfig;
-   configOpts = if cfg.configDir == null then "-f ${configFile}"
-                else "-F ${cfg.configDir}";
-@@ -82,6 +83,34 @@ in
-             '''
-           '';
-       };
-+
-+      declarativeContents = mkOption {
-+        type = with types; nullOr lines;
-+        default = null;
-+        description = ''
-+          Declarative contents for the LDAP database, in LDIF format.
-+
-+          Note a few facts when using it. First, the database
-+          <emphasis>must</emphasis> be stored in the directory defined by
-+          <code>dataDir</code>. Second, all <code>dataDir</code> will be erased
-+          when starting the LDAP server. Third, modifications to the database
-+          are not prevented, they are just dropped on the next reboot of the
-+          server. Finally, performance-wise the database and indexes are rebuilt
-+          on each server startup, so this will slow down server startup,
-+          especially with large databases.
-+        '';
-+        example = ''
-+          dn: dc=example,dc=org
-+          objectClass: domain
-+          dc: example
-+
-+          dn: ou=users,dc=example,dc=org
-+          objectClass = organizationalUnit
-+          ou: users
-+
-+          # ...
-+        '';
-+      };
-     };
+-
+ stdenv.mkDerivation rec {
+   name = "radare2-cutter-${version}";
+-  version = "1.1";
++  version = "1.2";
  
+   src = fetchFromGitHub {
+     owner = "radareorg";
+     repo = "cutter";
+     rev = "v${version}";
+-    sha256 = "02m5sf45n455hn34y7hrqanj830rc5xhz2ppp1z3mzbz0s515pfl";
++    sha256 = "1ph8kvpai7kr7kcqfp0aagvrm098bbh9ygzg5fp8z8y51mwq898g";
    };
-@@ -100,7 +129,13 @@ in
-       preStart = ''
-         mkdir -p /var/run/slapd
-         chown -R "${cfg.user}:${cfg.group}" /var/run/slapd
-+        ${optionalString (cfg.declarativeContents != null) ''
-+          rm -Rf "${cfg.dataDir}"
-+        ''}
-         mkdir -p "${cfg.dataDir}"
-+        ${optionalString (cfg.declarativeContents != null) ''
-+          ${openldap.out}/bin/slapadd ${configOpts} -l ${dataFile}
-+        ''}
-         chown -R "${cfg.user}:${cfg.group}" "${cfg.dataDir}"
-       '';
-       serviceConfig.ExecStart =
+ 
+   postUnpack = "export sourceRoot=$sourceRoot/src";
+ 
+-  patches = [
+-    # Fixup version number :D
+-    (fetchpatch {
+-      url = "https://github.com/radareorg/cutter/commit/69506b64600df632afdca8b680baa7d946c78644.patch";
+-      sha256 = "0ks3ixz8bycjcfi26bd0p6z7qaplhq00alw44hsfzpdm4bmr01x0";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/radareorg/cutter/commit/8b52c66f4f0091cd9d97389b32aa519c2c602e2b.patch";
+-      sha256 = "0wcdn35lx2943pfzm7mkg4sr82pm0qz3yxf74m8fxbd70s3w0gkm";
+-    })
+-
+-    # case-insensitive filtering
+-    (fetchpatch {
+-      url = "https://github.com/radareorg/cutter/commit/0ebd34370bcaed00000168147572bb78106eeab1.patch";
+-      sha256 = "0sc50jwhncfnd2i5mlyld4dbdzi2ws7nh4yglkhlap9l9h1jxn20";
+-    })
+-  ];
+-
+-  patchFlags = [ "-p2" ];
+-
+   nativeBuildInputs = [ qmake pkgconfig ];
+   buildInputs = [ qtbase qtsvg radare2 ];
+ 
