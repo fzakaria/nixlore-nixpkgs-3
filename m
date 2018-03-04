@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: init at 5.14.7
-Date: Sun, 04 Mar 2018 20:46:02 +0000
-Message-ID: <35354.c370262474@nixpkgs.nixlore.dev>
-In-Reply-To: <35354@nixpkgs.nixlore.dev>
-References: <35354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valentina: init at 0.6.0.0a
+Date: Sun, 04 Mar 2018 20:46:41 +0000
+Message-ID: <35473.c370262530@nixpkgs.nixlore.dev>
+In-Reply-To: <35473@nixpkgs.nixlore.dev>
+References: <35473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35354#issuecomment-370262474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35473#issuecomment-370262530
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35354&attempt_id=2f8fb79f-0554-47be-8fd6-9b90ef4637fe)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35473&attempt_id=113c356b-89a9-499c-92f0-246bff08460d)
 
 Partial log (click to expand)
 ```
-Package ‘insomnia-5.14.7’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/web/insomnia/default.nix:60 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking /nix/store/vb32fyf77n9qrpz1k68d00pygxqanpig-valentina-0.6.0.0a/lib/libqmuparser.so.2.6.0
+gzipping man pages under /nix/store/vb32fyf77n9qrpz1k68d00pygxqanpig-valentina-0.6.0.0a/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vb32fyf77n9qrpz1k68d00pygxqanpig-valentina-0.6.0.0a/lib  /nix/store/vb32fyf77n9qrpz1k68d00pygxqanpig-valentina-0.6.0.0a/bin
+patching script interpreter paths in /nix/store/vb32fyf77n9qrpz1k68d00pygxqanpig-valentina-0.6.0.0a
+checking for references to /build in /nix/store/vb32fyf77n9qrpz1k68d00pygxqanpig-valentina-0.6.0.0a...
+postPatchMkspecs
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/vb32fyf77n9qrpz1k68d00pygxqanpig-valentina-0.6.0.0a
 ```
