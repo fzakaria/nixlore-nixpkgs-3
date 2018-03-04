@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
-Date: Sun, 04 Mar 2018 14:33:08 +0000
-Message-ID: <36108.c370233691@nixpkgs.nixlore.dev>
-In-Reply-To: <36108@nixpkgs.nixlore.dev>
-References: <36108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome-keyring: add option to enable the daemon as systemd service
+Date: Sun, 04 Mar 2018 14:33:17 +0000
+Message-ID: <36296.rc172050698@nixpkgs.nixlore.dev>
+In-Reply-To: <36296.patch.9994c094ca1f@nixpkgs.nixlore.dev>
+References: <36296@nixpkgs.nixlore.dev> <36296.patch.9994c094ca1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-370233691
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36296#discussion_r172050698
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36108&attempt_id=bef9528f-7ce6-41e2-948f-cf45a77b5e41)
+> diff --git a/nixos/tests/gnome-keyring.nix b/nixos/tests/gnome-keyring.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  meta.maintainers = with pkgs.stdenv.lib.maintainers; [ ma27 ];
+> +
+> +  nodes.machine = {
+> +    imports = [ ./common/x11.nix ./common/user-account.nix ];
+> +    services.xserver.displayManager.auto.user = "bob";
+> +
+> +    services.gnome3.gnome-keyring.enable = true;
+> +    services.gnome3.gnome-keyring.enableService = true;
 
-Partial log (click to expand)
-```
-running build_ext
-make: 'libminiupnpc.a' is up to date.
-copying build/lib.linux-aarch64-2.7/miniupnpc.so ->
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/n69ks4gzqa1dpdgi342ii5qcc9ky0x6i-python2.7-miniupnpc-2.0.2
-/nix/store/kak4aq39myy2qwnwywk906cl5il77mfa-python3.6-miniupnpc-2.0.2
-```
+It looks a bit weird that a user has to enable both. Maybe gnome should explicitly disable the service, so the user do not has to care about it.
