@@ -1,34 +1,49 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] Don't try hashed mirrors in the installer test
-Date: Sun, 04 Mar 2018 14:14:33 +0000
-Message-ID: <36293.patch.ceb0a28e8c2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] deepin: add meta package for the Deepin Desktop Environment (DDE)
+Date: Sun, 04 Mar 2018 14:14:34 +0000
+Message-ID: <36293.patch.6717617247b4@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/ceb0a28e8c2d3f3bd0f57dda74f185a570522ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/6717617247b4e8a436d714fb31de06b28f909622
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/installer.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/desktops/deepin/default.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/default.nix
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 3e49c5b96682..c12919540a30 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -243,6 +243,11 @@ let
-               ++ optionals (bootLoader == "grub" && grubVersion == 2) [ pkgs.grub2 pkgs.grub2_efi ];
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+new file mode 100644
+index 000000000000..b2a98f85652b
+--- /dev/null
++++ b/pkgs/desktops/deepin/default.nix
+@@ -0,0 +1,10 @@
++{ pkgs, newScope }:
++
++let
++  callPackage = newScope self;
++
++  self = rec {
++  
++  };
++
++in self
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e92cac440e93..60a09473126f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19201,6 +19201,8 @@ with pkgs;
  
-             nix.binaryCaches = mkForce [ ];
-+            nix.extraOptions =
-+              ''
-+                hashed-mirrors =
-+                connect-timeout = 1
-+              '';
-           };
+   clearlooks-phenix = callPackage ../misc/themes/clearlooks-phenix { };
  
-       };
++  deepin = recurseIntoAttrs (callPackage ../desktops/deepin { });
++
+   enlightenment = recurseIntoAttrs (callPackage ../desktops/enlightenment {
+     callPackage = newScope pkgs.enlightenment;
+   });
