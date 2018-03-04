@@ -1,31 +1,15 @@
-From: "Luke Adams" <luke.adams@belljar.io>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] prl-tools: assert linux kernel version < 4.15
-Date: Sun, 04 Mar 2018 14:15:19 +0000
-Message-ID: <36293.patch.552105d50269@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] Merge pull request #29307 from mickours/pass-tomb-plugin
+Date: Sun, 04 Mar 2018 14:15:20 +0000
+Message-ID: <36293.patch.da3b11c1cd7c@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/552105d5026967d89d5f6165cb00db8187eb59d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/da3b11c1cd7cfb471e91894b157037023e65c9cf
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/prl-tools/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/prl-tools/default.nix b/pkgs/os-specific/linux/prl-tools/default.nix
-index b2ebab447e10..000d11af87d1 100644
---- a/pkgs/os-specific/linux/prl-tools/default.nix
-+++ b/pkgs/os-specific/linux/prl-tools/default.nix
-@@ -6,6 +6,8 @@
- }:
- 
- assert (!libsOnly) -> kernel != null;
-+# Disable for kernels 4.15 and above due to compatibility issues
-+assert kernel != null -> stdenv.lib.versionOlder kernel.version "4.15";
- 
- let xorgFullVer = (builtins.parseDrvName xorg.xorgserver.name).version;
-     xorgVer = lib.concatStringsSep "." (lib.take 2 (lib.splitString "." xorgFullVer));
+[nixlore: commit da3b11c1cd7cfb471e91894b157037023e65c9cf is a merge and has no patch of its own.]
