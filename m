@@ -1,15 +1,29 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: 1.18.0 -> 1.20.0
-Date: Sun, 04 Mar 2018 17:57:49 +0000
-Message-ID: <35801.merged.1520186269@nixpkgs.nixlore.dev>
-In-Reply-To: <35801@nixpkgs.nixlore.dev>
-References: <35801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newt: 0.52.15 -> 0.52.20
+Date: Sun, 04 Mar 2018 18:03:52 +0000
+Message-ID: <35919.c370249661@nixpkgs.nixlore.dev>
+In-Reply-To: <35919@nixpkgs.nixlore.dev>
+References: <35919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35801
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35919#issuecomment-370249661
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 59e58f7aa16f8197d5d7ba4cd0eec9f0b7807fe6.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35919&attempt_id=d59505f1-f0ff-4189-acb8-b15024c6fd94)
+
+Partial log (click to expand)
+```
+Package ‘newt-0.52.20’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/newt/default.nix:31 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
