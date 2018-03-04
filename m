@@ -1,15 +1,15 @@
-From: "mfiano" <mfiano@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-gpt-auto-generator fails when switching configurations
-Date: Sun, 04 Mar 2018 04:51:17 +0000
-Message-ID: <35681.c370202008@nixpkgs.nixlore.dev>
-In-Reply-To: <35681@nixpkgs.nixlore.dev>
-References: <35681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 2.1.0 -> 3.1.1
+Date: Sun, 04 Mar 2018 06:14:41 +0000
+Message-ID: <35922.merged.1520144081@nixpkgs.nixlore.dev>
+In-Reply-To: <35922@nixpkgs.nixlore.dev>
+References: <35922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35681#issuecomment-370202008
-X-GitHub-Login: mfiano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35922
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arximboldi That someone he was referring to was me :) To get rid of the error on the terminal when doing a switch, you can set the boot parameter `systemd.gpt_auto=0` as well
+Merged into master as d8bc997dbe102fba9be39c7bc67e9e364859c961.
