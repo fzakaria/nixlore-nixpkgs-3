@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
-Date: Sun, 04 Mar 2018 12:50:37 +0000
-Message-ID: <36108.c370226840@nixpkgs.nixlore.dev>
-In-Reply-To: <36108@nixpkgs.nixlore.dev>
-References: <36108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gixy: 0.1.8 -> 0.1.9
+Date: Sun, 04 Mar 2018 13:01:37 +0000
+Message-ID: <36286.rc172048026@nixpkgs.nixlore.dev>
+In-Reply-To: <36286.rc172045841@nixpkgs.nixlore.dev>
+References: <36286@nixpkgs.nixlore.dev> <36286.rc172045841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-370226840
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36286#discussion_r172048026
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36108&attempt_id=43933d92-1d76-4cea-9585-a0ea47b03a49)
+> diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
+> @@ -11,7 +11,7 @@ python.pkgs.buildPythonApplication rec {
+>      owner = "yandex";
+>      repo = "gixy";
+>      rev = "v${version}";
+> -    sha256 = "0dg8j8pqlzdvmyfkphrizfqzggr64npb9mnm1dcwm6c3z6k2b0ii";
+> +    sha256 = "11aps8a8xg1nlw36jgrmnaf38imfz2rj67wnlalrrsqb616xipcv";
+>    };
 
-Partial log (click to expand)
-```
-tests/components/test_introduction.py .                                  [ 72%]
-tests/components/test_logger.py ....                                     [ 75%]
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ......                            [ 81%]
-tests/components/test_system_log.py ...............                      [ 91%]
-tests/components/test_websocket_api.py ..............                    [100%]
-
-========================= 160 passed in 27.41 seconds ==========================
-/nix/store/rvjmvknsfp5x6dx137djk0f3yrf0ja6j-appdaemon-3.0.0b3
-/nix/store/8q7xpj7iy4504fvdgfj04gycdxv5dq8x-homeassistant-0.63.3
-```
+Thank's for the hint, it is also available from pypi :+1:
