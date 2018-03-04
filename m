@@ -1,45 +1,54 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] Move creation of /root to the activation script
-Date: Sun, 04 Mar 2018 14:13:54 +0000
-Message-ID: <36293.patch.cc0caac098b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] l2tp: 1.2.4 -> 1.2.8
+Date: Sun, 04 Mar 2018 14:13:55 +0000
+Message-ID: <36293.patch.11a9e1c3c0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/cc0caac098b56b67300778c8a1738f8a16e08442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/11a9e1c3c0b2595ea37b8812736427ffb32a0787
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...so it appears in a new installation before rebooting the system.
----
- nixos/modules/config/users-groups.nix     | 2 ++
- nixos/modules/system/boot/stage-2-init.sh | 1 -
- 2 files changed, 2 insertions(+), 1 deletion(-)
+the new version brings a new panel in IPsec settings which allows to
+reenable old algorithms for IPsec phases 1/2 (dropped in recent libreswan/strongswan etc).
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index c1102d558101..92670ba31f50 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -533,6 +533,8 @@ in {
-           -I${pkgs.perlPackages.FileSlurp}/lib/perl5/site_perl \
-           -I${pkgs.perlPackages.JSON}/lib/perl5/site_perl \
-           ${./update-users-groups.pl} ${spec}
+Also updates the homepage with the new one.
+---
+ pkgs/tools/networking/network-manager/l2tp.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/network-manager/l2tp.nix b/pkgs/tools/networking/network-manager/l2tp.nix
+index b40afa605e3b..f8047abe1bd6 100644
+--- a/pkgs/tools/networking/network-manager/l2tp.nix
++++ b/pkgs/tools/networking/network-manager/l2tp.nix
+@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     sed -i -e 's%"\(/usr/sbin\|/usr/pkg/sbin\|/usr/local/sbin\)/[^"]*",%%g' ./src/nm-l2tp-service.c
+ 
++    substituteInPlace ./Makefile.am \
++      --replace '$(sysconfdir)/dbus-1/system.d' "$out/etc/dbus-1/system.d"
 +
-+        install -m 0700 -d /root
-       '';
+     substituteInPlace ./src/nm-l2tp-service.c \
+       --replace /sbin/ipsec  ${strongswan}/bin/ipsec \
+       --replace /sbin/xl2tpd ${xl2tpd}/bin/xl2tpd
+@@ -38,11 +41,16 @@ stdenv.mkDerivation rec {
+   ];
  
-     # for backwards compatibility
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index 46aed44bf10f..9d2c580d62a7 100644
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -82,7 +82,6 @@ ln -s /proc/mounts /etc/mtab
- mkdir -m 01777 -p /tmp
- mkdir -m 0755 -p /var/{log,lib,db} /nix/var /etc/nixos/ \
-     /run/lock /home /bin # for the /bin/sh symlink
--install -m 0700 -d /root
+   enableParallelBuilding = true;
++  configureFlags = [
++    "--with-gnome=${if withGnome then "yes" else "no"}"
++    "--localstatedir=/var"
++  ] ;
++
  
- 
- # Miscellaneous boot time cleanup.
+   meta = with stdenv.lib; {
+     description = "L2TP plugin for NetworkManager";
+     inherit (networkmanager.meta) platforms;
+-    homepage = https://github.com/nm-l2tp/network-manager-l2tp;
++    homepage = http://github.com/nm-l2tp/network-manager-l2tp;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ abbradar obadz ];
+   };
