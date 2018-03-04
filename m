@@ -1,52 +1,80 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] libftdi: enable async mode
-Date: Sun, 04 Mar 2018 14:14:51 +0000
-Message-ID: <36293.patch.0339dc5fae62@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] tlaplus: init at 1.5.6
+Date: Sun, 04 Mar 2018 14:14:52 +0000
+Message-ID: <36293.patch.7270f2139ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/0339dc5fae62253c3554619daf9ed01fe2fa4779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/7270f2139ae75815fab81e7db7b61385cf07396e
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, async mode for libftdi 0.20 is allegedly disabled when using
-libusb-compat wrappers, as libftdi does not really support libftdi 1.x. Because
-we only ship libusb-compat, this would normally make async mode completely
-unavailable.
-
-Except distributions like Ubuntu just disable this check completely! See this
-patch from Launchpad:
-
-https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/trusty/libftdi/trusty/view/head:/debian/patches/04_async_mode.diff
-
-In the spirit of good competition (and feature parity for software that
-*doesn't* support the synchronous mode, thanks to Ubuntu silently ensuring
-their async-only paths work) we enable this just the same.
-
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/libraries/libftdi/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../science/logic/tlaplus/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/tlaplus/default.nix
 
-diff --git a/pkgs/development/libraries/libftdi/default.nix b/pkgs/development/libraries/libftdi/default.nix
-index 2f499d3af87f..fff760c55191 100644
---- a/pkgs/development/libraries/libftdi/default.nix
-+++ b/pkgs/development/libraries/libftdi/default.nix
-@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
- 
-   # Hack to avoid TMPDIR in RPATHs.
-   preFixup = ''rm -rf "$(pwd)" '';
-+  configureFlags = [ "--with-async-mode" ];
+diff --git a/pkgs/applications/science/logic/tlaplus/default.nix b/pkgs/applications/science/logic/tlaplus/default.nix
+new file mode 100644
+index 000000000000..b1eb171b20b1
+--- /dev/null
++++ b/pkgs/applications/science/logic/tlaplus/default.nix
+@@ -0,0 +1,40 @@
++{ stdenv, fetchFromGitHub, makeWrapper
++, jdk, jre, ant
++}:
 +
-+  # allow async mode. from ubuntu. see:
-+  #   https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/trusty/libftdi/trusty/view/head:/debian/patches/04_async_mode.diff
-+  patchPhase = ''
-+    substituteInPlace ./src/ftdi.c \
-+      --replace "ifdef USB_CLASS_PTP" "if 0"
++stdenv.mkDerivation rec {
++  name = "tlaplus-${version}";
++  version = "1.5.6";
++
++  src = fetchFromGitHub {
++    owner  = "tlaplus";
++    repo   = "tlaplus";
++    rev    = "refs/tags/v${version}";
++    sha256 = "0966mvgxamknj4hsp980qbxwda886w1dv309kn7isxn0420lfv4f";
++  };
++
++  buildInputs = [ makeWrapper jdk ant ];
++
++  buildPhase = "ant -f tlatools/customBuild.xml compile dist";
++  installPhase = ''
++    mkdir -p $out/share/java $out/bin
++    cp tlatools/dist/*.jar $out/share/java
++
++    makeWrapper ${jre}/bin/java $out/bin/tlc2 \
++      --add-flags "-cp $out/share/java/tla2tools.jar tlc2.TLC"
++    makeWrapper ${jre}/bin/java $out/bin/tla2sany \
++      --add-flags "-cp $out/share/java/tla2tools.jar tla2sany.SANY"
++    makeWrapper ${jre}/bin/java $out/bin/pcal \
++      --add-flags "-cp $out/share/java/tla2tools.jar pcal.trans"
++    makeWrapper ${jre}/bin/java $out/bin/tla2tex \
++      --add-flags "-cp $out/share/java/tla2tools.jar tla2tex.TLA"
 +  '';
++
++  meta = {
++    description = "An algorithm specification language with model checking tools";
++    homepage    = http://lamport.azurewebsites.net/tla/tla.html;
++    license     = stdenv.lib.licenses.mit;
++    platforms   = stdenv.lib.platforms.unix;
++    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65b5b4e4d70d..a2b4239314a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19725,6 +19725,8 @@ with pkgs;
+   z3_4_5_0 = callPackage ../applications/science/logic/z3/4.5.0.nix {};
+   z3 = callPackage ../applications/science/logic/z3 { python = python2; };
  
-   meta = {
-     description = "A library to talk to FTDI chips using libusb";
++  tlaplus = callPackage ../applications/science/logic/tlaplus {};
++
+   aiger = callPackage ../applications/science/logic/aiger {};
+ 
+   avy = callPackage ../applications/science/logic/avy {};
