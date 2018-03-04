@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openresty: 1.9.3.1 -> 1.13.6.1
-Date: Sun, 04 Mar 2018 15:19:31 +0000
-Message-ID: <36289.c370237120@nixpkgs.nixlore.dev>
-In-Reply-To: <36289@nixpkgs.nixlore.dev>
-References: <36289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 10.4.0 -> 10.5.0
+Date: Sun, 04 Mar 2018 15:35:45 +0000
+Message-ID: <36298.merged.1520177745@nixpkgs.nixlore.dev>
+In-Reply-To: <36298@nixpkgs.nixlore.dev>
+References: <36298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36289#issuecomment-370237120
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36298
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package should also build on darwin, I've removed linux restriction.
+Merged into master as f51d9e399e64325774eec988586d85506ba9ef5e.
