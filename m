@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin-icon-theme: move to deepin meta package
-Date: Sun, 04 Mar 2018 03:38:52 +0000
-Message-ID: <36277.c370199426@nixpkgs.nixlore.dev>
-In-Reply-To: <36277@nixpkgs.nixlore.dev>
-References: <36277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: rename maintainers-list.nix into maintainers/maintainer-list.nix
+Date: Sun, 04 Mar 2018 03:39:02 +0000
+Message-ID: <36275.c370199432@nixpkgs.nixlore.dev>
+In-Reply-To: <36275@nixpkgs.nixlore.dev>
+References: <36275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36277#issuecomment-370199426
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36275#issuecomment-370199432
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+All the things evaluate here. @grahamc or @Profpatsch can you pick up two top commits from here to master? I will then rebase to clean this up to match the topic.
