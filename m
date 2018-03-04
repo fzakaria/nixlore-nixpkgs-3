@@ -1,42 +1,48 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gecode_3: use bash to run "configure", fix error
-Date: Sun, 04 Mar 2018 14:14:38 +0000
-Message-ID: <36293.patch.fbaa334bcdfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] parallels: add `autoMountShares` option
+Date: Sun, 04 Mar 2018 14:14:39 +0000
+Message-ID: <36293.patch.2c5efdbec46e@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/fbaa334bcdfa59ca7603bcc9694d2aa3b7d5e8f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/2c5efdbec46ea4773a659261496a97cca54cbffc
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error:
-
-/configure: ./configure.lineno: line 11561: syntax error: unexpected "("
 ---
- pkgs/development/libraries/gecode/3.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/parallels-guest.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gecode/3.nix b/pkgs/development/libraries/gecode/3.nix
-index a0f3dc636f92..db2b14d71fdb 100644
---- a/pkgs/development/libraries/gecode/3.nix
-+++ b/pkgs/development/libraries/gecode/3.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, perl }:
-+{ stdenv, fetchurl, bash, perl }:
+diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
+index fc0409e9ec77..e3b28780ed6b 100644
+--- a/nixos/modules/virtualisation/parallels-guest.nix
++++ b/nixos/modules/virtualisation/parallels-guest.nix
+@@ -22,6 +22,16 @@ in
+         '';
+       };
  
- stdenv.mkDerivation rec {
-   name = "gecode-${version}";
-@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "0k45jas6p3cyldgyir1314ja3174sayn2h2ly3z9b4dl3368pk77";
++      autoMountShares = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Control prlfsmountd service. When this service is running, shares can not be manually
++          mounted through `mount -t prl_fs ...` as this service will remount and trample any set options.
++          Recommended to enable for simple file sharing, but extended share use such as for code should
++          disable this to manually mount shares.
++        '';
++      };
+     };
+ 
    };
+@@ -67,7 +77,7 @@ in
+       };
+     };
  
--  buildInputs = [ perl ];
-+  nativeBuildInputs = [ bash perl ];
-+
-+  preConfigure = "patchShebangs configure";
- 
-   meta = with stdenv.lib; {
-     license = licenses.mit;
+-    systemd.services.prlfsmountd = {
++    systemd.services.prlfsmountd = mkIf config.hardware.parallels.autoMountShares {
+       description = "Parallels Shared Folders Daemon";
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = rec {
