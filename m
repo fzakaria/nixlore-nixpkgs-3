@@ -1,17 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: enable ssh agent sockets
-Date: Sun, 04 Mar 2018 19:57:32 +0000
-Message-ID: <36307.c370258620@nixpkgs.nixlore.dev>
-In-Reply-To: <36307@nixpkgs.nixlore.dev>
-References: <36307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome-keyring: add option to enable the daemon as systemd service
+Date: Sun, 04 Mar 2018 19:58:10 +0000
+Message-ID: <36296.c370258685@nixpkgs.nixlore.dev>
+In-Reply-To: <36296@nixpkgs.nixlore.dev>
+References: <36296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307#issuecomment-370258620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36296#issuecomment-370258685
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am mainly interested in macOS:
-
-@GrahamcOfBorg build keepassx-community
+@GrahamcOfBorg eval
