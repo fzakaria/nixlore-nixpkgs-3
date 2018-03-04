@@ -1,38 +1,50 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "Sven Keidel" <svenkeidel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vcvrack: init at 0.5.1
-Date: Sun, 04 Mar 2018 13:06:23 +0000
-Message-ID: <36291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rtaudio: 4.1.2 -> 5.0.0
+Date: Sun, 04 Mar 2018 13:06:24 +0000
+Message-ID: <36291.patch.ce7d5a5e93ac@nixpkgs.nixlore.dev>
+In-Reply-To: <36291@nixpkgs.nixlore.dev>
+References: <36291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36291/commits/ce7d5a5e93ac8e7b05a1f0fab95cdc1c2315a0c7
 X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Hi, I ported [VCVRack ](https://vcvrack.com/), an open-source modular synthesizer, to Nixos. It is pretty cool, you should check it out. I'm open for suggestion how to improve the packaging code.
-
-###### Things done
-I created a function `vcvrackWithPlugins`, which can be found in `pkgs/applications/audio/vcvrack/default.nix` that takes a list of plugins (modules for the synthesizer) and creates derivation for VCVRack with all specified plugins.
-
-###### Changes to nixpkgs
-I had to update `rtaudio` and `rtmidi` to the latest versions. Furthermore, VCVRack depends on a not release version of GLFW, for which I created a new expressions `glfw_3_3_prerelease`. This expression can be removed after GLFW releases version 3.3.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/audio/rtaudio/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-/CC rtaudio, rtmidi maintainer: @magnetophon
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36291
-base-commit: a381e988babab6f22b35601dcddf91d295f7550d
+diff --git a/pkgs/development/libraries/audio/rtaudio/default.nix b/pkgs/development/libraries/audio/rtaudio/default.nix
+index 326572996b48..532bc549d3fe 100644
+--- a/pkgs/development/libraries/audio/rtaudio/default.nix
++++ b/pkgs/development/libraries/audio/rtaudio/default.nix
+@@ -1,23 +1,24 @@
+ { stdenv, fetchFromGitHub, autoconf, automake, libtool, libjack2,  alsaLib, rtmidi }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.1.2";
++  version = "5.0.0";
+   name = "rtaudio-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "thestk";
+     repo = "rtaudio";
+     rev = "${version}";
+-    sha256 = "09j84l9l3q0g238z5k89rm8hgk0i1ir8917an7amq474nwjp80pq";
++    sha256 = "0jkqnhc2pq31nmq4daxhmqdjgv2qi4ib27hwms2r5zhnmvvzlr67";
+   };
+ 
+   buildInputs = [ autoconf automake libtool libjack2 alsaLib rtmidi ];
+ 
+   preConfigure = ''
+     ./autogen.sh --no-configure
+-    ./configure
+   '';
+ 
++  configureFlags = [ "--with-alsa" "--with-jack" ];
++
+   meta = {
+     description = "A set of C++ classes that provide a cross platform API for realtime audio input/output";
+     homepage =  http://www.music.mcgill.ca/~gary/rtaudio/;
