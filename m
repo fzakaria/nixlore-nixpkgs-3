@@ -1,13 +1,13 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] meson: fix rpath fixup
-Date: Sun, 04 Mar 2018 21:40:25 +0000
-Message-ID: <35513.rc172065724@nixpkgs.nixlore.dev>
-In-Reply-To: <35513.patch.de910a040b64@nixpkgs.nixlore.dev>
-References: <35513@nixpkgs.nixlore.dev> <35513.patch.de910a040b64@nixpkgs.nixlore.dev>
+Date: Sun, 04 Mar 2018 21:58:50 +0000
+Message-ID: <35513.rc172066377@nixpkgs.nixlore.dev>
+In-Reply-To: <35513.rc172065724@nixpkgs.nixlore.dev>
+References: <35513@nixpkgs.nixlore.dev> <35513.rc172065724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#discussion_r172065724
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#discussion_r172066377
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +-        if len(paths) < len(install_rpath):
 > +-            padding = 'X' * (len(install_rpath) - len(paths))
 
-Shouldn't hardcode `/nix/store` here, rather `substituteAll` the `$NIX_STORE` shell variable here.
+Do you mean `substituteAll`ing `builtins.storePath`, or reading `NIX_STORE` environment variable at runtime?
