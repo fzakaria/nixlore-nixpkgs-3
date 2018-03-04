@@ -1,21 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] numix-icon-theme-circle,numix-icon-theme-square: 17-12-25 -> 18-02-16, build GTK icon cache
-Date: Sun, 04 Mar 2018 12:05:38 +0000
-Message-ID: <36284.c370223818@nixpkgs.nixlore.dev>
-In-Reply-To: <36284@nixpkgs.nixlore.dev>
-References: <36284@nixpkgs.nixlore.dev>
+Subject: Re: closure-info broken on nixos-rebuild
+Date: Sun, 04 Mar 2018 12:20:47 +0000
+Message-ID: <36268.c370224790@nixpkgs.nixlore.dev>
+In-Reply-To: <36268@nixpkgs.nixlore.dev>
+References: <36268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36284#issuecomment-370223818
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36268#issuecomment-370224790
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36284&attempt_id=9bde125c-302b-4e2f-8072-788d70805fa9)
-
-Partial log (click to expand)
-```
-/nix/store/cs5vrfa8fkhxihili03snyskflq3xsph-numix-icon-theme-circle-18-02-16
-/nix/store/zbm231nbggch77z7fr6mg1603wya7f33-numix-icon-theme-square-18-02-16
-```
+Yes, of course, I'm sorry :-)
