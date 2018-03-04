@@ -1,17 +1,29 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
-Date: Sun, 04 Mar 2018 19:33:06 +0000
-Message-ID: <35557.c370256662@nixpkgs.nixlore.dev>
-In-Reply-To: <35557@nixpkgs.nixlore.dev>
-References: <35557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdvbpsi: 0.2.2 -> 1.3.2
+Date: Sun, 04 Mar 2018 19:42:21 +0000
+Message-ID: <35760.c370257459@nixpkgs.nixlore.dev>
+In-Reply-To: <35760@nixpkgs.nixlore.dev>
+References: <35760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#issuecomment-370256662
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35760#issuecomment-370257459
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-requirements.txt is generated from requirements.in which has fewer constraints and hopefully only direct dependencies. Would "mv requirements.in requirements.txt" before building be useful?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35760&attempt_id=d2e3d881-8a66-477c-a027-33f0a970ccd5)
 
-Flexget developers made this change due to dependency issues of their own: Flexget/Flexget#1867
+Partial log (click to expand)
+```
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/bin/svlc: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/bin/cvlc: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/bin/nvlc: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/bin/qvlc: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/bin/rvlc: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/share/vlc/utils/gnome-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/share/vlc/utils/audio-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8/share/vlc/utils/video-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-vlc-2.2.8.drv-0 in /nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8...
+/nix/store/1xbvyl5gn4727xm2ws7dhyrn3ps737af-vlc-2.2.8
+```
