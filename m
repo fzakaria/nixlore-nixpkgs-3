@@ -1,49 +1,29 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass-otp: 1.0.0 -> 1.1.0
-Date: Sun, 04 Mar 2018 20:18:14 +0000
-Message-ID: <36308.patch.20476cdf9322@nixpkgs.nixlore.dev>
-In-Reply-To: <36308@nixpkgs.nixlore.dev>
-References: <36308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
+Date: Sun, 04 Mar 2018 20:21:39 +0000
+Message-ID: <36108.c370260589@nixpkgs.nixlore.dev>
+In-Reply-To: <36108@nixpkgs.nixlore.dev>
+References: <36108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36308/commits/20476cdf9322d7fafacabe09583736d5a3d4819a
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-370260589
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pass-otp/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36108&attempt_id=c38e1ebf-3564-42a5-a222-b0450b11b0bf)
 
-diff --git a/pkgs/tools/security/pass-otp/default.nix b/pkgs/tools/security/pass-otp/default.nix
-index 327a9680f980..7f0f44bdfa44 100644
---- a/pkgs/tools/security/pass-otp/default.nix
-+++ b/pkgs/tools/security/pass-otp/default.nix
-@@ -1,12 +1,13 @@
- { stdenv, pass, fetchFromGitHub, oathToolkit }:
--stdenv.mkDerivation {
--  name = "pass-otp";
-+stdenv.mkDerivation rec {
-+  name = "pass-otp-${version}";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "tadfisher";
-     repo = "pass-otp";
--    rev = "f2feb3082324a91089782af9b7fbb71d34aa213d";
--    sha256 = "0iklvcfgw1320dggdr02lq3bc7xvnd2934l1w9kkjpbsfmhs955c";
-+    rev = "v${version}";
-+    sha256 = "1cgj4zc8fq88n3h6c0vkv9i5al785mdprpgpbv5m22dz9p1wqvbb";
-   };
- 
-   buildInputs = [ pass oathToolkit ];
-@@ -23,7 +24,7 @@ stdenv.mkDerivation {
-     description = "A pass extension for managing one-time-password (OTP) tokens";
-     homepage = https://github.com/tadfisher/pass-otp;
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ jwiegley ];
-+    maintainers = with maintainers; [ jwiegley tadfisher ];
-     platforms = platforms.unix;
-   };
- }
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/7xdkq554pzdcl1gf02gzwirfcig2zr06-appdaemon-3.0.0b4
+strip is /nix/store/ki5nz16mh8h8qngsxi6wfr38ifzi064i-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7xdkq554pzdcl1gf02gzwirfcig2zr06-appdaemon-3.0.0b4/lib  /nix/store/7xdkq554pzdcl1gf02gzwirfcig2zr06-appdaemon-3.0.0b4/bin 
+patching script interpreter paths in /nix/store/7xdkq554pzdcl1gf02gzwirfcig2zr06-appdaemon-3.0.0b4
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+checking for references to /tmp/nix-build-appdaemon-3.0.0b4.drv-0 in /nix/store/7xdkq554pzdcl1gf02gzwirfcig2zr06-appdaemon-3.0.0b4...
+wrapping `/nix/store/7xdkq554pzdcl1gf02gzwirfcig2zr06-appdaemon-3.0.0b4/bin/appdaemon'...
+```
