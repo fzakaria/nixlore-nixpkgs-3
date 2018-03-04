@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
-Date: Sun, 04 Mar 2018 20:25:21 +0000
-Message-ID: <36108.c370260888@nixpkgs.nixlore.dev>
-In-Reply-To: <36108@nixpkgs.nixlore.dev>
-References: <36108@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] gnome3: semi-automated update
+Date: Sun, 04 Mar 2018 20:27:46 +0000
+Message-ID: <36309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-370260888
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36309
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36108&attempt_id=ffd64e54-2c17-45e4-a199-23bbf6624988)
+###### Motivation for this change
+Update
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/1f08p6qifm56d2b1g26j293y78rj5p1q-appdaemon-3.0.0b4
-head: error writing 'standard output': Broken pipe
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-checking for references to /build in /nix/store/1f08p6qifm56d2b1g26j293y78rj5p1q-appdaemon-3.0.0b4...
-wrapping `/nix/store/1f08p6qifm56d2b1g26j293y78rj5p1q-appdaemon-3.0.0b4/bin/appdaemon'...
-/nix/store/1f08p6qifm56d2b1g26j293y78rj5p1q-appdaemon-3.0.0b4
-/nix/store/8q7xpj7iy4504fvdgfj04gycdxv5dq8x-homeassistant-0.63.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36309
+base-commit: 0f2dc6c209d6a5859ea2b3909176d2eade25dcca
