@@ -1,46 +1,61 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] idea: add `libsecret` to the library path
-Date: Sun, 04 Mar 2018 14:15:06 +0000
-Message-ID: <36293.patch.a38466a340c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] openldap module: cleanup
+Date: Sun, 04 Mar 2018 14:15:07 +0000
+Message-ID: <36293.patch.cca9ec2a6649@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/a38466a340c88688231b3fadcfa0a0bbc812fa62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/cca9ec2a6649c48dc308b0879728c6e108bd40f1
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This solves the `Cannot access native keychain` warning from
-IntelliJ-based IDEs. Previously IDEA was unable to find `libsecret` as
-it was not part of its library path.
-
-Please keep in mind that the keyring daemon that can be enabled on
-NixOS with `services.gnome3.gnome-keyring.enable = true` must be
-running.
 ---
- pkgs/applications/editors/jetbrains/common.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/openldap.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
-index a7ac367f048a..7715de153981 100644
---- a/pkgs/applications/editors/jetbrains/common.nix
-+++ b/pkgs/applications/editors/jetbrains/common.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, makeDesktopItem, makeWrapper, patchelf, p7zip
--, coreutils, gnugrep, which, git, python, unzip }:
-+, coreutils, gnugrep, which, git, python, unzip, libsecret
-+}:
+diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+index e884098cb08d..9c6b33a16bf1 100644
+--- a/nixos/modules/services/databases/openldap.nix
++++ b/nixos/modules/services/databases/openldap.nix
+@@ -8,7 +8,8 @@ let
+   openldap = pkgs.openldap;
  
- { name, product, version, src, wmClass, jdk, meta } @ attrs:
+   configFile = pkgs.writeText "slapd.conf" cfg.extraConfig;
+-
++  configOpts = if cfg.configDir == null then "-f ${configFile}"
++               else "-F ${cfg.configDir}";
+ in
  
-@@ -65,7 +66,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
-       --prefix PATH : "$out/libexec/${name}:${stdenv.lib.makeBinPath [ jdk coreutils gnugrep which git ]}" \
-       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-         # Some internals want libstdc++.so.6
--        stdenv.cc.cc.lib
-+        stdenv.cc.cc.lib libsecret
-       ]}" \
-       --set JDK_HOME "$jdk" \
-       --set ${hiName}_JDK "$jdk" \
+ {
+@@ -88,7 +89,7 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.openldap.enable {
++  config = mkIf cfg.enable {
+ 
+     environment.systemPackages = [ openldap ];
+ 
+@@ -98,11 +99,15 @@ in
+       after = [ "network.target" ];
+       preStart = ''
+         mkdir -p /var/run/slapd
+-        chown -R ${cfg.user}:${cfg.group} /var/run/slapd
+-        mkdir -p ${cfg.dataDir}
+-        chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
++        chown -R "${cfg.user}:${cfg.group}" /var/run/slapd
++        mkdir -p "${cfg.dataDir}"
++        chown -R "${cfg.user}:${cfg.group}" "${cfg.dataDir}"
+       '';
+-      serviceConfig.ExecStart = "${openldap.out}/libexec/slapd -u ${cfg.user} -g ${cfg.group} -d 0 -h \"${concatStringsSep " " cfg.urlList}\" ${if cfg.configDir == null then "-f "+configFile else "-F "+cfg.configDir}";
++      serviceConfig.ExecStart =
++        "${openldap.out}/libexec/slapd -d 0 " +
++          "-u '${cfg.user}' -g '${cfg.group}' " +
++          "-h '${concatStringsSep " " cfg.urlList}' " +
++          "${configOpts}";
+     };
+ 
+     users.extraUsers.openldap =
