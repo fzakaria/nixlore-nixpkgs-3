@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk8: armv7l support
-Date: Sun, 25 Feb 2018 19:32:41 +0000
-Message-ID: <27419.c368337414@nixpkgs.nixlore.dev>
-In-Reply-To: <27419@nixpkgs.nixlore.dev>
-References: <27419@nixpkgs.nixlore.dev>
+Subject: Re: Installer builds derivations on host store
+Date: Sun, 04 Mar 2018 13:40:48 +0000
+Message-ID: <27307.c370230158@nixpkgs.nixlore.dev>
+In-Reply-To: <27307@nixpkgs.nixlore.dev>
+References: <27307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27419#issuecomment-368337414
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27307#issuecomment-370230158
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't touch any source or buildsteps, so maybe something has regressed? In any case, I have no insights to offer, sorry.
+Claimed to be fixed by #34636.
