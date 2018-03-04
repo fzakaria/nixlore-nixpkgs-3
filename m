@@ -1,71 +1,41 @@
-From: "Xavier Naveira" <xavier.naveira@ooyala.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pythonPackages.ncclient: init a 0.5.3
-Date: Sun, 04 Mar 2018 14:14:44 +0000
-Message-ID: <36293.patch.22c5082aed3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] Revert "spotify: 1.0.69.336.g7edcc575-39 -> 1.0.70.399.g5ffabd56-26"
+Date: Sun, 04 Mar 2018 14:14:45 +0000
+Message-ID: <36293.patch.06153668cba3@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/22c5082aed3d2ab1909f1df6e38cec349be1991c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/06153668cba3aa187ad9614c5d2a7247e5c7c21d
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit b21952e7669fd69479cd71987f4b1b9907842590.
 ---
- .../python-modules/ncclient/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/ncclient/default.nix
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ncclient/default.nix b/pkgs/development/python-modules/ncclient/default.nix
-new file mode 100644
-index 000000000000..2c6fcedc0694
---- /dev/null
-+++ b/pkgs/development/python-modules/ncclient/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, pythonPackages
-+, setuptools
-+, paramiko
-+, lxml
-+, libxml2
-+, libxslt
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ncclient";
-+  version = "0.5.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "fe6b9c16ed5f1b21f5591da74bfdd91a9bdf69eb4e918f1c06b3c8db307bd32b";
-+  };
-+
-+
-+  buildInputs = [
-+    setuptools paramiko lxml libxml2 libxslt
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://ncclient.org/;
-+    description = "Python library for NETCONF clients";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ xnaveira ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 807734dc94b7..83b90c42cbbe 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -454,6 +454,8 @@ in {
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 35c5dff27106..9ac0c49ebc31 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -9,7 +9,7 @@ let
+   # Latest version number can be found at:
+   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+   # Be careful not to pick the testing version.
+-  version = "1.0.70.399.g5ffabd56-26";
++  version = "1.0.69.336.g7edcc575-39";
  
-   scp = callPackage ../development/python-modules/scp {};
+   deps = [
+     alsaLib
+@@ -54,7 +54,7 @@ stdenv.mkDerivation {
  
-+  ncclient = callPackage ../development/python-modules/ncclient {};
-+
-   alot = buildPythonPackage rec {
-     rev = "0.5.1";
-     name = "alot-${rev}";
+   src = fetchurl {
+     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-    sha256 = "0kpakz11xkyqqjvln4jkhc3z5my8zgpw8m6jx954cjdbc6vkxd29";
++    sha256 = "0bh2q7g478g7wj661fypxcbhrbq87zingfyigg7rz1shgsgwc3gd";
+   };
+ 
+   buildInputs = [ dpkg makeWrapper ];
