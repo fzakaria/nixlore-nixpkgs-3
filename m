@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] projectlibre: init at 1.6.2
-Date: Thu, 01 Mar 2018 08:08:04 +0000
-Message-ID: <24466.c369509285@nixpkgs.nixlore.dev>
-In-Reply-To: <24466@nixpkgs.nixlore.dev>
-References: <24466@nixpkgs.nixlore.dev>
+Subject: Re: Machine unbootable with ati_unfree driver
+Date: Sun, 04 Mar 2018 08:32:56 +0000
+Message-ID: <24210.c370211533@nixpkgs.nixlore.dev>
+In-Reply-To: <24210@nixpkgs.nixlore.dev>
+References: <24210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24466#issuecomment-369509285
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24210#issuecomment-370211533
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mogria: Ping?
+Closing until this can be reproduced on a recent NixOS.
