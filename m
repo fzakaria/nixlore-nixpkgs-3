@@ -1,25 +1,27 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: closure-info broken on nixos-rebuild
-Date: Sun, 04 Mar 2018 11:09:00 +0000
-Message-ID: <36268.c370220410@nixpkgs.nixlore.dev>
-In-Reply-To: <36268@nixpkgs.nixlore.dev>
-References: <36268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mycroft: init at 0.9.19 [WIP]
+Date: Sun, 04 Mar 2018 11:13:16 +0000
+Message-ID: <36248.rc172045098@nixpkgs.nixlore.dev>
+In-Reply-To: <36248.patch.b731d824bb3e@nixpkgs.nixlore.dev>
+References: <36248@nixpkgs.nixlore.dev> <36248.patch.b731d824bb3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36268#issuecomment-370220410
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248#discussion_r172045098
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using --no-build-nix results in the following error:
+> diff --git a/nixos/modules/services/misc/mycroft.nix b/nixos/modules/services/misc/mycroft.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    hardware.pulseaudio.systemWide = lib.mkIf cfg.applianceMode true;
+> +
+> +    systemd = {
+> +      packages = with pkgs; [ mycroft ];
+> +      targets.mycroft.wantedBy = lib.mkIf cfg.applianceMode [ "multi-user.target" ];
 
-```
-[clemens@leto:/tmp]$ nixos-rebuild build --no-build-nix --show-trace
-building the system configuration...
-error: while evaluating the attribute ‘buildCommand’ of the derivation ‘nixos-system-leto-18.03.git.2069a2a’ at /nix/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating ‘optionalString’ at /nix/nixpkgs/lib/strings.nix:138:26, called from /nix/nixpkgs/nixos/modules/system/activation/top-level.nix:40:9:
-while evaluating the attribute ‘closure’ of the derivation ‘initrd’ at /nix/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
-while evaluating anonymous function at /nix/nixpkgs/pkgs/build-support/closure-info.nix:9:1, called from /nix/nixpkgs/pkgs/build-support/kernel/make-initrd.nix:33:13:
-assertion failed at /nix/nixpkgs/pkgs/build-support/closure-info.nix:11:1
-```
+If I understand it correctly, nothing is run if `services.mycroft.enable = true`. What's the purpose of having two "enable" options, then?
