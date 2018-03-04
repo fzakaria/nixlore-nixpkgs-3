@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate to Python 3 as default install
-Date: Mon, 26 Feb 2018 17:41:47 +0000
-Message-ID: <18185.c368585302@nixpkgs.nixlore.dev>
-In-Reply-To: <18185@nixpkgs.nixlore.dev>
-References: <18185@nixpkgs.nixlore.dev>
+Subject: Re: @handle in lib/maintainers.nix must be a github username
+Date: Sun, 04 Mar 2018 08:01:43 +0000
+Message-ID: <18352.c370209742@nixpkgs.nixlore.dev>
+In-Reply-To: <18352@nixpkgs.nixlore.dev>
+References: <18352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18185#issuecomment-368585302
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18352#issuecomment-370209742
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering I doubt agreement will be found in time on how to do the migration I've shifted this to 18.09.
+Alternative solution merged in #36119.
