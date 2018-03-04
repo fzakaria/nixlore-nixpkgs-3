@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: 0.6.2 -> 0.7.1
-Date: Sun, 04 Mar 2018 06:48:43 +0000
-Message-ID: <35923.merged.1520146123@nixpkgs.nixlore.dev>
-In-Reply-To: <35923@nixpkgs.nixlore.dev>
-References: <35923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] salt: 2017.7.2 -> 2017.7.4, fix msgpack dependency
+Date: Sun, 04 Mar 2018 08:03:20 +0000
+Message-ID: <35891.c370209825@nixpkgs.nixlore.dev>
+In-Reply-To: <35891@nixpkgs.nixlore.dev>
+References: <35891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35923
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35891#issuecomment-370209825
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a28710d4d35e3dfea7d4a47c66d71e2d1bf53c1.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35891&attempt_id=81428b46-deca-45e4-8d59-70c4d4728186)
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-proxy'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-run'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-minion'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-master'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-syndic'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-call'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-cloud'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-key'...
+wrapping `/nix/store/7amh97g785ld6glca4ygzhghj4anwsq1-salt-2017.7.4/bin/salt-cp'...
+```
