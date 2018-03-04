@@ -1,15 +1,18 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
-Date: Sun, 04 Mar 2018 02:24:00 +0000
-Message-ID: <36232.c370196427@nixpkgs.nixlore.dev>
-In-Reply-To: <36232@nixpkgs.nixlore.dev>
-References: <36232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Convert maintainer file entries to attributes, add github handles
+Date: Sun, 04 Mar 2018 02:26:40 +0000
+Message-ID: <36119.c370196535@nixpkgs.nixlore.dev>
+In-Reply-To: <36119@nixpkgs.nixlore.dev>
+References: <36119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#issuecomment-370196427
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36119#issuecomment-370196535
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg I rebased it to use your patches.
+Okay, since I brought it manually up-to-date with master, I’m going to merge now.
+@jtojnar let’s put further discussion/changes into issues/more pull requests.
+
+Don’t hesitate to revert/amend should this change break something important.
