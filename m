@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 1.7.9 -> 1.8.4
-Date: Sun, 04 Mar 2018 20:57:54 +0000
-Message-ID: <36310.patch.bb35e59dfb04@nixpkgs.nixlore.dev>
-In-Reply-To: <36310@nixpkgs.nixlore.dev>
-References: <36310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: enable ssh agent sockets
+Date: Sun, 04 Mar 2018 20:58:39 +0000
+Message-ID: <36307.c370263464@nixpkgs.nixlore.dev>
+In-Reply-To: <36307@nixpkgs.nixlore.dev>
+References: <36307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36310/commits/bb35e59dfb047184f243df29ea52a0c6601342a9
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307#issuecomment-370263464
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36307&attempt_id=c8cba81e-b187-42f8-9231-749800fdbaba)
 
-- built on NixOS
-- ran `/nix/store/vh158gs5y12g1rdd1dhbd1ng2mz1761s-haproxy-1.8.4/bin/haproxy -v` and found version 1.8.4
-- found 1.8.4 with grep in /nix/store/vh158gs5y12g1rdd1dhbd1ng2mz1761s-haproxy-1.8.4
-- found 1.8.4 in filename of file in /nix/store/vh158gs5y12g1rdd1dhbd1ng2mz1761s-haproxy-1.8.4
----
- pkgs/tools/networking/haproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index d31d560e8680..598557380e28 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -9,12 +9,12 @@ assert usePcre -> pcre != null;
- 
- stdenv.mkDerivation rec {
-   pname = "haproxy";
--  version = "1.7.9";
-+  version = "1.8.4";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${stdenv.lib.versions.majorMinor version}/src/${name}.tar.gz";
--    sha256 = "1072337e54fa188dc6e0cfe3ba4c2200b07082e321cbfe5a0882d85d54db068e";
-+    sha256 = "19l4i0p92ahm3vaw42gz3rmmidfivk36mvqyhir81h6ywyjb01g3";
-   };
- 
-   buildInputs = [ openssl zlib ]
+Partial log (click to expand)
+```
+shrinking /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0/bin/keepassxc-cli
+shrinking /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0/bin/keepassxc-proxy
+shrinking /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0/bin/keepassxc
+gzipping man pages under /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0/lib  /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0/bin
+patching script interpreter paths in /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0
+checking for references to /build in /nix/store/l8ciizcv8xwmp6yvch85pf40v2bxxj7y-keepassxc-2.3.0...
+postPatchMkspecs
+postPatchMkspecs
+```
