@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airtame 3.0.1 -> 3.1.1
-Date: Sun, 04 Mar 2018 17:21:12 +0000
-Message-ID: <36183.c370246566@nixpkgs.nixlore.dev>
-In-Reply-To: <36183@nixpkgs.nixlore.dev>
-References: <36183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 7.1.14 -> 7.1.15, 5.6.33 -> 5.6.34
+Date: Sun, 04 Mar 2018 17:21:14 +0000
+Message-ID: <36209.c370246568@nixpkgs.nixlore.dev>
+In-Reply-To: <36209@nixpkgs.nixlore.dev>
+References: <36209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36183#issuecomment-370246566
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36209#issuecomment-370246568
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc, I assume we don't want @GrahamcOfBorg building unfree stuff?
+I can take care of the cherry-picking. Thank you both!
