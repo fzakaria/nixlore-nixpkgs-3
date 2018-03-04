@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 2.10.82 -> 2.12.8
-Date: Sun, 04 Mar 2018 14:52:40 +0000
-Message-ID: <35557.c370235161@nixpkgs.nixlore.dev>
-In-Reply-To: <35557@nixpkgs.nixlore.dev>
-References: <35557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] default to including "man" in outputsToInstall
+Date: Sun, 04 Mar 2018 17:06:54 +0000
+Message-ID: <35884.c370245399@nixpkgs.nixlore.dev>
+In-Reply-To: <35884@nixpkgs.nixlore.dev>
+References: <35884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35557#issuecomment-370235161
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884#issuecomment-370245399
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjau Thank you. I picked up your changes.
+I do have some installations where I prefer not to have man pages installed to save some storage space, so please do not merge this right away.
