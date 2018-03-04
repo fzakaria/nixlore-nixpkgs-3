@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haproxy: 1.7.9 -> 1.8.4
-Date: Sun, 04 Mar 2018 21:26:32 +0000
-Message-ID: <36310.c370265568@nixpkgs.nixlore.dev>
+Date: Sun, 04 Mar 2018 21:26:40 +0000
+Message-ID: <36310.c370265584@nixpkgs.nixlore.dev>
 In-Reply-To: <36310@nixpkgs.nixlore.dev>
 References: <36310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36310#issuecomment-370265568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36310#issuecomment-370265584
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36310&attempt_id=e0608f77-7c30-4fe5-b80e-f18b1e9d68e0)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36310&attempt_id=503d08a8-85fa-4d32-af97-2d154b310de5)
 
 Partial log (click to expand)
 ```
-/nix/store/vh158gs5y12g1rdd1dhbd1ng2mz1761s-haproxy-1.8.4
+/nix/store/9rh0nlr9183ibpfhlzpjwqxw9a2q5gp5-haproxy-1.8.4
 ```
