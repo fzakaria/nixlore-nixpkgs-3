@@ -1,26 +1,22 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meson: fix rpath fixup
-Date: Sun, 04 Mar 2018 22:30:48 +0000
-Message-ID: <35513.rc172067552@nixpkgs.nixlore.dev>
-In-Reply-To: <35513.rc172065724@nixpkgs.nixlore.dev>
-References: <35513@nixpkgs.nixlore.dev> <35513.rc172065724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkcrontab: init at 1.7
+Date: Sun, 04 Mar 2018 23:48:07 +0000
+Message-ID: <35347.rc172070589@nixpkgs.nixlore.dev>
+In-Reply-To: <35347.patch.8ed04b9348d5@nixpkgs.nixlore.dev>
+References: <35347@nixpkgs.nixlore.dev> <35347.patch.8ed04b9348d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#discussion_r172067552
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35347#discussion_r172070589
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/fix-rpath.patch b/pkgs/development/tools/build-managers/meson/fix-rpath.patch
-> @@ -0,0 +1,32 @@
-> +--- a/mesonbuild/compilers/compilers.py
-> ++++ b/mesonbuild/compilers/compilers.py
-> +@@ -846,8 +848,10 @@
-> +             if paths != '':
-> +                 paths += ':'
-> +             paths += build_rpath
-> +-        if len(paths) < len(install_rpath):
-> +-            padding = 'X' * (len(install_rpath) - len(paths))
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -608,6 +608,8 @@ with pkgs;
+>  
+>    container-linux-config-transpiler = callPackage ../development/tools/container-linux-config-transpiler { };
+>  
+> +  chkcrontab = callPackage ../tools/chkcrontab { };
 
-I meant the value of `$NIX_STORE` during build-time, but the `builtins.storeDir` Nix variable seems to work as well.
+Please choose a subdir of tools/
