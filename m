@@ -1,15 +1,15 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb: 4.0.2 -> 5.0.0
-Date: Sun, 04 Mar 2018 17:43:55 +0000
-Message-ID: <35943.c370248226@nixpkgs.nixlore.dev>
-In-Reply-To: <35943@nixpkgs.nixlore.dev>
-References: <35943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio: 1.7.17 -> 1.8.8
+Date: Sun, 04 Mar 2018 17:45:34 +0000
+Message-ID: <35937.merged.1520185534@nixpkgs.nixlore.dev>
+In-Reply-To: <35937@nixpkgs.nixlore.dev>
+References: <35937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35943#issuecomment-370248226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35937
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Darwin version was already failing https://hydra.nixos.org/build/69854964/nixlog/2)
+Merged into master as f81e87b9bfe6438314c9a6bc064613385d1ab2dc.
