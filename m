@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valentina: init at 0.6.0.0a
-Date: Sun, 04 Mar 2018 20:53:24 +0000
-Message-ID: <35473.c370263051@nixpkgs.nixlore.dev>
-In-Reply-To: <35473@nixpkgs.nixlore.dev>
-References: <35473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meson: fix rpath fixup
+Date: Sun, 04 Mar 2018 21:40:25 +0000
+Message-ID: <35513.rc172065724@nixpkgs.nixlore.dev>
+In-Reply-To: <35513.patch.de910a040b64@nixpkgs.nixlore.dev>
+References: <35513@nixpkgs.nixlore.dev> <35513.patch.de910a040b64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35473#issuecomment-370263051
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#discussion_r172065724
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why it fails on darwin. Can you disable it for now unless you have an idea why?
+> diff --git a/pkgs/development/tools/build-managers/meson/fix-rpath.patch b/pkgs/development/tools/build-managers/meson/fix-rpath.patch
+> @@ -0,0 +1,32 @@
+> +--- a/mesonbuild/compilers/compilers.py
+> ++++ b/mesonbuild/compilers/compilers.py
+> +@@ -846,8 +848,10 @@
+> +             if paths != '':
+> +                 paths += ':'
+> +             paths += build_rpath
+> +-        if len(paths) < len(install_rpath):
+> +-            padding = 'X' * (len(install_rpath) - len(paths))
+
+Shouldn't hardcode `/nix/store` here, rather `substituteAll` the `$NIX_STORE` shell variable here.
