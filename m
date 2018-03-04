@@ -1,15 +1,15 @@
-From: "palmeida" <palmeida@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /etc/os-release is an absolute symlink but should be a relative one for e.g. systemd-nspawn
-Date: Fri, 23 Feb 2018 21:21:34 +0000
-Message-ID: <28833.c368142005@nixpkgs.nixlore.dev>
-In-Reply-To: <28833@nixpkgs.nixlore.dev>
-References: <28833@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install failing with nix-1.12 due to missing Perl
+Date: Sun, 04 Mar 2018 13:37:04 +0000
+Message-ID: <28595.c370229909@nixpkgs.nixlore.dev>
+In-Reply-To: <28595@nixpkgs.nixlore.dev>
+References: <28595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28833#issuecomment-368142005
-X-GitHub-Login: palmeida
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28595#issuecomment-370229909
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob I agree, it's such a simple change, if you tested it and I tested the "end result", it should be fine.
+Should be fixed by e88f28965a7d.  (Installer tests now work with Nix 2.0.)
