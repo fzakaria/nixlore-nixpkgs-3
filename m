@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 1.7.1 -> 1.7.5
-Date: Sun, 04 Mar 2018 22:39:02 +0000
-Message-ID: <36315.c370271018@nixpkgs.nixlore.dev>
-In-Reply-To: <36315@nixpkgs.nixlore.dev>
-References: <36315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel-headers: fix asm symlinks
+Date: Sun, 04 Mar 2018 22:39:52 +0000
+Message-ID: <36303.c370271073@nixpkgs.nixlore.dev>
+In-Reply-To: <36303@nixpkgs.nixlore.dev>
+References: <36303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36315#issuecomment-370271018
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36303#issuecomment-370271073
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same update has been staged in e571f14d3
+Do we need the other one, asm-x86_64 etc that's created as well? Or we're they both introduced with that commit?
