@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib: rename maintainers-list.nix into maintainers/maintainer-list.nix
-Date: Sun, 04 Mar 2018 03:26:48 +0000
-Message-ID: <36275.c370199000@nixpkgs.nixlore.dev>
+Date: Sun, 04 Mar 2018 03:27:50 +0000
+Message-ID: <36275.c370199038@nixpkgs.nixlore.dev>
 In-Reply-To: <36275@nixpkgs.nixlore.dev>
 References: <36275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36275#issuecomment-370199000
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36275#issuecomment-370199038
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, now it's bugs in derivations. Will fix one by one as obborg finds them.
+Ah, but then this should be two PRs, really.
