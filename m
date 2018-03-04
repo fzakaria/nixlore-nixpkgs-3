@@ -1,41 +1,35 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Revert "spotify: 1.0.69.336.g7edcc575-39 -> 1.0.70.399.g5ffabd56-26"
-Date: Sun, 04 Mar 2018 14:14:45 +0000
-Message-ID: <36293.patch.06153668cba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] uutils-coreutils: disable general unix build for now
+Date: Sun, 04 Mar 2018 14:14:46 +0000
+Message-ID: <36293.patch.a820dba46917@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/06153668cba3aa187ad9614c5d2a7247e5c7c21d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/a820dba46917597d4fe3383b0b10ba60ff80acd6
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b21952e7669fd69479cd71987f4b1b9907842590.
----
- pkgs/applications/audio/spotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently the installation on Darwin fails due to a bug in the
+installation script: https://github.com/NixOS/nixpkgs/pull/34840#issuecomment-369227222
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index 35c5dff27106..9ac0c49ebc31 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -9,7 +9,7 @@ let
-   # Latest version number can be found at:
-   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
-   # Be careful not to pick the testing version.
--  version = "1.0.70.399.g5ffabd56-26";
-+  version = "1.0.69.336.g7edcc575-39";
- 
-   deps = [
-     alsaLib
-@@ -54,7 +54,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
--    sha256 = "0kpakz11xkyqqjvln4jkhc3z5my8zgpw8m6jx954cjdbc6vkxd29";
-+    sha256 = "0bh2q7g478g7wj661fypxcbhrbq87zingfyigg7rz1shgsgwc3gd";
+As I lack knowledge and resources to properly test this package against
+Darwin I'll disallow Darwin builds for now.
+---
+ pkgs/tools/misc/uutils-coreutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+index 7f6e4f760b3b..411e0324457a 100644
+--- a/pkgs/tools/misc/uutils-coreutils/default.nix
++++ b/pkgs/tools/misc/uutils-coreutils/default.nix
+@@ -34,6 +34,6 @@ rustPlatform.buildRustPackage {
+     homepage = https://github.com/uutils/coreutils;
+     maintainers = with maintainers; [ ma27 ];
+     license = licenses.mit;
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
    };
- 
-   buildInputs = [ dpkg makeWrapper ];
+ }
