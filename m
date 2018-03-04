@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] libinput: 1.9.4 -> 1.10.0
-Date: Sun, 04 Mar 2018 18:54:12 +0000
-Message-ID: <35775.c370253540@nixpkgs.nixlore.dev>
-In-Reply-To: <35775@nixpkgs.nixlore.dev>
-References: <35775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-parser: 2.7.0 -> 2.8.0
+Date: Sun, 04 Mar 2018 19:17:19 +0000
+Message-ID: <35731.c370255464@nixpkgs.nixlore.dev>
+In-Reply-To: <35731@nixpkgs.nixlore.dev>
+References: <35731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35775#issuecomment-370253540
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35731#issuecomment-370255464
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz This branch was based on master but is targetted to staging. The 26 commits are commits that are not on staging.
+Builds fine on staging locally (at least on top of ad17db35627)
