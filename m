@@ -1,24 +1,29 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gixy: 0.1.8 -> 0.1.9
-Date: Sun, 04 Mar 2018 13:01:37 +0000
-Message-ID: <36286.rc172048026@nixpkgs.nixlore.dev>
-In-Reply-To: <36286.rc172045841@nixpkgs.nixlore.dev>
-References: <36286@nixpkgs.nixlore.dev> <36286.rc172045841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 1.9.3 -> 1.9.4
+Date: Sun, 04 Mar 2018 13:02:55 +0000
+Message-ID: <36290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36286#discussion_r172048026
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36290
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
-> @@ -11,7 +11,7 @@ python.pkgs.buildPythonApplication rec {
->      owner = "yandex";
->      repo = "gixy";
->      rev = "v${version}";
-> -    sha256 = "0dg8j8pqlzdvmyfkphrizfqzggr64npb9mnm1dcwm6c3z6k2b0ii";
-> +    sha256 = "11aps8a8xg1nlw36jgrmnaf38imfz2rj67wnlalrrsqb616xipcv";
->    };
+###### Things done
 
-Thank's for the hint, it is also available from pypi :+1:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36290
+base-commit: bcb5271813218119bc76ed03bd4a0a6deca5a107
