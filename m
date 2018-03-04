@@ -1,68 +1,32 @@
-From: "MERCIER Michael" <michael.mercier@inria.fr>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pass: Make tomb plugin optional (disabled by default)
-Date: Sun, 04 Mar 2018 14:13:47 +0000
-Message-ID: <36293.patch.f4d1d269faa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] nixos: Remove deprecated sshd option: default is true
+Date: Sun, 04 Mar 2018 14:13:48 +0000
+Message-ID: <36293.patch.c94aa7579dea@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/f4d1d269faa634482ee13f75b66a16a00aa0a8d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/c94aa7579dea96d126ce9d9eba54642cd3fe13c7
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pass/default.nix | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ nixos/modules/services/networking/ssh/sshd.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index b338f4f0cb8f..ad2afa8ed912 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index aa9c0fa1c09f..1685c7fde7ba 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -367,9 +367,6 @@ in
+         # LogLevel VERBOSE logs user's key fingerprint on login.
+         # Needed to have a clear audit track of which key was used to log in.
+         LogLevel VERBOSE
+-
+-        # Use kernel sandbox mechanisms where possible in unprivileged processes.
+-        UsePrivilegeSeparation sandbox
+       '';
  
- , xclip ? null, xdotool ? null, dmenu ? null
- , x11Support ? !stdenv.isDarwin
--, tomb
-+, tombPluginSupport ? false, tomb
- }:
- 
- with lib;
-@@ -18,14 +18,19 @@ let
-     owner  = "roddhjav";
-     repo   = "pass-${p.name}";
-     inherit (p) rev sha256;
--  })) [
-+  }))
-+  ([
-     { name = "import";
--      rev = "491935bd275f29ceac2b876b3a288011d1ce31e7"; sha256 = "02mbh05ab8h7kc30hz718d1d1vkjz43b96c7p0xnd92610d2q66q"; }
-+      rev = "491935bd275f29ceac2b876b3a288011d1ce31e7";
-+      sha256 = "02mbh05ab8h7kc30hz718d1d1vkjz43b96c7p0xnd92610d2q66q"; }
-     { name = "update";
--      rev = "cf576c9036fd18efb9ed29e0e9f811207b556fde"; sha256 = "1hhbrg6a2walrvla6q4cd3pgrqbcrf9brzjkb748735shxfn52hd"; }
--    { name = "tomb";
--      rev = "3368134898a42c1b758fabac625ec240e125c6be"; sha256 = "0qqmxfg4w3r088qhlkhs44036mya82vjflsjjhw2hk8y0wd2i6ds"; }
--  ];
-+      rev = "cf576c9036fd18efb9ed29e0e9f811207b556fde";
-+      sha256 = "1hhbrg6a2walrvla6q4cd3pgrqbcrf9brzjkb748735shxfn52hd"; }
-+    ] ++ stdenv.lib.optional tombPluginSupport {
-+      name = "tomb";
-+      rev = "3368134898a42c1b758fabac625ec240e125c6be";
-+      sha256 = "0qqmxfg4w3r088qhlkhs44036mya82vjflsjjhw2hk8y0wd2i6ds"; }
-+  );
- 
- in stdenv.mkDerivation rec {
-   version = "1.7.1";
-@@ -69,8 +74,8 @@ in stdenv.mkDerivation rec {
-     tree
-     which
-     qrencode
--    tomb
--  ] ++ stdenv.lib.optional stdenv.isLinux procps
-+  ] ++ optional tombPluginSupport tomb
-+    ++ optional stdenv.isLinux procps
-     ++ ifEnable x11Support [ dmenu xclip xdotool ]);
- 
-   postFixup = ''
+     assertions = [{ assertion = if cfg.forwardX11 then cfgc.setXAuthLocation else true;
