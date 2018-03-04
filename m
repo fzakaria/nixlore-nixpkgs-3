@@ -1,33 +1,27 @@
-From: "mfiano" <mfiano@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: environment.shellAliases not honored for `ls`
-Date: Sun, 04 Mar 2018 07:03:14 +0000
-Message-ID: <36282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: 2.2.4 -> 2.3.0
+Date: Sun, 04 Mar 2018 07:14:35 +0000
+Message-ID: <36281.rc172039361@nixpkgs.nixlore.dev>
+In-Reply-To: <36281.rc172038962@nixpkgs.nixlore.dev>
+References: <36281@nixpkgs.nixlore.dev> <36281.rc172038962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36282
-X-GitHub-Login: mfiano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36281#discussion_r172039361
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -1,28 +1,51 @@
+> [...]
+> +, yubikey-personalization
+> +, libXi
+> +, qtx11extras
+> +
+> +, withKeePassBrowser ? true
+> +, withKeePassHTTP ? false
+> +, withKeePassNetworking ? false
+> +, withKeePassSSHAgent ? false
 
-Defining a shell alias using `config.environment.shellAliases` for the `ls` command is not honored, due to this being defined afterwards: https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/nixos/modules/programs/shell.nix#L17-L21
-
-### Steps to reproduce
-
-Try overriding `config.environment.shellAliases = { ls = "..." };`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.84, NixOS, 18.03pre130151.268d99b1fe4 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre130151.268d99b1fe4"`
- - channels(mfiano): `"nixos-17.09-17.09.3101.fd1d76bb1a8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36282
+I don't use the feature, so I don't have much of an opinion on this. I went with the [default](https://github.com/keepassxreboot/keepassxc/blob/a06e85f6ceac39851ca694464f74c927dd953f1e/CMakeLists.txt#L50), but I'm happy to change it if it's generally useful to others.
