@@ -1,29 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix vagrant 2.0.2
-Date: Sun, 04 Mar 2018 07:54:36 +0000
-Message-ID: <36283.c370209279@nixpkgs.nixlore.dev>
-In-Reply-To: <36283@nixpkgs.nixlore.dev>
-References: <36283@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Replace `assert` with `meta.broken`
+Date: Sun, 04 Mar 2018 08:28:10 +0000
+Message-ID: <36229.c370211186@nixpkgs.nixlore.dev>
+In-Reply-To: <36229@nixpkgs.nixlore.dev>
+References: <36229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36283#issuecomment-370209279
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36229#issuecomment-370211186
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36283&attempt_id=413bf2ea-2b23-41b9-b2bf-60a2db672d71)
+I find that I run into a bad interaction of having asserts at the top level of a package expression with overrides. Namely, if an assert fires due to an a change from an overlay, then a future use of `.override` on that package which would normally pass the assert doesn't work. An example (not that I actually want to remove http2 support, but can't remember which package I was working with when this bit me):
+```
+# in an overlay
+self: super: {
+  nghttp2 = null; # causes curl to fire assert, as curl defaults http2Support to true
+  curl = super.curl.override { http2Support = false; } # doesn't fix the issue; happens too late
+}
+```
+The only way I've found to fix this is to make the assert lazier by placing it right before nghttp2 is used, i.e. replace
+```
+optional http2Support nghttp2 ++
+```
+with
+```
+optional http2Support (assert nghttp2 != null; nghttp2) ++
+```
 
-Partial log (click to expand)
-```
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/bin/vagrant: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/x67rsi7x2hhj9jx7yji0w2jfxjrksjl3-ruby-2.4.3/bin/ruby"
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/bin/vagrant.orig: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/x67rsi7x2hhj9jx7yji0w2jfxjrksjl3-ruby-2.4.3/bin/ruby"
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/plugins/hosts/darwin/scripts/install_virtualbox.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/plugins/provisioners/salt/bootstrap-salt.sh: interpreter directive changed from "/bin/sh -" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh -"
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/scripts/sign.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/scripts/website_push_docs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/scripts/website_push_www.sh: interpreter directive changed from "/bin/bash" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/bash"
-running install tests
-Vagrant smoke check passed
-/nix/store/grpgksyvda12mr1hblfrf4s13kk2gv92-vagrant-2.0.2
-```
+While I do like having these checks, it's a bit annoying to have to manually lazy-ify each one. I hope a better design here can avoid this problem; I haven't spent the time to read through this thread and all the proposals, but for example I think something like https://github.com/NixOS/nixpkgs/issues/36229#issuecomment-370138378 might still be prone to this issue.
