@@ -1,19 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] primecoin: remove as it seems no longer maintained
-Date: Sun, 04 Mar 2018 16:09:21 +0000
-Message-ID: <36294.r101010584@nixpkgs.nixlore.dev>
-In-Reply-To: <36294@nixpkgs.nixlore.dev>
-References: <36294@nixpkgs.nixlore.dev>
+Subject: Re: closure-info broken on nixos-rebuild
+Date: Sun, 04 Mar 2018 16:10:17 +0000
+Message-ID: <36268.c370240910@nixpkgs.nixlore.dev>
+In-Reply-To: <36268@nixpkgs.nixlore.dev>
+References: <36268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36294#pullrequestreview-101010584
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36268#issuecomment-370240910
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-👍
-
-Reviewed-by: jb55 <jb55@users.noreply.github.com>
+Can we revert to exportReferenceGraph until 18.04 would be released, then switch to new scheme?  (so update path from random point on earlier release would be "to 18.04", then to next point on master)
