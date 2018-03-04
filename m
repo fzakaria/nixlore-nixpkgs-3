@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: add multiple dependencies
-Date: Sun, 04 Mar 2018 11:33:45 +0000
-Message-ID: <36108.c370221876@nixpkgs.nixlore.dev>
-In-Reply-To: <36108@nixpkgs.nixlore.dev>
-References: <36108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] numix-icon-theme-circle,numix-icon-theme-square: 17-12-25 -> 18-02-16, build GTK icon cache
+Date: Sun, 04 Mar 2018 11:34:08 +0000
+Message-ID: <36284.c370221907@nixpkgs.nixlore.dev>
+In-Reply-To: <36284@nixpkgs.nixlore.dev>
+References: <36284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36108#issuecomment-370221876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36284#issuecomment-370221907
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36108&attempt_id=a3ed5b34-52fa-467d-95c8-105eb1d8f4bf)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36284&attempt_id=7de64ec4-709d-4d4f-a59b-0fe177fab3a5)
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/dblvc2ngj83nyq77b6m09aqqbdxdgq2y-appdaemon-3.0.0b3
-strip is /nix/store/ki5nz16mh8h8qngsxi6wfr38ifzi064i-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dblvc2ngj83nyq77b6m09aqqbdxdgq2y-appdaemon-3.0.0b3/lib  /nix/store/dblvc2ngj83nyq77b6m09aqqbdxdgq2y-appdaemon-3.0.0b3/bin 
-patching script interpreter paths in /nix/store/dblvc2ngj83nyq77b6m09aqqbdxdgq2y-appdaemon-3.0.0b3
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-checking for references to /tmp/nix-build-appdaemon-3.0.0b3.drv-0 in /nix/store/dblvc2ngj83nyq77b6m09aqqbdxdgq2y-appdaemon-3.0.0b3...
-wrapping `/nix/store/dblvc2ngj83nyq77b6m09aqqbdxdgq2y-appdaemon-3.0.0b3/bin/appdaemon'...
+checking for references to /tmp/nix-build-numix-icon-theme-square-18-02-16.drv-0 in /nix/store/c2bwag8njnzvqizmgln3rn5w8baf8s4z-numix-icon-theme-square-18-02-16...
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/lgf2c5d0fwkbz0b69gdzb7dj1kycchzz-numix-icon-theme-circle-18-02-16
+checking for references to /tmp/nix-build-numix-icon-theme-circle-18-02-16.drv-0 in /nix/store/lgf2c5d0fwkbz0b69gdzb7dj1kycchzz-numix-icon-theme-circle-18-02-16...
+gtk-update-icon-cache: Cache file created successfully.
+gtk-update-icon-cache: Cache file created successfully.
+gtk-update-icon-cache: Cache file created successfully.
+gtk-update-icon-cache: Cache file created successfully.
+/nix/store/lgf2c5d0fwkbz0b69gdzb7dj1kycchzz-numix-icon-theme-circle-18-02-16
+/nix/store/c2bwag8njnzvqizmgln3rn5w8baf8s4z-numix-icon-theme-square-18-02-16
 ```
