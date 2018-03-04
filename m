@@ -1,103 +1,114 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] protocol: module to application
-Date: Sun, 04 Mar 2018 14:14:11 +0000
-Message-ID: <36293.patch.88dae1a1c8e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] nix: 1.11.16 -> 2.0
+Date: Sun, 04 Mar 2018 14:14:12 +0000
+Message-ID: <36293.patch.32af695a2286@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/88dae1a1c8e37029dd678f901962d1588a2ed39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/32af695a228669a6b35160f2b424417428cebcfa
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-protocol really is a "buildPythonApplication" rather than a
-buildPythonPackage".
 ---
- .../networking/protocol/default.nix           | 20 +++++++++++++++++++
- .../python-modules/protocol/default.nix       | 20 -------------------
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  2 --
- 4 files changed, 22 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/applications/networking/protocol/default.nix
- delete mode 100644 pkgs/development/python-modules/protocol/default.nix
+ .../modules/installer/tools/nix-fallback-paths.nix |  8 ++++----
+ pkgs/tools/package-management/nix/default.nix      | 14 +++++++++++---
+ pkgs/top-level/all-packages.nix                    | 11 ++++-------
+ 3 files changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/networking/protocol/default.nix b/pkgs/applications/networking/protocol/default.nix
-new file mode 100644
-index 000000000000..305aceec62b5
---- /dev/null
-+++ b/pkgs/applications/networking/protocol/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonApplication, fetchFromGitHub }:
+diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+index 131c779b1ab1..4774cf39c030 100644
+--- a/nixos/modules/installer/tools/nix-fallback-paths.nix
++++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
+@@ -1,6 +1,6 @@
+ {
+-  x86_64-linux = "/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16";
+-  i686-linux = "/nix/store/ifmyq5ryfxhhrzh62hiq65xyz1fwffga-nix-1.11.16";
+-  aarch64-linux = "/nix/store/y9mfv3sx75mbfibf1zna1kq9v98fk2nb-nix-1.11.16";
+-  x86_64-darwin = "/nix/store/hwpp7kia2f0in5ns2hiw41q38k30jpj2-nix-1.11.16";
++  x86_64-linux = "/nix/store/6p2gambjac7xdkd2a7w1dsxdk1q5cq4d-nix-2.0";
++  i686-linux = "/nix/store/zznnaijjk3nwx0cmpczxsvngmqzhl7r4-nix-2.0";
++  aarch64-linux = "/nix/store/ci96w9kxfkmlc7x2vwqiz4da0r6abxnq-nix-2.0";
++  x86_64-darwin = "/nix/store/xmi4fylvx4qc79ji9v5q3zfy9vfdy4sv-nix-2.0";
+ }
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index d8246c5da936..2eb753e54b4d 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -149,13 +149,21 @@ let
+ 
+ in rec {
+ 
+-  nix = nixUnstable;
++  nix = nixStable;
+ 
+-  nixStable = (common rec {
++  nix1 = (common rec {
+     name = "nix-1.11.16";
+     src = fetchurl {
+       url = "http://nixos.org/releases/nix/${name}/${name}.tar.xz";
+-      sha256 = "0ca5782fc37d62238d13a620a7b4bff6a200bab1bd63003709249a776162357c";
++      sha256 = "7024d327314bf92c1d3e6cccd944929828a44b24093954036bfb0115a92f5a14";
++    };
++  }) // { perl-bindings = nixStable; };
 +
-+buildPythonApplication rec {
-+  pname = "protocol";
-+  version = "20171226";
-+
-+  src = fetchFromGitHub {
-+    owner = "luismartingarcia";
-+    repo = "protocol";
-+    rev = "d450da7d8a58595d8ef82f1d199a80411029fc7d";
-+    sha256 = "1g31s2xx0bw8ak5ag1c6mv0p0b8bj5dp3lkk9mxaf2ndj1m1qdkw";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "An ASCII Header Generator for Network Protocols";
-+    homepage = https://github.com/luismartingarcia/protocol;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ teto ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/protocol/default.nix b/pkgs/development/python-modules/protocol/default.nix
-deleted file mode 100644
-index f8ff177437c3..000000000000
---- a/pkgs/development/python-modules/protocol/default.nix
-+++ /dev/null
-@@ -1,20 +0,0 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub }:
--
--buildPythonPackage rec {
--  pname = "protocol";
--  version = "20171226";
--
--  src = fetchFromGitHub {
--    owner = "luismartingarcia";
--    repo = "protocol";
--    rev = "d450da7d8a58595d8ef82f1d199a80411029fc7d";
--    sha256 = "1g31s2xx0bw8ak5ag1c6mv0p0b8bj5dp3lkk9mxaf2ndj1m1qdkw";
--  };
--
--  meta = with stdenv.lib; {
--    description = "An ASCII Header Generator for Network Protocols";
--    homepage = https://github.com/luismartingarcia/protocol;
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ teto ];
--  };
--}
++  nixStable = (common rec {
++    name = "nix-2.0";
++    src = fetchurl {
++      url = "http://nixos.org/releases/nix/${name}/${name}.tar.xz";
++      sha256 = "7024d327314bf92c1d3e6cccd944929828a44b24093954036bfb0115a92f5a14";
+     };
+   }) // { perl-bindings = nixStable; };
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55b51326859d..a05fe8b759be 100644
+index 92f81ee28613..4544eb15cf68 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20118,6 +20118,8 @@ with pkgs;
+@@ -3950,9 +3950,7 @@ with pkgs;
  
-   pt = callPackage ../applications/misc/pt { };
+   p7zip = callPackage ../tools/archivers/p7zip { };
  
-+  protocol = python3Packages.callPackage ../applications/networking/protocol { };
-+
-   pykms = callPackage ../tools/networking/pykms { };
+-  packagekit = callPackage ../tools/package-management/packagekit {
+-    nix = nixUnstable;
+-  };
++  packagekit = callPackage ../tools/package-management/packagekit { };
  
-   pyload = callPackage ../applications/networking/pyload {};
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5608cd85ef26..4fd50fc053c3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20998,8 +20998,6 @@ EOF
+   packetdrill = callPackage ../tools/networking/packetdrill { };
  
-   trezor = callPackage ../development/python-modules/trezor { };
+@@ -6815,8 +6813,6 @@ with pkgs;
+   mujs = callPackage ../development/interpreters/mujs { };
  
--  protocol = callPackage ../development/python-modules/protocol { };
+   nix-exec = callPackage ../development/interpreters/nix-exec {
+-    nix = nixUnstable;
 -
-   trezor_agent = buildPythonPackage rec{
-     name = "${pname}-${version}";
-     pname = "trezor_agent";
+     git = gitMinimal;
+   };
+ 
+@@ -10350,7 +10346,7 @@ with pkgs;
+   };
+   libnghttp2 = nghttp2.lib;
+ 
+-  nix-plugins = callPackage ../development/libraries/nix-plugins {};
++  nix-plugins = callPackage ../development/libraries/nix-plugins { };
+ 
+   nlohmann_json = callPackage ../development/libraries/nlohmann_json { };
+ 
+@@ -19852,6 +19848,7 @@ with pkgs;
+       stateDir = config.nix.stateDir or "/nix/var";
+       })
+     nix
++    nix1
+     nixStable
+     nixUnstable;
+ 
+@@ -19861,7 +19858,7 @@ with pkgs;
+ 
+   nixui = callPackage ../tools/package-management/nixui { node_webkit = nwjs_0_12; };
+ 
+-  nix-bundle = callPackage ../tools/package-management/nix-bundle { nix = nixUnstable; };
++  nix-bundle = callPackage ../tools/package-management/nix-bundle { };
+ 
+   nix-delegate = haskell.lib.justStaticExecutables haskellPackages.nix-delegate;
+   nix-deploy = haskell.lib.justStaticExecutables haskellPackages.nix-deploy;
