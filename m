@@ -1,24 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gixy: 0.1.8 -> 0.1.9
-Date: Sun, 04 Mar 2018 11:41:44 +0000
-Message-ID: <36286.rc172045841@nixpkgs.nixlore.dev>
-In-Reply-To: <36286.patch.51ec5a3b5b95@nixpkgs.nixlore.dev>
-References: <36286@nixpkgs.nixlore.dev> <36286.patch.51ec5a3b5b95@nixpkgs.nixlore.dev>
+Date: Sun, 04 Mar 2018 11:42:27 +0000
+Message-ID: <36286.r101003014@nixpkgs.nixlore.dev>
+In-Reply-To: <36286@nixpkgs.nixlore.dev>
+References: <36286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36286#discussion_r172045841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36286#pullrequestreview-101003014
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
-> @@ -11,7 +11,7 @@ python.pkgs.buildPythonApplication rec {
->      owner = "yandex";
->      repo = "gixy";
->      rev = "v${version}";
-> -    sha256 = "0dg8j8pqlzdvmyfkphrizfqzggr64npb9mnm1dcwm6c3z6k2b0ii";
-> +    sha256 = "11aps8a8xg1nlw36jgrmnaf38imfz2rj67wnlalrrsqb616xipcv";
->    };
-
-Is there a reason not to use `fetchPypi`?
+Changes requested.
