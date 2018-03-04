@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jansson: 2.10 -> 2.11
-Date: Sun, 04 Mar 2018 18:53:21 +0000
-Message-ID: <35725.merged.1520189601@nixpkgs.nixlore.dev>
-In-Reply-To: <35725@nixpkgs.nixlore.dev>
-References: <35725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] libinput: 1.9.4 -> 1.10.0
+Date: Sun, 04 Mar 2018 18:54:12 +0000
+Message-ID: <35775.c370253540@nixpkgs.nixlore.dev>
+In-Reply-To: <35775@nixpkgs.nixlore.dev>
+References: <35775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35725
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35775#issuecomment-370253540
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4dcd9bde07688c821abe2102f800305f886a4d9c.
+@obadz This branch was based on master but is targetted to staging. The 26 commits are commits that are not on staging.
