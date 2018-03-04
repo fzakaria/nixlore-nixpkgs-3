@@ -1,28 +1,31 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel-headers: fix asm symlinks
-Date: Sun, 04 Mar 2018 19:56:15 +0000
-Message-ID: <36303.c370258509@nixpkgs.nixlore.dev>
-In-Reply-To: <36303@nixpkgs.nixlore.dev>
-References: <36303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] keepassxc: enable ssh agent sockets
+Date: Sun, 04 Mar 2018 19:56:30 +0000
+Message-ID: <36307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36303#issuecomment-370258509
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, git shows:
-````
-commit 539239d66d55ed7326f5af109d4788a81697b191
-Author: Eelco Dolstra <eelco.dolstra@logicblox.com>
-Date:   Wed Feb 18 14:53:14 2009 +0000
+###### Motivation for this change
 
-    * KVM 84.  CIFS/Samba performance still broken.
-    * Kernel headers: KVM expects a include/linux/asm-x86 symlink, so
-      provide it.
-    
-    svn path=/nixpkgs/trunk/; revision=14113
-````
+###### Things done
 
-`include/linux/asm-86` got removed in 2.6.28 almost ten years ago. I doubt anything needs it anymore :)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36307
+base-commit: 75d4499e6945aa046ad82c94261644db5b008a77
