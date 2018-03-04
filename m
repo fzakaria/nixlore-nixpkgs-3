@@ -1,30 +1,38 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nixos-install: Create /etc
-Date: Sun, 04 Mar 2018 14:14:04 +0000
-Message-ID: <36293.patch.598a3f5b30c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nixUnstable: 2.0pre5889_c287d731 -> 2.0pre5914_48c192ca
+Date: Sun, 04 Mar 2018 14:14:05 +0000
+Message-ID: <36293.patch.e76849dca216@nixpkgs.nixlore.dev>
 In-Reply-To: <36293@nixpkgs.nixlore.dev>
 References: <36293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/598a3f5b30c39aa923ab5d85234fc263796b8b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36293/commits/e76849dca216654bed475366147636d1e5cb46ff
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-install.sh | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 4f1b234b0e0f..40ec491a65f3 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -114,6 +114,7 @@ if [[ -z $noChannelCopy ]]; then
- fi
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index ea4b6bfdb38a..d8246c5da936 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -161,12 +161,12 @@ in rec {
  
- # Mark the target as a NixOS installation, otherwise switch-to-configuration will chicken out.
-+mkdir -m 0755 "$mountPoint/etc"
- touch "$mountPoint/etc/NIXOS"
- 
- # Switch to the new system configuration.  This will install Grub with
+   nixUnstable = (lib.lowPrio (common rec {
+     name = "nix-2.0${suffix}";
+-    suffix = "pre5889_c287d731";
++    suffix = "pre5914_48c192ca";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "c287d7312103bae5e154c0c4dd493371a22ea207";
+-      sha256 = "1dwhz93dlk62prh3wfwf8vxfcqjdn21wk0ms65kf5r8ahkfgpgq4";
++      rev = "48c192ca2d5bc65b69d2336c8577258f8eb80cf8";
++      sha256 = "0xfb9dwyzdy31hbi5y9mlia8wsck2lay0f0phbfalgs4y7i3r3r1";
+     };
+     fromGit = true;
+   })) // { perl-bindings = perl-bindings { nix = nixUnstable; }; };
