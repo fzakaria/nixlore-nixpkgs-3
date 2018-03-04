@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: enable ssh agent sockets
-Date: Sun, 04 Mar 2018 20:00:12 +0000
-Message-ID: <36307.c370258846@nixpkgs.nixlore.dev>
-In-Reply-To: <36307@nixpkgs.nixlore.dev>
-References: <36307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome-keyring: add option to enable the daemon as systemd service
+Date: Sun, 04 Mar 2018 20:01:08 +0000
+Message-ID: <36296.c370258919@nixpkgs.nixlore.dev>
+In-Reply-To: <36296@nixpkgs.nixlore.dev>
+References: <36296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307#issuecomment-370258846
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36296#issuecomment-370258919
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36307&attempt_id=b41ddfdf-4893-46b4-b0b4-bc7f19b14c7d)
-
-Partial log (click to expand)
-```
-shrinking /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0/bin/keepassxc-cli
-shrinking /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0/bin/keepassxc
-shrinking /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0/lib/keepassxc/libkeepassx-autotype-xcb.so
-gzipping man pages under /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0/lib  /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0/bin 
-patching script interpreter paths in /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0
-checking for references to /tmp/nix-build-keepassxc-2.3.0.drv-0 in /nix/store/vrjh4h32mw8ffnjx5kgy6w3k08gwg1gr-keepassxc-2.3.0...
-postPatchMkspecs
-postPatchMkspecs
-```
+@Mic92 could you please have a look at the IRC? I discussed with @jtojnar shortly about it, I'll check if PAM modules are sufficient and then we could actually close this PR :)
