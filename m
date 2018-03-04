@@ -1,31 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keepassxc: enable ssh agent sockets
-Date: Sun, 04 Mar 2018 19:56:30 +0000
-Message-ID: <36307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keepassxc: enable ssh agent sockets
+Date: Sun, 04 Mar 2018 19:56:31 +0000
+Message-ID: <36307.patch.674c8cacbcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <36307@nixpkgs.nixlore.dev>
+References: <36307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307/commits/674c8cacbcf1dcbb4ae79966be97bf35101521d5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/keepassx/community.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36307
-base-commit: 75d4499e6945aa046ad82c94261644db5b008a77
+diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+index 6f2f31473eb4..55ed1fe148bb 100644
+--- a/pkgs/applications/misc/keepassx/community.nix
++++ b/pkgs/applications/misc/keepassx/community.nix
+@@ -16,9 +16,9 @@
+ , qtx11extras
+ 
+ , withKeePassBrowser ? true
++, withKeePassSSHAgent ? true
+ , withKeePassHTTP ? false
+ , withKeePassNetworking ? false
+-, withKeePassSSHAgent ? false
+ }:
+ 
+ with stdenv.lib;
