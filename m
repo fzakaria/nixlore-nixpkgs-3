@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pillow fails to build on non-nixos system
+Subject: Re: [PATCH 0/1] pillow: Fix build on non-NixOS systems
 Date: Mon, 05 Mar 2018 23:18:05 +0000
-Message-ID: <36317.closed.1520291885@nixpkgs.nixlore.dev>
-In-Reply-To: <36317@nixpkgs.nixlore.dev>
-References: <36317@nixpkgs.nixlore.dev>
+Message-ID: <36323.merged.1520291885@nixpkgs.nixlore.dev>
+In-Reply-To: <36323@nixpkgs.nixlore.dev>
+References: <36323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36323
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7aad357cadba39d069dc2a306d19ffdb955d0470.
