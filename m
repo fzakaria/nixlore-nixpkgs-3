@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/luksroot.nix: fallback to interactive password entry when no keyfile found
-Date: Sat, 03 Mar 2018 21:43:36 +0000
-Message-ID: <30416.c370182185@nixpkgs.nixlore.dev>
+Date: Mon, 05 Mar 2018 10:02:40 +0000
+Message-ID: <30416.merged.1520244160@nixpkgs.nixlore.dev>
 In-Reply-To: <30416@nixpkgs.nixlore.dev>
 References: <30416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416#issuecomment-370182185
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know there's the 18.03 milestone, but… is there anything missing for this PR to be merged?
+Merged into master as 17ba8bb3e0beeb29aa190a3fec4eea2626d5d347.
