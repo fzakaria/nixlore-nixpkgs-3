@@ -1,51 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: latex: can't find cleveref.sty even though kpsewhich finds it
-Date: Mon, 05 Mar 2018 05:53:33 +0000
-Message-ID: <36325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okular: add support for CHM, ZIP and markdown files
+Date: Mon, 05 Mar 2018 05:54:51 +0000
+Message-ID: <36324.c370317406@nixpkgs.nixlore.dev>
+In-Reply-To: <36324@nixpkgs.nixlore.dev>
+References: <36324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36325
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36324#issuecomment-370317406
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36324&attempt_id=adc66a05-3494-4cd1-8276-bd5893caac82)
 
-I am trying to write some latex in neovim with vimtex. 
-https://github.com/lervag/vimtex/issues/1058
-
-
-I have `texlive.combine ( cleveref )` installed through home manager
+Partial log (click to expand)
 ```
-  texliveEnv = pkgs.texlive.combine {
-    # tabularx is not available
-    inherit (pkgs.texlive) scheme-small cleveref latexmk bibtex algorithms cm-super
-    csvsimple subfigure  glossaries;
-   };
+Package ‘chmlib-0.40’ in /var/lib/gc-of-borg/nix-test-rs-13/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-13/pkgs/development/libraries/chmlib/default.nix:14 is not supported on ‘aarch64-linux’, refusing to evaluate.
 
-  home.file.".latexmkrc".text =  ''
-    $bibtex="${texliveEnv}/bin/bibtex"
-    '';
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
- ... in my .config/nvim/init.vim generator
-        let g:vimtex_compiler_latexmk.executable='${texliveEnv}/bin/latexmk'
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 
 ```
-In my document I have` \usepackage[]{cleveref}` yet running latexmk doesnt find cleveref.sty even though `/nix/store/y6bn4fly4w71w7nhhnsmsb6qgfmrm7hl-texlive-combined-2017/bin/kpsewhich cleveref.sty` finds it in `/nix/store/y6bn4fly4w71w7nhhnsmsb6qgfmrm7hl-texlive-combined-2017/share/texmf/tex/latex/cleveref/cleveref.sty`. On debian fixing kpsewhich used to fix all my tex problems but here kpsewhich works and the rest not which puzzles me a bit.
-
-Lord @vcunat, tex master between the tex masters, any idea :) ?
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.4, NixOS, 18.03.git.56ed054 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0pre5968_a6c0b773`
- - channels(teto): `"nixos-17.09.3047.8bce347f02f, nixos-unstable-18.03pre129076.831ef4756e3"`
- - channels(root): `"nixos-18.03pre127921.9b25b9347d9, nixos-unstable-18.03pre127921.9b25b9347d9"`
- - nixpkgs: `/home/teto/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36325
