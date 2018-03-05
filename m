@@ -1,27 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
-Date: Mon, 05 Mar 2018 22:21:40 +0000
-Message-ID: <36232.rc172349166@nixpkgs.nixlore.dev>
-In-Reply-To: <36232.patch.b2d77fe60468@nixpkgs.nixlore.dev>
-References: <36232@nixpkgs.nixlore.dev> <36232.patch.b2d77fe60468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pillow: Fix build on non-NixOS systems
+Date: Mon, 05 Mar 2018 22:26:47 +0000
+Message-ID: <36323.c370589793@nixpkgs.nixlore.dev>
+In-Reply-To: <36323@nixpkgs.nixlore.dev>
+References: <36323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#discussion_r172349166
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36323#issuecomment-370589793
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -34,20 +34,31 @@ let
-> [...]
-> +    depsBuildBuild = [ buildPackages.stdenv.cc ];
->  
->      hardeningDisable = [ "all" ];
->  
-> -    makeFlags = [ "DTC=dtc" ] ++ extraMakeFlags;
-> +    makeFlags = [
-> +      "DTC=dtc"
-> +      "ARCH=${if hostPlatform.platform.kernelArch == "arm64" then "arm"
-
-Actually, setting `$ARCH` shouldn't be required with U-Boot? It's auto-set by `CONFIG_SYS_ARCH` from the defconfig.
+@Mic92 - Forgive me if I'm mistaken, but did you forget to add the `build` prefix in your command to @GrahamcOfBorg?
