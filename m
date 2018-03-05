@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valentina: init at 0.6.0.0a
-Date: Mon, 05 Mar 2018 09:59:47 +0000
-Message-ID: <35473.merged.1520243987@nixpkgs.nixlore.dev>
-In-Reply-To: <35473@nixpkgs.nixlore.dev>
-References: <35473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: 2.2.4 -> 2.2.5
+Date: Mon, 05 Mar 2018 14:12:54 +0000
+Message-ID: <35386.merged.1520259174@nixpkgs.nixlore.dev>
+In-Reply-To: <35386@nixpkgs.nixlore.dev>
+References: <35386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35473
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35386
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb57fe69dc6781998fd499834cd63f0bc7f9b347.
+Merged into staging as 0b455cec930910cdaf128a246a1cb110c0738ae2.
