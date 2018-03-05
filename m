@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.4 -> 2.2.5
-Date: Mon, 05 Mar 2018 14:12:54 +0000
-Message-ID: <35386.merged.1520259174@nixpkgs.nixlore.dev>
-In-Reply-To: <35386@nixpkgs.nixlore.dev>
-References: <35386@nixpkgs.nixlore.dev>
+Subject: Re: nginx: Check syntax also at build time
+Date: Mon, 05 Mar 2018 14:55:10 +0000
+Message-ID: <35395.c370444487@nixpkgs.nixlore.dev>
+In-Reply-To: <35395@nixpkgs.nixlore.dev>
+References: <35395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35386
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35395#issuecomment-370444487
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0b455cec930910cdaf128a246a1cb110c0738ae2.
+> Or the time might be passed as an argument of the evaluation
+
+This would certainly work.
+
+I'd go step by step though: Keeping this issue about syntax validity (I think we all want that), and if we want time checks, put that into a different issue.
