@@ -1,27 +1,25 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
-Date: Mon, 05 Mar 2018 22:34:33 +0000
-Message-ID: <36232.rc172352506@nixpkgs.nixlore.dev>
-In-Reply-To: <36232.rc172349166@nixpkgs.nixlore.dev>
-References: <36232@nixpkgs.nixlore.dev> <36232.rc172349166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] demo: make virtualbox more usable
+Date: Mon, 05 Mar 2018 22:35:55 +0000
+Message-ID: <36357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#discussion_r172352506
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36357
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -34,20 +34,31 @@ let
-> [...]
-> +    depsBuildBuild = [ buildPackages.stdenv.cc ];
->  
->      hardeningDisable = [ "all" ];
->  
-> -    makeFlags = [ "DTC=dtc" ] ++ extraMakeFlags;
-> +    makeFlags = [
-> +      "DTC=dtc"
-> +      "ARCH=${if hostPlatform.platform.kernelArch == "arm64" then "arm"
+Also disable upower on virtualbox
 
-Yeah, it seems to build fine without it.
+Fixes #36348.
+
+###### Motivation for this change
+
+This should give new users a better experience (no password entry for VirtualBox). It also fixes what I've described in #36348 where KDE tries to suspends and can't recover properly. All virtualbox images should be fine disabling powerManagement, leaving it to the host system.
+
+If possible, it would be great to get these including in 18.03.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36357
+base-commit: f5f71c08cdbf1f66b654a1321460b6a7d771c26a
