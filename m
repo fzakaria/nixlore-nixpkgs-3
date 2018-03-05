@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yarn2nix: Init at 0.1.0
-Date: Mon, 05 Mar 2018 18:51:20 +0000
-Message-ID: <35340.c370522921@nixpkgs.nixlore.dev>
-In-Reply-To: <35340@nixpkgs.nixlore.dev>
-References: <35340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vlc: 2.2.8 -> 3.0.2
+Date: Mon, 05 Mar 2018 20:25:15 +0000
+Message-ID: <35124.c370552830@nixpkgs.nixlore.dev>
+In-Reply-To: <35124@nixpkgs.nixlore.dev>
+References: <35124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35340#issuecomment-370522921
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35124#issuecomment-370552830
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35340&attempt_id=ebefbecf-1ae4-4980-9e3f-a1c1f6271ce7)
+Two more notes from looking at this bit more:
 
-Partial log (click to expand)
-```
-installing
-Processing  yarn2nix
-Linked yarn2nix
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g2a74ljvrhvi3bar8narcn25lxxg99b5-yarn2nix-1.0.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g2a74ljvrhvi3bar8narcn25lxxg99b5-yarn2nix-1.0.0/bin 
-patching script interpreter paths in /nix/store/g2a74ljvrhvi3bar8narcn25lxxg99b5-yarn2nix-1.0.0
-/nix/store/g2a74ljvrhvi3bar8narcn25lxxg99b5-yarn2nix-1.0.0/node_modules/yarn2nix/bin/yarn2nix.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/bnrrcf3204356l91iy7aijz3cw58l9g0-nodejs-6.13.0/bin/node"
-checking for references to /tmp/nix-build-yarn2nix-1.0.0.drv-0 in /nix/store/g2a74ljvrhvi3bar8narcn25lxxg99b5-yarn2nix-1.0.0...
-```
+1. On startup vlc would print a bunch of warnings about stale plugin cache entries:
+
+    ```
+    stale plugins cache: modified /nix/store/yzbyk4c8m3xsz39y47akpbn013lzxayy-vlc-3.0.1/lib/vlc/plugins/misc/libexport_plugin.so
+    ```
+
+    It seems that it's maintaining some sort of cache / database of those plugins and from a quick look the validity of the entries is based on the mtime of the file as well as its size. Since the cache looks to be generated in the install phase it's problematic as Nix will reset the mtimes and I guess the fixup phase may change the sizes too? (with stripping / shrinking etc.).
+    I worked around it for now with an ugly hack:
+
+    ```
+    postFixup = ''
+      find $out/lib/vlc/plugins -exec touch -d @1 '{}' ';'
+      $out/lib/vlc/vlc-cache-gen $out/vlc/plugins
+    '';
+    ```
+    which resets the mtimes to what they will be in the store, does so after the fixup phase and regenerates the cache. There is probably a better way to work around this but thought I would at least mention this.
+2. `phonon-backend-vlc` fails to build with vlc 3 but an upstream update of that package is available and appears to fix the build failure.
