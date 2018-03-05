@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update VapourSynth
-Date: Mon, 05 Mar 2018 20:09:42 +0000
-Message-ID: <35882.c370547849@nixpkgs.nixlore.dev>
+Date: Mon, 05 Mar 2018 20:12:22 +0000
+Message-ID: <35882.c370548737@nixpkgs.nixlore.dev>
 In-Reply-To: <35882@nixpkgs.nixlore.dev>
 References: <35882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35882#issuecomment-370547849
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35882#issuecomment-370548737
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35882&attempt_id=b0cb6da9-988c-4911-adc1-a00eda3af88b)
-
-Partial log (click to expand)
-```
-shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/vapoursynth/libmiscfilters.so
-shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/vapoursynth/libimwri.so
-shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/libvapoursynth-script.so.0.0.0
-shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/python3.6/site-packages/vapoursynth.so
-shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/libvapoursynth.so
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib  /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/bin 
-patching script interpreter paths in /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43
-checking for references to /tmp/nix-build-vapoursynth-R43.drv-0 in /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43...
-/nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43
-```
+@LnL7 fixed the package some time ago to build on darwin. I suppose it still works.
