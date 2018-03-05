@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meson: fix rpath fixup
-Date: Mon, 05 Mar 2018 07:28:55 +0000
-Message-ID: <35513.c370331949@nixpkgs.nixlore.dev>
-In-Reply-To: <35513@nixpkgs.nixlore.dev>
-References: <35513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init bulletml and rrootage
+Date: Mon, 05 Mar 2018 09:27:05 +0000
+Message-ID: <35482.rc172128021@nixpkgs.nixlore.dev>
+In-Reply-To: <35482.rc172063307@nixpkgs.nixlore.dev>
+References: <35482@nixpkgs.nixlore.dev> <35482.rc172063307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35513#issuecomment-370331949
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35482#discussion_r172128021
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35513&attempt_id=9e0c8e17-c39d-4149-9f65-2a51c66410ff)
+> diff --git a/pkgs/development/libraries/bulletml/default.nix b/pkgs/development/libraries/bulletml/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  patches = [
+> +    (debianPatch "fixes" "0cnr968n0h50fjmjijx7idsa2pg2pv5cwy6nvfbkx9z8w2zf0mkl")
+> +    (debianPatch "bulletml_d" "03d1dgln3gkiw019pxn3gwgjkmvzisq8kp3n6fpn38yfwh4fp4hv")
+> +    (debianPatch "d_cpp" "04g9c7c89w7cgrxw75mcbdhzxqmz1716li49mhl98znakchrlb9h")
+> +    (debianPatch "warnings" "18px79x4drvm6dy6w6js53nzlyvha7qaxhz5a99b97pyk3qc7i9g")
+> +    (debianPatch "makefile" "0z6yxanxmarx0s08gh12pk2wfqjk8g797wmfcqczdv1i6xc7nqzp")
+> +    (debianPatch "includes" "1n11j5695hs9pspslf748w2cq5d78s6bwhyl476wp6gcq6jw20bw")
+> +    (debianPatch "get-rid-of-boost" "1wc8jxlxmdx53mhgx55wzysxxbbrdmq6dpfbb8rrrbkdz5b59hjm")
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/gm7cclmjrziflapvyvhgjdi7vx1afjzy-epiphany-3.26.4.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/8ms125v0aaf1b2n94c9vavi8azpb9gjv-gnome-online-accounts-3.26.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/z2ql2bdfj1zfcj44cxfwrk7yndw35fp6-gnome-control-center-3.26.2.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/bw3ylj5z4yin2z1f0ghwq68jidpqvvf2-libgdata-0.17.9.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4inqnp9ghxmb125m26ixhhk2wcv6jyz4-evolution-data-server-3.26.3.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/hvignjhwbklwkg5hy1k2fmg319h7zflr-gnome-shell-3.26.2.drv': 15 dependencies couldn't be built
-cannot build derivation '/nix/store/bp10wfdipxyrlkcw5k4sd1rmllqxfgxj-tracker-miners-2.0.3.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/igsqhkkw62xdzwby5sird52bdcfyj4iw-nautilus-3.26.2.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/jhrb3i14il0d7m595jh8widcmvazw4m9-deja-dup-36.3.drv': 6 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/gm7cclmjrziflapvyvhgjdi7vx1afjzy-epiphany-3.26.4.drv', '/nix/store/hvignjhwbklwkg5hy1k2fmg319h7zflr-gnome-shell-3.26.2.drv', '/nix/store/jhrb3i14il0d7m595jh8widcmvazw4m9-deja-dup-36.3.drv' failed
-```
+Not individually. I know that without them it does not compile and with all of them it works fine. I'll review them one by one and remove the unnecessary ones.
