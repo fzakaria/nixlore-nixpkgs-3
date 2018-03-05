@@ -1,33 +1,27 @@
-From: "lbodor" <lbodor@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot install pythonPackages.credstash from nixos-unstable
-Date: Mon, 05 Mar 2018 21:18:51 +0000
-Message-ID: <36355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
+Date: Mon, 05 Mar 2018 22:21:40 +0000
+Message-ID: <36232.rc172349166@nixpkgs.nixlore.dev>
+In-Reply-To: <36232.patch.b2d77fe60468@nixpkgs.nixlore.dev>
+References: <36232@nixpkgs.nixlore.dev> <36232.patch.b2d77fe60468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36355
-X-GitHub-Login: lbodor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#discussion_r172349166
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -34,20 +34,31 @@ let
+> [...]
+> +    depsBuildBuild = [ buildPackages.stdenv.cc ];
+>  
+>      hardeningDisable = [ "all" ];
+>  
+> -    makeFlags = [ "DTC=dtc" ] ++ extraMakeFlags;
+> +    makeFlags = [
+> +      "DTC=dtc"
+> +      "ARCH=${if hostPlatform.platform.kernelArch == "arm64" then "arm"
 
-Error: Could not find a version that satisfies the requirement cryptography<2.1,>=1.5 (from credstash==1.14.0)
-
-### Steps to reproduce
-
-`nix-env -iA nixos.pythonPackages.credstash`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.81, NixOS, 18.03pre127921.9b25b9347d9 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre130719.a66ce38acea"`
- - channels(lbodor): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36355
+Actually, setting `$ARCH` shouldn't be required with U-Boot? It's auto-set by `CONFIG_SYS_ARCH` from the defconfig.
