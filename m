@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fix/colliding icon caches
-Date: Mon, 05 Mar 2018 18:49:44 +0000
-Message-ID: <36349.r101281163@nixpkgs.nixlore.dev>
-In-Reply-To: <36349@nixpkgs.nixlore.dev>
-References: <36349@nixpkgs.nixlore.dev>
+Subject: Re: darwin: installing tmsu fails because of fuse buildInput
+Date: Mon, 05 Mar 2018 19:03:43 +0000
+Message-ID: <36346.c370526862@nixpkgs.nixlore.dev>
+In-Reply-To: <36346@nixpkgs.nixlore.dev>
+References: <36346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36349#pullrequestreview-101281163
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36346#issuecomment-370526862
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So we don’t have osxfuse packaged yet. This gets difficult because we don’t have a way to install kernel drivers yet.
 
-I see nothing bogus here.
+/cc @lnl7
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+And lnl7/nix-darwin#54
