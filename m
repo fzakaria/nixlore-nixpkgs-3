@@ -1,34 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darwin: installing tmsu fails because of fuse buildInput
-Date: Mon, 05 Mar 2018 15:53:26 +0000
-Message-ID: <36346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd-network: add udhcpc.extraArgs option
+Date: Mon, 05 Mar 2018 15:54:00 +0000
+Message-ID: <36305.merged.1520265240@nixpkgs.nixlore.dev>
+In-Reply-To: <36305@nixpkgs.nixlore.dev>
+References: <36305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36346
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36305
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I cannot install tmsu on macOS using `nix-env -iA latest.tmsu`:
-```sh
-installing 'tmsu-0.7.0'
-error: Package ‘fuse-2.9.7’ in /nix/store/p0ww35zx7jacxpsly5dxrz8r547krxsk-latest/latest/pkgs/os-specific/linux/fuse/common.nix:77 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-```
-I'd guess because `buildInputs` specifies fuse, while `platforms` indicates `all`:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/filesystems/tmsu/default.nix#L59
-
-## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.4.0, macOS 10.13.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixpkgs-18.03pre129212.098c7f3d945"`
- - channels(efx): `"nixpkgs-latest, latest"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36346
+Merged into master as ddf13e6646d7c9af1e9c86d42563756944c32b85.
