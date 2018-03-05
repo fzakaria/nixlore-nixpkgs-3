@@ -1,56 +1,29 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pillow: Fix build on non-NixOS systems
-Date: Mon, 05 Mar 2018 03:18:51 +0000
-Message-ID: <36323.patch.8ad2cb1d0cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <36323@nixpkgs.nixlore.dev>
-References: <36323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcloudproviders: init at 0.2.5
+Date: Mon, 05 Mar 2018 03:24:10 +0000
+Message-ID: <36322.c370299551@nixpkgs.nixlore.dev>
+In-Reply-To: <36322@nixpkgs.nixlore.dev>
+References: <36322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36323/commits/8ad2cb1d0cc9af530a3b1fa0f914359136f48d32
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36322#issuecomment-370299551
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Pillow install script will, by default, add paths like /usr/lib and
-/usr/include to the search paths.  This can break things when building
-on a non-NixOS system that has some libraries installed that are not
-installed in Nix (for example, Arch Linux has jpeg2000 but Nix doesn't
-build Pillow with this support).
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36322&attempt_id=48351bf3-7eef-44c9-966f-12cce903b959)
 
-We solve this by telling Pillow to knock it off 😄
-
-Fixes #36317
----
- pkgs/development/python-modules/pillow/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 034748255277..cb6008ea9a2b 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -31,6 +31,14 @@ buildPythonPackage rec {
-     ++ stdenv.lib.optionals (isPyPy) [ tk libX11 ];
- 
-   # NOTE: we use LCMS_ROOT as WEBP root since there is not other setting for webp.
-+  # NOTE: The Pillow install script will, by default, add paths like /usr/lib
-+  # and /usr/include to the search paths. This can break things when building
-+  # on a non-NixOS system that has some libraries installed that are not
-+  # installed in Nix (for example, Arch Linux has jpeg2000 but Nix doesn't
-+  # build Pillow with this support). We patch the `disable_platform_guessing`
-+  # setting here, instead of passing the `--disable-platform-guessing`
-+  # command-line option, since the command-line option doesn't work when we run
-+  # tests.
-   preConfigure = let
-     libinclude' = pkg: ''"${pkg.out}/lib", "${pkg.out}/include"'';
-     libinclude = pkg: ''"${pkg.out}/lib", "${pkg.dev}/include"'';
-@@ -41,7 +49,8 @@ buildPythonPackage rec {
-             s|^ZLIB_ROOT =.*$|ZLIB_ROOT = ${libinclude zlib}|g ;
-             s|^LCMS_ROOT =.*$|LCMS_ROOT = ${libinclude lcms2}|g ;
-             s|^TIFF_ROOT =.*$|TIFF_ROOT = ${libinclude libtiff}|g ;
--            s|^TCL_ROOT=.*$|TCL_ROOT = ${libinclude' tcl}|g ;'
-+            s|^TCL_ROOT=.*$|TCL_ROOT = ${libinclude' tcl}|g ;
-+            s|self\.disable_platform_guessing = None|self.disable_platform_guessing = True|g ;'
-     export LDFLAGS="-L${libwebp}/lib"
-     export CFLAGS="-I${libwebp}/include"
-   ''
+Partial log (click to expand)
+```
+Patching '/nix/store/iwin6p6lvzlbgm44lasr1xvry2zbrmq6-libcloudproviders-0.2.5-dev/lib/pkgconfig/cloudproviders.pc' includedir to output /nix/store/iwin6p6lvzlbgm44lasr1xvry2zbrmq6-libcloudproviders-0.2.5-dev
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/94m623yyxsxf0gh59mspyb44mdsg9vq8-libcloudproviders-0.2.5/lib
+patching script interpreter paths in /nix/store/94m623yyxsxf0gh59mspyb44mdsg9vq8-libcloudproviders-0.2.5
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/iwin6p6lvzlbgm44lasr1xvry2zbrmq6-libcloudproviders-0.2.5-dev/lib
+patching script interpreter paths in /nix/store/iwin6p6lvzlbgm44lasr1xvry2zbrmq6-libcloudproviders-0.2.5-dev
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/h6g7cqxqxjfk6llgdbwk9p9klzgwj6d2-libcloudproviders-0.2.5-devdoc
+/nix/store/94m623yyxsxf0gh59mspyb44mdsg9vq8-libcloudproviders-0.2.5
+```
