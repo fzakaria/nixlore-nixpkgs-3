@@ -1,25 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update pull request template to include nix show-config for sandbox check in 18.09
-Date: Mon, 05 Mar 2018 13:53:12 +0000
-Message-ID: <36342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: enable ssh agent sockets
+Date: Mon, 05 Mar 2018 13:54:54 +0000
+Message-ID: <36307.c370426010@nixpkgs.nixlore.dev>
+In-Reply-To: <36307@nixpkgs.nixlore.dev>
+References: <36307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36307#issuecomment-370426010
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-it should contain something like:
-
-```console
-$ nix show-config | grep 'sandbox ='
-sandbox = true
-```
-
-to figure out if sandbox builds are enabled.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36342
+I have no idea how to fix this.
