@@ -1,30 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lbodor" <lbodor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document what callPackage does and its preconditions
-Date: Mon, 05 Mar 2018 21:15:28 +0000
-Message-ID: <36354@nixpkgs.nixlore.dev>
+Subject: Cannot install pythonPackages.credstash from nixos-unstable
+Date: Mon, 05 Mar 2018 21:18:51 +0000
+Message-ID: <36355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36354
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36355
+X-GitHub-Login: lbodor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just lost some time on a misunderstanding about `callPackage`.
+## Issue description
 
-I changed from `x = callPackage ./myfile.nix {}` with `myfile.nix` just a `mkDerivation` as top-level expression, to `x = (callPackage ./mfile.nix {}).val` and changing `myfile.nix` to contain `{ val = mkDerivation ... }`.
+Error: Could not find a version that satisfies the requirement cryptography<2.1,>=1.5 (from credstash==1.14.0)
 
-When I did that all my stuff broke.
+### Steps to reproduce
 
-So it looks like `callPackage` expects not only its inputs of a certain form, but also its _outputs_. I couldn't find this explained anywhere.
+`nix-env -iA nixos.pythonPackages.credstash`
 
-The docs about `callPackage` ([which are surprisingly here in the nix manual](https://nixos.org/nix/manual/#note), and not in the nixpkgs manual where I would expect them), say
+## Technical details
 
-> Nixpkgs has a convenience function `callPackage` that imports and calls a function, filling in any missing arguments by passing the corresponding attribute from the Nixpkgs set
-
-which sugggests `callPackage` is just a convenient wrapper that fills in arguments to the given expression file, and that otherwise it would return the same values as if I called that expression manually.
-
-So I think we should document that `callPackage` does more than only input filling and has expectations about the expression returned by the file.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.81, NixOS, 18.03pre127921.9b25b9347d9 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-18.03pre130719.a66ce38acea"`
+ - channels(lbodor): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/36354
+GitHub: https://github.com/NixOS/nixpkgs/issues/36355
