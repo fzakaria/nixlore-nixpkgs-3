@@ -1,32 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: fix conditional so brotli is used w/2.0 builds, needed for logs!
-Date: Mon, 05 Mar 2018 23:27:07 +0000
-Message-ID: <36360.patch.7dafa09ed93e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: fix conditional so brotli is used w/2.0 builds, needed for logs!
+Date: Mon, 05 Mar 2018 23:38:26 +0000
+Message-ID: <36360.c370607005@nixpkgs.nixlore.dev>
 In-Reply-To: <36360@nixpkgs.nixlore.dev>
 References: <36360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36360/commits/7dafa09ed93e8fb932870d839b0668c9ed1c92ee
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36360#issuecomment-370607005
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nix/issues/1951
----
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36360&attempt_id=5e5ad0aa-940a-48ef-9247-3281e8ff8cb3)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index b634969c8ac0..246819d3dc06 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -29,7 +29,7 @@ let
- 
-     buildInputs = [ curl openssl sqlite xz bzip2 ]
-       ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
--      ++ lib.optionals fromGit [ brotli ] # Since 1.12
-+      ++ lib.optionals is20 [ brotli ] # Since 1.12
-       ++ lib.optional (hostPlatform.isSeccomputable) libseccomp
-       ++ lib.optional ((stdenv.isLinux || stdenv.isDarwin) && is20)
-           (aws-sdk-cpp.override {
+Partial log (click to expand)
+```
+running test tests/fetchGit.sh... [SKIP]
+running test tests/fetchMercurial.sh... [SKIP]
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+All tests succeeded
+/nix/store/1s3jpakndgah5ac82xazzzysvv7zr6r4-nix-2.0
+```
