@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix conditional so brotli is used w/2.0 builds, needed for logs!
-Date: Mon, 05 Mar 2018 23:44:16 +0000
-Message-ID: <36360.c370608214@nixpkgs.nixlore.dev>
-In-Reply-To: <36360@nixpkgs.nixlore.dev>
-References: <36360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] i3-wk-switch: init at 484f840
+Date: Mon, 05 Mar 2018 23:44:20 +0000
+Message-ID: <36363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36360#issuecomment-370608214
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36363
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36360&attempt_id=5b005c9b-1146-490e-b665-05d0495f59eb)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-running test tests/fetchGit.sh... [SKIP]
-running test tests/fetchMercurial.sh... [SKIP]
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-All tests succeeded
-/nix/store/v65fnrq64gjkiijb6bjj8h0dx55f01kf-nix-2.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36363
+base-commit: 9cfeabb3279cb79d87becc11b21da2ae47643f83
