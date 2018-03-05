@@ -1,15 +1,16 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-13: init
-Date: Fri, 02 Mar 2018 11:01:06 +0000
-Message-ID: <32763.c369891609@nixpkgs.nixlore.dev>
-In-Reply-To: <32763@nixpkgs.nixlore.dev>
-References: <32763@nixpkgs.nixlore.dev>
+Subject: Re: package: update vdirsyncer to account for the new rust dependancy
+Date: Mon, 05 Mar 2018 07:48:24 +0000
+Message-ID: <33050.c370335542@nixpkgs.nixlore.dev>
+In-Reply-To: <33050@nixpkgs.nixlore.dev>
+References: <33050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32763#issuecomment-369891609
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33050#issuecomment-370335542
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's not. Sorry about the delay.
+@pbogdan after successfully installing another rsut-based package, I tried your patch and it worked.
+I hope it can make it into nixpkgs through either Mathias' or your PR :+1:
