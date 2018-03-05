@@ -1,38 +1,29 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Specify Version of Package in Build Inputs
-Date: Mon, 05 Mar 2018 00:12:05 +0000
-Message-ID: <36266.c370277774@nixpkgs.nixlore.dev>
-In-Reply-To: <36266@nixpkgs.nixlore.dev>
-References: <36266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 2.18.16 -> 2.18.17
+Date: Mon, 05 Mar 2018 00:16:22 +0000
+Message-ID: <36311.c370278099@nixpkgs.nixlore.dev>
+In-Reply-To: <36311@nixpkgs.nixlore.dev>
+References: <36311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-370277774
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36311#issuecomment-370278099
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Am I correct in saying that for nix channel 17.09, from its first release date on, is totally immutable? That the versions are fixed at the time of publication?
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36311&attempt_id=d6f2a5f6-bc3c-4d94-b5fb-06923e79b373)
 
-As @7c6f434c  said, channels are not fixed. But the Git revisions are, you can just pin a specific commit of Nixpkgs to use, with the script [here](https://nixos.wiki/wiki/FAQ/Pinning_Nixpkgs):
-```Nix
-let
-  pkgs = let
-    hostPkgs = import <nixpkgs> {};
-    pinnedPkgs = hostPkgs.fetchFromGitHub {
-      owner = "NixOS";
-      repo = "nixpkgs-channels";
-      # nixos-unstable as of 2017-11-13T08:53:10-00:00
-      rev = "ac355040656de04f59406ba2380a96f4124ebdad";
-      sha256 = "0frhc7mnx88sird6ipp6578k5badibsl0jfa22ab9w6qrb88j825";
-    };
-  in import pinnedPkgs {};
-in
-stdenv.mkDerivation {
-  name = "mylib";
-  buildInputs = [
-    pkgs.sqlite
-  ];
-}
+Partial log (click to expand)
 ```
-It's less work than copying the sqlite derivation over but has mostly the same effect. And this method allows combining different Nixpkgs checkouts, e.g. you could use sqlite of one revision and bzip2 from a different revision for example (just import pkgs2, pkgs3, etc.).
+                 from /build/hdf-4.2.12/hdf/src/hcompi.h:30,
+                 from /build/hdf-4.2.12/hdf/src/cnone.c:44:
+/build/hdf-4.2.12/hdf/src/bitvect.h:367:25: error: unknown type name 'int32'; did you mean 'int'?
+ HDFLIBAPI bv_ptr bv_new(int32 num_bits, uint32 flags);
+                         ^~~~~
+                         int
+building of '/nix/store/6bmyb5w02zcghk85w67qb6v9wm1pambi-hdf-4.2.12.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/qv6aig929ids63vai6qdmd5p2gxfgv8c-gdal-2.2.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w0xy0nz0vgmi5rcrzd28hjcamfk64f4b-qgis-2.18.17.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/w0xy0nz0vgmi5rcrzd28hjcamfk64f4b-qgis-2.18.17.drv' failed
+```
