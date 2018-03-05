@@ -1,19 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pillow: Fix build on non-NixOS systems
-Date: Mon, 05 Mar 2018 10:57:06 +0000
-Message-ID: <36323.c370383402@nixpkgs.nixlore.dev>
-In-Reply-To: <36323@nixpkgs.nixlore.dev>
-References: <36323@nixpkgs.nixlore.dev>
+Subject: Re: closure-info broken on nixos-rebuild
+Date: Mon, 05 Mar 2018 10:59:05 +0000
+Message-ID: <36268.c370383932@nixpkgs.nixlore.dev>
+In-Reply-To: <36268@nixpkgs.nixlore.dev>
+References: <36268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36323#issuecomment-370383402
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36268#issuecomment-370383932
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, that was fast! Thanks
-
-The build now succeeds.
-
-It seems like this problem should have been prevented by sandboxing. I thought I have sandboxing enabled (`sandbox = true` in `~/nix.conf`) but is there a way to confirm nix is actually using sandboxing?
+Not being able to build 18.03 on 17.09 is an *excellent* way of destroying the project.
