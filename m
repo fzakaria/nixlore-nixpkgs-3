@@ -1,39 +1,29 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pillow fails to build on non-nixos system
-Date: Mon, 05 Mar 2018 01:12:57 +0000
-Message-ID: <36317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 2.18.16 -> 2.18.17
+Date: Mon, 05 Mar 2018 01:16:32 +0000
+Message-ID: <36311.c370283754@nixpkgs.nixlore.dev>
+In-Reply-To: <36311@nixpkgs.nixlore.dev>
+References: <36311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36317
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36311#issuecomment-370283754
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36311&attempt_id=475a6822-63b7-454e-ab8e-f3d9577fd9fa)
 
-I tried to build `python{2,3}Packages.pillow` on ArchLinux and it [failed](https://gist.github.com/timokau/22d9933b38a5bf1cf3381a8f0e593737) because of some problem with `libjpeg`.
-
-The same build works under nixos.
-
-### Steps to reproduce
-
-Try to build `pillow` (either python version) on a non-nixos machine. Not sure if this is reliably reproducable.
-
-## Technical details
-
+Partial log (click to expand)
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.23-1-lts, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixpkgs-18.03pre129189.c2fbd472a4e"`
- - channels(timo): `"nixpkgs-18.03pre129189.c2fbd472a4e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+               ^~~~~
+/build/hdf-4.2.12/hdf/src/hproto.h:1785:18: error: unknown type name 'int32'; did you mean 'int'?
+                 (int32 vkey, int32 id);
+                  ^~~~~
+                  int
+/build/hdf-4.2.12/hdf/src/hproto.h:1821:30: error: unknown type name 'uintn'; did you mean 'int'?
+building of '/nix/store/6bmyb5w02zcghk85w67qb6v9wm1pambi-hdf-4.2.12.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/qv6aig929ids63vai6qdmd5p2gxfgv8c-gdal-2.2.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w0xy0nz0vgmi5rcrzd28hjcamfk64f4b-qgis-2.18.17.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/w0xy0nz0vgmi5rcrzd28hjcamfk64f4b-qgis-2.18.17.drv' failed
 ```
-
-The build was from nixpkgs checkout 76a01ad9d.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36317
