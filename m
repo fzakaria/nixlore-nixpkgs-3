@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: 1.0.2 -> 1.0.3
-Date: Mon, 05 Mar 2018 23:51:17 +0000
-Message-ID: <36361.c370609579@nixpkgs.nixlore.dev>
-In-Reply-To: <36361@nixpkgs.nixlore.dev>
-References: <36361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-bootstrap-tools: preserve coreutils symlinks
+Date: Mon, 05 Mar 2018 23:51:18 +0000
+Message-ID: <36364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36361#issuecomment-370609579
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36364
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36361&attempt_id=1aea2211-6761-448e-8664-789a71f58c1f)
+We go out of our way (see top of file) to build a single binary
+with symlinks for all of the tools, but were losing them
+when preparing the bootstrap tools.
 
-Partial log (click to expand)
-```
-checking for references to /tmp/nix-build-brotli-1.0.3.drv-0 in /nix/store/nchz4imr0r3yvz74p3m6i85n0gwwx11j-brotli-1.0.3-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/9g4lz0n5p989a2m5iinlq5nx0ijwb736-brotli-1.0.3-lib
-shrinking /nix/store/9g4lz0n5p989a2m5iinlq5nx0ijwb736-brotli-1.0.3-lib/lib/libbrotlicommon.so.1.0.3
-shrinking /nix/store/9g4lz0n5p989a2m5iinlq5nx0ijwb736-brotli-1.0.3-lib/lib/libbrotlienc.so.1.0.3
-shrinking /nix/store/9g4lz0n5p989a2m5iinlq5nx0ijwb736-brotli-1.0.3-lib/lib/libbrotlidec.so.1.0.3
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9g4lz0n5p989a2m5iinlq5nx0ijwb736-brotli-1.0.3-lib/lib 
-patching script interpreter paths in /nix/store/9g4lz0n5p989a2m5iinlq5nx0ijwb736-brotli-1.0.3-lib
-checking for references to /tmp/nix-build-brotli-1.0.3.drv-0 in /nix/store/9g4lz0n5p989a2m5iinlq5nx0ijwb736-brotli-1.0.3-lib...
-/nix/store/4z32rq7wy1z9w5k3qkc7y6sgk2lr1ib9-brotli-1.0.3
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36364
+base-commit: 5fe1be88a53e7213e946600c08b2a9ba793ff921
