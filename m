@@ -1,27 +1,21 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u-boot: 2017.11 -> v2018.03-rc3
-Date: Mon, 05 Mar 2018 16:04:12 +0000
-Message-ID: <36340.rc172236823@nixpkgs.nixlore.dev>
-In-Reply-To: <36340.patch.bad4d4c7dd9b@nixpkgs.nixlore.dev>
-References: <36340@nixpkgs.nixlore.dev> <36340.patch.bad4d4c7dd9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove null fields
+Date: Mon, 05 Mar 2018 16:16:34 +0000
+Message-ID: <36347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36340#discussion_r172236823
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36347
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -150,12 +152,18 @@ in rec {
-> [...]
-> -  ubootQemuArm = buildUBoot rec {
-> +  ubootQemuArm_32bit = buildUBoot rec {
->      defconfig = "qemu_arm_defconfig";
->      targetPlatforms = ["armv7l-linux"];
->      filesToInstall = ["u-boot.bin"];
->    };
->  
-> +  ubootQemuArm_64bit = buildUBoot rec {
+###### Motivation for this change
 
-This could be `ubootQemuAarch64`, in Nixpkgs naming 'Arm' always stands for the 32-bit one.
+@peti noticed  nix-env was emitting errors to stderr about invalid meta field maintainers. Turns out the structured PR from @Profpatsch added some null fields to the maintainer list, causing this problem. I fixed the only two null fields present, and nix-env now shows no errors.
+
+See: https://github.com/NixOS/nixpkgs/commit/f7da7fa0c3ab40b79a2358861831b925d2cb5a6b#commitcomment-27930583
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36347
+base-commit: ddf13e6646d7c9af1e9c86d42563756944c32b85
