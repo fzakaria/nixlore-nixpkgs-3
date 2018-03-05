@@ -1,39 +1,29 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] meson: set multiple output dirs in setup hook
-Date: Mon, 05 Mar 2018 06:17:45 +0000
-Message-ID: <36326.patch.bfa24c12a5b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: set multiple output dirs in setup hook
+Date: Mon, 05 Mar 2018 06:25:49 +0000
+Message-ID: <36326.c370321831@nixpkgs.nixlore.dev>
 In-Reply-To: <36326@nixpkgs.nixlore.dev>
 References: <36326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36326/commits/bfa24c12a5b71b5652d7427817c8f3f8b787fd4f
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36326#issuecomment-370321831
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #32636
----
- .../development/tools/build-managers/meson/setup-hook.sh | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36326&attempt_id=901f051f-9985-4f87-8542-e89747d7d1e5)
 
-diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-index 341b1ff9e6eb..36a7fe23ef5b 100644
---- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-@@ -10,6 +10,15 @@ mesonConfigurePhase() {
-       crossMesonFlags="--cross-file=@crossFile@/cross-file.conf"
-     fi
- 
-+    # See multiple-outputs.sh and meson’s coredata.py
-+    mesonFlags="\
-+        --libdir=${!outputLib}/lib --libexecdir=${!outputLib}/libexec \
-+        --bindir=${!outputBin}/bin --sbindir=${!outputBin}/sbin \
-+        --includedir=${!outputInclude}/include \
-+        --mandir=${!outputMan}/share/man --infodir=${!outputInfo}/share/info \
-+        --localedir=${!outputLib}/share/locale \
-+        $mesonFlags"
-+
-     mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-release} $mesonFlags"
- 
-     echo "meson flags: $mesonFlags ${mesonFlagsArray[@]}"
+Partial log (click to expand)
+```
+warning: no directories found matching 'syntax-highlighting'
+warning: no files found matching 'authors.txt'
+writing manifest file 'meson.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/4m5wh4s5cxf2sa511ypw811jqd8g4d7z-meson-0.44.0
+```
