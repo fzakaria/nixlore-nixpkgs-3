@@ -1,28 +1,37 @@
-From: "tw-360vier" <tw-360vier@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: 9.3 -> 9.3.1
-Date: Mon, 05 Mar 2018 15:30:54 +0000
-Message-ID: <36228.rc172224550@nixpkgs.nixlore.dev>
-In-Reply-To: <36228.rc171951412@nixpkgs.nixlore.dev>
-References: <36228@nixpkgs.nixlore.dev> <36228.rc171951412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: give melpa and melpa-stable own scope
+Date: Mon, 05 Mar 2018 15:38:34 +0000
+Message-ID: <36345.c370459260@nixpkgs.nixlore.dev>
+In-Reply-To: <36345@nixpkgs.nixlore.dev>
+References: <36345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36228#discussion_r172224550
-X-GitHub-Login: tw-360vier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36345#issuecomment-370459260
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-> @@ -1,22 +1,36 @@
-> [...]
-> +      };
-> +    }))
-> +  ] ++ [ gettext ];
->  
-> -  src = fetchurl {
-> -    url = "mirror://pypi/L/LinkChecker/${name}.tar.gz";
-> -    sha256 = "0v8pavf0bx33xnz1kwflv0r7lxxwj7vg3syxhy2wzza0wh6sc2pf";
-> +  # the original repository is abandoned, development is now happening here:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36345&attempt_id=43350b06-0b81-4fa7-8a4b-0ee20e6d331c)
 
-meta.homepage is updated.
-i think i worked out all the kinks now :)
+Partial log (click to expand)
+```
+
+ 93 5892k   93 5515k    0     0  6496k      0 --:--:-- --:--:-- --:--:-- 6488k
+100 5892k  100 5892k    0     0  6658k      0 --:--:-- --:--:-- --:--:-- 6651k
+
+fetching path ‘/nix/store/0g23bp3hp8pskaki9h525fnn24s956h7-emacs-25.3’...
+
+*** Downloading ‘https://cache.nixos.org/nar/1gvaip2hk179204h2g3p8357h25z17syf1wjdmyky21fbp4m1l7q.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/0g23bp3hp8pskaki9h525fnn24s956h7-emacs-25.3’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0 40.1M    0  122k    0     0   176k      0  0:03:53 --:--:--  0:03:53  176k
+ 30 40.1M   30 12.3M    0     0  7538k      0  0:00:05  0:00:01  0:00:04 7534k
+ 66 40.1M   66 26.6M    0     0   9.7M      0  0:00:04  0:00:02  0:00:02 9998k
+ 98 40.1M   98 39.3M    0     0  10.8M      0  0:00:03  0:00:03 --:--:-- 10.8M
+100 40.1M  100 40.1M    0     0  10.8M      0  0:00:03  0:00:03 --:--:-- 10.8M
+
+/nix/store/0g23bp3hp8pskaki9h525fnn24s956h7-emacs-25.3
+```
