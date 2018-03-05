@@ -1,17 +1,15 @@
-From: "tw-360vier" <tw-360vier@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: 9.3 -> 9.3.1
-Date: Mon, 05 Mar 2018 14:13:24 +0000
-Message-ID: <36228.c370431272@nixpkgs.nixlore.dev>
-In-Reply-To: <36228@nixpkgs.nixlore.dev>
-References: <36228@nixpkgs.nixlore.dev>
+Subject: Re: Update pull request template to include nix show-config for sandbox check in 18.09
+Date: Mon, 05 Mar 2018 14:15:42 +0000
+Message-ID: <36342.c370431913@nixpkgs.nixlore.dev>
+In-Reply-To: <36342@nixpkgs.nixlore.dev>
+References: <36342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36228#issuecomment-370431272
-X-GitHub-Login: tw-360vier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36342#issuecomment-370431913
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda 
-Thanks for your pointers!
-i'm not very experienced in packaging python applications.
+I don't think we can assume the `nix` command yet.  (for a few months)
