@@ -1,15 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove null fields
-Date: Mon, 05 Mar 2018 16:53:07 +0000
-Message-ID: <36347.merged.1520268787@nixpkgs.nixlore.dev>
-In-Reply-To: <36347@nixpkgs.nixlore.dev>
-References: <36347@nixpkgs.nixlore.dev>
+Subject: KDE Power Management should be disabled in VirtualBox demo (especially suspending)
+Date: Mon, 05 Mar 2018 16:59:57 +0000
+Message-ID: <36348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36347
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36348
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc6e650e948b55a4502c02a1235786d4dc67ad4b.
+When KDE suspends, I get a permanent black screen in VirtualBox. The only way to fix is to restart the VM. This is apparently from KDE's power management. I am able to do this manually through the "system settings" UI but I would like for this to be permanent and apply to all VirtualBox demos.
+
+Is there an easy way to disable this in NixOS configuration?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36348
