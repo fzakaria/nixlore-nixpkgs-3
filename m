@@ -1,29 +1,53 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 2.18.16 -> 2.18.17
-Date: Mon, 05 Mar 2018 01:34:20 +0000
-Message-ID: <36311.c370285734@nixpkgs.nixlore.dev>
-In-Reply-To: <36311@nixpkgs.nixlore.dev>
-References: <36311@nixpkgs.nixlore.dev>
+Subject: linuxPackages mismatch
+Date: Mon, 05 Mar 2018 01:38:02 +0000
+Message-ID: <36318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36311#issuecomment-370285734
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36318
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36311&attempt_id=749e9b53-e2b1-453a-8bfa-208dab3af9a5)
+## Issue description
 
-Partial log (click to expand)
+I just `nixos-rebuild boot --upgrade` and noticed that I received the following package:
+
 ```
-[ 88%] Built target qgis_pointlocatortest_autogen
-Scanning dependencies of target qgis_pointlocatortest
-[ 88%] Building CXX object tests/src/core/CMakeFiles/qgis_pointlocatortest.dir/testqgspointlocator.cpp.o
-[ 88%] Building CXX object tests/src/core/CMakeFiles/qgis_pointlocatortest.dir/qgis_pointlocatortest_autogen/mocs_compilation.cpp.o
-[ 88%] Linking CXX executable ../../../output/bin/qgis_pointlocatortest
-[ 88%] Built target qgis_pointlocatortest
-Scanning dependencies of target qgis_contrastenhancementtest_autogen
-[ 88%] Automatic MOC for target qgis_contrastenhancementtest
-building of ‘/nix/store/n55i3k8phy968r7bv8prlvs2kdb1k702-qgis-2.18.17.drv’ timed out after 3600 seconds
-error: build of ‘/nix/store/n55i3k8phy968r7bv8prlvs2kdb1k702-qgis-2.18.17.drv’ failed
+...
+/nix/store/9jfpj80g2il77zs4w7nd2zn6jksvrxda-x86_energy_perf_policy-4.14.24
+...
 ```
+
+My kernel is `4.15.7`, so the versions do not match (which they should).
+
+In my `configuration.nix` I have the following (which will pull the above `4.15.7` kernel version in):
+
+```
+boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_copperhead_hardened;
+```
+
+Do I have to add another config parameter somewhere?
+I would have expected `boot.kernelPackages` to take care of this.
+
+I can, of course, do the following and everything will be okay. But that seems like an ugly workaround:
+
+```
+  nixpkgs.config.packageOverrides = super: let self = super.pkgs; in {
+    linuxPackages = pkgs.linuxPackages_copperhead_hardened;
+  };
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.7-hardened, NixOS, 18.03pre130719.a66ce38acea (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36318
