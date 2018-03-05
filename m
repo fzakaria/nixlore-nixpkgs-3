@@ -1,28 +1,35 @@
-From: "tw-360vier" <tw-360vier@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: 9.3 -> 9.3.1
+Subject: [PATCH 0/1] lib/options: teach showOptions about funny option names
 Date: Mon, 05 Mar 2018 14:59:46 +0000
-Message-ID: <36228.rc172213794@nixpkgs.nixlore.dev>
-In-Reply-To: <36228.patch.93752a8eebfe@nixpkgs.nixlore.dev>
-References: <36228@nixpkgs.nixlore.dev> <36228.patch.93752a8eebfe@nixpkgs.nixlore.dev>
+Message-ID: <36344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36228#discussion_r172213794
-X-GitHub-Login: tw-360vier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36344
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-> @@ -1,23 +1,50 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "mirror://pypi/L/LinkChecker/${name}.tar.gz";
-> -    sha256 = "0v8pavf0bx33xnz1kwflv0r7lxxwj7vg3syxhy2wzza0wh6sc2pf";
-> +  # the original repository is abandoned, development is now happening here:
-> +  src = fetchFromGitHub {
-> +    owner = "linkcheck";
-> +    repo = "linkchecker";
-> +    rev = "v${version}";
+Handle the case where options have funny symbols inside of them.
 
-@dotlambda 
-should "version" contain the "v" for the tag so it shows up in "${pname}-${version}" or is it allright this way?
+Example:
+
+If I reference the following attribute without it being defined:
+
+    security.acme.certs."example.com".webroot
+
+I now get the error:
+
+    The option `security.acme.certs."example.com".webroot' is used but
+    not defined.
+
+where before I got:
+
+    The option `security.acme.certs.example.com.webroot' is used but
+    not defined.
+
+which is not true.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36344
+base-commit: 830ccafedc6d3b0d51429b0c68c8b76ff9cadff4
