@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: give melpa and melpa-stable own scope
-Date: Mon, 05 Mar 2018 15:40:35 +0000
-Message-ID: <36345.c370460012@nixpkgs.nixlore.dev>
-In-Reply-To: <36345@nixpkgs.nixlore.dev>
-References: <36345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pillow: Fix build on non-NixOS systems
+Date: Mon, 05 Mar 2018 15:45:06 +0000
+Message-ID: <36323.c370461620@nixpkgs.nixlore.dev>
+In-Reply-To: <36323@nixpkgs.nixlore.dev>
+References: <36323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36345#issuecomment-370460012
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36323#issuecomment-370461620
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36345&attempt_id=0affc2bc-51d2-4f28-abcc-d33bf9a2f997)
-
-Partial log (click to expand)
-```
-copying path '/nix/store/1w2mckqhj58wr8pncmng1a3b9fjvwv8x-xkeyboard-config-2.22' from 'https://cache.nixos.org'...
-copying path '/nix/store/vkds50qwiy1p7lh3yiyjwbribgkkks5b-libcroco-0.6.12' from 'https://cache.nixos.org'...
-copying path '/nix/store/6idvprrni48kygm59gmnxrhh9vglrqdc-libXtst-1.2.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/krg64b0jws8y1q5pr8w1z05nc18gg2xw-librsvg-2.42.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/ald1xssfvf5w494mh6spkjsm2c18q6mr-at-spi2-core-2.26.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/8q3rliljdyyd2v7qjfc1drq9w70s851p-libxkbcommon-0.7.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/kzjv5h6180v9z1j3sh6paqn5f3npcf80-at-spi2-atk-2.26.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/4mn7c603p4ayvl6h0rrmsmxdprm7vlps-gtk+3-3.22.26' from 'https://cache.nixos.org'...
-copying path '/nix/store/z9xhv47771sfzvmklk717gfqxw8g6sp5-emacs-25.3' from 'https://cache.nixos.org'...
-/nix/store/z9xhv47771sfzvmklk717gfqxw8g6sp5-emacs-25.3
-```
+`nix show-config` tells me `sandboxing = true` while `nix-info` tells me its disabled. Apparently I need to be a trusted user to enable sandboxing? Seems backwards to me, trust should only be needed to disable it right? If thats the case, its also a special case of https://github.com/NixOS/nix/issues/495
