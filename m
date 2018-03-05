@@ -1,34 +1,37 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add dockerTools test: on top of pulled image
-Date: Mon, 05 Mar 2018 20:12:05 +0000
-Message-ID: <36352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockerTools: add an onTopOfPulledImage example
+Date: Mon, 05 Mar 2018 20:12:06 +0000
+Message-ID: <36352.patch.e8f452f11086@nixpkgs.nixlore.dev>
+In-Reply-To: <36352@nixpkgs.nixlore.dev>
+References: <36352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36352/commits/e8f452f110864dcee0d4d42e306686179638a5cf
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is to ensure a pulled image can be used as base image. This is not trivial since our current docker tooling relies on the legacy Docker image format.
-
-cc @Profpatsch
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows to test if a pulled image can be updated by using our
+Docker tools.
 ---
+ pkgs/build-support/docker/examples.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36352
-base-commit: 7ec04712423d47148f98fe3c935c60d181af99c4
+diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+index 691d4bb74dbf..315440349b6b 100644
+--- a/pkgs/build-support/docker/examples.nix
++++ b/pkgs/build-support/docker/examples.nix
+@@ -116,4 +116,12 @@ rec {
+       Env = [ "NIX_PAGER=cat" ];
+     };
+   };
++
++  # 7. example of adding something on top of an image pull by our
++  # dockerTools chain.
++  onTopOfPulledImage = buildImage {
++    name = "onTopOfPulledImage";
++    fromImage = nixFromDockerHub;
++    contents = [ pkgs.hello ];
++  };
+ }
