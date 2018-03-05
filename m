@@ -1,17 +1,32 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add IP address calculation function
-Date: Mon, 05 Mar 2018 07:04:22 +0000
-Message-ID: <36299.c370327800@nixpkgs.nixlore.dev>
-In-Reply-To: <36299@nixpkgs.nixlore.dev>
-References: <36299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freedroidrpg: init at 0.16.1
+Date: Mon, 05 Mar 2018 07:05:43 +0000
+Message-ID: <36327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36299#issuecomment-370327800
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36327
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the values should be saved as integers for IPs and tuple/attrs for CIDRs, this way we have the same representation for IPv4 and IPv6 (addresses are, in the end, numbers). We should probably do something similar to [netaddr](https://github.com/drkjam/netaddr/) or python3 reference implementation in terms of interface.
+###### Motivation for this change
+Great FOSS game.
 
-But where should we put this in the nixpkgs code ? in `lib` ?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36327
+base-commit: 38373bbbe329dc3287be872b2cc0ff5586788ab7
