@@ -1,47 +1,46 @@
 From: "Alex Brandt" <alunduil@alunduil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] parse: 1.6.6 -> 1.8.2
-Date: Mon, 05 Mar 2018 23:10:10 +0000
-Message-ID: <36359.patch.e39f948cb0c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] parse-type: 0.3.4 -> 0.4.2
+Date: Mon, 05 Mar 2018 23:10:11 +0000
+Message-ID: <36359.patch.b8c3a16cd3e0@nixpkgs.nixlore.dev>
 In-Reply-To: <36359@nixpkgs.nixlore.dev>
 References: <36359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36359/commits/e39f948cb0c9c7e6e2f977f61a3bdc7052536140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36359/commits/b8c3a16cd3e0f85200e167f539e2e2a98d02e657
 X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/parse/default.nix | 12 ++----------
+ .../python-modules/parse-type/default.nix            | 12 ++----------
  1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parse/default.nix b/pkgs/development/python-modules/parse/default.nix
-index eaca200e2bff..36153c102290 100644
---- a/pkgs/development/python-modules/parse/default.nix
-+++ b/pkgs/development/python-modules/parse/default.nix
-@@ -3,22 +3,14 @@
- }:
+diff --git a/pkgs/development/python-modules/parse-type/default.nix b/pkgs/development/python-modules/parse-type/default.nix
+index 8c927e4aed03..ac150af4b782 100644
+--- a/pkgs/development/python-modules/parse-type/default.nix
++++ b/pkgs/development/python-modules/parse-type/default.nix
+@@ -6,21 +6,13 @@
+ 
  buildPythonPackage rec {
-   pname = "parse";
--  version = "1.6.6";
-+  version = "1.8.2";
-   name = "${pname}-${version}";
+   pname = "parse_type";
+-  version = "0.3.4";
++  version = "0.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "71435aaac494e08cec76de646de2aab8392c114e56fe3f81c565ecc7eb886178";
-+    sha256 = "1lj9v1q4imszyhvipb6drsm3xdl35nan011mqxxas1yaypixsj40";
+-    sha256 = "3dd0b323bafcb8c25e000ce5589042a1c99cba9c3bec77b9f591e46bc9606147";
++    sha256 = "0g3b6gsdwnm8dpkh2vn34q6dzxm9gl908ggyzcv31n9xbp3vv5pm";
    };
  
 -  patches = [
 -    (fetchpatch {
 -      name = "python-3.5-tests-compat.patch";
--      url = "https://github.com/r1chardj0n3s/parse/pull/34.patch";
--      sha256 = "16iicgkf3lwivmdnp3xkq4n87wjmr3nb77z8mwz67b7by9nnp3jg";
+-      url = "https://github.com/jenisys/parse_type/pull/4.patch";
+-      sha256 = "1mmn2fxss6q3qhaydd4s4v8vjgvgkg41v1vcivrzdsvgsc3npg7m";
 -    })
 -  ];
 -
-   checkPhase = ''
-     ${python.interpreter} test_parse.py
-   '';
+   checkInputs = [ pytest pytestrunner ];
+   propagatedBuildInputs = [ parse six ] ++ stdenv.lib.optional (pythonOlder "3.4") enum34;
+ 
