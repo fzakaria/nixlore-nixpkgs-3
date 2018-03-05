@@ -1,23 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Mon, 05 Mar 2018 16:01:02 +0000
-Message-ID: <36187.rc172235678@nixpkgs.nixlore.dev>
-In-Reply-To: <36187.rc172028202@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev> <36187.rc172028202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-boot: 2017.11 -> v2018.03-rc3
+Date: Mon, 05 Mar 2018 16:04:12 +0000
+Message-ID: <36340.rc172236823@nixpkgs.nixlore.dev>
+In-Reply-To: <36340.patch.bad4d4c7dd9b@nixpkgs.nixlore.dev>
+References: <36340@nixpkgs.nixlore.dev> <36340.patch.bad4d4c7dd9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#discussion_r172235678
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36340#discussion_r172236823
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-> @@ -139,7 +139,7 @@ let
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -150,12 +152,18 @@ in rec {
+> [...]
+> -  ubootQemuArm = buildUBoot rec {
+> +  ubootQemuArm_32bit = buildUBoot rec {
+>      defconfig = "qemu_arm_defconfig";
+>      targetPlatforms = ["armv7l-linux"];
+>      filesToInstall = ["u-boot.bin"];
+>    };
 >  
->    manual-combined = runCommand "nixos-manual-combined"
->      { inherit sources;
-> -      buildInputs = [ libxml2 libxslt ];
-> +      nativeBuildInputs = [ buildPackages.libxml2 buildPackages.libxslt ];
+> +  ubootQemuArm_64bit = buildUBoot rec {
 
-Yeah that's all correct.
+This could be `ubootQemuAarch64`, in Nixpkgs naming 'Arm' always stands for the 32-bit one.
