@@ -1,49 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot build initrd (on latest unstable)
-Date: Mon, 05 Mar 2018 09:50:24 +0000
-Message-ID: <36330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp_ethereum: mark as broken
+Date: Mon, 05 Mar 2018 09:50:26 +0000
+Message-ID: <36156.c370365486@nixpkgs.nixlore.dev>
+In-Reply-To: <36156@nixpkgs.nixlore.dev>
+References: <36156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36330
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36156#issuecomment-370365486
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36156&attempt_id=b46091a2-67aa-4ccf-999e-3a800bbe40aa)
+
+Partial log (click to expand)
+```
+Package ‘cpp-ethereum-1.3.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/misc/cpp-ethereum/default.nix:81 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 
 ```
-$ nixos-rebuild build 
-building Nix...
-building the system configuration...
-warning: unknown setting 'signed-binary-caches'
-these derivations will be built:
-  /nix/store/7z4jv6qqqmglfpdm904v69ym4crns85q-closure-info.drv
-  /nix/store/k72n0fcq1vm5rpammf4ldlbdd8cla8kb-initrd.drv
-  /nix/store/c24qz73jnszzl12pnb41lna99mdy7yb6-nixos-system-lucy-18.03pre130719.a66ce38acea.drv
-building path(s) ‘/nix/store/2i3vpgcimqwq2fbg7n0sgk7bqh1vpv2j-closure-info’
-/nix/store/aj9rz4k3xvg8q9fzqfnb0q123707zp0n-builder: line 1: .attrs.sh: No such file or directory
-builder for ‘/nix/store/7z4jv6qqqmglfpdm904v69ym4crns85q-closure-info.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/k72n0fcq1vm5rpammf4ldlbdd8cla8kb-initrd.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/c24qz73jnszzl12pnb41lna99mdy7yb6-nixos-system-lucy-18.03pre130719.a66ce38acea.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/c24qz73jnszzl12pnb41lna99mdy7yb6-nixos-system-lucy-18.03pre130719.a66ce38acea.drv’ failed
-```
-
-
-### Steps to reproduce
-
-I don't know. Rebuilding from latest unstable?
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.19, NixOS, 18.03pre127921.9b25b9347d9 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.16`
- - channels(root): `"nixos-18.03pre130719.a66ce38acea"`
- - channels(m): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36330
