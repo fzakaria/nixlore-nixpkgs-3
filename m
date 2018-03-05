@@ -1,19 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add dockerTools test: on top of pulled image
-Date: Mon, 05 Mar 2018 20:17:43 +0000
-Message-ID: <36352.c370550437@nixpkgs.nixlore.dev>
-In-Reply-To: <36352@nixpkgs.nixlore.dev>
-References: <36352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos home-assistant: a couple of fixes
+Date: Mon, 05 Mar 2018 20:35:25 +0000
+Message-ID: <36338.rc172319981@nixpkgs.nixlore.dev>
+In-Reply-To: <36338.rc172204506@nixpkgs.nixlore.dev>
+References: <36338@nixpkgs.nixlore.dev> <36338.rc172204506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36352#issuecomment-370550437
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36338#discussion_r172319981
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36352&attempt_id=18de5e7d-3d10-4c5a-b6f6-43ef12510b5e)
+> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+> @@ -121,6 +120,19 @@ in {
+>          ReadWritePaths = "${cfg.configDir}";
+>          PrivateTmp = true;
+>        };
+> +      restartTriggers = [
+> +        configFile
 
-Partial log (click to expand)
-```
-```
+Actually, thinking about it, shouldn't this be unnecessary becasue `configFile` is mentioned in `preStart`?
