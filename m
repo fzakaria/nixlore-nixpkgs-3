@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update VapourSynth
-Date: Mon, 05 Mar 2018 20:08:49 +0000
-Message-ID: <35882.c370547593@nixpkgs.nixlore.dev>
+Date: Mon, 05 Mar 2018 20:09:42 +0000
+Message-ID: <35882.c370547849@nixpkgs.nixlore.dev>
 In-Reply-To: <35882@nixpkgs.nixlore.dev>
 References: <35882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35882#issuecomment-370547593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35882#issuecomment-370547849
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35882&attempt_id=95b34074-3e82-42f1-9e61-179349c906f1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35882&attempt_id=b0cb6da9-988c-4911-adc1-a00eda3af88b)
 
 Partial log (click to expand)
 ```
-Package ‘vapoursynth-R43’ in /var/lib/gc-of-borg/nix-test-rs-26/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-26/pkgs/development/libraries/vapoursynth/default.nix:39 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/vapoursynth/libmiscfilters.so
+shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/vapoursynth/libimwri.so
+shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/libvapoursynth-script.so.0.0.0
+shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/python3.6/site-packages/vapoursynth.so
+shrinking /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib/libvapoursynth.so
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/lib  /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43/bin 
+patching script interpreter paths in /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43
+checking for references to /tmp/nix-build-vapoursynth-R43.drv-0 in /nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43...
+/nix/store/zdf63lhq7qx8w1yq2qbd8jszszz65pm5-vapoursynth-R43
 ```
