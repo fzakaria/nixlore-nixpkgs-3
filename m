@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: 3.41 -> 3.43
-Date: Mon, 05 Mar 2018 10:05:16 +0000
-Message-ID: <36316.c370369606@nixpkgs.nixlore.dev>
-In-Reply-To: <36316@nixpkgs.nixlore.dev>
-References: <36316@nixpkgs.nixlore.dev>
+Subject: Re: `nix-repl` is incompatible with nix 2.0
+Date: Mon, 05 Mar 2018 10:07:21 +0000
+Message-ID: <36331.c370370198@nixpkgs.nixlore.dev>
+In-Reply-To: <36331@nixpkgs.nixlore.dev>
+References: <36331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36316#issuecomment-370369606
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36331#issuecomment-370370198
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you :)
+Seems to be fixed already.
