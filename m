@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-mock: 1.7.0 -> 1.7.1
-Date: Mon, 05 Mar 2018 09:28:46 +0000
-Message-ID: <36328.c370359249@nixpkgs.nixlore.dev>
-In-Reply-To: <36328@nixpkgs.nixlore.dev>
-References: <36328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clamsmtp: fix build after linuxHeaders update to 4.15
+Date: Mon, 05 Mar 2018 09:34:13 +0000
+Message-ID: <36329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36328#issuecomment-370359249
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36329
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36328&attempt_id=90d174d0-974c-47f1-b1f2-9f1514595008)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-tests/components/test_init.py ............                               [ 71%]
-tests/components/test_introduction.py .                                  [ 72%]
-tests/components/test_logger.py ....                                     [ 75%]
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ......                            [ 81%]
-tests/components/test_system_log.py ...............                      [ 91%]
-tests/components/test_websocket_api.py ..............                    [100%]
+`clamsmtp` stopped building after https://github.com/NixOS/nixpkgs/commit/fd0f15f11c0, according to `git bisect`. This patch fixes the issue, I'm sending it upstream right now.
 
-========================= 160 passed in 16.38 seconds ==========================
-/nix/store/pizvxhdyprgxnp59mcv5lgd5d54ilfcp-homeassistant-0.63.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36329
+base-commit: b19c50cec9dd811b27d6141ecac1ac3b2697b096
