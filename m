@@ -1,29 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: 3.41 -> 3.43
-Date: Mon, 05 Mar 2018 00:09:25 +0000
-Message-ID: <36316.c370277572@nixpkgs.nixlore.dev>
-In-Reply-To: <36316@nixpkgs.nixlore.dev>
-References: <36316@nixpkgs.nixlore.dev>
+Subject: Re: Specify Version of Package in Build Inputs
+Date: Mon, 05 Mar 2018 00:12:05 +0000
+Message-ID: <36266.c370277774@nixpkgs.nixlore.dev>
+In-Reply-To: <36266@nixpkgs.nixlore.dev>
+References: <36266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36316#issuecomment-370277572
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-370277774
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36316&attempt_id=4f2d6128-c018-4fb3-993c-359824e6dd55)
+> Am I correct in saying that for nix channel 17.09, from its first release date on, is totally immutable? That the versions are fixed at the time of publication?
 
-Partial log (click to expand)
+As @7c6f434c  said, channels are not fixed. But the Git revisions are, you can just pin a specific commit of Nixpkgs to use, with the script [here](https://nixos.wiki/wiki/FAQ/Pinning_Nixpkgs):
+```Nix
+let
+  pkgs = let
+    hostPkgs = import <nixpkgs> {};
+    pinnedPkgs = hostPkgs.fetchFromGitHub {
+      owner = "NixOS";
+      repo = "nixpkgs-channels";
+      # nixos-unstable as of 2017-11-13T08:53:10-00:00
+      rev = "ac355040656de04f59406ba2380a96f4124ebdad";
+      sha256 = "0frhc7mnx88sird6ipp6578k5badibsl0jfa22ab9w6qrb88j825";
+    };
+  in import pinnedPkgs {};
+in
+stdenv.mkDerivation {
+  name = "mylib";
+  buildInputs = [
+    pkgs.sqlite
+  ];
+}
 ```
-Package ‘cfitsio-3.43’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/cfitsio/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+It's less work than copying the sqlite derivation over but has mostly the same effect. And this method allows combining different Nixpkgs checkouts, e.g. you could use sqlite of one revision and bzip2 from a different revision for example (just import pkgs2, pkgs3, etc.).
