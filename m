@@ -1,53 +1,29 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linuxPackages mismatch
-Date: Mon, 05 Mar 2018 01:38:02 +0000
-Message-ID: <36318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 1.7.1 -> 1.7.5
+Date: Mon, 05 Mar 2018 01:40:56 +0000
+Message-ID: <36315.c370286543@nixpkgs.nixlore.dev>
+In-Reply-To: <36315@nixpkgs.nixlore.dev>
+References: <36315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36318
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36315#issuecomment-370286543
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36315&attempt_id=c4bf14e6-2ff2-41fd-8227-72291b3ca66a)
 
-I just `nixos-rebuild boot --upgrade` and noticed that I received the following package:
-
+Partial log (click to expand)
 ```
-...
-/nix/store/9jfpj80g2il77zs4w7nd2zn6jksvrxda-x86_energy_perf_policy-4.14.24
-...
+[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGPreserveAspectRatio.cpp.o
+[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGStopElement.cpp.o
+[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGStyleElement.cpp.o
+[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGStringList.cpp.o
+[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGSetElement.cpp.o
+[ 37%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGSwitchElement.cpp.o
+[ 38%] Building CXX object Source/WebCore/CMakeFiles/WebCoreDerivedSources.dir/__/__/DerivedSources/WebCore/JSSVGScriptElement.cpp.o
+building of '/nix/store/wcszhj4v4wjv2isgl2q9agbrx6nw9dxm-webkitgtk-2.18.6.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/ac72z1qqpv4bkp593a2081vijf8avphg-sushi-3.24.0.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/ac72z1qqpv4bkp593a2081vijf8avphg-sushi-3.24.0.drv' failed
 ```
-
-My kernel is `4.15.7`, so the versions do not match (which they should).
-
-In my `configuration.nix` I have the following (which will pull the above `4.15.7` kernel version in):
-
-```
-boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_copperhead_hardened;
-```
-
-Do I have to add another config parameter somewhere?
-I would have expected `boot.kernelPackages` to take care of this.
-
-I can, of course, do the following and everything will be okay. But that seems like an ugly workaround:
-
-```
-  nixpkgs.config.packageOverrides = super: let self = super.pkgs; in {
-    linuxPackages = pkgs.linuxPackages_copperhead_hardened;
-  };
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.7-hardened, NixOS, 18.03pre130719.a66ce38acea (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36318
