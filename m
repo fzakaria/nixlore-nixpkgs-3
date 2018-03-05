@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chkcrontab: init at 1.7
-Date: Mon, 05 Mar 2018 15:53:21 +0000
-Message-ID: <35347.c370464459@nixpkgs.nixlore.dev>
-In-Reply-To: <35347@nixpkgs.nixlore.dev>
-References: <35347@nixpkgs.nixlore.dev>
+Subject: Re: nginx: Check syntax also at build time
+Date: Mon, 05 Mar 2018 15:55:26 +0000
+Message-ID: <35395.c370465197@nixpkgs.nixlore.dev>
+In-Reply-To: <35395@nixpkgs.nixlore.dev>
+References: <35395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35347#issuecomment-370464459
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35395#issuecomment-370465197
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35347&attempt_id=947b9329-ec3e-44e0-9cec-5be831fe8ef2)
+Do you actually mean evaluation time, or build time? https://github.com/NixOS/nixpkgs/pull/32062 is a build time check.
 
-Partial log (click to expand)
-```
-w:     USER_NOT_FOUND: User "Missing" not found.
-E: There were 2 errors and 3 warnings.
-See http://goo.gl/7XS9q for more info.
-W: Cron will not process this file - its name must match [A-Za-z0-9_-]+ .
-W: 5: 1 * * * * not_a_user Command with %
-w:    BARE_PERCENT: A bare % is a line break in crontab and is commonly not intended.
-W: There were 2 warnings.
-See http://goo.gl/7XS9q for more info.
-builder for ‘/nix/store/piwgdg0zv67hq13kfnjgx5bn1asvgdj5-chkcrontab-1.7.drv’ failed with exit code 1
-error: build of ‘/nix/store/piwgdg0zv67hq13kfnjgx5bn1asvgdj5-chkcrontab-1.7.drv’ failed
-```
+Note BTW that build-time configuration file checks often break if they refer to directories or users that don't exist yet. E.g. `httpd -t` fails if the user account mentioned in `User` doesn't exist yet.
