@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: 3.41 -> 3.43
-Date: Mon, 05 Mar 2018 00:23:10 +0000
-Message-ID: <36316.c370278584@nixpkgs.nixlore.dev>
-In-Reply-To: <36316@nixpkgs.nixlore.dev>
-References: <36316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 1.7.1 -> 1.7.5
+Date: Mon, 05 Mar 2018 00:32:48 +0000
+Message-ID: <36315.c370279327@nixpkgs.nixlore.dev>
+In-Reply-To: <36315@nixpkgs.nixlore.dev>
+References: <36315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36316#issuecomment-370278584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36315#issuecomment-370279327
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36316&attempt_id=5bf95147-4997-4a86-a0b9-c63f6f9df421)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36315&attempt_id=fc398d06-7c24-4b4c-8f21-281e9b1b5816)
 
 Partial log (click to expand)
 ```
-cp fitsio.h fitsio2.h longnam.h drvrsmem.h /nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43/include
-cp cfitsio.pc /nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43/lib/pkgconfig
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43
-shrinking /nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43/lib/libcfitsio.so.5.3.43
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43/lib
-patching script interpreter paths in /nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43
-checking for references to /build in /nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43...
-/nix/store/6q00ardpyjk0kycxpm9k6dhdyqxjmdxc-cfitsio-3.43
+[ 18%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/ReflectObject.cpp.o
+[ 18%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/RegExp.cpp.o
+[ 18%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/RegExpCache.cpp.o
+[ 18%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/RegExpCachedResult.cpp.o
+[ 18%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/RegExpConstructor.cpp.o
+[ 18%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/RegExpMatchesArray.cpp.o
+[ 18%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/runtime/RegExpObject.cpp.o
+building of ‘/nix/store/finllrc4fryjhzd4mhib4cjh7gnzn6wc-webkitgtk-2.18.6.drv’ timed out after 3600 seconds
+cannot build derivation ‘/nix/store/z4k5mpw1070gbdgmls3z8gcvhyywjxpk-sushi-3.24.0.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/z4k5mpw1070gbdgmls3z8gcvhyywjxpk-sushi-3.24.0.drv’ failed
 ```
