@@ -1,29 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsettings-qt: init at 0.1.20170824
-Date: Tue, 06 Mar 2018 21:04:24 +0000
-Message-ID: <36320.c370927596@nixpkgs.nixlore.dev>
-In-Reply-To: <36320@nixpkgs.nixlore.dev>
-References: <36320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[New_Package_Request]_Create_Now_CLI_for_Linux_=E2=80=94_and_if?= =?utf-8?q?_possible_for_other_supported_operating_system(s)?=
+Date: Tue, 06 Mar 2018 21:19:52 +0000
+Message-ID: <36395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-370927596
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36395
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36320&attempt_id=2fabafd3-2e90-49b9-8bfb-2e67e0c43c0b)
+Since it's close to impossible to install the [Zeit's Now CLI](https://zeit.co/download#now-cli/) via `npm install -g now` (I get the "defeats the purpose of Nix by polluting the global namespace rhetoric"):
 
-Partial log (click to expand)
+```shell
+gorre@uplink: ~ $ npm install -g now
+npm WARN checkPermissions Missing write access to /nix/store/s29q2s4g19sara2pv983qksqdr2qpz14-nodejs-8.9.4/lib/node_modules
+npm ERR! path /nix/store/s29q2s4g19sara2pv983qksqdr2qpz14-nodejs-8.9.4/lib/node_modules
+npm ERR! code EACCES
+npm ERR! errno -13
+npm ERR! syscall access
+npm ERR! Error: EACCES: permission denied, access '/nix/store/s29q2s4g19sara2pv983qksqdr2qpz14-nodejs-8.9.4/lib/node_modules'
+npm ERR!  { Error: EACCES: permission denied, access '/nix/store/s29q2s4g19sara2pv983qksqdr2qpz14-nodejs-8.9.4/lib/node_modules'
+npm ERR!   stack: 'Error: EACCES: permission denied, access \'/nix/store/s29q2s4g19sara2pv983qksqdr2qpz14-nodejs-8.9.4/lib/node_modules\'',
+npm ERR!   errno: -13,
+npm ERR!   code: 'EACCES',
+npm ERR!   syscall: 'access',
+npm ERR!   path: '/nix/store/s29q2s4g19sara2pv983qksqdr2qpz14-nodejs-8.9.4/lib/node_modules' }
+npm ERR!
+npm ERR! Please try running this command again as root/Administrator.
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /home/gorre/.npm/_logs/2018-03-06T20_59_39_729Z-debug.log
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/m3yar092n502xh448dzxjxaqvg9valx1-gsettings-qt-0.1.20170824
-shrinking /nix/store/m3yar092n502xh448dzxjxaqvg9valx1-gsettings-qt-0.1.20170824/lib/libgsettings-qt.so.1.0.0
-shrinking /nix/store/m3yar092n502xh448dzxjxaqvg9valx1-gsettings-qt-0.1.20170824/lib/qt-5.10/qml/GSettings.1.0/libGSettingsQmlPlugin.so
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m3yar092n502xh448dzxjxaqvg9valx1-gsettings-qt-0.1.20170824/lib 
-patching script interpreter paths in /nix/store/m3yar092n502xh448dzxjxaqvg9valx1-gsettings-qt-0.1.20170824
-checking for references to /tmp/nix-build-gsettings-qt-0.1.20170824.drv-0 in /nix/store/m3yar092n502xh448dzxjxaqvg9valx1-gsettings-qt-0.1.20170824...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/m3yar092n502xh448dzxjxaqvg9valx1-gsettings-qt-0.1.20170824
-```
+
+...it would be nice to have a package for Zeit's Now CLI.
+
+I'm not sure if people specify the operating system, but I'm not using NixOS. I'm using Linux — specifically Arch. I can actually use `pacman` but I like the Nix Package Manager!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36395
