@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xen: 4.8.2 -> 4.8.3
-Date: Tue, 06 Mar 2018 20:49:39 +0000
-Message-ID: <36388.c370923215@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 20:49:45 +0000
+Message-ID: <36388.c370923251@nixpkgs.nixlore.dev>
 In-Reply-To: <36388@nixpkgs.nixlore.dev>
 References: <36388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370923215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370923251
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36388&attempt_id=1e1002a3-d4a2-4b10-87b6-2e91dcf685f3)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36388&attempt_id=e2e39acf-cc44-4df0-aec8-d8e32aa68e9f)
 
 Partial log (click to expand)
 ```
-Package ‘xen-4.8.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/virtualization/xen/generic.nix:226 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Package ‘xen-4.8.3’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/virtualization/xen/generic.nix:226 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
 a) For `nixos-rebuild` you can set
   { nixpkgs.config.allowBroken = true; }
