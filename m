@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linkchecker: 9.3 -> 9.3.1
-Date: Tue, 06 Mar 2018 09:10:00 +0000
-Message-ID: <36228.c370713104@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 09:10:46 +0000
+Message-ID: <36228.c370713316@nixpkgs.nixlore.dev>
 In-Reply-To: <36228@nixpkgs.nixlore.dev>
 References: <36228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36228#issuecomment-370713104
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36228#issuecomment-370713316
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build linkchecker
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36228&attempt_id=6a5f3bfc-a10e-4690-b878-cbd4544eaf10)
+
+Partial log (click to expand)
+```
+tests/test_robotparser.py ss                                             [ 48%]
+tests/test_robotstxt.py .................                                [ 60%]
+tests/test_strformat.py ................                                 [ 71%]
+tests/test_updater.py s                                                  [ 71%]
+tests/test_url.py ....s..........s.....................                  [ 96%]
+tests/test_urlbuild.py ....                                              [ 99%]
+tests/logger/test_csvlog.py .                                            [100%]
+
+==================== 139 passed, 10 skipped in 6.67 seconds ====================
+/nix/store/wwzjsz9gm766asqlbcgns6qpzv06f8v2-LinkChecker-9.3.1
+```
