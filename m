@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matplotlib fails to install for python27 due to collision
-Date: Tue, 06 Mar 2018 08:24:25 +0000
-Message-ID: <36368.closed.1520324665@nixpkgs.nixlore.dev>
-In-Reply-To: <36368@nixpkgs.nixlore.dev>
-References: <36368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add dockerTools test: on top of pulled image
+Date: Tue, 06 Mar 2018 08:36:20 +0000
+Message-ID: <36352.c370704342@nixpkgs.nixlore.dev>
+In-Reply-To: <36352@nixpkgs.nixlore.dev>
+References: <36352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36368
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36352#issuecomment-370704342
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The test fails because ofborg is using nix 1.11.
