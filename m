@@ -1,31 +1,32 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-rss: use proper user and package for MySQL
-Date: Tue, 06 Mar 2018 03:12:34 +0000
-Message-ID: <36367.patch.5905fe069b02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss: use proper user and package for MySQL
+Date: Tue, 06 Mar 2018 03:20:58 +0000
+Message-ID: <36367.c370649027@nixpkgs.nixlore.dev>
 In-Reply-To: <36367@nixpkgs.nixlore.dev>
 References: <36367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36367/commits/5905fe069b02c2df5db5025b2f8311c75c394d5b
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36367#issuecomment-370649027
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/tt-rss.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36367&attempt_id=99e28f1f-5863-406e-86e2-c0ed2f1bca11)
 
-diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index c784f4756d19..8f7a56189a07 100644
---- a/nixos/modules/services/web-apps/tt-rss.nix
-+++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -505,7 +505,7 @@ let
-                     ${cfg.database.name}''
- 
-               else if cfg.database.type == "mysql" then ''
--                  echo '${e}' | ${pkgs.mysql}/bin/mysql \
-+                  echo '${e}' | ${pkgs.sudo}/bin/sudo -u ${cfg.user} ${config.services.mysql.package}/bin/mysql \
-                     -u ${cfg.database.user} \
-                     ${optionalString (cfg.database.password != null) "-p${cfg.database.password}"} \
-                     ${optionalString (cfg.database.host != null) "-h ${cfg.database.host} -P ${toString dbPort}"} \
+Partial log (click to expand)
+```
+these paths will be fetched (1.67 MiB download, 11.92 MiB unpacked):
+  /nix/store/ngry6fz2mb5ia92rnf84kalxq2rkmfjh-tt-rss-2018-01-05
+fetching path ‘/nix/store/ngry6fz2mb5ia92rnf84kalxq2rkmfjh-tt-rss-2018-01-05’...
+
+*** Downloading ‘https://cache.nixos.org/nar/0yz8vwf5iy1i1bsy4bv400c9h8s6p9dw7wbda0jrg6lfl77s5lh5.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/ngry6fz2mb5ia92rnf84kalxq2rkmfjh-tt-rss-2018-01-05’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 1707k  100 1707k    0     0  3137k      0 --:--:-- --:--:-- --:--:-- 3132k
+
+/nix/store/ngry6fz2mb5ia92rnf84kalxq2rkmfjh-tt-rss-2018-01-05
+```
