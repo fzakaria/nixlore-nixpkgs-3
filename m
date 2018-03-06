@@ -1,33 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tt-rss: use proper user and package for MySQL
-Date: Tue, 06 Mar 2018 03:12:33 +0000
-Message-ID: <36367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tt-rss: use proper user and package for MySQL
+Date: Tue, 06 Mar 2018 03:12:34 +0000
+Message-ID: <36367.patch.5905fe069b02@nixpkgs.nixlore.dev>
+In-Reply-To: <36367@nixpkgs.nixlore.dev>
+References: <36367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36367/commits/5905fe069b02c2df5db5025b2f8311c75c394d5b
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, one can't use passwordless Unix user authentication with Tiny Tiny RSS and MySQL.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/tt-rss.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36367
-base-commit: 527eb35039971416d49fd4d269c6dab22e27ded7
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index c784f4756d19..8f7a56189a07 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -505,7 +505,7 @@ let
+                     ${cfg.database.name}''
+ 
+               else if cfg.database.type == "mysql" then ''
+-                  echo '${e}' | ${pkgs.mysql}/bin/mysql \
++                  echo '${e}' | ${pkgs.sudo}/bin/sudo -u ${cfg.user} ${config.services.mysql.package}/bin/mysql \
+                     -u ${cfg.database.user} \
+                     ${optionalString (cfg.database.password != null) "-p${cfg.database.password}"} \
+                     ${optionalString (cfg.database.host != null) "-h ${cfg.database.host} -P ${toString dbPort}"} \
