@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkd: also load builtin modules
-Date: Sun, 04 Mar 2018 06:30:05 +0000
-Message-ID: <29768.c370205690@nixpkgs.nixlore.dev>
-In-Reply-To: <29768@nixpkgs.nixlore.dev>
-References: <29768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] freetype+fontconfig update
+Date: Tue, 06 Mar 2018 19:31:22 +0000
+Message-ID: <29704.c370899678@nixpkgs.nixlore.dev>
+In-Reply-To: <29704@nixpkgs.nixlore.dev>
+References: <29704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29768#issuecomment-370205690
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29704#issuecomment-370899678
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverted in a5dcde1a6fb3d5d1b8c29a46fd5926de1640ab45 for the time beeing
+Freetype 2.9.0 is required by [librsvg 2.42.3](https://gitlab.gnome.org/GNOME/librsvg/blob/2.42.3/NEWS).
