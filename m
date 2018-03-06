@@ -1,27 +1,27 @@
-From: "MtP76" <MtP76@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adding photoflow
-Date: Tue, 06 Mar 2018 21:31:43 +0000
-Message-ID: <35545.rc172666786@nixpkgs.nixlore.dev>
-In-Reply-To: <35545.rc170458472@nixpkgs.nixlore.dev>
-References: <35545@nixpkgs.nixlore.dev> <35545.rc170458472@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 22:34:20 +0000
+Message-ID: <35545.rc172683937@nixpkgs.nixlore.dev>
+In-Reply-To: <35545.patch.f3045a5af010@nixpkgs.nixlore.dev>
+References: <35545@nixpkgs.nixlore.dev> <35545.patch.f3045a5af010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r172666786
-X-GitHub-Login: MtP76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r172683937
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
-> @@ -0,0 +1,23 @@
+> @@ -0,0 +1,49 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "aferrero2707";
-> +    repo = "PhotoFlow";
-> +    rev = "914561fcb1ca97de4814c4024d9a76e4b435c2af";
-> +    sha256 = "06gsw0yhkdnhgcvnbsc5s4agm678ap10djvji8m2qssgnjn26vgs";
-> +  };
+> +  ];
 > +
-> +  buildInputs = [ gettext glib libxml2 pkgconfig swig automake gobjectIntrospection cmake libtiff libjpeg fftw exiv2 lensfun gtkmm2 libraw lcms2 libexif vips expat pcre pugixml ];
+> +  buildInputs = [
+> +    libtiff
+> +    libjpeg
+> +    fftw
+> +    exiv2
+> +    lensfun
 
-That makes sense. Anyway thanks for great review.
+For some reason, photoflow builds its own version of lensfun. Could you fix it?
