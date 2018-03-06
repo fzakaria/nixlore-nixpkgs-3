@@ -1,23 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "WSLUser" <WSLUser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSH login delayed by 25 seconds with pam_systemd(sshd:session): Failed to create session: Connection timed out
-Date: Mon, 05 Mar 2018 14:52:58 +0000
-Message-ID: <30348.c370443803@nixpkgs.nixlore.dev>
-In-Reply-To: <30348@nixpkgs.nixlore.dev>
-References: <30348@nixpkgs.nixlore.dev>
+Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
+Date: Tue, 06 Mar 2018 14:50:21 +0000
+Message-ID: <30391.c370805747@nixpkgs.nixlore.dev>
+In-Reply-To: <30391@nixpkgs.nixlore.dev>
+References: <30391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30348#issuecomment-370443803
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-370805747
+X-GitHub-Login: WSLUser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devurandom I had a suspicion ([see here](https://github.com/systemd/systemd/pull/7102#issuecomment-338481611)) that https://github.com/systemd/systemd/pull/7102 might the symptom but not the cause.
+I would love to see another distro in the Windows Store. It only took Kali a couple months from request to publishing into the Windows Store (which released 3/5/2017 for record). Note that you can manually run any services as most of the syscalls are supported though I'm not too familiar with NixOS to guess what specifics might not exist yet in WSL. So while `systemd` won't automatically run the Nix Daemon, it's entirely possibly you "may" be able to manually run it. Do an strace and place a bug on WSL if there are any errors specific to WSL. And since emphasis is on `systemd` running, see https://github.com/Microsoft/WSL/issues/534, https://github.com/Microsoft/WSL/issues/1579, https://github.com/Microsoft/WSL/issues/2530 and vote for this [UserVoice](https://wpdev.uservoice.com/forums/266908-command-prompt-console-bash-on-ubuntu-on-windo/suggestions/16571479-support-for-running-systemd)
 
-The train of thought is the following:
-
-* There is a difference between the behaviour of the fstab generator and mount units that we're not aware of that is possibly the key bug; this difference did not exist in an older systemd version
-* `pam_systemd(login:session): Failed to create session: Connection timed out` appearing was a nice repro to observe that difference
-* https://github.com/systemd/systemd/pull/7102 might make that error go away (I haven't had a chance to test that yet), thus possibly removing my chance to repro but the underlying problematic difference between fstab processing and mount unit behaviour might still exist
-
-But I'm not very sure about it.
+Also try to use the latest Insider as it will greatly help in discovering what issues may still exist. For instance, you're able to perform background tasks on Insider.
