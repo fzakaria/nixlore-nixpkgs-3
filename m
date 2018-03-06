@@ -1,20 +1,17 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kazam's meta.description is wrong
-Date: Tue, 06 Mar 2018 17:59:22 +0000
-Message-ID: <36385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soulseekqt: init at 2016-1-17 (last official stable)
+Date: Tue, 06 Mar 2018 18:01:04 +0000
+Message-ID: <36343.c370871718@nixpkgs.nixlore.dev>
+In-Reply-To: <36343@nixpkgs.nixlore.dev>
+References: <36343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36385
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36343#issuecomment-370871718
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@bignaux since it's nice to have a clean history for public branches, you need to rewrite the history of your private branch and then you must `push --force`.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/kazam/default.nix#L45
-
-It's not a communication platform, right?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36385
+Thanks for your contribution.
