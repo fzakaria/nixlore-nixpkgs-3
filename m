@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsettings-qt: init at 0.1.20170824
-Date: Tue, 06 Mar 2018 20:33:26 +0000
-Message-ID: <36320.c370918403@nixpkgs.nixlore.dev>
-In-Reply-To: <36320@nixpkgs.nixlore.dev>
-References: <36320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Haskell: Added haskellPackages.shellFor
+Date: Tue, 06 Mar 2018 20:39:48 +0000
+Message-ID: <36393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-370918403
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36393
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36320&attempt_id=244bed70-caf9-4b2d-9f84-5d49c1413d26)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/bjn3b2x1pcq93z61gifmvanaqg9vs6zb-gsettings-qt-0.1.20170824
-shrinking /nix/store/bjn3b2x1pcq93z61gifmvanaqg9vs6zb-gsettings-qt-0.1.20170824/lib/qt-5.10/qml/GSettings.1.0/libGSettingsQmlPlugin.so
-shrinking /nix/store/bjn3b2x1pcq93z61gifmvanaqg9vs6zb-gsettings-qt-0.1.20170824/lib/libgsettings-qt.so.1.0.0
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bjn3b2x1pcq93z61gifmvanaqg9vs6zb-gsettings-qt-0.1.20170824/lib
-patching script interpreter paths in /nix/store/bjn3b2x1pcq93z61gifmvanaqg9vs6zb-gsettings-qt-0.1.20170824
-checking for references to /build in /nix/store/bjn3b2x1pcq93z61gifmvanaqg9vs6zb-gsettings-qt-0.1.20170824...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/bjn3b2x1pcq93z61gifmvanaqg9vs6zb-gsettings-qt-0.1.20170824
-```
+Building multi-package projects is pretty common, and nixpkgs currently doesn't provide a standard way to work on them simultaneously with an incremental tool like cabal new-build. This function achieves that by extracting your packages' build inputs and making a shell with those available.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36393
+base-commit: 15ddc6fcf82adeff1f464b8841c6368ff11a0962
