@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xen: 4.8.2 -> 4.8.3
-Date: Tue, 06 Mar 2018 19:57:45 +0000
-Message-ID: <36388.c370908145@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 19:57:59 +0000
+Message-ID: <36388.c370908251@nixpkgs.nixlore.dev>
 In-Reply-To: <36388@nixpkgs.nixlore.dev>
 References: <36388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370908145
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370908251
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg   build xen_4_8 xen_4_8-light xen_4_8-slim
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36388&attempt_id=29a74bfc-01e2-45b1-ad15-040c4e3beb18)
+
+Partial log (click to expand)
+```
+Package ‘xen-4.8.3’ in /var/lib/gc-of-borg/nix-test-rs-29/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-29/pkgs/applications/virtualization/xen/generic.nix:226 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
