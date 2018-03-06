@@ -1,27 +1,16 @@
-From: "alagoutte" <alagoutte@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: Add Darwin support
-Date: Tue, 06 Mar 2018 07:13:55 +0000
-Message-ID: <36162.rc172426494@nixpkgs.nixlore.dev>
-In-Reply-To: <36162.rc171566169@nixpkgs.nixlore.dev>
-References: <36162@nixpkgs.nixlore.dev> <36162.rc171566169@nixpkgs.nixlore.dev>
+Subject: Re: matplotlib fails to install for python27 due to collision
+Date: Tue, 06 Mar 2018 08:24:25 +0000
+Message-ID: <36368.c370701209@nixpkgs.nixlore.dev>
+In-Reply-To: <36368@nixpkgs.nixlore.dev>
+References: <36368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36162#discussion_r172426494
-X-GitHub-Login: alagoutte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36368#issuecomment-370701209
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/wireshark/cmake.patch b/pkgs/applications/networking/sniffers/wireshark/cmake.patch
-> @@ -0,0 +1,19 @@
-> +--- a/CMakeLists.txt
-> ++++ b/CMakeLists.txt
-> +@@ -19,6 +19,7 @@
-> + # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
-> + #
-> + 
-> ++cmake_minimum_required(VERSION 3.7)
-
-Hi,
-
-Yes, you can propose the fix on upstream
+Correct. It works with Python 3 because of PEP 420. For 2.7 this error is expected behavior. The solution is in the manual:
+> Python 2 namespace packages may provide __init__.py that collide. In that case python.buildEnv should be used with ignoreCollisions = true.
