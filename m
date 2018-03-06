@@ -1,15 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: 9.3.20 -> 9.3.22, 9.4.15 -> 9.4.17, 9.5.10 -> 9.5.12, 9.6.6 -> 9.6.8, 10.1 -> 10.3
-Date: Tue, 06 Mar 2018 19:05:32 +0000
-Message-ID: <36386.c370891804@nixpkgs.nixlore.dev>
-In-Reply-To: <36386@nixpkgs.nixlore.dev>
-References: <36386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xen: 4.8.2 -> 4.8.3
+Date: Tue, 06 Mar 2018 19:16:59 +0000
+Message-ID: <36388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36386#issuecomment-370891804
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:(
+###### Motivation for this change
+
+minor bugfix release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @oxij
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36388
+base-commit: 9cfeabb3279cb79d87becc11b21da2ae47643f83
