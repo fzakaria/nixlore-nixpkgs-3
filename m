@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "MtP76" <MtP76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] janeStreet: 0.9.0 -> 0.10.0 [WIP]
-Date: Tue, 06 Mar 2018 20:22:18 +0000
-Message-ID: <35439.c370915149@nixpkgs.nixlore.dev>
-In-Reply-To: <35439@nixpkgs.nixlore.dev>
-References: <35439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding photoflow
+Date: Tue, 06 Mar 2018 21:31:43 +0000
+Message-ID: <35545.rc172666786@nixpkgs.nixlore.dev>
+In-Reply-To: <35545.rc170458472@nixpkgs.nixlore.dev>
+References: <35545@nixpkgs.nixlore.dev> <35545.rc170458472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35439#issuecomment-370915149
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r172666786
+X-GitHub-Login: MtP76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess `patdiff` needs to be updated too.
+> diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "aferrero2707";
+> +    repo = "PhotoFlow";
+> +    rev = "914561fcb1ca97de4814c4024d9a76e4b435c2af";
+> +    sha256 = "06gsw0yhkdnhgcvnbsc5s4agm678ap10djvji8m2qssgnjn26vgs";
+> +  };
+> +
+> +  buildInputs = [ gettext glib libxml2 pkgconfig swig automake gobjectIntrospection cmake libtiff libjpeg fftw exiv2 lensfun gtkmm2 libraw lcms2 libexif vips expat pcre pugixml ];
+
+That makes sense. Anyway thanks for great review.
