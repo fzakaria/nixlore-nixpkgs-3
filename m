@@ -1,16 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soulseekqt: init at 2016-1-17 (last official stable)
-Date: Tue, 06 Mar 2018 14:07:33 +0000
-Message-ID: <36343.c370792054@nixpkgs.nixlore.dev>
-In-Reply-To: <36343@nixpkgs.nixlore.dev>
-References: <36343@nixpkgs.nixlore.dev>
+Subject: Re: Update pull request template to include nix show-config for sandbox check in 18.09
+Date: Tue, 06 Mar 2018 14:12:11 +0000
+Message-ID: <36342.c370793418@nixpkgs.nixlore.dev>
+In-Reply-To: <36342@nixpkgs.nixlore.dev>
+References: <36342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36343#issuecomment-370792054
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36342#issuecomment-370793418
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. It've tryied and it works well on my NixOS machine. Indeed, it can't use libraries from your host since it doen't use the ld program of your host.
-@bignaux one last thing, can you just clean the commit message (just keep the first line)?
+`nix-info` could be also mentioned instead of showing configuration values.
