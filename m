@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tree-wide: fix pulseaudio references; fix SDL expressions
-Date: Tue, 06 Mar 2018 16:57:57 +0000
-Message-ID: <36377.c370850804@nixpkgs.nixlore.dev>
-In-Reply-To: <36377@nixpkgs.nixlore.dev>
-References: <36377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen 4.8: add xsa security patches 252-256
+Date: Tue, 06 Mar 2018 17:02:52 +0000
+Message-ID: <36380.c370852552@nixpkgs.nixlore.dev>
+In-Reply-To: <36380@nixpkgs.nixlore.dev>
+References: <36380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370850804
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36380#issuecomment-370852552
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if separately merging #34461 to `staging` is a good idea and will it cause any problems for a real `master` merge.
+I think any bugfix update is worth it :)
