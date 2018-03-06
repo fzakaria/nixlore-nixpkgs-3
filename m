@@ -1,19 +1,33 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "nioncode" <nioncode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: nixos-generate-config: document all the common things
-Date: Tue, 06 Mar 2018 18:52:07 +0000
-Message-ID: <36274.c370887589@nixpkgs.nixlore.dev>
-In-Reply-To: <36274@nixpkgs.nixlore.dev>
-References: <36274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conky: provide option to build with pulseaudio support
+Date: Tue, 06 Mar 2018 19:00:54 +0000
+Message-ID: <36387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#issuecomment-370887589
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36387
+X-GitHub-Login: nioncode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this file is getting huge
+###### Motivation for this change
+Conky has variables that allow to access PulseAudio specific values (like volume), which are not included by default.
+When declaring `config.pulseaudio`, the module will now include PulseAudio support automatically.
 
-It is, but it now documents literally everything you commonly need to know about configuring your system after reading the first 12 items of the installation chapter of the manual. All of my `configuration.nix` files (except those that I use for tests) touch all of the mentioned variables. I assume that most people read first 12 items and then start editing `configuration.nix`, so it is the most appropriate place to put all of that.
+###### Things done
 
-The part about `nix-env` and `allowUnfree` should still be copied to the manual (actually, to both `nix` and `nixos` manuals), but that's out of scope of this PR.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36387
+base-commit: aa878c2d156a589be3e5345a6934ed51bf87e0f8
