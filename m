@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel-headers: fix asm symlinks
-Date: Tue, 06 Mar 2018 00:07:18 +0000
-Message-ID: <36303.c370612986@nixpkgs.nixlore.dev>
-In-Reply-To: <36303@nixpkgs.nixlore.dev>
-References: <36303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible-lint: init at 3.4.20
+Date: Tue, 06 Mar 2018 00:12:38 +0000
+Message-ID: <36250.merged.1520295158@nixpkgs.nixlore.dev>
+In-Reply-To: <36250@nixpkgs.nixlore.dev>
+References: <36250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36303#issuecomment-370612986
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36250
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay so looks like the answer is dropping this fixup entirely! I'll hopefully submit a PR for that soon but feel free if I take too long, got a lot on my plate :3.
+Merged into master as 07bc1ddacebcc9587e6f4d7e05d27350e6cf23e3.
