@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tree-wide: fix pulseaudio references; fix SDL expressions
-Date: Tue, 06 Mar 2018 15:28:55 +0000
-Message-ID: <36377.c370819002@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 15:30:02 +0000
+Message-ID: <36377.c370819380@nixpkgs.nixlore.dev>
 In-Reply-To: <36377@nixpkgs.nixlore.dev>
 References: <36377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370819002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370819380
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36377&attempt_id=e9a367c5-dda9-4c39-b198-1b52734db14b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36377&attempt_id=ac02f01b-912e-4751-ab83-fa75293d5e0d)
 
 Partial log (click to expand)
 ```
-./src/video/x11/SDL_x11sym.h:171:17: error: conflicting types for '_XData32'
-SDL_X11_SYM(int,_XData32,(Display *dpy,register long *data,unsigned len),(dpy,data,len),return)
-                ^
-/nix/store/w2d2cxxzbnshcv1yjkw74p20cy2nkki6-libX11-1.6.5-dev/include/X11/Xlibint.h:673:12: note: previous declaration is here
-extern int _XData32(
-           ^
-1 error generated.
-make: *** [build-deps:1234: build/SDL_x11dyn.lo] Error 1
-builder for '/nix/store/0b8q3jh38w06v97m5spb20609lszjafx-SDL-1.2.15.drv' failed with exit code 2
-error: build of '/nix/store/0b8q3jh38w06v97m5spb20609lszjafx-SDL-1.2.15.drv' failed
+checking for references to /build in /nix/store/daijpnf7hpc6309lghxj3926vq4a08vm-SDL-1.2.15...
+shrinking RPATHs of ELF executables and libraries in /nix/store/yfaxm5a645z9cbjsz23rx0jr4k4pywax-SDL-1.2.15-dev
+gzipping man pages under /nix/store/yfaxm5a645z9cbjsz23rx0jr4k4pywax-SDL-1.2.15-dev/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yfaxm5a645z9cbjsz23rx0jr4k4pywax-SDL-1.2.15-dev/lib  /nix/store/yfaxm5a645z9cbjsz23rx0jr4k4pywax-SDL-1.2.15-dev/bin
+patching script interpreter paths in /nix/store/yfaxm5a645z9cbjsz23rx0jr4k4pywax-SDL-1.2.15-dev
+/nix/store/yfaxm5a645z9cbjsz23rx0jr4k4pywax-SDL-1.2.15-dev/bin/sdl-config: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/yfaxm5a645z9cbjsz23rx0jr4k4pywax-SDL-1.2.15-dev...
+/nix/store/daijpnf7hpc6309lghxj3926vq4a08vm-SDL-1.2.15
+/nix/store/vc918w77m3l6fdz2lakvkfxrscjkgd3z-SDL2-2.0.7
 ```
