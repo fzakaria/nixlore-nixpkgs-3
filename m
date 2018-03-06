@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Flexible target matching for darwin
-Date: Tue, 06 Mar 2018 21:33:48 +0000
-Message-ID: <36378.c370936213@nixpkgs.nixlore.dev>
-In-Reply-To: <36378@nixpkgs.nixlore.dev>
-References: <36378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell: Added haskellPackages.shellFor
+Date: Tue, 06 Mar 2018 21:34:18 +0000
+Message-ID: <36393.rc172667473@nixpkgs.nixlore.dev>
+In-Reply-To: <36393.rc172656016@nixpkgs.nixlore.dev>
+References: <36393@nixpkgs.nixlore.dev> <36393.rc172656016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36378#issuecomment-370936213
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36393#discussion_r172667473
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for tackling this! :+1:.
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -188,6 +188,52 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+> [...]
+> +    #     bash$ nix-shell --run "cabal new-build all"
+> +    shellFor = { packages, withHoogle ? false, ... } @ args:
+> +      let
+> +        selected = packages self;
+> +        packageInputs = builtins.map (p: p.override { mkDerivation = haskellLib.extractBuildInputs p.compiler; }) selected;
+> +        haskellInputs =
+> +          builtins.filter
+> +            (input: pkgs.lib.all (p: builtins.toString input != builtins.toString p) selected)
+
+Changed
