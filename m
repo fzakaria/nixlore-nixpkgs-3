@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding photoflow
-Date: Mon, 05 Mar 2018 22:13:23 +0000
-Message-ID: <35545.rc172346898@nixpkgs.nixlore.dev>
-In-Reply-To: <35545.rc170458472@nixpkgs.nixlore.dev>
-References: <35545@nixpkgs.nixlore.dev> <35545.rc170458472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodejs: Add update script
+Date: Tue, 06 Mar 2018 07:35:15 +0000
+Message-ID: <35116.merged.1520321715@nixpkgs.nixlore.dev>
+In-Reply-To: <35116@nixpkgs.nixlore.dev>
+References: <35116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35545#discussion_r172346898
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35116
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "aferrero2707";
-> +    repo = "PhotoFlow";
-> +    rev = "914561fcb1ca97de4814c4024d9a76e4b435c2af";
-> +    sha256 = "06gsw0yhkdnhgcvnbsc5s4agm678ap10djvji8m2qssgnjn26vgs";
-> +  };
-> +
-> +  buildInputs = [ gettext glib libxml2 pkgconfig swig automake gobjectIntrospection cmake libtiff libjpeg fftw exiv2 lensfun gtkmm2 libraw lcms2 libexif vips expat pcre pugixml ];
-
-Maybe mention it in comment, them.
+Merged into master as cae5a3ba99cb374081fc0d3fd5d3a02dcbbdf8a2.
