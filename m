@@ -1,29 +1,18 @@
 From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vcvrack: init at 0.5.1
-Date: Tue, 06 Mar 2018 02:04:38 +0000
-Message-ID: <33132.rc172389948@nixpkgs.nixlore.dev>
-In-Reply-To: <33132.rc172053777@nixpkgs.nixlore.dev>
-References: <33132@nixpkgs.nixlore.dev> <33132.rc172053777@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 02:10:00 +0000
+Message-ID: <33132.c370636310@nixpkgs.nixlore.dev>
+In-Reply-To: <33132@nixpkgs.nixlore.dev>
+References: <33132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#discussion_r172389948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33132#issuecomment-370636310
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcvrack/default.nix b/pkgs/applications/audio/vcvrack/default.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +  curl, glew, glfw, gnome2, jansson, libsamplerate, libzip,
-> +  pkgconfig, rtaudio, rtmidi,
-> +  ... }:
-> +
-> +with stdenv.lib;
-> +
-> +let
-> +  plugins = {
+@yegortimoshenko I guess you had a lot of other troubles to do and had time (or other problems) figuring out what if the rtmidi version bump breaks anything. 
 
-> Yes this makes sense.
-
-What do you want to do with a vcvrack without any plugins ? You can only look at the background image.
+I could create a rtmidi3 package so we'll be on the safe side, and can merge this pull-request, this was your last issue as far as I read (and remember).
+(just give me a small go and I'll do it)
