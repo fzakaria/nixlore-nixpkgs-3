@@ -1,15 +1,15 @@
 From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tree-wide: fix pulseaudio references; fix SDL expressions
-Date: Tue, 06 Mar 2018 15:52:33 +0000
-Message-ID: <36377.c370827542@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 15:53:34 +0000
+Message-ID: <36377.c370827946@nixpkgs.nixlore.dev>
 In-Reply-To: <36377@nixpkgs.nixlore.dev>
 References: <36377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370827542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370827946
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And f*ck darwin!
+Ok, let me add some comments about this, and then lets merge.
