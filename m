@@ -1,23 +1,40 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: add hostname to /etc/hosts by default
-Date: Tue, 06 Mar 2018 00:34:15 +0000
-Message-ID: <36261.rc172376492@nixpkgs.nixlore.dev>
-In-Reply-To: <36261.patch.8d1b1af439ae@nixpkgs.nixlore.dev>
-References: <36261@nixpkgs.nixlore.dev> <36261.patch.8d1b1af439ae@nixpkgs.nixlore.dev>
+Subject: Building GRASS fails on darwin
+Date: Tue, 06 Mar 2018 00:35:30 +0000
+Message-ID: <36365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36261#discussion_r172376492
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36365
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -213,6 +221,12 @@ in
->                otherHosts = allToString ( removeAttrs cfg.hosts [ "127.0.0.1" "::1" ]);
->            in
->            ''
-> +            ${optionalString cfg.hostnameInHosts ''
-> +              127.0.1.1 ${cfg.hostName}
+## Issue description
 
-Note that it can be empty: https://github.com/NixOS/nixpkgs/blob/release-17.09/nixos/modules/tasks/network-interfaces.nix#L326-L327
+The build fails at the very end failing to make a symlink. 
+
+```
+ln: /Library/Documentation/Help/GRASS-7.2: Permission denied
+```
+
+
+### Steps to reproduce
+
+```
+nix-shell -p grass
+```
+
+
+## Technical details
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 16.7.0, macOS 10.12.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(matt): `""`
+ - channels(root): `"nixpkgs-18.03pre118061.69607d7662"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36365
