@@ -1,38 +1,29 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] grub2: pkgconfig to fix finding freetype
-Date: Tue, 06 Mar 2018 10:13:18 +0000
-Message-ID: <36371.patch.ae9a49a77dcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update fontconfig and freetype
+Date: Tue, 06 Mar 2018 10:23:01 +0000
+Message-ID: <36371.c370734683@nixpkgs.nixlore.dev>
 In-Reply-To: <36371@nixpkgs.nixlore.dev>
 References: <36371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36371/commits/ae9a49a77dcf64e1cfa508dd3fc7dc9751ca650c
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36371#issuecomment-370734683
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/grub/2.0x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36371&attempt_id=b953ed6b-3a98-479f-a627-4a7ca2fcafe9)
 
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index 5b9130bbe0e8..78c9056db7a2 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchFromSavannah, autogen, flex, bison, python, autoconf, automake
--, gettext, ncurses, libusb, freetype, qemu, devicemapper, unifont
-+, gettext, ncurses, libusb, freetype, qemu, devicemapper, unifont, pkgconfig
- , zfs ? null
- , efiSupport ? false
- , zfsSupport ? true
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     sha256 = "03vvdfhdmf16121v7xs8is2krwnv15wpkhkf16a4yf8nsfc3f2w1";
-   };
- 
--  nativeBuildInputs = [ bison flex python ];
-+  nativeBuildInputs = [ bison flex python pkgconfig ];
-   buildInputs = [ ncurses libusb freetype gettext devicemapper ]
-     ++ optional doCheck qemu
-     ++ optional zfsSupport zfs;
+Partial log (click to expand)
+```
+strip is /nix/store/ki5nz16mh8h8qngsxi6wfr38ifzi064i-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2qjckflj6hbnvnsrss4hsmsyj9nfnc60-fontconfig-2.12.6-lib/lib 
+patching script interpreter paths in /nix/store/2qjckflj6hbnvnsrss4hsmsyj9nfnc60-fontconfig-2.12.6-lib
+checking for references to /tmp/nix-build-fontconfig-2.12.6.drv-0 in /nix/store/2qjckflj6hbnvnsrss4hsmsyj9nfnc60-fontconfig-2.12.6-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/1qfq55n6mfphl6q7px1m5frm1s4x5nwc-fontconfig-2.12.6
+strip is /nix/store/ki5nz16mh8h8qngsxi6wfr38ifzi064i-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/1qfq55n6mfphl6q7px1m5frm1s4x5nwc-fontconfig-2.12.6
+checking for references to /tmp/nix-build-fontconfig-2.12.6.drv-0 in /nix/store/1qfq55n6mfphl6q7px1m5frm1s4x5nwc-fontconfig-2.12.6...
+/nix/store/3hl5a1z7gbzz2k9wyypn8alzs1gpjjjx-fontconfig-2.12.6-bin
+/nix/store/pxqjnlhr35hgwcs0hszblb466svxrxif-freetype-2.9
+```
