@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xen: 4.8.2 -> 4.8.3
-Date: Tue, 06 Mar 2018 22:14:30 +0000
-Message-ID: <36388.c370948208@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 22:18:34 +0000
+Message-ID: <36388.c370949361@nixpkgs.nixlore.dev>
 In-Reply-To: <36388@nixpkgs.nixlore.dev>
 References: <36388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370948208
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370949361
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't think so. I just started the build with a dummy hash and  got exactly the same hash as ofborg in the error log. neither the git revision nor the submodule commits have changed recently. If this was a general problem, we would have encountered it many times already when building xen. I thik it's just nix-prefetch-git.
+@GrahamcOfBorg build xen_4_8 xen_4_8-light xen_4_8-slim
