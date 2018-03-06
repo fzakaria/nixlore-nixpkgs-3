@@ -1,72 +1,34 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] telegram/tdesktop: fix pulseaudio references
-Date: Tue, 06 Mar 2018 13:45:14 +0000
-Message-ID: <36377.patch.7966e0efeba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] SDL: add a patch to fix https://bugzilla.libsdl.org/show_bug.cgi?id=1769
+Date: Tue, 06 Mar 2018 13:45:15 +0000
+Message-ID: <36377.patch.d3c3364bfa79@nixpkgs.nixlore.dev>
 In-Reply-To: <36377@nixpkgs.nixlore.dev>
 References: <36377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377/commits/7966e0efeba4d1953d64f9fc511451463dc3b1bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377/commits/d3c3364bfa797766875e17ca71dd8a5a8312f73a
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../telegram/tdesktop/default.nix             | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/SDL/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 67b116274a2d..bf564a6a1927 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -4,6 +4,8 @@
- , dee, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
- }:
- 
-+with lib;
-+
- mkDerivation rec {
-   name = "telegram-desktop-${version}";
-   version = "1.2.6";
-@@ -45,7 +47,7 @@ mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  GYP_DEFINES = lib.concatStringsSep "," [
-+  GYP_DEFINES = concatStringsSep "," [
-     "TDESKTOP_DISABLE_CRASH_REPORTS"
-     "TDESKTOP_DISABLE_AUTOUPDATE"
-     "TDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME"
-@@ -57,14 +59,14 @@ mkDerivation rec {
-     "-DTDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME"
-     "-I${minizip}/include/minizip"
-     # See Telegram/gyp/qt.gypi
--    "-I${qtbase.dev}/mkspecs/linux-g++"
--  ] ++ lib.concatMap (x: [
--    "-I${qtbase.dev}/include/${x}"
--    "-I${qtbase.dev}/include/${x}/${qtbase.version}"
--    "-I${qtbase.dev}/include/${x}/${qtbase.version}/${x}"
--    "-I${libopus.dev}/include/opus"
--    "-I${alsaLib.dev}/include/alsa"
--    "-I${libpulseaudio.dev}/include/pulse"
-+    "-I${getDev qtbase}/mkspecs/linux-g++"
-+  ] ++ concatMap (x: [
-+    "-I${getDev qtbase}/include/${x}"
-+    "-I${getDev qtbase}/include/${x}/${qtbase.version}"
-+    "-I${getDev qtbase}/include/${x}/${qtbase.version}/${x}"
-+    "-I${getDev libopus}/include/opus"
-+    "-I${getDev alsaLib}/include/alsa"
-+    "-I${getDev libpulseaudio}/include/pulse"
-   ]) [ "QtCore" "QtGui" "QtDBus" ];
-   CPPFLAGS = NIX_CFLAGS_COMPILE;
- 
-@@ -121,7 +123,7 @@ mkDerivation rec {
-       -e "s,'XDG-RUNTIME-DIR',\"\''${XDG_RUNTIME_DIR:-/run/user/\$(id --user)}\","
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Telegram Desktop messaging app";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index a752fbcbcdd5..9679b104f204 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -75,6 +75,11 @@ stdenv.mkDerivation rec {
+       url = "http://hg.libsdl.org/SDL/raw-rev/95abff7adcc2";
+       sha256 = "0i8x0kx0pw12ld5bfxhyzs466y3c0n9dscw1ijhq1b96r72xyhqq";
+     })
++    # https://bugzilla.libsdl.org/show_bug.cgi?id=1769
++    (fetchpatch {
++      url = "http://hg.libsdl.org/SDL/raw-rev/91ad7b43317a";
++      sha256 = "15g537vbl2my4mfrjxfkcx9ri6bk2gjvaqj650rjdxwk2nkdkn4b";
++    })
+     # Workaround X11 bug to allow changing gamma
+     # Ticket: https://bugs.freedesktop.org/show_bug.cgi?id=27222
+     (fetchpatch {
