@@ -1,35 +1,55 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] SDL2: don't compile any static outputs
-Date: Tue, 06 Mar 2018 13:45:18 +0000
-Message-ID: <36377.patch.39319f3a7598@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] SDL: build statically against x11 on Darwin
+Date: Tue, 06 Mar 2018 13:45:19 +0000
+Message-ID: <36377.patch.19130ebc5d05@nixpkgs.nixlore.dev>
 In-Reply-To: <36377@nixpkgs.nixlore.dev>
 References: <36377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377/commits/39319f3a7598940218eab9b3ec6d4dd388627abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377/commits/19130ebc5d05cc7720335c92d68a4fd1faf28dc0
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the previous patch there's no reason to have them. But I didn't try to
-rebuild every single thing that depends on this, so try reverting this patch first
-if something does break and you can't fix it.
 ---
- pkgs/development/libraries/SDL2/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/libraries/SDL/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index ca88d42b84cb..ac9b4a42bb05 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -57,9 +57,6 @@ stdenv.mkDerivation rec {
-     ++ optional  ibusSupport ibus
-     ++ optionals stdenv.isDarwin [ AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL ];
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index 2e6c78fdf239..0b853aad8ef8 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -21,7 +21,14 @@ let
+     "--disable-oss"
+     "--disable-video-x11-xme"
+     "--enable-rpath"
+-  ] ++ optional (!x11Support) "--without-x"
++  # Building without this fails on Darwin with
++  #
++  #   ./src/video/x11/SDL_x11sym.h:168:17: error: conflicting types for '_XData32'
++  #   SDL_X11_SYM(int,_XData32,(Display *dpy,register long *data,unsigned len),(dpy,data,len),return)
++  #
++  # Please try revert the change that introduced this comment when updating SDL.
++  ] ++ optional stdenv.isDarwin "--disable-x11-shared"
++    ++ optional (!x11Support) "--without-x"
+     ++ optional alsaSupport "--with-alsa-prefix=${attrs.alsaLib.out}/lib";
  
--  # https://bugzilla.libsdl.org/show_bug.cgi?id=1431
--  dontDisableStatic = true;
--
-   # /build/SDL2-2.0.7/src/video/wayland/SDL_waylandevents.c:41:10: fatal error:
-   #   pointer-constraints-unstable-v1-client-protocol.h: No such file or directory
-   enableParallelBuilding = false;
+ in
+@@ -41,7 +48,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+ 
+   propagatedBuildInputs = [ ]
+-    ++ optionals x11Support [ libXext libICE libXrandr ]
++    ++ optionals (x11Support && !stdenv.isDarwin) [ libXext libICE libXrandr ]
+     ++ optional stdenv.isLinux libcap
+     ++ optionals openglSupport [ libGL libGLU ]
+     ++ optional alsaSupport alsaLib
+@@ -49,6 +56,7 @@ stdenv.mkDerivation rec {
+     ++ optional stdenv.isDarwin Cocoa;
+ 
+   buildInputs = [ libiconv ]
++    ++ optionals (x11Support && stdenv.isDarwin) [ libXext libICE libXrandr ]
+     ++ optional (!hostPlatform.isMinGW) audiofile
+     ++ optionals stdenv.isDarwin [ AudioUnit CoreAudio CoreServices Kernel OpenGL ];
+ 
