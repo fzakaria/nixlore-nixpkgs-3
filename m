@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen 4.8: add xsa security patches 252-256
-Date: Tue, 06 Mar 2018 15:41:50 +0000
-Message-ID: <36380.c370823638@nixpkgs.nixlore.dev>
-In-Reply-To: <36380@nixpkgs.nixlore.dev>
-References: <36380@nixpkgs.nixlore.dev>
+Subject: Re: Cannot upgrade Emacs' nix-mode via emacsWithPackages
+Date: Tue, 06 Mar 2018 15:42:25 +0000
+Message-ID: <36372.c370823885@nixpkgs.nixlore.dev>
+In-Reply-To: <36372@nixpkgs.nixlore.dev>
+References: <36372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36380#issuecomment-370823638
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36372#issuecomment-370823885
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @oxij : in addition, we could bump 4.8.2->4.8.3 but I'm not sure this is worth it. What do you think?
+> Either way it is probably sensible to remove that old nix-mode from the Nix derivation
+
+This is happening in Nix 2.0. It's kind of a mess now but your workaround seems good enough if you still need Nix 1.11.
