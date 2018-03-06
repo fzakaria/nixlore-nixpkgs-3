@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen: 4.8.2 -> 4.8.3
-Date: Tue, 06 Mar 2018 20:18:06 +0000
-Message-ID: <36388.c370913962@nixpkgs.nixlore.dev>
-In-Reply-To: <36388@nixpkgs.nixlore.dev>
-References: <36388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsettings-qt: init at 0.1.20170824
+Date: Tue, 06 Mar 2018 20:20:53 +0000
+Message-ID: <36320.c370914734@nixpkgs.nixlore.dev>
+In-Reply-To: <36320@nixpkgs.nixlore.dev>
+References: <36320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370913962
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-370914734
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36388&attempt_id=3e9a7af3-8156-429e-8067-0db058896e5d)
+I think I have the derivation working now.
 
-Partial log (click to expand)
+But there is an issue yet: if the dependency `qt5.full` is removed, building fails with the message:
+
 ```
-/nix/store/kbinyg3zcrpn4piaqvws92kb6p9m71xk-xen-4.8.3/sbin/xen-ringwatch: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/kbinyg3zcrpn4piaqvws92kb6p9m71xk-xen-4.8.3/sbin/xen-bugtool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/7b2z0vfbs9539ga4pxx5gmli47rz5y3n-python-2.7.14/bin/python"
-/nix/store/kbinyg3zcrpn4piaqvws92kb6p9m71xk-xen-4.8.3/lib/xen/bin/xendomains: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-checking for references to /tmp/nix-build-xen-4.8.3.drv-0 in /nix/store/kbinyg3zcrpn4piaqvws92kb6p9m71xk-xen-4.8.3...
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-moving /nix/store/kbinyg3zcrpn4piaqvws92kb6p9m71xk-xen-4.8.3/sbin/* to /nix/store/kbinyg3zcrpn4piaqvws92kb6p9m71xk-xen-4.8.3/bin
-error: build of ‘/nix/store/dwyfg793bys25nx2x384qj41nq18h3rr-xen-4.8.3.drv’ failed
+export LD_PRELOAD=../src/libgsettings-qt.so.1; qmlplugindump -notrelocatable GSettings 1.0 .. > //nix/store/k504jx105a2l0drdc00jhbscsiifsg3r-gsettings-qt-0.1.20170824/lib/qt-5.10/qml/GSettings.1.0/plugins.qmltypes
+This application failed to start because it could not find or load the Qt platform plugin "minimal"
+in "".
 ```
+@ttuegel Any clues?
