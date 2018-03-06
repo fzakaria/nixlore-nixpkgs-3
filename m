@@ -1,19 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen: 4.8.2 -> 4.8.3
-Date: Tue, 06 Mar 2018 20:48:00 +0000
-Message-ID: <36388.c370922688@nixpkgs.nixlore.dev>
-In-Reply-To: <36388@nixpkgs.nixlore.dev>
-References: <36388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] screen-message: clean up icon-theme.cache
+Date: Tue, 06 Mar 2018 20:48:20 +0000
+Message-ID: <36394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370922688
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36394
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I looked at the build log and I don't understand what has failed. @oxij — do you see anything interesting in the log?
+To remove the icon-theme.cache file from the output since it can cause collisions. Also change homepage field to something that exists.
 
-I have the same problem. I have no idea what could have broke with just this change.
+CC @fpletz
 
-Maybe try building them one by one? I have a feeling that there's an error hidden somewhere between the three of the rebuilds.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36394
+base-commit: 5eb70d3481f2a45300f036561b86e606ed8a14b8
