@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen: dom0 boots with Linux 4.9 but not with 4.14
-Date: Tue, 06 Mar 2018 23:25:40 +0000
-Message-ID: <36398.c370966005@nixpkgs.nixlore.dev>
-In-Reply-To: <36398@nixpkgs.nixlore.dev>
-References: <36398@nixpkgs.nixlore.dev>
+Subject: Re: darwin: installing tmsu fails because of fuse buildInput
+Date: Tue, 06 Mar 2018 23:28:30 +0000
+Message-ID: <36346.c370966627@nixpkgs.nixlore.dev>
+In-Reply-To: <36346@nixpkgs.nixlore.dev>
+References: <36346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36398#issuecomment-370966005
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36346#issuecomment-370966627
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij - any idea what causes this?
+I have no idea how much work it would be to package [osxfuse](http://osxfuse.github.io/) or how useful the result is in practice.
