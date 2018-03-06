@@ -1,15 +1,15 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Stop forcing hmatrix-gsl to use gsl 1.16 and use gsl 2.4 instead
-Date: Tue, 06 Mar 2018 13:11:19 +0000
-Message-ID: <36157.c370776420@nixpkgs.nixlore.dev>
-In-Reply-To: <36157@nixpkgs.nixlore.dev>
-References: <36157@nixpkgs.nixlore.dev>
+Subject: Re: Update pull request template to include nix show-config for sandbox check in 18.09
+Date: Tue, 06 Mar 2018 13:11:28 +0000
+Message-ID: <36342.c370776455@nixpkgs.nixlore.dev>
+In-Reply-To: <36342@nixpkgs.nixlore.dev>
+References: <36342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36157#issuecomment-370776420
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36342#issuecomment-370776455
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Am I supposed to do something?
+Would this be better than using nix-info? Or perhaps this is something nix-info can leverage?
