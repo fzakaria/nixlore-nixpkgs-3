@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tree-wide: fix pulseaudio references; fix SDL expressions
-Date: Tue, 06 Mar 2018 15:33:06 +0000
-Message-ID: <36377.c370820457@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 15:34:16 +0000
+Message-ID: <36377.c370820897@nixpkgs.nixlore.dev>
 In-Reply-To: <36377@nixpkgs.nixlore.dev>
 References: <36377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370820457
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370820897
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, and you can just edit the file right on the github web UI.
+@GrahamcOfBorg build SDL2
