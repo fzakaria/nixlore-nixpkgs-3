@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tree-wide: fix pulseaudio references; fix SDL expressions
-Date: Tue, 06 Mar 2018 15:28:01 +0000
-Message-ID: <36377.c370818680@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 15:28:55 +0000
+Message-ID: <36377.c370819002@nixpkgs.nixlore.dev>
 In-Reply-To: <36377@nixpkgs.nixlore.dev>
 References: <36377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370818680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370819002
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36377&attempt_id=1ed890ee-70e6-4d5d-8eb1-2f67802faa94)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36377&attempt_id=e9a367c5-dda9-4c39-b198-1b52734db14b)
 
 Partial log (click to expand)
 ```
-checking for references to /tmp/nix-build-SDL-1.2.15.drv-0 in /nix/store/p26kggyw4s40cn0180i3519d7pfzlsrw-SDL-1.2.15...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fjbkkdfh7ww9xp13saq1fglldr5dimay-SDL-1.2.15-dev
-gzipping man pages under /nix/store/fjbkkdfh7ww9xp13saq1fglldr5dimay-SDL-1.2.15-dev/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fjbkkdfh7ww9xp13saq1fglldr5dimay-SDL-1.2.15-dev/lib  /nix/store/fjbkkdfh7ww9xp13saq1fglldr5dimay-SDL-1.2.15-dev/bin 
-patching script interpreter paths in /nix/store/fjbkkdfh7ww9xp13saq1fglldr5dimay-SDL-1.2.15-dev
-/nix/store/fjbkkdfh7ww9xp13saq1fglldr5dimay-SDL-1.2.15-dev/bin/sdl-config: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-SDL-1.2.15.drv-0 in /nix/store/fjbkkdfh7ww9xp13saq1fglldr5dimay-SDL-1.2.15-dev...
-/nix/store/p26kggyw4s40cn0180i3519d7pfzlsrw-SDL-1.2.15
-/nix/store/rxj502vqrm296b1in6n306cnmr2sg0mz-SDL2-2.0.7
+./src/video/x11/SDL_x11sym.h:171:17: error: conflicting types for '_XData32'
+SDL_X11_SYM(int,_XData32,(Display *dpy,register long *data,unsigned len),(dpy,data,len),return)
+                ^
+/nix/store/w2d2cxxzbnshcv1yjkw74p20cy2nkki6-libX11-1.6.5-dev/include/X11/Xlibint.h:673:12: note: previous declaration is here
+extern int _XData32(
+           ^
+1 error generated.
+make: *** [build-deps:1234: build/SDL_x11dyn.lo] Error 1
+builder for '/nix/store/0b8q3jh38w06v97m5spb20609lszjafx-SDL-1.2.15.drv' failed with exit code 2
+error: build of '/nix/store/0b8q3jh38w06v97m5spb20609lszjafx-SDL-1.2.15.drv' failed
 ```
