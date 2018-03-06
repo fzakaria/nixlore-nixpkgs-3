@@ -1,21 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tree-wide: fix pulseaudio references; fix SDL expressions
-Date: Tue, 06 Mar 2018 16:02:47 +0000
-Message-ID: <36377.c370831381@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 16:04:22 +0000
+Message-ID: <36377.c370831996@nixpkgs.nixlore.dev>
 In-Reply-To: <36377@nixpkgs.nixlore.dev>
 References: <36377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370831381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370831996
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36377&attempt_id=bc9c3e6e-81af-4170-8afd-beed8cf9ab94)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36377&attempt_id=f758d9f6-9e26-46ef-9b1b-8169abea94c8)
 
 Partial log (click to expand)
 ```
-/nix/store/daijpnf7hpc6309lghxj3926vq4a08vm-SDL-1.2.15
-/nix/store/vc918w77m3l6fdz2lakvkfxrscjkgd3z-SDL2-2.0.7
+/nix/store/hsfqx8hya62w5yqfp4kraa8h6dagqbhb-SDL-1.2.15/lib/libSDL-1.2.0.dylib: fixing dylib
+/nix/store/hsfqx8hya62w5yqfp4kraa8h6dagqbhb-SDL-1.2.15/lib/libSDL-1.2.0.dylib: fixing dylib
+/nix/store/hsfqx8hya62w5yqfp4kraa8h6dagqbhb-SDL-1.2.15/lib/libSDL-1.2.0.dylib: fixing dylib
+gzipping man pages under /nix/store/jvk38504xm7x67kpsya6h6gwcmw8z3l0-SDL-1.2.15-dev/share/man/
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jvk38504xm7x67kpsya6h6gwcmw8z3l0-SDL-1.2.15-dev/lib  /nix/store/jvk38504xm7x67kpsya6h6gwcmw8z3l0-SDL-1.2.15-dev/bin
+patching script interpreter paths in /nix/store/jvk38504xm7x67kpsya6h6gwcmw8z3l0-SDL-1.2.15-dev
+/nix/store/jvk38504xm7x67kpsya6h6gwcmw8z3l0-SDL-1.2.15-dev/bin/sdl-config: interpreter directive changed from "/bin/sh" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh"
+/nix/store/hsfqx8hya62w5yqfp4kraa8h6dagqbhb-SDL-1.2.15
+/nix/store/zl1mx0778n26ysar0l1gaynvc1dghbsy-SDL2-2.0.7
 ```
