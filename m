@@ -1,33 +1,40 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kicad-unstable: Bump git commit
-Date: Tue, 06 Mar 2018 16:21:14 +0000
-Message-ID: <36381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kicad-unstable: 2017-12-11 -> 2018-03-10
+Date: Tue, 06 Mar 2018 16:21:15 +0000
+Message-ID: <36381.patch.d39cd7aad50b@nixpkgs.nixlore.dev>
+In-Reply-To: <36381@nixpkgs.nixlore.dev>
+References: <36381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36381/commits/d39cd7aad50b7fcce8e16ad25b20262dd9e30780
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The previous commit had a number of rather terrible bugs; I believe the new commit is somewhere after 5.0-rc2.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is much closer to what will become the final kicad 5 release.
 ---
+ pkgs/applications/science/electronics/kicad/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36381
-base-commit: 2bc4febf80022a3b3ac92a50062123d42e62ff32
+diff --git a/pkgs/applications/science/electronics/kicad/unstable.nix b/pkgs/applications/science/electronics/kicad/unstable.nix
+index f954bf5b70ca..517629f415bf 100644
+--- a/pkgs/applications/science/electronics/kicad/unstable.nix
++++ b/pkgs/applications/science/electronics/kicad/unstable.nix
+@@ -10,13 +10,13 @@
+ with lib;
+ stdenv.mkDerivation rec {
+   name = "kicad-unstable-${version}";
+-  version = "2017-12-11";
++  version = "2018-03-10";
+ 
+   src = fetchFromGitHub {
+     owner = "KICad";
+     repo = "kicad-source-mirror";
+-    rev = "1955f252265c38a313f6c595d6c4c637f38fd316";
+-    sha256 = "15cc81h7nh5dk6gj6mc4ylcgdznfriilhb43n1g3xwyq3s8iaibz";
++    rev = "17c0917dac12ea0be50ff95cee374a0cd8b7f862";
++    sha256 = "1yn5hj5hjnpb5fkzzlyawg62a96fbfvha49395s22dcp95riqvf0";
+   };
+ 
+   postPatch = ''
