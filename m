@@ -1,28 +1,27 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] hardening: fix #18995
-Date: Tue, 06 Mar 2018 23:13:34 +0000
-Message-ID: <28029.rc172692908@nixpkgs.nixlore.dev>
-In-Reply-To: <28029.rc172659478@nixpkgs.nixlore.dev>
-References: <28029@nixpkgs.nixlore.dev> <28029.rc172659478@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 23:17:42 +0000
+Message-ID: <28029.rc172693742@nixpkgs.nixlore.dev>
+In-Reply-To: <28029.patch.634c74805039@nixpkgs.nixlore.dev>
+References: <28029@nixpkgs.nixlore.dev> <28029.patch.634c74805039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r172692908
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r172693742
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -115,6 +115,19 @@ rec {
->          ]
->        ];
+> diff --git a/pkgs/build-support/bintools-wrapper/add-flags.sh b/pkgs/build-support/bintools-wrapper/add-flags.sh
+> @@ -24,10 +24,10 @@ if [ "${NIX_BINTOOLS_WRAPPER_@infixSalt@_TARGET_TARGET:-}" ]; then
+> [...]
 >  
-> +      defaultHardeningFlags = [
-> +        "fortify" "stackprotector" "pic" "strictoverflow" "format" "relro" "bindnow"
-> +      ];
-> +
-> +      hardeningDisable = lib.toList (attrs.hardeningDisable or [ ]);
+>  for var in "${var_templates_list[@]}"; do
+> -    mangleVarList "$var" "${role_infixes[@]}"
+> +    mangleVarList "$var" ${role_infixes[@]+"${role_infixes[@]}"}
+>  done
+>  for var in "${var_templates_bool[@]}"; do
+> -    mangleVarBool "$var" "${role_infixes[@]}"
+> +    mangleVarBool "$var" ${role_infixes[@]+"${role_infixes[@]}"}
 
-The reason for this line (and the similar line below) is because I wanted to support the (at least historical) use case of passing a string (e.g. `"all"`) for these arguments, but to simplify logic down below, I wanted to coerce that value to a list.
-
-At some point after I initially submitted this PR, it looks like we made the interface for `mkDerivation` such that `hardeningEnable` & `hardeningDisable` strictly *require* a list, rather than accepting a list *or* string. In light of that, yeah, these lines needn't exist :).
+Did you copy the `+` thing or did you find it was needed? No bash can tell the difference between empty and undefined arrays. Old bash needs your thing with `set -u` for empty and undefined alike, but new bash doesn't for empty and undefined alike.
