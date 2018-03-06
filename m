@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] (pass): Add tomb plugin
-Date: Sat, 03 Mar 2018 16:36:44 +0000
-Message-ID: <29307.c370161068@nixpkgs.nixlore.dev>
-In-Reply-To: <29307@nixpkgs.nixlore.dev>
-References: <29307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos: initrd/luks: allow to reuse passphrases, cleanup
+Date: Tue, 06 Mar 2018 15:14:17 +0000
+Message-ID: <29441.c370813787@nixpkgs.nixlore.dev>
+In-Reply-To: <29441@nixpkgs.nixlore.dev>
+References: <29441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29307#issuecomment-370161068
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-370813787
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Rebased onto master.
