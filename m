@@ -1,27 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell: Added haskellPackages.shellFor
-Date: Tue, 06 Mar 2018 21:34:18 +0000
-Message-ID: <36393.rc172667473@nixpkgs.nixlore.dev>
-In-Reply-To: <36393.rc172656016@nixpkgs.nixlore.dev>
-References: <36393@nixpkgs.nixlore.dev> <36393.rc172656016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen: 4.8.2 -> 4.8.3
+Date: Tue, 06 Mar 2018 21:43:14 +0000
+Message-ID: <36388.c370939054@nixpkgs.nixlore.dev>
+In-Reply-To: <36388@nixpkgs.nixlore.dev>
+References: <36388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36393#discussion_r172667473
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36388#issuecomment-370939054
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -188,6 +188,52 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-> [...]
-> +    #     bash$ nix-shell --run "cabal new-build all"
-> +    shellFor = { packages, withHoogle ? false, ... } @ args:
-> +      let
-> +        selected = packages self;
-> +        packageInputs = builtins.map (p: p.override { mkDerivation = haskellLib.extractBuildInputs p.compiler; }) selected;
-> +        haskellInputs =
-> +          builtins.filter
-> +            (input: pkgs.lib.all (p: builtins.toString input != builtins.toString p) selected)
-
-Changed
+should build now
