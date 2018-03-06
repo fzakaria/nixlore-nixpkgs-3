@@ -1,17 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tree-wide: fix pulseaudio references; fix SDL expressions
-Date: Tue, 06 Mar 2018 16:29:31 +0000
-Message-ID: <36377.c370840829@nixpkgs.nixlore.dev>
-In-Reply-To: <36377@nixpkgs.nixlore.dev>
-References: <36377@nixpkgs.nixlore.dev>
+Subject: Re: environment.shellAliases not honored for `ls`
+Date: Tue, 06 Mar 2018 16:32:30 +0000
+Message-ID: <36282.c370841835@nixpkgs.nixlore.dev>
+In-Reply-To: <36282@nixpkgs.nixlore.dev>
+References: <36282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36377#issuecomment-370840829
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36282#issuecomment-370841835
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging `master` and `staging` in any direction is always a long story, of course. But what of your changes isn't cherry-pickable on staging? 
+That's because `shellAliases` are defined as `attrs`
 
-I don't like that there are many rebuilds _and_ multiple rebuilds that are both large and often used (`ffmpeg`, for example).
+https://github.com/NixOS/nixpkgs/blob/7e40287d00e39bed522c59da805d20c298699411/nixos/modules/programs/bash/bash.nix#L64
+
+And merge function for `attrs` type replaces configuration attributes with default:
+
+https://github.com/NixOS/nixpkgs/blob/7e40287d00e39bed522c59da805d20c298699411/lib/types.nix#L149
+
+Merge function should work the other way round - replace default values with configuration
