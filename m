@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] hardening: fix #18995
-Date: Tue, 06 Mar 2018 21:02:36 +0000
-Message-ID: <28029.rc172658557@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 21:04:32 +0000
+Message-ID: <28029.rc172659068@nixpkgs.nixlore.dev>
 In-Reply-To: <28029.rc172658211@nixpkgs.nixlore.dev>
 References: <28029@nixpkgs.nixlore.dev> <28029.rc172658211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r172658557
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r172659068
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +# `set -u`.
 > +for flag in ${NIX_HARDENING_ENABLE-}; do
 
-And the the corresponding `add-flags.sh` change I mentioned before.
+> `s/NIX_/NIX_@infixSalt@_/`
+
+Working on that now.
+
+> And the the corresponding add-flags.sh change I mentioned before.
+
+Oh, I modified `pkgs/build-support/bintools-wrapper/add-flags.sh`. Do I want to modify both add-flags? I guess, with the split vars approach, I'd want to put the respective var name in each.
