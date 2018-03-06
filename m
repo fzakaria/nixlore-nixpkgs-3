@@ -1,19 +1,17 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [meta] The perfect ruby development platforms
-Date: Mon, 05 Mar 2018 18:29:33 +0000
-Message-ID: <13945.c370516264@nixpkgs.nixlore.dev>
+Date: Tue, 06 Mar 2018 13:09:26 +0000
+Message-ID: <13945.c370775945@nixpkgs.nixlore.dev>
 In-Reply-To: <13945@nixpkgs.nixlore.dev>
 References: <13945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13945#issuecomment-370516264
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13945#issuecomment-370775945
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested in this discussion, and I think there's been a lot of progress since last year.
+Just want to add that @nyarly has done a lot of good work on bundix, all the new features are thanks to him.
 
-Bundix HEAD now has support for groups and platforms, and the bundlerApp nixpkgs helper supports git-hosted gems and local paths (IIRC). The Nixpkgs manual should be accurate regarding packaging Ruby (https://nixos.org/nixpkgs/manual/#sec-language-ruby). If those docs are inadequate, specific feedback or suggestions would be a gift.
-
-I'm definitely interested in seeing Ruby web apps (Rails and not) running on NixOS systems, so I'd be interested in seeing your attempts, @mkaito.
+One of the next thing that I would like to see happening is to find a way to simplify the bundlerEnv / bundlerApp code if that's possible. Right now it's really too hairy for drive-by understanding. And nix in general is still better understood by reading what the code does.
