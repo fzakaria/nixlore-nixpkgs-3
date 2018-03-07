@@ -1,41 +1,49 @@
 From: "Ales Huzik" <me@aguzik.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bluez: optionally enable midi support
-Date: Wed, 07 Mar 2018 05:53:57 +0000
-Message-ID: <36406.patch.7093810b0ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/bluetooth: allow to specify custom bluez package
+Date: Wed, 07 Mar 2018 05:53:58 +0000
+Message-ID: <36406.patch.0555f247dcb9@nixpkgs.nixlore.dev>
 In-Reply-To: <36406@nixpkgs.nixlore.dev>
 References: <36406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36406/commits/7093810b0ca1ac88f9c3f0d0b50d70c0b04d9dac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36406/commits/0555f247dcb9782fbb77e5896006d4ad95b3750b
 X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bluez/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/hardware/bluetooth.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index 62c3986569d0..d14992991160 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, pkgconfig, dbus, glib, alsaLib,
-   pythonPackages, readline, udev, libical,
--  systemd, enableWiimote ? false }:
-+  systemd, enableWiimote ? false, enableMidi ? false }:
+diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+index 4a8cd86b0b11..d7ca8a431794 100644
+--- a/nixos/modules/services/hardware/bluetooth.nix
++++ b/nixos/modules/services/hardware/bluetooth.nix
+@@ -3,8 +3,8 @@
+ with lib;
  
- assert stdenv.isLinux;
+ let
+-  bluez-bluetooth = pkgs.bluez;
+   cfg = config.hardware.bluetooth;
++  bluez-bluetooth = cfg.package;
  
-@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
-     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-     "--with-systemduserunitdir=$(out)/etc/systemd/user"
-     "--with-udevdir=$(out)/lib/udev"
--    ] ++
--    stdenv.lib.optional enableWiimote [ "--enable-wiimote" ];
-+    ] ++ stdenv.lib.optional enableWiimote [ "--enable-wiimote" ]
-+    ++ stdenv.lib.optional enableMidi [ "--enable-midi" ];
+ in {
  
-   # Work around `make install' trying to create /var/lib/bluetooth.
-   installFlags = "statedir=$(TMPDIR)/var/lib/bluetooth";
+@@ -21,6 +21,16 @@ in {
+         description = "Whether to power up the default Bluetooth controller on boot.";
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        default = pkgs.bluez;
++        defaultText = "pkgs.bluez";
++        example = "pkgs.bluez.override { enableMidi = true; }";
++        description = ''
++          Which BlueZ package to use.
++        '';
++      };
++
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
