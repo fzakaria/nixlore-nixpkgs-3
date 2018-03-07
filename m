@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-sizer: init at 1.0.0
-Date: Wed, 07 Mar 2018 14:39:17 +0000
-Message-ID: <36419.c371158723@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 14:39:29 +0000
+Message-ID: <36419.c371158777@nixpkgs.nixlore.dev>
 In-Reply-To: <36419@nixpkgs.nixlore.dev>
 References: <36419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36419#issuecomment-371158723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36419#issuecomment-371158777
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36419&attempt_id=50d579bc-e342-4c1e-a596-c8fba357fa7c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36419&attempt_id=a9e1bbf0-cd1f-40cd-bf59-7a117cc34d04)
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0
-/nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/install-vendored-go: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
-/nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/go: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/bootstrap: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/build: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-/nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/cibuild: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
-checking for references to /tmp/nix-build-git-sizer-1.0.0.drv-0 in /nix/store/ckrwwxdykkzdp3qjvw4g1hl3988aaqbx-git-sizer-1.0.0...
-/nix/store/m1v0lgmpxgpd2j7bi3x87vd10kig1p18-git-sizer-1.0.0-bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0
+/nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/bootstrap: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+/nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/build: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+/nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/cibuild: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+/nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/go: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
+/nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0/share/go/src/github.com/github/git-sizer/script/install-vendored-go: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/ar50shr87ij2v2jdiqk1l38qb7y7xmjx-git-sizer-1.0.0...
+/nix/store/l43pxabvkf2i22wc240axzkypr06wl9y-git-sizer-1.0.0-bin
 ```
