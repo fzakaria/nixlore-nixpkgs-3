@@ -1,39 +1,34 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pkgconfig: 1.1.0 -> 1.3.1
-Date: Wed, 07 Mar 2018 18:32:08 +0000
-Message-ID: <36439.patch.c2cf630c739c@nixpkgs.nixlore.dev>
-In-Reply-To: <36439@nixpkgs.nixlore.dev>
-References: <36439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iwd: 2017-12-14 -> 0.1
+Date: Wed, 07 Mar 2018 18:34:03 +0000
+Message-ID: <36440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36439/commits/c2cf630c739ccbe5e95ccb7ef8adae5fe995b659
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36440
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[wireless/iwd.git — build: Don't provide iwd/main.conf during make install](https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=0cf589e13d10ef5a6b893b4e4a6f48e7dd169777)
+[wireless/iwd.git — build: Add support for installing systemd service unit](https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=c31244ddecb91144276dafb366d9dca350f97eba)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4568d4b7ec27..437718bc58a0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12516,14 +12516,14 @@ in {
- 
-   pkgconfig = buildPythonPackage rec {
-     name = "pkgconfig-${version}";
--    version = "1.1.0";
-+    version = "1.3.1";
- 
-     # pypy: SyntaxError: __future__ statements must appear at beginning of file
-     disabled = isPyPy;
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pkgconfig/${name}.tar.gz";
--      sha256 = "709daaf077aa2b33bedac12706373412c3683576a43013bbaa529fc2769d80df";
-+      sha256 = "107x2wmchlch8saixb488cgjz9n6inl38wi7nxkb942rbaapxiqb";
-     };
- 
-     buildInputs = with self; [ nose ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36440
+base-commit: cbed7cdaf0d922ed0ef0a0881ee7caac29698e83
