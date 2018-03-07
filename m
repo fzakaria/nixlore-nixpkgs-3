@@ -1,31 +1,33 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird: fix typo in desktop item genericName
-Date: Wed, 07 Mar 2018 20:10:49 +0000
-Message-ID: <36447.patch.7a3855506f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <36447@nixpkgs.nixlore.dev>
-References: <36447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldc: 1.7.0 -> 1.8.0
+Date: Wed, 07 Mar 2018 20:11:17 +0000
+Message-ID: <36448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36447/commits/7a3855506f1cfa0702b26739c46468f1f56fd0f6
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36448
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/mailreaders/thunderbird/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index bfbd97001973..48b6d3fbbaac 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -140,7 +140,7 @@ in stdenv.mkDerivation rec {
-           exec = "thunderbird %U";
-           desktopName = "Thunderbird";
-           icon = "$out/lib/thunderbird-${version}/chrome/icons/default/default256.png";
--          genericName = "Main Reader";
-+          genericName = "Mail Reader";
-           categories = "Application;Network";
-           mimeType = stdenv.lib.concatStringsSep ";" [
-             # Email
+Update to new version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36448
+base-commit: b235f5a62f14c4661f2d1b82aac076b57a1a2625
