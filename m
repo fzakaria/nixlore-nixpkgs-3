@@ -1,56 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] networkmanager-vpnc: add updateScript
-Date: Wed, 07 Mar 2018 05:30:52 +0000
-Message-ID: <36404.patch.a50dbfca7971@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/11]_networkmanagerapplet:_1.8.6_=E2=86=92_1.8.10?=
+Date: Wed, 07 Mar 2018 05:30:53 +0000
+Message-ID: <36404.patch.13a8e72b01ff@nixpkgs.nixlore.dev>
 In-Reply-To: <36404@nixpkgs.nixlore.dev>
 References: <36404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36404/commits/a50dbfca7971c62b3f3f2a94c85c4d836a00ff98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36404/commits/13a8e72b01ff5a6e32000e85bab5fac64cf534c5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/network-manager/vpnc.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/network-manager-applet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/vpnc.nix b/pkgs/tools/networking/network-manager/vpnc.nix
-index 8d69415313d9..81d899527e73 100644
---- a/pkgs/tools/networking/network-manager/vpnc.nix
-+++ b/pkgs/tools/networking/network-manager/vpnc.nix
-@@ -1,14 +1,13 @@
- { stdenv, fetchurl, vpnc, intltool, pkgconfig, networkmanager, libsecret
- , withGnome ? true, gnome3, procps, kmod }:
--
--stdenv.mkDerivation rec {
--  name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
-+let
-   pname   = "NetworkManager-vpnc";
--  major   = "1.2";
--  version = "${major}.4";
-+  version = "1.2.4";
-+in stdenv.mkDerivation rec {
-+  name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
+diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
+index b2640743daf8..578505f1e247 100644
+--- a/pkgs/tools/networking/network-manager-applet/default.nix
++++ b/pkgs/tools/networking/network-manager-applet/default.nix
+@@ -6,13 +6,13 @@
+ 
+ let
+   pname   = "network-manager-applet";
+-  version = "1.8.6";
++  version = "1.8.10";
+ in stdenv.mkDerivation rec {
+   name    = "${pname}-${version}";
  
    src = fetchurl {
--    url    = "mirror://gnome/sources/${pname}/${major}/${pname}-${version}.tar.xz";
-+    url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "39c7516418e90208cb534c19628ce40fd50eba0a08b2ebaef8da85720b10fb05";
+     url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0c4wxwxpa7wlskvnqaqfa7mmc0c6a2pj7jcvymcchjnq4wn9wx01";
++    sha256 = "1hy9ni2rwpy68h7jhn5lm2s1zm1vjchfy8lwj8fpm7xlx3x4pp0a";
    };
  
-@@ -31,6 +30,13 @@ stdenv.mkDerivation rec {
-        --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
-   '';
- 
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+      attrPath = "networkmanager-vpnc";
-+    };
-+  };
-+
-   meta = {
-     description = "NetworkManager's VPNC plugin";
-     inherit (networkmanager.meta) maintainers platforms;
+   configureFlags = [
