@@ -1,33 +1,34 @@
-From: "othercriteria" <othercriteria@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: init at 0.4.14
-Date: Wed, 07 Mar 2018 18:18:27 +0000
-Message-ID: <35609.c371232733@nixpkgs.nixlore.dev>
-In-Reply-To: <35609@nixpkgs.nixlore.dev>
-References: <35609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: setuid-wrapper: simplify readlink logic
+Date: Wed, 07 Mar 2018 21:03:51 +0000
+Message-ID: <35893.c371283864@nixpkgs.nixlore.dev>
+In-Reply-To: <35893@nixpkgs.nixlore.dev>
+References: <35893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35609#issuecomment-371232733
-X-GitHub-Login: othercriteria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35893#issuecomment-371283864
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Looking into that now.
+Receiving a failure in
 
-On Wed, Mar 7, 2018 at 7:46 AM, Yegor Timoshenko <notifications@github.com>
-wrote:
+`nix-build --no-out-link nixos/release.nix -A tests.jenkins.x86_64-linux --show-trace`
 
-> *@yegortimoshenko* requested changes on this pull request.
->
-> That doesn't take care of Lutris components installable via the interface
-> (IIRC that includes Wine, various emulators). The proper solution is
-> buildFHSUserEnv.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/35609#pullrequestreview-101979746>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAAluzSqN_cjjmcQ2h5L_tn-iopFiWetks5tcADMgaJpZM4SSo8k>
-> .
->
+as of this patch. Error message is:
+
+~~~
+master: running command: sudo -u jenkins groups
+master# sudo: /nix/store/542sjh7nc2vz3cz28ii864lif3k4h98z-wrapper.c:190: main: Assertion `selfPathSize < selfPathCap' failed.
+master: exit status 134
+master: must succeed: sudo -u jenkins groups | grep jenkins | grep users
+master# sudo: /nix/store/542sjh7nc2vz3cz28ii864lif3k4h98z-wrapper.c:190: main: Assertion `selfPathSize < selfPathCap' failed.
+master: exit status 1
+master: output:
+error: command `sudo -u jenkins groups | grep jenkins | grep users' did not succeed (exit code 1)
+command `sudo -u jenkins groups | grep jenkins | grep users' did not succeed (exit code 1)
+
+~~~
+
+No further investigation has been done yet.
