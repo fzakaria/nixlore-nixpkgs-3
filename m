@@ -1,57 +1,37 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/i18n: add option for extra locale settings
-Date: Wed, 07 Mar 2018 15:16:04 +0000
-Message-ID: <36424.patch.833ef67312b0@nixpkgs.nixlore.dev>
-In-Reply-To: <36424@nixpkgs.nixlore.dev>
-References: <36424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualisation: Fix fetching SSH keys on GCE
+Date: Wed, 07 Mar 2018 15:16:54 +0000
+Message-ID: <36425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36424/commits/833ef67312b011663758eb46a3b0b19bef5b87b9
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36425
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/i18n.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+* fix URL they are being fethced from (attributes/sshKeys became
+  attributes/ssh-keys)
+* fetch both global project and instance-specific keys
 
-diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-index 46b22fc12854..105cec860229 100644
---- a/nixos/modules/config/i18n.nix
-+++ b/nixos/modules/config/i18n.nix
-@@ -34,6 +34,17 @@ with lib;
-         '';
-       };
- 
-+      extraLocaleSettings = mkOption {
-+        type = types.attrsOf types.str;
-+        default = {};
-+        example = { LC_MESSAGES = "en_US.UTF-8"; LC_TIME = "de_DE.UTF-8"; };
-+        description = ''
-+          A set of additional system-wide locale settings other than
-+          <literal>LANG</literal> which can be configured with
-+          <option>i18n.defaultLocale</option>.
-+        '';
-+      };
-+
-       supportedLocales = mkOption {
-         type = types.listOf types.str;
-         default = ["all"];
-@@ -129,7 +140,7 @@ with lib;
-     environment.sessionVariables =
-       { LANG = config.i18n.defaultLocale;
-         LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
--      };
-+      } // config.i18n.extraLocaleSettings;
- 
-     systemd.globalEnvironment = mkIf (config.i18n.supportedLocales != []) {
-       LOCALE_ARCHIVE = "${config.i18n.glibcLocales}/lib/locale/locale-archive";
-@@ -141,6 +152,7 @@ with lib;
-         source = pkgs.writeText "locale.conf"
-           ''
-             LANG=${config.i18n.defaultLocale}
-+            ${concatStringsSep "\n" (mapAttrsToList (n: v: ''${n}=${v}'') config.i18n.extraLocaleSettings)}
-           '';
-       };
- 
+###### Motivation for this change
+
+GCE images weren't receiving SSH keys properly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36425
+base-commit: e59b91bc9a07c643f365cc084850af5a2c2cc04f
