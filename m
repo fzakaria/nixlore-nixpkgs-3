@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] NetworkManager updatescripts
-Date: Wed, 07 Mar 2018 06:28:21 +0000
-Message-ID: <36404.c371037067@nixpkgs.nixlore.dev>
-In-Reply-To: <36404@nixpkgs.nixlore.dev>
-References: <36404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] restic: update project website
+Date: Wed, 07 Mar 2018 06:45:16 +0000
+Message-ID: <36408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36404#issuecomment-371037067
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36408
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36404&attempt_id=1c6b554d-932e-4ed6-a215-f679c287fb62)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/rrckcaj5ffxw1sw9yz8mvwng3xmilpmk-NetworkManager-openvpn-gnome-1.8.0
-checking for references to /build in /nix/store/rrckcaj5ffxw1sw9yz8mvwng3xmilpmk-NetworkManager-openvpn-gnome-1.8.0...
-/nix/store/k92rd9mipc8c7nq6bl8an22k5jc84g5q-network-manager-1.10.2
-/nix/store/dm2gm687zaf0di7wmc3b783r1jk8l15f-NetworkManager-fortisslvpn-gnome-1.2.4
-/nix/store/1ngw1463hpv3nf19g2ja4jn0v6ipw7v6-NetworkManager-iodine-gnome-1.2.0
-/nix/store/9jfcxa9r4pcnyvmxxas5s5dqm0s5lkrz-NetworkManager-openconnect-gnome-1.2.4
-/nix/store/rrckcaj5ffxw1sw9yz8mvwng3xmilpmk-NetworkManager-openvpn-gnome-1.8.0
-/nix/store/x2a28dyaf3gvpvg98r11zq0crycjmq6y-NetworkManager-pptp-gnome-1.2.4
-/nix/store/lkkhp8bal7vy9ygbhwwxj893kz22xzyg-NetworkManager-vpnc-gnome-1.2.4
-/nix/store/jl4dnavapw27n6vhy5l5d5k4ics748zy-network-manager-applet-1.8.6
-```
+The project website has changed, so I updated it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36408
+base-commit: fb6177722d3008e45d40fac477119b59ddec9fc4
