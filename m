@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ansifilter: 2.4 -> 2.9
-Date: Wed, 07 Mar 2018 16:13:05 +0000
-Message-ID: <36427.c371190789@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 16:13:31 +0000
+Message-ID: <36427.c371190948@nixpkgs.nixlore.dev>
 In-Reply-To: <36427@nixpkgs.nixlore.dev>
 References: <36427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36427#issuecomment-371190789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36427#issuecomment-371190948
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36427&attempt_id=8e50a5ea-bad3-409a-ab00-2a47e04c741c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36427&attempt_id=be43570c-d152-419c-9f98-18a8b12b7d0d)
 
 Partial log (click to expand)
 ```
-Package ‘ansifilter-2.9’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/tools/text/ansifilter/default.nix:19 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+Do not hesitate to report problems. Unknown bugs are hard to fix.
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kws0dw1qp926cdc6msrndgq3iwp2l84a-ansifilter-2.9
+shrinking /nix/store/kws0dw1qp926cdc6msrndgq3iwp2l84a-ansifilter-2.9/bin/ansifilter
+gzipping man pages under /nix/store/kws0dw1qp926cdc6msrndgq3iwp2l84a-ansifilter-2.9/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kws0dw1qp926cdc6msrndgq3iwp2l84a-ansifilter-2.9/bin 
+patching script interpreter paths in /nix/store/kws0dw1qp926cdc6msrndgq3iwp2l84a-ansifilter-2.9
+checking for references to /tmp/nix-build-ansifilter-2.9.drv-0 in /nix/store/kws0dw1qp926cdc6msrndgq3iwp2l84a-ansifilter-2.9...
+/nix/store/kws0dw1qp926cdc6msrndgq3iwp2l84a-ansifilter-2.9
 ```
