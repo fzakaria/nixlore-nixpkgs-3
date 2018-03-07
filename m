@@ -1,13 +1,13 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: setuid-wrapper: simplify readlink logic
-Date: Wed, 07 Mar 2018 15:27:23 +0000
-Message-ID: <35893.rc172878808@nixpkgs.nixlore.dev>
-In-Reply-To: <35893.patch.dffa3d2b1f2f@nixpkgs.nixlore.dev>
-References: <35893@nixpkgs.nixlore.dev> <35893.patch.dffa3d2b1f2f@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 15:28:02 +0000
+Message-ID: <35893.rc172879046@nixpkgs.nixlore.dev>
+In-Reply-To: <35893.rc172878808@nixpkgs.nixlore.dev>
+References: <35893@nixpkgs.nixlore.dev> <35893.rc172878808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35893#discussion_r172878808
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35893#discussion_r172879046
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    int selfExe = open("/proc/self/exe", O_PATH | O_CLOEXEC | O_NOFOLLOW);
 > +    assert(selfExe != -1);
 
-One of my todos after adding setcap wrapper support that got lost in the cracks was to improve error messaging in the wrapper program. What do you think about checking the return and printing the error code to the user? Or perhaps we can do that if the debug env var is set? I think it would be useful if we did that.
-
-Don't consider this a blocking comment, if you agree, we can address it in a refactoring-pass patch.
+I do agree, yes. No need for a debug env var I think, the error path is allowed to be slow :)
