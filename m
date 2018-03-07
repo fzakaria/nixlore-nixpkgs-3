@@ -1,37 +1,29 @@
-From: =?utf-8?q?S=C3=A9bastien_Maccagnoni?= <sebastien@maccagnoni.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnomeExtensions.impatience: Fix the version number
-Date: Wed, 07 Mar 2018 09:20:52 +0000
-Message-ID: <36411.patch.e864675e10cc@nixpkgs.nixlore.dev>
-In-Reply-To: <36411@nixpkgs.nixlore.dev>
-References: <36411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
+Date: Wed, 07 Mar 2018 09:47:53 +0000
+Message-ID: <36409.c371083140@nixpkgs.nixlore.dev>
+In-Reply-To: <36409@nixpkgs.nixlore.dev>
+References: <36409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36411/commits/e864675e10cc1af98dcb37d6882e358c134e5425
-X-GitHub-Login: tiramiseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36409#issuecomment-371083140
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/impatience.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36409&attempt_id=a851b21c-72ac-4392-b8ae-b5fb66a9d253)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/impatience.nix b/pkgs/desktops/gnome-3/extensions/impatience.nix
-index 78baec6dd30c..24b4c1cf703f 100644
---- a/pkgs/desktops/gnome-3/extensions/impatience.nix
-+++ b/pkgs/desktops/gnome-3/extensions/impatience.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "gnome-shell-impatience-${version}";
--  version = "version-0.4.5";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "timbertson";
-     repo = "gnome-shell-impatience";
--    rev = version;
-+    rev = "version-${version}";
-     sha256 = "0kvdhlz41fjyqdgcfw6mrr9nali6wg2qwji3dvykzfi0aypljzpx";
-   };
- 
+Partial log (click to expand)
+```
+/nix/store/6hghsdk4v6118j9vlyq9l5157j3df9qv-ruby2.4.3-gpgme-2.0.13/lib/ruby/gems/2.4.0/gems/gpgme-2.0.13/examples/sign.rb: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/6hx1p4ci13bdg9ska62m1az888bz29sz-ruby-2.4.3/bin/ruby"
+/nix/store/6hghsdk4v6118j9vlyq9l5157j3df9qv-ruby2.4.3-gpgme-2.0.13/lib/ruby/gems/2.4.0/gems/gpgme-2.0.13/examples/roundtrip.rb: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/6hx1p4ci13bdg9ska62m1az888bz29sz-ruby-2.4.3/bin/ruby"
+/nix/store/6hghsdk4v6118j9vlyq9l5157j3df9qv-ruby2.4.3-gpgme-2.0.13/lib/ruby/gems/2.4.0/gems/gpgme-2.0.13/examples/keylist.rb: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/6hx1p4ci13bdg9ska62m1az888bz29sz-ruby-2.4.3/bin/ruby"
+/nix/store/6hghsdk4v6118j9vlyq9l5157j3df9qv-ruby2.4.3-gpgme-2.0.13/lib/ruby/gems/2.4.0/gems/gpgme-2.0.13/examples/genkey.rb: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/6hx1p4ci13bdg9ska62m1az888bz29sz-ruby-2.4.3/bin/ruby"
+/nix/store/6hghsdk4v6118j9vlyq9l5157j3df9qv-ruby2.4.3-gpgme-2.0.13/lib/ruby/gems/2.4.0/gems/gpgme-2.0.13/examples/edit.rb: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/6hx1p4ci13bdg9ska62m1az888bz29sz-ruby-2.4.3/bin/ruby"
+checking for references to /build in /nix/store/6hghsdk4v6118j9vlyq9l5157j3df9qv-ruby2.4.3-gpgme-2.0.13...
+wrong ELF type
+cannot build derivation '/nix/store/8n7d6q4v7j3wq0yxjcrw6jh0m51hpgr1-gitlab-env-10.3.4.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/109ksxsq520vs80hvijvp5hkxqpg7n1z-gitlab-10.3.4.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/109ksxsq520vs80hvijvp5hkxqpg7n1z-gitlab-10.3.4.drv' failed
+```
