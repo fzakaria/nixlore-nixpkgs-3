@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aj-snapshot: 0.9.7 -> 0.9.8
-Date: Wed, 07 Mar 2018 15:07:59 +0000
-Message-ID: <36422.c371168357@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 15:08:04 +0000
+Message-ID: <36422.c371168393@nixpkgs.nixlore.dev>
 In-Reply-To: <36422@nixpkgs.nixlore.dev>
 References: <36422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36422#issuecomment-371168357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36422#issuecomment-371168393
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36422&attempt_id=9b7e481b-3809-4fc0-b3ac-682138175568)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36422&attempt_id=10fa6f86-33e3-4595-ba4b-f6fa4557cc13)
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/aj-snapshot-0.9.8'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y09qkp3dw0zshc0hps2cpqnahb58wx49-aj-snapshot-0.9.8
-shrinking /nix/store/y09qkp3dw0zshc0hps2cpqnahb58wx49-aj-snapshot-0.9.8/bin/aj-snapshot
-gzipping man pages under /nix/store/y09qkp3dw0zshc0hps2cpqnahb58wx49-aj-snapshot-0.9.8/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y09qkp3dw0zshc0hps2cpqnahb58wx49-aj-snapshot-0.9.8/bin
-patching script interpreter paths in /nix/store/y09qkp3dw0zshc0hps2cpqnahb58wx49-aj-snapshot-0.9.8
-checking for references to /build in /nix/store/y09qkp3dw0zshc0hps2cpqnahb58wx49-aj-snapshot-0.9.8...
-/nix/store/y09qkp3dw0zshc0hps2cpqnahb58wx49-aj-snapshot-0.9.8
+Package ‘alsa-lib-1.1.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/alsa-lib/default.nix:32 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
