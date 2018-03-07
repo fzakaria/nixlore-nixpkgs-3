@@ -1,45 +1,33 @@
-From: =?utf-8?q?Frank_B=C3=B6ddeker?= <frank.boeddeker@holidaycheck.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sauce-connect: 4.4.8 -> 4.4.12
-Date: Wed, 07 Mar 2018 16:10:21 +0000
-Message-ID: <36429.patch.0657fc210f59@nixpkgs.nixlore.dev>
-In-Reply-To: <36429@nixpkgs.nixlore.dev>
-References: <36429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apktool: 2.3.0 -> 2.3.1
+Date: Wed, 07 Mar 2018 16:12:34 +0000
+Message-ID: <36430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36429/commits/0657fc210f5904efdd8ddbd4b00147e0ae3f2848
-X-GitHub-Login: frankbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36430
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sauce-connect/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
-index 3caec9a75c15..fe32f7c24506 100644
---- a/pkgs/development/tools/sauce-connect/default.nix
-+++ b/pkgs/development/tools/sauce-connect/default.nix
-@@ -4,18 +4,18 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "sauce-connect-${version}";
--  version = "4.4.8";
-+  version = "4.4.12";
- 
-   src = fetchurl (
-     if stdenv.system == "x86_64-linux" then {
-       url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
--      sha256 = "1y6jmz0kdaz1fq9sirwxznzw52if6ypd0dp9mk7dkpipy0bx7pz6";
-+      sha256 = "1yqvx64bgiq27hdhwkzgmzyib8pbjn1idpq6783srxq64asf6iyw";
-     } else if stdenv.system == "i686-linux" then {
-       url = "https://saucelabs.com/downloads/sc-${version}-linux32.tar.gz";
--      sha256 = "13nd2g1z4nvc3fa30xr3jnkqcy3fv4751s7ws4l93p7x6nc4aw1n";
-+      sha256 = "02kib56lv4lhwkj5r15484lvvbyjvf9ydi5vccsmxgsxrzmddnl6";
-     } else {
-       url = "https://saucelabs.com/downloads/sc-${version}-osx.zip";
--      sha256 = "0f8kcx7qd6bqbd74y6n83lb52zban9k631qkv1vyddvs9pjsxmpg";
-+      sha256 = "1gqsbw9f6nachk3c86knbqq417smqyf19mi63fmrfxrbxzy2fkv2";
-     }
-   );
- 
+- built on NixOS
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool -h` got 0 exit code
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool --help` got 0 exit code
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool help` got 0 exit code
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool -V` and found version 2.3.1
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool -v` and found version 2.3.1
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool --version` and found version 2.3.1
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool version` and found version 2.3.1
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool -h` and found version 2.3.1
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool --help` and found version 2.3.1
+- ran `/nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1/bin/apktool help` and found version 2.3.1
+- found 2.3.1 with grep in /nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1
+- found 2.3.1 in filename of file in /nix/store/h8i3bh2ka65cj2ddfmvq2fv7wldsprk4-apktool-2.3.1
+
+cc @offlinehacker
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36430
+base-commit: 5e378bcf3643bc2974d7760fbbe9f0e2f8b5f4c3
