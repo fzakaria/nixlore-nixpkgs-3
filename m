@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] okular: add support for CHM, ZIP and markdown files
-Date: Wed, 07 Mar 2018 01:37:04 +0000
-Message-ID: <36324.c370991721@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 01:41:40 +0000
+Message-ID: <36324.c370992564@nixpkgs.nixlore.dev>
 In-Reply-To: <36324@nixpkgs.nixlore.dev>
 References: <36324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36324#issuecomment-370991721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36324#issuecomment-370992564
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36324&attempt_id=552bb233-95d1-4bb0-aca5-0892b0f56774)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36324&attempt_id=a441228f-a1dc-42e8-ac1b-73de2f61cde4)
 
 Partial log (click to expand)
 ```
-Package ‘chmlib-0.40’ in /var/lib/gc-of-borg/nix-test-rs-5/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-5/pkgs/development/libraries/chmlib/default.nix:14 is not supported on ‘aarch64-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2/lib/qt-5.10/plugins/okular/generators/okularGenerator_fb.so
+shrinking /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2/lib/qt-5.10/plugins/okular/generators/okularGenerator_ooo.so
+shrinking /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2/lib/qt-5.10/qml/org/kde/okular/libokularplugin.so
+gzipping man pages under /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2/lib  /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2/bin 
+patching script interpreter paths in /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2
+checking for references to /tmp/nix-build-okular-17.12.2.drv-0 in /nix/store/8ps6smfrk541z9bprckh47cq58inrndw-okular-17.12.2...
+postPatchMkspecs
+postPatchMkspecs
 ```
