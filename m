@@ -1,52 +1,31 @@
-From: "Philipp Hausmann" <ph_git@314.ch>
+From: "phile314-fh" <phile314-fh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/mongodb: Test auth/initial script
-Date: Wed, 07 Mar 2018 14:49:18 +0000
-Message-ID: <36421.patch.d23952ab0dc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/mongodb: Code formatting
+Date: Wed, 07 Mar 2018 14:49:19 +0000
+Message-ID: <36421.patch.687faa69f9fd@nixpkgs.nixlore.dev>
 In-Reply-To: <36421@nixpkgs.nixlore.dev>
 References: <36421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36421/commits/d23952ab0dc7877cf10cbdfd3bdf66e368c11f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36421/commits/687faa69f9fd43b6884e5a2d08c25624ceb85dab
 X-GitHub-Login: phile314-fh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Lassulus <github@lassul.us>
 ---
- nixos/tests/mongodb.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/mongodb.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/mongodb.nix b/nixos/tests/mongodb.nix
-index c9439b65292d..0ccbeb062f92 100644
---- a/nixos/tests/mongodb.nix
-+++ b/nixos/tests/mongodb.nix
-@@ -8,7 +8,7 @@ import ./make-test.nix ({ pkgs, ...} : let
- in {
-   name = "mongodb";
-   meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ bluescreen303 offline cstrahan rvl ];
-+    maintainers = [ bluescreen303 offline cstrahan rvl phile314 ];
-   };
- 
-   nodes = {
-@@ -17,6 +17,12 @@ in {
-         {
-           services = {
-            mongodb.enable = true;
-+           mongodb.enableAuth = true;
-+           mongodb.initialRootPassword = "root";
-+           mongodb.initialScript = pkgs.writeText "mongodb_initial.js" ''
-+             db = db.getSiblingDB("nixtest");
-+             db.createUser({user:"nixtest",pwd:"nixtest",roles:[{role:"readWrite",db:"nixtest"}]});
-+           '';
-            mongodb.extraConfig = ''
-              # Allow starting engine with only a small virtual disk
-              storage.journal.enabled: false
-@@ -29,6 +35,6 @@ in {
-   testScript = ''
-     startAll;
-     $one->waitForUnit("mongodb.service");
--    $one->succeed("mongo nixtest ${testQuery}") =~ /hello/ or die;
-+    $one->succeed("mongo -u nixtest -p nixtest nixtest ${testQuery}") =~ /hello/ or die;
-   '';
- })
+diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
+index 4fbe887bad36..c458a1d648a0 100644
+--- a/nixos/modules/services/databases/mongodb.nix
++++ b/nixos/modules/services/databases/mongodb.nix
+@@ -65,6 +65,7 @@ in
+         default = false;
+         description = "Enable client authentication. Creates a default superuser with username root!";
+       };
++      
+       initialRootPassword = mkOption {
+         type = types.nullOr types.string;
+         default = null;
