@@ -1,42 +1,29 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecm: 6.4.4 -> 7.0.4
-Date: Wed, 07 Mar 2018 17:43:39 +0000
-Message-ID: <36435.patch.77d1fdb2c1c3@nixpkgs.nixlore.dev>
-In-Reply-To: <36435@nixpkgs.nixlore.dev>
-References: <36435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: Flexible target matching for darwin
+Date: Wed, 07 Mar 2018 17:44:05 +0000
+Message-ID: <36378.c371221439@nixpkgs.nixlore.dev>
+In-Reply-To: <36378@nixpkgs.nixlore.dev>
+References: <36378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36435/commits/77d1fdb2c1c31be7ee257e5766a46d80cd8e8d9c
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36378#issuecomment-371221439
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/ecm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36378&attempt_id=47615b07-063e-427d-82f3-189cbaa88dc5)
 
-diff --git a/pkgs/applications/science/math/ecm/default.nix b/pkgs/applications/science/math/ecm/default.nix
-index 44dc7af98c1a..7b768f7077e7 100644
---- a/pkgs/applications/science/math/ecm/default.nix
-+++ b/pkgs/applications/science/math/ecm/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "ecm";
--  version = "6.4.4";
-+  version = "7.0.4";
-   name = "${pname}-${version}";
- in
- 
-@@ -10,8 +10,8 @@ stdenv.mkDerivation {
-   inherit name;
- 
-   src = fetchurl {
--    url = http://gforge.inria.fr/frs/download.php/file/32159/ecm-6.4.4.tar.gz;
--    sha256 = "0v5h2nicz9yx78c2d72plbhi30iq4nxbvphja1s9501db4aah4y8";
-+    url = "http://gforge.inria.fr/frs/download.php/file/36224/ecm-${version}.tar.gz";
-+    sha256 = "0hxs24c2m3mh0nq1zz63z3sb7dhy1rilg2s1igwwcb26x3pb7xqc";
-   };
- 
-   # See https://trac.sagemath.org/ticket/19233
+Partial log (click to expand)
+```
+make[3]: Leaving directory '/private/tmp/nix-build-gdb-8.1.drv-0/gdb-8.1/gdb'
+make[2]: Leaving directory '/private/tmp/nix-build-gdb-8.1.drv-0/gdb-8.1/gdb'
+make[1]: Nothing to be done for 'install-target'.
+make[1]: Leaving directory '/private/tmp/nix-build-gdb-8.1.drv-0/gdb-8.1'
+removed '/nix/store/zam77k38hpbpkfzlza506m9zsf9yfsr5-gdb-8.1/share/info/bfd.info'
+post-installation fixup
+gzipping man pages under /nix/store/zam77k38hpbpkfzlza506m9zsf9yfsr5-gdb-8.1/share/man/
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zam77k38hpbpkfzlza506m9zsf9yfsr5-gdb-8.1/bin
+patching script interpreter paths in /nix/store/zam77k38hpbpkfzlza506m9zsf9yfsr5-gdb-8.1
+```
