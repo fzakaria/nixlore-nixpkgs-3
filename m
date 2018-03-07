@@ -1,38 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/11]_networkmanager-fortisslvpn:_1.2.4_=E2=86=92_1.2.8?=
-Date: Wed, 07 Mar 2018 05:30:55 +0000
-Message-ID: <36404.patch.3ebc49c5c02b@nixpkgs.nixlore.dev>
-In-Reply-To: <36404@nixpkgs.nixlore.dev>
-References: <36404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kazam: fix description and license
+Date: Wed, 07 Mar 2018 05:36:28 +0000
+Message-ID: <36405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36404/commits/3ebc49c5c02b13636c7eff235cbcbe14632b816b
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36405
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/fortisslvpn.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/network-manager/fortisslvpn.nix b/pkgs/tools/networking/network-manager/fortisslvpn.nix
-index b924a02438fd..73aaea06c917 100644
---- a/pkgs/tools/networking/network-manager/fortisslvpn.nix
-+++ b/pkgs/tools/networking/network-manager/fortisslvpn.nix
-@@ -3,13 +3,13 @@ networkmanager, ppp, lib, libsecret, withGnome ? true, gnome3, procps, kmod }:
- 
- let
-   pname   = "NetworkManager-fortisslvpn";
--  version = "1.2.4";
-+  version = "1.2.8";
- in stdenv.mkDerivation rec {
-   name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
- 
-   src = fetchurl {
-     url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0wsbj5lvf9l1w8k5nmaqnzmldilh482bn4z4k8a3wnm62xfxgscr";
-+    sha256 = "01gvdv9dknvzx05plq863jh1xz1v8vgj5w7v9fmw5v601ggybf4w";
-   };
- 
-   buildInputs = [ openfortivpn networkmanager ppp libtool libsecret ]
+Fixes https://github.com/NixOS/nixpkgs/issues/36385 and sets correct license (LGPLv3).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36405
+base-commit: 2e2063074d8445efdbddbb732441d2ea490d0572
