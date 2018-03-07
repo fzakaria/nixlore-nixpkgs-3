@@ -1,58 +1,68 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.pysha3: init at 1.0.2
-Date: Wed, 07 Mar 2018 11:14:47 +0000
-Message-ID: <36414.patch.c9b4dc17f047@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.opentimestamps: init at 0.2.1
+Date: Wed, 07 Mar 2018 11:14:48 +0000
+Message-ID: <36414.patch.7374c5bed9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <36414@nixpkgs.nixlore.dev>
 References: <36414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36414/commits/c9b4dc17f04717218059b0b0d8463d584710d142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36414/commits/7374c5bed9b85dc9a2ab93b365e55662bd487ef0
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysha3/default.nix         | 19 +++++++++++++++++++
+ .../python-modules/opentimestamps/default.nix | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysha3/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentimestamps/default.nix
 
-diff --git a/pkgs/development/python-modules/pysha3/default.nix b/pkgs/development/python-modules/pysha3/default.nix
+diff --git a/pkgs/development/python-modules/opentimestamps/default.nix b/pkgs/development/python-modules/opentimestamps/default.nix
 new file mode 100644
-index 000000000000..4df98623e118
+index 000000000000..1271a46f047d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysha3/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
++++ b/pkgs/development/python-modules/opentimestamps/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
++, bitcoinlib, GitPython, pysha3 }:
 +
 +buildPythonPackage rec {
-+  pname = "pysha3";
-+  version = "1.0.2";
-+  name = "${pname}-${version}";
-+  disabled = pythonOlder "2.7";
++  name = "opentimestamps-${version}";
++  version = "0.2.1";
++  disabled = (!isPy3k);
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "17kkjapv6sr906ib0r5wpldmzw7scza08kv241r98vffy9rqx67y";
++  src = fetchFromGitHub {
++    owner = "opentimestamps";
++    repo = "python-opentimestamps";
++    rev = "python-opentimestamps-v0.2.1";
++    sha256 = "1cilv1ls9mdqk8zriqfkz7xcl8i1ncm0f89n4c8k4s82kf5y56rm";
 +  };
 +
++  # Remove a failing test which expects the test source file to reside in the
++  # project's Git repo
++  patchPhase = ''
++    rm opentimestamps/tests/core/test_git.py
++  '';
++
++  propagatedBuildInputs = [ bitcoinlib GitPython pysha3 ];
++
 +  meta = {
-+    description = "Backport of hashlib.sha3 for 2.7 to 3.5";
-+    homepage = https://github.com/tiran/pysha3;
-+    license = lib.licenses.psfl;
++    description = "Create and verify OpenTimestamps proofs";
++    homepage = https://github.com/opentimestamps/python-opentimestamps;
++    license = lib.licenses.lgpl3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4568d4b7ec27..49a99cc4939c 100644
+index 49a99cc4939c..d97d6d45d848 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13362,6 +13362,8 @@ in {
+@@ -11400,6 +11400,8 @@ in {
  
-   pyrr = callPackage ../development/python-modules/pyrr { };
+   openpyxl = callPackage ../development/python-modules/openpyxl { };
  
-+  pysha3 = callPackage ../development/python-modules/pysha3 { };
++  opentimestamps = callPackage ../development/python-modules/opentimestamps { };
 +
-   pyshp = callPackage ../development/python-modules/pyshp { };
- 
-   pysmbc = callPackage ../development/python-modules/pysmbc { };
+   ordereddict = buildPythonPackage rec {
+     name = "ordereddict-${version}";
+     version = "1.1";
