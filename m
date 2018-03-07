@@ -1,56 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] networkmanagerapplet: add updateScript
-Date: Wed, 07 Mar 2018 05:30:45 +0000
-Message-ID: <36404.patch.92e7762b36e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] networkmanager: add updateScript
+Date: Wed, 07 Mar 2018 05:30:46 +0000
+Message-ID: <36404.patch.72220061574f@nixpkgs.nixlore.dev>
 In-Reply-To: <36404@nixpkgs.nixlore.dev>
 References: <36404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36404/commits/92e7762b36e29a2e7b93a0deed4f426f7b939cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36404/commits/72220061574f4504d87394fa118132a550033513
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../network-manager-applet/default.nix          | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../networking/network-manager/default.nix    | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
-index 20bab09c2a76..b2640743daf8 100644
---- a/pkgs/tools/networking/network-manager-applet/default.nix
-+++ b/pkgs/tools/networking/network-manager-applet/default.nix
-@@ -4,14 +4,14 @@
- , udev, libgudev, hicolor-icon-theme, jansson, wrapGAppsHook, webkitgtk
- , libindicator-gtk3, libappindicator-gtk3, withGnome ? false }:
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index c04716019175..fc7d352757db 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchurl, intltool, pkgconfig, dbus-glib
++{ stdenv, fetchurl, intltool, pkgconfig, dbus-glib, gnome3
+ , systemd, libgudev, libnl, libuuid, polkit, gnutls, ppp, dhcp, iptables
+ , libgcrypt, dnsmasq, bluez5, readline
+ , gobjectIntrospection, modemmanager, openresolv, libndp, newt, libsoup
+ , ethtool, iputils, gnused, coreutils, file, inetutils, kmod, jansson, libxslt
+ , python3Packages, docbook_xsl, fetchpatch, openconnect, curl, autoreconfHook }:
  
 -stdenv.mkDerivation rec {
--  name    = "${pname}-${major}.${minor}";
+-  name    = "network-manager-${version}";
 +let
-   pname   = "network-manager-applet";
--  major   = "1.8";
--  minor   = "6";
-+  version = "1.8.6";
+   pname   = "NetworkManager";
+-  major   = "1.10";
+-  version = "${major}.2";
++  version = "1.10.2";
 +in stdenv.mkDerivation rec {
-+  name    = "${pname}-${version}";
++  name    = "network-manager-${version}";
  
    src = fetchurl {
--    url    = "mirror://gnome/sources/${pname}/${major}/${name}.tar.xz";
-+    url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-     sha256 = "0c4wxwxpa7wlskvnqaqfa7mmc0c6a2pj7jcvymcchjnq4wn9wx01";
+-    url    = "mirror://gnome/sources/${pname}/${major}/${pname}-${version}.tar.xz";
++    url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+     sha256 = "0nv2jm2lsidlrzn4dkbc5rpj8ma4cpzjqz8z8dmwkqvh0zsk970n";
    };
  
-@@ -42,6 +42,13 @@ stdenv.mkDerivation rec {
-     installFlagsArray=( "sysconfdir=$out/etc" )
+@@ -104,8 +104,15 @@ stdenv.mkDerivation rec {
+     ln -s $out/etc/systemd/system/network-manager.service $out/etc/systemd/system/dbus-org.freedesktop.NetworkManager.service
    '';
  
 +  passthru = {
 +    updateScript = gnome3.updateScript {
 +      packageName = pname;
-+      attrPath = "networkmanagerapplet";
++      attrPath = "networkmanager";
 +    };
 +  };
 +
    meta = with stdenv.lib; {
-     homepage    = http://projects.gnome.org/NetworkManager/;
-     description = "NetworkManager control applet for GNOME";
+-    homepage    = http://projects.gnome.org/NetworkManager/;
++    homepage    = https://wiki.gnome.org/Projects/NetworkManager;
+     description = "Network configuration and management tool";
+     license     = licenses.gpl2Plus;
+     maintainers = with maintainers; [ phreedom rickynils domenkozar obadz ];
