@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tiramiseb" <tiramiseb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
-Date: Wed, 07 Mar 2018 08:56:58 +0000
-Message-ID: <36409.c371068971@nixpkgs.nixlore.dev>
-In-Reply-To: <36409@nixpkgs.nixlore.dev>
-References: <36409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gnomeExtensions.system-monitor: fix this package and upgrade to v33
+Date: Wed, 07 Mar 2018 09:11:50 +0000
+Message-ID: <36410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36409#issuecomment-371068971
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36410
+X-GitHub-Login: tiramiseb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36409&attempt_id=fbb71f5f-6134-4a22-b255-282afc000c20)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-Package ‘gitlab-env-10.3.4’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/build-support/trivial-builders.nix:7 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+Having a working extension :)
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+
+See the mailing list for a discussion about the sessionPath parameter in gnome3 (https://groups.google.com/forum/#!topic/nix-devel/jJevoZx2ZFo)...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36410
+base-commit: 07be75d512809c670e7a13ad8e9ad70f13f9fe87
