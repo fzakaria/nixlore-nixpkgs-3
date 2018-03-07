@@ -1,19 +1,35 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xen 4.5 end-of-support, should be deprecated
-Date: Wed, 07 Mar 2018 17:53:30 +0000
-Message-ID: <36436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fflas-ffpack: 2.2.2 -> 2.3.2
+Date: Wed, 07 Mar 2018 18:12:12 +0000
+Message-ID: <36437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36436
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36437
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Security support for Xen 4.5 (our current default version) ended January 2018,
-so we should change the default to 4.8 in 18.03 (and remove 4.5 in the future).
+fflas-ffpack was outdated.
+
+This updates it, makes it more reproducible / less error-prone and enables checks.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/36436
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36437
+base-commit: a9bc7b7c7350af40e47735cf8e4c4030514c2880
