@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
-Date: Wed, 07 Mar 2018 08:55:38 +0000
-Message-ID: <36409.c371068622@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 08:55:58 +0000
+Message-ID: <36409.c371068696@nixpkgs.nixlore.dev>
 In-Reply-To: <36409@nixpkgs.nixlore.dev>
 References: <36409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36409#issuecomment-371068622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36409#issuecomment-371068696
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36409&attempt_id=d1138411-2926-43ab-8ab2-c757369e7b4d)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36409&attempt_id=9ef15b55-67c1-4208-bc0a-4e24b457e704)
 
 Partial log (click to expand)
 ```
-Successfully installed bundler-1.16.1
-1 gem installed
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fbbvzgri8gmzq1s5q68f6xh87771rhf4-bundler-1.16.1
-checking for references to /tmp/nix-build-bundler-1.16.1.drv-0 in /nix/store/fbbvzgri8gmzq1s5q68f6xh87771rhf4-bundler-1.16.1...
-building path(s) ‘/nix/store/xmgxplwczw36s0dicx6xqbq0jjgviss2-r10k-2.4.3-gems’
+/nix/store/dddngp3yhzansy0igmjfrqa0nkpnqa57-ruby2.4.3-gettext-3.2.2/lib/ruby/gems/2.4.0/gems/gettext-3.2.2/samples/hello_gtk_builder.rb: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/x67rsi7x2hhj9jx7yji0w2jfxjrksjl3-ruby-2.4.3/bin/ruby"
+/nix/store/dddngp3yhzansy0igmjfrqa0nkpnqa57-ruby2.4.3-gettext-3.2.2/lib/ruby/gems/2.4.0/gems/gettext-3.2.2/samples/hello_noop.rb: interpreter directive changed from "/usr/bin/ruby" to "/nix/store/x67rsi7x2hhj9jx7yji0w2jfxjrksjl3-ruby-2.4.3/bin/ruby"
+/nix/store/dddngp3yhzansy0igmjfrqa0nkpnqa57-ruby2.4.3-gettext-3.2.2/lib/ruby/gems/2.4.0/gems/gettext-3.2.2/samples/hello_plural.rb: interpreter directive changed from "/usr/bin/ruby" to "/nix/store/x67rsi7x2hhj9jx7yji0w2jfxjrksjl3-ruby-2.4.3/bin/ruby"
+/nix/store/dddngp3yhzansy0igmjfrqa0nkpnqa57-ruby2.4.3-gettext-3.2.2/lib/ruby/gems/2.4.0/gems/gettext-3.2.2/samples/hello_tk.rb: interpreter directive changed from "/usr/bin/ruby" to "/nix/store/x67rsi7x2hhj9jx7yji0w2jfxjrksjl3-ruby-2.4.3/bin/ruby"
+/nix/store/dddngp3yhzansy0igmjfrqa0nkpnqa57-ruby2.4.3-gettext-3.2.2/lib/ruby/gems/2.4.0/gems/gettext-3.2.2/test/run-test.rb: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/x67rsi7x2hhj9jx7yji0w2jfxjrksjl3-ruby-2.4.3/bin/ruby"
+building '/nix/store/gnq5vj66sqxz9znfgcbhqlkgpbw5165n-r10k-2.4.3-gems.drv'...
 created 60 symlinks in user environment
-building path(s) ‘/nix/store/rpq58kkdvk921pnl0wzjyk0s81ryrxka-r10k-2.4.3’
+building '/nix/store/dmij3y9iqn7m2xrm2ph31rx9qj7kf6ih-r10k-2.4.3.drv'...
 installing
-/nix/store/rpq58kkdvk921pnl0wzjyk0s81ryrxka-r10k-2.4.3
+/nix/store/grf8gghymd83d6i0hvf5x1qjwjaikaal-r10k-2.4.3
 ```
