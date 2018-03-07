@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cl-launch: change platforms to unix
-Date: Wed, 07 Mar 2018 08:33:00 +0000
-Message-ID: <36403.merged.1520411580@nixpkgs.nixlore.dev>
-In-Reply-To: <36403@nixpkgs.nixlore.dev>
-References: <36403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
+Date: Wed, 07 Mar 2018 08:36:32 +0000
+Message-ID: <36409.c371063613@nixpkgs.nixlore.dev>
+In-Reply-To: <36409@nixpkgs.nixlore.dev>
+References: <36409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36403
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36409#issuecomment-371063613
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07be75d512809c670e7a13ad8e9ad70f13f9fe87.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36409&attempt_id=0e541fdd-3ca0-41e5-921e-78d73f312a65)
+
+Partial log (click to expand)
+```
+/nix/store/fbbvzgri8gmzq1s5q68f6xh87771rhf4-bundler-1.16.1
+```
