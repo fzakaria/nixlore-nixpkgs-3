@@ -1,68 +1,62 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.opentimestamps: init at 0.2.1
-Date: Wed, 07 Mar 2018 11:14:48 +0000
-Message-ID: <36414.patch.7374c5bed9b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] opentimestamps-client: init at 0.5.1
+Date: Wed, 07 Mar 2018 11:14:49 +0000
+Message-ID: <36414.patch.2ee097b820d2@nixpkgs.nixlore.dev>
 In-Reply-To: <36414@nixpkgs.nixlore.dev>
 References: <36414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36414/commits/7374c5bed9b85dc9a2ab93b365e55662bd487ef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36414/commits/2ee097b820d21270e25d37e253a6adb533f9b01c
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/opentimestamps/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentimestamps/default.nix
+ .../misc/opentimestamps-client/default.nix    | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/misc/opentimestamps-client/default.nix
 
-diff --git a/pkgs/development/python-modules/opentimestamps/default.nix b/pkgs/development/python-modules/opentimestamps/default.nix
+diff --git a/pkgs/tools/misc/opentimestamps-client/default.nix b/pkgs/tools/misc/opentimestamps-client/default.nix
 new file mode 100644
-index 000000000000..1271a46f047d
+index 000000000000..a062aa992be6
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentimestamps/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
-+, bitcoinlib, GitPython, pysha3 }:
++++ b/pkgs/tools/misc/opentimestamps-client/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonApplication, fetchFromGitHub, isPy3k
++, opentimestamps, GitPython, pysocks }:
 +
-+buildPythonPackage rec {
-+  name = "opentimestamps-${version}";
-+  version = "0.2.1";
++buildPythonApplication rec {
++  name = "opentimestamps-client-${version}";
++  version = "0.5.1";
 +  disabled = (!isPy3k);
 +
 +  src = fetchFromGitHub {
 +    owner = "opentimestamps";
-+    repo = "python-opentimestamps";
-+    rev = "python-opentimestamps-v0.2.1";
-+    sha256 = "1cilv1ls9mdqk8zriqfkz7xcl8i1ncm0f89n4c8k4s82kf5y56rm";
++    repo = "opentimestamps-client";
++    rev = "opentimestamps-client-v0.5.1";
++    sha256 = "0s549xkb75r5wyvjlfmac8a1df6w0y55l98f492zsihdns1d6rzq";
 +  };
 +
-+  # Remove a failing test which expects the test source file to reside in the
-+  # project's Git repo
-+  patchPhase = ''
-+    rm opentimestamps/tests/core/test_git.py
-+  '';
-+
-+  propagatedBuildInputs = [ bitcoinlib GitPython pysha3 ];
++  propagatedBuildInputs = [ opentimestamps GitPython pysocks ];
 +
 +  meta = {
-+    description = "Create and verify OpenTimestamps proofs";
-+    homepage = https://github.com/opentimestamps/python-opentimestamps;
++    description = "Command-line tool to create and verify OpenTimestamps proofs";
++    homepage = https://github.com/opentimestamps/opentimestamps-client;
 +    license = lib.licenses.lgpl3;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49a99cc4939c..d97d6d45d848 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11400,6 +11400,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5c017f8d93a..04d38e9d8fff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16860,6 +16860,8 @@ with pkgs;
  
-   openpyxl = callPackage ../development/python-modules/openpyxl { };
+   openscad = callPackage ../applications/graphics/openscad {};
  
-+  opentimestamps = callPackage ../development/python-modules/opentimestamps { };
++  opentimestamps-client = python3Packages.callPackage ../tools/misc/opentimestamps-client {};
 +
-   ordereddict = buildPythonPackage rec {
-     name = "ordereddict-${version}";
-     version = "1.1";
+   opentx = callPackage ../applications/misc/opentx { };
+ 
+   opera = callPackage ../applications/networking/browsers/opera {};
