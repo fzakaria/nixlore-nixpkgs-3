@@ -1,16 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nioncode" <nioncode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 18.03 Zero Hydra Failures - Darwin edition
-Date: Wed, 07 Mar 2018 21:53:30 +0000
-Message-ID: <36454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: provide option to build with pulseaudio support
+Date: Wed, 07 Mar 2018 21:54:06 +0000
+Message-ID: <36387.c371298470@nixpkgs.nixlore.dev>
+In-Reply-To: <36387@nixpkgs.nixlore.dev>
+References: <36387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36454
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36387#issuecomment-371298470
+X-GitHub-Login: nioncode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See [the generic description](https://github.com/NixOS/nixpkgs/issues/36453).   This mainly makes a place to discuss Darwin-specific issues for ZHF.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36454
+@GrahamcOfBorg build conky
+/cc @dguibert
