@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: installing tmsu fails because of fuse buildInput
-Date: Wed, 07 Mar 2018 13:49:47 +0000
-Message-ID: <36346.c371143566@nixpkgs.nixlore.dev>
-In-Reply-To: <36346@nixpkgs.nixlore.dev>
-References: <36346@nixpkgs.nixlore.dev>
+Subject: Re: Can't build 18.03 GCE image on 17.09 system
+Date: Wed, 07 Mar 2018 14:02:39 +0000
+Message-ID: <36417.c371147282@nixpkgs.nixlore.dev>
+In-Reply-To: <36417@nixpkgs.nixlore.dev>
+References: <36417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36346#issuecomment-371143566
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36417#issuecomment-371147282
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. I propose we modify platforms to be linux specific then.
+Yeah, this is not supported. You need to build using Nix 2.0.
