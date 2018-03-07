@@ -1,15 +1,33 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build 18.03 GCE image on 17.09 system
-Date: Wed, 07 Mar 2018 18:29:45 +0000
-Message-ID: <36417.c371236431@nixpkgs.nixlore.dev>
-In-Reply-To: <36417@nixpkgs.nixlore.dev>
-References: <36417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pkgconfig: 1.1.0 -> 1.3.1
+Date: Wed, 07 Mar 2018 18:32:07 +0000
+Message-ID: <36439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36417#issuecomment-371236431
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36439
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Oh, right, I see. I guess there's no point in figuring out a workaround then. Is it safe to use nix-2.0 on 17.09 though? Won't there be any incompatibilities?
+###### Motivation for this change
+
+pkgconfig was outdated
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36439
+base-commit: cbed7cdaf0d922ed0ef0a0881ee7caac29698e83
