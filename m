@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
-Date: Wed, 07 Mar 2018 12:57:16 +0000
-Message-ID: <36232.c371130095@nixpkgs.nixlore.dev>
-In-Reply-To: <36232@nixpkgs.nixlore.dev>
-References: <36232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_4_06.camlimages: 4.1.2 -> 5.0.0
+Date: Wed, 07 Mar 2018 13:12:29 +0000
+Message-ID: <36412.c371133848@nixpkgs.nixlore.dev>
+In-Reply-To: <36412@nixpkgs.nixlore.dev>
+References: <36412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#issuecomment-371130095
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36412#issuecomment-371133848
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, not sure that's worth it, I except the list will quickly get out of date as people forget to add to the list of variables to remove. Maybe we can remove `targetPlatforms` and instead use `extraMeta.platforms` directly, so only removing `extraMeta` suffices?
+Please give a second look at `CONTRIBUTING.md` and populate the `meta` attribute.
