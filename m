@@ -1,32 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openldap: Fix test
-Date: Wed, 07 Mar 2018 23:15:22 +0000
-Message-ID: <36459.patch.5fbf9dbf9b98@nixpkgs.nixlore.dev>
-In-Reply-To: <36459@nixpkgs.nixlore.dev>
-References: <36459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linbox: init at 1.5.2
+Date: Wed, 07 Mar 2018 23:15:28 +0000
+Message-ID: <36460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36459/commits/5fbf9dbf9b9847d0fb7e9786297c4d001fd06384
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36460
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/openldap.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/openldap.nix b/nixos/tests/openldap.nix
-index 1178701c609e..1bef867c57b7 100644
---- a/nixos/tests/openldap.nix
-+++ b/nixos/tests/openldap.nix
-@@ -28,8 +28,8 @@ import ./make-test.nix {
-   };
- 
-   testScript = ''
--    $machine->succeed('systemctl status openldap.service');
-     $machine->waitForUnit('openldap.service');
-+    $machine->succeed('systemctl status openldap.service');
-     $machine->succeed('ldapsearch -LLL -D "cn=root,dc=example" -w notapassword -b "dc=example"');
-   '';
- }
+packaging linbox
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36460
+base-commit: f93d4b6181f5c28b20d63a4d76e182511369c1bf
