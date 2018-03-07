@@ -1,33 +1,42 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ecm: 6.4.4 -> 7.0.4
-Date: Wed, 07 Mar 2018 17:43:38 +0000
-Message-ID: <36435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ecm: 6.4.4 -> 7.0.4
+Date: Wed, 07 Mar 2018 17:43:39 +0000
+Message-ID: <36435.patch.77d1fdb2c1c3@nixpkgs.nixlore.dev>
+In-Reply-To: <36435@nixpkgs.nixlore.dev>
+References: <36435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36435/commits/77d1fdb2c1c31be7ee257e5766a46d80cd8e8d9c
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ecm was outdated
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/ecm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36435
-base-commit: eab479a5f0e46ad461ebda9953477be8f1e5e2bb
+diff --git a/pkgs/applications/science/math/ecm/default.nix b/pkgs/applications/science/math/ecm/default.nix
+index 44dc7af98c1a..7b768f7077e7 100644
+--- a/pkgs/applications/science/math/ecm/default.nix
++++ b/pkgs/applications/science/math/ecm/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "ecm";
+-  version = "6.4.4";
++  version = "7.0.4";
+   name = "${pname}-${version}";
+ in
+ 
+@@ -10,8 +10,8 @@ stdenv.mkDerivation {
+   inherit name;
+ 
+   src = fetchurl {
+-    url = http://gforge.inria.fr/frs/download.php/file/32159/ecm-6.4.4.tar.gz;
+-    sha256 = "0v5h2nicz9yx78c2d72plbhi30iq4nxbvphja1s9501db4aah4y8";
++    url = "http://gforge.inria.fr/frs/download.php/file/36224/ecm-${version}.tar.gz";
++    sha256 = "0hxs24c2m3mh0nq1zz63z3sb7dhy1rilg2s1igwwcb26x3pb7xqc";
+   };
+ 
+   # See https://trac.sagemath.org/ticket/19233
