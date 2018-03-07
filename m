@@ -1,12 +1,12 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: setuid-wrapper: simplify readlink logic
-Date: Wed, 07 Mar 2018 16:53:16 +0000
-Message-ID: <35893.rc172909667@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 16:54:37 +0000
+Message-ID: <35893.rc172910176@nixpkgs.nixlore.dev>
 In-Reply-To: <35893.rc172908793@nixpkgs.nixlore.dev>
 References: <35893@nixpkgs.nixlore.dev> <35893.rc172908793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35893#discussion_r172909667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35893#discussion_r172910176
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    // not a normal symlink. But it's trivial to check.
 > +    assert(selfPathSize < selfPathCap);
 
-No, `selfPathSize` is the result of `readlinkat` which also lacks the `0`.
+I'll update the comments with this though.
