@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: setuid-wrapper: simplify readlink logic
-Date: Wed, 07 Mar 2018 16:50:34 +0000
-Message-ID: <35893.rc172908793@nixpkgs.nixlore.dev>
-In-Reply-To: <35893.patch.dffa3d2b1f2f@nixpkgs.nixlore.dev>
-References: <35893@nixpkgs.nixlore.dev> <35893.patch.dffa3d2b1f2f@nixpkgs.nixlore.dev>
+Date: Wed, 07 Mar 2018 16:53:16 +0000
+Message-ID: <35893.rc172909667@nixpkgs.nixlore.dev>
+In-Reply-To: <35893.rc172908793@nixpkgs.nixlore.dev>
+References: <35893@nixpkgs.nixlore.dev> <35893.rc172908793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35893#discussion_r172908793
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35893#discussion_r172909667
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    // not a normal symlink. But it's trivial to check.
 > +    assert(selfPathSize < selfPathCap);
 
-Shouldn't this always fail? I mean, `selfPathSize` is the number of bytes put into the buffer, terminating-zero included, and `selfPathCap` is the size _without_ terminating zero, plus 1.
+No, `selfPathSize` is the result of `readlinkat` which also lacks the `0`.
