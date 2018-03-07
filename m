@@ -1,60 +1,58 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add opentimestamps
-Date: Wed, 07 Mar 2018 11:14:46 +0000
-Message-ID: <36414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pysha3: init at 1.0.2
+Date: Wed, 07 Mar 2018 11:14:47 +0000
+Message-ID: <36414.patch.c9b4dc17f047@nixpkgs.nixlore.dev>
+In-Reply-To: <36414@nixpkgs.nixlore.dev>
+References: <36414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36414/commits/c9b4dc17f04717218059b0b0d8463d584710d142
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation for this change
-Add [opentimestamps](https://opentimestamps.org/)-client with all Python dependencies
-
-## Additional info to help reviewing
-
-### pysha3
-Dependency of `opentimestamps`
-https://github.com/tiran/pysha3
-https://pypi.python.org/pypi/pysha3
-
-### opentimestamps
-Main library, used by the client
-https://github.com/opentimestamps/python-opentimestamps
-https://pypi.python.org/pypi/opentimestamps/0.2.1
-
-### opentimestamps-client
-https://pypi.python.org/pypi/opentimestamps-client/0.5.1
-https://github.com/opentimestamps/opentimestamps-client
-
-We can't use the pypi source because it doesn't include `README.md` which is
-[needed in setup.py](https://github.com/opentimestamps/opentimestamps-client/blob/9ac6cc53780b76c8c72e3c6553dc16b651fa55de/setup.py#L12). Fetch the pypi source:
-```
-nix-build --no-out-link  -E '(import <nixpkgs> {}).pythonPackages.fetchPypi {
-   pname = "opentimestamps-client";
-   version = "0.5.1";
-   sha256 = "1pcch5fnazaw5dxbh4r0nx5f16xrbky81hgq10gs4hgip9zf9z2a";
-}'
-```
-## Further additions
-If you'd welcome it, I could also add [opentimestamps-server](https://github.com/opentimestamps/opentimestamps-server)
-
-## Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pysha3/default.nix         | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysha3/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36414
-base-commit: 41939f29a128e48b0414a118342c63ae0e887591
+diff --git a/pkgs/development/python-modules/pysha3/default.nix b/pkgs/development/python-modules/pysha3/default.nix
+new file mode 100644
+index 000000000000..4df98623e118
+--- /dev/null
++++ b/pkgs/development/python-modules/pysha3/default.nix
+@@ -0,0 +1,19 @@
++{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
++
++buildPythonPackage rec {
++  pname = "pysha3";
++  version = "1.0.2";
++  name = "${pname}-${version}";
++  disabled = pythonOlder "2.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "17kkjapv6sr906ib0r5wpldmzw7scza08kv241r98vffy9rqx67y";
++  };
++
++  meta = {
++    description = "Backport of hashlib.sha3 for 2.7 to 3.5";
++    homepage = https://github.com/tiran/pysha3;
++    license = lib.licenses.psfl;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4568d4b7ec27..49a99cc4939c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13362,6 +13362,8 @@ in {
+ 
+   pyrr = callPackage ../development/python-modules/pyrr { };
+ 
++  pysha3 = callPackage ../development/python-modules/pysha3 { };
++
+   pyshp = callPackage ../development/python-modules/pyshp { };
+ 
+   pysmbc = callPackage ../development/python-modules/pysmbc { };
