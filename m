@@ -1,39 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runc: 1.0.0rc4 -> 1.0.0rc5
-Date: Wed, 07 Mar 2018 22:00:32 +0000
-Message-ID: <36455.patch.c2c9d393a88b@nixpkgs.nixlore.dev>
-In-Reply-To: <36455@nixpkgs.nixlore.dev>
-References: <36455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xen: add v 4.10
+Date: Wed, 07 Mar 2018 22:07:14 +0000
+Message-ID: <36292.merged.1520460434@nixpkgs.nixlore.dev>
+In-Reply-To: <36292@nixpkgs.nixlore.dev>
+References: <36292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36455/commits/c2c9d393a88b8a5470ba70d77cd3ea17544e98ee
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36292
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/opencontainers/runc/releases/tag/v1.0.0-rc5
----
- pkgs/applications/virtualization/runc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index 4fdb7421c3cb..b0fd42f4efb1 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -5,13 +5,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "runc-${version}";
--  version = "1.0.0-rc4";
-+  version = "1.0.0-rc5";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     rev = "v${version}";
--    sha256 = "0dh24x0zw90hs7618pnqvjhd2nx8dpz3b5jwc1vbs8dawj8prir2";
-+    sha256 = "1ikqw39jn8dzb4snc4pcg3z85jb67ivskdhx028k17ss29bf4062";
-   };
- 
-   outputs = [ "out" "man" ];
+Merged into master as 5a95fe293978b94feef230016321b53fd6a579a7.
