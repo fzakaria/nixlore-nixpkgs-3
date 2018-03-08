@@ -1,12 +1,12 @@
 From: "Luke Amdor" <luke.amdor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.humanfriendly: init at 4.8
-Date: Thu, 08 Mar 2018 14:51:16 +0000
-Message-ID: <36528.patch.0ae7857f1b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.knack: init at 0.3.1
+Date: Thu, 08 Mar 2018 14:51:17 +0000
+Message-ID: <36528.patch.dccf64da3046@nixpkgs.nixlore.dev>
 In-Reply-To: <36528@nixpkgs.nixlore.dev>
 References: <36528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36528/commits/0ae7857f1b37e268897596f263a2904e654ff2b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36528/commits/dccf64da304676f3b7086d5df475e4bf363661ea
 X-GitHub-Login: lamdor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Necessary for azure-cli python packages
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c4301deac0d3..bde354a17ddd 100644
+index bde354a17ddd..9192033b075c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4749,6 +4749,23 @@ in {
+@@ -5116,6 +5116,32 @@ in {
  
-   hglib = callPackage ../development/python-modules/hglib {};
+   latexcodec = callPackage ../development/python-modules/latexcodec {};
  
-+  humanfriendly = buildPythonPackage rec {
-+    pname = "humanfriendly";
-+    version = "4.8";
-+    format = "wheel";
++  knack = buildPythonPackage rec {
++    pname = "knack";
++    version = "0.3.1";
 +    src = fetchPypi {
-+      inherit pname version format;
-+      sha256 = "073b52s6kz1q3qn2n9wmv3ikh6q5xbn0shlcpcy8xv2bh371cysq";
++      inherit pname version;
++      sha256 = "0znlf9h14v7szadn04irwjr5zf5djgg4nmqxci4nl50yqmv1dszw";
 +    };
-+    propagatedBuildInputs = with self; [ monotonic ];
++    propagatedBuildInputs = with self; [
++      enum34
++      tabulate_0_7_7
++      six
++      pyyaml
++      pygments
++      jmespath
++      colorama
++      argcomplete
++    ];
++    doCheck = false;
 +    meta = {
-+      description = "Human friendly output for text interfaces using Python";
-+      homepage =  https://humanfriendly.readthedocs.io;
++      description = "A Command-Line Interface framework";
++      homepage =  https://github.com/microsoft/knack;
 +      license = licenses.mit;
 +      maintainers = with maintainers; [ rubbish ];
 +    };
 +  };
 +
-   humanize = buildPythonPackage rec {
-     version = "0.5.1";
-     name = "humanize-${version}";
+   libsexy = callPackage ../development/python-modules/libsexy {
+     libsexy = pkgs.libsexy;
+   };
