@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groovy: 2.4.12 -> 2.4.14
-Date: Thu, 08 Mar 2018 23:46:22 +0000
-Message-ID: <36584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groovy: 2.4.12 -> 2.4.14
+Date: Thu, 08 Mar 2018 23:46:23 +0000
+Message-ID: <36584.patch.8b8ac8a4335a@nixpkgs.nixlore.dev>
+In-Reply-To: <36584@nixpkgs.nixlore.dev>
+References: <36584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36584/commits/8b8ac8a4335ace19e923d2603b66176e6f0ee16e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,9 +40,25 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovyConsole --help` got 0 exit code
 - found 2.4.14 with grep in /nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14
 - found 2.4.14 in filename of file in /nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14
-
-cc @pSub
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36584
-base-commit: c46cd6cefeafe31924e2044949ea540aa2b2acb2
+ pkgs/development/interpreters/groovy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
+index e203a1d09f40..6c0a9c2d3755 100644
+--- a/pkgs/development/interpreters/groovy/default.nix
++++ b/pkgs/development/interpreters/groovy/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "groovy-${version}";
+-  version = "2.4.12";
++  version = "2.4.14";
+ 
+   src = fetchurl {
+     url = "http://dl.bintray.com/groovy/maven/apache-groovy-binary-${version}.zip";
+-    sha256 = "1dm7m221pqbgh3lp1q1nvv6qc0fpja3cgsd0mx3ghahcfsfa3fck";
++    sha256 = "0an5ddfajg8jwdi1zdkpcz1g8ij1iyp0xh7zck2bl84j3pi4dj7r";
+   };
+ 
+   buildInputs = [ unzip makeWrapper ];
