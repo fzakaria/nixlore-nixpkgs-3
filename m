@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] global: 6.5.7 -> 6.6.2
-Date: Thu, 08 Mar 2018 18:25:51 +0000
-Message-ID: <36547.c371577904@nixpkgs.nixlore.dev>
-In-Reply-To: <36547@nixpkgs.nixlore.dev>
-References: <36547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glpk: 4.64 -> 4.65
+Date: Thu, 08 Mar 2018 18:30:14 +0000
+Message-ID: <36549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36547#issuecomment-371577904
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36549
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36547&attempt_id=4fa298a4-d9d8-4985-a0b2-c15c5a25b5a9)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2/bin/globash: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2/bin/htags-server: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2/share/gtags/script/htags-client: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2/share/gtags/script/gtags-client: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2/share/gtags/script/global-client: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2/share/gtags/script/elvis-global: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2/share/gtags/script/less-global: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2...
-/nix/store/5daimzk3i61c0py5cvpjzbr4nnn7knpd-global-6.6.2
-```
+- built on NixOS
+- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol -h` got 0 exit code
+- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol --help` got 0 exit code
+- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol -v` and found version 4.65
+- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol --version` and found version 4.65
+- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol -h` and found version 4.65
+- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol --help` and found version 4.65
+- found 4.65 with grep in /nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65
+- found 4.65 in filename of file in /nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36549
+base-commit: bad291e9337c9ad441b06aa88106c5fca457eb85
