@@ -1,43 +1,33 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gperftools: 2.6.1 -> 2.6.3
-Date: Thu, 08 Mar 2018 21:55:46 +0000
-Message-ID: <36572.patch.88d34b1dda90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gperftools: suppress compilation warning on macOS
+Date: Thu, 08 Mar 2018 21:55:47 +0000
+Message-ID: <36572.patch.6a560f499c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <36572@nixpkgs.nixlore.dev>
 References: <36572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36572/commits/88d34b1dda9094516c0fc6ae9f17b44c8247e848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36572/commits/6a560f499c5a1038a573ea961ef1d1166e1b3677
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- ran `/nix/store/ba54ymdab4y2jcxwbmn71sm698cy1wik-gperftools-2.6.3/bin/pprof --help` got 0 exit code
-- ran `/nix/store/ba54ymdab4y2jcxwbmn71sm698cy1wik-gperftools-2.6.3/bin/pprof --help` and found version 2.6.3
-- found 2.6.3 with grep in /nix/store/ba54ymdab4y2jcxwbmn71sm698cy1wik-gperftools-2.6.3
-- found 2.6.3 in filename of file in /nix/store/ba54ymdab4y2jcxwbmn71sm698cy1wik-gperftools-2.6.3
 ---
- pkgs/development/libraries/gperftools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gperftools/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-index 5c863cf26cbe..2a2710531e06 100644
+index 2a2710531e06..de71704cff85 100644
 --- a/pkgs/development/libraries/gperftools/default.nix
 +++ b/pkgs/development/libraries/gperftools/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libunwind }:
+@@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace libtool --replace stdc++ c++
+   '';
  
- stdenv.mkDerivation rec {
--  name = "gperftools-2.6.1";
-+  name = "gperftools-2.6.3";
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.isDarwin "-D_XOPEN_SOURCE";
++  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.isDarwin [
++    "-D_XOPEN_SOURCE" "-Wno-aligned-allocation-unavailable"
++  ];
  
-   src = fetchurl {
-     url = "https://github.com/gperftools/gperftools/releases/download/${name}/${name}.tar.gz";
--    sha256 = "10cxd6s5pkm2d934gh47hrn9xcrw4qlc9yr7s99z4a508bmngd1q";
-+    sha256 = "17zfivp6n00rlqbrx6q6h71y2f815nvlzysff1ihgk4mxpv2yjri";
-   };
- 
-   buildInputs = stdenv.lib.optional stdenv.isLinux libunwind;
+   # some packages want to link to the static tcmalloc_minimal
+   # to drop the runtime dependency on gperftools
