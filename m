@@ -1,34 +1,39 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libetpan: 1.6 -> 1.8
-Date: Thu, 08 Mar 2018 04:45:48 +0000
-Message-ID: <36488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libetpan: 1.6 -> 1.8
+Date: Thu, 08 Mar 2018 04:45:49 +0000
+Message-ID: <36488.patch.17e8da6b71ac@nixpkgs.nixlore.dev>
+In-Reply-To: <36488@nixpkgs.nixlore.dev>
+References: <36488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36488/commits/17e8da6b71ac02066e6136b40b18ac1868241cac
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump as package I'm building needs functions from the current version. and updated mailcore2 as it was needed to work with the more modern libetpan
-libetpan: 1.6-> 1.8
-mailcore2: 0.5.1 -> 0.6.2
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libetpan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36488
-base-commit: 05412c95da24b1f6eada4f260eca0bd6dc83c8c2
+diff --git a/pkgs/development/libraries/libetpan/default.nix b/pkgs/development/libraries/libetpan/default.nix
+index 063633619431..b09c2dd0f47e 100644
+--- a/pkgs/development/libraries/libetpan/default.nix
++++ b/pkgs/development/libraries/libetpan/default.nix
+@@ -1,6 +1,6 @@
+ { autoconf, automake, fetchgit, libtool, stdenv, openssl }:
+ 
+-let version = "1.6"; in
++let version = "1.8"; in
+ 
+ stdenv.mkDerivation {
+   name = "libetpan-${version}";
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+   src = fetchgit {
+     url = "git://github.com/dinhviethoa/libetpan";
+     rev = "refs/tags/" + version;
+-    sha256 = "13hv49271rr9yj7ifxqqmc0jfy1f26llivhp22s5wigick7qjxky";
++    sha256 = "09xqy1n18qn63x7idfrpwm59lfkvb1p5vxkyksywvy4f6mn4pyxk";
+   };
+ 
+   buildInputs = [ autoconf automake libtool openssl ];
