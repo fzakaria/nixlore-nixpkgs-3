@@ -1,27 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: fixes
-Date: Thu, 08 Mar 2018 23:28:46 +0000
-Message-ID: <36581.rc173325105@nixpkgs.nixlore.dev>
-In-Reply-To: <36581.patch.54e2c28b09d9@nixpkgs.nixlore.dev>
-References: <36581@nixpkgs.nixlore.dev> <36581.patch.54e2c28b09d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gromacs: 4.6.7 -> 2018
+Date: Thu, 08 Mar 2018 23:30:10 +0000
+Message-ID: <36582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36581#discussion_r173325105
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36582
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/default.nix
-> @@ -10,10 +10,12 @@ appleDerivation rec {
-> [...]
->      # - w (Undefined symbol '_res_9_init')
-> +    # - expr
->      substituteInPlace shell_cmds.xcodeproj/project.pbxproj \
->        --replace "FCBA168714A146D000AA698B /* PBXTargetDependency */," "" \
->        --replace "FCBA165914A146D000AA698B /* PBXTargetDependency */," "" \
-> -      --replace "FCBA169514A146D000AA698B /* PBXTargetDependency */," ""
-> +      --replace "FCBA169514A146D000AA698B /* PBXTargetDependency */," "" \
-> +      --replace "FCBA165514A146D000AA698B /* PBXTargetDependency */," ""
+Semi-automatic update. These checks were done:
 
-Nice! Could you also take a look at network_cmds?
+- built on NixOS
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/GMXRC.bash -h` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/GMXRC.bash --help` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/GMXRC.bash help` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/GMXRC.zsh -h` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/GMXRC.zsh --help` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/GMXRC.zsh help` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/gmx -h` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/gmx help` got 0 exit code
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/gmx --version` and found version 2018
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/gmx -h` and found version 2018
+- ran `/nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018/bin/gmx help` and found version 2018
+- found 2018 with grep in /nix/store/i2ls9z094j6a3vqvq6gz4hyhl86dh31d-gromacs-2018
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36582
+base-commit: 3476508443d583a30a0bb1aa6539717820943a04
