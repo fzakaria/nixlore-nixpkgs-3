@@ -1,44 +1,46 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cvs login on HighSierra gives Illegal instruction: 4
-Date: Thu, 08 Mar 2018 15:56:52 +0000
-Message-ID: <36532@nixpkgs.nixlore.dev>
+Subject: USB redirect broken in virt-viewer
+Date: Thu, 08 Mar 2018 15:57:24 +0000
+Message-ID: <36533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36532
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36533
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+USB redirect is brokoen in virt-viewer.
+![selection_016](https://user-images.githubusercontent.com/723199/37160921-9a0d4ff6-22f1-11e8-9073-a39bd6a6090c.png)
 
-Executing "cvs login" using nix-env on MacOS HighSierra gives the error "Illegal instruction: 4" while running cvs without the login parameter does correctly display the usage instructions. Any other commands like checkout also give the Illegal Instruction error.
+Listing of directory shows the issue:
+`/nix/store/rlkv757g7fmz05qfh1xpdg44zg2v2qfv-spice-gtk-0.34/bin/spice-client-glib-usb-acl-helper -> /run/wrappers/bin/spice-client-glib-usb-acl-helper
+/nix/store/rlkv757g7fmz05qfh1xpdg44zg2v2qfv-spice-gtk-0.34/bin/spice-client-glib-usb-acl-helper.real
+`
+The symlink shows to itself instead of spice-client-glib-usb-acl-helper.real
 
 ### Steps to reproduce
-
-```
-$ nix-env -i cvs
-installing ‘cvs-1.12.13’
-these paths will be fetched (0.59 MiB download, 1.74 MiB unpacked):
-  /nix/store/qygw1m2xnijiwc3aiav6513sgyii0yqw-cvs-1.12.13
-fetching path ‘/nix/store/qygw1m2xnijiwc3aiav6513sgyii0yqw-cvs-1.12.13’...
-...
-created 571 symlinks in user environment
-$ cvs login
-Illegal instruction: 4
-$
-```
+- Open virt-viewer
+- Connect to qemu/kvm/libvirt
+- Try to redirect USB
+- Read the error message
 
 ## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.4.0, macOS 10.13.3`
+### NixOS details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.7, NixOS, 18.03pre130932.cc4677c36ee (Impala)`
  - multi-user?: `yes`
  - sandbox: `no`
- - version: `nix-env (Nix) 1.11.16`
- - channels(wchresta): `"nixpkgs-18.03pre129621.556e060d768"`
- - channels(root): `""`
- - nixpkgs: `/Users/wchresta/.nix-defexpr/channels/nixpkgs`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03pre130932.cc4677c36ee"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+ - nix-channel: `https://nixos.org/channels/nixos-unstable`
+
+### Device details
+ - device: `20J6S0DM00 ThinkPad T470p`
+ - cpu: `Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz`
+ - gpu: `Intel Corporation Device 591b (rev 04)`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/36532
+GitHub: https://github.com/NixOS/nixpkgs/issues/36533
