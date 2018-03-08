@@ -1,20 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libetpan: 1.6 -> 1.8
-Date: Thu, 08 Mar 2018 05:44:29 +0000
-Message-ID: <36488.c371386020@nixpkgs.nixlore.dev>
-In-Reply-To: <36488@nixpkgs.nixlore.dev>
-References: <36488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Remove some of the majorVersion pattern
+Date: Thu, 08 Mar 2018 05:47:35 +0000
+Message-ID: <36490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36488#issuecomment-371386020
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36490
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36488&attempt_id=118ffffe-c045-46bd-9ffe-b2af3e7689d3)
+I'm trying to remove the majorVersion pattern from the repository, because it makes it harder to automatically update packages. These commits work toward that.
 
-Partial log (click to expand)
-```
-/nix/store/hryv2h1w3zlsimr3qfb8bafqi5c6jl4m-libetpan-1.8
-```
+All these packages built for me on NixOS after the changes. Only `monitoring-plugins` actually changes, because it had the slightly wrong version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36490
+base-commit: 05412c95da24b1f6eada4f260eca0bd6dc83c8c2
