@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmic: 1.7.9 -> 2.2.0
-Date: Thu, 08 Mar 2018 19:08:36 +0000
-Message-ID: <36550.c371590725@nixpkgs.nixlore.dev>
-In-Reply-To: <36550@nixpkgs.nixlore.dev>
-References: <36550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bumping ATS2 version form 0.3.7 to 0.3.9
+Date: Thu, 08 Mar 2018 19:17:02 +0000
+Message-ID: <36552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36550#issuecomment-371590725
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36552
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36550&attempt_id=3a8c40da-6403-40fb-9590-f131e11db2c3)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-'../man/gmic.1.gz' -> '/nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0/share/man/man1/gmic.1.gz'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0
-shrinking /nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0/bin/gmic
-gzipping man pages under /nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0/bin
-patching script interpreter paths in /nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0
-checking for references to /build in /nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0...
-/nix/store/ljifqfsgx75kwwn08r2a71kvsscanx8r-gmic-2.2.0
-```
+Updating ATS2
+
+###### Things done
+
+Minor version bump
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36552
+base-commit: f468f356b0124eb725cb2f8343cd545c336a14a9
