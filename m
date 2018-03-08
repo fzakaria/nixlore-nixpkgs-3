@@ -1,35 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rapidjson: fix build error with gcc7
-Date: Thu, 08 Mar 2018 10:46:00 +0000
-Message-ID: <36512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapidjson: fix gcc7 compile error
+Date: Thu, 08 Mar 2018 10:46:01 +0000
+Message-ID: <36512.patch.81776365f460@nixpkgs.nixlore.dev>
+In-Reply-To: <36512@nixpkgs.nixlore.dev>
+References: <36512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36512/commits/81776365f460730906835057cc7f72dfb594f5a3
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-didn't build with gcc7.
-
-cc ZHF #36453 - please backport to 18.03
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/rapidjson/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36512
-base-commit: 48608f3e16a03f8ddf7597c2ae2c8c012ad198f5
+diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
+index 5e9a11d42512..8e6b3b44491e 100644
+--- a/pkgs/development/libraries/rapidjson/default.nix
++++ b/pkgs/development/libraries/rapidjson/default.nix
+@@ -13,6 +13,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
+ 
++  # detected by gcc7
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=implicit-fallthrough" ];
++
+   meta = with lib; {
+     description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
+     homepage = "http://rapidjson.org/";
