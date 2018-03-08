@@ -1,65 +1,42 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.asgi_redis: drop
-Date: Thu, 08 Mar 2018 22:51:13 +0000
-Message-ID: <36579.patch.631d71d19377@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.asgiref: 2.1.5 -> 2.2.0
+Date: Thu, 08 Mar 2018 22:51:14 +0000
+Message-ID: <36579.patch.c67ad331a778@nixpkgs.nixlore.dev>
 In-Reply-To: <36579@nixpkgs.nixlore.dev>
 References: <36579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36579/commits/631d71d19377b3fa013b078e5c0098b2fd7ea44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36579/commits/c67ad331a77882ca63d0a8b38bbafffd8265fbc4
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was part of django-channel-1.x. The current version (2) does not
-use it anymore
 ---
- .../python-modules/asgi_redis/default.nix     | 24 -------------------
- pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/development/python-modules/asgi_redis/default.nix
+ pkgs/development/python-modules/asgiref/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asgi_redis/default.nix b/pkgs/development/python-modules/asgi_redis/default.nix
-deleted file mode 100644
-index d4c9388f1a7d..000000000000
---- a/pkgs/development/python-modules/asgi_redis/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ stdenv, buildPythonPackage, fetchPypi,
--  asgiref, asgi_ipc, msgpack, six, redis, cryptography
--}:
--buildPythonPackage rec {
--  version = "1.4.3";
--  pname = "asgi_redis";
--  name = "${pname}-${version}";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "10xk7k7mcd28nb3v93mc8xa7sa6p02jnbl8idk6scr6p75jaixzi";
--  };
--
--  # Requires a redis server available
--  doCheck = false;
--
--  propagatedBuildInputs = [ asgiref asgi_ipc msgpack six redis cryptography ];
--
--  meta = with stdenv.lib; {
--    description = "Redis-backed ASGI channel layer implementation";
--    license = licenses.bsd3;
--    homepage = https://github.com/django/asgi_redis/;
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4a29ff66f6ac..80ddf28f00b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -440,8 +440,6 @@ in {
+diff --git a/pkgs/development/python-modules/asgiref/default.nix b/pkgs/development/python-modules/asgiref/default.nix
+index 223f53698e95..f40adc91b4bc 100644
+--- a/pkgs/development/python-modules/asgiref/default.nix
++++ b/pkgs/development/python-modules/asgiref/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, buildPythonPackage, fetchurl, six }:
++{ stdenv, buildPythonPackage, fetchurl, six, async-timeout }:
+ buildPythonPackage rec {
+-  version = "2.1.5";
++  version = "2.2.0";
+   pname = "asgiref";
+   name = "${pname}-${version}";
  
-   asgiref = callPackage ../development/python-modules/asgiref { };
+   src = fetchurl {
+     url = "mirror://pypi/a/asgiref/${name}.tar.gz";
+-    sha256 = "1a46196df28c67e046a54cc537ce5a8f6a59eb68649f54680d7e4fc3b113ab1b";
++    sha256 = "1fmrd749hqxwicnivvgrcw812gbj2zm49zcnkghh9yxbkjfcvxcv";
+   };
  
--  asgi_redis = callPackage ../development/python-modules/asgi_redis { };
--
-   python-editor = callPackage ../development/python-modules/python-editor { };
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ six async-timeout ];
  
-   python-gnupg = callPackage ../development/python-modules/python-gnupg {};
+   meta = with stdenv.lib; {
+     description = "Reference ASGI adapters and channel layers";
