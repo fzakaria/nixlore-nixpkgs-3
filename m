@@ -1,42 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.sawja: 1.5.2 -> 1.5.3
-Date: Thu, 08 Mar 2018 20:26:33 +0000
-Message-ID: <36562.patch.89a0cfe6e839@nixpkgs.nixlore.dev>
-In-Reply-To: <36562@nixpkgs.nixlore.dev>
-References: <36562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goaccess: 1.1.1 -> 1.2
+Date: Thu, 08 Mar 2018 20:26:40 +0000
+Message-ID: <36561.c371613517@nixpkgs.nixlore.dev>
+In-Reply-To: <36561@nixpkgs.nixlore.dev>
+References: <36561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36562/commits/89a0cfe6e8397d865968fb21371e0315998b6b25
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36561#issuecomment-371613517
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/sawja/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36561&attempt_id=b21925f3-edb8-46ae-a67a-840c3e7902a1)
 
-diff --git a/pkgs/development/ocaml-modules/sawja/default.nix b/pkgs/development/ocaml-modules/sawja/default.nix
-index b6c66c82811d..92d9cef351bf 100644
---- a/pkgs/development/ocaml-modules/sawja/default.nix
-+++ b/pkgs/development/ocaml-modules/sawja/default.nix
-@@ -4,7 +4,7 @@ assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "3.12";
- 
- let
-   pname = "sawja";
--  version = "1.5.2";
-+  version = "1.5.3";
-   webpage = "http://sawja.inria.fr/";
- in
- stdenv.mkDerivation rec {
-@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
-   name = "ocaml${ocaml.version}-${pname}-${version}";
- 
-   src = fetchurl {
--    url = https://gforge.inria.fr/frs/download.php/file/36093/sawja-1.5.2.tar.bz2;
--    sha256 = "12046arkxiy4gf1s17hyc0yzydjzpzwqxn13sbkbxl8xzvmankx4";
-+    url = https://gforge.inria.fr/frs/download.php/file/37403/sawja-1.5.3.tar.bz2;
-+    sha256 = "17vfknr126vfhpmr14j75sg8r47xz7pw7fba4nsdw3k7rq43vcn2";
-   };
- 
-   buildInputs = [ which perl ocaml findlib camlp4 ];
+Partial log (click to expand)
+```
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 goaccess.1 '/nix/store/lpnpmvs004wxl2pyx67m8qi64rlcwsvp-goaccess-1.2/share/man/man1'
+make[2]: Leaving directory '/private/tmp/nix-build-goaccess-1.2.drv-0/goaccess-1.2'
+make[1]: Leaving directory '/private/tmp/nix-build-goaccess-1.2.drv-0/goaccess-1.2'
+glibPreFixupPhase
+post-installation fixup
+gzipping man pages under /nix/store/lpnpmvs004wxl2pyx67m8qi64rlcwsvp-goaccess-1.2/share/man/
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lpnpmvs004wxl2pyx67m8qi64rlcwsvp-goaccess-1.2/bin
+patching script interpreter paths in /nix/store/lpnpmvs004wxl2pyx67m8qi64rlcwsvp-goaccess-1.2
+/nix/store/lpnpmvs004wxl2pyx67m8qi64rlcwsvp-goaccess-1.2
+```
