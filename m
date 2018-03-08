@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 3.17.0 -> 3.18.0
-Date: Thu, 08 Mar 2018 15:31:19 +0000
-Message-ID: <36491.c371522297@nixpkgs.nixlore.dev>
-In-Reply-To: <36491@nixpkgs.nixlore.dev>
-References: <36491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL: propagate X11 libs even when building statically against them on Darwin
+Date: Thu, 08 Mar 2018 15:31:31 +0000
+Message-ID: <36514.merged.1520523091@nixpkgs.nixlore.dev>
+In-Reply-To: <36514@nixpkgs.nixlore.dev>
+References: <36514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36491#issuecomment-371522297
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36514
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36491&attempt_id=06266707-fd1d-4768-977f-721e98ddc7d8)
-
-Partial log (click to expand)
-```
-Wrapping program /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/calibredb
-Wrapping program /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/.calibre-customize-wrapped
-Wrapping program /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/ebook-edit
-Wrapping program /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/markdown-calibre
-Wrapping program /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/lrf2lrs
-Wrapping program /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/.ebook-edit-wrapped
-Wrapping program /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/.calibre-smtp-wrapped
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0
-```
+Merged into master as b61ac6697318314185df8d5eccc155ed9020d754.
