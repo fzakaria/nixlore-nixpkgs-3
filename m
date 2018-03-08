@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmsh: 3.0.5 -> 3.0.6
-Date: Thu, 08 Mar 2018 19:29:23 +0000
-Message-ID: <36553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmsh: 3.0.5 -> 3.0.6
+Date: Thu, 08 Mar 2018 19:29:24 +0000
+Message-ID: <36553.patch.365a2e5acc61@nixpkgs.nixlore.dev>
+In-Reply-To: <36553@nixpkgs.nixlore.dev>
+References: <36553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36553/commits/365a2e5acc618cc6a4e6097f183f090b539b34ff
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,28 @@ Semi-automatic update. These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 3.0.6 with grep in /nix/store/ha4gl4kswiq7pz4chb1ba9ixb51rcdsn-gmsh-3.0.6
 - found 3.0.6 in filename of file in /nix/store/ha4gl4kswiq7pz4chb1ba9ixb51rcdsn-gmsh-3.0.6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36553
-base-commit: daafd1d71f9592fa85bde7ab7f42a73acaafc9d4
+ pkgs/applications/science/math/gmsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
+index 96b800661a76..33b458ba30a3 100644
+--- a/pkgs/applications/science/math/gmsh/default.nix
++++ b/pkgs/applications/science/math/gmsh/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, cmake, blas, liblapack, gfortran, gmm, fltk, libjpeg
+ , zlib, libGLU_combined, libGLU, xorg }:
+ 
+-let version = "3.0.5"; in
++let version = "3.0.6"; in
+ 
+ stdenv.mkDerivation {
+   name = "gmsh-${version}";
+ 
+   src = fetchurl {
+     url = "http://gmsh.info/src/gmsh-${version}-source.tgz";
+-    sha256 = "ae39ed81178d94b76990b8c89b69a5ded8910fd8f7426b800044d00373d12a93";
++    sha256 = "0ywqhr0zmdhn8dvi6l8z1vkfycyv67fdrz6b95mb39np832bq04p";
+   };
+ 
+   # The original CMakeLists tries to use some version of the Lapack lib
