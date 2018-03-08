@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmsh: 3.0.5 -> 3.0.6
-Date: Thu, 08 Mar 2018 19:29:24 +0000
-Message-ID: <36553.patch.365a2e5acc61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 3.0.5 -> 3.0.6
+Date: Thu, 08 Mar 2018 19:36:55 +0000
+Message-ID: <36553.c371599131@nixpkgs.nixlore.dev>
 In-Reply-To: <36553@nixpkgs.nixlore.dev>
 References: <36553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36553/commits/365a2e5acc618cc6a4e6097f183f090b539b34ff
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36553#issuecomment-371599131
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36553&attempt_id=fc958ece-9e96-4308-b73d-3ebce9c9f0d7)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 3.0.6 with grep in /nix/store/ha4gl4kswiq7pz4chb1ba9ixb51rcdsn-gmsh-3.0.6
-- found 3.0.6 in filename of file in /nix/store/ha4gl4kswiq7pz4chb1ba9ixb51rcdsn-gmsh-3.0.6
----
- pkgs/applications/science/math/gmsh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
-index 96b800661a76..33b458ba30a3 100644
---- a/pkgs/applications/science/math/gmsh/default.nix
-+++ b/pkgs/applications/science/math/gmsh/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, cmake, blas, liblapack, gfortran, gmm, fltk, libjpeg
- , zlib, libGLU_combined, libGLU, xorg }:
- 
--let version = "3.0.5"; in
-+let version = "3.0.6"; in
- 
- stdenv.mkDerivation {
-   name = "gmsh-${version}";
- 
-   src = fetchurl {
-     url = "http://gmsh.info/src/gmsh-${version}-source.tgz";
--    sha256 = "ae39ed81178d94b76990b8c89b69a5ded8910fd8f7426b800044d00373d12a93";
-+    sha256 = "0ywqhr0zmdhn8dvi6l8z1vkfycyv67fdrz6b95mb39np832bq04p";
-   };
- 
-   # The original CMakeLists tries to use some version of the Lapack lib
+Partial log (click to expand)
+```
+../configure: line 451: can't create lib/Makefile: nonexistent directory
+../configure: line 452: can't create lib/Makefile: nonexistent directory
+../configure: line 453: can't create lib/Makefile: nonexistent directory
+../configure: line 509: can't create lib/Makefile: nonexistent directory
+DONE configure
+/nix/store/rvpmm1jmqi7j1w3a073511plvlbl4fw7-stdenv/setup: line 100: include/atlas_cacheedge.h: No such file or directory
+builder for '/nix/store/mvv5j085g35z6yv9wki6r9s572sqqf49-atlas-3.10.2.drv' failed with exit code 1
+cannot build derivation '/nix/store/r6dallw1w3w1g73aw6pj2v8rzq88xnmb-liblapack-3.4.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/vb1v0wb84wmrbqqc8sv3na4gi56m4jf2-gmsh-3.0.6.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/vb1v0wb84wmrbqqc8sv3na4gi56m4jf2-gmsh-3.0.6.drv' failed
+```
