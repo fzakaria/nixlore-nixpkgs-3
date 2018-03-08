@@ -1,29 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-classic: 1.3.6 -> 1.3.8
-Date: Thu, 08 Mar 2018 23:32:59 +0000
-Message-ID: <36560.c371661785@nixpkgs.nixlore.dev>
-In-Reply-To: <36560@nixpkgs.nixlore.dev>
-References: <36560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: fixes
+Date: Thu, 08 Mar 2018 23:33:55 +0000
+Message-ID: <36581.rc173326026@nixpkgs.nixlore.dev>
+In-Reply-To: <36581.rc173324782@nixpkgs.nixlore.dev>
+References: <36581@nixpkgs.nixlore.dev> <36581.rc173324782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36560#issuecomment-371661785
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36581#discussion_r173326026
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36560&attempt_id=a6a75d7e-62ce-4440-a913-824696951a07)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12273,7 +12273,9 @@ with pkgs;
+>    knot-dns = callPackage ../servers/dns/knot-dns { };
+>    knot-resolver = callPackage ../servers/dns/knot-resolver {
+>      # TODO: vimNox after it gets fixed on Darwin or something lighter
+> -    hexdump = if stdenv.isLinux then utillinux.bin else vim/*xxd*/;
+> +    hexdump = if stdenv.isLinux then utillinux.bin
 
-Partial log (click to expand)
-```
-  CXX      test/test_test_bitcoin-bip32_tests.o
-  CXX      test/test_test_bitcoin-blocksdb_tests.o
-  CXX      test/test_test_bitcoin-bloom_tests.o
-  CXX      test/test_test_bitcoin-bswap_tests.o
-  CXX      test/test_test_bitcoin-coins_tests.o
-  CXX      test/test_test_bitcoin-compress_tests.o
-  CXX      test/test_test_bitcoin-crypto_tests.o
-  CXX      test/test_test_bitcoin-DoS_tests.o
-building of '/nix/store/5h1l38ca4ycv3gnxfpamzgkacjbk1bpq-bitcoin-classic-1.3.8.drv' timed out after 3600 seconds
-[31;1merror:[0m build of '/nix/store/5h1l38ca4ycv3gnxfpamzgkacjbk1bpq-bitcoin-classic-1.3.8.drv' failed
-```
+:+1: for this. I believe it would work fine to just move this to top-level.
+
+Oddly enough "vim" doesn't actually provide hexdump anymore (did it ever?). We do have an "xxd" derivation as well.
