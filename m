@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-abc: 0.16.0 -> 0.16.2
-Date: Thu, 08 Mar 2018 23:25:34 +0000
-Message-ID: <36557.c371660067@nixpkgs.nixlore.dev>
-In-Reply-To: <36557@nixpkgs.nixlore.dev>
-References: <36557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: fixes
+Date: Thu, 08 Mar 2018 23:26:44 +0000
+Message-ID: <36581.rc173324782@nixpkgs.nixlore.dev>
+In-Reply-To: <36581.patch.54e2c28b09d9@nixpkgs.nixlore.dev>
+References: <36581@nixpkgs.nixlore.dev> <36581.patch.54e2c28b09d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36557#issuecomment-371660067
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36581#discussion_r173324782
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36557&attempt_id=6ac66dbb-ff14-4121-975f-02fb0e3c5ab1)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12273,7 +12273,9 @@ with pkgs;
+>    knot-dns = callPackage ../servers/dns/knot-dns { };
+>    knot-resolver = callPackage ../servers/dns/knot-resolver {
+>      # TODO: vimNox after it gets fixed on Darwin or something lighter
+> -    hexdump = if stdenv.isLinux then utillinux.bin else vim/*xxd*/;
+> +    hexdump = if stdenv.isLinux then utillinux.bin
 
-Partial log (click to expand)
-```
-  CXX      test/test_test_bitcoin-coins_tests.o
-  CXX      test/test_test_bitcoin-compress_tests.o
-  CXX      test/test_test_bitcoin-config_tests.o
-  CXX      test/test_test_bitcoin-crypto_tests.o
-  CXX      test/test_test_bitcoin-cuckoocache_tests.o
-  CXX      test/test_test_bitcoin-DoS_tests.o
-  CXX      test/test_test_bitcoin-dstencode_tests.o
-  CXX      test/test_test_bitcoin-excessiveblock_tests.o
-building of '/nix/store/jsajlm0w1mmswrc67aawwry4h0cjgmxf-bitcoin-abc-0.16.2.drv' timed out after 3600 seconds
-[31;1merror:[0m build of '/nix/store/jsajlm0w1mmswrc67aawwry4h0cjgmxf-bitcoin-abc-0.16.2.drv' failed
-```
+perhaps we should make this an actual top-level alias?
