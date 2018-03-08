@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-radar: 0.5 -> 0.6
-Date: Thu, 08 Mar 2018 16:56:30 +0000
-Message-ID: <36539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-radar: 0.5 -> 0.6
+Date: Thu, 08 Mar 2018 16:56:31 +0000
+Message-ID: <36539.patch.94e3d29892f1@nixpkgs.nixlore.dev>
+In-Reply-To: <36539@nixpkgs.nixlore.dev>
+References: <36539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36539/commits/94e3d29892f1c8fae1db8c45cebe9c818f7dd27e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +17,27 @@ Semi-automatic update. These checks were done:
 - built on NixOS
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 0.6 in filename of file in /nix/store/jps6rx12iqgxihhkg2gdi9k29nv1w2kz-git-radar-0.6
-
-cc @kamilchm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36539
-base-commit: ce5a76274d9d74b42e7db107d90c9621e65d7467
+ .../version-management/git-and-tools/git-radar/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-radar/default.nix b/pkgs/applications/version-management/git-and-tools/git-radar/default.nix
+index 1bf7a14932ec..d72df8028759 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-radar/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-radar/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "git-radar-${version}";
+-  version = "0.5";
++  version = "0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "michaeldfallen";
+     repo = "git-radar";
+     rev = "v${version}";
+-    sha256 = "1915aqx8bfc4xmvhx2gfxv72p969a6rn436kii9w4yi38hibmqv9";
++    sha256 = "0c3zp8s4w7m4s71qgwk1jyfc8yzw34f2hi43x1w437ypgabwg81j";
+   };
+ 
+   dontBuild = true;
