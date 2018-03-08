@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discount: 2.2.2 -> 2.2.3
-Date: Thu, 08 Mar 2018 15:15:49 +0000
-Message-ID: <36508.c371517312@nixpkgs.nixlore.dev>
-In-Reply-To: <36508@nixpkgs.nixlore.dev>
-References: <36508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dateutils: 0.4.2 -> 0.4.3
+Date: Thu, 08 Mar 2018 15:16:14 +0000
+Message-ID: <36507.c371517467@nixpkgs.nixlore.dev>
+In-Reply-To: <36507@nixpkgs.nixlore.dev>
+References: <36507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36508#issuecomment-371517312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36507#issuecomment-371517467
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36508&attempt_id=a64d0407-036e-414c-a1c6-436cab5eb88c)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36507&attempt_id=2060efd6-5732-45ef-974b-481a5d922876)
 
 Partial log (click to expand)
 ```
-/nix/store/zwa643yj8xw3jfsv1x349qy7d2fbzdz3-coreutils-8.29/bin/install -m 444 mkdio.h /nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3/include
-#/nix/store/zwa643yj8xw3jfsv1x349qy7d2fbzdz3-coreutils-8.29/bin/install -m 444 libmarkdown.pc
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3
-shrinking /nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3/bin/markdown
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3/lib  /nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3/bin
-patching script interpreter paths in /nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3
-checking for references to /build in /nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3...
-/nix/store/1p4asa9ih3g79f37kwqzjrxi449l0qdh-discount-2.2.3
+Package ‘dateutils-0.4.3’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/misc/dateutils/default.nix:13 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
