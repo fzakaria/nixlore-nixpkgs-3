@@ -1,36 +1,29 @@
-From: "xeji" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreswan: fix build with gcc7
-Date: Thu, 08 Mar 2018 19:48:53 +0000
-Message-ID: <36555.patch.0d980165c97b@nixpkgs.nixlore.dev>
-In-Reply-To: <36555@nixpkgs.nixlore.dev>
-References: <36555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 3.0.5 -> 3.0.6
+Date: Thu, 08 Mar 2018 19:51:20 +0000
+Message-ID: <36553.c371603469@nixpkgs.nixlore.dev>
+In-Reply-To: <36553@nixpkgs.nixlore.dev>
+References: <36553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36555/commits/0d980165c97bec84a1dfe75f414d4f32306d0551
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36553#issuecomment-371603469
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/libreswan/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36553&attempt_id=f344c9f7-8cae-4603-a8dc-1f3581fb62f4)
 
-diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index b2024f55c4ea..fd2461f51719 100644
---- a/pkgs/tools/networking/libreswan/default.nix
-+++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -25,7 +25,12 @@ stdenv.mkDerivation {
-   };
- 
-   # These flags were added to compile v3.18. Try to lift them when updating.
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=redundant-decls" "-Wno-error=format-nonliteral" ];
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=redundant-decls" "-Wno-error=format-nonliteral"
-+    # these flags were added to build with gcc7
-+    "-Wno-error=implicit-fallthrough"
-+    "-Wno-error=format-truncation"
-+    "-Wno-error=pointer-compare"
-+  ];
- 
-   nativeBuildInputs = [ makeWrapper pkgconfig ];
-   buildInputs = [ bash iproute iptables systemd coreutils gnused gawk gmp unbound bison flex pam libevent
+Partial log (click to expand)
+```
+/tmp/nix-build-gmsh-3.0.6.drv-0/gmsh-3.0.6-source/contrib/MeshOptimizer/MeshOpt.cpp:243:34: note: treat the string as an argument to avoid this
+    sprintf(_optHistory.front(), _iterHistory.back());
+                                 ^
+                                 "%s",
+2 errors generated.
+make[2]: *** [CMakeFiles/gmsh.dir/build.make:10287: CMakeFiles/gmsh.dir/contrib/MeshOptimizer/MeshOpt.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:900: CMakeFiles/gmsh.dir/all] Error 2
+make: *** [Makefile:163: all] Error 2
+builder for '/nix/store/9mhaqxxwbs5wpcagpyrda8i3bgqlglbj-gmsh-3.0.6.drv' failed with exit code 2
+error: build of '/nix/store/9mhaqxxwbs5wpcagpyrda8i3bgqlglbj-gmsh-3.0.6.drv' failed
+```
