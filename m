@@ -1,61 +1,67 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.py4j: Init at 0.10.6.
-Date: Thu, 08 Mar 2018 15:23:38 +0000
-Message-ID: <36529.patch.4322f2b8c86c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pyspark: Init at 2.3.0
+Date: Thu, 08 Mar 2018 15:23:39 +0000
+Message-ID: <36529.patch.2963d76ca34c@nixpkgs.nixlore.dev>
 In-Reply-To: <36529@nixpkgs.nixlore.dev>
 References: <36529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36529/commits/4322f2b8c86c9f2d36be851d86acd8b1b8346cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36529/commits/2963d76ca34c4ccddf81348194ca5335f30787a3
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py4j/default.nix           | 22 +++++++++++++++++++
+ .../python-modules/pyspark/default.nix        | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/py4j/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyspark/default.nix
 
-diff --git a/pkgs/development/python-modules/py4j/default.nix b/pkgs/development/python-modules/py4j/default.nix
+diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
 new file mode 100644
-index 000000000000..9cf9828635fb
+index 000000000000..3447c64cf6b8
 --- /dev/null
-+++ b/pkgs/development/python-modules/py4j/default.nix
-@@ -0,0 +1,22 @@
-+{ buildPythonPackage, fetchPypi, stdenv }:
++++ b/pkgs/development/python-modules/pyspark/default.nix
+@@ -0,0 +1,28 @@
++{ buildPythonPackage, fetchPypi, stdenv, py4j }:
 +
 +buildPythonPackage rec {
-+  pname = "py4j";
-+
-+  version = "0.10.6";
++  pname = "pyspark";
++  version = "2.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension= "zip";
-+    sha256 = "10shayghsmcdr03w12a7sdm6vsxpjm8alw3ym3mr1hki45yarryk";
++    sha256 = "0vlq07yqy6c7ayg401i0qynnliqz405bmw1r8alkck0m1s8kcd8b";
 +  };
 +
-+  propagatedBuildInputs = [  ];
++  # pypandoc is broken with pandoc2, so we just lose docs.
++  postPatch = ''
++    sed -i "s/'pypandoc'//" setup.py
++  '';
++
++  propagatedBuildInputs = [ py4j ];
++
++  # Tests assume running spark...
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Py4J enables Python programs running in a Python interpreter to dynamically access Java objects in a Java Virtual Machine. Methods are called as if the Java objects resided in the Python interpreter and Java collections can be accessed through standard Python collection methods. Py4J also enables Java programs to call back Python objects.";
-+    homepage = https://www.py4j.org/;
-+    license = licenses.bsd3;
++    description = "Apache Spark";
++    homepage = https://github.com/apache/spark/tree/master/python;
++    license = licenses.asl20;
 +    maintainers = [ maintainers.shlevy ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67a088731fe3..5149f1c4aa99 100644
+index 5149f1c4aa99..c5ab8def731a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1570,6 +1570,8 @@ in {
+@@ -20654,6 +20654,8 @@ EOF
  
-   proboscis = callPackage ../development/python-modules/proboscis {};
+   spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
  
-+  py4j = callPackage ../development/python-modules/py4j { };
++  pyspark = callPackage ../development/python-modules/pyspark { };
 +
-   pyechonest = self.buildPythonPackage rec {
-     name = "pyechonest-8.0.2";
+   sseclient = callPackage ../development/python-modules/sseclient { };
  
+   textacy = callPackage ../development/python-modules/textacy { };
