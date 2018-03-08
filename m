@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qmc2 : init at 0.195
-Date: Thu, 08 Mar 2018 21:53:25 +0000
-Message-ID: <35057.c371637252@nixpkgs.nixlore.dev>
+Date: Thu, 08 Mar 2018 22:19:59 +0000
+Message-ID: <35057.c371644351@nixpkgs.nixlore.dev>
 In-Reply-To: <35057@nixpkgs.nixlore.dev>
 References: <35057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35057#issuecomment-371637252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35057#issuecomment-371644351
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35057&attempt_id=167b47c2-887a-46c3-8fda-fdfcc689e36d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35057&attempt_id=0332e4da-257a-4917-a64b-cab6b79443c0)
 
 Partial log (click to expand)
 ```
-Package ‘qmc2-0.195’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/misc/emulators/qmc2/default.nix:34 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7jilbm0l68gsjffxyr1bsdpqm9yjf21j-qmc2-0.195
+shrinking /nix/store/7jilbm0l68gsjffxyr1bsdpqm9yjf21j-qmc2-0.195/bin/qmc2-sdlmame
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7jilbm0l68gsjffxyr1bsdpqm9yjf21j-qmc2-0.195/bin 
+patching script interpreter paths in /nix/store/7jilbm0l68gsjffxyr1bsdpqm9yjf21j-qmc2-0.195
+checking for references to /tmp/nix-build-qmc2-0.195.drv-0 in /nix/store/7jilbm0l68gsjffxyr1bsdpqm9yjf21j-qmc2-0.195...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/7jilbm0l68gsjffxyr1bsdpqm9yjf21j-qmc2-0.195
 ```
