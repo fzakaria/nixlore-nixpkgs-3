@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-compute-engine: 20170914 -> 20180129
-Date: Thu, 08 Mar 2018 22:01:54 +0000
-Message-ID: <36565.c371639620@nixpkgs.nixlore.dev>
-In-Reply-To: <36565@nixpkgs.nixlore.dev>
-References: <36565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-classic: 1.3.6 -> 1.3.8
+Date: Thu, 08 Mar 2018 22:03:14 +0000
+Message-ID: <36560.c371639974@nixpkgs.nixlore.dev>
+In-Reply-To: <36560@nixpkgs.nixlore.dev>
+References: <36560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36565#issuecomment-371639620
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36560#issuecomment-371639974
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you add Darwin to the unsupported platforms?
+@GrahamcOfBorg build bitcoin-classic
