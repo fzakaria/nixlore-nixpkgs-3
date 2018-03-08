@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidjson: fix build error with gcc7
-Date: Thu, 08 Mar 2018 22:23:20 +0000
-Message-ID: <36512.c371645215@nixpkgs.nixlore.dev>
-In-Reply-To: <36512@nixpkgs.nixlore.dev>
-References: <36512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell: Added haskellPackages.shellFor
+Date: Thu, 08 Mar 2018 22:25:17 +0000
+Message-ID: <36393.c371645807@nixpkgs.nixlore.dev>
+In-Reply-To: <36393@nixpkgs.nixlore.dev>
+References: <36393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36512#issuecomment-371645215
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36393#issuecomment-371645807
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-back-ported in 6d88a00f01a82a615c92ee3d9e150d8896b98244
+1. The is a super useful thing to have, thanks @ElvishJerricco!
+
+2. @shlevy I thought you already wrote something like this?
+
+3. I'm worried about correctness. If the list is `[ p1 p2 ..]`, and `p1` depends on `a` (not in the list) which depends on `p2`, then `a` shouldn't be built either.
