@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: build with gcc6
-Date: Thu, 08 Mar 2018 23:30:36 +0000
-Message-ID: <36515.c371661248@nixpkgs.nixlore.dev>
-In-Reply-To: <36515@nixpkgs.nixlore.dev>
-References: <36515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Remove gnat support.
+Date: Thu, 08 Mar 2018 23:32:41 +0000
+Message-ID: <36551.merged.1520551961@nixpkgs.nixlore.dev>
+In-Reply-To: <36551@nixpkgs.nixlore.dev>
+References: <36551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36515#issuecomment-371661248
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36551
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-limited the compiler change to linux and squashed into one commit
+Merged into staging as c69d8bf5e606915820b30d6db8fa9dfa39766f67.
