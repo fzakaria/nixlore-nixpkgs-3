@@ -1,38 +1,33 @@
-From: "Joachim Schiele" <js@lastlog.de>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] user/group assertion to not exceed the 32 character limit
-Date: Thu, 08 Mar 2018 19:54:34 +0000
-Message-ID: <36556.patch.15d1d9dc4e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <36556@nixpkgs.nixlore.dev>
-References: <36556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin-abc: 0.16.0 -> 0.16.2
+Date: Thu, 08 Mar 2018 20:00:46 +0000
+Message-ID: <36557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36556/commits/15d1d9dc4e5a8ab6975acc1f916d95363f88c1b6
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36557
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/users-groups.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 11e969b760e0..31435039e56d 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -35,6 +35,7 @@ let
- 
-       name = mkOption {
-         type = types.str;
-+        apply = x: assert (builtins.stringLength x < 32 || abort "Username '${x}' is longer than 31 characters which is not allowed!"); x;
-         description = ''
-           The name of the user account. If undefined, the name of the
-           attribute set will be used.
-@@ -91,6 +92,7 @@ let
- 
-       group = mkOption {
-         type = types.str;
-+        apply = x: assert (builtins.stringLength x < 17 || abort "Group name '${x}' is longer than 16 characters which is not allowed!"); x;
-         default = "nogroup";
-         description = "The user's primary group.";
-       };
+fix bitcoin-abc for 18.03
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36557
+base-commit: daafd1d71f9592fa85bde7ab7f42a73acaafc9d4
