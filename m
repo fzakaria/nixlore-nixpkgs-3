@@ -1,29 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Sphinxcontrib bibtex
-Date: Thu, 08 Mar 2018 20:21:31 +0000
-Message-ID: <36445.c371612101@nixpkgs.nixlore.dev>
-In-Reply-To: <36445@nixpkgs.nixlore.dev>
-References: <36445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmtp: 1.3.10 -> 1.3.11
+Date: Thu, 08 Mar 2018 20:22:37 +0000
+Message-ID: <36554.r102444924@nixpkgs.nixlore.dev>
+In-Reply-To: <36554@nixpkgs.nixlore.dev>
+References: <36554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36445#issuecomment-371612101
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36554#pullrequestreview-102444924
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36445&attempt_id=1adbfc57-c8a3-403c-9d56-7841f8915678)
+Approved.
 
-Partial log (click to expand)
-```
-no previously-included directories found matching 'doc/_build'
-writing manifest file 'sphinxcontrib_bibtex.egg-info/SOURCES.txt'
-running build_ext
+LGTM, thanks!
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/r5y0skyb20yd3bg65icb0ip9f0kzqhl6-python2.7-sphinxcontrib-bibtex-0.3.6
-/nix/store/513as9qnjvv0k9bddp46f67b63r3039s-python3.6-sphinxcontrib-bibtex-0.3.6
-```
+Reviewed-by: pbogdan <pbogdan@users.noreply.github.com>
