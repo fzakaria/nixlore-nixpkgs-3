@@ -1,36 +1,29 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.daphne: 2.0.3 -> 2.1.0
-Date: Thu, 08 Mar 2018 22:51:15 +0000
-Message-ID: <36579.patch.42d7c11cd5c3@nixpkgs.nixlore.dev>
-In-Reply-To: <36579@nixpkgs.nixlore.dev>
-References: <36579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-xt: 0.11G2 -> 0.11H
+Date: Thu, 08 Mar 2018 22:53:34 +0000
+Message-ID: <36568.c371652930@nixpkgs.nixlore.dev>
+In-Reply-To: <36568@nixpkgs.nixlore.dev>
+References: <36568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36579/commits/42d7c11cd5c3acfeb5d4f92ec12f800217a1562a
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36568#issuecomment-371652930
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/daphne/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36568&attempt_id=7f79c494-9914-447a-8d9a-5bcaa74b4f9b)
 
-diff --git a/pkgs/development/python-modules/daphne/default.nix b/pkgs/development/python-modules/daphne/default.nix
-index 86b00ca74085..d90804733ba3 100644
---- a/pkgs/development/python-modules/daphne/default.nix
-+++ b/pkgs/development/python-modules/daphne/default.nix
-@@ -4,11 +4,11 @@
- buildPythonPackage rec {
-   pname = "daphne";
-   name = "${pname}-${version}";
--  version = "2.0.3";
-+  version = "2.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bb2075ce35ca00f2e5440cc034dfebd5c00d346de62ea45f099db089b868c31f";
-+    sha256 = "13jv8jn8nf522smwpqdy4lq6cpd06fcgwvgl67i622rid51fj5gb";
-   };
- 
-   buildInputs = [ hypothesis ];
+Partial log (click to expand)
+```
+                 ^~~~~
+  CXX      test/test_test_bitcoin-bloom_tests.o
+In file included from ./txdb.h:10:0,
+                 from ./test/test_bitcoin.h:7,
+                 from test/bloom_tests.cpp:17:
+./leveldbwrapper.h:25:49: warning: dynamic exception specifications are deprecated in C++11 [-Wdeprecated]
+ void HandleError(const leveldb::Status& status) throw(leveldb_error);
+                                                 ^~~~~
+building of '/nix/store/dcgprrn8dj3baqi2qzscws4qmah9h970-bitcoin-xt-0.11H.drv' timed out after 3600 seconds
+[31;1merror:[0m build of '/nix/store/dcgprrn8dj3baqi2qzscws4qmah9h970-bitcoin-xt-0.11H.drv' failed
+```
