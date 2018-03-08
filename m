@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drumstick: 1.1.0 -> 1.1.1
-Date: Thu, 08 Mar 2018 10:44:06 +0000
-Message-ID: <36511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drumstick: 1.1.0 -> 1.1.1
+Date: Thu, 08 Mar 2018 10:44:07 +0000
+Message-ID: <36511.patch.54adc7a8244c@nixpkgs.nixlore.dev>
+In-Reply-To: <36511@nixpkgs.nixlore.dev>
+References: <36511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36511/commits/54adc7a8244c0e6726ea52f15902521298ba7049
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -71,9 +73,25 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/38x7gw88p7nwk586p5s5synjz2x1nral-drumstick-1.1.1/bin/drumstick-metronome --help` and found version 1.1.1
 - found 1.1.1 with grep in /nix/store/38x7gw88p7nwk586p5s5synjz2x1nral-drumstick-1.1.1
 - found 1.1.1 in filename of file in /nix/store/38x7gw88p7nwk586p5s5synjz2x1nral-drumstick-1.1.1
-
-cc @solson
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36511
-base-commit: 48608f3e16a03f8ddf7597c2ae2c8c012ad198f5
+ pkgs/development/libraries/drumstick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
+index a46c6bab6479..ab25a651844a 100644
+--- a/pkgs/development/libraries/drumstick/default.nix
++++ b/pkgs/development/libraries/drumstick/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "drumstick-${version}";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/drumstick/${version}/${name}.tar.bz2";
+-    sha256 = "13pkfqrav30bbcddgf1imd7jk6lpqbxkz1qv31718pdl446jq7df";
++    sha256 = "0avwxr6n9ra7narxc5lmkhdqi8ix10gmif8rpd06wp4g9iv46xrn";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
