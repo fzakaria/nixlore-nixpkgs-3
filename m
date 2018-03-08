@@ -1,23 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: fixes
-Date: Thu, 08 Mar 2018 23:39:06 +0000
-Message-ID: <36581.rc173326931@nixpkgs.nixlore.dev>
-In-Reply-To: <36581.rc173324782@nixpkgs.nixlore.dev>
-References: <36581@nixpkgs.nixlore.dev> <36581.rc173324782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libav: remove /bin/sh dependencies
+Date: Thu, 08 Mar 2018 23:39:40 +0000
+Message-ID: <36583.c371663244@nixpkgs.nixlore.dev>
+In-Reply-To: <36583@nixpkgs.nixlore.dev>
+References: <36583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36581#discussion_r173326931
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36583#issuecomment-371663244
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12273,7 +12273,9 @@ with pkgs;
->    knot-dns = callPackage ../servers/dns/knot-dns { };
->    knot-resolver = callPackage ../servers/dns/knot-resolver {
->      # TODO: vimNox after it gets fixed on Darwin or something lighter
-> -    hexdump = if stdenv.isLinux then utillinux.bin else vim/*xxd*/;
-> +    hexdump = if stdenv.isLinux then utillinux.bin
-
-I think some of the bitcoin derivations also need hexdump
+cc @shlevy please review
