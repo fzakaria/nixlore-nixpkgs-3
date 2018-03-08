@@ -1,36 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gupnp-tools: consolidate version string
-Date: Thu, 08 Mar 2018 05:47:40 +0000
-Message-ID: <36490.patch.05813475a7f7@nixpkgs.nixlore.dev>
-In-Reply-To: <36490@nixpkgs.nixlore.dev>
-References: <36490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libetpan: 1.6 -> 1.8
+Date: Thu, 08 Mar 2018 05:51:01 +0000
+Message-ID: <36488.c371386994@nixpkgs.nixlore.dev>
+In-Reply-To: <36488@nixpkgs.nixlore.dev>
+References: <36488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36490/commits/05813475a7f7c60936760d58329687ecd671ad72
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36488#issuecomment-371386994
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gupnp-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36488&attempt_id=03237c6d-87d8-40f6-a379-22c612e80922)
 
-diff --git a/pkgs/tools/networking/gupnp-tools/default.nix b/pkgs/tools/networking/gupnp-tools/default.nix
-index e008c9183c98..c4e89ab35432 100644
---- a/pkgs/tools/networking/gupnp-tools/default.nix
-+++ b/pkgs/tools/networking/gupnp-tools/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   name = "gupnp-tools-${version}";
--  majorVersion = "0.8";
--  version = "${majorVersion}.13";
-+  version = "0.8.13";
-+
-   src = fetchurl {
--    url = "mirror://gnome/sources/gupnp-tools/${majorVersion}/gupnp-tools-${version}.tar.xz";
-+    url = "mirror://gnome/sources/gupnp-tools/${stdenv.lib.versions.major version}/gupnp-tools-${version}.tar.xz";
-     sha256 = "1vbr4iqi7nl7kq982agd3liw10gx67s95idd0pjy5h1jsnwyqgda";
-   };
- 
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/tmp/nix-build-libetpan-1.8.drv-0/libetpan'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8
+shrinking /nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8/lib/libetpan.so.20.1.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8/lib  /nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8/bin 
+patching script interpreter paths in /nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8
+/nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8/bin/libetpan-config: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-libetpan-1.8.drv-0 in /nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8...
+/nix/store/ly0ibz6xhbwf0mqiph5q0g3cns13l30v-libetpan-1.8
+```
