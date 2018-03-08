@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gettext: 0.19.8 -> 0.19.8.1
-Date: Thu, 08 Mar 2018 15:32:52 +0000
-Message-ID: <36530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gettext: 0.19.8 -> 0.19.8.1
+Date: Thu, 08 Mar 2018 15:32:53 +0000
+Message-ID: <36530.patch.09005cc759ac@nixpkgs.nixlore.dev>
+In-Reply-To: <36530@nixpkgs.nixlore.dev>
+References: <36530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36530/commits/09005cc759ac08287d088a405c66cc1ac1addd0f
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -137,9 +139,25 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/yvq13fsgfzy794h6a6fm4iqvg04l1ai4-gettext-0.19.8.1/bin/autopoint --version` and found version 0.19.8.1
 - found 0.19.8.1 with grep in /nix/store/yvq13fsgfzy794h6a6fm4iqvg04l1ai4-gettext-0.19.8.1
 - found 0.19.8.1 in filename of file in /nix/store/yvq13fsgfzy794h6a6fm4iqvg04l1ai4-gettext-0.19.8.1
-
-cc @zimbatm @vrthra
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36530
-base-commit: c69d8bf5e606915820b30d6db8fa9dfa39766f67
+ pkgs/development/libraries/gettext/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index 9c3024ce25fb..ec6a58ad9f16 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gettext-${version}";
+-  version = "0.19.8";
++  version = "0.19.8.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gettext/${name}.tar.gz";
+-    sha256 = "13ylc6n3hsk919c7xl0yyibc3pfddzb53avdykn4hmk8g6yzd91x";
++    sha256 = "0hsw28f9q9xaggjlsdp2qmbp2rbd1mp0njzan2ld9kiqwkq2m57z";
+   };
+   patches = [ ./absolute-paths.diff ];
+ 
