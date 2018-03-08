@@ -1,39 +1,29 @@
-From: "Cody Yu" <codyleyu45@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Upgrade Nuget version from 2.8.5 to 3.4.3
-Date: Thu, 08 Mar 2018 16:03:33 +0000
-Message-ID: <36534.patch.a47adc152e43@nixpkgs.nixlore.dev>
-In-Reply-To: <36534@nixpkgs.nixlore.dev>
-References: <36534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.7.4 -> 4.7.5
+Date: Thu, 08 Mar 2018 16:04:01 +0000
+Message-ID: <36479.c371533049@nixpkgs.nixlore.dev>
+In-Reply-To: <36479@nixpkgs.nixlore.dev>
+References: <36479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36534/commits/a47adc152e43391281613bce3885c80d18e51bba
-X-GitHub-Login: codyleyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36479#issuecomment-371533049
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/dotnet-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36479&attempt_id=61fd0eeb-488f-4135-a9ac-1d9ef1c7bb07)
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 43182b3f2aaa..ce3bbf32fdf2 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -888,13 +888,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
- 
-   Nuget = buildDotnetPackage {
-     baseName = "Nuget";
--    version = "2.8.5";
-+    version = "3.4.3";
- 
-     src = fetchFromGitHub {
-       owner = "mono";
-       repo = "nuget-binary";
--      rev = "da1f2102f8172df6f7a1370a4998e3f88b91c047";
--      sha256 = "1hbnckc4gvqkknf8gh1k7iwqb4vdzifdjd19i60fnczly5v8m1c3";
-+      rev = "1f3025c2eb13bfcb56b47ddd77329ac3d9911d1c";
-+      sha256 = "01snk05hcrp5i2ys3p1y34r05q1b460q6wb8p3vwpba2q2czdax5";
-     };
- 
-     buildInputs = [ unzip ];
+Partial log (click to expand)
+```
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1ambbk2fnj4xvqm35mwdmnnbbzll5z10-samba-4.7.5-dev/lib
+patching script interpreter paths in /nix/store/1ambbk2fnj4xvqm35mwdmnnbbzll5z10-samba-4.7.5-dev
+checking for references to /build in /nix/store/1ambbk2fnj4xvqm35mwdmnnbbzll5z10-samba-4.7.5-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/f8x0n70mlz5x4a7bfd6x1n3639dki2f7-samba-4.7.5-man
+gzipping man pages under /nix/store/f8x0n70mlz5x4a7bfd6x1n3639dki2f7-samba-4.7.5-man/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/f8x0n70mlz5x4a7bfd6x1n3639dki2f7-samba-4.7.5-man
+checking for references to /build in /nix/store/f8x0n70mlz5x4a7bfd6x1n3639dki2f7-samba-4.7.5-man...
+/nix/store/c38aj1720f8vqig2v4gpzbzw8j86xlfk-samba-4.7.5
+```
