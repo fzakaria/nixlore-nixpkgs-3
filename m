@@ -1,29 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sphinxcontrib-navtree: init at 0.3.0
-Date: Thu, 08 Mar 2018 09:59:09 +0000
-Message-ID: <36442.c371439125@nixpkgs.nixlore.dev>
-In-Reply-To: <36442@nixpkgs.nixlore.dev>
-References: <36442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discount: 2.2.2 -> 2.2.3
+Date: Thu, 08 Mar 2018 10:11:09 +0000
+Message-ID: <36508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36442#issuecomment-371439125
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36508
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36442&attempt_id=8cf00c82-ff5b-4313-a8d2-578884976b55)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
-reading manifest template 'MANIFEST.in'
-writing manifest file 'sphinx_navtree.egg-info/SOURCES.txt'
-running build_ext
+- built on NixOS
+- ran `/nix/store/rq0ny7n6qfg7sgjqa5ki2ds6v3gzjwil-discount-2.2.3/bin/markdown help` got 0 exit code
+- ran `/nix/store/rq0ny7n6qfg7sgjqa5ki2ds6v3gzjwil-discount-2.2.3/bin/markdown -V` and found version 2.2.3
+- ran `/nix/store/rq0ny7n6qfg7sgjqa5ki2ds6v3gzjwil-discount-2.2.3/bin/markdown --version` and found version 2.2.3
+- found 2.2.3 with grep in /nix/store/rq0ny7n6qfg7sgjqa5ki2ds6v3gzjwil-discount-2.2.3
+- found 2.2.3 in filename of file in /nix/store/rq0ny7n6qfg7sgjqa5ki2ds6v3gzjwil-discount-2.2.3
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+cc @VShell @ndowens
 
-OK
-/nix/store/v0cphrsdqk96bpjncca671xx5lg8h1hx-python2.7-sphinx-navtree-0.3.0
-/nix/store/70474l1wypypkkn1wd83ajh602znygrf-python3.6-sphinx-navtree-0.3.0
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36508
+base-commit: 59356a8260864abfc6bc9f7e246175211490b4a9
