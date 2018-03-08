@@ -1,15 +1,17 @@
-From: "enolan" <enolan@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matplotlib fails to install for python27 due to collision
-Date: Thu, 08 Mar 2018 03:58:58 +0000
-Message-ID: <36368.c371371312@nixpkgs.nixlore.dev>
-In-Reply-To: <36368@nixpkgs.nixlore.dev>
-References: <36368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] json2hcl: init at 0.0.6
+Date: Thu, 08 Mar 2018 04:07:29 +0000
+Message-ID: <36482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36368#issuecomment-371371312
-X-GitHub-Login: enolan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36482
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK thanks. Is there a reason `ignoreCollisions = true` can't be the default for python versions < 2?
+Fixes #36416
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36482
+base-commit: 05412c95da24b1f6eada4f260eca0bd6dc83c8c2
