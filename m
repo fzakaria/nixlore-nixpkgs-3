@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gramps: 4.2.6 -> 4.2.8
-Date: Thu, 08 Mar 2018 22:30:00 +0000
-Message-ID: <36577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gramps: 4.2.6 -> 4.2.8
+Date: Thu, 08 Mar 2018 22:30:01 +0000
+Message-ID: <36577.patch.2d78e8df259d@nixpkgs.nixlore.dev>
+In-Reply-To: <36577@nixpkgs.nixlore.dev>
+References: <36577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36577/commits/2d78e8df259d9b831b62166f7e47ff36201fef13
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,7 +31,29 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/.gramps-wrapped -v` and found version 4.2.8
 - ran `/nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8/bin/.gramps-wrapped --version` and found version 4.2.8
 - found 4.2.8 with grep in /nix/store/wpccn0mfc52ia42cx83v2q7irnvi99gg-gramps-4.2.8
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36577
-base-commit: 1a7b5493c04e08f263a1929f9e5e30df44d8dffb
+ pkgs/applications/misc/gramps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+index ace91bfafffd..9b8628d15270 100644
+--- a/pkgs/applications/misc/gramps/default.nix
++++ b/pkgs/applications/misc/gramps/default.nix
+@@ -7,7 +7,7 @@
+ let
+   inherit (pythonPackages) python buildPythonApplication;
+ in buildPythonApplication rec {
+-  version = "4.2.6";
++  version = "4.2.8";
+   name = "gramps-${version}";
+ 
+   buildInputs = [ intltool gtk3 ] 
+@@ -22,7 +22,7 @@ in buildPythonApplication rec {
+     owner = "gramps-project";
+     repo = "gramps";
+     rev = "v${version}";
+-    sha256 = "0k0bx6msc2kvkg0nwa9v2mp3qy7lmnxjd97n6a1zdzlq8yzw29f1";
++    sha256 = "17y6rjvvcz7lwjck4f5nmhnn07i9k5vzk5dp1jk7j3ldxjagscsd";
+   };
+ 
+   pythonPath = with pythonPackages; [ bsddb3 PyICU pygobject3 pycairo ] ++ [ pango ];
