@@ -1,62 +1,29 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-provider-nixos: init at 0.0.1
-Date: Thu, 08 Mar 2018 21:52:36 +0000
-Message-ID: <36569.patch.380dd22f7c89@nixpkgs.nixlore.dev>
-In-Reply-To: <36569@nixpkgs.nixlore.dev>
-References: <36569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gource: 0.47 -> 0.48
+Date: Thu, 08 Mar 2018 21:52:45 +0000
+Message-ID: <36567.c371637080@nixpkgs.nixlore.dev>
+In-Reply-To: <36567@nixpkgs.nixlore.dev>
+References: <36567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36569/commits/380dd22f7c896ae9ea03bfcb0a79e4ff1e89f9ee
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36567#issuecomment-371637080
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terraform-provider-nixos/default.nix      | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36567&attempt_id=2c9fc19d-30fa-4c6e-bbfc-c5e58e454b9d)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix b/pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix
-new file mode 100644
-index 000000000000..135e5402929a
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
-+buildGoPackage rec {
-+  name = "terraform-provider-nixos-${version}";
-+  version = "0.0.1";
-+  goPackagePath = "github.com/tweag/terraform-provider-nixos";
-+  src = fetchFromGitHub {
-+    owner = "tweag";
-+    repo = "terraform-provider-nixos";
-+    sha256 = "00vz6qjq1pk39iqg4356b8g3c6slla9jifkv2knk46gc9q93q0lf";
-+    rev = "v${version}";
-+  };
-+
-+  # Terraform allow checking the provider versions, but this breaks
-+  # if the versions are not provided via file paths.
-+  postBuild = "mv go/bin/terraform-provider-nixos{,_v${version}}";
-+
-+  meta = with stdenv.lib; {
-+    description = "Terraform plugin for outputting NixOS configuration files from Terraform resources.";
-+    homepage = "https://github.com/tweag/terraform-provider-nixos";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ grahamc ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e97a4d38acbb..1ac40100f152 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20537,6 +20537,8 @@ with pkgs;
- 
-   terraform-inventory = callPackage ../applications/networking/cluster/terraform-inventory {};
- 
-+  terraform-provider-nixos = callPackage ../applications/networking/cluster/terraform-provider-nixos {};
-+
-   terraform-landscape = callPackage ../applications/networking/cluster/terraform-landscape {};
- 
-   terragrunt = callPackage ../applications/networking/cluster/terragrunt {};
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/tmp/nix-build-gource-0.48.drv-0/gource-0.48'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+shrinking /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource
+gzipping man pages under /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin 
+patching script interpreter paths in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+checking for references to /tmp/nix-build-gource-0.48.drv-0 in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48...
+/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+```
