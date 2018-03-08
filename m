@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: propagate X11 libs even when building statically against them on Darwin
-Date: Thu, 08 Mar 2018 12:08:46 +0000
-Message-ID: <36514.c371469201@nixpkgs.nixlore.dev>
-In-Reply-To: <36514@nixpkgs.nixlore.dev>
-References: <36514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.2.70.0 -> 3.3.0.0
+Date: Thu, 08 Mar 2018 12:11:22 +0000
+Message-ID: <36516.r102278168@nixpkgs.nixlore.dev>
+In-Reply-To: <36516@nixpkgs.nixlore.dev>
+References: <36516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36514#issuecomment-371469201
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36516#pullrequestreview-102278168
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Approved.
+
+LGTM but did not (yet) test it.
+
+Reviewed-by: fadenb <fadenb@users.noreply.github.com>
