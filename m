@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graylog: 2.4.1 -> 2.4.3
-Date: Thu, 08 Mar 2018 22:47:52 +0000
-Message-ID: <36578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graylog: 2.4.1 -> 2.4.3
+Date: Thu, 08 Mar 2018 22:47:53 +0000
+Message-ID: <36578.patch.e716a11026c0@nixpkgs.nixlore.dev>
+In-Reply-To: <36578@nixpkgs.nixlore.dev>
+References: <36578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36578/commits/e716a11026c0ee74b7519474bb1aa13a80fd7f89
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +27,26 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/qyrv15995w1pl2vmf1i720ii4s9gb3x3-graylog-2.4.3/bin/graylogctl help` and found version 2.4.3
 - found 2.4.3 with grep in /nix/store/qyrv15995w1pl2vmf1i720ii4s9gb3x3-graylog-2.4.3
 - found 2.4.3 in filename of file in /nix/store/qyrv15995w1pl2vmf1i720ii4s9gb3x3-graylog-2.4.3
-
-cc @fadenb
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36578
-base-commit: 4acd29342489cdc552cf5954c025b4bb3f79c5b1
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index d4acc063b4de..b9945a3afd38 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.1";
++  version = "2.4.3";
+   name = "graylog-${version}";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "1dps1vvv8b154ayamhjxdgiq101qs4w0nk79j3zb41pdyn2fji4j";
++    sha256 = "0kwgg9m9sqzl4y2ri69fpi7w9961psbmfdq3avjsbgbs60ly1hn6";
+   };
+ 
+   dontBuild = true;
