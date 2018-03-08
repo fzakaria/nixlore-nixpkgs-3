@@ -1,23 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: propagate X11 libs even when building statically against them on Darwin
-Date: Thu, 08 Mar 2018 15:07:52 +0000
-Message-ID: <36514.c371514736@nixpkgs.nixlore.dev>
-In-Reply-To: <36514@nixpkgs.nixlore.dev>
-References: <36514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyloggingpp: 9.96.0 -> 9.96.1
+Date: Thu, 08 Mar 2018 15:08:30 +0000
+Message-ID: <36513.c371514941@nixpkgs.nixlore.dev>
+In-Reply-To: <36513@nixpkgs.nixlore.dev>
+References: <36513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36514#issuecomment-371514736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36513#issuecomment-371514941
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36514&attempt_id=7a987c55-662a-4d4a-8fa1-3934e257e473)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36513&attempt_id=e02bff4f-b363-48c9-a2ac-9baba10b9568)
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.13 MiB download, 0.43 MiB unpacked):
-  /nix/store/daijpnf7hpc6309lghxj3926vq4a08vm-SDL-1.2.15
-copying path '/nix/store/daijpnf7hpc6309lghxj3926vq4a08vm-SDL-1.2.15' from 'https://cache.nixos.org'...
-/nix/store/daijpnf7hpc6309lghxj3926vq4a08vm-SDL-1.2.15
+-- Install configuration: "Release"
+-- Installing: /nix/store/ha2fl2l2j3p9lcn6scxn1n50f1vsb5k6-easyloggingpp-9.96.1/include/easylogging++.h
+-- Installing: /nix/store/ha2fl2l2j3p9lcn6scxn1n50f1vsb5k6-easyloggingpp-9.96.1/include/easylogging++.cc
+-- Installing: /nix/store/ha2fl2l2j3p9lcn6scxn1n50f1vsb5k6-easyloggingpp-9.96.1/share/pkgconfig/easyloggingpp.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ha2fl2l2j3p9lcn6scxn1n50f1vsb5k6-easyloggingpp-9.96.1
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/ha2fl2l2j3p9lcn6scxn1n50f1vsb5k6-easyloggingpp-9.96.1
+checking for references to /tmp/nix-build-easyloggingpp-9.96.1.drv-0 in /nix/store/ha2fl2l2j3p9lcn6scxn1n50f1vsb5k6-easyloggingpp-9.96.1...
+/nix/store/ha2fl2l2j3p9lcn6scxn1n50f1vsb5k6-easyloggingpp-9.96.1
 ```
