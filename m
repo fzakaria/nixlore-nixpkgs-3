@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-radar: 0.5 -> 0.6
-Date: Thu, 08 Mar 2018 16:56:31 +0000
-Message-ID: <36539.patch.94e3d29892f1@nixpkgs.nixlore.dev>
-In-Reply-To: <36539@nixpkgs.nixlore.dev>
-References: <36539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: 0.19.8 -> 0.19.8.1
+Date: Thu, 08 Mar 2018 16:59:28 +0000
+Message-ID: <36530.c371551308@nixpkgs.nixlore.dev>
+In-Reply-To: <36530@nixpkgs.nixlore.dev>
+References: <36530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36539/commits/94e3d29892f1c8fae1db8c45cebe9c818f7dd27e
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36530#issuecomment-371551308
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36530&attempt_id=c3e777a2-dd48-4aa6-8a15-010a9bd9abe4)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 0.6 in filename of file in /nix/store/jps6rx12iqgxihhkg2gdi9k29nv1w2kz-git-radar-0.6
----
- .../version-management/git-and-tools/git-radar/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git-radar/default.nix b/pkgs/applications/version-management/git-and-tools/git-radar/default.nix
-index 1bf7a14932ec..d72df8028759 100644
---- a/pkgs/applications/version-management/git-and-tools/git-radar/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-radar/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "git-radar-${version}";
--  version = "0.5";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "michaeldfallen";
-     repo = "git-radar";
-     rev = "v${version}";
--    sha256 = "1915aqx8bfc4xmvhx2gfxv72p969a6rn436kii9w4yi38hibmqv9";
-+    sha256 = "0c3zp8s4w7m4s71qgwk1jyfc8yzw34f2hi43x1w437ypgabwg81j";
-   };
- 
-   dontBuild = true;
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/y06iw4kcf2n7ljc8cx6hwfbgbxvg3n0c-libiconv-osx-10.11.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/prn79z0qd6lfmdkvlzrqx5vrsv5q8v3x-perl-5.24.3.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/mwaji7zz0mqsnn52qsavpp0n2hzww9yp-openssl-1.0.2n.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/ab0x1fzg20rc3y4r7glajrpxdsffmyw8-pkg-config-0.29.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/j475h0r6jz3vpp58cfg1fyym5xqnzhsm-libssh2-1.8.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/w0x7rmmsprdj0f8diikxniabjb917m7d-nghttp2-1.24.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/s243f93g85fs3l5n284cghp37790cg4y-curl-7.58.0.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/ck0dk78cqpnb31nsz4c2nhh3k342lb8k-gettext-0.19.8.1.tar.gz.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/qpzmp9iiyqsc1w1agj9sd5cn878m9gg1-gettext-0.19.8.1.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/qpzmp9iiyqsc1w1agj9sd5cn878m9gg1-gettext-0.19.8.1.drv' failed
+```
