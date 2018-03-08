@@ -1,22 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: build with gcc6
-Date: Thu, 08 Mar 2018 22:40:46 +0000
-Message-ID: <36515.rc173315607@nixpkgs.nixlore.dev>
-In-Reply-To: <36515.rc173314268@nixpkgs.nixlore.dev>
-References: <36515@nixpkgs.nixlore.dev> <36515.rc173314268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] behave: 1.2.5 -> 1.2.6
+Date: Thu, 08 Mar 2018 22:51:30 +0000
+Message-ID: <36359.rc173317991@nixpkgs.nixlore.dev>
+In-Reply-To: <36359.patch.df9148c2aa2f@nixpkgs.nixlore.dev>
+References: <36359@nixpkgs.nixlore.dev> <36359.patch.df9148c2aa2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36515#discussion_r173315607
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36359#discussion_r173317991
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11586,6 +11586,7 @@ with pkgs;
->      inherit (python2Packages) python gyp;
->      cctools = darwin.cctools;
->      icu = icu58; # v8-5.4.232 fails against icu4c-59.1
-> +    stdenv = overrideCC stdenv gcc6;
+> diff --git a/pkgs/development/python-modules/behave/default.nix b/pkgs/development/python-modules/behave/default.nix
+> @@ -1,21 +1,21 @@
+> [...]
+>  buildPythonApplication rec {
+>    pname = "behave";
+> -  version = "1.2.5";
+> +  version = "1.2.6";
+>    name = "${pname}-${version}";
+>  
+> -  disabled = pythonAtLeast "3.6";
+> +  disabled = isPy27;
 
-sure, will do
+So this is not supposed to be executed with the python version one wants to run the tests with? https://github.com/behave/behave
