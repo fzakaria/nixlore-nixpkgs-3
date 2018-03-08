@@ -1,36 +1,39 @@
-From: "codyleyu" <codyleyu@users.noreply.github.com>
+From: "Cody Yu" <codyleyu45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Upgrade Nuget version from 2.8.5 to 3.4.3
-Date: Thu, 08 Mar 2018 16:03:32 +0000
-Message-ID: <36534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Upgrade Nuget version from 2.8.5 to 3.4.3
+Date: Thu, 08 Mar 2018 16:03:33 +0000
+Message-ID: <36534.patch.a47adc152e43@nixpkgs.nixlore.dev>
+In-Reply-To: <36534@nixpkgs.nixlore.dev>
+References: <36534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36534/commits/a47adc152e43391281613bce3885c80d18e51bba
 X-GitHub-Login: codyleyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to pull in my binary dependencies with NuGet package restore, but NuGet 2.8.5 is too old and not compatible with some of the packages I'm attempting to restore.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-Seems to work on macOS:
-CodyYu:nixpkgs codyyu$ nix-build -A dotnetPackages.Nuget
-/nix/store/gh7sjjvjalyh4chva6mszwd1pagl6i2x-Nuget-3.4.3
+ pkgs/top-level/dotnet-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36534
-base-commit: bad291e9337c9ad441b06aa88106c5fca457eb85
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 43182b3f2aaa..ce3bbf32fdf2 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -888,13 +888,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+ 
+   Nuget = buildDotnetPackage {
+     baseName = "Nuget";
+-    version = "2.8.5";
++    version = "3.4.3";
+ 
+     src = fetchFromGitHub {
+       owner = "mono";
+       repo = "nuget-binary";
+-      rev = "da1f2102f8172df6f7a1370a4998e3f88b91c047";
+-      sha256 = "1hbnckc4gvqkknf8gh1k7iwqb4vdzifdjd19i60fnczly5v8m1c3";
++      rev = "1f3025c2eb13bfcb56b47ddd77329ac3d9911d1c";
++      sha256 = "01snk05hcrp5i2ys3p1y34r05q1b460q6wb8p3vwpba2q2czdax5";
+     };
+ 
+     buildInputs = [ unzip ];
