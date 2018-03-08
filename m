@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildLinux: add overrides for modules
-Date: Thu, 08 Mar 2018 16:12:25 +0000
-Message-ID: <34672.c371535622@nixpkgs.nixlore.dev>
-In-Reply-To: <34672@nixpkgs.nixlore.dev>
-References: <34672@nixpkgs.nixlore.dev>
+Subject: Re: NuGet outdated
+Date: Thu, 08 Mar 2018 18:32:09 +0000
+Message-ID: <34976.c371579782@nixpkgs.nixlore.dev>
+In-Reply-To: <34976@nixpkgs.nixlore.dev>
+References: <34976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34672#issuecomment-371535622
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34976#issuecomment-371579782
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh oops I misread; this should have gone to staging.
+This should be fixed in #36534
