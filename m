@@ -1,23 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] darwin: fixes
-Date: Thu, 08 Mar 2018 23:38:40 +0000
-Message-ID: <36581.rc173326853@nixpkgs.nixlore.dev>
-In-Reply-To: <36581.rc173325723@nixpkgs.nixlore.dev>
-References: <36581@nixpkgs.nixlore.dev> <36581.rc173325723@nixpkgs.nixlore.dev>
+Date: Thu, 08 Mar 2018 23:39:06 +0000
+Message-ID: <36581.rc173326931@nixpkgs.nixlore.dev>
+In-Reply-To: <36581.rc173324782@nixpkgs.nixlore.dev>
+References: <36581@nixpkgs.nixlore.dev> <36581.rc173324782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36581#discussion_r173326853
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36581#discussion_r173326931
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/apvlv/default.nix b/pkgs/applications/misc/apvlv/default.nix
-> @@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
->      '';
->  
->      license = licenses.lgpl2;
-> -    platforms = platforms.unix;
-> +    platforms = platforms.linux;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12273,7 +12273,9 @@ with pkgs;
+>    knot-dns = callPackage ../servers/dns/knot-dns { };
+>    knot-resolver = callPackage ../servers/dns/knot-resolver {
+>      # TODO: vimNox after it gets fixed on Darwin or something lighter
+> -    hexdump = if stdenv.isLinux then utillinux.bin else vim/*xxd*/;
+> +    hexdump = if stdenv.isLinux then utillinux.bin
 
-hmm, maybe I'm confusing it with another package then. 😄
+I think some of the bitcoin derivations also need hexdump
