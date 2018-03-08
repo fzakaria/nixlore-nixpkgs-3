@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibutils: 5.6 -> 6.2
-Date: Thu, 08 Mar 2018 02:42:11 +0000
-Message-ID: <36474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibutils: 5.6 -> 6.2
+Date: Thu, 08 Mar 2018 02:42:12 +0000
+Message-ID: <36474.patch.007f7595a788@nixpkgs.nixlore.dev>
+In-Reply-To: <36474@nixpkgs.nixlore.dev>
+References: <36474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36474/commits/007f7595a788660d693a485168c070dea71f53d7
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -124,9 +126,25 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/9ara0dz7v6alr1rxwqi3ikxd45xzsk8s-bibutils-6.2/bin/modsclean --help` and found version 6.2
 - found 6.2 with grep in /nix/store/9ara0dz7v6alr1rxwqi3ikxd45xzsk8s-bibutils-6.2
 - found 6.2 in filename of file in /nix/store/9ara0dz7v6alr1rxwqi3ikxd45xzsk8s-bibutils-6.2
-
-cc @garrison
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36474
-base-commit: 05412c95da24b1f6eada4f260eca0bd6dc83c8c2
+ pkgs/tools/misc/bibutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bibutils/default.nix b/pkgs/tools/misc/bibutils/default.nix
+index eaa2c6e4942f..b720ac22f27e 100644
+--- a/pkgs/tools/misc/bibutils/default.nix
++++ b/pkgs/tools/misc/bibutils/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bibutils-${version}";
+-  version = "5.6";
++  version = "6.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/bibutils/bibutils_${version}_src.tgz";
+-    sha256 = "08vlaf1rs881v61hb0dnab5brbpbwbv2hqlxmw0yaycknqwbmiwz";
++    sha256 = "07wgzk01kfdrjl6g3qlxg9qbi3kyrxxmxyy49qmcfq24fpmf9mrr";
+   };
+ 
+   configureFlags = [ "--dynamic" "--install-dir" "$(out)/bin" "--install-lib" "$(out)/lib" ];
