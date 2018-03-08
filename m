@@ -1,29 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goaccess: 1.1.1 -> 1.2
+Subject: [PATCH 1/1] ocamlPackages.sawja: 1.5.2 -> 1.5.3
 Date: Thu, 08 Mar 2018 20:26:33 +0000
-Message-ID: <36561.c371613488@nixpkgs.nixlore.dev>
-In-Reply-To: <36561@nixpkgs.nixlore.dev>
-References: <36561@nixpkgs.nixlore.dev>
+Message-ID: <36562.patch.89a0cfe6e839@nixpkgs.nixlore.dev>
+In-Reply-To: <36562@nixpkgs.nixlore.dev>
+References: <36562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36561#issuecomment-371613488
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36562/commits/89a0cfe6e8397d865968fb21371e0315998b6b25
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36561&attempt_id=3d7943b6-c1b8-486a-8f4f-ffab2b50e7da)
+---
+ pkgs/development/ocaml-modules/sawja/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nify4rsvfsn7fbiq1c30060mr3386sz4-goaccess-1.2
-shrinking /nix/store/nify4rsvfsn7fbiq1c30060mr3386sz4-goaccess-1.2/bin/goaccess
-gzipping man pages under /nix/store/nify4rsvfsn7fbiq1c30060mr3386sz4-goaccess-1.2/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nify4rsvfsn7fbiq1c30060mr3386sz4-goaccess-1.2/bin 
-patching script interpreter paths in /nix/store/nify4rsvfsn7fbiq1c30060mr3386sz4-goaccess-1.2
-checking for references to /tmp/nix-build-goaccess-1.2.drv-0 in /nix/store/nify4rsvfsn7fbiq1c30060mr3386sz4-goaccess-1.2...
-/nix/store/nify4rsvfsn7fbiq1c30060mr3386sz4-goaccess-1.2
-```
+diff --git a/pkgs/development/ocaml-modules/sawja/default.nix b/pkgs/development/ocaml-modules/sawja/default.nix
+index b6c66c82811d..92d9cef351bf 100644
+--- a/pkgs/development/ocaml-modules/sawja/default.nix
++++ b/pkgs/development/ocaml-modules/sawja/default.nix
+@@ -4,7 +4,7 @@ assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "3.12";
+ 
+ let
+   pname = "sawja";
+-  version = "1.5.2";
++  version = "1.5.3";
+   webpage = "http://sawja.inria.fr/";
+ in
+ stdenv.mkDerivation rec {
+@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
+   name = "ocaml${ocaml.version}-${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = https://gforge.inria.fr/frs/download.php/file/36093/sawja-1.5.2.tar.bz2;
+-    sha256 = "12046arkxiy4gf1s17hyc0yzydjzpzwqxn13sbkbxl8xzvmankx4";
++    url = https://gforge.inria.fr/frs/download.php/file/37403/sawja-1.5.3.tar.bz2;
++    sha256 = "17vfknr126vfhpmr14j75sg8r47xz7pw7fba4nsdw3k7rq43vcn2";
+   };
+ 
+   buildInputs = [ which perl ocaml findlib camlp4 ];
