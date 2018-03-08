@@ -1,43 +1,41 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lilypond: consolidate version string
-Date: Thu, 08 Mar 2018 05:47:36 +0000
-Message-ID: <36490.patch.014f11814e88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] utillinux: consolidate version string
+Date: Thu, 08 Mar 2018 05:47:37 +0000
+Message-ID: <36490.patch.f8fc6eb210fb@nixpkgs.nixlore.dev>
 In-Reply-To: <36490@nixpkgs.nixlore.dev>
 References: <36490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36490/commits/014f11814e88c9f6a91aa930abf4388db8a34429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36490/commits/f8fc6eb210fbaf0e60c9de0d6fcd1c248ad187a5
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/lilypond/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/util-linux/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index f312cce19d74..a9d75e76cfd3 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -8,10 +8,8 @@
- }:
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index e8a2b3428496..b33a5e270833 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -2,16 +2,13 @@
+ , ncurses ? null, perl ? null, pam, systemd, minimal ? false }:
  
- stdenv.mkDerivation rec{
--  majorVersion="2.18";
--  minorVersion="2";
--  version="${majorVersion}.${minorVersion}";
-   name = "lilypond-${version}";
-+  version="2.18.2";
+ let
+-  version = lib.concatStringsSep "." ([ majorVersion ]
+-    ++ lib.optional (patchVersion != "") patchVersion);
+-  majorVersion = "2.31";
+-  patchVersion = "1";
++  version = "2.31.1";
  
-   urwfonts = fetchsvn {
-     url = "http://svn.ghostscript.com/ghostscript/tags/urw-fonts-1.0.7pre44";
-@@ -19,7 +17,7 @@ stdenv.mkDerivation rec{
-   };
+ in stdenv.mkDerivation rec {
+   name = "util-linux-${version}";
  
    src = fetchurl {
--    url = "http://download.linuxaudio.org/lilypond/sources/v${majorVersion}/lilypond-${version}.tar.gz";
-+    url = "http://download.linuxaudio.org/lilypond/sources/v${stdenv.lib.versions.major version}/lilypond-${version}.tar.gz";
-     sha256 = "01xs9x2wjj7w9appaaqdhk15r1xvvdbz9qwahzhppfmhclvp779j";
+-    url = "mirror://kernel/linux/utils/util-linux/v${majorVersion}/${name}.tar.xz";
++    url = "mirror://kernel/linux/utils/util-linux/v${stdenv.lib.versions.major version}/${name}.tar.xz";
+     sha256 = "04fzrnrr3pvqskvjn9f81y0knh0jvvqx4lmbz5pd4lfdm5pv2l8s";
    };
  
