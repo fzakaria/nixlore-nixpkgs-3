@@ -1,50 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitless: 0.8.5 -> 0.8.6
-Date: Thu, 08 Mar 2018 17:57:52 +0000
-Message-ID: <36545.patch.bdc7145ef95c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitless: 0.8.5 -> 0.8.6
+Date: Thu, 08 Mar 2018 18:06:05 +0000
+Message-ID: <36545.c371572225@nixpkgs.nixlore.dev>
 In-Reply-To: <36545@nixpkgs.nixlore.dev>
 References: <36545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36545/commits/bdc7145ef95ca2f7ab6e5df4ea1e5e7fa4001c4b
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36545#issuecomment-371572225
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36545&attempt_id=b7d0c708-c204-46a0-bd28-31853ef62bca)
 
-- built on NixOS
-- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/.gl-wrapped -h` got 0 exit code
-- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/.gl-wrapped --help` got 0 exit code
-- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/.gl-wrapped --version` and found version 0.8.6
-- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/gl -h` got 0 exit code
-- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/gl --help` got 0 exit code
-- ran `/nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6/bin/gl --version` and found version 0.8.6
-- found 0.8.6 with grep in /nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6
-- found 0.8.6 in filename of file in /nix/store/49m7aj5a77km9i0npzs0v4m821nmnhks-gitless-0.8.6
----
- pkgs/applications/version-management/gitless/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
-index 2b93a95e45ae..d062c32d018e 100644
---- a/pkgs/applications/version-management/gitless/default.nix
-+++ b/pkgs/applications/version-management/gitless/default.nix
-@@ -1,14 +1,14 @@
- { fetchFromGitHub, pythonPackages, stdenv }:
- 
- pythonPackages.buildPythonApplication rec {
--  ver = "0.8.5";
-+  ver = "0.8.6";
-   name = "gitless-${ver}";
- 
-   src = fetchFromGitHub {
-     owner = "sdg-mit";
-     repo = "gitless";
-     rev = "v${ver}";
--    sha256 = "1v22i5lardswpqb6vxjgwra3ac8652qyajbijfj18vlkhajz78hq";
-+    sha256 = "1q6y38f8ap6q1livvfy0pfnjr0l8b68hyhc9r5v87fmdyl7y7y8g";
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [ sh pygit2 clint ];
+Partial log (click to expand)
+```
+Successfully installed gitless-0.8.6
+/build/source
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/hf42hgl7c3an4qan5caw5x9bqim057ps-gitless-0.8.6
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hf42hgl7c3an4qan5caw5x9bqim057ps-gitless-0.8.6/lib  /nix/store/hf42hgl7c3an4qan5caw5x9bqim057ps-gitless-0.8.6/bin
+patching script interpreter paths in /nix/store/hf42hgl7c3an4qan5caw5x9bqim057ps-gitless-0.8.6
+checking for references to /build in /nix/store/hf42hgl7c3an4qan5caw5x9bqim057ps-gitless-0.8.6...
+wrapping `/nix/store/hf42hgl7c3an4qan5caw5x9bqim057ps-gitless-0.8.6/bin/gl'...
+/nix/store/hf42hgl7c3an4qan5caw5x9bqim057ps-gitless-0.8.6
+```
