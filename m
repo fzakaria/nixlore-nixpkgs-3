@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitcoin-classic: 1.3.6 -> 1.3.8
-Date: Thu, 08 Mar 2018 22:03:14 +0000
-Message-ID: <36560.c371639974@nixpkgs.nixlore.dev>
+Date: Thu, 08 Mar 2018 22:03:27 +0000
+Message-ID: <36560.c371640037@nixpkgs.nixlore.dev>
 In-Reply-To: <36560@nixpkgs.nixlore.dev>
 References: <36560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36560#issuecomment-371639974
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36560#issuecomment-371640037
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bitcoin-classic
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36560&attempt_id=032e2be4-5c7d-4e5f-85e4-262343a515d3)
+
+Partial log (click to expand)
+```
+error: attribute ‘bitcoin-classic’ in selection path ‘bitcoin-classic’ not found
+```
