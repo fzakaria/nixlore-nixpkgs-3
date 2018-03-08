@@ -1,46 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-secret: 0.2.2 -> 0.2.3
-Date: Thu, 08 Mar 2018 17:27:11 +0000
-Message-ID: <36541.patch.3d90bab505a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-secret: 0.2.2 -> 0.2.3
+Date: Thu, 08 Mar 2018 17:34:05 +0000
+Message-ID: <36541.c371562397@nixpkgs.nixlore.dev>
 In-Reply-To: <36541@nixpkgs.nixlore.dev>
 References: <36541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36541/commits/3d90bab505a1ce15f2fb4b928138911ea0f7abee
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36541#issuecomment-371562397
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36541&attempt_id=6c6b4eec-64bc-47f8-a92d-93d6b417faec)
 
-- built on NixOS
-- ran `/nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3/bin/.git-secret-wrapped --version` and found version 0.2.3
-- found 0.2.3 with grep in /nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3
-- found 0.2.3 in filename of file in /nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3
----
- .../version-management/git-and-tools/git-secret/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git-secret/default.nix b/pkgs/applications/version-management/git-and-tools/git-secret/default.nix
-index 3f64d9d86bb6..02dc7f86fb3f 100644
---- a/pkgs/applications/version-management/git-and-tools/git-secret/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-secret/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub, makeWrapper, git, gnupg }:
- 
- let
--  version = "0.2.2";
-+  version = "0.2.3";
-   repo = "git-secret";
- 
- in stdenv.mkDerivation {
-@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
-     inherit repo;
-     owner = "sobolevn";
-     rev = "v${version}";
--    sha256 = "0vn9jibp97z7kc828wka1k0d7a9wx4skd6cnqy60kagfc00l0bzh";
-+    sha256 = "1swgw91zzs9n582500a34cppyngrqrqrnl80d1vd7i93xx1lkmv6";
-   };
- 
-   buildInputs = [ makeWrapper ];
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3
+gzipping man pages under /nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3/bin 
+patching script interpreter paths in /nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3
+/nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3/bin/.git-secret-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-git-secret-0.2.3.drv-0 in /nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3...
+/nix/store/5f9ki7kbirk84j77hfvs09dqlqdli79b-git-secret-0.2.3
+```
