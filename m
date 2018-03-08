@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdcm: 2.6.4 -> 2.8.4
-Date: Thu, 08 Mar 2018 13:42:36 +0000
-Message-ID: <36525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdcm: 2.6.4 -> 2.8.4
+Date: Thu, 08 Mar 2018 13:42:37 +0000
+Message-ID: <36525.patch.4ea383e1c264@nixpkgs.nixlore.dev>
+In-Reply-To: <36525@nixpkgs.nixlore.dev>
+References: <36525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36525/commits/4ea383e1c264d94a69ee1e8232245b56ca6117e9
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -98,7 +100,26 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/bqj3bkqyb9cz4lqffcbmd0k31lvx2wya-gdcm-2.8.4/bin/gdcmpap3 --help` and found version 2.8.4
 - found 2.8.4 with grep in /nix/store/bqj3bkqyb9cz4lqffcbmd0k31lvx2wya-gdcm-2.8.4
 - found 2.8.4 in filename of file in /nix/store/bqj3bkqyb9cz4lqffcbmd0k31lvx2wya-gdcm-2.8.4
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36525
-base-commit: 6fcf691545896b278cc8e6961af5db9331656f8c
+ pkgs/development/libraries/gdcm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index 2d7e26b9e1a8..6da29ef2a3c4 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, vtk }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.6.4";
++  version = "2.8.4";
+   name = "gdcm-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gdcm/${name}.tar.bz2";
+-    sha256 = "14bysjdldq7xb9k1ayskxijm08dy2n45v9bg379dqrcz1q5xq5mi";
++    sha256 = "1wjs9sfdi1v4bm750xl26mik5zyvmlk88jy2zf2jsm9y3qmcyfff";
+   };
+ 
+   dontUseCmakeBuildDir = true;
