@@ -1,60 +1,34 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin-abc: 0.16.0 -> 0.16.2
-Date: Thu, 08 Mar 2018 20:00:47 +0000
-Message-ID: <36557.patch.d940c7913066@nixpkgs.nixlore.dev>
-In-Reply-To: <36557@nixpkgs.nixlore.dev>
-References: <36557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt-5.qtlocation: fix QTBUG-65654
+Date: Thu, 08 Mar 2018 20:01:06 +0000
+Message-ID: <36558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36557/commits/d940c7913066b2afa2867bfdce388be421acee8a
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36558
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/bitcoin-abc.nix | 4 ++--
- pkgs/applications/altcoins/default.nix     | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/altcoins/bitcoin-abc.nix b/pkgs/applications/altcoins/bitcoin-abc.nix
-index 011e3cd7c874..219ab5d4f805 100644
---- a/pkgs/applications/altcoins/bitcoin-abc.nix
-+++ b/pkgs/applications/altcoins/bitcoin-abc.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- stdenv.mkDerivation rec {
- 
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-abc-" + version;
--  version = "0.16.0";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-ABC";
-     repo = "bitcoin-abc";
-     rev = "v${version}";
--    sha256 = "0wwcgvd8zgl5qh6z1sa3kdv1lr9cwwbs9j2gaad5mqr9sfwbbxdh";
-+    sha256 = "0d5npn4p321jqsbqjxkbv0ncvs2hp9vdp30np6n8n53f896cxl92";
-   };
- 
-   patches = [ ./fix-bitcoin-qt-build.patch ];
-diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index a4caf8d4ef5d..e564ceb604b4 100644
---- a/pkgs/applications/altcoins/default.nix
-+++ b/pkgs/applications/altcoins/default.nix
-@@ -1,4 +1,4 @@
--{ callPackage, boost155, openssl_1_1_0, haskellPackages, darwin, libsForQt5, miniupnpc_2, python3 }:
-+{ callPackage, boost155, boost165, openssl_1_1_0, haskellPackages, darwin, libsForQt5, miniupnpc_2, python3 }:
- 
- rec {
- 
-@@ -7,8 +7,8 @@ rec {
-   bitcoin  = libsForQt5.callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
-   bitcoind = callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
- 
--  bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { withGui = true; };
--  bitcoind-abc = callPackage ./bitcoin-abc.nix { withGui = false; };
-+  bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { boost = boost165; withGui = true; };
-+  bitcoind-abc = callPackage ./bitcoin-abc.nix { boost = boost165; withGui = false; };
- 
-   bitcoin-unlimited  = callPackage ./bitcoin-unlimited.nix { withGui = true; };
-   bitcoind-unlimited = callPackage ./bitcoin-unlimited.nix { withGui = false; };
+https://bugreports.qt.io/browse/QTBUG-65654
+fixes build on darwin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36558
+base-commit: f2661ed72b23583a75fdd415d07c7638bc19d98e
