@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] global: 6.5.7 -> 6.6.2
-Date: Thu, 08 Mar 2018 18:14:23 +0000
-Message-ID: <36547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] global: 6.5.7 -> 6.6.2
+Date: Thu, 08 Mar 2018 18:14:24 +0000
+Message-ID: <36547.patch.7410ea33991b@nixpkgs.nixlore.dev>
+In-Reply-To: <36547@nixpkgs.nixlore.dev>
+References: <36547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36547/commits/7410ea33991b7faf058efce61a9c9eac47a4f467
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,9 +38,25 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/2flw25y597pyjl1hlnkpxm86crmps6cw-global-6.6.2/bin/.global-wrapped --version` and found version 6.6.2
 - found 6.6.2 with grep in /nix/store/2flw25y597pyjl1hlnkpxm86crmps6cw-global-6.6.2
 - found 6.6.2 in filename of file in /nix/store/2flw25y597pyjl1hlnkpxm86crmps6cw-global-6.6.2
-
-cc @pSub @peterhoeg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36547
-base-commit: bad291e9337c9ad441b06aa88106c5fca457eb85
+ pkgs/development/tools/misc/global/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/global/default.nix b/pkgs/development/tools/misc/global/default.nix
+index 35126c85d3fe..296d9673d8f1 100644
+--- a/pkgs/development/tools/misc/global/default.nix
++++ b/pkgs/development/tools/misc/global/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "global-${version}";
+-  version = "6.5.7";
++  version = "6.6.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/global/${name}.tar.gz";
+-    sha256 = "0cnd7a7d1pl46yk15q6mnr9i9w3xi8pxgchw4ia9njgr4jjqzh6r";
++    sha256 = "0zvi5vxwiq0dy8mq2cgs64m8harxs0fvkmsnvi0ayb0w608lgij3";
+   };
+ 
+   nativeBuildInputs = [ libtool makeWrapper ];
