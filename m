@@ -1,42 +1,44 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfan: 0.6 -> 0.6.2
-Date: Thu, 08 Mar 2018 15:52:25 +0000
-Message-ID: <36531.patch.89fca290994c@nixpkgs.nixlore.dev>
-In-Reply-To: <36531@nixpkgs.nixlore.dev>
-References: <36531@nixpkgs.nixlore.dev>
+Subject: cvs login on HighSierra gives Illegal instruction: 4
+Date: Thu, 08 Mar 2018 15:56:52 +0000
+Message-ID: <36532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36531/commits/89fca290994c84f67e013343c6aa99142d9c51fa
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36532
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+## Issue description
 
-- built on NixOS
-- ran `/nix/store/gdzrfmvi5x26is0hbv0yyg5s61cxm7dy-gfan-0.6.2/bin/gfan --help` got 0 exit code
-- found 0.6.2 with grep in /nix/store/gdzrfmvi5x26is0hbv0yyg5s61cxm7dy-gfan-0.6.2
-- found 0.6.2 in filename of file in /nix/store/gdzrfmvi5x26is0hbv0yyg5s61cxm7dy-gfan-0.6.2
+Executing "cvs login" using nix-env on MacOS HighSierra gives the error "Illegal instruction: 4" while running cvs without the login parameter does correctly display the usage instructions. Any other commands like checkout also give the Illegal Instruction error.
+
+### Steps to reproduce
+
+```
+$ nix-env -i cvs
+installing ‘cvs-1.12.13’
+these paths will be fetched (0.59 MiB download, 1.74 MiB unpacked):
+  /nix/store/qygw1m2xnijiwc3aiav6513sgyii0yqw-cvs-1.12.13
+fetching path ‘/nix/store/qygw1m2xnijiwc3aiav6513sgyii0yqw-cvs-1.12.13’...
+...
+created 571 symlinks in user environment
+$ cvs login
+Illegal instruction: 4
+$
+```
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.4.0, macOS 10.13.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(wchresta): `"nixpkgs-18.03pre129621.556e060d768"`
+ - channels(root): `""`
+ - nixpkgs: `/Users/wchresta/.nix-defexpr/channels/nixpkgs`
+
 ---
- pkgs/applications/science/math/gfan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/gfan/default.nix b/pkgs/applications/science/math/gfan/default.nix
-index 9a9a1ff762f1..65d551f39a71 100644
---- a/pkgs/applications/science/math/gfan/default.nix
-+++ b/pkgs/applications/science/math/gfan/default.nix
-@@ -2,11 +2,11 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "gfan";
--  version = "0.6";
-+  version = "0.6.2";
- 
-   src = fetchurl {
-     url = "http://home.math.au.dk/jensen/software/gfan/gfan${version}.tar.gz";
--    sha256 = "02d6dvzfwy0lnidfgf98052jfqwy285nfm1h5nnx7jbgic1nnpgz";
-+    sha256 = "02pihqb1lb76a0xbfwjzs1cd6ay3ldfxsm8dvsbl6qs3vkjxax56";
-   };
- 
-   makeFlags = ''PREFIX=$(out) CC=cc CXX=c++ cddnoprefix=1'';
+GitHub: https://github.com/NixOS/nixpkgs/issues/36532
