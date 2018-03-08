@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibutils: 5.6 -> 6.2
-Date: Thu, 08 Mar 2018 02:50:47 +0000
-Message-ID: <36474.c371361077@nixpkgs.nixlore.dev>
-In-Reply-To: <36474@nixpkgs.nixlore.dev>
-References: <36474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] camlimages: fix regression
+Date: Thu, 08 Mar 2018 02:51:49 +0000
+Message-ID: <36476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36474#issuecomment-371361077
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36476
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36474&attempt_id=039a94e9-5b78-42d6-93fe-045509248b2b)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2/bin/end2xml
-shrinking /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2/bin/copac2xml
-shrinking /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2/bin/biblatex2xml
-shrinking /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2/bin/bib2xml
-shrinking /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2/lib/libbibutils.so.6.2
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2/lib  /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2/bin
-patching script interpreter paths in /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2
-checking for references to /build in /nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2...
-/nix/store/17w0w2xkakpjk1zc66z5xfzsxzfxhczc-bibutils-6.2
-```
+https://github.com/NixOS/nixpkgs/pull/36412 broke ocaml-ng.ocamlPackages_4_05.camlimages.
+This fixes it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36476
+base-commit: 05412c95da24b1f6eada4f260eca0bd6dc83c8c2
