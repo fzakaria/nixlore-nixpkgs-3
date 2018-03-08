@@ -1,32 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt-5.qtlocation: fix QTBUG-65654
-Date: Thu, 08 Mar 2018 20:29:35 +0000
-Message-ID: <36558.c371614306@nixpkgs.nixlore.dev>
-In-Reply-To: <36558@nixpkgs.nixlore.dev>
-References: <36558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocr: 0.50 -> 0.51
+Date: Thu, 08 Mar 2018 20:33:22 +0000
+Message-ID: <36563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36558#issuecomment-371614306
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36563
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36558&attempt_id=e3e1941b-2856-4714-ba17-779672721e5b)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
+- built on NixOS
+- ran `/nix/store/6mm4a7nrr7ahv7wc47c137f28frhkrm5-gocr-0.51/bin/gocr --help` got 0 exit code
+- ran `/nix/store/6mm4a7nrr7ahv7wc47c137f28frhkrm5-gocr-0.51/bin/gocr --help` and found version 0.51
+- found 0.51 with grep in /nix/store/6mm4a7nrr7ahv7wc47c137f28frhkrm5-gocr-0.51
+- found 0.51 in filename of file in /nix/store/6mm4a7nrr7ahv7wc47c137f28frhkrm5-gocr-0.51
 
-fetching path ‘/nix/store/4b51y2yipshhan7b4gc2x9imfyamkx4r-qtlocation-5.9.3-bin’...
-
-*** Downloading ‘https://cache.nixos.org/nar/0ngkma7w5hblglirf1nrssxgb06a8kv3wr01ghsc9rb58a5xnfrk.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/4b51y2yipshhan7b4gc2x9imfyamkx4r-qtlocation-5.9.3-bin’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 1535k  100 1535k    0     0  4544k      0 --:--:-- --:--:-- --:--:-- 4530k
-
-/nix/store/6py9zwpf8pyp8sjyb6908fi2kdprrnxb-qtlocation-5.10.1-bin
-/nix/store/4b51y2yipshhan7b4gc2x9imfyamkx4r-qtlocation-5.9.3-bin
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36563
+base-commit: f2661ed72b23583a75fdd415d07c7638bc19d98e
