@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bareos: 15.2.4 -> 17.2.5
-Date: Thu, 08 Mar 2018 01:50:34 +0000
-Message-ID: <36470.c371350306@nixpkgs.nixlore.dev>
+Date: Thu, 08 Mar 2018 01:52:48 +0000
+Message-ID: <36470.c371350750@nixpkgs.nixlore.dev>
 In-Reply-To: <36470@nixpkgs.nixlore.dev>
 References: <36470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36470#issuecomment-371350306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36470#issuecomment-371350750
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36470&attempt_id=3af56d8e-6eab-4191-8ecb-21b6e78ec228)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36470&attempt_id=7faa24c0-d79e-4130-a3a0-134967b553da)
 
 Partial log (click to expand)
 ```
- }
- ^
-make: *** [Makefile:1835: db/repair.o] Error 1
-make: *** [Makefile:1835: db/internal_stats.o] Error 1
-make: *** [Makefile:1835: db/db_iter.o] Error 1
-make: *** [Makefile:1835: db/compaction_job.o] Error 1
-builder for '/nix/store/68kj37l301pdx9v93c9mlw4bb01g6zyb-rocksdb-5.10.3.drv' failed with exit code 2
-cannot build derivation '/nix/store/bihrjm6z62cn009hh3gn7c0z2x72svnn-ceph-12.2.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/yb6p381q8387qz6bwlfm4ng8g95xhp0m-bareos-17.2.5.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/yb6p381q8387qz6bwlfm4ng8g95xhp0m-bareos-17.2.5.drv' failed
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/etc/bareos/bareos: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/etc/bareos/bareos-glusterfind-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/etc/bareos/mtx-changer: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/etc/bareos/bareos-ctl-dir: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/etc/bareos/disk-changer: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/etc/bareos/drop_bareos_tables: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/bin/btraceback: interpreter directive changed from "/bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5/bin/bareos: interpreter directive changed from " /bin/sh" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-bareos-17.2.5.drv-0 in /nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5...
+/nix/store/ayjbl5v8ng7fdzcjv93c7n5lax2q03hm-bareos-17.2.5
 ```
