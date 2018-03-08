@@ -1,40 +1,29 @@
-From: "Michael Bishop" <cleverca22@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: 1.0.69 -> 1.0.72
-Date: Thu, 08 Mar 2018 00:22:54 +0000
-Message-ID: <36467.patch.9f4fa91d8fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <36467@nixpkgs.nixlore.dev>
-References: <36467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb_4: fix w/gcc7
+Date: Thu, 08 Mar 2018 00:25:08 +0000
+Message-ID: <36463.c371334060@nixpkgs.nixlore.dev>
+In-Reply-To: <36463@nixpkgs.nixlore.dev>
+References: <36463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36467/commits/9f4fa91d8fdd1dfe44dcc9151c7c802889b3f31b
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36463#issuecomment-371334060
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36463&attempt_id=8cc37445-344e-4ee0-97c9-3f4e62b69760)
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index 9ac0c49ebc31..7b78ceddda29 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -9,7 +9,7 @@ let
-   # Latest version number can be found at:
-   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
-   # Be careful not to pick the testing version.
--  version = "1.0.69.336.g7edcc575-39";
-+  version = "1.0.72.117.g6bd7cc73-35";
- 
-   deps = [
-     alsaLib
-@@ -54,7 +54,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
--    sha256 = "0bh2q7g478g7wj661fypxcbhrbq87zingfyigg7rz1shgsgwc3gd";
-+    sha256 = "0yicwvg6jx8r657ff53326akq3g4ayiinlracjw5jrcs8x9whjap";
-   };
- 
-   buildInputs = [ dpkg makeWrapper ];
+Partial log (click to expand)
+```
+shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/bin/lldb-4.0.1
+shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/bin/lldb-argdumper
+shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/lib/liblldb.so.4.0.1
+shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/lib/python2.7/site-packages/readline.so
+gzipping man pages under /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/lib  /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/bin
+patching script interpreter paths in /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1
+checking for references to /build in /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1...
+/nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1
+```
