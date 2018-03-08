@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb_4: fix w/gcc7
-Date: Thu, 08 Mar 2018 00:25:08 +0000
-Message-ID: <36463.c371334060@nixpkgs.nixlore.dev>
-In-Reply-To: <36463@nixpkgs.nixlore.dev>
-References: <36463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squishyball: fix w/new ncurses
+Date: Thu, 08 Mar 2018 00:26:19 +0000
+Message-ID: <36464.c371334291@nixpkgs.nixlore.dev>
+In-Reply-To: <36464@nixpkgs.nixlore.dev>
+References: <36464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36463#issuecomment-371334060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36464#issuecomment-371334291
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36463&attempt_id=8cc37445-344e-4ee0-97c9-3f4e62b69760)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36464&attempt_id=b8eb8ba4-0a8c-47dd-a50f-78521301cc30)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/bin/lldb-4.0.1
-shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/bin/lldb-argdumper
-shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/lib/liblldb.so.4.0.1
-shrinking /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/lib/python2.7/site-packages/readline.so
-gzipping man pages under /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/lib  /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1/bin
-patching script interpreter paths in /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1
-checking for references to /build in /nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1...
-/nix/store/vfn629iq9h946lif592h7gq2h7j6a30v-lldb-4.0.1
+Package ‘squishyball-19580’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/audio/squishyball/default.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
