@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 1.80 -> 1.82
-Date: Thu, 08 Mar 2018 15:24:27 +0000
-Message-ID: <36504.c371520112@nixpkgs.nixlore.dev>
-In-Reply-To: <36504@nixpkgs.nixlore.dev>
-References: <36504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cminpack: 1.3.4 -> 1.3.6
+Date: Thu, 08 Mar 2018 15:24:43 +0000
+Message-ID: <36500.c371520210@nixpkgs.nixlore.dev>
+In-Reply-To: <36500@nixpkgs.nixlore.dev>
+References: <36500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36504#issuecomment-371520112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36500#issuecomment-371520210
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36504&attempt_id=377202ba-b980-4baa-8d40-84ba13c097c0)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36500&attempt_id=f4fca26f-6644-41b6-a0f6-a83288dbdc17)
 
 Partial log (click to expand)
 ```
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/klfqwbh75zch4zzdbwdyvk9qhgf28sln-cppcheck-1.82/bin 
-patching script interpreter paths in /nix/store/klfqwbh75zch4zzdbwdyvk9qhgf28sln-cppcheck-1.82
-checking for references to /tmp/nix-build-cppcheck-1.82.drv-0 in /nix/store/klfqwbh75zch4zzdbwdyvk9qhgf28sln-cppcheck-1.82...
-shrinking RPATHs of ELF executables and libraries in /nix/store/ks2p5lg8jnx8zn241khwxph3xmv5vjwh-cppcheck-1.82-man
-gzipping man pages under /nix/store/ks2p5lg8jnx8zn241khwxph3xmv5vjwh-cppcheck-1.82-man/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/ks2p5lg8jnx8zn241khwxph3xmv5vjwh-cppcheck-1.82-man
-checking for references to /tmp/nix-build-cppcheck-1.82.drv-0 in /nix/store/ks2p5lg8jnx8zn241khwxph3xmv5vjwh-cppcheck-1.82-man...
-/nix/store/klfqwbh75zch4zzdbwdyvk9qhgf28sln-cppcheck-1.82
+chmod 644 /nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6/include/minpack.h
+cp cminpack.h /nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6/include
+chmod 644 /nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6/include/cminpack.h
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6/lib
+patching script interpreter paths in /nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6
+checking for references to /build in /nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6...
+/nix/store/czp8ijjw9xykmd98yady2i6k8mj6rm9j-cminpack-1.3.6
 ```
