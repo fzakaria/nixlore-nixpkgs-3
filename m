@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: 42 -> 44
-Date: Thu, 08 Mar 2018 15:44:46 +0000
-Message-ID: <36477.c371526684@nixpkgs.nixlore.dev>
-In-Reply-To: <36477@nixpkgs.nixlore.dev>
-References: <36477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chessx: 1.4.0 -> 1.4.6
+Date: Thu, 08 Mar 2018 15:51:08 +0000
+Message-ID: <36498.c371528844@nixpkgs.nixlore.dev>
+In-Reply-To: <36498@nixpkgs.nixlore.dev>
+References: <36498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36477#issuecomment-371526684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36498#issuecomment-371528844
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36477&attempt_id=fc4fd053-bcfa-4515-aa1c-af4c3cdef723)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36498&attempt_id=ce53e656-b3b4-4c5d-a9eb-168821b3370e)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-metadce
-shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-merge
-shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-opt
-shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin/wasm-shell
-shrinking /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/lib/libbinaryen.so
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/lib  /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44/bin
-patching script interpreter paths in /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44
-checking for references to /build in /nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44...
-/nix/store/x1mq8shwm3gsx8mprxkhrx3cl99pw5fc-binaryen-44
+shrinking RPATHs of ELF executables and libraries in /nix/store/9cv1znh739dblr4avnhnp463v77yq9by-chessx-1.4.6
+shrinking /nix/store/9cv1znh739dblr4avnhnp463v77yq9by-chessx-1.4.6/bin/chessx
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9cv1znh739dblr4avnhnp463v77yq9by-chessx-1.4.6/bin 
+patching script interpreter paths in /nix/store/9cv1znh739dblr4avnhnp463v77yq9by-chessx-1.4.6
+checking for references to /tmp/nix-build-chessx-1.4.6.drv-0 in /nix/store/9cv1znh739dblr4avnhnp463v77yq9by-chessx-1.4.6...
+postPatchMkspecs
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/9cv1znh739dblr4avnhnp463v77yq9by-chessx-1.4.6
 ```
