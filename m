@@ -1,15 +1,22 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.03 Zero Hydra Failures (generic + x86_64-linux)
-Date: Thu, 08 Mar 2018 19:28:35 +0000
-Message-ID: <36453.c371596647@nixpkgs.nixlore.dev>
-In-Reply-To: <36453@nixpkgs.nixlore.dev>
-References: <36453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmsh: 3.0.5 -> 3.0.6
+Date: Thu, 08 Mar 2018 19:29:23 +0000
+Message-ID: <36553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36453#issuecomment-371596647
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36553
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji This is an impurity in the build, it's depending on `/bin/sh`. Probably the fix is `patchShebangs` during `postPatch`
+Semi-automatic update. These checks were done:
+
+- built on NixOS
+- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
+- found 3.0.6 with grep in /nix/store/ha4gl4kswiq7pz4chb1ba9ixb51rcdsn-gmsh-3.0.6
+- found 3.0.6 in filename of file in /nix/store/ha4gl4kswiq7pz4chb1ba9ixb51rcdsn-gmsh-3.0.6
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36553
+base-commit: daafd1d71f9592fa85bde7ab7f42a73acaafc9d4
