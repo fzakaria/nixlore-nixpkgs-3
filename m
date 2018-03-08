@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Remove gnat support.
-Date: Thu, 08 Mar 2018 23:20:41 +0000
-Message-ID: <36551.r102497844@nixpkgs.nixlore.dev>
-In-Reply-To: <36551@nixpkgs.nixlore.dev>
-References: <36551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell: Added haskellPackages.shellFor
+Date: Thu, 08 Mar 2018 23:27:48 +0000
+Message-ID: <36393.c371660553@nixpkgs.nixlore.dev>
+In-Reply-To: <36393@nixpkgs.nixlore.dev>
+References: <36393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36551#pullrequestreview-102497844
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36393#issuecomment-371660553
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It looks good after a quick skim. Glad to see the old gcc-wrapper go!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+@Ericson2314 I don't have anything quite like this... But yeah, agreed about point 3.
