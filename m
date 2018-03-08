@@ -1,27 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: nixos-generate-config: document all the common things
-Date: Thu, 08 Mar 2018 23:17:06 +0000
-Message-ID: <36274.rc173323092@nixpkgs.nixlore.dev>
-In-Reply-To: <36274.patch.8f3724ad2d4b@nixpkgs.nixlore.dev>
-References: <36274@nixpkgs.nixlore.dev> <36274.patch.8f3724ad2d4b@nixpkgs.nixlore.dev>
+Date: Thu, 08 Mar 2018 23:17:20 +0000
+Message-ID: <36274.r102495455@nixpkgs.nixlore.dev>
+In-Reply-To: <36274@nixpkgs.nixlore.dev>
+References: <36274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#discussion_r173323092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#pullrequestreview-102495455
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-> @@ -595,36 +638,178 @@ sub multiLineList {
-> [...]
->    # Enable the X11 windowing system.
-> +
->    # services.xserver.enable = true;
->    # services.xserver.layout = "us";
->    # services.xserver.xkbOptions = "eurosign:e";
->  
->    # Enable touchpad support.
->    # services.xserver.libinput.enable = true;
-
-I think all of the changes following here should probably be in the wiki instead.
+I like a good bit of it and would merge most of it.
