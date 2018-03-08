@@ -1,46 +1,33 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gource: 0.47 -> 0.48
-Date: Thu, 08 Mar 2018 21:38:23 +0000
-Message-ID: <36567.patch.da4e07b6665f@nixpkgs.nixlore.dev>
-In-Reply-To: <36567@nixpkgs.nixlore.dev>
-References: <36567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin-xt: 0.11G2 -> 0.11H
+Date: Thu, 08 Mar 2018 21:41:50 +0000
+Message-ID: <36568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36567/commits/da4e07b6665f53f94527eb42d32d4a7240474819
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36568
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+###### Motivation for this change
 
-- built on NixOS
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` got 0 exit code
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` got 0 exit code
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` and found version 0.48
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` and found version 0.48
-- found 0.48 with grep in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
-- found 0.48 in filename of file in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+fix bitcoin-xt for 18.03
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/version-management/gource/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gource/default.nix b/pkgs/applications/version-management/gource/default.nix
-index e201add472bf..d617d363fa0c 100644
---- a/pkgs/applications/version-management/gource/default.nix
-+++ b/pkgs/applications/version-management/gource/default.nix
-@@ -3,12 +3,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.47";
-+  version = "0.48";
-   name = "gource-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/acaudwell/Gource/releases/download/${name}/${name}.tar.gz";
--    sha256 = "1llqwdnfa1pff8bxk27qsqff1fcg0a9kfdib0rn7p28vl21n1cgj";
-+    sha256 = "04qxcm05qiyr9rg2kv6abfy7kkzqr8ziw4iyp1d14lniv93m61dp";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36568
+base-commit: cdd0a24fa6890043faff360e3b947d4b0d5abb8f
