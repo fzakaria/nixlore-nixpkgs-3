@@ -1,29 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: 0.19.8 -> 0.19.8.1
-Date: Thu, 08 Mar 2018 16:22:59 +0000
-Message-ID: <36530.c371539057@nixpkgs.nixlore.dev>
-In-Reply-To: <36530@nixpkgs.nixlore.dev>
-References: <36530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gifsicle: 1.90 -> 1.91
+Date: Thu, 08 Mar 2018 16:23:01 +0000
+Message-ID: <36536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36530#issuecomment-371539057
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36536
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36530&attempt_id=27bbf206-b4d3-4bae-b57f-a02234439e7d)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
-cannot build derivation ‘/nix/store/9df9gyjy5qd05zqsd4giixsk5fk53bqc-perl-5.24.3.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/wnzjw6wna0mwiifxkmj1gzm92hxwlax7-pkg-config-0.29.2.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/bya6576zadyxcldhsjgqpp2wz8f2i54y-openssl-1.0.2n.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/w91hs14c73xgaff726z9dqr7gjdxbnlb-libkrb5-1.15.2.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/fxl05kmv3gz4xqw3fyjyjykn64c2kn7b-libssh2-1.8.0.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/28m7j548wa1xd96v3p64gfl6i89jc6dv-nghttp2-1.24.0.drv’: 6 dependencies couldn't be built
-cannot build derivation ‘/nix/store/4m8658f857b6l0n4xv9v1ab0mz001iij-curl-7.58.0.drv’: 8 dependencies couldn't be built
-cannot build derivation ‘/nix/store/38kkfaavldl7gzrx99583h5afpk5rcm1-gettext-0.19.8.1.tar.gz.drv’: 4 dependencies couldn't be built
-cannot build derivation ‘/nix/store/60b91f5329lw87njdwl8g2l7w2qmx8i1-gettext-0.19.8.1.drv’: 4 dependencies couldn't be built
-error: build of ‘/nix/store/60b91f5329lw87njdwl8g2l7w2qmx8i1-gettext-0.19.8.1.drv’ failed
-```
+- built on NixOS
+- ran `/nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91/bin/gifsicle -h` got 0 exit code
+- ran `/nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91/bin/gifsicle --help` got 0 exit code
+- ran `/nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91/bin/gifsicle --version` and found version 1.91
+- ran `/nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91/bin/gifdiff -h` got 0 exit code
+- ran `/nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91/bin/gifdiff --help` got 0 exit code
+- ran `/nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91/bin/gifdiff -v` and found version 1.91
+- ran `/nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91/bin/gifdiff --version` and found version 1.91
+- found 1.91 with grep in /nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91
+- found 1.91 in filename of file in /nix/store/7852k36z8l2vfsxm3ylgm0la1ggl9c8w-gifsicle-1.91
+
+cc @fuuzetsu @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36536
+base-commit: ce5a76274d9d74b42e7db107d90c9621e65d7467
