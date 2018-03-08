@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: 184.0.0 -> 190.0.1
-Date: Thu, 08 Mar 2018 20:48:54 +0000
-Message-ID: <36564.patch.84cb65850565@nixpkgs.nixlore.dev>
-In-Reply-To: <36564@nixpkgs.nixlore.dev>
-References: <36564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt-5.qtlocation: fix QTBUG-65654
+Date: Thu, 08 Mar 2018 20:53:14 +0000
+Message-ID: <36558.c371620701@nixpkgs.nixlore.dev>
+In-Reply-To: <36558@nixpkgs.nixlore.dev>
+References: <36558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36564/commits/84cb65850565e8229135113d4ecc15cf7771e60c
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36558#issuecomment-371620701
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36558&attempt_id=73892f65-d44f-47b3-a2f0-61d2724356f3)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 190.0.1 with grep in /nix/store/y7rvgsj3077w8div5qny11xhgyjvy06c-google-cloud-sdk-190.0.1
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index d6425ede4f4e..c9cec3fd236b 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -29,13 +29,13 @@ let
- 
-     x86_64-linux = {
-       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
--      sha256 = "1ynvllxzjr3y4qflw06njj7qqcf7539mbp06rs03i8hargsgbamx";
-+      sha256 = "0rblb0akwdzr5i8al0dcz482xmx1xdnjnzgqywjvwd8fzdyzq7bp";
-     };
-   }.${system};
- 
- in stdenv.mkDerivation rec {
-   name = "google-cloud-sdk-${version}";
--  version = "184.0.0";
-+  version = "190.0.1";
- 
-   src = fetchurl (sources name stdenv.system);
- 
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/hpycm2wjikbvi8rm6wjgxm6ai1a83cwr-qtlocation-5.10.1-dev
+postPatchMkspecs
+fixQtModulePaths: Fixing module paths in `/nix/store/hpycm2wjikbvi8rm6wjgxm6ai1a83cwr-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_positioning.pri'...
+fixQtModulePaths: Fixing module paths in `/nix/store/hpycm2wjikbvi8rm6wjgxm6ai1a83cwr-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_location.pri'...
+fixQtModulePaths: Fixing module paths in `/nix/store/hpycm2wjikbvi8rm6wjgxm6ai1a83cwr-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_positioning_private.pri'...
+fixQtModulePaths: Fixing module paths in `/nix/store/hpycm2wjikbvi8rm6wjgxm6ai1a83cwr-qtlocation-5.10.1-dev/mkspecs/modules/qt_lib_location_private.pri'...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/a858sw149h11lb2fwd5q50l28xmiy80z-qtlocation-5.10.1-bin
+/nix/store/n6yrrivzfyy0j11fzwcdz2l6966bybhz-qtlocation-5.9.3-bin
+```
