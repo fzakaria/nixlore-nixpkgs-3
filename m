@@ -1,32 +1,42 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "Kosyrev Serge" <serge.kosyrev@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghc841: bump to 8.4.1-release
-Date: Thu, 08 Mar 2018 02:47:12 +0000
-Message-ID: <36475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc841: bump to 8.4.1-release
+Date: Thu, 08 Mar 2018 02:47:13 +0000
+Message-ID: <36475.patch.6be7d949149e@nixpkgs.nixlore.dev>
+In-Reply-To: <36475@nixpkgs.nixlore.dev>
+References: <36475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36475/commits/6be7d949149e5bbd0bce1858c5d9a5ce1aee1177
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the release tag of GHC 8.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/8.4.1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36475
-base-commit: 05412c95da24b1f6eada4f260eca0bd6dc83c8c2
+diff --git a/pkgs/development/compilers/ghc/8.4.1.nix b/pkgs/development/compilers/ghc/8.4.1.nix
+index 8f7cdc9568e4..d60060000fa4 100644
+--- a/pkgs/development/compilers/ghc/8.4.1.nix
++++ b/pkgs/development/compilers/ghc/8.4.1.nix
+@@ -24,7 +24,7 @@
+   # platform). Static libs are always built.
+   enableShared ? true
+ 
+-, version ? "8.4.0.20180224"
++, version ? "8.4.1"
+ , # Whether to backport https://phabricator.haskell.org/D4388 for
+   # deterministic profiling symbol names, at the cost of a slightly
+   # non-standard GHC API
+@@ -77,8 +77,8 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchgit {
+     url = "git://git.haskell.org/ghc.git";
+-    rev = "a1e15c8f59092ef2d11be7966bd20688d8dc01e6";
+-    sha256 = "1pimf5ryl76r3vwnc2n0qzk4yh7zckp2r2g5rlz8nbddsws2v893";
++    rev = "0a3e2f324dbd525d626ebd3d97e8ffa1cf2f0ffb";
++    sha256 = "1m51khnmf8gw203d8kh6y4ivh0acb2wiqqnb950yfbg2a2k7bcfi";
+   };
+ 
+   enableParallelBuilding = true;
