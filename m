@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnubg: 1.04.000 -> 1.06.001
-Date: Thu, 08 Mar 2018 20:02:07 +0000
-Message-ID: <36559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnubg: 1.04.000 -> 1.06.001
+Date: Thu, 08 Mar 2018 20:02:08 +0000
+Message-ID: <36559.patch.b3d39c655533@nixpkgs.nixlore.dev>
+In-Reply-To: <36559@nixpkgs.nixlore.dev>
+References: <36559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36559/commits/b3d39c6555336e0bb140fc2f39c62921c2bc9c64
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +27,26 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/6r487wa172j7yn39akgn0i1hjp2d8z4g-gnubg-1.06.001/bin/bearoffdump --help` got 0 exit code
 - found 1.06.001 with grep in /nix/store/6r487wa172j7yn39akgn0i1hjp2d8z4g-gnubg-1.06.001
 - found 1.06.001 in filename of file in /nix/store/6r487wa172j7yn39akgn0i1hjp2d8z4g-gnubg-1.06.001
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36559
-base-commit: daafd1d71f9592fa85bde7ab7f42a73acaafc9d4
+ pkgs/games/gnubg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gnubg/default.nix b/pkgs/games/gnubg/default.nix
+index 1527a22b4abe..01815cade5ea 100644
+--- a/pkgs/games/gnubg/default.nix
++++ b/pkgs/games/gnubg/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgconfig, glib, python, gtk2, readline }:
+ 
+-let version = "1.04.000"; in
++let version = "1.06.001"; in
+ stdenv.mkDerivation {
+   name = "gnubg-"+version;
+ 
+   src = fetchurl {
+     url = "http://gnubg.org/media/sources/gnubg-release-${version}-sources.tar.gz";
+-    sha256 = "0gsfl6qbj529d1jg3bkyj9m7bvb566wd7pq5fslgg5yn6c6rbjk6";
++    sha256 = "0snz3j1bvr25ji7lg82bl2gm2s2x9lrpc7viw0hclgz0ql74cw7b";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
