@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 3.17.0 -> 3.18.0
-Date: Thu, 08 Mar 2018 06:00:28 +0000
-Message-ID: <36491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 3.17.0 -> 3.18.0
+Date: Thu, 08 Mar 2018 06:00:29 +0000
+Message-ID: <36491.patch.f6ce2474029b@nixpkgs.nixlore.dev>
+In-Reply-To: <36491@nixpkgs.nixlore.dev>
+References: <36491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36491/commits/f6ce2474029bbf6f213abe198484c6ebdd0b07eb
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -102,9 +104,26 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/.markdown-calibre-wrapped -h` got 0 exit code
 - ran `/nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0/bin/.markdown-calibre-wrapped --help` got 0 exit code
 - found 3.18.0 with grep in /nix/store/zxxysqww8ws8d0d0zfcn8i1saaxb2var-calibre-3.18.0
-
-cc @viric @domenkozar @pSub @AndersonTorres
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36491
-base-commit: 05412c95da24b1f6eada4f260eca0bd6dc83c8c2
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 8924114013cf..05f051f647cc 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.17.0";
++  version = "3.18.0";
+   name = "calibre-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${name}.tar.xz";
+-    sha256 = "1w6hw1s0d4daa4q2ykzhxdndiq61l8z7ls7rxh7k7p62ia0i5sxp";
++    sha256 = "0j9vq9gj7b1ka2ijljq16y1f2dynxir11m8sl97ck1xa5q3gbgp0";
+   };
+ 
+   patches = [
