@@ -1,29 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-xt: 0.11G2 -> 0.11H
-Date: Thu, 08 Mar 2018 22:17:52 +0000
-Message-ID: <36568.c371643834@nixpkgs.nixlore.dev>
-In-Reply-To: <36568@nixpkgs.nixlore.dev>
-References: <36568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: also fix darwin
+Date: Thu, 08 Mar 2018 22:19:32 +0000
+Message-ID: <36576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36568#issuecomment-371643834
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36576
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36568&attempt_id=7604210e-a432-432c-a5bb-6ae87862bdf3)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H/bin/bitcoind
-shrinking /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H/bin/bitcoin-cli
-shrinking /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H/bin/bitcoin-qt
-shrinking /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H/bin/test_bitcoin
-shrinking /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H/lib/libbitcoinconsensus.so.0.0.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H/lib  /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H/bin 
-patching script interpreter paths in /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H
-checking for references to /tmp/nix-build-bitcoin-xt-0.11H.drv-0 in /nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H...
-/nix/store/rs2cwvzdn64vizjlhg9635q8zvhqkil2-bitcoin-xt-0.11H
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36576
+base-commit: 1a7b5493c04e08f263a1929f9e5e30df44d8dffb
