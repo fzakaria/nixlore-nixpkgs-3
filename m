@@ -1,47 +1,17 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glpk: 4.64 -> 4.65
-Date: Thu, 08 Mar 2018 18:30:15 +0000
-Message-ID: <36549.patch.b127000fa8a0@nixpkgs.nixlore.dev>
-In-Reply-To: <36549@nixpkgs.nixlore.dev>
-References: <36549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] uboot: 2017.11 -> 2018.03, cross fixes, Rock64 support
+Date: Thu, 08 Mar 2018 18:30:17 +0000
+Message-ID: <36232.c371579213@nixpkgs.nixlore.dev>
+In-Reply-To: <36232@nixpkgs.nixlore.dev>
+References: <36232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36549/commits/b127000fa8a0856112bd542abe16e8d5ae9ed3fb
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36232#issuecomment-371579213
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Yes, that was the case before, because `platforms` would be compared against the build platform. This would prevent Hydra from building the packages, but it would also prevent me from cross compiling them. My current hack does not set `platforms`, which allows me to cross compile the packages locally, but prevents Hydra from trying to build them by setting `hydraPlatforms`.
 
-- built on NixOS
-- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol -h` got 0 exit code
-- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol --help` got 0 exit code
-- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol -v` and found version 4.65
-- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol --version` and found version 4.65
-- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol -h` and found version 4.65
-- ran `/nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65/bin/glpsol --help` and found version 4.65
-- found 4.65 with grep in /nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65
-- found 4.65 in filename of file in /nix/store/ra315prmwpsflq6fwq5glpxq0zqa1v3y-glpk-4.65
----
- pkgs/development/libraries/glpk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/glpk/default.nix b/pkgs/development/libraries/glpk/default.nix
-index d608b3af6ce7..b9634e01900e 100644
---- a/pkgs/development/libraries/glpk/default.nix
-+++ b/pkgs/development/libraries/glpk/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv }:
- 
- stdenv.mkDerivation rec {
--  name = "glpk-4.64";
-+  name = "glpk-4.65";
- 
-   src = fetchurl {
-     url = "mirror://gnu/glpk/${name}.tar.gz";
--    sha256 = "096cqgjc7vkq6wd8znhcxjbs1s2rym3qf753fqxrrq531vs6g4jk";
-+    sha256 = "040sfaa9jclg2nqdh83w71sv9rc1sznpnfiripjdyr48cady50a2";
-   };
- 
-   doCheck = true;
+On second thought, there's really no need for this hack because, until this issue is fixed, I can just set `NIXPKGS_ALLOW_BROKEN` if I want to cross-compile, so I decided to remove the hack to make things cleaner.
