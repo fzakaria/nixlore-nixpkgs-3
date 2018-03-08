@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound: 6.09.0 -> 6.10.0
-Date: Thu, 08 Mar 2018 15:18:10 +0000
-Message-ID: <36505.c371518084@nixpkgs.nixlore.dev>
-In-Reply-To: <36505@nixpkgs.nixlore.dev>
-References: <36505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2017.11.06.00 -> 2018.02.26.00
+Date: Thu, 08 Mar 2018 15:18:39 +0000
+Message-ID: <36520.c371518223@nixpkgs.nixlore.dev>
+In-Reply-To: <36520@nixpkgs.nixlore.dev>
+References: <36520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36505#issuecomment-371518084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36520#issuecomment-371518223
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36505&attempt_id=65a29d08-4432-4255-8f79-2a5ef94f7d0b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36520&attempt_id=2ab8f51f-361c-4030-8de9-410ff4610dd3)
 
 Partial log (click to expand)
 ```
-Package ‘csound-6.10.0’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/audio/csound/default.nix:41 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00
+shrinking /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00/lib/libfolly.so.57.0.0
+shrinking /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00/lib/libfollybenchmark.so.57.0.0
+shrinking /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00/lib/libfollyinit.so.57.0.0
+shrinking /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00/lib/libfollylogging.so.57.0.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00/lib 
+patching script interpreter paths in /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00
+checking for references to /tmp/nix-build-folly-2018.02.26.00.drv-0 in /nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00...
+/nix/store/a1f6l0wcn1cw5v7ycmpdd21kmka3bxpg-folly-2018.02.26.00
 ```
