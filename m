@@ -1,35 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: fix build error
-Date: Thu, 08 Mar 2018 18:10:06 +0000
-Message-ID: <36546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: fix build error
+Date: Thu, 08 Mar 2018 18:10:07 +0000
+Message-ID: <36546.patch.48d18963b69c@nixpkgs.nixlore.dev>
+In-Reply-To: <36546@nixpkgs.nixlore.dev>
+References: <36546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36546/commits/48d18963b69cceffcba55910981cfb2a102b21c8
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-didn't build. dependency renamed: msgpack -> msgpack-python
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+msgpack -> msgpack-python
 ---
+ pkgs/tools/admin/salt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36546
-base-commit: bad291e9337c9ad441b06aa88106c5fca457eb85
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index b50564602256..799beee52049 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -20,7 +20,7 @@ python2Packages.buildPythonApplication rec {
+     futures
+     jinja2
+     markupsafe
+-    msgpack
++    msgpack-python
+     pycrypto
+     pyyaml
+     pyzmq
