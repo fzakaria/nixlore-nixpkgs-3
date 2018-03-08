@@ -1,17 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: build with gcc6
-Date: Thu, 08 Mar 2018 22:20:51 +0000
-Message-ID: <36515.c371644561@nixpkgs.nixlore.dev>
-In-Reply-To: <36515@nixpkgs.nixlore.dev>
-References: <36515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidjson: fix build error with gcc7
+Date: Thu, 08 Mar 2018 22:21:50 +0000
+Message-ID: <36512.merged.1520547710@nixpkgs.nixlore.dev>
+In-Reply-To: <36512@nixpkgs.nixlore.dev>
+References: <36512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36515#issuecomment-371644561
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36512
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build on darwin was broken since Feb 16 (https://hydra.nixos.org/build/69365537). 
-With this change it still fails but for what looks like a different reason. 
-So should we merge this anyway and fix darwin later?
+Merged into master as 1a7b5493c04e08f263a1929f9e5e30df44d8dffb.
