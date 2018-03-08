@@ -1,24 +1,29 @@
-From: "vitiral" <vitiral@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: question(newbie): how do I set an environment variable in nix-shell for rust packages?
-Date: Thu, 08 Mar 2018 22:06:08 +0000
-Message-ID: <36542.c371640777@nixpkgs.nixlore.dev>
-In-Reply-To: <36542@nixpkgs.nixlore.dev>
-References: <36542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidjson: fix build error with gcc7
+Date: Thu, 08 Mar 2018 22:06:30 +0000
+Message-ID: <36512.c371640880@nixpkgs.nixlore.dev>
+In-Reply-To: <36512@nixpkgs.nixlore.dev>
+References: <36512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36542#issuecomment-371640777
-X-GitHub-Login: vitiral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36512#issuecomment-371640880
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bingo for `LIBRARY_PATH` but `PKG_CONFIG_PATH` seems to be getting overwritten somewhere else
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36512&attempt_id=b9a313de-4dfa-4a37-b20c-381abbcb050a)
 
-
+Partial log (click to expand)
 ```
-[nix-shell:/home/garrett/code/novault]$ echo $PKG_CONFIG_PATH                                                                                                                                                     
-/etc/profiles/per-user/root/lib/pkgconfig:/root/.nix-profile/lib/pkgconfig:/nix/var/nix/profiles/default/lib/pkgconfig:/run/current-system/sw/lib/pkgconfig                                                       
-                                                                                                                                                                                                                  
-[nix-shell:/home/garrett/code/novault]$ echo $LIBRARY_PATH                                                                                                                                                        
-/nix/store/nhdz0xslz3p73k467lcakn8xspbg5kwv-libX11-1.6.5/lib:/nix/store/i1crb8j84rsp04ycbw0c4k6q8211nsi5-libXtst-1.2.3/lib  
+-- Installing: /nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0/share/doc/RapidJSON/examples/capitalize/capitalize.cpp
+-- Installing: /nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0/lib/cmake/RapidJSON/RapidJSONConfig.cmake
+-- Installing: /nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0/lib/cmake/RapidJSON/RapidJSONConfigVersion.cmake
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0/lib
+patching script interpreter paths in /nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0
+checking for references to /build in /nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0...
+/nix/store/7lzamjflhr89jfhdk46l6m1qp0401fdl-rapidjson-1.1.0
 ```
