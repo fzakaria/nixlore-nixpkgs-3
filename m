@@ -1,29 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnubg: 1.04.000 -> 1.06.001
-Date: Thu, 08 Mar 2018 23:02:29 +0000
-Message-ID: <36559.c371655022@nixpkgs.nixlore.dev>
-In-Reply-To: <36559@nixpkgs.nixlore.dev>
-References: <36559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grml-zsh-config: 0.14.2 -> 0.14.3
+Date: Thu, 08 Mar 2018 23:03:38 +0000
+Message-ID: <36580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36559#issuecomment-371655022
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36580
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36559&attempt_id=a15630d8-0262-4ad4-bb83-f7f5b9e0c1d2)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
-Package ‘gnubg-1.06.001’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/games/gnubg/default.nix:18 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+- built on NixOS
+- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
+- found 0.14.3 in filename of file in /nix/store/2z6cjbqfwc5h5rwz64c3pjd0a008yhp8-grml-zsh-config-0.14.3
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+cc @msteen @rvolosatovs
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36580
+base-commit: f99e03e9d78c8a902f5450a5bb3416691ae90a89
