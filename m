@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dateutils: 0.4.2 -> 0.4.3
-Date: Thu, 08 Mar 2018 09:55:15 +0000
-Message-ID: <36507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dateutils: 0.4.2 -> 0.4.3
+Date: Thu, 08 Mar 2018 09:55:16 +0000
+Message-ID: <36507.patch.1e2afe8b19c4@nixpkgs.nixlore.dev>
+In-Reply-To: <36507@nixpkgs.nixlore.dev>
+References: <36507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36507/commits/1e2afe8b19c43b909cd861cd98a1b82694ca16a4
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -56,9 +58,26 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/2nrrhpq3w9cxjrxzpi6w3czfzn0lmbsi-dateutils-0.4.3/bin/datezone --version` and found version 0.4.3
 - found 0.4.3 with grep in /nix/store/2nrrhpq3w9cxjrxzpi6w3czfzn0lmbsi-dateutils-0.4.3
 - found 0.4.3 in filename of file in /nix/store/2nrrhpq3w9cxjrxzpi6w3czfzn0lmbsi-dateutils-0.4.3
-
-cc @paperdigits
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36507
-base-commit: 196e21a1606ee024f5228d2f83d72610aa495ed0
+ pkgs/tools/misc/dateutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/dateutils/default.nix b/pkgs/tools/misc/dateutils/default.nix
+index 86a8d3f234b3..7c689211f6ed 100644
+--- a/pkgs/tools/misc/dateutils/default.nix
++++ b/pkgs/tools/misc/dateutils/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.4.2";
++  version = "0.4.3";
+   name = "dateutils-${version}";
+ 
+   src = fetchurl {
+     url = "https://bitbucket.org/hroptatyr/dateutils/downloads/${name}.tar.xz";
+-    sha256 = "0sxl5rz9rw02dfn5mdww378hjgnnbxavs52viyfyx620b29finpc";
++    sha256 = "06lgqp2cyvmh09j04lm3g6ml7yxn1x92rjzgnwzq4my95c37kmdh";
+   };
+ 
+   meta = with stdenv.lib; {
