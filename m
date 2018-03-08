@@ -1,20 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install doesn't appear to idempotently set passwords
-Date: Thu, 08 Mar 2018 06:25:00 +0000
-Message-ID: <36493@nixpkgs.nixlore.dev>
+Subject: Re: matplotlib fails to install for python27 due to collision
+Date: Thu, 08 Mar 2018 06:41:24 +0000
+Message-ID: <36368.c371395175@nixpkgs.nixlore.dev>
+In-Reply-To: <36368@nixpkgs.nixlore.dev>
+References: <36368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36493
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36368#issuecomment-371395175
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 17.09 ISO. I tried running nixos-install multiple times trying different password settings for a declared user configuration.
-
-Even when I removed everything and just said `password = "abc123";` and after `nixos-install`, reboot, I still couldn't login. (It is possible that something else I'm doing is wrong, because `hashedPassword` doesn't work either).
-
-Another major problem is the fact that running `nixos-install` each time results in reinstalling everything. This is pretty annoying as it lengthens the debug cycle when you can't actually login to your target system. There should be a way to continue from where it left off inside the `/mnt/nix/store`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36493
+There are valid reasons for not ignoring collisions, such as preventing having duplicate packages or other files in a single environment.
