@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aj-snapshot: 0.9.7 -> 0.9.8
-Date: Fri, 09 Mar 2018 05:19:49 +0000
-Message-ID: <36422.c371716413@nixpkgs.nixlore.dev>
-In-Reply-To: <36422@nixpkgs.nixlore.dev>
-References: <36422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Sphinxcontrib bibtex
+Date: Fri, 09 Mar 2018 06:53:15 +0000
+Message-ID: <36445.merged.1520578395@nixpkgs.nixlore.dev>
+In-Reply-To: <36445@nixpkgs.nixlore.dev>
+References: <36445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36422#issuecomment-371716413
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36445
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrVanDalo https://github.com/ryantm/nix-update
+Merged into master as 4345a2cef228a91c1d6d4bf626a0f933eb8cc4f9.
