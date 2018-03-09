@@ -1,42 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oneko: 1.2.5 -> 2.0b
-Date: Fri, 09 Mar 2018 12:15:23 +0000
-Message-ID: <36633.patch.a94733b56d2e@nixpkgs.nixlore.dev>
-In-Reply-To: <36633@nixpkgs.nixlore.dev>
-References: <36633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 21.0.2 -> 21.0.3
+Date: Fri, 09 Mar 2018 12:15:54 +0000
+Message-ID: <36632.c371797192@nixpkgs.nixlore.dev>
+In-Reply-To: <36632@nixpkgs.nixlore.dev>
+References: <36632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36633/commits/a94733b56d2e120dbff246beaac646f40e325d00
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36632#issuecomment-371797192
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36632&attempt_id=4fde3768-bfb2-4d43-8e27-97c00bf1b332)
 
-- built on NixOS
-- ran `/nix/store/pilvgigv4bhwcn6viy3cl9w6gl8kmcsy-oneko-2.0b/bin/oneko -h` got 0 exit code
-- ran `/nix/store/pilvgigv4bhwcn6viy3cl9w6gl8kmcsy-oneko-2.0b/bin/oneko -h` and found version 2.0b
-- found 2.0b in filename of file in /nix/store/pilvgigv4bhwcn6viy3cl9w6gl8kmcsy-oneko-2.0b
----
- pkgs/applications/misc/oneko/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/oneko/default.nix b/pkgs/applications/misc/oneko/default.nix
-index 4655b059b339..02893694456e 100644
---- a/pkgs/applications/misc/oneko/default.nix
-+++ b/pkgs/applications/misc/oneko/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   version = "1.2.sakura.5";
--  vname = "1.2.5";
-+  vname = "2.0b";
-   name = "oneko-${vname}";
-   src = fetchurl {
-     url = "http://www.daidouji.com/oneko/distfiles/oneko-${version}.tar.gz";
--    sha256 = "2c2e05f1241e9b76f54475b5577cd4fb6670de058218d04a741a04ebd4a2b22f";
-+    sha256 = "0bxjlbafn10sfi5d06420pg70rpvsiy5gdbm8kspd6qy4kqhabic";
-   };
-   buildInputs = [ xorg.imake xorg.gccmakedep x11 ];
-   
+Partial log (click to expand)
+```
+shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/obs-plugins/obs-filters.so
+shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/obs-plugins/image-source.so
+shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/libobs.so.0
+shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/libobsglad.so.0
+shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/share/obs/obs-plugins/obs-ffmpeg/ffmpeg-mux
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib  /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/bin 
+patching script interpreter paths in /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3
+checking for references to /tmp/nix-build-obs-studio-21.0.3.drv-0 in /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3...
+postPatchMkspecs
+```
