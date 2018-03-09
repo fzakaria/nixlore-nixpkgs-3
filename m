@@ -1,31 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] include-what-you-use: enable on darwin
-Date: Fri, 09 Mar 2018 22:03:58 +0000
-Message-ID: <36698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] include-what-you-use: enable on darwin
+Date: Fri, 09 Mar 2018 22:03:59 +0000
+Message-ID: <36698.patch.5915f2dd0c34@nixpkgs.nixlore.dev>
+In-Reply-To: <36698@nixpkgs.nixlore.dev>
+References: <36698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36698/commits/5915f2dd0c34d8ae0aea97f89503810ef06f81d4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/tools/analysis/include-what-you-use/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36698
-base-commit: f74251dc92414515cb413af473f801772b3da881
+diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+index f2481013fbbd..ec4d19423e6d 100644
+--- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
++++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = http://include-what-you-use.org;
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
