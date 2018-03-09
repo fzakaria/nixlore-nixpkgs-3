@@ -1,41 +1,40 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib/types: Fix coercedTo check
-Date: Fri, 09 Mar 2018 12:48:33 +0000
-Message-ID: <36638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib/types: Fix coercedTo check
+Date: Fri, 09 Mar 2018 12:48:34 +0000
+Message-ID: <36638.patch.c6cc03263cd4@nixpkgs.nixlore.dev>
+In-Reply-To: <36638@nixpkgs.nixlore.dev>
+References: <36638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36638/commits/c6cc03263cd4efaa4e61cd16d71e6b60068fc7dd
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Without this change
-```nix
-(coercedTo str toInt int).check "foo"
-```
+
+  (coercedTo str toInt int).check "foo"
+
 would evaluate to true, even though
-```nix
-(coercedTo str toInt int).merge {} [{ value = "foo"; }]
-```
+
+  (coercedTo str toInt int).merge {} [{ value = "foo"; }]
+
 will throw an error because "foo" can't be coerced to an int.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/types.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36638
-base-commit: 6625fb8a67bada3d1c502ca9f48f2a4dad713343
+diff --git a/lib/types.nix b/lib/types.nix
+index a334db5c7247..45b0ae5042ce 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -420,7 +420,7 @@ rec {
+       mkOptionType rec {
+         name = "coercedTo";
+         description = "${finalType.description} or ${coercedType.description}";
+-        check = x: finalType.check x || coercedType.check x;
++        check = x: finalType.check x || (coercedType.check x && finalType.check (coerceFunc x));
+         merge = loc: defs:
+           let
+             coerceVal = val:
