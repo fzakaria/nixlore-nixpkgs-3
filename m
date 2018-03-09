@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: remove /bin/sh dependencies
-Date: Fri, 09 Mar 2018 00:11:40 +0000
-Message-ID: <36583.c371669304@nixpkgs.nixlore.dev>
-In-Reply-To: <36583@nixpkgs.nixlore.dev>
-References: <36583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: 1.9.1 -> 1.10.0
+Date: Fri, 09 Mar 2018 00:14:20 +0000
+Message-ID: <36585.c371669776@nixpkgs.nixlore.dev>
+In-Reply-To: <36585@nixpkgs.nixlore.dev>
+References: <36585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36583#issuecomment-371669304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36585#issuecomment-371669776
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36583&attempt_id=a8c5ff59-cc43-4bf9-9376-a8b8aec063c4)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36585&attempt_id=29494141-0a35-413e-85ef-9a3e652da3bd)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavutil.so.54.3.0
-shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavcodec.so.56.1.0
-shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libswscale.so.3.0.0
-shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavdevice.so.55.0.0
-shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavformat.so.56.1.0
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib 
-patching script interpreter paths in /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12
-checking for references to /tmp/nix-build-libav-11.12.drv-0 in /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12...
-/nix/store/npfki5l5f8r3h19k7d38zlr5c5f8199i-libav-11.12-bin
+source root is gflags-2.2.1
+setting SOURCE_DATE_EPOCH to timestamp 1499794234 of file gflags-2.2.1/test/nc/gflags_nc.cc
+patching sources
+configuring
+fixing cmake files...
+mkdir: cannot create directory 'build': File exists
+builder for '/nix/store/ibj2727vg0k1iny8xjzprq59hk2niwi7-gflags-2.2.1.drv' failed with exit code 1
+100 12.5M  100 12.5M    0     0  4402k      0  0:00:02  0:00:02 --:--:-- 9092k
+cannot build derivation '/nix/store/maxjhibbchbjzdv9x283sdb198awniby-grpc-1.10.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/maxjhibbchbjzdv9x283sdb198awniby-grpc-1.10.0.drv' failed
 ```
