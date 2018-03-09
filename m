@@ -1,42 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hivex: 1.3.14 -> 1.3.15
-Date: Fri, 09 Mar 2018 02:33:20 +0000
-Message-ID: <36594.patch.12d19f1fcd19@nixpkgs.nixlore.dev>
-In-Reply-To: <36594@nixpkgs.nixlore.dev>
-References: <36594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: 3.1.0 -> 3.2.5
+Date: Fri, 09 Mar 2018 02:34:19 +0000
+Message-ID: <36592.c371694233@nixpkgs.nixlore.dev>
+In-Reply-To: <36592@nixpkgs.nixlore.dev>
+References: <36592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36594/commits/12d19f1fcd19d9224ff6648386b3751843a2e325
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36592#issuecomment-371694233
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36592&attempt_id=df09bdf7-3759-4a8d-90d9-50de990cf633)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 1.3.15 with grep in /nix/store/i73ksxx7rd6dfwiasx7xacm4pvskprpv-hivex-1.3.15
-- found 1.3.15 in filename of file in /nix/store/i73ksxx7rd6dfwiasx7xacm4pvskprpv-hivex-1.3.15
----
- pkgs/development/libraries/hivex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/hivex/default.nix b/pkgs/development/libraries/hivex/default.nix
-index 7b4b9866d041..b2e2dbd35a40 100644
---- a/pkgs/development/libraries/hivex/default.nix
-+++ b/pkgs/development/libraries/hivex/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "hivex-${version}";
--  version = "1.3.14";
-+  version = "1.3.15";
- 
-   src = fetchurl {
-     url = "http://libguestfs.org/download/hivex/${name}.tar.gz";
--    sha256 = "0aqv28prjcmc66znw0wgaxjijg5mjm44bgn1iil8a4dlbsgv4p7b";
-+    sha256 = "02vzipzrp1gr87rn7mkhyzr4zdjkp2dzcvvb223x7i0ch8ci7r4c";
-   };
- 
-   patches = [ ./hivex-syms.patch ];
+Partial log (click to expand)
+```
+/tmp/nix-build-gzdoom-3.2.5.drv-0/source/build/zd_extra.pk3 contains 135 files (updated 135)
+[100%] Built target zd_extra_pk3
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5
+shrinking /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5/lib/gzdoom/gzdoom
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5/lib  /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5/bin 
+patching script interpreter paths in /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5
+checking for references to /tmp/nix-build-gzdoom-3.2.5.drv-0 in /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5...
+```
