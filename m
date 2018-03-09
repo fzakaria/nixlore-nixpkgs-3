@@ -1,29 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneko: 1.2.5 -> 2.0b
-Date: Fri, 09 Mar 2018 12:23:38 +0000
-Message-ID: <36633.c371798649@nixpkgs.nixlore.dev>
-In-Reply-To: <36633@nixpkgs.nixlore.dev>
-References: <36633@nixpkgs.nixlore.dev>
+Subject: qtdeclarative: qmlplugindump does not work in derivation
+Date: Fri, 09 Mar 2018 12:27:30 +0000
+Message-ID: <36635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36633#issuecomment-371798649
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36635
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36633&attempt_id=fa3ff686-bef0-4dd5-a1e9-125ba838bfc4)
+## Issue description
 
-Partial log (click to expand)
+When `qmlplugindump` (from `qtdeclarative-dev`) is run in a derivation, it fails with the message:
+
 ```
-install.man in . done
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/iv8gn1qb8fcxrsjqz2fivknn7cf1d22b-oneko-2.0b
-shrinking /nix/store/iv8gn1qb8fcxrsjqz2fivknn7cf1d22b-oneko-2.0b/bin/oneko
-gzipping man pages under /nix/store/iv8gn1qb8fcxrsjqz2fivknn7cf1d22b-oneko-2.0b/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/iv8gn1qb8fcxrsjqz2fivknn7cf1d22b-oneko-2.0b/bin
-patching script interpreter paths in /nix/store/iv8gn1qb8fcxrsjqz2fivknn7cf1d22b-oneko-2.0b
-checking for references to /build in /nix/store/iv8gn1qb8fcxrsjqz2fivknn7cf1d22b-oneko-2.0b...
-/nix/store/iv8gn1qb8fcxrsjqz2fivknn7cf1d22b-oneko-2.0b
+This application failed to start because it could not find or load the Qt platform plugin "minimal"
+in "".
 ```
+
+Other tools also behaves in a similar way: `qml`, `qmleasing`, `qmlscene`, `qmltestrunner`.
+
+For more details, please see https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-370914734, https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-371127818 and https://github.com/NixOS/nixpkgs/pull/36320#issuecomment-371705449.
+
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.15.7, NixOS, 18.03pre130932.cc4677c36ee (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-18.03pre130932.cc4677c36ee"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/36635
