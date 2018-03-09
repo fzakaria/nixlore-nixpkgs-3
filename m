@@ -1,23 +1,16 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install doesn't appear to idempotently set passwords
-Date: Fri, 09 Mar 2018 13:59:45 +0000
-Message-ID: <36493.c371819485@nixpkgs.nixlore.dev>
-In-Reply-To: <36493@nixpkgs.nixlore.dev>
-References: <36493@nixpkgs.nixlore.dev>
+Subject: Re: USB redirect broken in virt-viewer
+Date: Fri, 09 Mar 2018 14:01:56 +0000
+Message-ID: <36533.c371820031@nixpkgs.nixlore.dev>
+In-Reply-To: <36533@nixpkgs.nixlore.dev>
+References: <36533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36493#issuecomment-371819485
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36533#issuecomment-371820031
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is expected behaviour:
-
->If the option users.mutableUsers is true, the password defined in one of the three options will only be set when the user is created for the first time.
-
-Set users.mutableUsers to false if you want idempotency.
-
->Another major problem is the fact that running nixos-install each time results in reinstalling everything
-
-This is a known bug in the installer #27307 which should be fixed by #34636.
+USB redirect requires a setuid wrapper (which cannot be included in the package), see #35214 .
+Please activate this in `configuration.nix` as shown here: https://github.com/NixOS/nixpkgs/pull/35214#pullrequestreview-97783209 and test again.
