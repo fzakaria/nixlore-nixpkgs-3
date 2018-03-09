@@ -1,35 +1,34 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apvlv: fix build with gcc7
-Date: Fri, 09 Mar 2018 18:21:00 +0000
-Message-ID: <36680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apvlv: fix build with gcc7
+Date: Fri, 09 Mar 2018 18:21:01 +0000
+Message-ID: <36680.patch.de93488d09e5@nixpkgs.nixlore.dev>
+In-Reply-To: <36680@nixpkgs.nixlore.dev>
+References: <36680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36680/commits/de93488d09e58374221389181145501a98444cd7
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build with gcc7.
-
-/cc ZHF #36453
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/apvlv/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36680
-base-commit: 5f01c76c95eade2e4d4e840fe347274c668fb0d3
+diff --git a/pkgs/applications/misc/apvlv/default.nix b/pkgs/applications/misc/apvlv/default.nix
+index f1d84a919724..b6ec5310072c 100644
+--- a/pkgs/applications/misc/apvlv/default.nix
++++ b/pkgs/applications/misc/apvlv/default.nix
+@@ -36,6 +36,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/naihe2010/apvlv/commit/4c7a583e8431964def482e5471f02e6de8e62a7b.patch";
+       sha256 = "1dszm120lwm90hcg5zmd4vr6pjyaxc84qmb7k0fr59mmb3qif62j";
+     })
++    # fix build with gcc7
++    (fetchpatch {
++      url = "https://github.com/naihe2010/apvlv/commit/a3a895772a27d76dab0c37643f0f4c73f9970e62.patch";
++      sha256 = "1fpc7wr1ajilvwi5gjsy5g9jcx4bl03gp5dmajg90ljqbhwz2bfi";
++    })
+   ];
+ 
+   installPhase = ''
