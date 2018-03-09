@@ -1,29 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-ares: 1.13.0 -> 1.14.0
-Date: Fri, 09 Mar 2018 18:02:41 +0000
-Message-ID: <36486.c371894673@nixpkgs.nixlore.dev>
-In-Reply-To: <36486@nixpkgs.nixlore.dev>
-References: <36486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: nixos-generate-config: document all the common things
+Date: Fri, 09 Mar 2018 18:04:06 +0000
+Message-ID: <36274.rc173523582@nixpkgs.nixlore.dev>
+In-Reply-To: <36274.rc173484778@nixpkgs.nixlore.dev>
+References: <36274@nixpkgs.nixlore.dev> <36274.rc173484778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36486#issuecomment-371894673
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#discussion_r173523582
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36486&attempt_id=bce05a25-8a05-43bf-8b08-8d4c82d2c579)
+> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+> @@ -595,41 +655,172 @@ sub multiLineList {
+> [...]
+> +  # Also note that you can emulate PulseAudio API over ALSA for apps
+> +  # that refuse to work over ALSA themselves by running them under
+> +  # apulse. This way you can run one daemon less which benefits your
+> +  # security (some people claim that PulseAudio codebase lacks in
+> +  # quality to be connected to untrusted data sources like the browser
+> +  # by default).
+> +  #
+> +  # environment.systemPackages = [ pkgs.apulse ];
 
-Partial log (click to expand)
-```
- /nix/store/ymcv585sxlnijvi89cz2yydlzcvf9hza-coreutils-8.29/bin/mkdir -p '/nix/store/jnjv6f2q9zfm1b5s71ad084vnx7r839k-c-ares-1.14.0/lib/pkgconfig'
- /nix/store/ymcv585sxlnijvi89cz2yydlzcvf9hza-coreutils-8.29/bin/install -c -m 644 libcares.pc '/nix/store/jnjv6f2q9zfm1b5s71ad084vnx7r839k-c-ares-1.14.0/lib/pkgconfig'
-make[2]: Leaving directory '/private/tmp/nix-build-c-ares-1.14.0.drv-0/c-ares-1.14.0'
-make[1]: Leaving directory '/private/tmp/nix-build-c-ares-1.14.0.drv-0/c-ares-1.14.0'
-post-installation fixup
-gzipping man pages under /nix/store/jnjv6f2q9zfm1b5s71ad084vnx7r839k-c-ares-1.14.0/share/man/
-strip is /nix/store/sd1yb0p2yx3ak2qkz1a687zw5zlmbnzg-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jnjv6f2q9zfm1b5s71ad084vnx7r839k-c-ares-1.14.0/lib
-patching script interpreter paths in /nix/store/jnjv6f2q9zfm1b5s71ad084vnx7r839k-c-ares-1.14.0
-/nix/store/jnjv6f2q9zfm1b5s71ad084vnx7r839k-c-ares-1.14.0
-```
+Why refer to a wiki here? I agree with @oxij: this is unlikely to change for a long time.
