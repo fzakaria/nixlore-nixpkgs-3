@@ -1,15 +1,16 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Sat, 24 Feb 2018 02:45:50 +0000
-Message-ID: <25658.c368192719@nixpkgs.nixlore.dev>
-In-Reply-To: <25658@nixpkgs.nixlore.dev>
-References: <25658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-image: remove qemu-220
+Date: Fri, 09 Mar 2018 11:41:52 +0000
+Message-ID: <25661.c371790435@nixpkgs.nixlore.dev>
+In-Reply-To: <25661@nixpkgs.nixlore.dev>
+References: <25661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-368192719
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25661#issuecomment-371790435
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's where I am right now: https://github.com/NixOS/nixpkgs/pull/35439
+(just stumbled on this PR again)
+@puffnfresh: Should we close this PR as the initial test I did last year failed to produce usable output?
