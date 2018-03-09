@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: nixos-generate-config: document all the common things
-Date: Fri, 09 Mar 2018 18:05:08 +0000
-Message-ID: <36274.c371895493@nixpkgs.nixlore.dev>
-In-Reply-To: <36274@nixpkgs.nixlore.dev>
-References: <36274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] behave: 1.2.5 -> 1.2.6
+Date: Fri, 09 Mar 2018 18:16:01 +0000
+Message-ID: <36359.c371899109@nixpkgs.nixlore.dev>
+In-Reply-To: <36359@nixpkgs.nixlore.dev>
+References: <36359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#issuecomment-371895493
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36359#issuecomment-371899109
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Eh? "nothing can update it"? What?
-
-Once this file is generated, it is installed as `configuration.nix` on the user's system, and no automated tool ever touches it afterwards.
+@Mic92 I don't think the bibtexparser issue was there before.  Let me know if you'd like me to take a crack at fixing that in this branch.
