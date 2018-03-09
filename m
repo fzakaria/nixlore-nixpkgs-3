@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imlib2: 1.4.10 -> 1.5.0
-Date: Fri, 09 Mar 2018 16:19:01 +0000
-Message-ID: <36598.c371860471@nixpkgs.nixlore.dev>
-In-Reply-To: <36598@nixpkgs.nixlore.dev>
-References: <36598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phrasendrescher: 1.0 -> 1.2.2b
+Date: Fri, 09 Mar 2018 16:19:19 +0000
+Message-ID: <36661.c371860567@nixpkgs.nixlore.dev>
+In-Reply-To: <36661@nixpkgs.nixlore.dev>
+References: <36661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36598#issuecomment-371860471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36661#issuecomment-371860567
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36598&attempt_id=b6c76774-55f3-445d-aa8e-2a0542109b76)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36661&attempt_id=81d7e357-5d8e-4792-8f70-78c634661b4e)
 
 Partial log (click to expand)
 ```
-strip is /nix/store/y2z2g4n8dsv0isjq36cjn9ldp8h9z3gs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x2y5j7hpi1l37xp5i8zkvvr8iiwc0apx-imlib2-1.5.0/lib 
-patching script interpreter paths in /nix/store/x2y5j7hpi1l37xp5i8zkvvr8iiwc0apx-imlib2-1.5.0
-checking for references to /tmp/nix-build-imlib2-1.5.0.drv-0 in /nix/store/x2y5j7hpi1l37xp5i8zkvvr8iiwc0apx-imlib2-1.5.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/r2kxw8hvq49ihwmywilcfyls19nrwx9k-imlib2-1.5.0-dev
-strip is /nix/store/y2z2g4n8dsv0isjq36cjn9ldp8h9z3gs-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r2kxw8hvq49ihwmywilcfyls19nrwx9k-imlib2-1.5.0-dev/lib  /nix/store/r2kxw8hvq49ihwmywilcfyls19nrwx9k-imlib2-1.5.0-dev/bin 
-patching script interpreter paths in /nix/store/r2kxw8hvq49ihwmywilcfyls19nrwx9k-imlib2-1.5.0-dev
-/nix/store/r2kxw8hvq49ihwmywilcfyls19nrwx9k-imlib2-1.5.0-dev/bin/imlib2-config: interpreter directive changed from "/bin/sh" to "/nix/store/vv3xi0yh8wfl8j2dd6nj5p7adskpgbdp-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-imlib2-1.5.0.drv-0 in /nix/store/r2kxw8hvq49ihwmywilcfyls19nrwx9k-imlib2-1.5.0-dev...
+make[1]: Leaving directory '/tmp/nix-build-phrasendrescher-1.2.2b.drv-0/phrasendrescher-1.2.2b'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sifsd5n9sni7d35b32w3n8xm44yg56dd-phrasendrescher-1.2.2b
+shrinking /nix/store/sifsd5n9sni7d35b32w3n8xm44yg56dd-phrasendrescher-1.2.2b/bin/pd
+gzipping man pages under /nix/store/sifsd5n9sni7d35b32w3n8xm44yg56dd-phrasendrescher-1.2.2b/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sifsd5n9sni7d35b32w3n8xm44yg56dd-phrasendrescher-1.2.2b/bin 
+patching script interpreter paths in /nix/store/sifsd5n9sni7d35b32w3n8xm44yg56dd-phrasendrescher-1.2.2b
+checking for references to /tmp/nix-build-phrasendrescher-1.2.2b.drv-0 in /nix/store/sifsd5n9sni7d35b32w3n8xm44yg56dd-phrasendrescher-1.2.2b...
+/nix/store/sifsd5n9sni7d35b32w3n8xm44yg56dd-phrasendrescher-1.2.2b
 ```
