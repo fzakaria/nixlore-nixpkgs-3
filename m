@@ -1,44 +1,57 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] firefoxPackages.tor-browser: update meta
-Date: Fri, 09 Mar 2018 15:20:39 +0000
-Message-ID: <36657.patch.a1832cf63335@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] apulse: 0.1.11 -> 0.1.11 git, enable tracing by default
+Date: Fri, 09 Mar 2018 15:20:40 +0000
+Message-ID: <36657.patch.82c6426916f0@nixpkgs.nixlore.dev>
 In-Reply-To: <36657@nixpkgs.nixlore.dev>
 References: <36657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657/commits/a1832cf63335cb0c10e63c0c891ee59e5a6ce286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657/commits/82c6426916f0640bb05f215b83a3f1bd889fd097
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds LOG_TO_STDERR support and uses it for tracing.
 ---
- .../networking/browsers/firefox/packages.nix             | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/misc/apulse/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 44f4b014d70b..c21201a69db3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -93,15 +93,18 @@ rec {
-         It will use your default Firefox profile if you're not careful
-         even! Be careful!
- 
--        It will clash with firefox binary if you install both. But its
--        not a problem since you should run browsers in separate
--        users/VMs anyway.
-+        It will clash with firefox binary if you install both. But it
-+        should not be a problem because you should run browsers in
-+        separate users/VMs anyway.
- 
-         Create new profile by starting it as
- 
-         $ firefox -ProfileManager
- 
-         and then configure it to use your tor instance.
+diff --git a/pkgs/misc/apulse/default.nix b/pkgs/misc/apulse/default.nix
+index 343dbecb22c0..58e50a50f0f9 100644
+--- a/pkgs/misc/apulse/default.nix
++++ b/pkgs/misc/apulse/default.nix
+@@ -1,14 +1,17 @@
+-{ stdenv, fetchFromGitHub, alsaLib, cmake, pkgconfig, glib }:
++{ stdenv, fetchFromGitHub, alsaLib, cmake, pkgconfig, glib
++, tracingSupport ? true, logToStderr ? true }:
 +
-+        Or just use `tor-browser-bundle` package that packs this
-+        `tor-browser` back into a sanely-built bundle.
-       '';
-       homepage = https://www.torproject.org/projects/torbrowser.html;
-       platforms = lib.platforms.linux;
++let oz = x: if x then "1" else "0"; in
+ 
+ stdenv.mkDerivation rec {
+   name = "apulse-${version}";
+-  version = "0.1.11";
++  version = "0.1.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "i-rinat";
+     repo = "apulse";
+-    rev = "v${version}";
+-    sha256 = "16l278q0czca2794fj388ql6qn1zrw24a0p6k7bayrrf5h32fdzd";
++    rev = "602b3a02b4b459d4652a3a0a836fab6f892d4080";
++    sha256 = "0yk9vgb4aws8xnkhdhgpxp5c0rri8yq61yxk85j99j8ax806i3r8";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -17,6 +20,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ alsaLib glib ];
+ 
++  cmakeFlags = [
++    "-DWITH_TRACE=${oz tracingSupport}"
++    "-DLOG_TO_STDERR=${oz logToStderr}"
++  ];
++
+   meta = with stdenv.lib; {
+     description = "PulseAudio emulation for ALSA";
+     homepage = https://github.com/i-rinat/apulse;
