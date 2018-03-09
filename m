@@ -1,43 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages: default to 4.05
-Date: Fri, 09 Mar 2018 13:20:42 +0000
-Message-ID: <36641.patch.f06bcecbb66b@nixpkgs.nixlore.dev>
-In-Reply-To: <36641@nixpkgs.nixlore.dev>
-References: <36641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfst: 1.6.3 -> 1.6.6
+Date: Fri, 09 Mar 2018 13:24:02 +0000
+Message-ID: <36637.c371810821@nixpkgs.nixlore.dev>
+In-Reply-To: <36637@nixpkgs.nixlore.dev>
+References: <36637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36641/commits/f06bcecbb66bce17136b87166d6efbd2e30a0cae
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36637#issuecomment-371810821
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix   | 2 +-
- pkgs/top-level/ocaml-packages.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36637&attempt_id=f80af2ef-aacf-449f-b200-eadb8db0d96c)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e97a4d38acbb..69ee61a47d3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16363,7 +16363,7 @@ with pkgs;
- 
-   linuxsampler = callPackage ../applications/audio/linuxsampler { };
- 
--  llpp = ocaml-ng.ocamlPackages.callPackage ../applications/misc/llpp { };
-+  llpp = ocaml-ng.ocamlPackages_4_04.callPackage ../applications/misc/llpp { };
- 
-   lmms = libsForQt5.callPackage ../applications/audio/lmms {
-     lame = null;
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a8111f9256e0..65d3de2d9e2e 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1036,5 +1036,5 @@ in rec
- 
-   ocamlPackages_latest = ocamlPackages_4_06;
- 
--  ocamlPackages = ocamlPackages_4_04;
-+  ocamlPackages = ocamlPackages_4_05;
- }
+Partial log (click to expand)
+```
+shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin/fstcompile
+shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin/fstclosure
+shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin/fstarcsort
+shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/lib/libfstscript.so.9.0.0
+shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/lib/libfst.so.9.0.0
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/lib  /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin
+patching script interpreter paths in /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6
+checking for references to /build in /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6...
+/nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6
+```
