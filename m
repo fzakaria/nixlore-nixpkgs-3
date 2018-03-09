@@ -1,81 +1,67 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.pymediainfo: init at 2.3.0
-Date: Fri, 09 Mar 2018 09:43:17 +0000
-Message-ID: <36621.patch.2137f5b7c086@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.pyprind: init at 2.11.2
+Date: Fri, 09 Mar 2018 09:43:18 +0000
+Message-ID: <36621.patch.8ce4aa2e4254@nixpkgs.nixlore.dev>
 In-Reply-To: <36621@nixpkgs.nixlore.dev>
 References: <36621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621/commits/2137f5b7c086e1eb0dba9d318bb9b44dbe043aba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621/commits/8ce4aa2e4254742a13720c0cf8d0a6a2a0ed20c6
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymediainfo/default.nix    | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymediainfo/default.nix
+ .../python-modules/pyprind/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyprind/default.nix
 
-diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
+diff --git a/pkgs/development/python-modules/pyprind/default.nix b/pkgs/development/python-modules/pyprind/default.nix
 new file mode 100644
-index 000000000000..3245c3d3c48f
+index 000000000000..de1b17be739d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymediainfo/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/pyprind/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv, fetchPypi, buildPythonPackage
-+, libmediainfo
-+, setuptools_scm
-+, pytest, glibcLocales }:
++, psutil
++, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "pymediainfo";
-+  version = "2.3.0";
++  pname = "PyPrind";
++  version = "2.11.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1d0mxxycacimy46b08q44xyxkyji7rrs7viwc3wkpckhqs54q24x";
++    sha256 = "0xg6m5hr33h9bdlrr42kc58jm2m87a9zsagy7n2m4n407d2snv64";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pymediainfo/__init__.py \
-+      --replace 'CDLL(library_file)' \
-+                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}")' \
-+      --replace 'CDLL("libmediainfo.0.dylib")' \
-+                'CDLL("${libmediainfo}/lib/libmediainfo.0${stdenv.hostPlatform.extensions.sharedLibrary}")' \
-+      --replace 'CDLL("libmediainfo.dylib")' \
-+                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}")' \
-+      --replace 'CDLL("libmediainfo.so.0")' \
-+                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}.0")'
-+  '';
++  buildInputs = [ psutil ];
 +
-+  nativeBuildInputs = [ setuptools_scm ];
-+
-+  checkInputs = [ glibcLocales pytest ];
++  checkInputs = [ pytest ];
 +
 +  checkPhase = ''
-+    export LC_ALL=en_US.UTF-8
-+    py.test -k 'not test_parse_url' tests
++    py.test tests
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python wrapper for the mediainfo library";
-+    homepage = https://github.com/sbraz/pymediainfo;
-+    license = licenses.mit;
++    description = "Python Progress Bar and Percent Indicator Utility";
++    homepage = https://github.com/rasbt/pyprind;
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ jfrankenau ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71875d9963ee..8acd4e839612 100644
+index 8acd4e839612..c6c55deb5d30 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4025,6 +4025,8 @@ in {
+@@ -4091,6 +4091,8 @@ in {
+     };
+   };
  
-   pylama = callPackage ../development/python-modules/pylama { };
- 
-+  pymediainfo = callPackage ../development/python-modules/pymediainfo { };
++  pyprind = callPackage ../development/python-modules/pyprind { };
 +
-   pyphen = callPackage ../development/python-modules/pyphen {};
+   python-axolotl = callPackage ../development/python-modules/python-axolotl { };
  
-   pypoppler = buildPythonPackage rec {
+   python-axolotl-curve25519 = callPackage ../development/python-modules/python-axolotl-curve25519 { };
