@@ -1,42 +1,42 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvpn: 2.4.4 -> 2.4.5
-Date: Fri, 09 Mar 2018 13:42:42 +0000
-Message-ID: <36647.patch.b0e306b1921a@nixpkgs.nixlore.dev>
-In-Reply-To: <36647@nixpkgs.nixlore.dev>
-References: <36647@nixpkgs.nixlore.dev>
+Subject: tmux module broken
+Date: Fri, 09 Mar 2018 13:44:29 +0000
+Message-ID: <36648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36647/commits/b0e306b1921ae5343da96b968a4547f9e8243664
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36648
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+## Issue description
+The `secureSocket` option, enabled by default, results in `TMUX_TMPDIR` being set to `/run/user/$(id -u)` — literally, with the command substitution not taking place. This prevents tmux from running, as `/run/user/$(id -u)` does not exist and the user does not have permission to create it.
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 2.4.5 with grep in /nix/store/a2wdxd4c08b1gilnj2mcvkmvpnqxw942-openvpn-2.4.5
-- found 2.4.5 in filename of file in /nix/store/a2wdxd4c08b1gilnj2mcvkmvpnqxw942-openvpn-2.4.5
+### Steps to reproduce
+Set `programs.tmux.enable = true;` in a plain nixos config. Log in as a regular user and try running tmux.
+
+
+The tmux module doesn't really do anything a wrapper can't accomplish, so I personally think it should be removed and replaced with some wrapper generator that can be used on non-NixOS systems as well. Thoughts and feedback on this solution welcome! Do we have a general policy on this sort of thing?
+
+Advantages of nixos module:
+ - Type checking and auto-generated documentation
+
+Advantages of wrapper generator:
+ - OS-agnostic
+ - Works on a per-user basis and for unprivileged users
+ - Works with nix-shell
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.7, NixOS, 17.09.3129.1dcd022f01b (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0pre5889_c287d731`
+ - channels(root): `"nixos-17.09.3129.1dcd022f01b"`
+ - channels(linus): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- pkgs/tools/networking/openvpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index 272900e0e5b0..31fccbffa790 100644
---- a/pkgs/tools/networking/openvpn/default.nix
-+++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -10,11 +10,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "openvpn-${version}";
--  version = "2.4.4";
-+  version = "2.4.5";
- 
-   src = fetchurl {
-     url = "http://swupdate.openvpn.net/community/releases/${name}.tar.xz";
--    sha256 = "102an395nv8l7qfx3syydzhmd9xfbycd6gvwy0h2kjz8w67ipkcn";
-+    sha256 = "17njq59hsraqyxrbhkrxr7dvx0p066s3pn8w1mi0yd9jldis7h23";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/36648
