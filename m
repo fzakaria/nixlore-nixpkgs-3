@@ -1,44 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gzdoom: 3.1.0 -> 3.2.5
-Date: Fri, 09 Mar 2018 02:00:06 +0000
-Message-ID: <36592.patch.b5b908483e5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: 3.1.0 -> 3.2.5
+Date: Fri, 09 Mar 2018 02:08:30 +0000
+Message-ID: <36592.c371689941@nixpkgs.nixlore.dev>
 In-Reply-To: <36592@nixpkgs.nixlore.dev>
 References: <36592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36592/commits/b5b908483e5e0564d1ab152cfa84476942c6dca9
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36592#issuecomment-371689941
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36592&attempt_id=d9256b51-cbb4-4e7b-bf6e-aaf2ea7233c7)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 3.2.5 with grep in /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5
-- found 3.2.5 in filename of file in /nix/store/m0ms0fpwwi306zq5as89r1kb40bhba8n-gzdoom-3.2.5
----
- pkgs/games/gzdoom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partial log (click to expand)
+```
+Package ‘gzdoom-3.2.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/games/gzdoom/default.nix:44 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
-index 459c75ac290e..62ab349afa85 100644
---- a/pkgs/games/gzdoom/default.nix
-+++ b/pkgs/games/gzdoom/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "gzdoom-${version}";
--  version = "3.1.0";
-+  version = "3.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "coelckers";
-     repo = "gzdoom";
-     rev = "g${version}";
--    sha256 = "02287xvlk4a07ssm9y9h5vfsvdssshz13n5bbz13pfcani5d9flv";
-+    sha256 = "1x4v3cv448wqx4cdhs28nxrv0lm2c2pd9i2hm92q9lg5yw8vv19q";
-   };
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
