@@ -1,33 +1,43 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages: default to 4.05
-Date: Fri, 09 Mar 2018 13:20:41 +0000
-Message-ID: <36641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages: default to 4.05
+Date: Fri, 09 Mar 2018 13:20:42 +0000
+Message-ID: <36641.patch.f06bcecbb66b@nixpkgs.nixlore.dev>
+In-Reply-To: <36641@nixpkgs.nixlore.dev>
+References: <36641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36641/commits/f06bcecbb66bce17136b87166d6efbd2e30a0cae
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-OCaml 4.05 was released on July 13, 2017.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix   | 2 +-
+ pkgs/top-level/ocaml-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36641
-base-commit: a346ee2b2fbc305dd1ce5ec1f8b0cf16663680be
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e97a4d38acbb..69ee61a47d3e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16363,7 +16363,7 @@ with pkgs;
+ 
+   linuxsampler = callPackage ../applications/audio/linuxsampler { };
+ 
+-  llpp = ocaml-ng.ocamlPackages.callPackage ../applications/misc/llpp { };
++  llpp = ocaml-ng.ocamlPackages_4_04.callPackage ../applications/misc/llpp { };
+ 
+   lmms = libsForQt5.callPackage ../applications/audio/lmms {
+     lame = null;
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index a8111f9256e0..65d3de2d9e2e 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1036,5 +1036,5 @@ in rec
+ 
+   ocamlPackages_latest = ocamlPackages_4_06;
+ 
+-  ocamlPackages = ocamlPackages_4_04;
++  ocamlPackages = ocamlPackages_4_05;
+ }
