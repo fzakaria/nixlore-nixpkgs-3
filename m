@@ -1,30 +1,33 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] include-what-you-use: enable on darwin
-Date: Fri, 09 Mar 2018 22:03:59 +0000
-Message-ID: <36698.patch.5915f2dd0c34@nixpkgs.nixlore.dev>
-In-Reply-To: <36698@nixpkgs.nixlore.dev>
-References: <36698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: fix darwin build
+Date: Fri, 09 Mar 2018 22:05:46 +0000
+Message-ID: <36699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36698/commits/5915f2dd0c34d8ae0aea97f89503810ef06f81d4
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36699
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/analysis/include-what-you-use/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
+The optional video acceleration api (vaapi) is not supported on darwin. Disabling it fixes the build.
 
-diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
-index f2481013fbbd..ec4d19423e6d 100644
---- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
-+++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
-@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://include-what-you-use.org;
-     license = licenses.bsd3;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36699
+base-commit: f74251dc92414515cb413af473f801772b3da881
