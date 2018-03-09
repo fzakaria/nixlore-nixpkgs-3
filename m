@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micropolis: 2010-12-18 -> 20100418
-Date: Fri, 09 Mar 2018 08:48:35 +0000
-Message-ID: <36617.closed.1520585315@nixpkgs.nixlore.dev>
-In-Reply-To: <36617@nixpkgs.nixlore.dev>
-References: <36617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masterpdfeditor: 4.3.61 -> 4.3.82
+Date: Fri, 09 Mar 2018 08:57:20 +0000
+Message-ID: <36574.c371752708@nixpkgs.nixlore.dev>
+In-Reply-To: <36574@nixpkgs.nixlore.dev>
+References: <36574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36617
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36574#issuecomment-371752708
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM :+1:
