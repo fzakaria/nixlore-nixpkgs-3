@@ -1,17 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grails: 3.3.0 -> 3.3.2
-Date: Fri, 09 Mar 2018 16:46:12 +0000
-Message-ID: <36575.r102711577@nixpkgs.nixlore.dev>
-In-Reply-To: <36575@nixpkgs.nixlore.dev>
-References: <36575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pigz: 2.3.4 -> 2.4
+Date: Fri, 09 Mar 2018 16:48:15 +0000
+Message-ID: <36668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36575#pullrequestreview-102711577
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36668
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Semi-automatic update. These checks were done:
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+- built on NixOS
+- ran `/nix/store/j8izqqx03n8aqqab57sybxkv483xfz05-pigz-2.4/bin/pigz -h` got 0 exit code
+- ran `/nix/store/j8izqqx03n8aqqab57sybxkv483xfz05-pigz-2.4/bin/pigz --help` got 0 exit code
+- ran `/nix/store/j8izqqx03n8aqqab57sybxkv483xfz05-pigz-2.4/bin/pigz -V` and found version 2.4
+- ran `/nix/store/j8izqqx03n8aqqab57sybxkv483xfz05-pigz-2.4/bin/pigz --version` and found version 2.4
+- found 2.4 with grep in /nix/store/j8izqqx03n8aqqab57sybxkv483xfz05-pigz-2.4
+- found 2.4 in filename of file in /nix/store/j8izqqx03n8aqqab57sybxkv483xfz05-pigz-2.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36668
+base-commit: ed3ad74a4862f4c97be6f1ff01185416eecaea41
