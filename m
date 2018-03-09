@@ -1,29 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idrisPackages: fix errors
-Date: Fri, 09 Mar 2018 09:16:11 +0000
-Message-ID: <36619.c371757197@nixpkgs.nixlore.dev>
-In-Reply-To: <36619@nixpkgs.nixlore.dev>
-References: <36619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpfr: 3.1.6 -> 4.0.1
+Date: Fri, 09 Mar 2018 09:40:13 +0000
+Message-ID: <36620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36619#issuecomment-371757197
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36620
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36619&attempt_id=6b595ccd-bdd9-43dd-9e51-96e3640411b9)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
+- built on NixOS
+- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
+- found 4.0.1 with grep in /nix/store/gpsg0bpw02hpc8hddjnirpnvsp7n4ak8-mpfr-4.0.1
+- found 4.0.1 in filename of file in /nix/store/gpsg0bpw02hpc8hddjnirpnvsp7n4ak8-mpfr-4.0.1
 
-./Text/PrettyPrint/Leijen/Test.idr:28:3-35:
-   |
-28 |   listContents car Nil = pprint car
-   |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Text.PrettyPrint.Leijen.Test.listContents is possibly not total due to: Text.PrettyPrint.Leijen.Test.pprint
-
-./Text/PrettyPrint/Leijen.idr:167:9-61:Could not build: Text.PrettyPrint.Leijen.group, flatten is possibly not total due to recursive path Text.PrettyPrint.Leijen.group, flatten --> Text.PrettyPrint.Leijen.group, flatten --> Text.PrettyPrint.Leijen.group, flatten
-builder for '/nix/store/73xzfsw253s8y5zcbl0xl6flyv9k9wyj-wl-pprint-2016-09-28.drv' failed with exit code 1
-error: build of '/nix/store/73xzfsw253s8y5zcbl0xl6flyv9k9wyj-wl-pprint-2016-09-28.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36620
+base-commit: c69d8bf5e606915820b30d6db8fa9dfa39766f67
