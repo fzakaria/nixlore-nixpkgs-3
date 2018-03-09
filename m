@@ -1,42 +1,29 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phrasendrescher: Adds necessary dependencies for the update.
-Date: Fri, 09 Mar 2018 16:00:01 +0000
-Message-ID: <36661.patch.5c8c48015bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <36661@nixpkgs.nixlore.dev>
-References: <36661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.24.0 -> 1.31.0
+Date: Fri, 09 Mar 2018 16:05:52 +0000
+Message-ID: <36625.c371856328@nixpkgs.nixlore.dev>
+In-Reply-To: <36625@nixpkgs.nixlore.dev>
+References: <36625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36661/commits/5c8c48015bd02050a84c34726c03a339b83630ab
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36625#issuecomment-371856328
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now needs `--with-plugins` to build with plugins.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36625&attempt_id=f8035316-ec23-49db-b8e0-a65905ec01b0)
 
-The plugins need two new dependencies.
----
- pkgs/tools/security/phrasendrescher/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/phrasendrescher/default.nix b/pkgs/tools/security/phrasendrescher/default.nix
-index 9fbeb3541cac..189190ab0bf1 100644
---- a/pkgs/tools/security/phrasendrescher/default.nix
-+++ b/pkgs/tools/security/phrasendrescher/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, openssl }:
-+{ stdenv, fetchurl, openssl, libssh2, gpgme }:
- 
- stdenv.mkDerivation rec {
-   name = "phrasendrescher-${version}";
-@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "0bkiy9dlc1rqicl7g5sbfhgqlyqms4s66lcawwhhbl9d60y72ghs";
-   };
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [ openssl libssh2 gpgme ];
-+
-+  configureFlags = "--with-plugins";
- 
-   meta = with stdenv.lib; {
-     description = "Cracking tool that finds passphrases of SSH keys";
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/r7fspj68msjblwg8wck31yfn6cn6l2gj-nghttp2-1.31.0-bin
+strip is /nix/store/sd1yb0p2yx3ak2qkz1a687zw5zlmbnzg-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/nqbcgs0f0y8078ixwad3ibx2d3i7m8y2-nghttp2-1.31.0
+strip is /nix/store/sd1yb0p2yx3ak2qkz1a687zw5zlmbnzg-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8xcisa60kq35dsy94frg4xz80zq1xag7-nghttp2-1.31.0-dev/lib
+patching script interpreter paths in /nix/store/8xcisa60kq35dsy94frg4xz80zq1xag7-nghttp2-1.31.0-dev
+strip is /nix/store/sd1yb0p2yx3ak2qkz1a687zw5zlmbnzg-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w7myzfyb0a0ya89z6667yycff587g3bp-nghttp2-1.31.0-lib/lib
+patching script interpreter paths in /nix/store/w7myzfyb0a0ya89z6667yycff587g3bp-nghttp2-1.31.0-lib
+/nix/store/r7fspj68msjblwg8wck31yfn6cn6l2gj-nghttp2-1.31.0-bin
+```
