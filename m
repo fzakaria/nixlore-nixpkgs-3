@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nix: Replace busybox-sandbox-shell with Bash
-Date: Fri, 09 Mar 2018 16:54:18 +0000
-Message-ID: <36669.c371871772@nixpkgs.nixlore.dev>
-In-Reply-To: <36669@nixpkgs.nixlore.dev>
-References: <36669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phrasendrescher: 1.0 -> 1.2.2b
+Date: Fri, 09 Mar 2018 16:54:39 +0000
+Message-ID: <36661.c371871898@nixpkgs.nixlore.dev>
+In-Reply-To: <36661@nixpkgs.nixlore.dev>
+References: <36661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36669#issuecomment-371871772
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36661#issuecomment-371871898
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But yes, if we're going to try to keep /bin/sh supported there's no reason not to just use bash.
+@GrahamcOfBorg build phrasendrescher
