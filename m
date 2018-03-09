@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfst: 1.6.3 -> 1.6.6
-Date: Fri, 09 Mar 2018 13:24:02 +0000
-Message-ID: <36637.c371810821@nixpkgs.nixlore.dev>
-In-Reply-To: <36637@nixpkgs.nixlore.dev>
-References: <36637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: Mark as broken on non-86_64 platforms
+Date: Fri, 09 Mar 2018 13:25:48 +0000
+Message-ID: <36642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36637#issuecomment-371810821
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36642
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36637&attempt_id=f80af2ef-aacf-449f-b200-eadb8db0d96c)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin/fstcompile
-shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin/fstclosure
-shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin/fstarcsort
-shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/lib/libfstscript.so.9.0.0
-shrinking /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/lib/libfst.so.9.0.0
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/lib  /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6/bin
-patching script interpreter paths in /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6
-checking for references to /build in /nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6...
-/nix/store/5aqp6hvr3980jarx3nffdfg9sqn3sjp7-openfst-1.6.6
-```
+Sage fails to build on aarch64. I'm not sure what the conventions around that are, but since upstream supports many more platforms than linux-x86_64 I used the `meta.broken` attribute instead of `meta.platforms`.
+
+/cc ZHF #36453
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36642
+base-commit: 96b5bbd457bdefdf1ddbfc7d19d4f388ec77e88f
