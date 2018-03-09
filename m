@@ -1,17 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] prepare for a swtich to `libcardiacarrest`
-Date: Fri, 09 Mar 2018 19:03:11 +0000
-Message-ID: <36657.c371913850@nixpkgs.nixlore.dev>
-In-Reply-To: <36657@nixpkgs.nixlore.dev>
-References: <36657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
+Date: Fri, 09 Mar 2018 19:07:09 +0000
+Message-ID: <36682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657#issuecomment-371913850
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: version: I think a period (or maybe `.0.`, if needed to avoid a collision with patch release numbering scheme) and date in `YYYYMMDD` or `YYYY.MM.DD` is used quite widely. I will accept whatever that beaves sanely when split by `.`
+Semi-automatic update. These checks were done:
 
-Re: Firefox: I don't want any resolution, I want a link to check a few months later. I.e. a minimal report — yours or preexisting — is enough, the upstream discussion can go with its own pace afterwards.
+- built on NixOS
+- ran `/nix/store/60dxbmafhmx26c0nmbpqj182innp8hqg-sbcl-1.4.5/bin/sbcl --help` got 0 exit code
+- ran `/nix/store/60dxbmafhmx26c0nmbpqj182innp8hqg-sbcl-1.4.5/bin/sbcl --version` and found version 1.4.5
+- found 1.4.5 with grep in /nix/store/60dxbmafhmx26c0nmbpqj182innp8hqg-sbcl-1.4.5
+- found 1.4.5 in filename of file in /nix/store/60dxbmafhmx26c0nmbpqj182innp8hqg-sbcl-1.4.5
+
+cc @7c6f434c @tohl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36682
+base-commit: c69d8bf5e606915820b30d6db8fa9dfa39766f67
