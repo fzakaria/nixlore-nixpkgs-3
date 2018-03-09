@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mypy: 0.560 -> 0.570
-Date: Fri, 09 Mar 2018 10:12:34 +0000
-Message-ID: <36624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mypy: 0.560 -> 0.570
+Date: Fri, 09 Mar 2018 10:12:35 +0000
+Message-ID: <36624.patch.4593b2940140@nixpkgs.nixlore.dev>
+In-Reply-To: <36624@nixpkgs.nixlore.dev>
+References: <36624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36624/commits/4593b294014045b36f1d3a2395d665ed826d1930
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,9 +40,28 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/stubgen version` and found version 0.570
 - ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/stubgen help` and found version 0.570
 - found 0.570 with grep in /nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570
-
-cc @martingms @lnl7
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36624
-base-commit: d2d07a0bceb28a7bcbee5b63aa931eb3c23148a2
+ pkgs/development/tools/mypy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/mypy/default.nix b/pkgs/development/tools/mypy/default.nix
+index f06f9c6828c8..7e8725745c2e 100644
+--- a/pkgs/development/tools/mypy/default.nix
++++ b/pkgs/development/tools/mypy/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "mypy";
+-  version = "0.560";
++  version = "0.570";
+ 
+   # Tests not included in pip package.
+   doCheck = false;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1jja0xlwqajxzab8sabiycax8060zikg89dnl9a7lkqcrwprl35x";
++    sha256 = "09cz0h4d6xcdqlchw080nkjlwki3mgjrlvfnj5hxxwi3cgv9imw3";
+   };
+ 
+   propagatedBuildInputs = [ lxml typed-ast psutil ];
