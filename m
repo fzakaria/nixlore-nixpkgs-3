@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soxr: 0.1.2 -> 0.1.3
-Date: Fri, 09 Mar 2018 21:48:27 +0000
-Message-ID: <36695.c371954730@nixpkgs.nixlore.dev>
-In-Reply-To: <36695@nixpkgs.nixlore.dev>
-References: <36695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncplay: 1.5.0 -> 1.5.2
+Date: Fri, 09 Mar 2018 21:51:03 +0000
+Message-ID: <36697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36695#issuecomment-371954730
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36697
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36695&attempt_id=5d3e686e-9f1b-4b44-bab9-e9ebd6871b65)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
-Moving /nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3/share/doc to /nix/store/7n4m38qxrpaabw05xhh9lrbk9pmkkdv5-soxr-0.1.3-doc/share/doc
-Removing empty /nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3/share/ and (possibly) its parents
-Patching '/nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3/lib/pkgconfig/soxr-lsr.pc' includedir to output /nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3
-Patching '/nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3/lib/pkgconfig/soxr.pc' includedir to output /nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3
-strip is /nix/store/sd1yb0p2yx3ak2qkz1a687zw5zlmbnzg-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3/lib
-patching script interpreter paths in /nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3
-strip is /nix/store/sd1yb0p2yx3ak2qkz1a687zw5zlmbnzg-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/7n4m38qxrpaabw05xhh9lrbk9pmkkdv5-soxr-0.1.3-doc
-/nix/store/2lnm13p4vxj1xx94fxd1rh5lcp2815f0-soxr-0.1.3
-```
+- built on NixOS
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/.syncplay-wrapped -h` got 0 exit code
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/.syncplay-wrapped --help` got 0 exit code
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/.syncplay-wrapped -v` and found version 1.5.2
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/.syncplay-wrapped --version` and found version 1.5.2
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/syncplay -h` got 0 exit code
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/syncplay --help` got 0 exit code
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/syncplay -v` and found version 1.5.2
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/syncplay --version` and found version 1.5.2
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/.syncplay-server-wrapped -h` got 0 exit code
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/.syncplay-server-wrapped --help` got 0 exit code
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/syncplay-server -h` got 0 exit code
+- ran `/nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2/bin/syncplay-server --help` got 0 exit code
+- found 1.5.2 with grep in /nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2
+- found 1.5.2 in filename of file in /nix/store/s02mpddajsz1q5h5r8mvmyd31np2ha26-syncplay-1.5.2
+
+cc @enzime
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36697
+base-commit: 5c2523272864e498f42485ce13231c7c266c7f0d
