@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picat: 1.9-4 -> 2.3
-Date: Fri, 09 Mar 2018 16:16:15 +0000
-Message-ID: <36662.patch.4fc46e494b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <36662@nixpkgs.nixlore.dev>
-References: <36662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpg123: 1.25.8 -> 1.25.10
+Date: Fri, 09 Mar 2018 16:16:53 +0000
+Message-ID: <36623.c371859802@nixpkgs.nixlore.dev>
+In-Reply-To: <36623@nixpkgs.nixlore.dev>
+References: <36623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36662/commits/4fc46e494b6cc41c3001049072116e881e6f3f49
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36623#issuecomment-371859802
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36623&attempt_id=24f5d3dc-7ff6-4c4d-90c0-66e02133b1ca)
 
-- built on NixOS
-- ran `/nix/store/h0h3a0dk1zarzilxh7v60wz3xfkrz8gh-picat-2.3/bin/picat -h` got 0 exit code
-- ran `/nix/store/h0h3a0dk1zarzilxh7v60wz3xfkrz8gh-picat-2.3/bin/picat --help` got 0 exit code
-- found 2.3 with grep in /nix/store/h0h3a0dk1zarzilxh7v60wz3xfkrz8gh-picat-2.3
-- found 2.3 in filename of file in /nix/store/h0h3a0dk1zarzilxh7v60wz3xfkrz8gh-picat-2.3
----
- pkgs/development/compilers/picat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/picat/default.nix b/pkgs/development/compilers/picat/default.nix
-index 8ee904a6ed6c..f05e98f9496c 100644
---- a/pkgs/development/compilers/picat/default.nix
-+++ b/pkgs/development/compilers/picat/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation {
--  name = "picat-1.9-4";
-+  name = "picat-2.3";
- 
-   src = fetchurl {
-     url = http://picat-lang.org/download/picat19_src.tar.gz;
--    sha256 = "0wvl95gf4pjs93632g4wi0mw1glzzhjp9g4xg93ll2zxggbxibli";
-+    sha256 = "1l5vzsscpp6nds6ksn57vjkkpzznl5xh7x6idjfn7pyh8jjhp50g";
-   };
- 
-   ARCH = if stdenv.system == "i686-linux" then "linux32"
+Partial log (click to expand)
+```
+shrinking /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10/lib/mpg123/output_alsa.so
+shrinking /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10/lib/mpg123/output_oss.so
+shrinking /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10/lib/mpg123/output_dummy.so
+shrinking /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10/lib/libout123.so.0.2.2
+gzipping man pages under /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10/share/man/
+strip is /nix/store/y2z2g4n8dsv0isjq36cjn9ldp8h9z3gs-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10/lib  /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10/bin 
+patching script interpreter paths in /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10
+checking for references to /tmp/nix-build-mpg123-1.25.10.drv-0 in /nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10...
+/nix/store/7288bsw5kh2c186j5sg684dzi721wqkj-mpg123-1.25.10
+```
