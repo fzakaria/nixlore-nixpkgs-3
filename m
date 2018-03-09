@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] luaposix: 33.4.0 -> 34.0.4, add dependencies
-Date: Fri, 09 Mar 2018 19:27:54 +0000
-Message-ID: <35581.rc173545050@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 19:30:59 +0000
+Message-ID: <35581.rc173545852@nixpkgs.nixlore.dev>
 In-Reply-To: <35581.rc173425078@nixpkgs.nixlore.dev>
 References: <35581@nixpkgs.nixlore.dev> <35581.rc173425078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35581#discussion_r173545050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35581#discussion_r173545852
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        INST_LIBDIR="$out/lib/lua/${lua.luaversion}" \
 > +        INST_LUADIR="$out/share/lua/${lua.luaversion}"
 
-mhm. Version should be there: https://github.com/luaposix/luaposix/blob/649454019dcc983eb6b398624e5b6c68d72f7808/lib/posix/version.lua.in
+nevermind it is still there.
