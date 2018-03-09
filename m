@@ -1,47 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsm: 1.0.14 -> 1.0.17
-Date: Fri, 09 Mar 2018 00:20:26 +0000
-Message-ID: <36586.patch.f3bf2c954809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsm: 1.0.14 -> 1.0.17
+Date: Fri, 09 Mar 2018 00:27:32 +0000
+Message-ID: <36586.c371672220@nixpkgs.nixlore.dev>
 In-Reply-To: <36586@nixpkgs.nixlore.dev>
 References: <36586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36586/commits/f3bf2c9548094e415df40dfbb5020233c4b17b15
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36586#issuecomment-371672220
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36586&attempt_id=2b51e64f-49d6-4d7f-bfd2-fb794519b301)
 
-- built on NixOS
-- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/toast -h` got 0 exit code
-- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/toast help` got 0 exit code
-- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/tcat -h` got 0 exit code
-- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/tcat help` got 0 exit code
-- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/untoast -h` got 0 exit code
-- ran `/nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17/bin/untoast help` got 0 exit code
-- found 1.0.17 with grep in /nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17
-- found 1.0.17 in filename of file in /nix/store/cikcvld2cd32if9qgc3ilvvb7iksds3c-gsm-1.0.17
----
- pkgs/development/libraries/gsm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gsm/default.nix b/pkgs/development/libraries/gsm/default.nix
-index 42d36b8406e2..57112e2825ee 100644
---- a/pkgs/development/libraries/gsm/default.nix
-+++ b/pkgs/development/libraries/gsm/default.nix
-@@ -9,11 +9,11 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "gsm-${version}";
--  version = "1.0.14";
-+  version = "1.0.17";
- 
-   src = fetchurl {
-     url = "http://www.quut.com/gsm/${name}.tar.gz";
--    sha256 = "0b1mx69jq88wva3wk0hi6fcl5a52qhnq2f9p3f3jdh5k61ma252q";
-+    sha256 = "00bns0d4wwrvc60lj2w7wz4yk49q1f6rpdrwqzrxsha9d78mfnl5";
-   };
- 
-   patchPhase = ''
+Partial log (click to expand)
+```
+shrinking /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17/lib/libgsm.so
+shrinking /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17/bin/untoast
+shrinking /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17/bin/tcat
+shrinking /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17/bin/toast
+gzipping man pages under /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17/lib  /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17/bin
+patching script interpreter paths in /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17
+checking for references to /build in /nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17...
+/nix/store/kcwvjmybmrr0wi1556y7m7086wabdpxg-gsm-1.0.17
+```
