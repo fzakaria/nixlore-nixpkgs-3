@@ -1,29 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inadyn: 2.3 -> 2.3.1
-Date: Fri, 09 Mar 2018 03:47:34 +0000
-Message-ID: <36599.c371705041@nixpkgs.nixlore.dev>
-In-Reply-To: <36599@nixpkgs.nixlore.dev>
-References: <36599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 1.14.0 -> 1.14.1
+Date: Fri, 09 Mar 2018 04:05:53 +0000
+Message-ID: <36600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36599#issuecomment-371705041
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36600
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36599&attempt_id=c72539d7-50c4-48b5-b432-9bc9cc149948)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1
-shrinking /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1/sbin/inadyn
-gzipping man pages under /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1/share/man/
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1/sbin
-patching script interpreter paths in /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1
-checking for references to /build in /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1...
-moving /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1/sbin/* to /nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1/bin
-/nix/store/iil69yk3alwk95r8b1cc4irm98p9314v-inadyn-2.3.1
-```
+- built on NixOS
+- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
+- found 1.14.1 with grep in /nix/store/96pxdcrjsqsw3wy79kqpjj1lwwndq62j-iosevka-1.14.1
+- found 1.14.1 in filename of file in /nix/store/96pxdcrjsqsw3wy79kqpjj1lwwndq62j-iosevka-1.14.1
+
+cc @cstrahan @jfrankenau @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36600
+base-commit: de1cb85b20c27083cb1e1b141c0fb7ba71c9325d
