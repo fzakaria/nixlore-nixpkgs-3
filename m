@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teyjus: 2.0b2 -> 2.1
-Date: Fri, 09 Mar 2018 22:32:26 +0000
-Message-ID: <36702.c371964345@nixpkgs.nixlore.dev>
-In-Reply-To: <36702@nixpkgs.nixlore.dev>
-References: <36702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update JDK 9 and Eclipse to GTK 3
+Date: Fri, 09 Mar 2018 22:39:38 +0000
+Message-ID: <36703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36702#issuecomment-371964345
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36703
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36702&attempt_id=caf16b64-dadf-4f6e-83c0-90e22a16b0eb)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1/bin/tjsim
-shrinking /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1/bin/tjlink
-shrinking /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1/bin/tjdis
-shrinking /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1/bin/tjdepend
-shrinking /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1/bin/tjcc
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1/bin
-patching script interpreter paths in /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1
-checking for references to /build in /nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1...
-/nix/store/4wzcflhky7nkswjrayvrymiw02jd6sng-teyjus-2.1
-```
+Eclipse's built-in browser wants webkitgtk, but the current version of webkitgtk in nixpkgs is built on gtk3.  So, we need a version of the JDK that's built on gtk3 as well.
+
+I've run with this for a couple of days at work and not noticed any problems with Eclipse.  I also confirmed that `jconsole`, a swing app bundled with the JDK, works.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36703
+base-commit: 3ab34a01e073a766002665c01a19df8f8a7ae876
