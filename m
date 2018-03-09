@@ -1,33 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pkgs: tiny OCD fix
-Date: Fri, 09 Mar 2018 15:20:36 +0000
-Message-ID: <36657.patch.5797ba9d4a2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] vpnc: fix url
+Date: Fri, 09 Mar 2018 15:20:37 +0000
+Message-ID: <36657.patch.bf448029d9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <36657@nixpkgs.nixlore.dev>
 References: <36657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657/commits/5797ba9d4a2c235a2fb808a86f8a68ee85dce024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657/commits/bf448029d9e81d4df2dee56ca8891094cf4788de
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/vpnc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 376ae6c1c40c..e9d8730f7a13 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10326,8 +10326,8 @@ with pkgs;
- 
-   libxmi = callPackage ../development/libraries/libxmi { };
- 
--  libxml2 = callPackage ../development/libraries/libxml2 {
--  };
-+  libxml2 = callPackage ../development/libraries/libxml2 { };
-+
-   libxml2Python = pkgs.buildEnv { # slightly hacky
-     name = "libxml2+py-${self.libxml2.version}";
-     paths = with libxml2; [ dev bin py ];
+diff --git a/pkgs/tools/networking/vpnc/default.nix b/pkgs/tools/networking/vpnc/default.nix
+index 86e483114a39..6a23c81569f0 100644
+--- a/pkgs/tools/networking/vpnc/default.nix
++++ b/pkgs/tools/networking/vpnc/default.nix
+@@ -3,7 +3,7 @@
+ stdenv.mkDerivation rec {
+   name = "vpnc-0.5.3-post-r550";
+   src = fetchsvn {
+-    url = "http://svn.unix-ag.uni-kl.de/vpnc";
++    url = "https://svn.unix-ag.uni-kl.de/vpnc";
+     rev = "550";
+     sha256 = "0x4ckfv9lpykwmh28v1kyzz91y1j2v48fi8q5nsawrba4q0wlrls";
+   };
