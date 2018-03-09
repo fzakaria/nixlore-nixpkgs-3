@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlibm: 0.5.4 -> 0.5.5
-Date: Fri, 09 Mar 2018 13:18:25 +0000
-Message-ID: <36640.c371809674@nixpkgs.nixlore.dev>
-In-Reply-To: <36640@nixpkgs.nixlore.dev>
-References: <36640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages: default to 4.05
+Date: Fri, 09 Mar 2018 13:20:41 +0000
+Message-ID: <36641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36640#issuecomment-371809674
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36641
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36640&attempt_id=f3dec0b7-85aa-42f5-a6fd-866de28b097f)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-cp -f -a include/*.h /nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5/include/openlibm
-cp -f -a src/*.h /nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5/include/openlibm
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5
-shrinking /nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5/lib/libopenlibm.so.2.4
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5/lib
-patching script interpreter paths in /nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5
-checking for references to /build in /nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5...
-/nix/store/cddhgvc1p28ab19jss53s3dvwqsi63lh-openlibm-0.5.5
-```
+OCaml 4.05 was released on July 13, 2017.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36641
+base-commit: a346ee2b2fbc305dd1ce5ec1f8b0cf16663680be
