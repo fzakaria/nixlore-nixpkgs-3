@@ -1,29 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 17.11 -> 18.03
-Date: Fri, 09 Mar 2018 20:17:30 +0000
-Message-ID: <36688.c371933652@nixpkgs.nixlore.dev>
-In-Reply-To: <36688@nixpkgs.nixlore.dev>
-References: <36688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
+Date: Fri, 09 Mar 2018 20:18:11 +0000
+Message-ID: <36682.c371933818@nixpkgs.nixlore.dev>
+In-Reply-To: <36682@nixpkgs.nixlore.dev>
+References: <36682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36688#issuecomment-371933652
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-371933818
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36688&attempt_id=a5a76eb1-284a-46af-ae09-08cdca2cdf7f)
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hpmghy84jrj0imp74fsw4p1k4d5h75iy-shotcut-18.03
-shrinking /nix/store/hpmghy84jrj0imp74fsw4p1k4d5h75iy-shotcut-18.03/bin/.shotcut-wrapped
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hpmghy84jrj0imp74fsw4p1k4d5h75iy-shotcut-18.03/bin 
-patching script interpreter paths in /nix/store/hpmghy84jrj0imp74fsw4p1k4d5h75iy-shotcut-18.03
-checking for references to /tmp/nix-build-shotcut-18.03.drv-0 in /nix/store/hpmghy84jrj0imp74fsw4p1k4d5h75iy-shotcut-18.03...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/hpmghy84jrj0imp74fsw4p1k4d5h75iy-shotcut-18.03
-```
+On the other hand, SBCL is quite friendly to automated updates, after all, `meta.updateWalker=true;` was enough to make `update-walker` update the version in the rare cases when @tohl didn't submit a patch before I remembered to do updates…
