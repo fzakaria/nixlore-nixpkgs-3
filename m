@@ -1,46 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-doc: 1.25 -> 1.27
-Date: Fri, 09 Mar 2018 00:51:35 +0000
-Message-ID: <36588.patch.eb0368554661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: 1.25 -> 1.27
+Date: Fri, 09 Mar 2018 01:00:22 +0000
+Message-ID: <36588.c371677877@nixpkgs.nixlore.dev>
 In-Reply-To: <36588@nixpkgs.nixlore.dev>
 References: <36588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36588/commits/eb0368554661385ae470e245e50bd0bc10693bf0
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36588#issuecomment-371677877
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36588&attempt_id=72d76b79-3b93-48a7-84da-05d9c86f4767)
 
-- built on NixOS
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan -h` got 0 exit code
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --help` got 0 exit code
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --version` and found version 1.27
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --help` got 0 exit code
-- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --version` and found version 1.27
-- found 1.27 with grep in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
-- found 1.27 in filename of file in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
----
- pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index a176c5cb7645..6e7b45b97f6f 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gtk-doc-${version}";
--  version = "1.25";
-+  version = "1.27";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk-doc/${version}/${name}.tar.xz";
--    sha256 = "0hpxcij9xx9ny3gs9p0iz4r8zslw8wqymbyababiyl7603a6x90y";
-+    sha256 = "0vwsdl61nvnmqswlz5j9m4hg7qirhazwcikcnqf9nx0c13vx6sz2";
-   };
- 
-   patches = [
+Partial log (click to expand)
+```
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 gtk-doc.pc '/nix/store/i9vwbdq0wp2jyj6jzyj6xfn4ww4jvf04-gtk-doc-1.27/share/pkgconfig'
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/mkdir -p '/nix/store/i9vwbdq0wp2jyj6jzyj6xfn4ww4jvf04-gtk-doc-1.27/share/gtk-doc/python/gtkdoc'
+ /nix/store/6b3jzg40vibmrjg85i46vvidyy915428-coreutils-8.29/bin/install -c -m 644 gtkdoc/__init__.py gtkdoc/check.py gtkdoc/common.py gtkdoc/config.py gtkdoc/fixxref.py gtkdoc/md_to_db.py gtkdoc/mkdb.py gtkdoc/mkhtml.py gtkdoc/mkman.py gtkdoc/mkpdf.py gtkdoc/rebase.py gtkdoc/scan.py gtkdoc/scangobj.py '/nix/store/i9vwbdq0wp2jyj6jzyj6xfn4ww4jvf04-gtk-doc-1.27/share/gtk-doc/python/gtkdoc'
+make[2]: Leaving directory '/private/tmp/nix-build-gtk-doc-1.27.drv-0/gtk-doc-1.27'
+make[1]: Leaving directory '/private/tmp/nix-build-gtk-doc-1.27.drv-0/gtk-doc-1.27'
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i9vwbdq0wp2jyj6jzyj6xfn4ww4jvf04-gtk-doc-1.27/lib  /nix/store/i9vwbdq0wp2jyj6jzyj6xfn4ww4jvf04-gtk-doc-1.27/bin
+patching script interpreter paths in /nix/store/i9vwbdq0wp2jyj6jzyj6xfn4ww4jvf04-gtk-doc-1.27
+/nix/store/i9vwbdq0wp2jyj6jzyj6xfn4ww4jvf04-gtk-doc-1.27/bin/gtkdocize: interpreter directive changed from "/bin/sh" to "/nix/store/pkjmwq7sqrvjg7cjiph6hq0khsmfl6p8-bash-4.4-p12/bin/sh"
+```
