@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] luaposix: 33.4.0 -> 34.0.4, add dependencies
-Date: Fri, 09 Mar 2018 11:19:24 +0000
-Message-ID: <35581.rc173425149@nixpkgs.nixlore.dev>
-In-Reply-To: <35581.patch.5ededa610b02@nixpkgs.nixlore.dev>
-References: <35581@nixpkgs.nixlore.dev> <35581.patch.5ededa610b02@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 11:28:50 +0000
+Message-ID: <35581.rc173426787@nixpkgs.nixlore.dev>
+In-Reply-To: <35581.rc173425149@nixpkgs.nixlore.dev>
+References: <35581@nixpkgs.nixlore.dev> <35581.rc173425149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35581#discussion_r173425149
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35581#discussion_r173426787
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    buildInputs = [ perl ];
 > +    propagatedBuildInputs = [ std.normalize bit32 ];
 
-Is `bit32` needed for lua5.2?
+Seems like luaposix library doesn't check if running under lua5.2, it loads bit32 lib every time. I would leave it.
