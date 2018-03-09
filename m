@@ -1,41 +1,29 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Option to create shell.nix from nix-shell arguments
-Date: Fri, 09 Mar 2018 12:22:54 +0000
-Message-ID: <36634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneko: 1.2.5 -> 2.0b
+Date: Fri, 09 Mar 2018 12:23:25 +0000
+Message-ID: <36633.c371798599@nixpkgs.nixlore.dev>
+In-Reply-To: <36633@nixpkgs.nixlore.dev>
+References: <36633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36634
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36633#issuecomment-371798599
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is very easy to initiate a nix-environment through `nix-shell` that has a given set of derivations active. This is relatively easy to understand for new users and use right away. There are also a lot of tips and comments that rely on `nix-shell`'s arguments.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36633&attempt_id=c2bd0a36-c5ad-4875-8e4f-c0a8dc8cb812)
 
-The step from giving a derivation name in the command line (`nix-shell -p python37`) to creating a well formatted `shell.nix` is not small. It would be helpful for new users if there was an option or command for the `nix-shell` command that turns the current arguments into an equivalent `shell.nix` that has the same effect.
-
-That way, a user can not only quickly recreate a previous environment, but can also learn how shell.nix files are supposed to look like and how packages and environment are connected together. This can be seen as both, a quality of life feature, as well as a mini-tutorial for nix-derivations.
-
-Example:
+Partial log (click to expand)
 ```
-$ nix-shell -p "haskellPackages.ghcWithPackages (p: [p.lens p.JuicyPixels])"
-[environment with ghc and lens, JuicyPixels]
-$ nix-shell init -p "haskellPackages.ghcWithPackages (p: [p.lens p.JuicyPixels])"
-Created shell.nix. You can use nix-shell without arguments now.
-$ cat shell.nix
-# nix-shell init -p "haskellPackages.ghcWithPackages (p: [p.lens p.JuicyPixels])"
-{ pkgs ? import <nixpkgs> {} }:
-with pkgs;
+Package ‘oneko-2.0b’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/misc/oneko/default.nix:21 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-stdenv.mkDerivation rec {
-  name = "env";
-  buildInputs = [ (haskellPackages.ghcWithPackages (p: [p.lens p.JuicyPixels]))
-                ];
-}
-$ nix-shell
-[environment with ghc and lens, JuicyPixels]
-```
-```
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/36634
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
