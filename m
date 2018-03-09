@@ -1,44 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 1.14.0 -> 1.14.1
-Date: Fri, 09 Mar 2018 04:05:54 +0000
-Message-ID: <36600.patch.0373079efc33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 1.14.0 -> 1.14.1
+Date: Fri, 09 Mar 2018 04:12:53 +0000
+Message-ID: <36600.c371708360@nixpkgs.nixlore.dev>
 In-Reply-To: <36600@nixpkgs.nixlore.dev>
 References: <36600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36600/commits/0373079efc339259e47d35d622abcfe78e37801c
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36600#issuecomment-371708360
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36600&attempt_id=35b714ed-91a3-400d-9faf-e8eba6dbe18e)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 1.14.1 with grep in /nix/store/96pxdcrjsqsw3wy79kqpjj1lwwndq62j-iosevka-1.14.1
-- found 1.14.1 in filename of file in /nix/store/96pxdcrjsqsw3wy79kqpjj1lwwndq62j-iosevka-1.14.1
----
- pkgs/data/fonts/iosevka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partial log (click to expand)
+```
+Package ‘otfcc-0.9.6’ in /var/lib/gc-of-borg/nix-test-rs-28/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-28/pkgs/tools/misc/otfcc/default.nix:31 is not supported on ‘aarch64-linux’, refusing to evaluate.
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index 7c1676ed8b68..ad2485dc4b8c 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -26,13 +26,13 @@ in
- let pname = if set != null then "iosevka-${set}" else "iosevka"; in
- 
- let
--  version = "1.14.0";
-+  version = "1.14.1";
-   name = "${pname}-${version}";
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo ="Iosevka";
-     rev = "v${version}";
--    sha256 = "0mmdlrd9a0rhmmdqwkk6v7cdvbi23djr5kkiyv38llk11j3w0clp";
-+    sha256 = "0m6kj1zfv9w6lyykhsfqdx2a951k8qa76licqikz5spm13n22z43";
-   };
- in
- 
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
