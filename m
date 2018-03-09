@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teyjus: 2.0b2 -> 2.1
-Date: Fri, 09 Mar 2018 22:31:26 +0000
-Message-ID: <36702.c371964131@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 22:32:12 +0000
+Message-ID: <36702.c371964297@nixpkgs.nixlore.dev>
 In-Reply-To: <36702@nixpkgs.nixlore.dev>
 References: <36702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36702#issuecomment-371964131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36702#issuecomment-371964297
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36702&attempt_id=b6f9d683-f577-4ee1-a61a-93e28b25c0c0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36702&attempt_id=32ab06e0-fcac-488c-a858-0fb83b21fc80)
 
 Partial log (click to expand)
 ```
-Package ‘teyjus-2.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/compilers/teyjus/default.nix:24 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+shrinking /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1/bin/tjdepend
+shrinking /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1/bin/tjdis
+shrinking /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1/bin/tjsim
+shrinking /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1/bin/tjlink
+shrinking /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1/bin/tjcc
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1/bin 
+patching script interpreter paths in /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1
+checking for references to /tmp/nix-build-teyjus-2.1.drv-0 in /nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1...
+/nix/store/s3a893figs9wwy07swfzxbf2ai7g6f1d-teyjus-2.1
 ```
