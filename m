@@ -1,40 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeorion: fix build
-Date: Fri, 09 Mar 2018 15:38:01 +0000
-Message-ID: <36659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeorion: fix build
+Date: Fri, 09 Mar 2018 15:38:02 +0000
+Message-ID: <36659.patch.7da70c0b87e5@nixpkgs.nixlore.dev>
+In-Reply-To: <36659@nixpkgs.nixlore.dev>
+References: <36659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36659/commits/7da70c0b87e56375f24584c18faa10b95803c3c9
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 `boost::system::posix_error` is deprecated since v1.37, however the
 default Boost version in NixOS is 1.66.
-(see https://github.com/freeorion/freeorion/commit/c9b5b13fb81b1ed142dee0e843101c6b8832ca95)
 
-The issue has been fixed on master, but isn't backported yet, so it
-should be sufficient to manually include the patch in our build.
+The following upstream patch fixed the issue:
+https://github.com/freeorion/freeorion/commit/c9b5b13fb81b1ed142dee0e843101c6b8832ca95
 
 See ticket #36453
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/freeorion/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36659
-base-commit: 4f17851fb2e63b704627b7b22fa72c5fd8d3d95c
+diff --git a/pkgs/games/freeorion/default.nix b/pkgs/games/freeorion/default.nix
+index 3d7e132e6122..011812580e71 100644
+--- a/pkgs/games/freeorion/default.nix
++++ b/pkgs/games/freeorion/default.nix
+@@ -1,5 +1,7 @@
+-{ stdenv, fetchFromGitHub, cmake, doxygen, graphviz, makeWrapper
+-, boost, SDL2, python2, freetype, openal, libogg, libvorbis, zlib, libpng, libtiff, libjpeg, libGLU_combined, glew, libxslt }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, doxygen, graphviz, makeWrapper
++, boost, SDL2, python2, freetype, openal, libogg, libvorbis, zlib, libpng, libtiff
++, libjpeg, libGLU_combined, glew, libxslt
++}:
+ 
+ stdenv.mkDerivation rec {
+   version = "0.4.7.1";
+@@ -19,6 +21,11 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   patches = [
++    # fix build with boost 1.66
++    (fetchpatch {
++      url = https://github.com/freeorion/freeorion/commit/c9b5b13fb81b1ed142dee0e843101c6b8832ca95.patch;
++      sha256 = "0agqhxk8462sgd230lmdzbrbrfd77zyy7a4g8hrf28zxza1nza94";
++    })
+     ./fix_rpaths.patch
+   ];
+ 
