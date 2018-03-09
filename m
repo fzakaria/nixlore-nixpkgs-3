@@ -1,37 +1,26 @@
-From: "Hugo Tavares Reis" <hugo@linux.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixnote2: fix icon and version
-Date: Fri, 09 Mar 2018 11:51:20 +0000
-Message-ID: <36631.patch.6e5cd9cbfbfd@nixpkgs.nixlore.dev>
-In-Reply-To: <36631@nixpkgs.nixlore.dev>
-References: <36631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: 21.0.2 -> 21.0.3
+Date: Fri, 09 Mar 2018 11:59:29 +0000
+Message-ID: <36632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36631/commits/6e5cd9cbfbfd9d6a0188ba909fec1c593706be88
-X-GitHub-Login: htr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36632
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nixnote2/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/applications/misc/nixnote2/default.nix b/pkgs/applications/misc/nixnote2/default.nix
-index 971da8ba0483..4ac152c26694 100644
---- a/pkgs/applications/misc/nixnote2/default.nix
-+++ b/pkgs/applications/misc/nixnote2/default.nix
-@@ -24,8 +24,14 @@ mkDerivation rec {
-         --replace '#include <poppler-qt5.h>' '#include <poppler/qt5/poppler-qt5.h>'
-     done
- 
-+    substituteInPlace help/about.html --replace '__VERSION__' '${version}'
-+
-     substituteInPlace nixnote.cpp --replace 'tidyProcess.start("tidy' 'tidyProcess.start("${html-tidy}/bin/tidy'
-   '';
-+  
-+  postInstal = ''
-+    cp images/windowIcon.png $out/share/pixmaps/nixnote2.png
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "An unofficial client of Evernote";
+- built on NixOS
+- ran `/nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/bin/obs -h` got 0 exit code
+- ran `/nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/bin/obs --help` got 0 exit code
+- ran `/nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/bin/.obs-wrapped -h` got 0 exit code
+- ran `/nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/bin/.obs-wrapped --help` got 0 exit code
+- found 21.0.3 with grep in /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3
+
+cc @jb55 @MP2E
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36632
+base-commit: ca7cb6a5bf9320bf0562a9b925fc4dd983a1a1cc
