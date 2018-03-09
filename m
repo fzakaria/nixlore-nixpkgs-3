@@ -1,68 +1,29 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] overmind: init at 1.1.1
-Date: Fri, 09 Mar 2018 17:10:12 +0000
-Message-ID: <36672.patch.30a2f4692770@nixpkgs.nixlore.dev>
-In-Reply-To: <36672@nixpkgs.nixlore.dev>
-References: <36672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipelight: 0.2.8 -> 0.2.8.2
+Date: Fri, 09 Mar 2018 17:14:22 +0000
+Message-ID: <36671.c371878816@nixpkgs.nixlore.dev>
+In-Reply-To: <36671@nixpkgs.nixlore.dev>
+References: <36671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36672/commits/30a2f4692770c48cf6ce0bcd873f4fdec9f72347
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36671#issuecomment-371878816
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/overmind/default.nix | 29 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/system/overmind/default.nix
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36671&attempt_id=fa794343-aa76-4076-aee4-351457565c01)
 
-diff --git a/pkgs/tools/system/overmind/default.nix b/pkgs/tools/system/overmind/default.nix
-new file mode 100644
-index 000000000000..a07c2578703b
---- /dev/null
-+++ b/pkgs/tools/system/overmind/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub, makeWrapper,
-+  which, tmux }:
-+
-+buildGoPackage rec {
-+  name = "overmind-${version}";
-+  version = "1.1.1";
-+
-+  goPackagePath = "github.com/DarthSim/overmind";
-+
-+  src = fetchFromGitHub {
-+    owner = "DarthSim";
-+    repo = "overmind";
-+    rev = "v${version}";
-+    sha256 = "0gdsbm54ln07jv1kgg53fiavx18xxw4f21lfcdl74ijk6bx4jbzv";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postFixup = ''
-+    wrapProgram ''${!outputBin}/bin/overmind --prefix PATH : \
-+      ${stdenv.lib.makeBinPath [ which tmux ]}
-+  '';
-+
-+  meta = {
-+    description = "Process manager for Procfile-based applications and tmux";
-+    homepage = https://github.com/DarthSim/overmind;
-+    license = stdenv.lib.licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f464d3cb288..d19c287c7e0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4045,6 +4045,8 @@ with pkgs;
- 
-   otpw = callPackage ../os-specific/linux/otpw { };
- 
-+  overmind = callPackage ../tools/system/overmind {};
-+
-   owncloud = owncloud70;
- 
-   inherit (callPackages ../servers/owncloud { })
+Partial log (click to expand)
+```
+Package ‘pipelight-0.2.8.2’ in /var/lib/gc-of-borg/nix-test-rs-10/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-10/pkgs/tools/misc/pipelight/default.nix:58 is not supported on ‘aarch64-linux’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
