@@ -1,15 +1,15 @@
-From: "rprospero" <rprospero@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sasview: init at 4.1.2
-Date: Fri, 09 Mar 2018 14:38:11 +0000
-Message-ID: <36636.closed.1520606291@nixpkgs.nixlore.dev>
-In-Reply-To: <36636@nixpkgs.nixlore.dev>
-References: <36636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yate: patch shebangs in configure
+Date: Fri, 09 Mar 2018 15:05:29 +0000
+Message-ID: <36651.c371838196@nixpkgs.nixlore.dev>
+In-Reply-To: <36651@nixpkgs.nixlore.dev>
+References: <36651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36636
-X-GitHub-Login: rprospero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36651#issuecomment-371838196
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done, kept `i686-linux` as it looks to build and run fine (tested locally).
