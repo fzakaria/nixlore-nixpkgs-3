@@ -1,29 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yuriaisaka" <yuriaisaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensubdiv: 3.3.0 -> 3.3.1
-Date: Fri, 09 Mar 2018 13:35:30 +0000
-Message-ID: <36643.c371813428@nixpkgs.nixlore.dev>
-In-Reply-To: <36643@nixpkgs.nixlore.dev>
-References: <36643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caffe2: fix compilation on gcc7
+Date: Fri, 09 Mar 2018 13:35:48 +0000
+Message-ID: <36644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36643#issuecomment-371813428
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36644
+X-GitHub-Login: yuriaisaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36643&attempt_id=cea9e0a1-5d94-4a1d-aea7-679693ebe562)
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/h4ybhv5sa89jywz5nvnb2m981pmamps3-opensubdiv-3.3.1/lib/libosdCPU.so.3.3.1
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h4ybhv5sa89jywz5nvnb2m981pmamps3-opensubdiv-3.3.1/lib  /nix/store/h4ybhv5sa89jywz5nvnb2m981pmamps3-opensubdiv-3.3.1/bin
-patching script interpreter paths in /nix/store/h4ybhv5sa89jywz5nvnb2m981pmamps3-opensubdiv-3.3.1
-checking for references to /build in /nix/store/h4ybhv5sa89jywz5nvnb2m981pmamps3-opensubdiv-3.3.1...
-shrinking RPATHs of ELF executables and libraries in /nix/store/2lfxbpk8bpv42svjhx99bkn15skxyc20-opensubdiv-3.3.1-dev
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/2lfxbpk8bpv42svjhx99bkn15skxyc20-opensubdiv-3.3.1-dev
-checking for references to /build in /nix/store/2lfxbpk8bpv42svjhx99bkn15skxyc20-opensubdiv-3.3.1-dev...
-/nix/store/h4ybhv5sa89jywz5nvnb2m981pmamps3-opensubdiv-3.3.1
-```
+Fixes hydra build failure https://hydra.nixos.org/build/69866586 .
+
+The issue is discussed upstream in https://github.com/caffe2/caffe2/issues/805 and has been fixed on `master` by https://github.com/caffe2/caffe2/pull/1602 .
+The change, however, has not been backported to `v0.8.1` nor can it be applied as-is, so we bundle a diff created by hand ( `fix_compilation_on_gcc7.patch` ).
+
+edit: /cc ZHF #36453
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36644
+base-commit: 8dcd7f0d85072dfbee958a31556383fc40854ea3
