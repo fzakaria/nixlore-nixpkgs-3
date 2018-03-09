@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clean up rust.md docs
-Date: Fri, 09 Mar 2018 00:36:52 +0000
-Message-ID: <35587.rc173336147@nixpkgs.nixlore.dev>
-In-Reply-To: <35587@nixpkgs.nixlore.dev>
-References: <35587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] luaposix: 33.4.0 -> 34.0.4, add dependencies
+Date: Fri, 09 Mar 2018 08:50:26 +0000
+Message-ID: <35581.c371751153@nixpkgs.nixlore.dev>
+In-Reply-To: <35581@nixpkgs.nixlore.dev>
+References: <35581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35587#discussion_r173336147
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35581#issuecomment-371751153
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
-> @@ -261,6 +264,46 @@ general. A number of other parameters can be overridden:
-> [...]
-> +        # Some example external dependencies
-> +        openssl xorg.libX11 xorg.libXtst
-> +        # For `nix-shell`
-> +        rustc cargo openssl pkgconfig
-> +      ];
-> +
-> +      # Set Relevant ENV Variables
-> +      LIBRARY_PATH = "${xorg.libX11}/lib:${xorg.libXtst}/lib";
-
-This should not be necessary.
+@Mic92 maybe you can take a look? Thanks!
