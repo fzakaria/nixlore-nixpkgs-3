@@ -1,56 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: 1.25.8 -> 1.25.10
-Date: Fri, 09 Mar 2018 09:56:13 +0000
-Message-ID: <36623.patch.3d78a84ba122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpg123: 1.25.8 -> 1.25.10
+Date: Fri, 09 Mar 2018 10:03:29 +0000
+Message-ID: <36623.c371768798@nixpkgs.nixlore.dev>
 In-Reply-To: <36623@nixpkgs.nixlore.dev>
 References: <36623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36623/commits/3d78a84ba122a71997769cee45f0021cd530f329
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36623#issuecomment-371768798
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36623&attempt_id=ee39004a-7076-432e-b25a-9231b1d07ab7)
 
-- built on NixOS
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123 --help` got 0 exit code
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123 --version` and found version 1.25.10
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123 --help` and found version 1.25.10
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/out123 --help` got 0 exit code
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/out123 --version` and found version 1.25.10
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/out123 --help` and found version 1.25.10
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-id3dump -h` got 0 exit code
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-id3dump --help` got 0 exit code
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-id3dump help` got 0 exit code
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-id3dump -h` and found version 1.25.10
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-id3dump --help` and found version 1.25.10
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-strip -h` got 0 exit code
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-strip --help` got 0 exit code
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-strip -h` and found version 1.25.10
-- ran `/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin/mpg123-strip --help` and found version 1.25.10
-- found 1.25.10 with grep in /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10
-- found 1.25.10 in filename of file in /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10
----
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index 1b30399ae0a5..3aef2e35943d 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -4,11 +4,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "mpg123-1.25.8";
-+  name = "mpg123-1.25.10";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/${name}.tar.bz2";
--    sha256 = "16s9z1xc5kv1p90g42vsr9m4gq3dwjsmrj873x4i8601mvpm3nkr";
-+    sha256 = "08vhp8lz7d9ybhxcmkq3adwfryhivfvp0745k4r9kgz4wap3f4vc";
-   };
- 
-   buildInputs = stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
+Partial log (click to expand)
+```
+shrinking /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/lib/mpg123/output_alsa.so
+shrinking /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/lib/mpg123/output_oss.so
+shrinking /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/lib/mpg123/output_dummy.so
+shrinking /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/lib/libout123.so.0.2.2
+gzipping man pages under /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/lib  /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10/bin 
+patching script interpreter paths in /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10
+checking for references to /tmp/nix-build-mpg123-1.25.10.drv-0 in /nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10...
+/nix/store/1jxjkns1jaykmbi0ci3rrvbk5ag2ldrf-mpg123-1.25.10
+```
