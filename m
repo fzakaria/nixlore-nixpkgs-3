@@ -1,42 +1,49 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkdatabox: 0.9.2.0 -> 0.9.3.0
-Date: Fri, 09 Mar 2018 01:07:47 +0000
-Message-ID: <36589.patch.e979e9cc65ae@nixpkgs.nixlore.dev>
-In-Reply-To: <36589@nixpkgs.nixlore.dev>
-References: <36589@nixpkgs.nixlore.dev>
+Subject: NixOS module renames break expected failure upon setting nonexistent options
+Date: Fri, 09 Mar 2018 01:12:51 +0000
+Message-ID: <36590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36589/commits/e979e9cc65ae6eec96ff696f9ebaff00185aaadd
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36590
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+## Issue description
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 0.9.3.0 with grep in /nix/store/3axd91hc3vi45w0j8yw0qfgwip4cx9da-gtkdatabox-0.9.3.0
-- found 0.9.3.0 in filename of file in /nix/store/3axd91hc3vi45w0j8yw0qfgwip4cx9da-gtkdatabox-0.9.3.0
+`mkRenamedOptionModule` breaks error reporting of attempts to set nonexistent options.
+
+### Steps to reproduce
+
+1. Mistakenly set `virtualization.virtualbox.host.hardeningEnable = false;` in your `configuration.nix`
+2. Run the usual `nixos-rebuild switch`
+3. Check `/var/run/wrappers/bin`, expecting to *not* see the setuid wrappers for virtualbox there; instead, you *do* still see the setuid wrappers.
+
+Did you catch the mistake at step 1? I've been trying to debug this for a couple hours now, and I just now realized what I got wrong: I should have spelled "virtualization" as "virtualisation" (note the "s" instead of "z").
+
+Normally the module system would fail fast and loudly about setting a nonexistent option - you'd get a message along the lines of:
+
+    error: The option `blah' defined in `/home/cstrahan/src/nixos-config/configuration.nix' does not exist.
+    (use '--show-trace' to show detailed location information)
+
+
+However, this one line is responsible for this not happening:
+
+https://github.com/NixOS/nixpkgs/blob/341dd2a9ad49501cc4931174d087ba74c873a3b5/nixos/modules/rename.nix#L196
+
+It would appear that `mkRenamedOptionModule` has this behavior: you can specify any nonexistent options rooted under the renamed namespace ("virtualization", in this case), and the module system will silently ignore that you screwed up, rather than letting you know how/why/where you screwed up.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.80, NixOS, 18.03.git.cc4677c (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0pre5968_a6c0b773`
+ - channels(root): `"nixos-18.03pre120540.b8f7027360"`
+ - channels(cstrahan): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- pkgs/development/libraries/gtkdatabox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gtkdatabox/default.nix b/pkgs/development/libraries/gtkdatabox/default.nix
-index de5fd8343e3e..d074f51d3ca0 100644
---- a/pkgs/development/libraries/gtkdatabox/default.nix
-+++ b/pkgs/development/libraries/gtkdatabox/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, gtk2 }:
- 
- stdenv.mkDerivation rec {
--  name = "gtkdatabox-0.9.2.0";
-+  name = "gtkdatabox-0.9.3.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gtkdatabox/${name}.tar.gz";
--    sha256 = "0h20685bzw5j5h6mw8c6apbrbrd9w518c6xdhr55147px11nhnkl";
-+    sha256 = "1wigd4bdlrz4pma2l2wd3z8sx7pqmsvq845nya5vma9ibi96nhhz";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/36590
