@@ -1,42 +1,24 @@
-From: "xeji" <xeji@cat3.de>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darling-dmg: fix build with gcc7
-Date: Fri, 09 Mar 2018 19:46:52 +0000
-Message-ID: <36686.patch.468c5f4e2ad1@nixpkgs.nixlore.dev>
-In-Reply-To: <36686@nixpkgs.nixlore.dev>
-References: <36686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shairport-sync: 3.0.2 -> 3.1.7
+Date: Fri, 09 Mar 2018 19:47:11 +0000
+Message-ID: <36687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36686/commits/468c5f4e2ad1d72171701095b427f5f494ef87ec
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36687
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/darling-dmg/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/tools/filesystems/darling-dmg/default.nix b/pkgs/tools/filesystems/darling-dmg/default.nix
-index 9e640b18a924..e44d0d229052 100644
---- a/pkgs/tools/filesystems/darling-dmg/default.nix
-+++ b/pkgs/tools/filesystems/darling-dmg/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, fuse, zlib, bzip2, openssl, libxml2, icu } :
-+{ stdenv, fetchFromGitHub, fetchpatch, cmake, fuse, zlib, bzip2, openssl, libxml2, icu } :
- 
- stdenv.mkDerivation rec {
-   name = "darling-dmg-${version}";
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0x285p16zfnp0p6injw1frc8krif748sfgxhdd7gb75kz0dfbkrk";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/darlinghq/darling-dmg/commit/cbb0092264b5c5cf3e92d6c2de23f02d859ebf44.patch";
-+    sha256 = "05fhgn5c09f1rva6bvbq16nhlkblrhscbf69k04ajwdh7y98sw39";
-+     })
-+  ];
-+
-   buildInputs = [ cmake fuse openssl zlib bzip2 libxml2 icu ];
- 
-   meta = {
+- built on NixOS
+- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
+- found 3.1.7 with grep in /nix/store/8r3k0r8vf0wfpj14443pm1k0jddlnii2-shairport-sync-3.1.7
+- found 3.1.7 in filename of file in /nix/store/8r3k0r8vf0wfpj14443pm1k0jddlnii2-shairport-sync-3.1.7
+
+cc @lnl7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36687
+base-commit: a724fcc8657ebe00f1161d95c3b601392368e187
