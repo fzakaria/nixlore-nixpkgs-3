@@ -1,43 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] help2man: 1.47.5 -> 1.47.6
-Date: Fri, 09 Mar 2018 02:16:41 +0000
-Message-ID: <36593.patch.928dbcf01dfe@nixpkgs.nixlore.dev>
-In-Reply-To: <36593@nixpkgs.nixlore.dev>
-References: <36593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: 3.1.0 -> 3.2.5
+Date: Fri, 09 Mar 2018 02:16:52 +0000
+Message-ID: <36592.c371691409@nixpkgs.nixlore.dev>
+In-Reply-To: <36592@nixpkgs.nixlore.dev>
+References: <36592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36593/commits/928dbcf01dfe491ae0e9f3ff07ab46095e049c28
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36592#issuecomment-371691409
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36592&attempt_id=521a9e53-4b9f-46b2-a4fa-9d8b29ae6122)
 
-- built on NixOS
-- ran `/nix/store/3qw4v9wzqzk8kljaln8r0p7s0g8msyj2-help2man-1.47.6/bin/help2man --help` got 0 exit code
-- ran `/nix/store/3qw4v9wzqzk8kljaln8r0p7s0g8msyj2-help2man-1.47.6/bin/help2man --version` and found version 1.47.6
-- found 1.47.6 with grep in /nix/store/3qw4v9wzqzk8kljaln8r0p7s0g8msyj2-help2man-1.47.6
-- found 1.47.6 in filename of file in /nix/store/3qw4v9wzqzk8kljaln8r0p7s0g8msyj2-help2man-1.47.6
----
- pkgs/development/tools/misc/help2man/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
-index 6e341b577cfb..cdbdd8b2cf98 100644
---- a/pkgs/development/tools/misc/help2man/default.nix
-+++ b/pkgs/development/tools/misc/help2man/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, hostPlatform, fetchurl, perl, gettext, LocaleGettext, makeWrapper }:
- 
- stdenv.mkDerivation rec {
--  name = "help2man-1.47.5";
-+  name = "help2man-1.47.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/help2man/${name}.tar.xz";
--    sha256 = "1cb14kp380jzk1yi4i7x9d8qplc8c5mgcbgycgs9ggpx34jhp9kw";
-+    sha256 = "0vz4dlrvy4vc6l7w0a7n668pfa0rdm73wr2gar58wqranyah46yr";
-   };
- 
-   nativeBuildInputs = [ makeWrapper gettext LocaleGettext ];
+Partial log (click to expand)
+```
+/build/source/build/gzdoom.pk3 contains 671 files (updated 671)
+[100%] Built target gzdoom_pk3
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/pp4k92g17akg4gzkrmlx0qfsswax7046-gzdoom-3.2.5
+shrinking /nix/store/pp4k92g17akg4gzkrmlx0qfsswax7046-gzdoom-3.2.5/lib/gzdoom/gzdoom
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pp4k92g17akg4gzkrmlx0qfsswax7046-gzdoom-3.2.5/lib  /nix/store/pp4k92g17akg4gzkrmlx0qfsswax7046-gzdoom-3.2.5/bin
+patching script interpreter paths in /nix/store/pp4k92g17akg4gzkrmlx0qfsswax7046-gzdoom-3.2.5
+checking for references to /build in /nix/store/pp4k92g17akg4gzkrmlx0qfsswax7046-gzdoom-3.2.5...
+```
