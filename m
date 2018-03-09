@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 21.0.2 -> 21.0.3
-Date: Fri, 09 Mar 2018 12:15:54 +0000
-Message-ID: <36632.c371797192@nixpkgs.nixlore.dev>
-In-Reply-To: <36632@nixpkgs.nixlore.dev>
-References: <36632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixnote2: fix icon and version
+Date: Fri, 09 Mar 2018 12:18:49 +0000
+Message-ID: <36631.c371797734@nixpkgs.nixlore.dev>
+In-Reply-To: <36631@nixpkgs.nixlore.dev>
+References: <36631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36632#issuecomment-371797192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36631#issuecomment-371797734
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36632&attempt_id=4fde3768-bfb2-4d43-8e27-97c00bf1b332)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36631&attempt_id=f0bb9b57-894b-4f18-969f-27b41db964bd)
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/obs-plugins/obs-filters.so
-shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/obs-plugins/image-source.so
-shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/libobs.so.0
-shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib/libobsglad.so.0
-shrinking /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/share/obs/obs-plugins/obs-ffmpeg/ffmpeg-mux
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/lib  /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3/bin 
-patching script interpreter paths in /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3
-checking for references to /tmp/nix-build-obs-studio-21.0.3.drv-0 in /nix/store/f600v8k119a2l3hscik6xsbsvz3w4jx8-obs-studio-21.0.3...
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3yw5yrvpf81bfywkx5c4b0wybly30hz2-nixnote2-2.0.2
+shrinking /nix/store/3yw5yrvpf81bfywkx5c4b0wybly30hz2-nixnote2-2.0.2/bin/nixnote2
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3yw5yrvpf81bfywkx5c4b0wybly30hz2-nixnote2-2.0.2/bin
+patching script interpreter paths in /nix/store/3yw5yrvpf81bfywkx5c4b0wybly30hz2-nixnote2-2.0.2
+checking for references to /build in /nix/store/3yw5yrvpf81bfywkx5c4b0wybly30hz2-nixnote2-2.0.2...
 postPatchMkspecs
+postPatchMkspecs
+/nix/store/3yw5yrvpf81bfywkx5c4b0wybly30hz2-nixnote2-2.0.2
 ```
