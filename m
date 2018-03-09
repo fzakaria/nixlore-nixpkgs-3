@@ -1,15 +1,23 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 1.80 -> 1.82
-Date: Fri, 09 Mar 2018 13:04:01 +0000
-Message-ID: <36504.merged.1520600641@nixpkgs.nixlore.dev>
-In-Reply-To: <36504@nixpkgs.nixlore.dev>
-References: <36504@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install doesn't appear to idempotently set passwords
+Date: Fri, 09 Mar 2018 13:59:45 +0000
+Message-ID: <36493.c371819485@nixpkgs.nixlore.dev>
+In-Reply-To: <36493@nixpkgs.nixlore.dev>
+References: <36493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36504
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36493#issuecomment-371819485
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a346ee2b2fbc305dd1ce5ec1f8b0cf16663680be.
+This is expected behaviour:
+
+>If the option users.mutableUsers is true, the password defined in one of the three options will only be set when the user is created for the first time.
+
+Set users.mutableUsers to false if you want idempotency.
+
+>Another major problem is the fact that running nixos-install each time results in reinstalling everything
+
+This is a known bug in the installer #27307 which should be fixed by #34636.
