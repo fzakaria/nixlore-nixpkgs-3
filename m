@@ -1,42 +1,34 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "mdsib" <mdsib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hsqldb: 1.8.0.9 -> 2.4.0
-Date: Fri, 09 Mar 2018 02:49:04 +0000
-Message-ID: <36595.patch.d04b8206b7d1@nixpkgs.nixlore.dev>
-In-Reply-To: <36595@nixpkgs.nixlore.dev>
-References: <36595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] znc: 1.6.5 -> 1.6.6
+Date: Fri, 09 Mar 2018 02:56:41 +0000
+Message-ID: <36596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36595/commits/d04b8206b7d1b684ec00215eeaa1f889af085893
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36596
+X-GitHub-Login: mdsib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+###### Motivation for this change
+This version of znc fixes `--makepem` segfault. See the changelog here: [znc 1.6.6 changelog](https://github.com/znc/znc/releases/tag/znc-1.6.6)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 2.4.0 with grep in /nix/store/4179pxpwkjn7xk7rj0g538zjhsx9xzy1-hsqldb-2.4.0
+Additionally, this change keeps service's file configuration's `Version` up to date with znc's version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/java/hsqldb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/java/hsqldb/default.nix b/pkgs/development/libraries/java/hsqldb/default.nix
-index ad849a4d6d53..97ffcb647d62 100644
---- a/pkgs/development/libraries/java/hsqldb/default.nix
-+++ b/pkgs/development/libraries/java/hsqldb/default.nix
-@@ -2,12 +2,12 @@
- }:
- 
- stdenv.mkDerivation {
--  name = "hsqldb-1.8.0.9";
-+  name = "hsqldb-2.4.0";
-   builder = ./builder.sh;
- 
-   src = fetchurl {
-     url = mirror://sourceforge/hsqldb/hsqldb_1_8_0_9.zip;
--    sha256 = "e98d1d8bca15059f4ef4f0d3dde2d75778a5e1bbe8bc12abd4ec2cac39d5adec";
-+    sha256 = "1v5dslwsqb7csjmi5g78pghsay2pszidvlzhyi79y18mra5iv3g9";
-   };
- 
-   buildInputs = [ unzip
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36596
+base-commit: 8b097fc7f66a657467e566ea1c1ff94f66c5b03a
