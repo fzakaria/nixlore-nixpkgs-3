@@ -1,27 +1,29 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeblocks: 16.01 -> 17.12, fix build
-Date: Fri, 09 Mar 2018 20:03:02 +0000
-Message-ID: <36666.rc173553806@nixpkgs.nixlore.dev>
-In-Reply-To: <36666.patch.58b7f17a0f9e@nixpkgs.nixlore.dev>
-References: <36666@nixpkgs.nixlore.dev> <36666.patch.58b7f17a0f9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
+Date: Fri, 09 Mar 2018 20:06:14 +0000
+Message-ID: <36682.c371930861@nixpkgs.nixlore.dev>
+In-Reply-To: <36682@nixpkgs.nixlore.dev>
+References: <36682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36666#discussion_r173553806
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-371930861
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/codeblocks/default.nix b/pkgs/applications/editors/codeblocks/default.nix
-> @@ -6,12 +6,12 @@ with stdenv.lib;
-> [...]
-> -  version = "16.01";
-> +  version = "17.12";
->    pname = "codeblocks";
->  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/codeblocks/Sources/${version}/codeblocks_${version}.tar.gz";
-> -    sha256 = "00sskm91r20ywydwqwx6v7z3nwn9lyh5297c5wp3razldlh9vyrh";
-> +    url = "https://downloads.sourceforge.net/codeblocks/codeblocks_${version}.tar.xz";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36682&attempt_id=7210179b-1aa5-4250-b5d1-bbb85f5eff1c)
 
-I just tried again and it works now. Some transient failure I guess. Reverting back to original URL.
+Partial log (click to expand)
+```
+ man /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/share/man/man1/sbcl.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5
+shrinking /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/bin/sbcl
+gzipping man pages under /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/share/man/
+strip is /nix/store/fib7s4bkwwh54jz3b9yhb3sqmlcdks0n-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/lib  /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/bin
+patching script interpreter paths in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5
+checking for references to /build in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5...
+/nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5
+```
