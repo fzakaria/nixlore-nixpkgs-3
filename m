@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipelight: 0.2.8 -> 0.2.8.2
-Date: Fri, 09 Mar 2018 17:05:59 +0000
-Message-ID: <36671.patch.1e2c9fa78f79@nixpkgs.nixlore.dev>
-In-Reply-To: <36671@nixpkgs.nixlore.dev>
-References: <36671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imlib2: 1.4.10 -> 1.5.0
+Date: Fri, 09 Mar 2018 17:06:33 +0000
+Message-ID: <36598.c371876217@nixpkgs.nixlore.dev>
+In-Reply-To: <36598@nixpkgs.nixlore.dev>
+References: <36598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36671/commits/1e2c9fa78f79530dc234205995999149219535b9
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36598#issuecomment-371876217
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36598&attempt_id=7e885e82-de65-4ec0-8b26-d3dcc3c4b791)
 
-- built on NixOS
-- ran `/nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2/bin/pipelight-plugin --help` got 0 exit code
-- ran `/nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2/bin/pipelight-plugin --version` and found version 0.2.8.2
-- found 0.2.8.2 with grep in /nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2
-- found 0.2.8.2 in filename of file in /nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2
----
- pkgs/tools/misc/pipelight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/pipelight/default.nix b/pkgs/tools/misc/pipelight/default.nix
-index f5c15775777f..f39ee734d81d 100644
---- a/pkgs/tools/misc/pipelight/default.nix
-+++ b/pkgs/tools/misc/pipelight/default.nix
-@@ -9,13 +9,13 @@ let
- 
- in stdenv.mkDerivation rec {
- 
--  version = "0.2.8";
-+  version = "0.2.8.2";
- 
-   name = "pipelight-${version}";
- 
-   src = fetchurl {
-     url = "https://bitbucket.org/mmueller2012/pipelight/get/v${version}.tar.gz";
--    sha256 = "1i440rf22fmd2w86dlm1mpi3nb7410rfczc0yldnhgsvp5p3sm5f";
-+    sha256 = "1kyy6knkr42k34rs661r0f5sf6l1s2jdbphdg89n73ynijqmzjhk";
-   };
- 
-   buildInputs = [ wine_custom libX11 libGLU_combined curl ];
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/dxr7cpl46lha9w50zkkd9mgkm2zqdf1j-xmlto-0.0.28.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/fmaphj53ck5l9y0mp1l1wz6xdf2vriz8-giflib-5.1.4.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/7bn7cd03s41yagg8sy8ikw6f1vcq0k7v-libX11-1.6.5.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/bbjd6r31z77wk0m30ifaglwfs8z0xs5f-libXext-1.3.3.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/im94v28vnip888vjz4imsjk2ka906bi0-libXrender-0.9.10.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/gvzsi4mjvmlhq43l3v82fvsqnn2yy83y-libXt-1.1.5.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/ff3p6fcx6ad3p2f6nfh8pg9q046w82cj-libXft-2.3.2.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/c22s97i3xwyvly4vr23hwj68vs40xb3j-xlibs-wrapper.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/js4kxdyw5qv4j8rziiwvifya5xrd2w01-imlib2-1.5.0.drv': 8 dependencies couldn't be built
+error: build of '/nix/store/js4kxdyw5qv4j8rziiwvifya5xrd2w01-imlib2-1.5.0.drv' failed
+```
