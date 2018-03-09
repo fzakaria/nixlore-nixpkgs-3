@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipelight: 0.2.8 -> 0.2.8.2
-Date: Fri, 09 Mar 2018 17:05:58 +0000
-Message-ID: <36671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipelight: 0.2.8 -> 0.2.8.2
+Date: Fri, 09 Mar 2018 17:05:59 +0000
+Message-ID: <36671.patch.1e2c9fa78f79@nixpkgs.nixlore.dev>
+In-Reply-To: <36671@nixpkgs.nixlore.dev>
+References: <36671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36671/commits/1e2c9fa78f79530dc234205995999149219535b9
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,9 +19,27 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2/bin/pipelight-plugin --version` and found version 0.2.8.2
 - found 0.2.8.2 with grep in /nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2
 - found 0.2.8.2 in filename of file in /nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2
-
-cc @svenkeidel
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36671
-base-commit: ed3ad74a4862f4c97be6f1ff01185416eecaea41
+ pkgs/tools/misc/pipelight/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pipelight/default.nix b/pkgs/tools/misc/pipelight/default.nix
+index f5c15775777f..f39ee734d81d 100644
+--- a/pkgs/tools/misc/pipelight/default.nix
++++ b/pkgs/tools/misc/pipelight/default.nix
+@@ -9,13 +9,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+ 
+-  version = "0.2.8";
++  version = "0.2.8.2";
+ 
+   name = "pipelight-${version}";
+ 
+   src = fetchurl {
+     url = "https://bitbucket.org/mmueller2012/pipelight/get/v${version}.tar.gz";
+-    sha256 = "1i440rf22fmd2w86dlm1mpi3nb7410rfczc0yldnhgsvp5p3sm5f";
++    sha256 = "1kyy6knkr42k34rs661r0f5sf6l1s2jdbphdg89n73ynijqmzjhk";
+   };
+ 
+   buildInputs = [ wine_custom libX11 libGLU_combined curl ];
