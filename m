@@ -1,96 +1,24 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eclipse: jdk8 -> jdk9
-Date: Fri, 09 Mar 2018 22:39:40 +0000
-Message-ID: <36703.patch.c91ffeafcc47@nixpkgs.nixlore.dev>
-In-Reply-To: <36703@nixpkgs.nixlore.dev>
-References: <36703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tini: 0.16.1 -> 0.17.0
+Date: Fri, 09 Mar 2018 22:39:54 +0000
+Message-ID: <36704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36703/commits/c91ffeafcc47f2eae4ea1214622be4c0dca63e81
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36704
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in combination with the parent commit that makes jdk9 use gtk3, this
-lets us get onto a current webkitgtk.
+Semi-automatic update. These checks were done:
 
-since the current version of webkitgtk is still receiving security
-updates, this also reverts 49ea0e27363e5ab5cb3b4e86f6531e799e43dabd
-"eclipse: Do not use webkitgtk2 by default".
+- built on NixOS
+- ran `/nix/store/p41wb0fqnvn4bx6jjs7hs98xlrzp8s79-tini-0.17.0/bin/tini -h` got 0 exit code
+- ran `/nix/store/p41wb0fqnvn4bx6jjs7hs98xlrzp8s79-tini-0.17.0/bin/tini --version` and found version 0.17.0
+- ran `/nix/store/p41wb0fqnvn4bx6jjs7hs98xlrzp8s79-tini-0.17.0/bin/tini -h` and found version 0.17.0
+- found 0.17.0 with grep in /nix/store/p41wb0fqnvn4bx6jjs7hs98xlrzp8s79-tini-0.17.0
+- found 0.17.0 in filename of file in /nix/store/p41wb0fqnvn4bx6jjs7hs98xlrzp8s79-tini-0.17.0
+
 ---
- pkgs/applications/editors/eclipse/build-eclipse.nix | 8 ++++----
- pkgs/applications/editors/eclipse/default.nix       | 6 +++---
- pkgs/top-level/all-packages.nix                     | 4 +++-
- 3 files changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/editors/eclipse/build-eclipse.nix b/pkgs/applications/editors/eclipse/build-eclipse.nix
-index 23e4449ee2eb..a26d380ec1df 100644
---- a/pkgs/applications/editors/eclipse/build-eclipse.nix
-+++ b/pkgs/applications/editors/eclipse/build-eclipse.nix
-@@ -1,5 +1,5 @@
- { stdenv, makeDesktopItem, freetype, fontconfig, libX11, libXrender
--, zlib, jdk, glib, gtk2, libXtst, gsettings-desktop-schemas, webkitgtk24x-gtk2
-+, zlib, jdk, glib, gtk3, libXtst, gsettings-desktop-schemas, webkitgtk
- , makeWrapper, ... }:
- 
- { name, src ? builtins.getAttr stdenv.system sources, sources ? null, description }:
-@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [
--    fontconfig freetype glib gsettings-desktop-schemas gtk2 jdk libX11
-+    fontconfig freetype glib gsettings-desktop-schemas gtk3 jdk libX11
-     libXrender libXtst makeWrapper zlib
--  ] ++ stdenv.lib.optional (webkitgtk24x-gtk2 != null) webkitgtk24x-gtk2;
-+  ] ++ stdenv.lib.optional (webkitgtk != null) webkitgtk;
- 
-   buildCommand = ''
-     # Unpack tarball.
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
- 
-     makeWrapper $out/eclipse/eclipse $out/bin/eclipse \
-       --prefix PATH : ${jdk}/bin \
--      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath ([ glib gtk2 libXtst ] ++ stdenv.lib.optional (webkitgtk24x-gtk2 != null) webkitgtk24x-gtk2)} \
-+      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath ([ glib gtk3 libXtst ] ++ stdenv.lib.optional (webkitgtk != null) webkitgtk)} \
-       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
-       --add-flags "-configuration \$HOME/.eclipse/''${productId}_$productVersion/configuration"
- 
-diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index c69686a0967d..31261d6fffdb 100644
---- a/pkgs/applications/editors/eclipse/default.nix
-+++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, makeDesktopItem, makeWrapper
- , freetype, fontconfig, libX11, libXext, libXrender, zlib
--, glib, gtk2, libXtst, jdk, gsettings-desktop-schemas
--, webkitgtk24x-gtk2 ? null  # for internal web browser
-+, glib, gtk3, libXtst, jdk, gsettings-desktop-schemas
-+, webkitgtk ? null # for internal web browser
- , buildEnv, writeText, runCommand
- , callPackage
- }:
-@@ -15,7 +15,7 @@ rec {
- 
-   buildEclipse = import ./build-eclipse.nix {
-     inherit stdenv makeDesktopItem freetype fontconfig libX11 libXrender zlib
--            jdk glib gtk2 libXtst gsettings-desktop-schemas webkitgtk24x-gtk2
-+            jdk glib gtk3 libXtst gsettings-desktop-schemas webkitgtk
-             makeWrapper;
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98001c416fae..9ce369351cdc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15035,7 +15035,9 @@ with pkgs;
- 
-   eaglemode = callPackage ../applications/misc/eaglemode { };
- 
--  eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse { webkitgtk24x-gtk2 = null; });
-+  eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse {
-+    jdk = jdk9;
-+  });
- 
-   ecs-agent = callPackage ../applications/virtualization/ecs-agent { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/36704
+base-commit: 3ab34a01e073a766002665c01a19df8f8a7ae876
