@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeorion: fix build
-Date: Fri, 09 Mar 2018 19:39:45 +0000
-Message-ID: <36659.c371924010@nixpkgs.nixlore.dev>
-In-Reply-To: <36659@nixpkgs.nixlore.dev>
-References: <36659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcc: 3.6.0 -> 3.7.0
+Date: Fri, 09 Mar 2018 19:39:47 +0000
+Message-ID: <36685.c371924017@nixpkgs.nixlore.dev>
+In-Reply-To: <36685@nixpkgs.nixlore.dev>
+References: <36685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36659#issuecomment-371924010
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36685#issuecomment-371924017
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, the upstream patch didn't apply properly (and caused build failures), so I patched the stuff manually for the stable version (the fix is in upstream only available for `unstable-master`)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36685&attempt_id=69a92f53-b640-412b-aaf2-4e26d1ddaeeb)
+
+Partial log (click to expand)
+```
+Package ‘sdcc-3.7.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/compilers/sdcc/default.nix:20 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
