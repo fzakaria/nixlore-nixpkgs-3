@@ -1,29 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.2.5 -> 3.3.0
-Date: Fri, 09 Mar 2018 17:42:58 +0000
-Message-ID: <36674.c371887425@nixpkgs.nixlore.dev>
-In-Reply-To: <36674@nixpkgs.nixlore.dev>
-References: <36674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmsu: disable for darwin
+Date: Fri, 09 Mar 2018 17:49:50 +0000
+Message-ID: <36677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36674#issuecomment-371887425
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36677
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36674&attempt_id=f86dcdc6-8c7f-43ba-94e9-4fbeb74aaadc)
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/libexec  /nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/bin  /nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/sbin
-patching script interpreter paths in /nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0
-/nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/libexec/postfix/.postfix-script-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/libexec/postfix/.post-install-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/libexec/postfix/postfix-tls-script: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/libexec/postfix/postfix-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/libexec/postfix/postmulti-script: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0...
-moving /nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/sbin/* to /nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0/bin
-/nix/store/yf40v3dlpdzfl3a4xvh962i85h0x0ld4-postfix-3.3.0
-```
+Fix #36346.
+###### Motivation for this change
+Disabling for darwin until a solution comes about for osxfuse.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36677
+base-commit: 36fd5663722ee504049bce543df7bc8a5092c0ef
