@@ -1,44 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librime: 1.2.9 -> 1.2.10
-Date: Fri, 09 Mar 2018 06:57:40 +0000
-Message-ID: <36610.patch.81aed5c01766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime: 1.2.9 -> 1.2.10
+Date: Fri, 09 Mar 2018 07:06:55 +0000
+Message-ID: <36610.c371731513@nixpkgs.nixlore.dev>
 In-Reply-To: <36610@nixpkgs.nixlore.dev>
 References: <36610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36610/commits/81aed5c01766a7e481b838eb300858821a65ab5b
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36610#issuecomment-371731513
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36610&attempt_id=0f2291a8-3113-4b73-ab42-be7097cd5950)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 1.2.10 with grep in /nix/store/i14qrs2nf387q4b0pcxw0jdn2fjvd2nd-librime-1.2.10
-- found 1.2.10 in filename of file in /nix/store/i14qrs2nf387q4b0pcxw0jdn2fjvd2nd-librime-1.2.10
----
- pkgs/development/libraries/librime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partial log (click to expand)
+```
+Package ‘opencc-1.0.5’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/text/opencc/default.nix:23 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
-index a8877bdb2da9..34b555b792e9 100644
---- a/pkgs/development/libraries/librime/default.nix
-+++ b/pkgs/development/libraries/librime/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "librime-${version}";
--  version = "1.2.9";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "rime";
-     repo = "librime";
-     rev = "rime-${version}";
--    sha256 = "14jgnfm61ynm086x9v7wfmv2p14h0qp8lq4d2jqm21n821jsraj6";
-+    sha256 = "1dah5clq3x8lrr2fyacyj4s4kicqaah2q6qm93l1621nm5qj3k1j";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
