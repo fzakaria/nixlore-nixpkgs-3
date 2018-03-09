@@ -1,31 +1,26 @@
-From: "Eli Flanagan" <eflanagan@innovu.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmsu: disable for darwin
+Subject: [PATCH 0/1] qpdf: 7.1.1 -> 8.0.0
 Date: Fri, 09 Mar 2018 17:49:51 +0000
-Message-ID: <36677.patch.4d1f618b18fe@nixpkgs.nixlore.dev>
-In-Reply-To: <36677@nixpkgs.nixlore.dev>
-References: <36677@nixpkgs.nixlore.dev>
+Message-ID: <36678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36677/commits/4d1f618b18fe3ca6d5f37068732af7d136f2cced
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36678
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling until a solution comes about for osxfuse.
----
- pkgs/tools/filesystems/tmsu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/tools/filesystems/tmsu/default.nix b/pkgs/tools/filesystems/tmsu/default.nix
-index 89e5c0f35f05..359653465059 100644
---- a/pkgs/tools/filesystems/tmsu/default.nix
-+++ b/pkgs/tools/filesystems/tmsu/default.nix
-@@ -56,6 +56,6 @@ stdenv.mkDerivation rec {
-     description = "A tool for tagging your files using a virtual filesystem";
-     maintainers = with maintainers; [ pSub ];
-     license     = licenses.gpl3;
--    platforms   = platforms.all;
-+    platforms   = platforms.linux;
-   };
- }
+- built on NixOS
+- ran `/nix/store/788zbmljyhaj8y93k7q5lqpah0c9pcz0-qpdf-8.0.0/bin/fix-qdf --version` and found version 8.0.0
+- ran `/nix/store/788zbmljyhaj8y93k7q5lqpah0c9pcz0-qpdf-8.0.0/bin/qpdf --help` got 0 exit code
+- ran `/nix/store/788zbmljyhaj8y93k7q5lqpah0c9pcz0-qpdf-8.0.0/bin/qpdf --version` and found version 8.0.0
+- found 8.0.0 with grep in /nix/store/788zbmljyhaj8y93k7q5lqpah0c9pcz0-qpdf-8.0.0
+- found 8.0.0 in filename of file in /nix/store/788zbmljyhaj8y93k7q5lqpah0c9pcz0-qpdf-8.0.0
+
+cc @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36678
+base-commit: 36fd5663722ee504049bce543df7bc8a5092c0ef
