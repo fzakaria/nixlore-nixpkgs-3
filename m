@@ -1,29 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipelight: 0.2.8 -> 0.2.8.2
-Date: Fri, 09 Mar 2018 17:15:52 +0000
-Message-ID: <36671.c371879212@nixpkgs.nixlore.dev>
-In-Reply-To: <36671@nixpkgs.nixlore.dev>
-References: <36671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nix: Replace busybox-sandbox-shell with Bash
+Date: Fri, 09 Mar 2018 17:16:56 +0000
+Message-ID: <36669.c371879517@nixpkgs.nixlore.dev>
+In-Reply-To: <36669@nixpkgs.nixlore.dev>
+References: <36669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36671#issuecomment-371879212
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36669#issuecomment-371879517
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36671&attempt_id=018d7581-27b1-4182-9572-32f96f9ee16f)
+Of course, killing `/bin/sh` is also a cat-and-mouse, at some point we will find some programming languages have standard library assuming existence of both `/bin/sh` and `/usr/bin/env`…
 
-Partial log (click to expand)
-```
-shrinking /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2/lib/pipelight/libpipelight-widevine.so
-shrinking /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2/lib/pipelight/libpipelight-silverlight4.so
-shrinking /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2/share/pipelight/pluginloader.exe
-shrinking /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2/share/pipelight/winecheck.exe
-gzipping man pages under /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2/lib  /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2/bin 
-patching script interpreter paths in /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2
-checking for references to /tmp/nix-build-pipelight-0.2.8.2.drv-0 in /nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2...
-/nix/store/sz5k31z1y93w4qq9jn4vcydz9vz2zcad-pipelight-0.2.8.2
-```
+Should we put `patchShebangs` over source into default unpack phase? I am not sure what is a proper fix for `system()` given setuid binaries (and relative ease of proper escaping, so a setuid binary using `system()` might not be completely broken yet).
