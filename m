@@ -1,36 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdwarf: 20170709 -> 20180129
-Date: Fri, 09 Mar 2018 05:34:45 +0000
-Message-ID: <36606.patch.22eeed806b8b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: 20170709 -> 20180129
+Date: Fri, 09 Mar 2018 05:41:41 +0000
+Message-ID: <36606.c371719239@nixpkgs.nixlore.dev>
 In-Reply-To: <36606@nixpkgs.nixlore.dev>
 References: <36606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36606/commits/22eeed806b8b2aea42fbe7f8263002f8697abeea
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36606#issuecomment-371719239
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36606&attempt_id=694645de-8651-4710-9dc8-8d05632cd6e2)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 20180129 in filename of file in /nix/store/42rw668b8h1zk4dvwlbdrknaf7vadlk5-libdwarf-20180129
----
- pkgs/development/libraries/libdwarf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Partial log (click to expand)
+```
+Package ‘libdwarf-20180129’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/libraries/libdwarf/default.nix:17 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
-index 4bb91878bd35..5786c0f51ed5 100644
---- a/pkgs/development/libraries/libdwarf/default.nix
-+++ b/pkgs/development/libraries/libdwarf/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, libelf }:
- 
- let
--  version = "20170709";
-+  version = "20180129";
-   src = fetchurl {
-     url = "http://www.prevanders.net/libdwarf-${version}.tar.gz";
-     sha512 = "afff6716ef1af5d8aae2b887f36b9a6547fb576770bc6f630b82725ed1e59cbd"
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
