@@ -1,45 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput-gestures: 2.32 -> 2.33
-Date: Fri, 09 Mar 2018 06:17:04 +0000
-Message-ID: <36608.patch.4b6498afc2b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput-gestures: 2.32 -> 2.33
+Date: Fri, 09 Mar 2018 06:25:03 +0000
+Message-ID: <36608.c371725130@nixpkgs.nixlore.dev>
 In-Reply-To: <36608@nixpkgs.nixlore.dev>
 References: <36608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36608/commits/4b6498afc2b47237eb7cff21a08688e6f1b47ad1
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36608#issuecomment-371725130
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36608&attempt_id=8c8c499d-6c61-48dc-84f2-4622cc1a6c4a)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 2.33 with grep in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33
-- found 2.33 in filename of file in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33
----
- pkgs/tools/inputmethods/libinput-gestures/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/inputmethods/libinput-gestures/default.nix b/pkgs/tools/inputmethods/libinput-gestures/default.nix
-index e58cabc6791a..31a7098e08d6 100644
---- a/pkgs/tools/inputmethods/libinput-gestures/default.nix
-+++ b/pkgs/tools/inputmethods/libinput-gestures/default.nix
-@@ -5,14 +5,14 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "libinput-gestures";
--  version = "2.32";
-+  version = "2.33";
-   name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "bulletmark";
-     repo = "libinput-gestures";
-     rev = version;
--    sha256 = "1by6sabx0s8sd9w5675gc26q7yccxnxxsjg4dqlb6nbs0vcg81s7";
-+    sha256 = "0a4zq880da1rn0mxn1sq4cp6zkw4bfslr0vjczkbj4immjrj422j";
-   };
-   patches = [
-     ./0001-hardcode-name.patch
+Partial log (click to expand)
+```
+install: creating directory '/nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33/share/doc/libinput-gestures'
+'README.md' -> '/nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33/share/doc/libinput-gestures/README.md'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33/bin 
+patching script interpreter paths in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33
+/nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33/bin/libinput-gestures-setup: interpreter directive changed from "/bin/bash" to "/nix/store/zqh3l3lyw32q1ayb15bnvg9f24j5v2p0-bash-4.4-p12/bin/bash"
+checking for references to /tmp/nix-build-libinput-gestures-2.33.drv-0 in /nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33...
+/nix/store/axjjpwcbb3s56m0fk68y8w8vji56f2a5-libinput-gestures-2.33
+```
