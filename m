@@ -1,67 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mypy: 0.560 -> 0.570
-Date: Fri, 09 Mar 2018 10:12:35 +0000
-Message-ID: <36624.patch.4593b2940140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypy: 0.560 -> 0.570
+Date: Fri, 09 Mar 2018 10:20:02 +0000
+Message-ID: <36624.c371772773@nixpkgs.nixlore.dev>
 In-Reply-To: <36624@nixpkgs.nixlore.dev>
 References: <36624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36624/commits/4593b294014045b36f1d3a2395d665ed826d1930
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36624#issuecomment-371772773
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36624&attempt_id=3d2894b6-7c75-4113-b273-6a29e2c482bd)
 
-- built on NixOS
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.dmypy-wrapped -h` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.dmypy-wrapped --help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.dmypy-wrapped help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/dmypy -h` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/dmypy --help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/dmypy help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.mypy-wrapped -h` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.mypy-wrapped --help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.mypy-wrapped -V` and found version 0.570
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.mypy-wrapped --version` and found version 0.570
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/mypy -h` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/mypy --help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/mypy -V` and found version 0.570
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/mypy --version` and found version 0.570
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.stubgen-wrapped -h` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.stubgen-wrapped --help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.stubgen-wrapped help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.stubgen-wrapped version` and found version 0.570
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/.stubgen-wrapped help` and found version 0.570
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/stubgen -h` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/stubgen --help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/stubgen help` got 0 exit code
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/stubgen version` and found version 0.570
-- ran `/nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570/bin/stubgen help` and found version 0.570
-- found 0.570 with grep in /nix/store/ml19prlfk05s39z9252ppjs31ryjfn36-mypy-0.570
----
- pkgs/development/tools/mypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/mypy/default.nix b/pkgs/development/tools/mypy/default.nix
-index f06f9c6828c8..7e8725745c2e 100644
---- a/pkgs/development/tools/mypy/default.nix
-+++ b/pkgs/development/tools/mypy/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonApplication rec {
-   pname = "mypy";
--  version = "0.560";
-+  version = "0.570";
- 
-   # Tests not included in pip package.
-   doCheck = false;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1jja0xlwqajxzab8sabiycax8060zikg89dnl9a7lkqcrwprl35x";
-+    sha256 = "09cz0h4d6xcdqlchw080nkjlwki3mgjrlvfnj5hxxwi3cgv9imw3";
-   };
- 
-   propagatedBuildInputs = [ lxml typed-ast psutil ];
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/lib  /nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/bin
+patching script interpreter paths in /nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570
+/nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/lib/mypy/typeshed/tests/mypy_selftest.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/9yr86q335k2k5ccznfcxsw0dq11zrwsw-python3-3.6.4/bin/python3"
+/nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/lib/mypy/typeshed/tests/mypy_test.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/9yr86q335k2k5ccznfcxsw0dq11zrwsw-python3-3.6.4/bin/python3"
+/nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/lib/mypy/typeshed/tests/pytype_test.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9yr86q335k2k5ccznfcxsw0dq11zrwsw-python3-3.6.4/bin/python"
+checking for references to /build in /nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570...
+wrapping `/nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/bin/stubgen'...
+wrapping `/nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/bin/mypy'...
+wrapping `/nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570/bin/dmypy'...
+/nix/store/v5ql72h9wf6k01a964s258mpcjjkaszq-mypy-0.570
+```
