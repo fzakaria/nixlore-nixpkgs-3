@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosquitto: 1.4.14 -> 1.4.15
-Date: Fri, 09 Mar 2018 09:01:34 +0000
-Message-ID: <36618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosquitto: 1.4.14 -> 1.4.15
+Date: Fri, 09 Mar 2018 09:01:35 +0000
+Message-ID: <36618.patch.a28a2e382970@nixpkgs.nixlore.dev>
+In-Reply-To: <36618@nixpkgs.nixlore.dev>
+References: <36618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36618/commits/a28a2e382970fb94a4e07b09946aafe799b5f391
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,27 @@ Semi-automatic update. These checks were done:
 - Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
 - found 1.4.15 with grep in /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15
 - found 1.4.15 in filename of file in /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36618
-base-commit: bea585cf420f7744441d6c7297fafb9401bd3c6d
+ pkgs/servers/mqtt/mosquitto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+index c157064fcb2b..bce69370d2bd 100644
+--- a/pkgs/servers/mqtt/mosquitto/default.nix
++++ b/pkgs/servers/mqtt/mosquitto/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mosquitto";
+-  version = "1.4.14";
++  version = "1.4.15";
+ 
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "http://mosquitto.org/files/source/mosquitto-${version}.tar.gz";
+-    sha256 = "1la2577h7hcyj7lq26vizj0sh2zmi9m7nbxjp3aalayi66kiysqm";
++    sha256 = "10wsm1n4y61nz45zwk4zjhvrfd86r2cq33370m5wjkivb8j3wfvx";
+   };
+ 
+   buildInputs = [ openssl libuuid libwebsockets c-ares libuv ]
