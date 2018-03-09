@@ -1,33 +1,30 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add platforms attribute to umockdev
-Date: Fri, 09 Mar 2018 23:48:42 +0000
-Message-ID: <36709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add platforms attribute to umockdev
+Date: Fri, 09 Mar 2018 23:48:43 +0000
+Message-ID: <36709.patch.514accad2eb3@nixpkgs.nixlore.dev>
+In-Reply-To: <36709@nixpkgs.nixlore.dev>
+References: <36709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36709/commits/514accad2eb3e79f736f2605dc53dc4fdcc8a6d6
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See #36707 to observe that the build fails. It depends on linux specific packages such as systemd.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/umockdev/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36709
-base-commit: 3ab34a01e073a766002665c01a19df8f8a7ae876
+diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+index a0936310c42f..ccf5652b315c 100644
+--- a/pkgs/development/libraries/umockdev/default.nix
++++ b/pkgs/development/libraries/umockdev/default.nix
+@@ -21,5 +21,6 @@ stdenv.mkDerivation rec {
+     description = "Mock hardware devices for creating unit tests";
+     license = licenses.lgpl2;
+     maintainers = [ maintainers.ndowens ];
++    platforms = with platforms; linux;
+   };
+ }
