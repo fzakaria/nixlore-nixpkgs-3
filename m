@@ -1,44 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 27.7.2 -> 27.8.0
-Date: Fri, 09 Mar 2018 15:06:08 +0000
-Message-ID: <36656.patch.46a5e72b89d6@nixpkgs.nixlore.dev>
-In-Reply-To: <36656@nixpkgs.nixlore.dev>
-References: <36656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: 0.23.9 -> 0.23.10
+Date: Fri, 09 Mar 2018 15:12:14 +0000
+Message-ID: <36653.c371840117@nixpkgs.nixlore.dev>
+In-Reply-To: <36653@nixpkgs.nixlore.dev>
+References: <36653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36656/commits/46a5e72b89d63d1fb45b04c7f542e24010682a6e
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36653#issuecomment-371840117
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36653&attempt_id=266c070e-2618-4682-b35f-dca5e843fb08)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 27.8.0 with grep in /nix/store/vqardwl9d7s3wdgapj4ybzrgpw5w3671-palemoon-27.8.0
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index ae7165a867ce..58aa0f477ed8 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "palemoon-${version}";
--  version = "27.7.2";
-+  version = "27.8.0";
- 
-   src = fetchFromGitHub {
-     name   = "palemoon-src";
-     owner  = "MoonchildProductions";
-     repo   = "Pale-Moon";
-     rev    = version + "_Release";
--    sha256 = "19ki6gp6bhcvhjnclalviiyp93mqsgc22xjl0gm9x5y4sxdb5wlq";
-+    sha256 = "0b08rzn50jg59rnjzx6dvsmj5dikfjipnmvhpkimvr38v8q7wdar";
-   };
- 
-   desktopItem = makeDesktopItem {
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/vzk2mkxy79mwwpsqc5nil7xmc0lsbm2v-p11-kit-0.23.10
+/nix/store/vzk2mkxy79mwwpsqc5nil7xmc0lsbm2v-p11-kit-0.23.10/libexec/p11-kit/trust-extract-compat: interpreter directive changed from "/bin/sh" to "/nix/store/vv3xi0yh8wfl8j2dd6nj5p7adskpgbdp-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-p11-kit-0.23.10.drv-0 in /nix/store/vzk2mkxy79mwwpsqc5nil7xmc0lsbm2v-p11-kit-0.23.10...
+shrinking RPATHs of ELF executables and libraries in /nix/store/6n5jl8v6lv0ahpnhqz5m2yrznlr5c225-p11-kit-0.23.10-dev
+shrinking /nix/store/6n5jl8v6lv0ahpnhqz5m2yrznlr5c225-p11-kit-0.23.10-dev/bin/p11-kit
+shrinking /nix/store/6n5jl8v6lv0ahpnhqz5m2yrznlr5c225-p11-kit-0.23.10-dev/bin/trust
+strip is /nix/store/y2z2g4n8dsv0isjq36cjn9ldp8h9z3gs-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6n5jl8v6lv0ahpnhqz5m2yrznlr5c225-p11-kit-0.23.10-dev/lib  /nix/store/6n5jl8v6lv0ahpnhqz5m2yrznlr5c225-p11-kit-0.23.10-dev/bin 
+patching script interpreter paths in /nix/store/6n5jl8v6lv0ahpnhqz5m2yrznlr5c225-p11-kit-0.23.10-dev
+checking for references to /tmp/nix-build-p11-kit-0.23.10.drv-0 in /nix/store/6n5jl8v6lv0ahpnhqz5m2yrznlr5c225-p11-kit-0.23.10-dev...
+```
