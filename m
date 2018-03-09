@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-buffer: make eshell-path-env be inherited
-Date: Thu, 08 Mar 2018 23:35:20 +0000
-Message-ID: <35022.merged.1520552120@nixpkgs.nixlore.dev>
-In-Reply-To: <35022@nixpkgs.nixlore.dev>
-References: <35022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squashfuse : init at unstable-2018-02-20
+Date: Fri, 09 Mar 2018 21:28:04 +0000
+Message-ID: <35042.c371950060@nixpkgs.nixlore.dev>
+In-Reply-To: <35042@nixpkgs.nixlore.dev>
+References: <35042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35022
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35042#issuecomment-371950060
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5e28a554e6b1fde424af8b7834bcfccf49a9abd.
+@GrahamcOfBorg build squashfuse
