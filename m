@@ -1,42 +1,37 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpfr: 3.1.6 -> 4.0.1
-Date: Fri, 09 Mar 2018 09:40:14 +0000
-Message-ID: <36620.patch.efdf91d51cac@nixpkgs.nixlore.dev>
-In-Reply-To: <36620@nixpkgs.nixlore.dev>
-References: <36620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
+Date: Fri, 09 Mar 2018 09:43:15 +0000
+Message-ID: <36621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36620/commits/efdf91d51cac9021830f3b1b1de3bbc1d58cced1
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+###### Motivation for this change
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 4.0.1 with grep in /nix/store/gpsg0bpw02hpc8hddjnirpnvsp7n4ak8-mpfr-4.0.1
-- found 4.0.1 in filename of file in /nix/store/gpsg0bpw02hpc8hddjnirpnvsp7n4ak8-mpfr-4.0.1
+Rapid Photo Downloader is a quick and simple to use photo importer.
+
+###### Things done
+
+Add a few python packages needed for `rapid-photo-downloader`.
+
+Currently, `libgudev` is manually overridden for `rapid-photo-downloader` to be built with `gobjectIntrospection`. It's probably better to wait for #35335 to be merged.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/mpfr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mpfr/default.nix b/pkgs/development/libraries/mpfr/default.nix
-index 4aac5a927092..98de1eb6a356 100644
---- a/pkgs/development/libraries/mpfr/default.nix
-+++ b/pkgs/development/libraries/mpfr/default.nix
-@@ -3,11 +3,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "mpfr-3.1.6";
-+  name = "mpfr-4.0.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/mpfr/${name}.tar.xz";
--    sha256 = "0l598h9klpgkz2bp0rxiqb90mkqh9f2f81n5rpy191j00hdaqqks";
-+    sha256 = "0vp1lrc08gcmwdaqck6bpzllkrykvp06vz5gnqpyw0v3h9h4m1v7";
-   };
- 
-   outputs = [ "out" "dev" "doc" "info" ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36621
+base-commit: d8fff2cc0e7d85552903384217b2bb0b44cfbbe6
