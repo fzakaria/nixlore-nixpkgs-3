@@ -1,65 +1,66 @@
 From: "Adam Washington" <adam.washington@stfc.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackage.bumps: init at 0.7.6
-Date: Fri, 09 Mar 2018 12:31:50 +0000
-Message-ID: <36636.patch.242e37800b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.sasmodels: init at 0.96
+Date: Fri, 09 Mar 2018 12:31:51 +0000
+Message-ID: <36636.patch.005db8f0c275@nixpkgs.nixlore.dev>
 In-Reply-To: <36636@nixpkgs.nixlore.dev>
 References: <36636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36636/commits/242e37800b2968380212211af62b1c18e2ad74c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36636/commits/005db8f0c27565e2f3c8826a0b9d177590d951fa
 X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is required by SasView, which will be added in a later commit.
+Sasmodels provides a library of small angle scattering calculations
+that are needed by Sasview, which will be added in my next commit.
 ---
- .../python-modules/bumps/default.nix          | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
+ .../python-modules/sasmodels/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/bumps/default.nix
+ create mode 100644 pkgs/development/python-modules/sasmodels/default.nix
 
-diff --git a/pkgs/development/python-modules/bumps/default.nix b/pkgs/development/python-modules/bumps/default.nix
+diff --git a/pkgs/development/python-modules/sasmodels/default.nix b/pkgs/development/python-modules/sasmodels/default.nix
 new file mode 100644
-index 000000000000..f7ba5f3626c1
+index 000000000000..c6570aa73efc
 --- /dev/null
-+++ b/pkgs/development/python-modules/bumps/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six}:
++++ b/pkgs/development/python-modules/sasmodels/default.nix
+@@ -0,0 +1,23 @@
++{fetchgit, licenses, buildPythonPackage, pytest, numpy, scipy, matplotlib, docutils}:
 +
 +buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "bumps";
-+  version = "0.7.6";
++  name = "sasmodels-${version}";
++  version = "0.96";
 +
-+  propagatedBuildInputs = [six];
++  propagatedBuildInputs = [docutils matplotlib numpy pytest scipy];
 +
-+  # Bumps does not provide its own tests.py, so the test
-+  # always fails
-+  doCheck = false;
++  preCheck = ''export HOME=$(mktemp -d)'';
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1ahzw8ls9wsz2ks668s15zskyykib52fhi07mg50hp7lw9avqb5k";
++  src = fetchgit {
++    url = "https://github.com/SasView/sasmodels.git";
++    rev = "v${version}";
++    sha256 = "11qaaqdc23qzb75zs48fkypksmcb332vl0pkjqr5bijxxymgm7nw";
 +  };
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://www.reflectometry.org/danse/software.html;
-+    description = "Data fitting with bayesian uncertainty analysis";
-+    maintainers = with maintainers; [ rprospero ];
-+    license = licenses.publicDomain;
++  meta = {
++    description = "Library of small angle scattering models";
++    homepage = http://sasview.org;
++    license = licenses.bsd3;
++    maintainers = with lib.maintainers; [ rprospero ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 298c8145b0ee..8759680e5e7a 100644
+index 8759680e5e7a..4c4452e04e76 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1321,6 +1321,8 @@ in {
-     enablePython = true;
-   });
+@@ -15321,6 +15321,10 @@ in {
  
-+  bumps = callPackage ../development/python-modules/bumps {};
+   sampledata = callPackage ../development/python-modules/sampledata { };
+ 
++  sasmodels = callPackage ../development/python-modules/sasmodels {
++    inherit licenses;
++  };
 +
-   buttersink = buildPythonPackage rec {
-     name = "buttersink-0.6.8";
+   scapy = callPackage ../development/python-modules/scapy { };
  
+   scipy = callPackage ../development/python-modules/scipy { };
