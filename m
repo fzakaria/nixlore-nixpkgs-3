@@ -1,36 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rename: fix build
-Date: Fri, 09 Mar 2018 17:34:23 +0000
-Message-ID: <36676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rename: fix build
+Date: Fri, 09 Mar 2018 17:34:24 +0000
+Message-ID: <36676.patch.6f01885fbeaf@nixpkgs.nixlore.dev>
+In-Reply-To: <36676@nixpkgs.nixlore.dev>
+References: <36676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36676/commits/6f01885fbeaf9083a8ed26c97b74e1ceec51fbe7
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-build failed since there is no 'devdoc' output
-
-/cc ZHF #36453
-/cc @mkgvt
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+failed since there is no 'devdoc' output
 ---
+ pkgs/tools/misc/rename/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36676
-base-commit: 72dede4203ae785f5cb27c6c811acafd1df51c6a
+diff --git a/pkgs/tools/misc/rename/default.nix b/pkgs/tools/misc/rename/default.nix
+index e30c2e89349d..450424d0f54c 100644
+--- a/pkgs/tools/misc/rename/default.nix
++++ b/pkgs/tools/misc/rename/default.nix
+@@ -3,6 +3,7 @@
+ buildPerlPackage rec {
+   name = "rename-${version}";
+   version = "1.9";
++  outputs = [ "out" ];
+   src = fetchFromGitHub {
+     owner = "pstray";
+     repo = "rename";
