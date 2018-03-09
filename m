@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdcc: 3.6.0 -> 3.7.0
-Date: Fri, 09 Mar 2018 19:31:23 +0000
-Message-ID: <36685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdcc: 3.6.0 -> 3.7.0
+Date: Fri, 09 Mar 2018 19:31:24 +0000
+Message-ID: <36685.patch.d5dd77f9dadb@nixpkgs.nixlore.dev>
+In-Reply-To: <36685@nixpkgs.nixlore.dev>
+References: <36685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36685/commits/d5dd77f9dadb4edde3646faa5d98b0ef6ba461c0
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -54,9 +56,26 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/5xwjrizy4782acsnrjjfpypif8yjp41n-sdcc-3.7.0/bin/sdcc -h` and found version 3.7.0
 - ran `/nix/store/5xwjrizy4782acsnrjjfpypif8yjp41n-sdcc-3.7.0/bin/sdcc --help` and found version 3.7.0
 - found 3.7.0 with grep in /nix/store/5xwjrizy4782acsnrjjfpypif8yjp41n-sdcc-3.7.0
-
-cc @bjornfor
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36685
-base-commit: 43be4ebfb15b57b36e30ba390a73315ea3890087
+ pkgs/development/compilers/sdcc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/sdcc/default.nix b/pkgs/development/compilers/sdcc/default.nix
+index 7383f39f6cbb..ec93ba79d44a 100644
+--- a/pkgs/development/compilers/sdcc/default.nix
++++ b/pkgs/development/compilers/sdcc/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, bison, flex, boost, texinfo, gputils ? null }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.6.0";
++  version = "3.7.0";
+   name = "sdcc-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/sdcc/sdcc-src-${version}.tar.bz2";
+-    sha256 = "0x53gh5yrrfjvlnkk29mjn8hq4v52alrsf7c8nsyzzq13sqwwpg8";
++    sha256 = "13llvx0j3v5qa7qd4fh7nix4j3alpd3ccprxvx163c4q8q4lfkc5";
+   };
+ 
+   # TODO: remove this comment when gputils != null is tested
