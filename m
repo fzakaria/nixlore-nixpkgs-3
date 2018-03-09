@@ -1,41 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlibm: 0.5.4 -> 0.5.5
-Date: Fri, 09 Mar 2018 13:10:35 +0000
-Message-ID: <36640.patch.724667fa3f42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlibm: 0.5.4 -> 0.5.5
+Date: Fri, 09 Mar 2018 13:18:06 +0000
+Message-ID: <36640.c371809613@nixpkgs.nixlore.dev>
 In-Reply-To: <36640@nixpkgs.nixlore.dev>
 References: <36640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36640/commits/724667fa3f4262e9385c661191493ff84921a25d
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36640#issuecomment-371809613
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36640&attempt_id=6c88c971-233a-433b-86a1-2bde53918451)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 0.5.5 with grep in /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5
-- found 0.5.5 in filename of file in /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5
----
- pkgs/development/libraries/science/math/openlibm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/science/math/openlibm/default.nix b/pkgs/development/libraries/science/math/openlibm/default.nix
-index 6b229f31f161..195b90c86e1a 100644
---- a/pkgs/development/libraries/science/math/openlibm/default.nix
-+++ b/pkgs/development/libraries/science/math/openlibm/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   name = "openlibm-${version}";
--  version = "0.5.4";
-+  version = "0.5.5";
-   src = fetchurl {
-     url = "https://github.com/JuliaLang/openlibm/archive/v${version}.tar.gz";
--    sha256 = "0cwqqqlblj3kzp9aq1wnpfs1fl0qd1wp1xzm5shb09w06i4rh9nn";
-+    sha256 = "1z8cj5q8ca8kmrakwkpjxf8svi81waw0c568cx8v8pv9kvswbp07";
-   };
- 
-   makeFlags = [ "prefix=$(out)" ];
+Partial log (click to expand)
+```
+cp -f -a include/*.h /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5/include/openlibm
+cp -f -a src/*.h /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5/include/openlibm
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5
+shrinking /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5/lib/libopenlibm.so.2.4
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5/lib 
+patching script interpreter paths in /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5
+checking for references to /tmp/nix-build-openlibm-0.5.5.drv-0 in /nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5...
+/nix/store/im5hsldagl6la2yf5s8rsnv2w57mb76m-openlibm-0.5.5
+```
