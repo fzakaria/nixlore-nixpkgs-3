@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc841: bump to 8.4.1-release
-Date: Fri, 09 Mar 2018 07:47:11 +0000
-Message-ID: <36475.merged.1520581631@nixpkgs.nixlore.dev>
-In-Reply-To: <36475@nixpkgs.nixlore.dev>
-References: <36475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v8: build with gcc6
+Date: Fri, 09 Mar 2018 07:47:50 +0000
+Message-ID: <36515.merged.1520581670@nixpkgs.nixlore.dev>
+In-Reply-To: <36515@nixpkgs.nixlore.dev>
+References: <36515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36475
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36515
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a9eb3e16bb400144cad0d41d9bf85da669138af.
+Merged into master as b3064902a2dd46fe9b3f2ebc251c81dac40f75be.
