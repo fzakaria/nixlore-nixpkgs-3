@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdwarf: 20170709 -> 20180129
-Date: Fri, 09 Mar 2018 05:42:39 +0000
-Message-ID: <36606.c371719384@nixpkgs.nixlore.dev>
-In-Reply-To: <36606@nixpkgs.nixlore.dev>
-References: <36606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] help2man: 1.47.5 -> 1.47.6
+Date: Fri, 09 Mar 2018 05:48:45 +0000
+Message-ID: <36593.c371720197@nixpkgs.nixlore.dev>
+In-Reply-To: <36593@nixpkgs.nixlore.dev>
+References: <36593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36606#issuecomment-371719384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36593#issuecomment-371720197
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36606&attempt_id=d1877fcc-efb9-4040-bcf5-5cfc6c918a15)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36593&attempt_id=afcf8383-c834-46bf-a1b1-4bcaf5fc794f)
 
 Partial log (click to expand)
 ```
-Not building archive library libdwarf.a
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/00ss5grps3sh9gkqnxkc4s30jj6a9y07-libdwarf-20180129
-shrinking /nix/store/00ss5grps3sh9gkqnxkc4s30jj6a9y07-libdwarf-20180129/lib/libdwarf.so.1
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/00ss5grps3sh9gkqnxkc4s30jj6a9y07-libdwarf-20180129/lib
-patching script interpreter paths in /nix/store/00ss5grps3sh9gkqnxkc4s30jj6a9y07-libdwarf-20180129
-checking for references to /build in /nix/store/00ss5grps3sh9gkqnxkc4s30jj6a9y07-libdwarf-20180129...
-/nix/store/00ss5grps3sh9gkqnxkc4s30jj6a9y07-libdwarf-20180129
+cannot build derivation '/nix/store/b64b2kqcw3lrii4cmf9zqygfvvghpy8y-gettext-0.19.8.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/dfqfkq65nf04ssb7b85w9hlr85v4kj9n-openssl-1.0.2n.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/wj4i322bhkri2cj352bw4sw98mhq2bb4-pkg-config-0.29.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/f33cllrbb2383d5pd7m1dh9nicv40iaa-libssh2-1.8.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/1yjiavm9hjrq0wp142j2f7bzc7if630d-nghttp2-1.24.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/9anjc6mj325ysnihmg8k93vj4bdybac1-perl-LocaleGettext-1.05.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/cybjpbqrzrb899b63bamr8k5f3i6qjih-curl-7.58.0.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/28ly1kvsljri3535q1xhdj4flz5ngxrm-help2man-1.47.6.tar.xz.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/rklgvwz5bqg6kif9i1fpzz0fwdxfv9h9-help2man-1.47.6.drv': 7 dependencies couldn't be built
+error: build of '/nix/store/rklgvwz5bqg6kif9i1fpzz0fwdxfv9h9-help2man-1.47.6.drv' failed
 ```
