@@ -1,53 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc: 1.9.1 -> 1.10.0
-Date: Fri, 09 Mar 2018 00:05:10 +0000
-Message-ID: <36585.patch.2689ae1fec64@nixpkgs.nixlore.dev>
-In-Reply-To: <36585@nixpkgs.nixlore.dev>
-References: <36585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libav: remove /bin/sh dependencies
+Date: Fri, 09 Mar 2018 00:11:40 +0000
+Message-ID: <36583.c371669304@nixpkgs.nixlore.dev>
+In-Reply-To: <36583@nixpkgs.nixlore.dev>
+References: <36583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36585/commits/2689ae1fec64457da3fc1b2996f2be88b000e829
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36583#issuecomment-371669304
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36583&attempt_id=a8c5ff59-cc43-4bf9-9376-a8b8aec063c4)
 
-- built on NixOS
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/check_epollexclusive -h` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/check_epollexclusive --help` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/check_epollexclusive help` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_hpack_tables -h` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_hpack_tables --help` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_hpack_tables help` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_legal_metadata_characters -h` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_legal_metadata_characters --help` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_legal_metadata_characters help` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_percent_encoding_tables -h` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_percent_encoding_tables --help` got 0 exit code
-- ran `/nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0/bin/gen_percent_encoding_tables help` got 0 exit code
-- found 1.10.0 with grep in /nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0
-- found 1.10.0 in filename of file in /nix/store/f1darm5xs8ihd8bfkq1icsgcy2kz5cpa-grpc-1.10.0
----
- pkgs/development/libraries/grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index f33e52867c56..9f9166e43c9f 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, cmake, zlib, c-ares, pkgconfig, openssl, protobuf, gflags }:
- 
- stdenv.mkDerivation rec {
--  version = "1.9.1";
-+  version = "1.10.0";
-   name = "grpc-${version}";
-   src = fetchurl {
-     url = "https://github.com/grpc/grpc/archive/v${version}.tar.gz";
--    sha256 = "0h2w0dckxydngva9kl7dpilif8k9zi2ajnlanscr7s5kkza3dhps";
-+    sha256 = "0wngrb44bpryrvrnx5y1ncrhi2097qla929wqjwvs0razbk3v9rr";
-   };
-   nativeBuildInputs = [ cmake pkgconfig ];
-   buildInputs = [ zlib c-ares c-ares.cmake-config openssl protobuf gflags ];
+Partial log (click to expand)
+```
+shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavutil.so.54.3.0
+shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavcodec.so.56.1.0
+shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libswscale.so.3.0.0
+shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavdevice.so.55.0.0
+shrinking /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib/libavformat.so.56.1.0
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12/lib 
+patching script interpreter paths in /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12
+checking for references to /tmp/nix-build-libav-11.12.drv-0 in /nix/store/mprmpvav9imdj0lk0q6ychip2k7x23rb-libav-11.12...
+/nix/store/npfki5l5f8r3h19k7d38zlr5c5f8199i-libav-11.12-bin
+```
