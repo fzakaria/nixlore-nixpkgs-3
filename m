@@ -1,67 +1,110 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages.gphoto2: init at 1.8.2
-Date: Fri, 09 Mar 2018 09:43:20 +0000
-Message-ID: <36621.patch.93f4bd878fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] rapid-photo-downloader: init at 0.9.9
+Date: Fri, 09 Mar 2018 09:43:21 +0000
+Message-ID: <36621.patch.e6f61bb93342@nixpkgs.nixlore.dev>
 In-Reply-To: <36621@nixpkgs.nixlore.dev>
 References: <36621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621/commits/93f4bd878fb3b4d83d660652f7a8ac62ee6166df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621/commits/e6f61bb933429dffff4048bc893afdaa61e0e839
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gphoto2/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/gphoto2/default.nix
+ .../rapid-photo-downloader/default.nix        | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/graphics/rapid-photo-downloader/default.nix
 
-diff --git a/pkgs/development/python-modules/gphoto2/default.nix b/pkgs/development/python-modules/gphoto2/default.nix
+diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
 new file mode 100644
-index 000000000000..29aa0400ec57
+index 000000000000..4f31a10c2d1b
 --- /dev/null
-+++ b/pkgs/development/python-modules/gphoto2/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchPypi, buildPythonPackage
-+, pkgconfig
-+, libgphoto2 }:
++++ b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+@@ -0,0 +1,71 @@
++{ stdenv, fetchurl, python3Packages
++, file, intltool, gobjectIntrospection, libgudev
++, udisks, glib, gnome3, gst_all_1, libnotify
++, exiv2, exiftool, qt5, gdk_pixbuf
++}:
 +
-+buildPythonPackage rec {
-+  pname = "gphoto2";
-+  version = "1.8.2";
++python3Packages.buildPythonApplication rec {
++  pname = "rapid-photo-downloader";
++  version = "0.9.9";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1806bdjc18qh0wyayxymgjnqqqlxs2iwvgk594anxw9y69hrxqni";
++  src = fetchurl {
++    url = "https://launchpad.net/rapid/pyqt/${version}/+download/${pname}-${version}.tar.gz";
++    sha256 = "193l55wdxwxmammyxwzp90sg0qw5r316443la3m9611sdpcmy8w3";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig ];
++  # Disable version check and fix install tests
++  postPatch = ''
++    substituteInPlace raphodo/constants.py \
++      --replace "disable_version_check = False" "disable_version_check = True"
++    substituteInPlace raphodo/rescan.py \
++      --replace "from preferences" "from raphodo.preferences"
++    substituteInPlace raphodo/copyfiles.py \
++      --replace "import problemnotification" "import raphodo.problemnotification"
++  '';
 +
-+  buildInputs = [ libgphoto2 ];
++  nativeBuildInputs = [ file intltool gobjectIntrospection ];
 +
-+  doCheck = false; # No tests available
++  buildInputs = [
++    libgudev
++    udisks
++    glib
++    gnome3.gexiv2
++    gst_all_1.gstreamer
++    libnotify
++    exiv2
++    exiftool
++    qt5.qtimageformats
++    gdk_pixbuf
++  ] ++ (with python3Packages; [
++    pyqt5
++    pygobject3
++    gphoto2
++    pyzmq
++    tornado
++    psutil
++    pyxdg
++    arrow
++    dateutil
++    easygui
++    colour
++    pymediainfo
++    sortedcontainers
++    rawkit
++    requests
++    colorlog
++    pyprind
++  ]);
++
++  makeWrapperArgs = [
++    "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
++    "--set PYTHONPATH \"$PYTHONPATH\""
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python interface to libgphoto2";
-+    homepage = https://github.com/jim-easterbrook/python-gphoto2;
++    description = "Photo and video importer for cameras, phones, and memory cards";
++    homepage = http://www.damonlynch.net/rapid/;
 +    license = licenses.gpl3;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ jfrankenau ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2bd19dc8ce35..72266fbb651a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6263,6 +6263,10 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d4399955ee6c..b986f4528ef0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17996,6 +17996,8 @@ with pkgs;
  
-   gpgme = toPythonModule (pkgs.gpgme.override { withPython=true; });
+   rapcad = libsForQt5.callPackage ../applications/graphics/rapcad { boost = boost159; };
  
-+  gphoto2 = callPackage ../development/python-modules/gphoto2 {
-+    inherit (pkgs) pkgconfig;
-+  };
++  rapid-photo-downloader = libsForQt5.callPackage ../applications/graphics/rapid-photo-downloader { };
 +
-   grammalecte = callPackage ../development/python-modules/grammalecte { };
+   rapidsvn = callPackage ../applications/version-management/rapidsvn { };
  
-   greenlet = callPackage ../development/python-modules/greenlet { };
+   ratmen = callPackage ../tools/X11/ratmen {};
