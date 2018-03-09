@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idrisPackages: fix errors
-Date: Fri, 09 Mar 2018 11:02:24 +0000
-Message-ID: <36619.c371782382@nixpkgs.nixlore.dev>
-In-Reply-To: <36619@nixpkgs.nixlore.dev>
-References: <36619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngspice: 26 -> 27
+Date: Fri, 09 Mar 2018 11:03:17 +0000
+Message-ID: <36627.c371782576@nixpkgs.nixlore.dev>
+In-Reply-To: <36627@nixpkgs.nixlore.dev>
+References: <36627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36619#issuecomment-371782382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36627#issuecomment-371782576
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36619&attempt_id=e12809ab-3160-4e03-9670-b51bd33e855f)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36627&attempt_id=b9a07d04-380e-4d81-8392-aaf50020d38f)
 
 Partial log (click to expand)
 ```
-Type checking ./Text/PrettyPrint/Leijen/Test.idr
-installing
-Installing Text/PrettyPrint/Leijen.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint/Text/PrettyPrint
-Installing Text/PrettyPrint/Leijen/Class.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint/Text/PrettyPrint/Leijen
-Installing Text/PrettyPrint/Leijen/Test.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint/Text/PrettyPrint/Leijen
-Installing 00wlpprint-idx.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint
-post-installation fixup
-strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13
-/nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13
+Package ‘ngspice-27’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/science/electronics/ngspice/default.nix:16 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
