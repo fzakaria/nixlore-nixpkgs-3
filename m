@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redo-sh: 1.2.6 -> 2.0.3
-Date: Fri, 09 Mar 2018 18:23:22 +0000
-Message-ID: <36681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redo-sh: 1.2.6 -> 2.0.3
+Date: Fri, 09 Mar 2018 18:23:23 +0000
+Message-ID: <36681.patch.c02fd4917745@nixpkgs.nixlore.dev>
+In-Reply-To: <36681@nixpkgs.nixlore.dev>
+References: <36681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36681/commits/c02fd49177450ed3f3a5c9fed12ca90ee00c9e66
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -82,9 +84,26 @@ Semi-automatic update. These checks were done:
 - ran `/nix/store/2fsvjrj28vrwn7jymslg7ykmdi03p97z-redo-sh-2.0.3/bin/.redo-targets-wrapped help` got 0 exit code
 - found 2.0.3 with grep in /nix/store/2fsvjrj28vrwn7jymslg7ykmdi03p97z-redo-sh-2.0.3
 - found 2.0.3 in filename of file in /nix/store/2fsvjrj28vrwn7jymslg7ykmdi03p97z-redo-sh-2.0.3
-
-cc @sternenseemann
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/36681
-base-commit: 5f01c76c95eade2e4d4e840fe347274c668fb0d3
+ pkgs/development/tools/build-managers/redo-sh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/redo-sh/default.nix b/pkgs/development/tools/build-managers/redo-sh/default.nix
+index c888627cfce3..3036ef235845 100644
+--- a/pkgs/development/tools/build-managers/redo-sh/default.nix
++++ b/pkgs/development/tools/build-managers/redo-sh/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2.6";
++  version = "2.0.3";
+   name = "redo-sh-${version}";
+ 
+   src = fetchurl {
+     url = "http://news.dieweltistgarnichtso.net/bin/archives/redo-sh.tar.gz";
+-    sha256 = "1cwrk4v22rb9410rzyb4py4ncg01n6850l80s74bk3sflbw974wp";
++    sha256 = "1ycx3hik7vnlbwxacn1dzr48fwsn2ials0sg6k9l3gcyrha5wf1n";
+   };
+ 
+   buildInputs = [ makeWrapper ];
