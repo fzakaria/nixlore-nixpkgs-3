@@ -1,15 +1,15 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Parity: ethereum client
-Date: Fri, 09 Mar 2018 10:48:58 +0000
-Message-ID: <35263.c371779492@nixpkgs.nixlore.dev>
-In-Reply-To: <35263@nixpkgs.nixlore.dev>
-References: <35263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Patchwork
+Date: Fri, 09 Mar 2018 15:52:54 +0000
+Message-ID: <35334.c371852366@nixpkgs.nixlore.dev>
+In-Reply-To: <35334@nixpkgs.nixlore.dev>
+References: <35334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35263#issuecomment-371779492
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-371852366
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, thank you @Mic92!
+Can we please get this ready before the actual nixos 18.03 release?
