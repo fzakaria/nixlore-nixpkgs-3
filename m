@@ -1,32 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] include-what-you-use: enable on darwin
-Date: Fri, 09 Mar 2018 22:08:17 +0000
-Message-ID: <36698.c371959157@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 22:09:23 +0000
+Message-ID: <36698.c371959406@nixpkgs.nixlore.dev>
 In-Reply-To: <36698@nixpkgs.nixlore.dev>
 References: <36698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36698#issuecomment-371959157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36698#issuecomment-371959406
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36698&attempt_id=425bb1cf-dcd3-4a46-92a3-4350fa668a24)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36698&attempt_id=f08d3cfc-cdf6-46b9-8cc9-36482857f09d)
 
 Partial log (click to expand)
 ```
-these paths will be fetched (6.02 MiB download, 26.14 MiB unpacked):
-  /nix/store/zaj4rmfk904rrmi38lbqwywd7iynb4cz-include-what-you-use-0.8
-fetching path ‘/nix/store/zaj4rmfk904rrmi38lbqwywd7iynb4cz-include-what-you-use-0.8’...
-
-*** Downloading ‘https://cache.nixos.org/nar/03n0z7b2m2n7mnkjb982dsxa4a7pwxb3hhsw3jsdlj4jbzb036b6.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/zaj4rmfk904rrmi38lbqwywd7iynb4cz-include-what-you-use-0.8’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
- 24 6166k   24 1521k    0     0  4146k      0  0:00:01 --:--:--  0:00:01 4146k
-100 6166k  100 6166k    0     0  6443k      0 --:--:-- --:--:-- --:--:-- 6436k
-
-/nix/store/zaj4rmfk904rrmi38lbqwywd7iynb4cz-include-what-you-use-0.8
+-- Installing: /nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8/share/include-what-you-use/libcxx.imp
+-- Installing: /nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8/share/include-what-you-use/qt4.imp
+-- Installing: /nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8/share/include-what-you-use/qt5_4.imp
+-- Installing: /nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8/share/include-what-you-use/stl.c.headers.imp
+-- Installing: /nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8/share/include-what-you-use/third_party.imp
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8/bin
+patching script interpreter paths in /nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8
+/nix/store/libqj828r43yb9lmyq1qdpjpr0dzyvvi-include-what-you-use-0.8
 ```
