@@ -1,67 +1,67 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.pyprind: init at 2.11.2
-Date: Fri, 09 Mar 2018 09:43:18 +0000
-Message-ID: <36621.patch.8ce4aa2e4254@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.rawkit: init at 0.6.0
+Date: Fri, 09 Mar 2018 09:43:19 +0000
+Message-ID: <36621.patch.e78a7579f79d@nixpkgs.nixlore.dev>
 In-Reply-To: <36621@nixpkgs.nixlore.dev>
 References: <36621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621/commits/8ce4aa2e4254742a13720c0cf8d0a6a2a0ed20c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621/commits/e78a7579f79d451b599553b675f1ed3b535e4146
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyprind/default.nix        | 28 +++++++++++++++++++
+ .../python-modules/rawkit/default.nix         | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyprind/default.nix
+ create mode 100644 pkgs/development/python-modules/rawkit/default.nix
 
-diff --git a/pkgs/development/python-modules/pyprind/default.nix b/pkgs/development/python-modules/pyprind/default.nix
+diff --git a/pkgs/development/python-modules/rawkit/default.nix b/pkgs/development/python-modules/rawkit/default.nix
 new file mode 100644
-index 000000000000..de1b17be739d
+index 000000000000..e8be12b26696
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyprind/default.nix
++++ b/pkgs/development/python-modules/rawkit/default.nix
 @@ -0,0 +1,28 @@
 +{ stdenv, fetchPypi, buildPythonPackage
-+, psutil
-+, pytest }:
++, libraw
++, pytest, mock }:
 +
 +buildPythonPackage rec {
-+  pname = "PyPrind";
-+  version = "2.11.2";
++  pname = "rawkit";
++  version = "0.6.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0xg6m5hr33h9bdlrr42kc58jm2m87a9zsagy7n2m4n407d2snv64";
++    sha256 = "0vrhrpr70i61y5q5ysk341x1539ff1q1k82g59zq69lv16s0f76s";
 +  };
 +
-+  buildInputs = [ psutil ];
++  buildInputs = [ libraw ];
 +
-+  checkInputs = [ pytest ];
++  checkInputs = [ pytest mock ];
 +
 +  checkPhase = ''
 +    py.test tests
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python Progress Bar and Percent Indicator Utility";
-+    homepage = https://github.com/rasbt/pyprind;
-+    license = licenses.bsd3;
++    description = "CTypes based LibRaw bindings for Python";
++    homepage = https://rawkit.readthedocs.org/;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jfrankenau ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8acd4e839612..c6c55deb5d30 100644
+index c6c55deb5d30..2bd19dc8ce35 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4091,6 +4091,8 @@ in {
-     };
-   };
+@@ -4280,6 +4280,8 @@ in {
  
-+  pyprind = callPackage ../development/python-modules/pyprind { };
+   raven = callPackage ../development/python-modules/raven { };
+ 
++  rawkit = callPackage ../development/python-modules/rawkit { };
 +
-   python-axolotl = callPackage ../development/python-modules/python-axolotl { };
- 
-   python-axolotl-curve25519 = callPackage ../development/python-modules/python-axolotl-curve25519 { };
+   rethinkdb = buildPythonPackage rec {
+     name = "rethinkdb-${version}";
+     version = "2.3.0.post6";
