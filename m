@@ -1,29 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: 2.0.16 -> 2.0.17
-Date: Fri, 09 Mar 2018 23:44:33 +0000
-Message-ID: <36708.c371977096@nixpkgs.nixlore.dev>
-In-Reply-To: <36708@nixpkgs.nixlore.dev>
-References: <36708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add platforms attribute to umockdev
+Date: Fri, 09 Mar 2018 23:48:42 +0000
+Message-ID: <36709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36708#issuecomment-371977096
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36709
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36708&attempt_id=72166937-9b30-47bd-b873-2ec6f9f16da4)
+See #36707 to observe that the build fails. It depends on linux specific packages such as systemd.
 
-Partial log (click to expand)
-```
-*** uWSGI is ready, launch it with ./uwsgi ***
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0c3pddyxxhh99shc069wp1c9yp7w43ps-uwsgi-2.0.17
-shrinking /nix/store/0c3pddyxxhh99shc069wp1c9yp7w43ps-uwsgi-2.0.17/bin/uwsgi
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0c3pddyxxhh99shc069wp1c9yp7w43ps-uwsgi-2.0.17/lib  /nix/store/0c3pddyxxhh99shc069wp1c9yp7w43ps-uwsgi-2.0.17/bin
-patching script interpreter paths in /nix/store/0c3pddyxxhh99shc069wp1c9yp7w43ps-uwsgi-2.0.17
-checking for references to /build in /nix/store/0c3pddyxxhh99shc069wp1c9yp7w43ps-uwsgi-2.0.17...
-/nix/store/0c3pddyxxhh99shc069wp1c9yp7w43ps-uwsgi-2.0.17
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36709
+base-commit: 3ab34a01e073a766002665c01a19df8f8a7ae876
