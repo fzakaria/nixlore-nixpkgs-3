@@ -1,39 +1,29 @@
-From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] idrisPackages.wl-pprint: 2016-09-28 -> 2017-03-13
-Date: Fri, 09 Mar 2018 09:07:04 +0000
-Message-ID: <36619.patch.4d4171d5f640@nixpkgs.nixlore.dev>
-In-Reply-To: <36619@nixpkgs.nixlore.dev>
-References: <36619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.4.14 -> 1.4.15
+Date: Fri, 09 Mar 2018 09:08:53 +0000
+Message-ID: <36618.c371755466@nixpkgs.nixlore.dev>
+In-Reply-To: <36618@nixpkgs.nixlore.dev>
+References: <36618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36619/commits/4d4171d5f640212909360f892fc3405bd40217c1
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36618#issuecomment-371755466
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/idris-modules/wl-pprint.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36618&attempt_id=3142a8bd-21e7-4ce9-8201-1806e72e365b)
 
-diff --git a/pkgs/development/idris-modules/wl-pprint.nix b/pkgs/development/idris-modules/wl-pprint.nix
-index bb2476a2dec1..9ecf05918057 100644
---- a/pkgs/development/idris-modules/wl-pprint.nix
-+++ b/pkgs/development/idris-modules/wl-pprint.nix
-@@ -7,13 +7,13 @@
- }:
- build-idris-package {
-   name = "wl-pprint";
--  version = "2016-09-28";
-+  version = "2017-03-13";
- 
-   src = fetchFromGitHub {
-     owner = "shayan-najd";
-     repo = "wl-pprint";
--    rev = "4cc88a0865620a3b997863e4167d3b98e1a41b52";
--    sha256 = "1yxxh366k5njad75r0xci2q5c554cddvzgrwk43b0xn8rq0vm11x";
-+    rev = "97590d1679b3db07bb430783988b4cba539e9947";
-+    sha256 = "0ifp76cqg340jkkzanx69vg76qivv53vh1lzv9zkp5f49prkwl5d";
-   };
- 
-   # The tests for this package fail. We should attempt to enable them when
+Partial log (click to expand)
+```
+shrinking /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/bin/mosquitto_sub
+shrinking /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/bin/mosquitto_passwd
+shrinking /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/sbin/mosquitto
+gzipping man pages under /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/lib  /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/bin  /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/sbin
+patching script interpreter paths in /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15
+checking for references to /build in /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15...
+moving /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/sbin/* to /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15/bin
+/nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15
+```
