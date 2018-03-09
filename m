@@ -1,29 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp: 1.0.1 -> 1.0.2
-Date: Fri, 09 Mar 2018 00:44:46 +0000
-Message-ID: <36587.c371675271@nixpkgs.nixlore.dev>
-In-Reply-To: <36587@nixpkgs.nixlore.dev>
-References: <36587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-doc: 1.25 -> 1.27
+Date: Fri, 09 Mar 2018 00:51:34 +0000
+Message-ID: <36588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36587#issuecomment-371675271
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36588
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36587&attempt_id=9c20e4b9-4626-4a16-9d33-eb393921fbff)
+Semi-automatic update. These checks were done:
 
-Partial log (click to expand)
-```
-post-installation fixup
-Removing /nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2/share/gtk-doc
-rmdir: failed to remove '/nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2/share': Directory not empty
-shrinking RPATHs of ELF executables and libraries in /nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2
-shrinking /nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2/lib/libgssdp-1.0.so.3.0.1
-strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2/lib
-patching script interpreter paths in /nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2
-checking for references to /build in /nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2...
-/nix/store/sdvl2agmab530d1vlv82jwy3zv3rfmfk-gssdp-1.0.2
-```
+- built on NixOS
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan -h` got 0 exit code
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --help` got 0 exit code
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --version` and found version 1.27
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --help` got 0 exit code
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --version` and found version 1.27
+- found 1.27 with grep in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
+- found 1.27 in filename of file in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
+
+cc @pSub
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36588
+base-commit: 341dd2a9ad49501cc4931174d087ba74c873a3b5
