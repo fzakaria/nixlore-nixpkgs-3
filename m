@@ -1,29 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
-Date: Fri, 09 Mar 2018 19:36:51 +0000
-Message-ID: <36682.c371923196@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 19:37:28 +0000
+Message-ID: <36682.c371923356@nixpkgs.nixlore.dev>
 In-Reply-To: <36682@nixpkgs.nixlore.dev>
 References: <36682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-371923196
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-371923356
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36682&attempt_id=17df5c54-16b0-4a8e-8d05-620564f13bde)
+Ryan Mulligan <notifications@github.com> writes:
+> Semi-automatic update.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3
-shrinking /nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3/lib/common-lisp/iolib/src/syscalls/ffi-types-unix
-shrinking /nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3/lib/common-lisp/iolib/src/sockets/grovel
-shrinking /nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3/lib/common-lisp/iolib/src/os/ffi-types-unix
-patching script interpreter paths in /nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3
-/nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3/bin/iolib-lisp-launcher.sh: interpreter directive changed from " /bin/sh" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/sh"
-/nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3/lib/common-lisp/iolib/install-repo.bash: interpreter directive changed from "/bin/bash" to "/nix/store/lnws52qanbi5vz8qg24v4ym57nznfndg-bash-4.4-p12/bin/bash"
-checking for references to /build in /nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3...
-/nix/store/6rl5bvhxsk6gyxs6f0cbbgixf6nzq509-lisp-iolib-v0.8.3
-```
+Semi-automatic?  How does this work?
+
+Does it mean I don't have to submit patches anymore?
