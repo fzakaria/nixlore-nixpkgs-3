@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] prepare for a swtich to `libcardiacarrest`
-Date: Fri, 09 Mar 2018 21:29:50 +0000
-Message-ID: <36657.c371950499@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 21:30:36 +0000
+Message-ID: <36657.c371950676@nixpkgs.nixlore.dev>
 In-Reply-To: <36657@nixpkgs.nixlore.dev>
 References: <36657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657#issuecomment-371950499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657#issuecomment-371950676
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36657&attempt_id=86b6cc4b-fc3a-4710-8157-172fa1cf2623)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36657&attempt_id=f53e5626-984d-4c77-9411-30ce65c7bda1)
 
 Partial log (click to expand)
 ```
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x3abzqnq2f65vr1pfm2gsjl7k69lwd25-libpressureaudio-0.1.11.1/lib 
-patching script interpreter paths in /nix/store/x3abzqnq2f65vr1pfm2gsjl7k69lwd25-libpressureaudio-0.1.11.1
-checking for references to /tmp/nix-build-libpressureaudio-0.1.11.1.drv-0 in /nix/store/x3abzqnq2f65vr1pfm2gsjl7k69lwd25-libpressureaudio-0.1.11.1...
-/nix/store/5bbka1qvbh97kc4dxhj15nfhjcjv85l0-apulse-0.1.11.1
-/nix/store/3pyvmi822abds3fyw6scdzpi655qsp48-tor-browser-unwrapped-7.5.2
-/nix/store/lzwsbkfz81zczq3051awaqv5q1kpn06m-libcardiacarrest-11.0-6
-/nix/store/x3abzqnq2f65vr1pfm2gsjl7k69lwd25-libpressureaudio-0.1.11.1
-/nix/store/y63r20d3f2m0kz3qxirddibrdppnjrvv-pamixer-1.3.1
-/nix/store/rs6i7jr8hqyc5g0dk4jp2mhaniyk88iz-vpnc-0.5.3-post-r550
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4aqz99q32bvcx1g564n0mpfajcpbvgpg-libpressureaudio-0.1.11.1/lib
+patching script interpreter paths in /nix/store/4aqz99q32bvcx1g564n0mpfajcpbvgpg-libpressureaudio-0.1.11.1
+checking for references to /build in /nix/store/4aqz99q32bvcx1g564n0mpfajcpbvgpg-libpressureaudio-0.1.11.1...
+/nix/store/22pgm6sasamqc8p619gm1n0zn7wav4c7-apulse-0.1.11.1
+/nix/store/m25payxhl7rfas62bagmn1b7gir026j2-tor-browser-unwrapped-7.5.2
+/nix/store/yabxv1kl4m3zm7h430jqdfsmlwjh7csg-libcardiacarrest-11.0-6
+/nix/store/4aqz99q32bvcx1g564n0mpfajcpbvgpg-libpressureaudio-0.1.11.1
+/nix/store/h827vsx97r1x5wi260d5va0hqvkd8hxj-pamixer-1.3.1
+/nix/store/vzb0krmysiz8jvwlf81vbzsmxv1aa8v3-vpnc-0.5.3-post-r550
 ```
