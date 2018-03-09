@@ -1,34 +1,29 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apvlv: fix build with gcc7
-Date: Fri, 09 Mar 2018 18:21:01 +0000
-Message-ID: <36680.patch.de93488d09e5@nixpkgs.nixlore.dev>
-In-Reply-To: <36680@nixpkgs.nixlore.dev>
-References: <36680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.1.1 -> 1.1.2
+Date: Fri, 09 Mar 2018 18:21:59 +0000
+Message-ID: <36679.c371901329@nixpkgs.nixlore.dev>
+In-Reply-To: <36679@nixpkgs.nixlore.dev>
+References: <36679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36680/commits/de93488d09e58374221389181145501a98444cd7
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36679#issuecomment-371901329
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/apvlv/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36679&attempt_id=4ec409f9-df96-4ae0-aa92-d36c812f329a)
 
-diff --git a/pkgs/applications/misc/apvlv/default.nix b/pkgs/applications/misc/apvlv/default.nix
-index f1d84a919724..b6ec5310072c 100644
---- a/pkgs/applications/misc/apvlv/default.nix
-+++ b/pkgs/applications/misc/apvlv/default.nix
-@@ -36,6 +36,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/naihe2010/apvlv/commit/4c7a583e8431964def482e5471f02e6de8e62a7b.patch";
-       sha256 = "1dszm120lwm90hcg5zmd4vr6pjyaxc84qmb7k0fr59mmb3qif62j";
-     })
-+    # fix build with gcc7
-+    (fetchpatch {
-+      url = "https://github.com/naihe2010/apvlv/commit/a3a895772a27d76dab0c37643f0f4c73f9970e62.patch";
-+      sha256 = "1fpc7wr1ajilvwi5gjsy5g9jcx4bl03gp5dmajg90ljqbhwz2bfi";
-+    })
-   ];
- 
-   installPhase = ''
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/private/tmp/nix-build-qtlocation-5.10.1.drv-0/qtlocation-everywhere-src-5.10.1/src/plugins'
+make[1]: *** [Makefile:205: sub-plugins-make_first] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-qtlocation-5.10.1.drv-0/qtlocation-everywhere-src-5.10.1/src'
+make: *** [Makefile:47: sub-src-make_first] Error 2
+builder for '/nix/store/n2yz28mcvfmfyvli2vd3vvr6gdi9wcyj-qtlocation-5.10.1.drv' failed with exit code 2
+cannot build derivation '/nix/store/zxs7h1db2pbrdynyqgzyf89s10djnkqd-qtwebengine-5.10.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ip3yx4cyxg964kmlrril6fhbyi93r07h-qtwebkit-5.9.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/v7ngv44hfwnpn9fm2n21wrcy35vdhc5y-python3.6-PyQt-5.10.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/il2g80hpmsm8lcw8bpa9x6nhnmz3dlyp-qutebrowser-1.1.2.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/il2g80hpmsm8lcw8bpa9x6nhnmz3dlyp-qutebrowser-1.1.2.drv' failed
+```
