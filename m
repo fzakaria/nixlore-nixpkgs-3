@@ -1,42 +1,29 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmysqlconnectorcpp: 1.1.7 -> 1.1.9
-Date: Fri, 09 Mar 2018 06:36:40 +0000
-Message-ID: <36609.patch.bc71472aea98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysqlconnectorcpp: 1.1.7 -> 1.1.9
+Date: Fri, 09 Mar 2018 06:45:22 +0000
+Message-ID: <36609.c371728114@nixpkgs.nixlore.dev>
 In-Reply-To: <36609@nixpkgs.nixlore.dev>
 References: <36609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36609/commits/bc71472aea98397845399a86e004066d56d2a28e
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36609#issuecomment-371728114
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36609&attempt_id=18dd6143-b42c-48cc-ace3-5325d3b5a086)
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 1.1.9 with grep in /nix/store/vj6fm6qlsf14jlmlhwdyla240jqa6i4h-libmysqlconnectorcpp-1.1.9
-- found 1.1.9 in filename of file in /nix/store/vj6fm6qlsf14jlmlhwdyla240jqa6i4h-libmysqlconnectorcpp-1.1.9
----
- pkgs/development/libraries/libmysqlconnectorcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-index c184e647d286..9eefbcfdb49e 100644
---- a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-+++ b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "libmysqlconnectorcpp-${version}";
--  version = "1.1.7";
-+  version = "1.1.9";
- 
-   src = fetchurl {
-     url = "http://cdn.mysql.com/Downloads/Connector-C++/mysql-connector-c++-${version}.tar.gz";
--    sha256 = "0qy7kxz8h1zswr50ysyl2cc9gy0ip2j7ikl714m7lq3gsay3ydav";
-+    sha256 = "1r6j17sy5816a2ld759iis2k6igc2w9p70y4nw9w3rd4d5x88c9y";
-   };
- 
-   buildInputs = [ cmake boost mysql ];
+Partial log (click to expand)
+```
+[ 25%] Building CXX object driver/CMakeFiles/mysqlcppconn.dir/nativeapi/library_loader.cpp.o
+[ 25%] Building CXX object driver/CMakeFiles/mysqlcppconn.dir/nativeapi/mysql_native_driver_wrapper.cpp.o
+[ 26%] Building CXX object driver/CMakeFiles/mysqlcppconn.dir/nativeapi/mysql_native_connection_wrapper.cpp.o
+[ 27%] Building CXX object driver/CMakeFiles/mysqlcppconn.dir/nativeapi/mysql_native_statement_wrapper.cpp.o
+[ 27%] Building CXX object driver/CMakeFiles/mysqlcppconn.dir/nativeapi/mysql_native_resultset_wrapper.cpp.o
+make[2]: *** No rule to make target '/nix/store/nsaxsh0s4d3m5rv04nc62j35d6imzws6-mysql-5.7.20/lib/libmysqlclient_r.so', needed by 'driver/libmysqlcppconn.7.1.1.9.dylib'.  Stop.
+make[1]: *** [CMakeFiles/Makefile2:143: driver/CMakeFiles/mysqlcppconn.dir/all] Error 2
+make: *** [Makefile:152: all] Error 2
+builder for '/nix/store/i6hda93kzf8yy0z5d6id22h2va426axf-libmysqlconnectorcpp-1.1.9.drv' failed with exit code 2
+error: build of '/nix/store/i6hda93kzf8yy0z5d6id22h2va426axf-libmysqlconnectorcpp-1.1.9.drv' failed
+```
