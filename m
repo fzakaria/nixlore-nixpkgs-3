@@ -1,19 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nix: Replace busybox-sandbox-shell with Bash
-Date: Fri, 09 Mar 2018 17:52:37 +0000
-Message-ID: <36669.c371891201@nixpkgs.nixlore.dev>
-In-Reply-To: <36669@nixpkgs.nixlore.dev>
-References: <36669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexcurse: fix build with gcc7
+Date: Fri, 09 Mar 2018 18:00:19 +0000
+Message-ID: <36663.c371893902@nixpkgs.nixlore.dev>
+In-Reply-To: <36663@nixpkgs.nixlore.dev>
+References: <36663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36669#issuecomment-371891201
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36663#issuecomment-371893902
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 sometimes the builds use more scripts; so maybe better safe than annoyed?
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36663&attempt_id=dbbaea90-3b32-4419-b2ff-ac61a9a3f545)
 
-@shlevy We-ell, I can answer that yes, `fusermount`, `fusermount3`, `su` and `unix_chkpwd` do not use `system()`, and there is no reason to have any other SUID binaries. In general, though, Nix is a system to beat reason into bad software, assuming all software can be made completely good is a bit too optimistic — and, after all, `system()` is not that hard to use safely.
+Partial log (click to expand)
+```
+Package ‘hexcurse-1.60.0’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/applications/editors/hexcurse/default.nix:28 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-Re: kernel: will `binfmt_misc` handler on `#!` work? If yes, it is not kernel's job to support `PATH` lookup, as it is obviously a policy decision.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
