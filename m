@@ -1,50 +1,50 @@
-From: "rdnetto" <rdnetto@users.noreply.github.com>
+From: "Reuben D'Netto" <rdnetto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.cuda: Fixed broken dependency
-Date: Fri, 09 Mar 2018 07:48:26 +0000
-Message-ID: <36615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.cuda: Fixed broken dependency
+Date: Fri, 09 Mar 2018 07:48:27 +0000
+Message-ID: <36615.patch.b66892931e07@nixpkgs.nixlore.dev>
+In-Reply-To: <36615@nixpkgs.nixlore.dev>
+References: <36615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36615/commits/b66892931e079610f99cf09bba662446167ec71a
 X-GitHub-Login: rdnetto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-haskellPackages.cuda currently fails to build with the following error:
-```
-Found CUDA toolkit at:
-/nix/store/yqrc7zq74rpa26155vdfr4j503sn9n3q-cudatoolkit-9.1.85.1
-Storing parameters to cuda.buildinfo.generated
-Using build information from 'cuda.buildinfo.generated'.
-Provide a 'cuda.buildinfo' file to override this behaviour.
-Setup: Missing dependency on a foreign library:
-* Missing C library: cudart
-This problem can usually be solved by installing the system package that
-provides this library (you may need the "-dev" version). If the library is
-already installed but in a non-standard location then you can use the flags
---extra-include-dirs= and --extra-lib-dirs= to specify where it is.
-builder for ‘/nix/store/inin9v72pjmiy05r2z6yd4bwdql5ki68-cuda-0.9.0.1.drv’ failed with exit code 1
-```
-Inspecting the generated file and Nix store indicated that it was looking in the wrong directory for `libcudart.so`
-
-###### Things done
-* bumped it 0.9.0.1 -> 0.9.0.2, to take advantage of [this fix](https://github.com/tmcdonell/cuda/pull/53)
-* changed lib dependency from `cudatoolkit` to `cudatoolkit.lib` (this fixes the error)
-* cleaned up redundant specification of `lib64`, which is just a symlink to `lib`
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-nix.nix | 5 ++---
+ pkgs/development/haskell-modules/hackage-packages.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36615
-base-commit: b3064902a2dd46fe9b3f2ebc251c81dac40f75be
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 28ccb81f2dc2..199b9c176542 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -58,9 +58,8 @@ self: super: builtins.intersectAttrs super {
+   # CUDA needs help finding the SDK headers and libraries.
+   cuda = overrideCabal super.cuda (drv: {
+     extraLibraries = (drv.extraLibraries or []) ++ [pkgs.linuxPackages.nvidia_x11];
+-    configureFlags = (drv.configureFlags or []) ++
+-      pkgs.lib.optional pkgs.stdenv.is64bit "--extra-lib-dirs=${pkgs.cudatoolkit}/lib64" ++ [
+-      "--extra-lib-dirs=${pkgs.cudatoolkit}/lib"
++    configureFlags = (drv.configureFlags or []) ++ [
++      "--extra-lib-dirs=${pkgs.cudatoolkit.lib}/lib"
+       "--extra-include-dirs=${pkgs.cudatoolkit}/include"
+     ];
+     preConfigure = ''
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 40f28fc4d8d4..f5da1bef4824 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -54803,8 +54803,8 @@ self: {
+      }:
+      mkDerivation {
+        pname = "cuda";
+-       version = "0.9.0.1";
+-       sha256 = "1ldn1jd12kisx6dgz5q50l6hx5aqakwj9vq2fbnx21ri309vlyq8";
++       version = "0.9.0.2";
++       sha256 = "0l7dpvpr6k0nm7fardga2cyc9ivvv67yndnxpmixifrhdsbm8hvc";
+        isLibrary = true;
+        isExecutable = true;
+        setupHaskellDepends = [ base Cabal directory filepath ];
