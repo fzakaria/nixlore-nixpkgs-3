@@ -1,27 +1,27 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: nixos-generate-config: document all the common things
-Date: Fri, 09 Mar 2018 15:38:47 +0000
-Message-ID: <36274.rc173483922@nixpkgs.nixlore.dev>
-In-Reply-To: <36274.patch.8f3724ad2d4b@nixpkgs.nixlore.dev>
-References: <36274@nixpkgs.nixlore.dev> <36274.patch.8f3724ad2d4b@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 15:40:33 +0000
+Message-ID: <36274.rc173484435@nixpkgs.nixlore.dev>
+In-Reply-To: <36274.rc173322634@nixpkgs.nixlore.dev>
+References: <36274@nixpkgs.nixlore.dev> <36274.rc173322634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#discussion_r173483922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#discussion_r173484435
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-> @@ -577,14 +587,64 @@ sub multiLineList {
+> @@ -595,36 +638,178 @@ sub multiLineList {
 > [...]
+> +  # WARNING! WARNING! WARNING! INSECURE!
 > +  #
-> +  # \$ nix-env -f . -qaP '.*wget.*'
-> +
->    # Some programs need SUID wrappers, can be configured further or are
-> -  # started in user sessions.
-> +  # started in user sessions. Those usually can be configured with
-> +  # options under programs.<name> subtree. See configuration.nix(5)
-> +  # man page.
+> +  # To disable the firewall altogether use the following.
+> +  #
+> +  # Use only inside trusted networks behind another firewall or else
+> +  # bad people across the galaxy will be able to access any ports you
+> +  # leave open.
+> +  #
 
-:+1:
+I didn't say it was completely worthless, just a bit much.
