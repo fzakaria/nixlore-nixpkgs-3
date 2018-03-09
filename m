@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: Mark as broken on non-86_64 platforms
-Date: Fri, 09 Mar 2018 17:03:09 +0000
-Message-ID: <36642.c371874960@nixpkgs.nixlore.dev>
-In-Reply-To: <36642@nixpkgs.nixlore.dev>
-References: <36642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipelight: 0.2.8 -> 0.2.8.2
+Date: Fri, 09 Mar 2018 17:05:58 +0000
+Message-ID: <36671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36642#issuecomment-371874960
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36671
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have always thought that `meta.platforms` is the Nixpkgs set of supported platforms for the package. If we don't know how to build it at `aarch64`, then this architecture is not in the `meta.platforms`.
+Semi-automatic update. These checks were done:
+
+- built on NixOS
+- ran `/nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2/bin/pipelight-plugin --help` got 0 exit code
+- ran `/nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2/bin/pipelight-plugin --version` and found version 0.2.8.2
+- found 0.2.8.2 with grep in /nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2
+- found 0.2.8.2 in filename of file in /nix/store/x1h0gya1nb2kxbvkcr8sivskx2kzycdr-pipelight-0.2.8.2
+
+cc @svenkeidel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36671
+base-commit: ed3ad74a4862f4c97be6f1ff01185416eecaea41
