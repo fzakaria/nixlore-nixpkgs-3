@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipelight: 0.2.8 -> 0.2.8.2
-Date: Fri, 09 Mar 2018 18:07:33 +0000
-Message-ID: <36671.merged.1520618853@nixpkgs.nixlore.dev>
-In-Reply-To: <36671@nixpkgs.nixlore.dev>
-References: <36671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeblocks: 16.01 -> 17.12, fix build
+Date: Fri, 09 Mar 2018 18:11:56 +0000
+Message-ID: <36666.rc173525357@nixpkgs.nixlore.dev>
+In-Reply-To: <36666.patch.58b7f17a0f9e@nixpkgs.nixlore.dev>
+References: <36666@nixpkgs.nixlore.dev> <36666.patch.58b7f17a0f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36671
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36666#discussion_r173525357
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01360c86bc1bf75e69b7c6ae156152badc08ffa9.
+> diff --git a/pkgs/applications/editors/codeblocks/default.nix b/pkgs/applications/editors/codeblocks/default.nix
+> @@ -6,12 +6,12 @@ with stdenv.lib;
+> [...]
+> -  version = "16.01";
+> +  version = "17.12";
+>    pname = "codeblocks";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/codeblocks/Sources/${version}/codeblocks_${version}.tar.gz";
+> -    sha256 = "00sskm91r20ywydwqwx6v7z3nwn9lyh5297c5wp3razldlh9vyrh";
+> +    url = "https://downloads.sourceforge.net/codeblocks/codeblocks_${version}.tar.xz";
+
+It failed (404) when I tried to build this. Didn't investigate further.
