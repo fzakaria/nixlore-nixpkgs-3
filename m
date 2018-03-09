@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jshon: 20140712 -> 20160111.2
-Date: Fri, 09 Mar 2018 04:46:08 +0000
-Message-ID: <36602.c371712234@nixpkgs.nixlore.dev>
+Date: Fri, 09 Mar 2018 04:46:11 +0000
+Message-ID: <36602.c371712240@nixpkgs.nixlore.dev>
 In-Reply-To: <36602@nixpkgs.nixlore.dev>
 References: <36602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36602#issuecomment-371712234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36602#issuecomment-371712240
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36602&attempt_id=0d8eb227-84ae-4ab0-b327-b296e20eb97b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36602&attempt_id=9698bff8-3e91-4fe7-920e-e0768a8d60f3)
 
 Partial log (click to expand)
 ```
-install -D jshon.1 /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2/share/man/man1//jshon.1
+install -D jshon.1 /nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2/share/man/man1//jshon.1
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2
-shrinking /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2/bin/jshon
-gzipping man pages under /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2/share/man/
-strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2/bin 
-patching script interpreter paths in /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2
-checking for references to /tmp/nix-build-jshon-20160111.2.drv-0 in /nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2...
-/nix/store/pdxydl7lg0pbpcmh2332yygbb7b4vbq2-jshon-20160111.2
+shrinking RPATHs of ELF executables and libraries in /nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2
+shrinking /nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2/bin/jshon
+gzipping man pages under /nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2/share/man/
+strip is /nix/store/lvx1acn1ig1j2km8jds5x3ggh3f2wa8v-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2/bin
+patching script interpreter paths in /nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2
+checking for references to /build in /nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2...
+/nix/store/43plgxrazwx4nns2da0n2mx2zv9lcnh6-jshon-20160111.2
 ```
