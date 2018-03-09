@@ -1,15 +1,15 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] behave: 1.2.5 -> 1.2.6
-Date: Fri, 09 Mar 2018 01:58:54 +0000
-Message-ID: <36359.c371688182@nixpkgs.nixlore.dev>
-In-Reply-To: <36359@nixpkgs.nixlore.dev>
-References: <36359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumping ATS2 version form 0.3.7 to 0.3.9
+Date: Fri, 09 Mar 2018 03:40:31 +0000
+Message-ID: <36552.c371704061@nixpkgs.nixlore.dev>
+In-Reply-To: <36552@nixpkgs.nixlore.dev>
+References: <36552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36359#issuecomment-371688182
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36552#issuecomment-371704061
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed the unacceptable build error and have verified that python27 does build correctly now.
+Can/should we add a shellhook to set `PATSHOME`?
