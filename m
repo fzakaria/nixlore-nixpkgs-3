@@ -1,23 +1,29 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 2.4 -> 2.4.2
-Date: Fri, 09 Mar 2018 22:24:10 +0000
-Message-ID: <36691.c371962572@nixpkgs.nixlore.dev>
-In-Reply-To: <36691@nixpkgs.nixlore.dev>
-References: <36691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teyjus: 2.0b2 -> 2.1
+Date: Fri, 09 Mar 2018 22:31:26 +0000
+Message-ID: <36702.c371964131@nixpkgs.nixlore.dev>
+In-Reply-To: <36702@nixpkgs.nixlore.dev>
+References: <36702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36691#issuecomment-371962572
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36702#issuecomment-371964131
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks image building as mnt/container is not owned by root:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36702&attempt_id=b6f9d683-f577-4ee1-a61a-93e28b25c0c0)
 
-`Singularity: mount (U=0,P=3105)> Root must own container mount directory: /nix/store/64n6qi39xvh6jvi7qzpkfxpq1d57xw45-singularity-2.4.2/var/singularity/mnt/container
+Partial log (click to expand)
+```
+Package ‘teyjus-2.1’ in /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/development/compilers/teyjus/default.nix:24 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-ERROR  : Root must own container mount directory: /nix/store/64n6qi39xvh6jvi7qzpkfxpq1d57xw45-singularity-2.4.2/var/singularity/mnt/container
-Singularity: mount (U=0,P=3105)> Retval = 255
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-ABORT  : Retval = 255
-`
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
