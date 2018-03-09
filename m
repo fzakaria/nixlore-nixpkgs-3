@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpfr: 3.1.6 -> 4.0.1
-Date: Fri, 09 Mar 2018 10:58:52 +0000
-Message-ID: <36620.c371781642@nixpkgs.nixlore.dev>
-In-Reply-To: <36620@nixpkgs.nixlore.dev>
-References: <36620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] idrisPackages: fix errors
+Date: Fri, 09 Mar 2018 11:02:24 +0000
+Message-ID: <36619.c371782382@nixpkgs.nixlore.dev>
+In-Reply-To: <36619@nixpkgs.nixlore.dev>
+References: <36619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36620#issuecomment-371781642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36619#issuecomment-371782382
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36620&attempt_id=34bb35c7-a49a-4ff3-8361-831d293d109f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36619&attempt_id=e12809ab-3160-4e03-9670-b51bd33e855f)
 
 Partial log (click to expand)
 ```
-cannot build derivation ‘/nix/store/877aai9w1zklhk68wnbjkfwypgkpkfrk-pkg-config-0.29.2.drv’: 2 dependencies couldn't be built
-cannot build derivation ‘/nix/store/szrc2wy2p6kacxdlhs9ixdafakr1lhrf-gmp-6.1.2.drv’: 4 dependencies couldn't be built
-cannot build derivation ‘/nix/store/hjya1idilzrqzyagjlf4k664riivfwrz-openssl-1.0.2n.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/qcl6rwgnqqlhirvypb68ahxijwc514m9-libkrb5-1.15.2.drv’: 5 dependencies couldn't be built
-cannot build derivation ‘/nix/store/55xfknznhjbll5s0sfcjrminzk4n2jjx-libssh2-1.8.0.drv’: 3 dependencies couldn't be built
-cannot build derivation ‘/nix/store/6h0l79b46nddq7df96zn8qxcp9q1qhgc-nghttp2-1.24.0.drv’: 6 dependencies couldn't be built
-cannot build derivation ‘/nix/store/yp0r6hkwl8yv09121h0s5yrjs6zqksk1-curl-7.58.0.drv’: 8 dependencies couldn't be built
-cannot build derivation ‘/nix/store/v9q42fzxzs5kkqi88wgpkmlz73yjywnz-mpfr-4.0.1.tar.xz.drv’: 4 dependencies couldn't be built
-cannot build derivation ‘/nix/store/rk6m5zinll6ki33f1jsif9mdqc1ys0x5-mpfr-4.0.1.drv’: 4 dependencies couldn't be built
-error: build of ‘/nix/store/rk6m5zinll6ki33f1jsif9mdqc1ys0x5-mpfr-4.0.1.drv’ failed
+Type checking ./Text/PrettyPrint/Leijen/Test.idr
+installing
+Installing Text/PrettyPrint/Leijen.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint/Text/PrettyPrint
+Installing Text/PrettyPrint/Leijen/Class.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint/Text/PrettyPrint/Leijen
+Installing Text/PrettyPrint/Leijen/Test.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint/Text/PrettyPrint/Leijen
+Installing 00wlpprint-idx.ibc to /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13/libs/wlpprint
+post-installation fixup
+strip is /nix/store/4sdh09gmvl15cy0zb6i7mbvxh5syz206-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13
+/nix/store/9hss5yqzxqgzd3qr5jipmjq87z6injsi-wl-pprint-2017-03-13
 ```
