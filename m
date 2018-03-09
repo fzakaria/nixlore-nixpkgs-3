@@ -1,50 +1,44 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] libpressureaudio: better descriptions
-Date: Fri, 09 Mar 2018 15:20:38 +0000
-Message-ID: <36657.patch.2af121e687ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] firefoxPackages.tor-browser: update meta
+Date: Fri, 09 Mar 2018 15:20:39 +0000
+Message-ID: <36657.patch.a1832cf63335@nixpkgs.nixlore.dev>
 In-Reply-To: <36657@nixpkgs.nixlore.dev>
 References: <36657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657/commits/2af121e687ecc485f92fac4de4461e9002af9284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36657/commits/a1832cf63335cb0c10e63c0c891ee59e5a6ce286
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/apulse/pressureaudio.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/browsers/firefox/packages.nix             | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/apulse/pressureaudio.nix b/pkgs/misc/apulse/pressureaudio.nix
-index 255fca842a73..142b72784578 100644
---- a/pkgs/misc/apulse/pressureaudio.nix
-+++ b/pkgs/misc/apulse/pressureaudio.nix
-@@ -60,22 +60,22 @@ stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 44f4b014d70b..c21201a69db3 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -93,15 +93,18 @@ rec {
+         It will use your default Firefox profile if you're not careful
+         even! Be careful!
  
-   meta = apulse.meta // {
--    description = "libpulseaudio without any sound daemons over pure ALSA";
-+    description = "libpulse without any sound daemons over pure ALSA";
-     longDescription = ''
--      apulse (${apulse.meta.homepage}) implements most of libpulseaudio
-+      apulse (${apulse.meta.homepage}) implements most of libpulse
-       API over pure ALSA in 5% LOC of the original PulseAudio.
+-        It will clash with firefox binary if you install both. But its
+-        not a problem since you should run browsers in separate
+-        users/VMs anyway.
++        It will clash with firefox binary if you install both. But it
++        should not be a problem because you should run browsers in
++        separate users/VMs anyway.
  
-       But apulse is made to be used as a wrapper that substitutes its
-       replacement libs into LD_LIBRARY_PATH. The problem with that is
--      that you still have to link against the original libpulseaudio.
-+      that you still have to link against the original libpulse.
+         Create new profile by starting it as
  
-       pressureaudio (http://git.r-36.net/pressureaudio/) wraps apulse
--      with everything you need to replace libpulseaudio completely.
-+      with everything you need to replace libpulse completely.
+         $ firefox -ProfileManager
  
-       This derivation is a reimplementation of pressureaudio in pure
-       nix.
- 
--      You can simply override libpulseaudio with this and most
-+      You can simply override libpulse with this and most
-       packages would just work.
-     '';
-   };
+         and then configure it to use your tor instance.
++
++        Or just use `tor-browser-bundle` package that packs this
++        `tor-browser` back into a sanely-built bundle.
+       '';
+       homepage = https://www.torproject.org/projects/torbrowser.html;
+       platforms = lib.platforms.linux;
