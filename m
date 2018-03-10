@@ -1,27 +1,25 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
-Date: Sat, 10 Mar 2018 12:09:52 +0000
-Message-ID: <36621.rc173620551@nixpkgs.nixlore.dev>
-In-Reply-To: <36621.rc173619514@nixpkgs.nixlore.dev>
-References: <36621@nixpkgs.nixlore.dev> <36621.rc173619514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: add missing runtime dependency on six
+Date: Sat, 10 Mar 2018 12:11:19 +0000
+Message-ID: <36743.c372025189@nixpkgs.nixlore.dev>
+In-Reply-To: <36743@nixpkgs.nixlore.dev>
+References: <36743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#discussion_r173620551
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36743#issuecomment-372025189
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "160yyjyfg441h30pqfr6370hcch17j3s0x2f1l0r220xgy969mr1";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pymediainfo/__init__.py \
-> +      --replace 'CDLL("libmediainfo.so.0")' 'CDLL("${libmediainfo}/lib/libmediainfo.so.0")' \
+@FRidh fine, but then #36588 also needs to be reverted and moved to staging.
 
-Done. I've also replaced the library references for Darwin.
+On March 10, 2018 1:03:11 PM GMT+01:00, Frederik Rietdijk <notifications@github.com> wrote:
+>- Pushed
+>- Reverted because this is a larger rebuild
+>- Pushed to staging as 4eec6bc9c9cafac55dbf774a2fd30da7e5a79cc4
+>
+>--
+>You are receiving this because you authored the thread.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/36743#issuecomment-372024724
