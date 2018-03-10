@@ -1,33 +1,30 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.robotframework: fix darwin build
-Date: Sat, 10 Mar 2018 23:30:11 +0000
-Message-ID: <36779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.robotframework: fix darwin build
+Date: Sat, 10 Mar 2018 23:30:12 +0000
+Message-ID: <36779.patch.ea265bbdba2f@nixpkgs.nixlore.dev>
+In-Reply-To: <36779@nixpkgs.nixlore.dev>
+References: <36779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36779/commits/ea265bbdba2f86d2a2084c0bffcd9d84523be905
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
-The package works fine on darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/robotframework/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36779
-base-commit: 8332b7aef91fc390c2a82deacc857044f29a6935
+diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+index 6a4a88670251..22f351211191 100644
+--- a/pkgs/development/python-modules/robotframework/default.nix
++++ b/pkgs/development/python-modules/robotframework/default.nix
+@@ -15,7 +15,6 @@ buildPythonPackage rec {
+     description = "Generic test automation framework";
+     homepage = http://robotframework.org/;
+     license = licenses.asl20;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ bjornfor ];
+   };
+ }
