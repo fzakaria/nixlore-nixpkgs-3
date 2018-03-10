@@ -1,31 +1,29 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] altcoins.freicoin: fix hash
-Date: Sat, 10 Mar 2018 01:31:41 +0000
-Message-ID: <36717.patch.00c2008beecd@nixpkgs.nixlore.dev>
-In-Reply-To: <36717@nixpkgs.nixlore.dev>
-References: <36717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: 5.15 -> 5.18
+Date: Sat, 10 Mar 2018 01:33:46 +0000
+Message-ID: <36716.c371991261@nixpkgs.nixlore.dev>
+In-Reply-To: <36716@nixpkgs.nixlore.dev>
+References: <36716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36717/commits/00c2008beecdbe19fa6b6c95f3c86e9f65bff4f6
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36716#issuecomment-371991261
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/freicoin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36716&attempt_id=9ef9694a-a521-449b-a8d8-af9a2efe66aa)
 
-diff --git a/pkgs/applications/altcoins/freicoin.nix b/pkgs/applications/altcoins/freicoin.nix
-index a44dbbd62ce6..b753e2d48c97 100644
---- a/pkgs/applications/altcoins/freicoin.nix
-+++ b/pkgs/applications/altcoins/freicoin.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     owner = "freicoin";
-     repo = "freicoin";
-     rev = "v${version}";
--    sha256 = "1m5pcnfhwhcj7q00p2sy3h73rkdm3w6grmljgiq53gshcj08cq1z";
-+    sha256 = "1v1qwv4x5agjba82s1vknmdgq67y26wzdwbmwwqavv7f7y3y860h";
-   };
- 
-   qmakeFlags = ["USE_UPNP=-"];
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18
+shrinking /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18/lib/libwcs.so.5.18
+shrinking /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18/bin/fitshdr
+gzipping man pages under /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18/lib  /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18/bin
+patching script interpreter paths in /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18
+checking for references to /build in /nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18...
+/nix/store/pr88acrgc8w11q3p8407w7v0kwd2asq8-wcslib-5.18
+```
