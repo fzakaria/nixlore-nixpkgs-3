@@ -1,19 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.memorycoin: use boost165
-Date: Sat, 10 Mar 2018 20:24:26 +0000
-Message-ID: <36740.c372063218@nixpkgs.nixlore.dev>
-In-Reply-To: <36740@nixpkgs.nixlore.dev>
-References: <36740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenPackages: deprecate Xen 4.5, security support ended
+Date: Sat, 10 Mar 2018 20:24:50 +0000
+Message-ID: <36770.c372063246@nixpkgs.nixlore.dev>
+In-Reply-To: <36770@nixpkgs.nixlore.dev>
+References: <36770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36740#issuecomment-372063218
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36770#issuecomment-372063246
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin
+@GrahamcOfBorg build xenPackages.xen_4_5-light
 
-Skipped because they don't instantiate on this system: altcoins.memorycoin
-
-No log is available.
+@GrahamcOfBorg build xenPackages.xen_4_8-light
