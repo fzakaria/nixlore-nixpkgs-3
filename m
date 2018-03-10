@@ -1,61 +1,64 @@
-From: "xeji" <xeji@cat3.de>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] libav: remove /bin/sh dependencies
-Date: Sat, 10 Mar 2018 14:53:42 +0000
-Message-ID: <36756.patch.adbd25c75c6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] groovy: 2.4.12 -> 2.4.14
+Date: Sat, 10 Mar 2018 14:53:43 +0000
+Message-ID: <36756.patch.8b8ac8a4335a@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/adbd25c75c6b2809bcd97486a22caf0cfeb74d4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/8b8ac8a4335ace19e923d2603b66176e6f0ee16e
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that resulted in some Hydra build fails
----
- pkgs/development/libraries/libav/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
-index a069894f6c8c..317768518c39 100644
---- a/pkgs/development/libraries/libav/default.nix
-+++ b/pkgs/development/libraries/libav/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, yasm, bzip2, zlib, perl
-+{ stdenv, fetchurl, pkgconfig, yasm, bzip2, zlib, perl, bash
- , mp3Support    ? true,   lame      ? null
- , speexSupport  ? true,   speex     ? null
- , theoraSupport ? true,   libtheora ? null
-@@ -45,7 +45,11 @@ let
-       ++ optional (vpxSupport && hasPrefix "0.8." version) ./vpxenc-0.8.17-libvpx-1.5.patch
-       ;
+- built on NixOS
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/grape -h` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/grape --help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/grape help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/grape -v` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/grape --version` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/java2groovy -h` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/java2groovy --help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/java2groovy help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovy -h` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovy --help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovy -v` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovy --version` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovydoc --help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovydoc --version` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovyc -h` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovyc --help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovyc -v` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovyc --version` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovysh -h` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovysh --help` got 0 exit code
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovysh -V` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovysh --version` and found version 2.4.14
+- ran `/nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14/bin/groovyConsole --help` got 0 exit code
+- found 2.4.14 with grep in /nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14
+- found 2.4.14 in filename of file in /nix/store/x26aa3454yhk91kncw7nnzl0pw4piwsy-groovy-2.4.14
+---
+ pkgs/development/interpreters/groovy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
+index e203a1d09f40..6c0a9c2d3755 100644
+--- a/pkgs/development/interpreters/groovy/default.nix
++++ b/pkgs/development/interpreters/groovy/default.nix
+@@ -4,11 +4,11 @@
  
--    preConfigure = "patchShebangs doc/texi2pod.pl";
-+    postPatch = ''
-+      patchShebangs .
-+      # another shebang was hidden in a here document text
-+      substituteInPlace ./configure --replace "#! /bin/sh" "#!${bash}/bin/sh"
-+    '';
+ stdenv.mkDerivation rec {
+   name = "groovy-${version}";
+-  version = "2.4.12";
++  version = "2.4.14";
  
-     configureFlags =
-       assert stdenv.lib.all (x: x!=null) buildInputs;
-@@ -71,8 +75,8 @@ let
-       ++ optional freetypeSupport "--enable-libfreetype"
-       ;
+   src = fetchurl {
+     url = "http://dl.bintray.com/groovy/maven/apache-groovy-binary-${version}.zip";
+-    sha256 = "1dm7m221pqbgh3lp1q1nvv6qc0fpja3cgsd0mx3ghahcfsfa3fck";
++    sha256 = "0an5ddfajg8jwdi1zdkpcz1g8ij1iyp0xh7zck2bl84j3pi4dj7r";
+   };
  
--  nativeBuildInputs = [ pkgconfig ];
--    buildInputs = [ lame yasm zlib bzip2 SDL ]
-+  nativeBuildInputs = [ pkgconfig perl ];
-+    buildInputs = [ lame yasm zlib bzip2 SDL bash ]
-       ++ [ perl ] # for install-man target
-       ++ optional mp3Support lame
-       ++ optional speexSupport speex
-@@ -95,6 +99,7 @@ let
-     # alltools to build smaller tools, incl. aviocat, ismindex, qt-faststart, etc.
-     buildFlags = "all alltools install-man";
- 
-+
-     postInstall = ''
-       moveToOutput bin "$bin"
-       # alltools target compiles an executable in tools/ for every C
+   buildInputs = [ unzip makeWrapper ];
