@@ -1,35 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bip: Fix build
-Date: Sat, 10 Mar 2018 17:08:06 +0000
-Message-ID: <36764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bip: Fix build
+Date: Sat, 10 Mar 2018 17:08:07 +0000
+Message-ID: <36764.patch.95e88ad818c9@nixpkgs.nixlore.dev>
+In-Reply-To: <36764@nixpkgs.nixlore.dev>
+References: <36764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36764/commits/95e88ad818c92a3d6a2e0ed2f0e69ebb8ad6c8d8
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bip build failed due to a compiler warning.
-/cc ZHF #36453
-Should be backported to 18.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/irc/bip/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36764
-base-commit: 5f3f4b1b9e6cd216e5e3a97c285af4ad7c0d4998
+diff --git a/pkgs/applications/networking/irc/bip/default.nix b/pkgs/applications/networking/irc/bip/default.nix
+index a79df085e6bb..7c40a4e12a66 100644
+--- a/pkgs/applications/networking/irc/bip/default.nix
++++ b/pkgs/applications/networking/irc/bip/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = "-Wno-error=unused-result";
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=unused-result" "-Wno-error=duplicate-decl-specifier" ];
+ 
+   meta = {
+     description = "An IRC proxy (bouncer)";
