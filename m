@@ -1,34 +1,39 @@
-From: "Alexander Krupenkin" <mail@akru.me>
+From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] parity-beta: 1.9.3 -> 1.9.4
-Date: Sat, 10 Mar 2018 14:54:19 +0000
-Message-ID: <36756.patch.20a91aea71d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] idrisPackages.wl-pprint: 2016-09-28 -> 2017-03-13
+Date: Sat, 10 Mar 2018 14:54:20 +0000
+Message-ID: <36756.patch.4d4171d5f640@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/20a91aea71d66589a926cb4c6b601a32c380c52d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/4d4171d5f640212909360f892fc3405bd40217c1
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #35263
 ---
- pkgs/applications/altcoins/parity/beta.nix | 6 +++---
+ pkgs/development/idris-modules/wl-pprint.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/altcoins/parity/beta.nix b/pkgs/applications/altcoins/parity/beta.nix
-index aecc9b0bb73b..ee4203fa88c9 100644
---- a/pkgs/applications/altcoins/parity/beta.nix
-+++ b/pkgs/applications/altcoins/parity/beta.nix
-@@ -1,7 +1,7 @@
- let
--  version     = "1.9.3";
--  sha256      = "19qyp6kafnnfhdnbq745v8zybnqizjzzc3k4701ly9hf0dvx53ka";
--  cargoSha256 = "1f2rq96ci1pm29wlaahp4vq6wmmywq33a7svdi9nw5wqvbr1l1nk";
-+  version     = "1.9.4";
-+  sha256      = "00b6wsyc2chmdkhfhi9h1i06hpcjj2abcx3qdc6k39clgha0081f";
-+  cargoSha256 = "0pyb1mpykdp6i7c30lm5fprrxg3zanak44g28cygzli3l9l3xiy3";
-   patches     = [ ./patches/vendored-sources-1.9.patch ];
- in
-   import ./parity.nix { inherit version sha256 cargoSha256 patches; }
+diff --git a/pkgs/development/idris-modules/wl-pprint.nix b/pkgs/development/idris-modules/wl-pprint.nix
+index bb2476a2dec1..9ecf05918057 100644
+--- a/pkgs/development/idris-modules/wl-pprint.nix
++++ b/pkgs/development/idris-modules/wl-pprint.nix
+@@ -7,13 +7,13 @@
+ }:
+ build-idris-package {
+   name = "wl-pprint";
+-  version = "2016-09-28";
++  version = "2017-03-13";
+ 
+   src = fetchFromGitHub {
+     owner = "shayan-najd";
+     repo = "wl-pprint";
+-    rev = "4cc88a0865620a3b997863e4167d3b98e1a41b52";
+-    sha256 = "1yxxh366k5njad75r0xci2q5c554cddvzgrwk43b0xn8rq0vm11x";
++    rev = "97590d1679b3db07bb430783988b4cba539e9947";
++    sha256 = "0ifp76cqg340jkkzanx69vg76qivv53vh1lzv9zkp5f49prkwl5d";
+   };
+ 
+   # The tests for this package fail. We should attempt to enable them when
