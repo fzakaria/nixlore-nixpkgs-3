@@ -1,34 +1,51 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.construct: Fix darwin build
-Date: Sat, 10 Mar 2018 22:42:07 +0000
-Message-ID: <36774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.construct: Fix darwin build
+Date: Sat, 10 Mar 2018 22:42:08 +0000
+Message-ID: <36774.patch.91a945349676@nixpkgs.nixlore.dev>
+In-Reply-To: <36774@nixpkgs.nixlore.dev>
+References: <36774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36774/commits/91a9453496767ef60baa6d22574136dc86ad3322
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-18.03 ZHF darwin edition: #36454 (Please backport to 18.03!)
 The package runs fine on darwin. Using pytest as a test runner also
 resolves the checkPhase issue on Python 3.5+.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/construct/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/36774
-base-commit: 2e99b34bdd68a212b4b89cae36c292baa6176878
+diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
+index 78aa0aab5c08..afba2e17bf64 100644
+--- a/pkgs/development/python-modules/construct/default.nix
++++ b/pkgs/development/python-modules/construct/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, six, pythonOlder }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, six, pytest, pythonOlder }:
+ 
+ buildPythonPackage rec {
+   pname = "construct";
+@@ -14,15 +14,16 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ six ];
+ 
+-  # Tests fail with the following error on Python 3.5+
+-  # TypeError: not all arguments converted during string formatting
+-  doCheck = pythonOlder "3.5";
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    py.test -k 'not test_numpy' tests
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Powerful declarative parser (and builder) for binary data";
+     homepage = http://construct.readthedocs.org/;
+     license = licenses.mit;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ bjornfor ];
+   };
+ }
