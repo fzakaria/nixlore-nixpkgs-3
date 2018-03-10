@@ -1,20 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kubernetes: Patch kube-proxy for iptables 1.6.2 compatibility
-Date: Sat, 10 Mar 2018 10:53:39 +0000
-Message-ID: <36739.c372021056@nixpkgs.nixlore.dev>
-In-Reply-To: <36739@nixpkgs.nixlore.dev>
-References: <36739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.regex: fix darwin build
+Date: Sat, 10 Mar 2018 10:54:19 +0000
+Message-ID: <36742.rc173619053@nixpkgs.nixlore.dev>
+In-Reply-To: <36742.patch.d289736defcd@nixpkgs.nixlore.dev>
+References: <36742@nixpkgs.nixlore.dev> <36742.patch.d289736defcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36739#issuecomment-372021056
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36742#discussion_r173619053
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36739&attempt_id=e8e66235-0609-4ce9-b38d-9404350cda12)
+> diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
+> @@ -13,11 +13,16 @@ buildPythonPackage rec {
+>      sha256 = "2353c0e983c4029caf32016f1dddef623c3117ac282a818468c6d2f5d541698d";
+>    };
+>  
+> +  postCheck = ''
+> +    echo "We now run tests ourselves, since the setuptools installer doesn't."
+> +    python -c 'import test_regex; test_regex.test_main();'
 
-Partial log (click to expand)
-```
-Merge failed
-```
+`${python.interpreter}`
