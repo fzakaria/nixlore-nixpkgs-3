@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: 2.6 -> 2.7
-Date: Sat, 10 Mar 2018 03:42:27 +0000
-Message-ID: <36721.c371999723@nixpkgs.nixlore.dev>
-In-Reply-To: <36721@nixpkgs.nixlore.dev>
-References: <36721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarp: 2.3.68 -> 2.3.70.2
+Date: Sat, 10 Mar 2018 03:48:49 +0000
+Message-ID: <36726.c372000052@nixpkgs.nixlore.dev>
+In-Reply-To: <36726@nixpkgs.nixlore.dev>
+References: <36726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36721#issuecomment-371999723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36726#issuecomment-372000052
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36721&attempt_id=5bf703da-53cb-434f-98b8-7421246bbd8f)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36726&attempt_id=c16aa900-b489-415c-8a89-462db893747b)
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7/include/x265_config.h
--- Installing: /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7/lib/libx265.151.dylib
--- Installing: /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7/lib/libx265.dylib
--- Installing: /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7/lib/pkgconfig/x265.pc
--- Installing: /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7/bin/x265
-post-installation fixup
-strip is /nix/store/sd1yb0p2yx3ak2qkz1a687zw5zlmbnzg-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7/lib  /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7/bin
-patching script interpreter paths in /nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7
-/nix/store/9rp7fmih01wga3h3x4pniyivpvbhqab9-x265-2.7
+Package ‘yarp-2.3.70.2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/science/robotics/yarp/default.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
