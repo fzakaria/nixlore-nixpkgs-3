@@ -1,31 +1,29 @@
-From: "xeji" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kore: fix darwin build
-Date: Sat, 10 Mar 2018 18:38:53 +0000
-Message-ID: <36768.patch.884a3178288e@nixpkgs.nixlore.dev>
-In-Reply-To: <36768@nixpkgs.nixlore.dev>
-References: <36768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
+Date: Sat, 10 Mar 2018 18:40:12 +0000
+Message-ID: <36682.c372053886@nixpkgs.nixlore.dev>
+In-Reply-To: <36682@nixpkgs.nixlore.dev>
+References: <36682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36768/commits/884a3178288ebd42d15c06886da1239a630a2b5b
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-372053886
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/kore/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36682&attempt_id=0bed11a8-1d47-438d-8b41-8bf7fe088980)
 
-diff --git a/pkgs/development/web/kore/default.nix b/pkgs/development/web/kore/default.nix
-index 9049376a1f65..3da932b6b179 100644
---- a/pkgs/development/web/kore/default.nix
-+++ b/pkgs/development/web/kore/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   # added to fix build w/gcc7
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=pointer-compare" ];
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.isLinux [ "-Wno-error=pointer-compare" ];
- 
-   enableParallelBuilding = true;
- 
+Partial log (click to expand)
+```
+ man /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/share/man/man1/sbcl.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5
+shrinking /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/bin/sbcl
+gzipping man pages under /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/share/man/
+strip is /nix/store/fib7s4bkwwh54jz3b9yhb3sqmlcdks0n-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/lib  /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5/bin
+patching script interpreter paths in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5
+checking for references to /build in /nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5...
+/nix/store/4fwj711w2rqid6yam15xi7afhbczxjza-sbcl-1.4.5
+```
