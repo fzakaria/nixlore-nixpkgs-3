@@ -1,36 +1,46 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] bchunk: fix clang build
-Date: Sat, 10 Mar 2018 14:53:23 +0000
-Message-ID: <36756.patch.13ca830f1dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] gource: 0.47 -> 0.48
+Date: Sat, 10 Mar 2018 14:53:24 +0000
+Message-ID: <36756.patch.da4e07b6665f@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/13ca830f1dde5214d1c30e891531c525fb3b9a4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/da4e07b6665f53f94527eb42d32d4a7240474819
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc ZHF #36454
----
- pkgs/tools/cd-dvd/bchunk/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Semi-automatic update. These checks were done:
 
-diff --git a/pkgs/tools/cd-dvd/bchunk/default.nix b/pkgs/tools/cd-dvd/bchunk/default.nix
-index a4298bf2920f..6828ef7d61d3 100644
---- a/pkgs/tools/cd-dvd/bchunk/default.nix
-+++ b/pkgs/tools/cd-dvd/bchunk/default.nix
-@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "12dxx98kbpc5z4dgni25280088bhlsb677rp832r82zzc1drpng7";
+- built on NixOS
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` got 0 exit code
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` got 0 exit code
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` and found version 0.48
+- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` and found version 0.48
+- found 0.48 with grep in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+- found 0.48 in filename of file in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
+---
+ pkgs/applications/version-management/gource/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gource/default.nix b/pkgs/applications/version-management/gource/default.nix
+index e201add472bf..d617d363fa0c 100644
+--- a/pkgs/applications/version-management/gource/default.nix
++++ b/pkgs/applications/version-management/gource/default.nix
+@@ -3,12 +3,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.47";
++  version = "0.48";
+   name = "gource-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/acaudwell/Gource/releases/download/${name}/${name}.tar.gz";
+-    sha256 = "1llqwdnfa1pff8bxk27qsqff1fcg0a9kfdib0rn7p28vl21n1cgj";
++    sha256 = "04qxcm05qiyr9rg2kv6abfy7kkzqr8ziw4iyp1d14lniv93m61dp";
    };
  
-+  makeFlags = stdenv.lib.optionals stdenv.cc.isClang [ "CC=cc" "LD=cc" ];
-+
-   installPhase = ''
-     install -Dt $out/bin bchunk
--    install -Dt $out/share/man/man1 bchunk.1    
-+    install -Dt $out/share/man/man1 bchunk.1
-   '';
- 
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ pkgconfig ];
