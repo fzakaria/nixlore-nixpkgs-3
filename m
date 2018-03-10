@@ -1,115 +1,80 @@
 From: "Alexander Krupenkin" <mail@akru.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] parity: init at 1.8.10
-Date: Sat, 10 Mar 2018 14:54:14 +0000
-Message-ID: <36756.patch.5b3e44615bf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] parity-beta: init at 1.9.3
+Date: Sat, 10 Mar 2018 14:54:15 +0000
+Message-ID: <36756.patch.fb883eb8a157@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/5b3e44615bf65adc5d6498c1fe31784319722e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/fb883eb8a15780361af8725d5fe17126d6b18729
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/altcoins/default.nix        |   2 +
- pkgs/applications/altcoins/parity/default.nix |   7 ++
- pkgs/applications/altcoins/parity/parity.nix  |  37 +++++++
- .../parity/patches/vendored-sources-1.8.patch | 100 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 5 files changed, 148 insertions(+)
- create mode 100644 pkgs/applications/altcoins/parity/default.nix
- create mode 100644 pkgs/applications/altcoins/parity/parity.nix
- create mode 100644 pkgs/applications/altcoins/parity/patches/vendored-sources-1.8.patch
+ pkgs/applications/altcoins/default.nix        |   1 +
+ pkgs/applications/altcoins/parity/beta.nix    |   7 ++
+ .../parity/patches/vendored-sources-1.9.patch | 102 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   1 +
+ 4 files changed, 111 insertions(+)
+ create mode 100644 pkgs/applications/altcoins/parity/beta.nix
+ create mode 100644 pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch
 
 diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index e75585395159..f9ede48ffa17 100644
+index f9ede48ffa17..599103e71143 100644
 --- a/pkgs/applications/altcoins/default.nix
 +++ b/pkgs/applications/altcoins/default.nix
-@@ -67,4 +67,6 @@ rec {
-     withGui = false;
-     openssl = openssl_1_1_0;
+@@ -69,4 +69,5 @@ rec {
    };
-+
-+  parity = callPackage ./parity { };
+ 
+   parity = callPackage ./parity { };
++  parity-beta = callPackage ./parity/beta.nix { };
  }
-diff --git a/pkgs/applications/altcoins/parity/default.nix b/pkgs/applications/altcoins/parity/default.nix
+diff --git a/pkgs/applications/altcoins/parity/beta.nix b/pkgs/applications/altcoins/parity/beta.nix
 new file mode 100644
-index 000000000000..d7a5f7a03976
+index 000000000000..3936bde0dc0f
 --- /dev/null
-+++ b/pkgs/applications/altcoins/parity/default.nix
++++ b/pkgs/applications/altcoins/parity/beta.nix
 @@ -0,0 +1,7 @@
 +let
-+  version     = "1.8.10";
-+  sha256      = "0slqfzyz11s6wjf77npgw4q6bcgkqmfm53daj47slxm6axkd954r";
-+  cargoSha256 = "0k0vqvmz2jr0lfzm8bfrshapgvxjr617shsg5m479m3r02p8l9l3";
-+  patches     = [ ./patches/vendored-sources-1.8.patch ];
++  version     = "1.9.3";
++  sha256      = "19qyp6kafnnfhdnbq745v8zybnqizjzzc3k4701ly9hf0dvx53ka";
++  cargoSha256 = "1vdvqs6ligp5fkw5s7v44vwqwz5dqa0ipilx0piz6swz0drilima";
++  patches     = [ ./patches/vendored-sources-1.9.patch ];
 +in
 +  import ./parity.nix { inherit version sha256 cargoSha256 patches; }
-diff --git a/pkgs/applications/altcoins/parity/parity.nix b/pkgs/applications/altcoins/parity/parity.nix
+diff --git a/pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch b/pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch
 new file mode 100644
-index 000000000000..5c208aae1477
+index 000000000000..faff474b8fe1
 --- /dev/null
-+++ b/pkgs/applications/altcoins/parity/parity.nix
-@@ -0,0 +1,37 @@
-+{ version
-+, sha256
-+, cargoSha256
-+, patches
-+}:
-+
-+{ stdenv
-+, fetchFromGitHub
-+, rustPlatform 
-+, pkgconfig
-+, openssl
-+, systemd
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  name = "parity-${version}";
-+  inherit cargoSha256 patches;
-+
-+  src = fetchFromGitHub {
-+    owner = "paritytech";
-+    repo = "parity";
-+    rev = "v${version}";
-+    inherit sha256;
-+  };
-+
-+  buildInputs = [ pkgconfig systemd.lib systemd.dev openssl openssl.dev ]; 
-+
-+  # Some checks failed
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Fast, light, robust Ethereum implementation";
-+    homepage = http://parity.io;
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.akru ];
-+  };
-+}
-diff --git a/pkgs/applications/altcoins/parity/patches/vendored-sources-1.8.patch b/pkgs/applications/altcoins/parity/patches/vendored-sources-1.8.patch
-new file mode 100644
-index 000000000000..3239df63de30
---- /dev/null
-+++ b/pkgs/applications/altcoins/parity/patches/vendored-sources-1.8.patch
-@@ -0,0 +1,100 @@
++++ b/pkgs/applications/altcoins/parity/patches/vendored-sources-1.9.patch
+@@ -0,0 +1,102 @@
 +diff --git a/.cargo/config b/.cargo/config
 +new file mode 100644
-+index 000000000..8dddda426
++index 000000000..0efb69724
 +--- /dev/null
 ++++ b/.cargo/config
-+@@ -0,0 +1,94 @@
++@@ -0,0 +1,96 @@
+++
 ++[source."https://github.com/alexcrichton/mio-named-pipes"]
 ++git = "https://github.com/alexcrichton/mio-named-pipes"
-++branch = "master" 
+++branch = "master"
+++replace-with = "vendored-sources"
+++
+++[source."https://github.com/js-dist-paritytech/parity-beta-1-9-shell.git"]
+++git = "https://github.com/js-dist-paritytech/parity-beta-1-9-shell.git"
+++branch = "master"
+++replace-with = "vendored-sources"
+++
+++[source."https://github.com/js-dist-paritytech/parity-beta-1-9-v1.git"]
+++git = "https://github.com/js-dist-paritytech/parity-beta-1-9-v1.git"
+++branch = "master"
 ++replace-with = "vendored-sources"
 ++
 ++[source."https://github.com/nikvolf/parity-tokio-ipc"]
 ++git = "https://github.com/nikvolf/parity-tokio-ipc"
-++branch = "master" 
+++branch = "master"
 ++replace-with = "vendored-sources"
 ++
 ++[source."https://github.com/nikvolf/tokio-named-pipes"]
@@ -132,14 +97,9 @@ index 000000000000..3239df63de30
 ++branch = "master"
 ++replace-with = "vendored-sources"
 ++
-++[source."https://github.com/paritytech/js-precompiled.git"]
-++git = "https://github.com/paritytech/js-precompiled.git"
-++branch = "stable"
-++replace-with = "vendored-sources"
-++
 ++[source."https://github.com/paritytech/jsonrpc.git"]
 ++git = "https://github.com/paritytech/jsonrpc.git"
-++branch = "parity-1.8"
+++branch = "parity-1.9"
 ++replace-with = "vendored-sources"
 ++
 ++[source."https://github.com/paritytech/libusb-rs"]
@@ -150,11 +110,6 @@ index 000000000000..3239df63de30
 ++[source."https://github.com/paritytech/libusb-sys"]
 ++git = "https://github.com/paritytech/libusb-sys"
 ++branch = "master"
-++replace-with = "vendored-sources"
-++
-++[source."https://github.com/paritytech/nanomsg.rs.git"]
-++git = "https://github.com/paritytech/nanomsg.rs.git"
-++branch = "parity-1.7"
 ++replace-with = "vendored-sources"
 ++
 ++[source."https://github.com/paritytech/rust-ctrlc.git"]
@@ -196,16 +151,16 @@ index 000000000000..3239df63de30
 ++git = "https://github.com/tomusdrw/ws-rs"
 ++branch = "master"
 ++replace-with = "vendored-sources"
+++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f4f07cbf0dd..b86381310037 100644
+index b86381310037..c65cceb71095 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14607,6 +14607,8 @@ with pkgs;
-   dapp = self.altcoins.dapp;
+@@ -14608,6 +14608,7 @@ with pkgs;
    hevm = self.altcoins.hevm;
  
-+  parity = self.altcoins.parity;
-+
+   parity = self.altcoins.parity;
++  parity-beta = self.altcoins.parity-beta;
+ 
    stellar-core = self.altcoins.stellar-core;
  
-   aumix = callPackage ../applications/audio/aumix {
