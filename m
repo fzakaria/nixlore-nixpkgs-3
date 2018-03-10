@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anyjson: move to own directory
-Date: Sat, 10 Mar 2018 16:03:38 +0000
-Message-ID: <36748.c372040807@nixpkgs.nixlore.dev>
+Date: Sat, 10 Mar 2018 16:04:00 +0000
+Message-ID: <36748.c372040838@nixpkgs.nixlore.dev>
 In-Reply-To: <36748@nixpkgs.nixlore.dev>
 References: <36748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36748#issuecomment-372040807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36748#issuecomment-372040838
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36748&attempt_id=6fc65066-fd1c-4ea8-9b49-522eeff1aa56)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36748&attempt_id=69bf0425-1ca3-4145-b2c7-14f952016bad)
 
 Partial log (click to expand)
 ```
@@ -22,8 +22,8 @@ test_implementations.test_exceptions ... ok
 test_implementations.test_json_loads_unicode ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.043s
+Ran 6 tests in 0.012s
 
 OK
-/nix/store/c6xv92283rmc6ahafhidxbz3p12qmyfx-python2.7-anyjson-0.3.3
+/nix/store/f2gy8r1kxx399c5hx7lfp8ydv9mh35j1-python2.7-anyjson-0.3.3
 ```
