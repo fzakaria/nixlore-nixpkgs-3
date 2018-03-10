@@ -1,15 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clean up branches
-Date: Sat, 10 Mar 2018 16:31:59 +0000
-Message-ID: <36755.c372042878@nixpkgs.nixlore.dev>
-In-Reply-To: <36755@nixpkgs.nixlore.dev>
-References: <36755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: Add Rtree library
+Date: Sat, 10 Mar 2018 16:37:56 +0000
+Message-ID: <36760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372042878
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36760
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor active development branches with high impact or multiple collaborators might still make sense. For example, the staging branch stays. Of course, we are not talking about active branches here, so for the purposes of the current issue I agree.
+###### Motivation for this change
+This library is used by another package which I am working on packaging.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36760
+base-commit: c490b0550715ca0b76258c27ccf4b24b85b7fb87
