@@ -1,15 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current trunk 3ab34a0 doesn't build due to gusb
-Date: Sat, 10 Mar 2018 12:03:42 +0000
-Message-ID: <36741.c372024755@nixpkgs.nixlore.dev>
-In-Reply-To: <36741@nixpkgs.nixlore.dev>
-References: <36741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: 2.3.0 -> 2.3.1
+Date: Sat, 10 Mar 2018 12:03:43 +0000
+Message-ID: <36745.c372024757@nixpkgs.nixlore.dev>
+In-Reply-To: <36745@nixpkgs.nixlore.dev>
+References: <36745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36741#issuecomment-372024755
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36745#issuecomment-372024757
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a little mistake the fix is now in staging (4eec6bc9c9cafac55dbf774a2fd30da7e5a79cc4). Keeping open till it lands in master.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36745&attempt_id=e810a3cc-c0b5-4bdd-b8b2-6b397437fcb9)
+
+Partial log (click to expand)
+```
+	 22 - testcsvparser (Child aborted)
+	 23 - testrandom (Child aborted)
+	 24 - testentrysearcher (Child aborted)
+	 25 - testcsvexporter (Child aborted)
+	 26 - testykchallengeresponsekey (Child aborted)
+	 27 - testdatabase (Child aborted)
+Errors while running CTest
+make: *** [Makefile:108: test] Error 8
+builder for '/nix/store/jvx3bmz59bnl84j6drv408d0hby6kkq9-keepassxc-2.3.1.drv' failed with exit code 2
+error: build of '/nix/store/jvx3bmz59bnl84j6drv408d0hby6kkq9-keepassxc-2.3.1.drv' failed
+```
