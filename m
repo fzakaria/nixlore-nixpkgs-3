@@ -1,22 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pychart: move to own file
-Date: Sat, 10 Mar 2018 11:00:25 +0000
-Message-ID: <36732.rc173619185@nixpkgs.nixlore.dev>
-In-Reply-To: <36732.rc173619127@nixpkgs.nixlore.dev>
-References: <36732@nixpkgs.nixlore.dev> <36732.rc173619127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proboscis: move to own file and fix homepage
+Date: Sat, 10 Mar 2018 11:00:33 +0000
+Message-ID: <36736.merged.1520679633@nixpkgs.nixlore.dev>
+In-Reply-To: <36736@nixpkgs.nixlore.dev>
+References: <36736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36732#discussion_r173619185
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36736
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pychart/default.nix b/pkgs/development/python-modules/pychart/default.nix
-> @@ -0,0 +1,20 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, isPy27 }:
-> +
-> +buildPythonPackage rec {
-> +  name = "${pname}-${version}";
-
-Fixed :+1:
+Merged into master as 8ffe4912e2297bafd9c8968ec96a9003295b036f.
