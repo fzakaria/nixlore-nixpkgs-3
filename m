@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] yosys: 2018.02.14 -> 2018.03.07
-Date: Sat, 10 Mar 2018 14:53:53 +0000
-Message-ID: <36756.patch.679dfdb40d66@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] symbiyosys: 2018.02.04 -> 2018.03.07
+Date: Sat, 10 Mar 2018 14:53:54 +0000
+Message-ID: <36756.patch.de1cb85b20c2@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/679dfdb40d66f1445f0122dd7902a1de4883d441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/de1cb85b20c27083cb1e1b141c0fb7ba71c9325d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/compilers/yosys/default.nix | 6 +++---
+ pkgs/applications/science/logic/symbiyosys/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 063fd71c0433..b087eca30c05 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -6,14 +6,14 @@ with builtins;
+diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
+index e8feaa0acc44..682f9282e6bd 100644
+--- a/pkgs/applications/science/logic/symbiyosys/default.nix
++++ b/pkgs/applications/science/logic/symbiyosys/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   name = "yosys-${version}";
--  version = "2018.02.14";
+   name = "symbiyosys-${version}";
+-  version = "2018.02.04";
 +  version = "2018.03.07";
  
-   srcs = [
-     (fetchFromGitHub {
-       owner  = "yosyshq";
-       repo   = "yosys";
--      rev    = "c1abd3b02cab235334342f3520e2535eb74c5792";
--      sha256 = "0pzrplv4p0qzy115rg19lxv4w274iby337zfd7hhlinnpx3gzqvw";
-+      rev    = "8b604004dae31f7f3120685dd05d16a4bace904a";
-+      sha256 = "18i4l5rka3l9lg8cdpigprw80im293j3bmv0zab1gxf3rhbjpcb7";
-       name   = "yosys";
-     })
+   src = fetchFromGitHub {
+     owner  = "yosyshq";
+     repo   = "symbiyosys";
+-    rev    = "236f6412c1c1afe95d752eaf907f66f19c343134";
+-    sha256 = "06bsvvkn9yhz9jvgf7a6pf407ab9m5qrr42niww666z967xdw4p0";
++    rev    = "2c13fbefe67adb3a4adb8a6f283b198abb8a43a0";
++    sha256 = "0v60530w5y4yj66zcp7lwa82158iw26mil1gj41lzyi2p651kc1k";
+   };
  
+   buildInputs = [ python3 yosys ];
