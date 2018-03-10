@@ -1,15 +1,26 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "MoritzMaxeiner" <MoritzMaxeiner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clean up branches
-Date: Sat, 10 Mar 2018 23:39:09 +0000
-Message-ID: <36755.c372076276@nixpkgs.nixlore.dev>
-In-Reply-To: <36755@nixpkgs.nixlore.dev>
-References: <36755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove myself as maintainer
+Date: Sat, 10 Mar 2018 23:49:14 +0000
+Message-ID: <36780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372076276
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36780
+X-GitHub-Login: MoritzMaxeiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: from me.
+###### Motivation for this change
+
+I don't use NixOS anymore.
+
+###### Things done
+
+- Removed myself from packages as maintainer
+- Removed myself from global maintainer list
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36780
+base-commit: 8332b7aef91fc390c2a82deacc857044f29a6935
