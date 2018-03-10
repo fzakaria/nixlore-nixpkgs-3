@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alot: move to own module
-Date: Sat, 10 Mar 2018 12:57:33 +0000
-Message-ID: <36746.c372027849@nixpkgs.nixlore.dev>
+Date: Sat, 10 Mar 2018 12:57:49 +0000
+Message-ID: <36746.c372027863@nixpkgs.nixlore.dev>
 In-Reply-To: <36746@nixpkgs.nixlore.dev>
 References: <36746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36746#issuecomment-372027849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36746#issuecomment-372027863
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36746&attempt_id=e64a2d53-f979-4672-9e8a-42630275bb3f)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36746&attempt_id=30b78f85-88bf-44f6-bb8b-c1300dcd8bf2)
 
 Partial log (click to expand)
 ```
-test_same_address_with_different_name_is_detected (tests.commands.thread_test.Test_ensure_unique_address) ... ok
-test_unique_lists_are_unchanged (tests.commands.thread_test.Test_ensure_unique_address) ... ok
-test_create_save_attachment_command_with_arguments (tests.commands.init_test.TestCommandFactory) ... ok
-test_look_up_save_attachment_command_in_thread_mode (tests.commands.init_test.TestLookupCommand) ... ok
+Package ‘python2.7-alot-0.5.1’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/development/python-modules/alot/default.nix:44 is not supported on ‘x86_64-darwin’, refusing to evaluate.
 
-----------------------------------------------------------------------
-Ran 71 tests in 0.068s
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-OK (expected failures=6)
-/nix/store/k2g4dhg4rcrwv8pxjrx5x2lqd242srga-python2.7-alot-0.5.1
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
