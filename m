@@ -1,35 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "vinymeuh" <vinymeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gfortran fails to build
-Date: Sat, 10 Mar 2018 17:29:14 +0000
-Message-ID: <36754.c372047207@nixpkgs.nixlore.dev>
-In-Reply-To: <36754@nixpkgs.nixlore.dev>
-References: <36754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-arm-embedded-7: init at 7-2017-q4
+Date: Sat, 10 Mar 2018 17:47:10 +0000
+Message-ID: <36767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36754#issuecomment-372047207
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36767
+X-GitHub-Login: vinymeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying now with:
+###### Motivation for this change
 
-```diff
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index df0c1578dae..db835a7409c 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -317,7 +317,9 @@ stdenv.mkDerivation ({
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString  hostPlatform.isSunOS "-lm -ldl";
- 
--  preConfigure = stdenv.lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
-+  preConfigure = ''
-+    patchShebangs configure
-+ '' + stdenv.lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
-     export NIX_LDFLAGS=`echo $NIX_LDFLAGS | sed -e s~$prefix/lib~$prefix/lib/amd64~g`
-     export LDFLAGS_FOR_TARGET="-Wl,-rpath,$prefix/lib/amd64 $LDFLAGS_FOR_TARGET"
-     export CXXFLAGS_FOR_TARGET="-Wl,-rpath,$prefix/lib/amd64 $CXXFLAGS_FOR_TARGET"
-```
+Add gcc-arm-embedded version 7
 
-EDIT: worked for me as well.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36767
+base-commit: 5f3f4b1b9e6cd216e5e3a97c285af4ad7c0d4998
