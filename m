@@ -1,15 +1,15 @@
 From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] Merge pull request #36534 from codyleyu/master
-Date: Sat, 10 Mar 2018 14:52:56 +0000
-Message-ID: <36756.patch.51954f199732@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Merge pull request #36463 from dtzWill/fix/lldb4-gcc7
+Date: Sat, 10 Mar 2018 14:52:57 +0000
+Message-ID: <36756.patch.a9abec1beed2@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/51954f199732b56f28c6d37f5af95ba94eec7f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/a9abec1beed23461d9bdb6b82435806f4b5ddfc3
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 51954f199732b56f28c6d37f5af95ba94eec7f04 is a merge and has no patch of its own.]
+[nixlore: commit a9abec1beed23461d9bdb6b82435806f4b5ddfc3 is a merge and has no patch of its own.]
