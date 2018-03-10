@@ -1,22 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 1.4.4 -> 1.4.5
-Date: Sat, 10 Mar 2018 18:36:51 +0000
-Message-ID: <36682.c372053591@nixpkgs.nixlore.dev>
-In-Reply-To: <36682@nixpkgs.nixlore.dev>
-References: <36682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kore: fix darwin build
+Date: Sat, 10 Mar 2018 18:38:52 +0000
+Message-ID: <36768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36682#issuecomment-372053591
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36768
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36682&attempt_id=f4306af8-6243-42b3-a565-dbc0be488ca1)
+###### Motivation for this change
 
-Attempted: sbcl
+#36763 accidentally broke the build on darwin while fixing it on linux. This limits the change to linux.
 
-Partial log (click to expand)
-```
-/nix/store/acapg3gkki6miqgp0q3k2zdqbb3d10xw-sbcl-1.4.5
-```
+This should also go into 18.03.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36768
+base-commit: 486c593275220f3a383b352ecb8cd183f58a70cd
