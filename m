@@ -1,15 +1,22 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: Mark as broken on non-86_64 platforms
-Date: Sat, 10 Mar 2018 10:58:42 +0000
-Message-ID: <36642.c372021302@nixpkgs.nixlore.dev>
-In-Reply-To: <36642@nixpkgs.nixlore.dev>
-References: <36642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pychart: move to own file
+Date: Sat, 10 Mar 2018 11:00:25 +0000
+Message-ID: <36732.rc173619185@nixpkgs.nixlore.dev>
+In-Reply-To: <36732.rc173619127@nixpkgs.nixlore.dev>
+References: <36732@nixpkgs.nixlore.dev> <36732.rc173619127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36642#issuecomment-372021302
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36732#discussion_r173619185
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the error with f8926fb, sandbox and the same build command.
+> diff --git a/pkgs/development/python-modules/pychart/default.nix b/pkgs/development/python-modules/pychart/default.nix
+> @@ -0,0 +1,20 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, isPy27 }:
+> +
+> +buildPythonPackage rec {
+> +  name = "${pname}-${version}";
+
+Fixed :+1:
