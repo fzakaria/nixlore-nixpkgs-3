@@ -1,46 +1,60 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] gource: 0.47 -> 0.48
-Date: Sat, 10 Mar 2018 14:53:24 +0000
-Message-ID: <36756.patch.da4e07b6665f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] bitcoin-xt: 0.11G2 -> 0.11H
+Date: Sat, 10 Mar 2018 14:53:25 +0000
+Message-ID: <36756.patch.75f4b0fc0f96@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/da4e07b6665f53f94527eb42d32d4a7240474819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/75f4b0fc0f96efb8730c09fd02bb8140155706d6
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` got 0 exit code
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` got 0 exit code
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource -h` and found version 0.48
-- ran `/nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48/bin/gource --help` and found version 0.48
-- found 0.48 with grep in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
-- found 0.48 in filename of file in /nix/store/gyy4z4wamcdzymm7q4a6j1dljxcad7w2-gource-0.48
 ---
- pkgs/applications/version-management/gource/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/altcoins/bitcoin-xt.nix | 4 ++--
+ pkgs/applications/altcoins/default.nix    | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gource/default.nix b/pkgs/applications/version-management/gource/default.nix
-index e201add472bf..d617d363fa0c 100644
---- a/pkgs/applications/version-management/gource/default.nix
-+++ b/pkgs/applications/version-management/gource/default.nix
-@@ -3,12 +3,12 @@
- }:
+diff --git a/pkgs/applications/altcoins/bitcoin-xt.nix b/pkgs/applications/altcoins/bitcoin-xt.nix
+index 388676198044..ccc55d17bcf6 100644
+--- a/pkgs/applications/altcoins/bitcoin-xt.nix
++++ b/pkgs/applications/altcoins/bitcoin-xt.nix
+@@ -6,13 +6,13 @@ with stdenv.lib;
+ stdenv.mkDerivation rec{
  
- stdenv.mkDerivation rec {
--  version = "0.47";
-+  version = "0.48";
-   name = "gource-${version}";
+   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-xt-" + version;
+-  version = "0.11G2";
++  version = "0.11H";
  
-   src = fetchurl {
-     url = "https://github.com/acaudwell/Gource/releases/download/${name}/${name}.tar.gz";
--    sha256 = "1llqwdnfa1pff8bxk27qsqff1fcg0a9kfdib0rn7p28vl21n1cgj";
-+    sha256 = "04qxcm05qiyr9rg2kv6abfy7kkzqr8ziw4iyp1d14lniv93m61dp";
+   src = fetchFromGitHub {
+     owner = "bitcoinxt";
+     repo = "bitcoinxt";
+     rev = "v${version}";
+-    sha256 = "071rljvsabyc9j64v248qfb7zfqpfl84hpsnvlavin235zljq8qs";
++    sha256 = "1v43bynmidn2zdpky939km721x3ks91bzyh4200gji61qzsmyg62";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index a4caf8d4ef5d..8a2d5c4d5273 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, boost155, openssl_1_1_0, haskellPackages, darwin, libsForQt5, miniupnpc_2, python3 }:
++{ callPackage, boost155, boost165, openssl_1_1_0, haskellPackages, darwin, libsForQt5, miniupnpc_2, python3 }:
+ 
+ rec {
+ 
+@@ -16,8 +16,8 @@ rec {
+   bitcoin-classic  = libsForQt5.callPackage ./bitcoin-classic.nix { withGui = true; };
+   bitcoind-classic = callPackage ./bitcoin-classic.nix { withGui = false; };
+ 
+-  bitcoin-xt  = callPackage ./bitcoin-xt.nix { withGui = true; };
+-  bitcoind-xt = callPackage ./bitcoin-xt.nix { withGui = false; };
++  bitcoin-xt  = callPackage ./bitcoin-xt.nix { boost = boost165; withGui = true; };
++  bitcoind-xt = callPackage ./bitcoin-xt.nix { boost = boost165; withGui = false; };
+ 
+   btc1 = callPackage ./btc1.nix { withGui = true; };
+   btc1d = callPackage ./btc1.nix { withGui = false; };
