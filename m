@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imlib2: 1.4.10 -> 1.5.0
-Date: Sat, 10 Mar 2018 11:30:03 +0000
-Message-ID: <36598.c372022945@nixpkgs.nixlore.dev>
-In-Reply-To: <36598@nixpkgs.nixlore.dev>
-References: <36598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.litecoin: 0.14.2 -> 0.15.1
+Date: Sat, 10 Mar 2018 11:30:29 +0000
+Message-ID: <36738.merged.1520681429@nixpkgs.nixlore.dev>
+In-Reply-To: <36738@nixpkgs.nixlore.dev>
+References: <36738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36598#issuecomment-372022945
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36738
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/35460.
+Merged into master as 4d62ada05dd5401f04d5fb58cdb45edfdd5637d5.
