@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Patchwork
-Date: Sat, 10 Mar 2018 12:16:30 +0000
-Message-ID: <35334.c372025458@nixpkgs.nixlore.dev>
-In-Reply-To: <35334@nixpkgs.nixlore.dev>
-References: <35334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmc2 : init at 0.195
+Date: Sat, 10 Mar 2018 13:07:46 +0000
+Message-ID: <35057.merged.1520687266@nixpkgs.nixlore.dev>
+In-Reply-To: <35057@nixpkgs.nixlore.dev>
+References: <35057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-372025458
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35057
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we have a choice
+Merged into master as 00d6d772e51547c0022a6b2edef02705dfcd3560.
