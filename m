@@ -1,15 +1,46 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] Merge pull request #36324 from peterhoeg/f/okular
-Date: Sat, 10 Mar 2018 14:53:46 +0000
-Message-ID: <36756.patch.341dd2a9ad49@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] gtk-doc: 1.25 -> 1.27
+Date: Sat, 10 Mar 2018 14:53:47 +0000
+Message-ID: <36756.patch.eb0368554661@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/341dd2a9ad49501cc4931174d087ba74c873a3b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/eb0368554661385ae470e245e50bd0bc10693bf0
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 341dd2a9ad49501cc4931174d087ba74c873a3b5 is a merge and has no patch of its own.]
+Semi-automatic update. These checks were done:
+
+- built on NixOS
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan -h` got 0 exit code
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --help` got 0 exit code
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdoc-depscan --version` and found version 1.27
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --help` got 0 exit code
+- ran `/nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27/bin/gtkdocize --version` and found version 1.27
+- found 1.27 with grep in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
+- found 1.27 in filename of file in /nix/store/6i54qzjbf3645yavr53qbvm12ddr9y7b-gtk-doc-1.27
+---
+ pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+index a176c5cb7645..6e7b45b97f6f 100644
+--- a/pkgs/development/tools/documentation/gtk-doc/default.nix
++++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gtk-doc-${version}";
+-  version = "1.25";
++  version = "1.27";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk-doc/${version}/${name}.tar.xz";
+-    sha256 = "0hpxcij9xx9ny3gs9p0iz4r8zslw8wqymbyababiyl7603a6x90y";
++    sha256 = "0vwsdl61nvnmqswlz5j9m4hg7qirhazwcikcnqf9nx0c13vx6sz2";
+   };
+ 
+   patches = [
