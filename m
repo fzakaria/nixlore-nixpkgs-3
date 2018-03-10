@@ -1,17 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [WIP] Rust platform improvements
-Date: Fri, 09 Mar 2018 21:23:24 +0000
-Message-ID: <34034.c371948906@nixpkgs.nixlore.dev>
+Date: Sat, 10 Mar 2018 04:24:29 +0000
+Message-ID: <34034.c372001583@nixpkgs.nixlore.dev>
 In-Reply-To: <34034@nixpkgs.nixlore.dev>
 References: <34034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34034#issuecomment-371948906
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34034#issuecomment-372001583
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this PR still relevant i think `cargo-vendor` got updated in #33980?
-
-/cc @zimbatm
+This PR is not merely a cargo-vendor update, and remains relevant so long as Nix's cargo-vendor use fails in the presence of git dependencies.
