@@ -1,31 +1,18 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] mono: set 4.8 as default for `mono4`
-Date: Sat, 10 Mar 2018 00:12:27 +0000
-Message-ID: <36711.patch.f2b1261ee13b@nixpkgs.nixlore.dev>
-In-Reply-To: <36711@nixpkgs.nixlore.dev>
-References: <36711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] altcoins.btc1: 1.14.5 -> 1.15.1
+Date: Sat, 10 Mar 2018 00:51:37 +0000
+Message-ID: <36712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36711/commits/f2b1261ee13b656feb442454c81809c690a31468
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36712
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+fix btc1 for 18.03
+https://github.com/NixOS/nixpkgs/issues/36453
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3b4b8800942..b1560542a5f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6578,7 +6578,7 @@ with pkgs;
- 
-   mono = mono4;
- 
--  mono4 = mono40;
-+  mono4 = mono48;
- 
-   mono40 = callPackage ../development/compilers/mono/4.0.nix {
-     inherit (darwin) libobjc;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36712
+base-commit: 3ab34a01e073a766002665c01a19df8f8a7ae876
