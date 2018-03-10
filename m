@@ -1,27 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Mono/fixes
-Date: Sat, 10 Mar 2018 22:24:02 +0000
-Message-ID: <36711.rc173636981@nixpkgs.nixlore.dev>
-In-Reply-To: <36711.patch.f2b1261ee13b@nixpkgs.nixlore.dev>
-References: <36711@nixpkgs.nixlore.dev> <36711.patch.f2b1261ee13b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.asana: fix build
+Date: Sat, 10 Mar 2018 22:24:22 +0000
+Message-ID: <36773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36711#discussion_r173636981
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36773
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6576,18 +6576,16 @@ with pkgs;
-> [...]
-> +  mono = mono4;
-> +
-> +  mono4 = mono40;
->  
->    mono40 = callPackage ../development/compilers/mono/4.0.nix {
->      inherit (darwin) libobjc;
->      inherit (darwin.apple_sdk.frameworks) Foundation;
->    };
+###### Motivation for this change
 
-Then this one can be dropped as well.
+Fetching sources from GitHub to have needed files like `LICENSE` and
+tests available to provide safer builds.
+
+See https://hydra.nixos.org/build/70676254/log
+See ticket #36453
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36773
+base-commit: 8eca63588d5c9995e05643908c7992697735ff6a
