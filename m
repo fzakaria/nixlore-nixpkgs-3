@@ -1,45 +1,60 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] gmtp: 1.3.10 -> 1.3.11
-Date: Sat, 10 Mar 2018 14:53:06 +0000
-Message-ID: <36756.patch.393235f9d610@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] bitcoin-abc: 0.16.0 -> 0.16.2
+Date: Sat, 10 Mar 2018 14:53:07 +0000
+Message-ID: <36756.patch.d940c7913066@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/393235f9d61051a16f123dde3022eebde9e4500b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/d940c7913066b2afa2867bfdce388be421acee8a
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 1.3.11 with grep in /nix/store/8lp6lwxfy7zq94jd2f26vgxc1zs0scfm-gmtp-1.3.11
-- found 1.3.11 in filename of file in /nix/store/8lp6lwxfy7zq94jd2f26vgxc1zs0scfm-gmtp-1.3.11
 ---
- pkgs/applications/misc/gmtp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/altcoins/bitcoin-abc.nix | 4 ++--
+ pkgs/applications/altcoins/default.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/gmtp/default.nix b/pkgs/applications/misc/gmtp/default.nix
-index 776a10b7e0c5..423eea914b95 100644
---- a/pkgs/applications/misc/gmtp/default.nix
-+++ b/pkgs/applications/misc/gmtp/default.nix
-@@ -2,14 +2,14 @@
- , gsettings-desktop-schemas, wrapGAppsHook
- }:
+diff --git a/pkgs/applications/altcoins/bitcoin-abc.nix b/pkgs/applications/altcoins/bitcoin-abc.nix
+index 011e3cd7c874..219ab5d4f805 100644
+--- a/pkgs/applications/altcoins/bitcoin-abc.nix
++++ b/pkgs/applications/altcoins/bitcoin-abc.nix
+@@ -7,13 +7,13 @@ with stdenv.lib;
+ stdenv.mkDerivation rec {
  
--let version = "1.3.10"; in
-+let version = "1.3.11"; in
+   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-abc-" + version;
+-  version = "0.16.0";
++  version = "0.16.2";
  
- stdenv.mkDerivation {
-   name = "gmtp-${version}";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gmtp/gMTP-${version}/gmtp-${version}.tar.gz";
--    sha256 = "b21b9a8e66ae7bb09fc70ac7e317a0e32aff3917371a7241dea73c41db1dd13b";
-+    sha256 = "04q6byyq002fhzkc2rkkahwh5b6272xakaj4m3vwm8la8jf0r0ss";
+   src = fetchFromGitHub {
+     owner = "bitcoin-ABC";
+     repo = "bitcoin-abc";
+     rev = "v${version}";
+-    sha256 = "0wwcgvd8zgl5qh6z1sa3kdv1lr9cwwbs9j2gaad5mqr9sfwbbxdh";
++    sha256 = "0d5npn4p321jqsbqjxkbv0ncvs2hp9vdp30np6n8n53f896cxl92";
    };
  
-   nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+   patches = [ ./fix-bitcoin-qt-build.patch ];
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index a4caf8d4ef5d..e564ceb604b4 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, boost155, openssl_1_1_0, haskellPackages, darwin, libsForQt5, miniupnpc_2, python3 }:
++{ callPackage, boost155, boost165, openssl_1_1_0, haskellPackages, darwin, libsForQt5, miniupnpc_2, python3 }:
+ 
+ rec {
+ 
+@@ -7,8 +7,8 @@ rec {
+   bitcoin  = libsForQt5.callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
+   bitcoind = callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
+ 
+-  bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { withGui = true; };
+-  bitcoind-abc = callPackage ./bitcoin-abc.nix { withGui = false; };
++  bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { boost = boost165; withGui = true; };
++  bitcoind-abc = callPackage ./bitcoin-abc.nix { boost = boost165; withGui = false; };
+ 
+   bitcoin-unlimited  = callPackage ./bitcoin-unlimited.nix { withGui = true; };
+   bitcoind-unlimited = callPackage ./bitcoin-unlimited.nix { withGui = false; };
