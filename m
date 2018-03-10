@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add sundials
-Date: Sat, 10 Mar 2018 14:04:00 +0000
-Message-ID: <36526.r102851995@nixpkgs.nixlore.dev>
-In-Reply-To: <36526@nixpkgs.nixlore.dev>
-References: <36526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.namecoin: nc0.13.0rc1 -> nc0.15.99-name-tab-beta2
+Date: Sat, 10 Mar 2018 16:06:27 +0000
+Message-ID: <36548.merged.1520697987@nixpkgs.nixlore.dev>
+In-Reply-To: <36548@nixpkgs.nixlore.dev>
+References: <36548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36526#pullrequestreview-102851995
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36548
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please rebase this PR to a current version of `master` to resolve the merge conflicts.
+Merged into master as c0737e12e7311612faf61a253b9c89a823ecb3f2.
