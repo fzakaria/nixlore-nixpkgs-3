@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clean up branches
-Date: Sat, 10 Mar 2018 16:44:26 +0000
-Message-ID: <36755.c372043793@nixpkgs.nixlore.dev>
-In-Reply-To: <36755@nixpkgs.nixlore.dev>
-References: <36755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: fix GCC 7 related build issues
+Date: Sat, 10 Mar 2018 16:50:56 +0000
+Message-ID: <36690.c372044297@nixpkgs.nixlore.dev>
+In-Reply-To: <36690@nixpkgs.nixlore.dev>
+References: <36690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36755#issuecomment-372043793
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36690#issuecomment-372044297
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, staging branch is an exception.
+@7c6f434c thanks!
