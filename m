@@ -1,38 +1,15 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] network_cmds: fix on darwin
-Date: Sat, 10 Mar 2018 14:53:48 +0000
-Message-ID: <36756.patch.c7abef4c5d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] Merge branch 'libav-shebangs' of git://github.com/xeji/nixpkgs
+Date: Sat, 10 Mar 2018 14:53:49 +0000
+Message-ID: <36756.patch.98d177252a93@nixpkgs.nixlore.dev>
 In-Reply-To: <36756@nixpkgs.nixlore.dev>
 References: <36756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/c7abef4c5d724421e136b8d53e3fe18fc48451ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36756/commits/98d177252a9345d8d4ec51a8161e91bea6d52352
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/network_cmds/default.nix   | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-index 357a87689a03..dc7edface9a0 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
-@@ -7,11 +7,13 @@ appleDerivation rec {
- 
-   # "spray" requires some files that aren't compiling correctly in xcbuild.
-   # "rtadvd" seems to fail with some missing constants.
--  # We disable spray and rtadvd here for now.
-+  # "traceroute6" and "ping6" require ipsec which doesn't build correctly
-   patchPhase = ''
-     substituteInPlace network_cmds.xcodeproj/project.pbxproj \
-       --replace "7294F0EA0EE8BAC80052EC88 /* PBXTargetDependency */," "" \
--      --replace "7216D34D0EE89FEC00AE70E4 /* PBXTargetDependency */," ""
-+      --replace "7216D34D0EE89FEC00AE70E4 /* PBXTargetDependency */," "" \
-+      --replace "72CD1D9C0EE8C47C005F825D /* PBXTargetDependency */," "" \
-+      --replace "7216D2C20EE89ADF00AE70E4 /* PBXTargetDependency */," ""
-   '';
- 
-   # temporary install phase until xcodebuild has "install" support
+[nixlore: commit 98d177252a9345d8d4ec51a8161e91bea6d52352 is a merge and has no patch of its own.]
