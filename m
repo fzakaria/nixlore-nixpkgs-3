@@ -1,25 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-doc: add missing runtime dependency on six
-Date: Sat, 10 Mar 2018 12:11:19 +0000
-Message-ID: <36743.c372025189@nixpkgs.nixlore.dev>
-In-Reply-To: <36743@nixpkgs.nixlore.dev>
-References: <36743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anyjson: move to own directory
+Date: Sat, 10 Mar 2018 12:17:37 +0000
+Message-ID: <36748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36743#issuecomment-372025189
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36748
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh fine, but then #36588 also needs to be reverted and moved to staging.
+###### Motivation for this change
 
-On March 10, 2018 1:03:11 PM GMT+01:00, Frederik Rietdijk <notifications@github.com> wrote:
->- Pushed
->- Reverted because this is a larger rebuild
->- Pushed to staging as 4eec6bc9c9cafac55dbf774a2fd30da7e5a79cc4
->
->--
->You are receiving this because you authored the thread.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/36743#issuecomment-372024724
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/36748
+base-commit: 865b21548f19362d2297d5a16b9bba57af1a6bc7
