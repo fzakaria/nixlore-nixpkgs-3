@@ -1,29 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: 2.3.0 -> 2.3.1
-Date: Sat, 10 Mar 2018 12:03:43 +0000
-Message-ID: <36745.c372024757@nixpkgs.nixlore.dev>
-In-Reply-To: <36745@nixpkgs.nixlore.dev>
-References: <36745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.freicoin: fix hash
+Date: Sat, 10 Mar 2018 12:04:16 +0000
+Message-ID: <36717.c372024787@nixpkgs.nixlore.dev>
+In-Reply-To: <36717@nixpkgs.nixlore.dev>
+References: <36717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36745#issuecomment-372024757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36717#issuecomment-372024787
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36745&attempt_id=e810a3cc-c0b5-4bdd-b8b2-6b397437fcb9)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36717&attempt_id=89ffe0c6-8480-4371-bd8a-8b30a6dd7efe)
 
 Partial log (click to expand)
 ```
-	 22 - testcsvparser (Child aborted)
-	 23 - testrandom (Child aborted)
-	 24 - testentrysearcher (Child aborted)
-	 25 - testcsvexporter (Child aborted)
-	 26 - testykchallengeresponsekey (Child aborted)
-	 27 - testdatabase (Child aborted)
-Errors while running CTest
-make: *** [Makefile:108: test] Error 8
-builder for '/nix/store/jvx3bmz59bnl84j6drv408d0hby6kkq9-keepassxc-2.3.1.drv' failed with exit code 2
-error: build of '/nix/store/jvx3bmz59bnl84j6drv408d0hby6kkq9-keepassxc-2.3.1.drv' failed
+Package ‘freicoin-0.8.6-2’ in /Users/graham/nix-borg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/altcoins/freicoin.nix:30 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
 ```
